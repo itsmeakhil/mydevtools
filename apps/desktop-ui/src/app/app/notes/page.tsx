@@ -1,6 +1,6 @@
 "use client"
 
-import dynamic from "next/dynamic";
+import { dynamic } from "@/lib/lazy";
 import useAuth from "@/utils/useAuth";
 import { useTranslations } from "next-intl";
 import { Skeleton } from "@/components/ui/skeleton";

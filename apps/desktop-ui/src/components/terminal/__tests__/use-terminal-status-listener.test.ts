@@ -26,7 +26,7 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
 }))
 jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
-jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }) }))
+jest.mock("@/lib/nav", () => ({ useRouter: () => ({ push: jest.fn() }) }))
 jest.mock("@/components/confirm-dialog", () => ({ useConfirm: () => ({ confirm: jest.fn(), dialog: null }) }))
 
 import { toast } from "sonner"

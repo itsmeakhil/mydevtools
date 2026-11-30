@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/nav";
 
 /**
  * Launch route: no marketing surface in the app bundle, and nothing to unlock —

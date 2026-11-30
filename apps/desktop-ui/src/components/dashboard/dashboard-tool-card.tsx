@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import { motion } from 'framer-motion'
 import { Sparkles, Pin } from 'lucide-react'
 import { useTranslations } from 'next-intl'

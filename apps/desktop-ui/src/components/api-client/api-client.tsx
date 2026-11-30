@@ -25,12 +25,12 @@ import { parseCurlCommand } from "@/utils/curl-parser"
 import { generateCode } from "./generate-code"
 import { mapStrings, RUN_REQUEST } from "@/lib/terminal/request-curl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/nav"
 import { openInTerminal } from "@/lib/terminal/open-in-terminal"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { CollectionsSidebar } from "./collections/collections-sidebar"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import {
     RequestMethod,
     ApiRequestState,

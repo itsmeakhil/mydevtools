@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { leaf, splitAt } from "@/lib/terminal/layout"
 import type { TermStatus } from "@/lib/terminal/status"
 
-jest.mock("next/navigation", () => ({
+jest.mock("@/lib/nav", () => ({
   usePathname: () => "/dashboard",
   useRouter: () => ({ push: jest.fn() }),
 }))

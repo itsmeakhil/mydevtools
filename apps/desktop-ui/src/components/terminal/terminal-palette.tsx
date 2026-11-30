@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/nav"
 import { useTranslations } from "next-intl"
 import { CommandGroup, CommandItem } from "@/components/ui/command"
 import { leafIds } from "@/lib/terminal/layout"

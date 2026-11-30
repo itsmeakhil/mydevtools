@@ -11,7 +11,7 @@ import { filterTree, moveDestinations, resolveDrop, type DropPosition } from "@/
 import { buildShareUrl } from "@/lib/share-link"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { toast } from "sonner"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import type { HistoryRequest } from "../types"
 // Runner (+ csv/junit libs) only loads when a run is opened.
 const CollectionRunnerDialog = dynamic(

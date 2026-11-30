@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/nav"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { useConfirm } from "@/components/confirm-dialog"

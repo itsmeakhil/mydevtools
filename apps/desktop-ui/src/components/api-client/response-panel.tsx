@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 
 const CodeEditor = dynamic(
     () => import("@/components/ui/code-editor"),

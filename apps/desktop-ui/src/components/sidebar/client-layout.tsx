@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname } from "@/lib/nav";
 import { NavBar } from '@/components/nav-bar';
 import { MobileNav } from '@/components/mobile-nav';
 import { TopBar } from '@/components/shell/top-bar';

@@ -33,7 +33,7 @@ import { apiFetch } from '@/lib/desktop/api-fetch'
 import { repairJSON } from '@/lib/json-utils/repair'
 import { sortKeysDeep } from '@/lib/json-utils/sort'
 import { VanillaEditor, type VanillaEditorInstance } from './vanilla-editor'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams } from "@/lib/nav"
 import {
   DropdownMenu,
   DropdownMenuContent,

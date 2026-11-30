@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import { Clock, ChevronDown, History } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { type FavoriteItem, type ToolCardProps } from './types'

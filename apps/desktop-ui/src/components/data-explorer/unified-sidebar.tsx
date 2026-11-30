@@ -17,7 +17,7 @@ import {
     IconTerminal2,
     IconTrash,
 } from "@tabler/icons-react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/nav";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 import { dbCli } from "@/lib/terminal/db-cli";
 import { openInTerminal } from "@/lib/terminal/open-in-terminal";

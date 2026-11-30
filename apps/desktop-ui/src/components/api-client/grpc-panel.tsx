@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

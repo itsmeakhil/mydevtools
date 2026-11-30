@@ -1,6 +1,6 @@
 'use client'
 
-import dynamic from 'next/dynamic'
+import { dynamic } from "@/lib/lazy"
 import React from 'react'
 
 const loading = () => (

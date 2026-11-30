@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { flushSync } from 'react-dom'
-import { useRouter } from 'next/navigation'
+import { useRouter } from "@/lib/nav"
 import {
   Command,
   CommandEmpty,

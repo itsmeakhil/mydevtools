@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname } from "@/lib/nav"
 import { Monitor, X } from 'lucide-react'
 
 const DESKTOP_RECOMMENDED_SLUGS = new Set([

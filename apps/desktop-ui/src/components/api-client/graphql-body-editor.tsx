@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import type { editor } from "monaco-editor"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"

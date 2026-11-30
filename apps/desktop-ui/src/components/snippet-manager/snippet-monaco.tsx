@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { dynamic } from "@/lib/lazy";
 import { useTheme } from "next-themes";
 import {
   forwardRef,

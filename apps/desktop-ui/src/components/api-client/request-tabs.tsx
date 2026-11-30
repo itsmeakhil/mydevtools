@@ -17,7 +17,7 @@ import { DocsEditor } from "./docs-editor"
 import type { Assertion } from "@/lib/api-client/assertions"
 import { GraphqlBodyEditor } from "./graphql-body-editor"
 import type { GqlSchema } from "@/lib/api-client/graphql-schema"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 
 // Stable sentinel IDs for the placeholder rows shown before a user adds anything.
 // Random IDs regenerated per render caused React to discard the row mid-keystroke.
