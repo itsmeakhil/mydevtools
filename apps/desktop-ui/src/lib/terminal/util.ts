@@ -92,12 +92,15 @@ export function nextWaiting(ids: string[], current: string | null): string | nul
 
 export type PaneDir = "left" | "right" | "up" | "down"
 export type TerminalShortcut =
-  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "board" | "changes"
+  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "changes"
   | { focus: PaneDir } | { tab: number }
 
 /**
  * ⌘D, ⌘⇧D, ⌘T, ⌘⇧], ⌘⇧[, ⌘J, ⌘⇧↵ (maximize pane), ⌘⌥ arrows (focus pane), ⌘1–⌘9 (tab; ⌘9 = last),
- * ⌘/ (shortcut list), ⌘B (triage board), ⌘⇧G (repo changes panel).
+ * ⌘/ (shortcut list), ⌘⇧G (repo changes panel).
+ * ⌘B is deliberately unbound: it opened the triage board, and a shortcut that
+ * swallows the key with nothing behind it would stop ⌘B reaching whatever is
+ * running in the pane.
  * ⌘W is not here: the macOS menu owns it (Rust emits terminal://close-pane).
  */
 export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; code: string }): TerminalShortcut | null {
@@ -115,7 +118,6 @@ export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: b
     case "KeyT": return e.shiftKey ? null : "newTab"
     case "KeyJ": return e.shiftKey ? null : "nextWaiting"
     case "Slash": return e.shiftKey ? null : "shortcuts"
-    case "KeyB": return e.shiftKey ? null : "board"
     case "KeyG": return e.shiftKey ? "changes" : null
     case "BracketRight": return e.shiftKey ? "nextTab" : null
     case "BracketLeft": return e.shiftKey ? "prevTab" : null

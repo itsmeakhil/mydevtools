@@ -76,9 +76,6 @@ interface TerminalState extends TerminalPersisted {
   statuses: Record<string, TermStatus>
   /** Who last reported each pane's status (shown as a tooltip); not persisted. */
   sources: Record<string, StatusSource>
-  /** Triage board shown instead of the panes (⌘B); session-only. */
-  boardOpen: boolean
-  toggleBoard: () => void
   /** When each running pane started running (ms); not persisted. */
   runningSince: Record<string, number>
   /** Coding agent running in the foreground of a pane (manifest id); not persisted. */
@@ -377,7 +374,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, boardOpen: false, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null,
     focusedTerminalId: null, dirty: false, loaded: false,
 
@@ -459,8 +456,6 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         })
       return run
     },
-
-    toggleBoard: () => set((s) => ({ boardOpen: !s.boardOpen })),
 
     takeEnvOnStart: (terminalId) => {
       const env = get().envOnStart[terminalId]

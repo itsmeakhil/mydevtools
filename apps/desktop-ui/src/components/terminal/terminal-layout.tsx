@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArrowsMaximize, IconBell, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus,
-  IconKeyboard, IconLayoutKanban, IconSettings, IconTerminal2, IconX,
+  IconKeyboard, IconSettings, IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -27,7 +27,6 @@ import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
 import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
-import { AgentBoard } from "./agent-board"
 import { ChangesPanel } from "./changes-panel"
 import { SplitView } from "./split-view"
 import { StatusDot, TerminalSidebar, useTabReorder, type GitInfo } from "./terminal-sidebar"
@@ -111,7 +110,6 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
   project: TerminalProject; isRepo: boolean; onWorktreeClosed: (wt: Worktree) => void
 }) {
   const t = useTranslations("Workspaces")
-  const boardOpen = useTerminalStore((s) => s.boardOpen)
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
   const editor = useTerminalStore((s) => s.prefs.editor)
   const statuses = useTerminalStore((s) => s.statuses)
@@ -281,17 +279,6 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
       <Button
         variant="ghost"
         size="icon"
-        className={cn("h-7 w-7", boardOpen && "bg-primary/[0.12] text-foreground")}
-        onClick={() => S().toggleBoard()}
-        aria-pressed={boardOpen}
-        aria-label={t("board")}
-        title={`${t("board")} (⌘B)`}
-      >
-        <IconLayoutKanban className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
         className={cn("h-7 w-7", changesOpen && "bg-primary/[0.12] text-foreground")}
         onClick={() => S().setPrefs({ changesPanel: !changesOpen })}
         aria-pressed={changesOpen}
@@ -340,7 +327,6 @@ export function TerminalLayout() {
   const windowFocused = useWindowFocused()
   const home = useHomeDir()
   const cwds = useTerminalStore((s) => s.cwds)
-  const boardOpen = useTerminalStore((s) => s.boardOpen)
   const changesPref = useTerminalStore((s) => s.prefs.changesPanel)
   const isMobile = useIsMobile()
   // The panel is a third column: on a phone there is no room for one, and the
@@ -442,9 +428,6 @@ export function TerminalLayout() {
         return
       }
       switch (action) {
-        case "board":
-          st.toggleBoard()
-          break
         case "changes":
           st.setPrefs({ changesPanel: !st.prefs.changesPanel })
           break
@@ -537,7 +520,6 @@ export function TerminalLayout() {
         { id: "terminal-add-project", title: t("addProject"), Icon: IconFolderPlus, run: () => void addProject() },
         { id: "terminal-settings", title: t("settings"), Icon: IconSettings, run: () => setSettingsOpen(true) },
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
-        { id: "terminal-board", title: t("board"), hint: "⌘B", Icon: IconLayoutKanban, run: () => S().toggleBoard() },
         { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconGitCompare,
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
       ],
@@ -594,12 +576,6 @@ export function TerminalLayout() {
             {project.tabs.length > 0 && <TabBar project={project} isRepo={!!info?.branch} onWorktreeClosed={offerRemoveWorktree} />}
             <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
             <ResizablePanel id="panes" order={1} minSize={35} className="relative min-w-0">
-              {/* Over the panes, which stay mounted underneath. */}
-              {boardOpen && (
-                <div className="absolute inset-0 z-30">
-                  <AgentBoard />
-                </div>
-              )}
               {project.tabs.length === 0 && (
                 <div className="absolute inset-0 flex">
                   <Empty
@@ -620,7 +596,7 @@ export function TerminalLayout() {
                         <SplitView
                           node={tab.layout}
                           path={[]}
-                          ctx={{ tab, cwd: tab.worktree?.path ?? p.path, projectName: p.name, projectId: p.id, visible: shown && toolActive && !boardOpen }}
+                          ctx={{ tab, cwd: tab.worktree?.path ?? p.path, projectName: p.name, projectId: p.id, visible: shown && toolActive }}
                         />
                       </div>
                     )
