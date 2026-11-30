@@ -1,22 +1,62 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
+import react from "eslint-plugin-react";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 
 /**
  * Framework-neutral lint config.
  *
- * Replaces `eslint-config-next/*`, which bundled these same two plugins plus
+ * Replaces `eslint-config-next/*`, which bundled these same four plugins plus
  * the `@next/next/*` rules — and those only describe a server-rendered web app
  * (image optimization, script loading, font hosting), none of which applies to
  * an offline desktop build. The plugin versions are pinned to the ones
  * eslint-config-next pulled in, so the rule set this repo is measured against
  * does not move underneath it.
+ *
+ * jsx-a11y and react are here because dropping them with the preset would have
+ * silently removed accessibility and JSX linting from a desktop app whose only
+ * UI surface is this codebase.
  */
 export default defineConfig([
   ...tseslint.configs.recommended,
   // `configs.flat.*` is the flat-config shape; `configs.recommended` is still
   // the legacy eslintrc one and ESLint 9 rejects its array-of-strings plugins.
   reactHooks.configs.flat['recommended-latest'],
+  react.configs.flat.recommended,
+  // NOT react.configs.flat['jsx-runtime']: besides turning off
+  // react-in-jsx-scope (done below, as eslint-config-next did it), it sets
+  // `jsxPragma: null`, which tells the TS parser JSX does not use `React` —
+  // reporting every `import React from "react"` in this repo as unused, 25 of
+  // them. Disabling the single rule gets the automatic-runtime behaviour
+  // without that side effect.
+  {
+    // These four are the ones eslint-config-next switched off. Kept off so
+    // restoring the plugin restores the coverage this repo had, rather than
+    // adding a new policy with it — react/prop-types alone is 6 findings in a
+    // codebase that types props with TypeScript.
+    rules: {
+      "react/jsx-no-target-blank": "off",
+      "react/no-unknown-property": "off",
+      "react/prop-types": "off",
+      "react/react-in-jsx-scope": "off",
+    },
+  },
+  {
+    // jsx-a11y, as eslint-config-next had it: these five rules, at warn.
+    // `flatConfigs.recommended` would be a bigger change than this migration
+    // should make — it reports 143 further findings, all pre-existing
+    // (click-events-have-key-events, no-static-element-interactions,
+    // no-autofocus). Worth fixing, but as its own piece of work.
+    plugins: { "jsx-a11y": jsxA11y },
+    rules: {
+      "jsx-a11y/aria-props": "warn",
+      "jsx-a11y/aria-proptypes": "warn",
+      "jsx-a11y/aria-unsupported-elements": "warn",
+      "jsx-a11y/role-has-required-aria-props": "warn",
+      "jsx-a11y/role-supports-aria-props": "warn",
+    },
+  },
   globalIgnores(["out/**", "dist/**", "build/**", ".next/**", "next-env.d.ts"]),
   {
     // eslint-config-next shipped these two as warnings. Kept at that severity
