@@ -6,8 +6,7 @@ import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Courier_Prime } from 'next/font/google'
 
-import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getMessages } from 'next-intl/server';
+import { I18nProvider } from "@/i18n/i18n-provider";
 import { ClientShell } from "@/components/client-shell";
 import { DesktopInit } from "@/components/desktop/desktop-init";
 import { UpdateProgressModal } from "@/components/desktop/update-progress-modal";
@@ -100,18 +99,16 @@ export const viewport = {
 
 const PREPAINT = `try{var d=document.documentElement,v=JSON.parse(localStorage.getItem('app-color-theme-vars')||'{}');for(var k in v)d.style.setProperty(k,v[k]);if('__TAURI_INTERNALS__' in window&&/Mac/.test(navigator.userAgent))d.setAttribute('data-vibrancy','');if(localStorage.getItem('app-reduce-transparency')==='1')d.setAttribute('data-reduce-transparency','')}catch(e){}`
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-  const messages = await getMessages();
-  const dir = locale === 'ar' || locale === 'fa' ? 'rtl' : 'ltr';
-  const htmlLang = locale === 'zh' ? 'zh-Hans' : locale;
-
+  // `lang`/`dir` start English and are corrected by I18nProvider after mount:
+  // the app is offline with no request to read a locale from, so the stored
+  // choice is only knowable on the client (see i18n/locales.ts).
   return (
-    <html lang={htmlLang} dir={dir} suppressHydrationWarning className={cn(
+    <html lang="en" dir="ltr" suppressHydrationWarning className={cn(
       GeistSans.variable,
       GeistMono.variable,
       courierPrime.variable
@@ -130,13 +127,13 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NextIntlClientProvider messages={messages}>
+          <I18nProvider>
             <DesktopInit />
             <UpdateProgressModal />
             <ClientShell>
               {children}
             </ClientShell>
-          </NextIntlClientProvider>
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>

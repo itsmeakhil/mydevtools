@@ -13,7 +13,8 @@ import { getReduceTransparency, setReduceTransparency } from '@/lib/reduce-trans
 import { getConsent, setConsent } from '@/lib/telemetry'
 import { useTheme } from 'next-themes'
 import { useLocale, useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
+import { useSetLocale } from '@/i18n/i18n-provider'
+import { resolveLocale } from '@/i18n/locales'
 import { useColorTheme } from '@/hooks/use-color-theme'
 import { ACCENT_PRESETS, accentHex, isCustomAccent } from '@/lib/accent-color'
 import { ProfileCard } from '@/components/settings/profile-card'
@@ -33,7 +34,7 @@ const THEME_ITEM =
 export default function SettingsPage() {
   const t = useTranslations('SettingsPage')
   const locale = useLocale()
-  const router = useRouter()
+  const setLocale = useSetLocale()
   const { theme, setTheme } = useTheme()
   const { colorTheme, setColorTheme } = useColorTheme()
   const tShell = useTranslations('Shell')
@@ -64,8 +65,7 @@ export default function SettingsPage() {
   const customAccent = isCustomAccent(colorTheme)
 
   const handleLanguageChange = (value: string) => {
-    document.cookie = `NEXT_LOCALE=${value}; path=/; max-age=31536000; SameSite=Lax`
-    router.refresh()
+    setLocale(resolveLocale(value))
   }
 
   return (

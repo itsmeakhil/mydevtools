@@ -3,52 +3,19 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useTheme } from "next-themes";
 import { useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useSetLocale } from "@/i18n/i18n-provider";
+import { LOCALES, type AppLocale } from "@/i18n/locales";
 import useAuth from "@/utils/useAuth";
 import { useColorTheme } from "@/hooks/use-color-theme";
 import { isAccentColor } from "@/lib/accent-color";
 import { getUserPreferences, patchUserPreferences, type ThemePreference, type UserPreferencesOut } from "@/lib/user-preferences-api";
 
-const SUPPORTED_LOCALES = [
-  "en",
-  "fr",
-  "es",
-  "ar",
-  "ca",
-  "zh",
-  "cs",
-  "el",
-  "de",
-  "da",
-  "af",
-  "id",
-  "fa",
-  "ru",
-  "it",
-  "ja",
-  "ko",
-  "ms",
-  "nb",
-  "nl",
-  "sv",
-  "pl",
-  "tr",
-  "pt",
-  "pt-BR",
-  "vi",
-  "uk",
-] as const;
-
 function isThemePreference(value: string | undefined): value is ThemePreference {
   return value === "light" || value === "dark" || value === "system";
 }
 
-function isSupportedLocale(value: string | undefined): value is (typeof SUPPORTED_LOCALES)[number] {
-  return !!value && SUPPORTED_LOCALES.includes(value as (typeof SUPPORTED_LOCALES)[number]);
-}
-
-function setLocaleCookie(locale: string) {
-  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+function isSupportedLocale(value: string | undefined): value is AppLocale {
+  return !!value && LOCALES.includes(value as AppLocale);
 }
 
 /** Accepts preset ids and custom hex picks alike (see lib/accent-color.ts). */
@@ -58,7 +25,7 @@ export function UserPreferencesSync() {
   const { user, loading: authLoading } = useAuth(false);
   const { theme, setTheme } = useTheme();
   const locale = useLocale();
-  const router = useRouter();
+  const setLocale = useSetLocale();
   const { colorTheme, setColorTheme } = useColorTheme();
 
   const hydratedRef = useRef(false);
@@ -122,8 +89,7 @@ export function UserPreferencesSync() {
         }
 
         if (isSupportedLocale(data.locale) && data.locale !== locale) {
-          setLocaleCookie(data.locale);
-          router.refresh();
+          setLocale(data.locale);
         }
 
         if (isColorTheme(data.accentColor) && data.accentColor !== colorTheme) {
