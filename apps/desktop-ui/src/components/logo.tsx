@@ -1,6 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- offline desktop app: the assets
-   are local PNGs in public/, so there is no image optimizer to route them
-   through. The rule leaves with the Next presets. */
 import React from 'react';
 
 interface LogoProps {

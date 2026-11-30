@@ -537,7 +537,6 @@ export function SecureFilesTool() {
             {isFolder ? (
               <IconFolder className="size-10 text-primary/80" strokeWidth={1.5} />
             ) : thumb ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
             ) : (
               <FileIconComp
