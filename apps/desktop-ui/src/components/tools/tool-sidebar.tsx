@@ -478,6 +478,11 @@ export function ToolSidebarLayout({
               style={{ width, display: collapsed ? 'none' : undefined }}
             >
               {panel}
+              {/* eslint-disable jsx-a11y/no-noninteractive-element-interactions,
+                  jsx-a11y/no-noninteractive-tabindex -- the ARIA window-splitter
+                  pattern: a focusable separator that resizes with the arrow keys
+                  (onHandleKeyDown below). Both rules treat every separator as
+                  non-interactive and do not model that case. */}
               <div
                 role="separator"
                 aria-orientation="vertical"
@@ -494,6 +499,8 @@ export function ToolSidebarLayout({
                 onKeyDown={onHandleKeyDown}
                 className="absolute inset-y-0 -right-0.5 z-10 w-1 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
               />
+              {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions,
+                  jsx-a11y/no-noninteractive-tabindex */}
             </div>
           )}
 

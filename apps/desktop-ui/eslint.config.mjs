@@ -42,19 +42,18 @@ export default defineConfig([
       "react/react-in-jsx-scope": "off",
     },
   },
+  // The full recommended set. eslint-config-next only enabled five of these
+  // rules, so the rest went unchecked for the life of the app.
+  jsxA11y.flatConfigs.recommended,
   {
-    // jsx-a11y, as eslint-config-next had it: these five rules, at warn.
-    // `flatConfigs.recommended` would be a bigger change than this migration
-    // should make — it reports 143 further findings, all pre-existing
-    // (click-events-have-key-events, no-static-element-interactions,
-    // no-autofocus). Worth fixing, but as its own piece of work.
-    plugins: { "jsx-a11y": jsxA11y },
+    // Design-system primitives are generic wrappers — `<h5 {...props}/>`,
+    // `<a {...props}/>` — whose content always arrives from the caller. The
+    // "must have content" rules only see the wrapper and always fire. The call
+    // sites are still checked; these two files are not where the bug would be.
+    files: ["src/components/ui/alert.tsx", "src/components/ui/pagination.tsx"],
     rules: {
-      "jsx-a11y/aria-props": "warn",
-      "jsx-a11y/aria-proptypes": "warn",
-      "jsx-a11y/aria-unsupported-elements": "warn",
-      "jsx-a11y/role-has-required-aria-props": "warn",
-      "jsx-a11y/role-supports-aria-props": "warn",
+      "jsx-a11y/heading-has-content": "off",
+      "jsx-a11y/anchor-has-content": "off",
     },
   },
   globalIgnores(["out/**", "dist/**", "build/**", ".next/**", "next-env.d.ts"]),

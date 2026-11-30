@@ -243,7 +243,18 @@ export function TopNavStrip() {
                         <span className="min-w-0 flex-1 truncate text-left">{title}</span>
                         <span
                           role="button"
+                          // Keyboard users could not close a tab at all: the role
+                          // announced a button, but there was no way to reach or
+                          // activate it. A real <button> is not an option here —
+                          // this sits inside the tab's own clickable row.
+                          tabIndex={0}
                           aria-label={tShell('closeTab', { title })}
+                          onKeyDown={(e) => {
+                            if (e.key !== 'Enter' && e.key !== ' ') return
+                            e.preventDefault()
+                            e.stopPropagation()
+                            closeTabAndNavigate(tab.path)
+                          }}
                           onClick={(e) => {
                             e.stopPropagation()
                             closeTabAndNavigate(tab.path)

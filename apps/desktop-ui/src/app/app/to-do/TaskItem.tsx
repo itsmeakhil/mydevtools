@@ -136,7 +136,7 @@ function TaskItem({
 
   return (
     <>
-      <li className="relative group" role="listitem" aria-label={`Task: ${task.text}`}>
+      <li className="relative group" aria-label={`Task: ${task.text}`}>
         {/* Swipe Backgrounds */}
         <div className="absolute inset-0 rounded-md overflow-hidden flex pointer-events-none">
           <motion.div
