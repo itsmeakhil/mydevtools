@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { IconCheck, IconCopy, IconPlayerPlay, IconTerminal2, IconX } from "@tabler/icons-react"
 import { duration } from "@/lib/terminal/util"
 import { cn } from "@/lib/utils"

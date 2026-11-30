@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useTheme } from "next-themes";
-import { useLocale } from "next-intl";
+import { useLocale } from "use-intl";
 import { useSetLocale } from "@/i18n/i18n-provider";
 import { LOCALES, type AppLocale } from "@/i18n/locales";
 import useAuth from "@/utils/useAuth";

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Link } from "@/lib/nav"
 import { History, ArrowRight } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import {
   Sheet,
   SheetClose,

@@ -19,7 +19,7 @@ import { toast } from "sonner"
 import { deleteEnvSetEntry } from "@/lib/environment-manager-api"
 import { formatDotEnv } from "@/lib/environment-manager-utils"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import {
     AlertDialog,
     AlertDialogAction,

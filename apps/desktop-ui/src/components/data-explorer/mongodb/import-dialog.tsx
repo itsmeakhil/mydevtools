@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
 import { IconUpload, IconFile, IconX, IconAlertCircle } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface ImportDialogProps {
     open: boolean;

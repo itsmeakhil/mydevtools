@@ -14,7 +14,7 @@ import { Download, FileJson, FileSpreadsheet } from "lucide-react";
 import { Task } from "@/app/app/to-do/types/Task";
 import { Project } from "@/app/app/to-do/types/Project";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useStatuses } from "./hooks/useStatuses";
 import { downloadFile } from "@/lib/desktop/save-file";
 import { downloadWorkbook } from "@/lib/csv-excel-json-utils";

@@ -38,7 +38,7 @@ import { summarizeExplain } from "@/lib/nosql-explain";
 import { SchemaView } from "./schema-view";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { Badge } from "@/components/ui/badge";
 import {
     AlertDialog,

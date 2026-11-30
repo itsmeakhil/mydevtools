@@ -12,7 +12,7 @@ import { getVaultIconsEnabled, setVaultIconsEnabled } from '@/lib/vault-icon-pre
 import { getReduceTransparency, setReduceTransparency } from '@/lib/reduce-transparency'
 import { getConsent, setConsent } from '@/lib/telemetry'
 import { useTheme } from 'next-themes'
-import { useLocale, useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'use-intl'
 import { useSetLocale } from '@/i18n/i18n-provider'
 import { resolveLocale } from '@/i18n/locales'
 import { useColorTheme } from '@/hooks/use-color-theme'

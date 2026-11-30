@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { dynamic } from "@/lib/lazy"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { KeyValueEditor } from "./key-value-editor"
 import { AuthEditor } from "./auth-editor"
 import { DocsEditor } from "./docs-editor"

@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from 'react'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { useIsMobile } from '@/components/hooks/use-mobile'
 import {
   IconAlignLeft,

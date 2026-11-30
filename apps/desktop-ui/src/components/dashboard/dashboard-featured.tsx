@@ -2,7 +2,7 @@
 
 import React from 'react'
 import { TrendingUp } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { type RenderToolItem, type ToolCardProps } from './types'
 import { ToolCard } from './dashboard-tool-card'
 import { DashboardSectionHeader } from './dashboard-section-header'

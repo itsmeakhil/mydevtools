@@ -25,7 +25,7 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
   appQuitCancelled: () => mockCancelled(),
 }))
 jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 jest.mock("@/lib/nav", () => ({ useRouter: () => ({ push: jest.fn() }) }))
 jest.mock("@/components/confirm-dialog", () => ({ useConfirm: () => ({ confirm: jest.fn(), dialog: null }) }))
 

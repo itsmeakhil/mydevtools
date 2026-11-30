@@ -2,7 +2,7 @@
 
 import { dynamic } from "@/lib/lazy";
 import useAuth from "@/utils/useAuth";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVaultGuard } from "@/hooks/use-vault-guard";
 import { VaultLockedPlaceholder } from "@/components/vault-locked-placeholder";

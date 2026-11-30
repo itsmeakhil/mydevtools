@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 import { useRouter } from "@/lib/nav"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { useConfirm } from "@/components/confirm-dialog"
 import { isDesktop } from "@/lib/desktop/is-desktop"

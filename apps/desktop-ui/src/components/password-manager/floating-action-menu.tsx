@@ -6,7 +6,7 @@ import { Plus, Lock, FileUp, FileDown, MoreVertical, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useIsMobile } from "@/components/hooks/use-mobile"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface FloatingActionMenuProps {
     onLock: () => void

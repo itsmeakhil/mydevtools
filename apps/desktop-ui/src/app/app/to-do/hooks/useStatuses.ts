@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { Circle, LucideIcon } from "lucide-react";
 import { STATUS_CONFIG } from "../config/constants";
 import {

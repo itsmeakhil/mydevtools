@@ -1,7 +1,7 @@
 "use client"
 
 import { Skeleton } from "@/components/ui/skeleton"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export function CollectionsSidebarSkeleton() {
     const t = useTranslations("ApiClient.loading")

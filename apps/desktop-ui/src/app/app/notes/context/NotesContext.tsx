@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from "react";
 import { Note } from "../types/Note";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { fetchAllPages } from "@/lib/fetch-all-pages";
 import { apiRequestRaw } from "@/lib/backend-api";
 import { useCipherKey, cipherKeyErrorMessage } from "@/lib/use-cipher-key";

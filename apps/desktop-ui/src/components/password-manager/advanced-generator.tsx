@@ -14,7 +14,7 @@ import { usePasswordStrengthReady } from "@/lib/use-password-strength"
 import { cn } from "@/lib/utils"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { WORDLIST } from "@/lib/wordlists"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface AdvancedGeneratorProps {
     onPasswordChange?: (password: string) => void

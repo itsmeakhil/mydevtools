@@ -23,8 +23,8 @@ All-in-one developer toolkit (80+ tools: formatters, security, generators, notes
 
 ## Build / verify
 
-- `pnpm exec` is broken (implicit install fails on ignored build scripts). Use repo-local bins: `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/jest`, `./node_modules/.bin/next dev`. Node at `/Users/max/.nvm/versions/node/v24.18.0/bin`.
-- Run `next typegen` after adding routes, else tsc errors on stale `.next/dev/types`.
+- `pnpm exec` is broken (implicit install fails on ignored build scripts). Use repo-local bins: `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/jest`, `./node_modules/.bin/vite`. Node at `/Users/max/.nvm/versions/node/v24.18.0/bin`.
+- `apps/desktop-ui` is a Vite + React SPA, not Next: routes live in `src/routes.tsx`, i18n is `use-intl`. Only `apps/web` is still a Next app.
 - Known pre-existing failing suite (ignore): react-window (`react-window` is not installed).
 - Rust: `cargo check` / `cargo test` in `apps/desktop/src-tauri`.
 - Desktop-ui: `pnpm dev:tauri` (sets `NEXT_PUBLIC_TAURI=1`), `pnpm build:tauri`.

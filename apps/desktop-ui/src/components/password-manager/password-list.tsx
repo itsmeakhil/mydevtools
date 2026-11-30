@@ -40,7 +40,7 @@ import { PasswordCard } from "./password-card"
 import { SecurityDashboard } from "./security-dashboard"
 import { BreachCheckDialog } from "./breach-check-dialog"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { checkPasswordsBreached } from "@/lib/hibp"
 
 export function PasswordList() {

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "@/lib/nav"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconApi, IconCopy, IconExternalLink } from "@tabler/icons-react"
 import { openExternal } from "@/lib/desktop/external-links"

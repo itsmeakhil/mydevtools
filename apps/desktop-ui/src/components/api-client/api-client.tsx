@@ -43,7 +43,7 @@ import {
     type ApiResponse,
 } from "./types"
 import type { ScriptContext } from "./workers/scripts-runner.worker"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { Button } from "@/components/ui/button"

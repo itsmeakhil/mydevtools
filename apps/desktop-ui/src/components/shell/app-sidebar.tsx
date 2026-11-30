@@ -2,7 +2,7 @@
 
 import React, { useCallback, useState } from 'react'
 import { usePathname, useRouter } from "@/lib/nav"
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   IconChevronRight,

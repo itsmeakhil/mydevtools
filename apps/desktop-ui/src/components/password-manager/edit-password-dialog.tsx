@@ -20,7 +20,7 @@ import { usePasswordStrengthReady } from "@/lib/use-password-strength"
 import { updatePasswordEntry } from "@/lib/password-manager-api"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface EditPasswordDialogProps {
     entry: PasswordEntry

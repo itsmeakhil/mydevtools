@@ -32,9 +32,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
   <img src="https://img.shields.io/badge/Rust-stable-000000?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
-  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.7" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.9" />
   <img src="https://img.shields.io/badge/SQLCipher-encrypted-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLCipher" />
 </p>
 
@@ -222,10 +222,10 @@ apps/
 │       ├── http/     Request proxy, gRPC, mock server (no browser CORS limits)
 │       └── db/       Schema migrations, device key
 │
-├── desktop-ui/       Next.js UI the desktop app is built from — every tool
+├── desktop-ui/       React UI (Vite) the desktop app is built from — every tool
 │   ├── src/app/app/  Tool pages
 │   ├── src/lib/      Tool logic (pure, unit-tested), crypto, local API client
-│   └── messages/     next-intl locale files (27 languages)
+│   └── messages/     use-intl locale files (27 languages)
 │
 └── web/              mydevtools.tech — marketing and SEO site
 ```
@@ -236,11 +236,11 @@ apps/
 | **Storage** | [SQLCipher](https://www.zetetic.net/sqlcipher/) via `rusqlite`, keyed from the OS keychain |
 | **Database drivers** | Native Rust clients for PostgreSQL, MySQL, MongoDB and Redis |
 | **HTTP / gRPC** | `reqwest` + `h2` |
-| **UI** | [Next.js 16](https://nextjs.org/) · [React 19](https://react.dev/) · [TypeScript 5.7](https://www.typescriptlang.org/) |
+| **UI** | [Vite](https://vite.dev/) · [React 19](https://react.dev/) · [react-router](https://reactrouter.com/) · [TypeScript 5.9](https://www.typescriptlang.org/) |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) · [shadcn/ui](https://ui.shadcn.com/) · [Radix UI](https://www.radix-ui.com/) |
 | **Editors** | [Monaco](https://microsoft.github.io/monaco-editor/) · [Tiptap](https://tiptap.dev/) |
 | **State** | [Zustand](https://github.com/pmndrs/zustand) |
-| **i18n** | [next-intl](https://next-intl-docs.vercel.app/) — 27 languages |
+| **i18n** | [use-intl](https://next-intl.dev/) — 27 languages |
 
 Longer write-up: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 

@@ -6,13 +6,14 @@ How the desktop app is put together, for contributors. User-facing docs live at
 
 ## One sentence
 
-A Next.js UI (`apps/desktop-ui`) runs inside a Tauri v2 shell (`apps/desktop`);
+A React UI (`apps/desktop-ui`, built with Vite) runs inside a Tauri v2 shell
+(`apps/desktop`);
 everything the UI would normally ask a server for — storage, database drivers,
 HTTP/gRPC, vault crypto — is answered by Rust on the same machine.
 
 There is no MyDevTools backend, no account system and no sync service. The
 marketing site (`apps/web`) is a separate, static Next.js app and never runs the
-tools.
+tools — the desktop UI carries no framework server half at all.
 
 ## Repository layout
 
@@ -27,13 +28,15 @@ apps/
 │       ├── dbtools/         Native drivers: Postgres, MySQL, MongoDB, Redis, SQLite
 │       └── http/            reqwest proxy, gRPC over h2, mock server
 │
-├── desktop-ui/              Next.js 16 / React 19 UI — every tool
-│   ├── src/app/app/         One route per tool (page.tsx + layout.tsx)
+├── desktop-ui/              Vite / React 19 SPA — every tool
+│   ├── src/routes.tsx       The route table (react-router); window titles too
+│   ├── src/main.tsx         Entry: providers + RouterProvider
+│   ├── src/app/app/         One page.tsx per tool
 │   ├── src/components/      Tool layouts, sidebar, command palette, shared UI
 │   ├── src/lib/             Pure tool logic (unit-tested), crypto, local API client
 │   ├── src/lib/desktop/     Tauri bridge: api-fetch.ts, updater, backup
 │   ├── src/store/           Zustand stores
-│   └── messages/            next-intl locale files (27 languages, en.json is canonical)
+│   └── messages/            use-intl locale files (27 languages, en.json is canonical)
 │
 └── web/                     mydevtools.tech — marketing/SEO only (Next.js, static)
 ```
@@ -43,7 +46,7 @@ apps/
 ```
 ┌──────────────────────── Tauri window ─────────────────────────┐
 │                                                               │
-│   Next.js UI (apps/desktop-ui)                                │
+│   React SPA (apps/desktop-ui)                                 │
 │     │  lib/backend-api.ts  →  lib/desktop/api-fetch.ts        │
 │     │  "fetch('/api/v1/notes')"  is a *contract*, never HTTP  │
 │     ▼                                                         │
@@ -110,15 +113,17 @@ builds still hard-open them.
 | Storage | SQLCipher via `rusqlite` (`bundled-sqlcipher-vendored-openssl`), OS keychain via `keyring` |
 | DB drivers | `tokio-postgres`, `mysql_async`, `mongodb`, `redis`, `rusqlite` |
 | HTTP / gRPC | `reqwest` (HTTP), `h2` (gRPC framing, no tonic) |
-| UI | Next.js 16, React 19, TypeScript 5.7, Tailwind, shadcn/ui, Radix |
-| Editors | Monaco (code), Tiptap (notes) |
+| UI | Vite 8, React 19, react-router 8, TypeScript 5.9, Tailwind, shadcn/ui, Radix |
+| Editors | Monaco (code, bundled locally — no CDN), Tiptap (notes) |
 | State | Zustand |
-| i18n | next-intl — 27 locales |
+| i18n | use-intl — 27 locales, chosen client-side (`src/i18n/locales.ts`) |
 | Tests | Jest (`apps/desktop-ui`), `cargo test` (`apps/desktop/src-tauri`) |
 
 ## Adding a tool
 
 See [CONTRIBUTING.md → Adding a new tool](../CONTRIBUTING.md#adding-a-new-tool):
-per-tool files plus six registries (`metadata.ts`, `route-config.ts`,
-`tab-registry.tsx`, `tool-categories.ts`, `tool-i18n.ts`, sidebar data) and
-i18n keys in all 27 locales.
+per-tool files plus a route entry in `src/routes.tsx` and six registries
+(`metadata.ts`, `route-config.ts`, `tab-registry.tsx`, `tool-categories.ts`,
+`tool-i18n.ts`, sidebar data) and i18n keys in all 27 locales. Routes are an
+explicit table now, not files on disk — `src/__tests__/routes.test.ts` fails if
+a tool is registered but unrouted.

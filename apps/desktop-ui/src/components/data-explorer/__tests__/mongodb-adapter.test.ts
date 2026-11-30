@@ -1,4 +1,4 @@
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 
 import { mongodbAdapter, mongoNameErrorKey } from "../adapters/mongodb";
 import { validateCollectionName, validateDbName } from "@/lib/nosql-error-sanitizer";

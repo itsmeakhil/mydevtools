@@ -7,20 +7,15 @@
  * src/routes.tsx would 404 at runtime with nothing failing at build time. These
  * assertions are that missing build-time check.
  */
-// next-intl and use-intl are both ESM-only ("type": "module"), which a CJS
-// suite cannot require — the same reason 14 other suites in this repo mock
-// them. Importing the route table pulls in the shell, which translates.
-jest.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
-  useLocale: () => "en",
-  useMessages: () => ({}),
-  useFormatter: () => ({}),
-}));
+// use-intl is ESM-only ("type": "module"), which a CJS suite cannot require —
+// the same reason every other translating suite in this repo mocks it.
+// Importing the route table pulls in the shell, which translates.
 jest.mock("use-intl", () => ({
   IntlProvider: ({ children }: { children: unknown }) => children,
   useTranslations: () => (key: string) => key,
   useLocale: () => "en",
   useMessages: () => ({}),
+  useFormatter: () => ({}),
 }));
 
 import type { RouteObject } from "react-router";

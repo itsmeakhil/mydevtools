@@ -2,7 +2,7 @@
 // next-intl; mock it per this repo's established pattern for test files that
 // transitively import a next-intl-consuming component (see
 // api-client/__tests__/collections-context.test.ts).
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 // The Redis adapter's pane imports @/components/ui/resizable, whose
 // react-resizable-panels build ships as ESM and cannot be parsed under this
 // node-environment jest config. The registry tests never render, so stub it.

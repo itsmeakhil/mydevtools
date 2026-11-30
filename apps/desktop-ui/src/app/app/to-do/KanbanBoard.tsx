@@ -17,7 +17,7 @@ import KanbanColumn from "./KanbanColumn";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../../components/ui/tabs";
 import { cn } from "@/lib/utils";
 import { useStatuses } from "./hooks/useStatuses";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface KanbanBoardProps {
   tasks: Task[];

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { leafIds } from "@/lib/terminal/layout"
 import { newlyNeedingYou } from "@/lib/terminal/status"
 import { useTerminalStore } from "@/store/terminal-store"

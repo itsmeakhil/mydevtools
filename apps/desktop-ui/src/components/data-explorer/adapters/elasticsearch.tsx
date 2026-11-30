@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { IconSearch, IconStack2, IconX } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

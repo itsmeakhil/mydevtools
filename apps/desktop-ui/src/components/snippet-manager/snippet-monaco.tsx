@@ -10,7 +10,7 @@ import {
   useMemo,
 } from "react";
 import type { editor as MEditor } from "monaco-editor";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { defineMdtThemes, mdtThemeName } from "@/lib/monaco-theme";
 
 // monaco-setup first and in the same chunk: it points the loader at the

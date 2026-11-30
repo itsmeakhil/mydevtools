@@ -11,7 +11,7 @@ jest.mock("@/lib/nav", () => ({
   usePathname: () => "/dashboard",
   useRouter: () => ({ push: jest.fn() }),
 }))
-jest.mock("next-intl", () => ({
+jest.mock("use-intl", () => ({
   useTranslations: (ns: string) => (key: string, v?: Record<string, unknown>) =>
     v ? `${ns}.${key}(${Object.values(v).join(",")})` : `${ns}.${key}`,
 }))

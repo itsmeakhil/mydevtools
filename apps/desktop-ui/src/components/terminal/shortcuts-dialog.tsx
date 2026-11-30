@@ -1,6 +1,6 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 /** Every Terminal shortcut in one place (⌘/). ⌘W/⌘C/⌘V come from the menu bar and the pane itself. */

@@ -3,7 +3,7 @@
  * DOM harness, so we assert the memo contract rather than rendered output —
  * same approach as api-client/__tests__/collection-item.memo.test.tsx.
  */
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 
 describe("RailButton memo", () => {
   it("is wrapped in React.memo with a custom comparator", () => {

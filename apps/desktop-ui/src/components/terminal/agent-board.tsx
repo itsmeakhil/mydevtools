@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconCheck, IconGitBranch } from "@tabler/icons-react"
 import { Input } from "@/components/ui/input"

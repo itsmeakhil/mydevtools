@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Checkbox } from "@/components/ui/checkbox"
 import type { InheritedHeader } from "@/lib/folder-inheritance"
 

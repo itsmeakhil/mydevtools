@@ -3,7 +3,7 @@
 import * as React from "react"
 import { dynamic } from "@/lib/lazy"
 import type { editor } from "monaco-editor"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconBook2, IconChevronRight } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"

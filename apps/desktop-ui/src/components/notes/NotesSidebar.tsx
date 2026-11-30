@@ -56,7 +56,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Note } from "@/app/app/notes/types/Note";
 import { ToolSidebarActions, useToolSidebarPanel, useToolSidebarRail } from "@/components/tools/tool-sidebar";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { extractSnippet } from "@/app/app/notes/utils/noteContentUtils";
 import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, getCachedPlainText } from "./notes-helpers";
 import { EmojiPicker } from "./emoji-picker";

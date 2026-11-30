@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useCallback, useMemo, useState } from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { usePasswordStore } from "@/store/password-store"
 import { checkPasswordsBreached } from "@/lib/hibp"
 import { useOnlineSession } from "@/hooks/use-online-session"

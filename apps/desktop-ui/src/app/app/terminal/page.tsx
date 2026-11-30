@@ -1,5 +1,5 @@
 "use client";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { TerminalLayout } from "@/components/terminal/terminal-layout";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 

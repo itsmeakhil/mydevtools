@@ -10,7 +10,7 @@ import { getFaviconUrl } from "@/lib/password-utils"
 import { FaviconImg } from "@/components/favicon-img"
 import { useState } from "react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface PasswordItemSwipeableProps {
     entry: PasswordEntry

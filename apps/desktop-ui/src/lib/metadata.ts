@@ -1,12 +1,16 @@
-import { Metadata } from 'next'
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mydevtools.tech'
-
-function ogImageUrl(title: string, description: string): string {
-    return `${baseUrl}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-}
-
-/** SEO + structured data; optional `aiSummary` adds an answer-first line for AI/search snippets. */
+/**
+ * Titles, descriptions and keywords for the tool set.
+ *
+ * This was the marketing site's SEO metadata module. The desktop app is not a
+ * web page: it has no <head> to populate, no OpenGraph images and no canonical
+ * URLs, so only the plain tool copy survives here — consumed by
+ * lib/tool-categories.ts for the dashboard and search. The SEO generators
+ * (generateToolMetadata, generatePageMetadata, toolSeoTitle, siteMetadata)
+ * lived and died with the Next route layouts; apps/web keeps its own.
+ *
+ * `keywords` and `aiSummary` are search-era leftovers kept because the
+ * dashboard's fuzzy search reads them.
+ */
 export interface ToolMetadataEntry {
     title: string
     description: string
@@ -100,131 +104,4 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         keywords: ['json visualizer', 'json viewer online', 'json to graph', 'visualize json', 'json crack alternative', 'json tree viewer', 'json diagram', 'json to table'],
         aiSummary: 'Paste JSON and see it as an interactive node graph: pan, zoom, expand/collapse subtrees, search keys and values, copy the JSONPath of any node, view arrays of objects as a table, and export the diagram as PNG or SVG. A free JSON Crack alternative with no file-size paywall. Runs entirely in your browser — nothing is uploaded.',
     },
-}
-
-function toolMetaDescription(tool: ToolMetadataEntry): string {
-    const primary = tool.aiSummary ?? tool.description
-    const suffix = ' Online developer tools on MyDevTools; runs in your browser.'
-    const max = 165
-    if (primary.length + suffix.length <= max) return primary + suffix
-    return (primary.slice(0, max - suffix.length - 1).trimEnd() + '…' + suffix).slice(0, max)
-}
-
-export function toolSeoTitle(tool: ToolMetadataEntry): string {
-    const primaryKeyword = tool.keywords.find((keyword) => /formatter|decoder|tester|generator|validator|converter|client|parser/i.test(keyword)) ?? tool.title
-    const label = primaryKeyword
-        .split(/\s+/)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ')
-    return `Free ${label} Online`
-}
-
-// Generate metadata for a tool page
-export function generateToolMetadata(toolSlug: string): Metadata {
-    const tool = toolsMetadata[toolSlug]
-
-    if (!tool) {
-        return {
-            title: 'Developer Tool - MyDevTools',
-            description: 'Desktop developer tools and utilities.',
-        }
-    }
-
-    const image = ogImageUrl(tool.title, tool.description)
-    const metaDescription = toolMetaDescription(tool)
-    const title = toolSeoTitle(tool)
-
-    return {
-        title,
-        description: metaDescription,
-        authors: [{ name: 'MyDevTools', url: baseUrl }],
-        creator: 'MyDevTools',
-        publisher: 'MyDevTools',
-        category: 'technology',
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: {
-                index: true,
-                follow: true,
-                'max-video-preview': -1,
-                'max-image-preview': 'large',
-                'max-snippet': -1,
-            },
-        },
-        openGraph: {
-            title: `${title} | MyDevTools`,
-            description: metaDescription,
-            url: `${baseUrl}/tools/${toolSlug}`,
-            siteName: 'MyDevTools',
-            type: 'website',
-            locale: 'en_US',
-            images: [
-                {
-                    url: image,
-                    width: 1200,
-                    height: 630,
-                    alt: `${tool.title} — ${tool.description.slice(0, 80)}`,
-                },
-            ],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            site: '@mydevtools',
-            title: `${title} | MyDevTools`,
-            description: metaDescription,
-            images: [image],
-            creator: '@mydevtools',
-        },
-        alternates: {
-            canonical: `${baseUrl}/tools/${toolSlug}`,
-        },
-    }
-}
-
-// Generate metadata for non-tool pages (dashboard, etc.)
-export function generatePageMetadata(opts: {
-    title: string
-    description: string
-    path: string
-}): Metadata {
-    const image = ogImageUrl(opts.title, opts.description)
-    return {
-        title: opts.title,
-        description: opts.description,
-        openGraph: {
-            title: `${opts.title} | MyDevTools`,
-            description: opts.description,
-            url: `${baseUrl}${opts.path}`,
-            siteName: 'MyDevTools',
-            type: 'website',
-            images: [
-                {
-                    url: image,
-                    width: 1200,
-                    height: 630,
-                    alt: opts.title,
-                },
-            ],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: `${opts.title} | MyDevTools`,
-            description: opts.description,
-            images: [image],
-            creator: '@mydevtools',
-        },
-        alternates: {
-            canonical: `${baseUrl}${opts.path}`,
-        },
-    }
-}
-
-// Base site metadata
-export const siteMetadata = {
-    name: 'MyDevTools',
-    title: 'MyDevTools — Offline API Client, Database Client & Dev Tools',
-    description: 'Offline developer workstation: API client, SQL, MongoDB and Redis clients, encrypted vault and core dev tools (JSON formatter, JWT decoder, regex tester). Local-first.',
-    url: baseUrl,
-    ogImage: ogImageUrl('MyDevTools — Developer Toolkit', 'API client, SQL, MongoDB and Redis clients and an encrypted vault in one desktop workspace. Offline, privacy-first.'),
 }

@@ -13,7 +13,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { IconPlus, IconTrash, IconEdit, IconDownload, IconLock, IconLockOpen, IconWorld } from "@tabler/icons-react"
 import { EnvironmentVariable } from "./use-environments"
 import { downloadEnvironmentAsPostman } from "@/lib/export/postman-env"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { useEnvironmentsState, useEnvironmentsActions } from "./context/environments-context"
 
 /** Sidebar id of the pinned Globals entry (not a real environment). */

@@ -11,10 +11,13 @@ import { join, relative } from "node:path";
 
 const SRC = join(__dirname, "..", "..");
 
-/** The facades themselves, plus the Next-only entry points Task 6 deletes. */
-const ALLOWED = new Set(["lib/nav.tsx", "lib/lazy.tsx", "i18n/request.ts"]);
+/** The facade modules are the only place a router may be imported. */
+const ALLOWED = new Set(["lib/nav.tsx", "lib/lazy.tsx"]);
 
 const FORBIDDEN = /from\s+['"]next\/(navigation|link|dynamic|image)['"]/;
+
+/** Any framework import at all — the package is gone from package.json. */
+const ANY_NEXT = /from\s+['"](next|next\/[\w/-]+|next-intl(\/[\w-]+)?)['"]/;
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -43,6 +46,21 @@ describe("next/* routing imports", () => {
     const offenders = files
       .filter((f) => !ALLOWED.has(f.rel) && !f.rel.endsWith("/layout.tsx"))
       .filter((f) => FORBIDDEN.test(f.text))
+      .map((f) => f.rel);
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe("next and next-intl", () => {
+  it("are not imported anywhere — the packages are uninstalled", () => {
+    // `next-themes` is a separate, framework-independent package and stays.
+    const offenders = files.filter((f) => ANY_NEXT.test(f.text)).map((f) => f.rel);
+    expect(offenders).toEqual([]);
+  });
+
+  it("are not mocked in tests either", () => {
+    const offenders = files
+      .filter((f) => /jest\.mock\(\s*['"](next|next-intl)(\/[\w/-]+)?['"]/.test(f.text))
       .map((f) => f.rel);
     expect(offenders).toEqual([]);
   });

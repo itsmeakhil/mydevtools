@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { IconPlus, IconTrash, IconRefresh, IconDatabase, IconAlertCircle, IconX } from "@tabler/icons-react";
 import {
     AlertDialog,

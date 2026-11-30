@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 import { SettingsGroup, SettingsRow } from "@/components/settings/settings-group";
 import { isDesktop } from "@/lib/desktop/is-desktop";
