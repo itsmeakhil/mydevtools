@@ -3484,6 +3484,15 @@
     "statusRenamed": "Yeniden adlandırıldı",
     "statusUntracked": "İzlenmiyor",
     "statusConflict": "Çakışma",
-    "openInFinder": "Finder'da göster"
+    "openInFinder": "Finder'da göster",
+    "filesTab": "Dosyalar",
+    "sortBy": "Sırala",
+    "sortName": "Ad",
+    "sortModified": "Değiştirilme",
+    "newFile": "Yeni dosya",
+    "newFolder": "Yeni klasör",
+    "showHidden": "Gizli dosyaları göster",
+    "hideHidden": "Gizli dosyaları gizle",
+    "emptyFolder": "Boş klasör"
   }
 }

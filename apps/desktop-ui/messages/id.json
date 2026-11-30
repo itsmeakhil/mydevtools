@@ -3484,6 +3484,15 @@
     "statusRenamed": "Diganti nama",
     "statusUntracked": "Tidak terlacak",
     "statusConflict": "Konflik",
-    "openInFinder": "Tampilkan di Finder"
+    "openInFinder": "Tampilkan di Finder",
+    "filesTab": "File",
+    "sortBy": "Urutkan menurut",
+    "sortName": "Nama",
+    "sortModified": "Diubah",
+    "newFile": "File baru",
+    "newFolder": "Folder baru",
+    "showHidden": "Tampilkan file tersembunyi",
+    "hideHidden": "Sembunyikan file tersembunyi",
+    "emptyFolder": "Folder kosong"
   }
 }

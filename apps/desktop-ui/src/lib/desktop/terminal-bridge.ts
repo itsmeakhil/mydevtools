@@ -85,7 +85,15 @@ export const terminalGitCommits = (path: string, limit: number) =>
 /** Local branches, newest-committed first. Nothing here checks one out. */
 export const terminalGitBranches = (path: string) =>
   invoke<{ current: string | null; all: string[] }>("terminal_git_branches", { path })
-export const terminalStatuses = () => invoke<Record<string, TermStatus>>("terminal_statuses")
+
+/** One entry of a folder; `modified` is seconds since the epoch (0 = unknown). */
+export interface DirEntry { name: string; isDir: boolean; modified: number }
+/** One level of the folder at `path`, unsorted. */
+export const terminalListDir = (path: string) => invoke<DirEntry[]>("terminal_list_dir", { path })
+/** Empty file or folder `name` directly inside `path`; Rust refuses separators and never overwrites. */
+export const terminalCreateEntry = (path: string, name: string, isDir: boolean) =>
+  invoke<void>("terminal_create_entry", { path, name, isDir })
+export const terminalStatuses =() => invoke<Record<string, TermStatus>>("terminal_statuses")
 /** Last non-empty lines of a pane's rendered screen (board previews); `lines` is clamped to 1–40 in Rust. */
 export const terminalScreenTail = (id: string, lines: number) => invoke<string>("terminal_screen_tail", { id, lines })
 /** Save a pasted PNG (base64) as an owner-only file in the app's data dir; resolves to its path. */

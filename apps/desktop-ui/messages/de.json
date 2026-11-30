@@ -3484,6 +3484,15 @@
     "statusRenamed": "Umbenannt",
     "statusUntracked": "Unversioniert",
     "statusConflict": "Konflikt",
-    "openInFinder": "Im Finder anzeigen"
+    "openInFinder": "Im Finder anzeigen",
+    "filesTab": "Dateien",
+    "sortBy": "Sortieren nach",
+    "sortName": "Name",
+    "sortModified": "Geändert",
+    "newFile": "Neue Datei",
+    "newFolder": "Neuer Ordner",
+    "showHidden": "Versteckte Dateien anzeigen",
+    "hideHidden": "Versteckte Dateien ausblenden",
+    "emptyFolder": "Leerer Ordner"
   }
 }

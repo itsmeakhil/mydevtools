@@ -3484,6 +3484,15 @@
     "statusRenamed": "أُعيد تسميته",
     "statusUntracked": "غير متتبَّع",
     "statusConflict": "تعارض",
-    "openInFinder": "إظهار في Finder"
+    "openInFinder": "إظهار في Finder",
+    "filesTab": "الملفات",
+    "sortBy": "ترتيب حسب",
+    "sortName": "الاسم",
+    "sortModified": "تاريخ التعديل",
+    "newFile": "ملف جديد",
+    "newFolder": "مجلد جديد",
+    "showHidden": "إظهار الملفات المخفية",
+    "hideHidden": "إخفاء الملفات المخفية",
+    "emptyFolder": "مجلد فارغ"
   }
 }

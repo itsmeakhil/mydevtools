@@ -3484,6 +3484,15 @@
     "statusRenamed": "Μετονομάστηκε",
     "statusUntracked": "Χωρίς παρακολούθηση",
     "statusConflict": "Διένεξη",
-    "openInFinder": "Εμφάνιση στο Finder"
+    "openInFinder": "Εμφάνιση στο Finder",
+    "filesTab": "Αρχεία",
+    "sortBy": "Ταξινόμηση κατά",
+    "sortName": "Όνομα",
+    "sortModified": "Τροποποίηση",
+    "newFile": "Νέο αρχείο",
+    "newFolder": "Νέος φάκελος",
+    "showHidden": "Εμφάνιση κρυφών αρχείων",
+    "hideHidden": "Απόκρυψη κρυφών αρχείων",
+    "emptyFolder": "Κενός φάκελος"
   }
 }

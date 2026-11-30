@@ -3484,6 +3484,15 @@
     "statusRenamed": "Hernoemd",
     "statusUntracked": "Niet gevolgd",
     "statusConflict": "Conflict",
-    "openInFinder": "Weergeven in Finder"
+    "openInFinder": "Weergeven in Finder",
+    "filesTab": "Bestanden",
+    "sortBy": "Sorteren op",
+    "sortName": "Naam",
+    "sortModified": "Gewijzigd",
+    "newFile": "Nieuw bestand",
+    "newFolder": "Nieuwe map",
+    "showHidden": "Verborgen bestanden tonen",
+    "hideHidden": "Verborgen bestanden verbergen",
+    "emptyFolder": "Lege map"
   }
 }

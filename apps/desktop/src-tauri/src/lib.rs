@@ -288,6 +288,8 @@ pub fn run() {
             terminal::pty::terminal_ports,
             terminal::files::terminal_resolve_paths,
             terminal::files::terminal_open_path,
+            terminal::files::terminal_list_dir,
+            terminal::files::terminal_create_entry,
             terminal::paste::terminal_save_image,
             terminal::project_file::terminal_project_file_read,
             terminal::project_file::terminal_project_file_write,

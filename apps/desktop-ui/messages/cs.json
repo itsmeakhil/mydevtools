@@ -3484,6 +3484,15 @@
     "statusRenamed": "Přejmenováno",
     "statusUntracked": "Nesledováno",
     "statusConflict": "Konflikt",
-    "openInFinder": "Zobrazit ve Finderu"
+    "openInFinder": "Zobrazit ve Finderu",
+    "filesTab": "Soubory",
+    "sortBy": "Řadit podle",
+    "sortName": "Název",
+    "sortModified": "Změněno",
+    "newFile": "Nový soubor",
+    "newFolder": "Nová složka",
+    "showHidden": "Zobrazit skryté soubory",
+    "hideHidden": "Skrýt skryté soubory",
+    "emptyFolder": "Prázdná složka"
   }
 }

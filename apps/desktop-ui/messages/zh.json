@@ -3484,6 +3484,15 @@
     "statusRenamed": "已重命名",
     "statusUntracked": "未跟踪",
     "statusConflict": "冲突",
-    "openInFinder": "在 Finder 中显示"
+    "openInFinder": "在 Finder 中显示",
+    "filesTab": "文件",
+    "sortBy": "排序方式",
+    "sortName": "名称",
+    "sortModified": "修改时间",
+    "newFile": "新建文件",
+    "newFolder": "新建文件夹",
+    "showHidden": "显示隐藏文件",
+    "hideHidden": "隐藏隐藏文件",
+    "emptyFolder": "空文件夹"
   }
 }

@@ -3484,6 +3484,15 @@
     "statusRenamed": "이름 변경됨",
     "statusUntracked": "추적되지 않음",
     "statusConflict": "충돌",
-    "openInFinder": "Finder에서 보기"
+    "openInFinder": "Finder에서 보기",
+    "filesTab": "파일",
+    "sortBy": "정렬 기준",
+    "sortName": "이름",
+    "sortModified": "수정한 날짜",
+    "newFile": "새 파일",
+    "newFolder": "새 폴더",
+    "showHidden": "숨김 파일 표시",
+    "hideHidden": "숨김 파일 숨기기",
+    "emptyFolder": "빈 폴더"
   }
 }

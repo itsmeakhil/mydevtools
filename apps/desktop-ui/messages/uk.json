@@ -3484,6 +3484,15 @@
     "statusRenamed": "Перейменовано",
     "statusUntracked": "Не відслідковується",
     "statusConflict": "Конфлікт",
-    "openInFinder": "Показати у Finder"
+    "openInFinder": "Показати у Finder",
+    "filesTab": "Файли",
+    "sortBy": "Сортувати за",
+    "sortName": "Назва",
+    "sortModified": "Дата зміни",
+    "newFile": "Новий файл",
+    "newFolder": "Нова тека",
+    "showHidden": "Показати приховані файли",
+    "hideHidden": "Сховати приховані файли",
+    "emptyFolder": "Порожня тека"
   }
 }

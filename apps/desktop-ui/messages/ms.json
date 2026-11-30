@@ -3484,6 +3484,15 @@
     "statusRenamed": "Dinamakan semula",
     "statusUntracked": "Tidak dijejak",
     "statusConflict": "Konflik",
-    "openInFinder": "Tunjuk dalam Finder"
+    "openInFinder": "Tunjuk dalam Finder",
+    "filesTab": "Fail",
+    "sortBy": "Isih mengikut",
+    "sortName": "Nama",
+    "sortModified": "Diubah suai",
+    "newFile": "Fail baharu",
+    "newFolder": "Folder baharu",
+    "showHidden": "Tunjukkan fail tersembunyi",
+    "hideHidden": "Sembunyikan fail tersembunyi",
+    "emptyFolder": "Folder kosong"
   }
 }

@@ -96,9 +96,85 @@ pub fn terminal_open_path(
     opener.open_path(r.abs, None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Entries per directory listing; a folder with more is cut off rather than freezing the panel.
+const MAX_ENTRIES: usize = 5000;
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DirEntry {
+    pub name: String,
+    pub is_dir: bool,
+    /// Seconds since the epoch; 0 when the filesystem doesn't say.
+    pub modified: u64,
+}
+
+/// One level of `dir`, unsorted (the panel sorts). A symlink counts as what it points at.
+pub fn list_dir(dir: &Path) -> Result<Vec<DirEntry>, String> {
+    let rd = std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    Ok(rd
+        .flatten()
+        .take(MAX_ENTRIES)
+        .filter_map(|e| {
+            let name = e.file_name().to_str()?.to_string();
+            let meta = std::fs::metadata(e.path()).ok();
+            let modified = meta
+                .as_ref()
+                .and_then(|m| m.modified().ok())
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map_or(0, |d| d.as_secs());
+            Some(DirEntry { name, is_dir: meta.is_some_and(|m| m.is_dir()), modified })
+        })
+        .collect())
+}
+
+/// Creates an empty file or a folder named `name` directly inside `dir`. Never overwrites.
+pub fn create_entry(dir: &Path, name: &str, is_dir: bool) -> Result<(), String> {
+    let name = name.trim();
+    if name.is_empty() || name == "." || name == ".." || name.len() > 255 || name.contains(['/', '\\', '\0']) {
+        return Err("invalid name".into());
+    }
+    let target = dir.join(name);
+    let made = if is_dir {
+        std::fs::create_dir(&target)
+    } else {
+        std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map(|_| ())
+    };
+    made.map_err(|e| format!("{name}: {e}"))
+}
+
+#[tauri::command]
+pub async fn terminal_list_dir(path: String) -> Result<Vec<DirEntry>, String> {
+    tauri::async_runtime::spawn_blocking(move || list_dir(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub fn terminal_create_entry(path: String, name: String, is_dir: bool) -> Result<(), String> {
+    create_entry(Path::new(&path), &name, is_dir)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn list_and_create_entries() {
+        let d = tmp("list");
+        create_entry(&d, "new.txt", false).unwrap();
+        create_entry(&d, "lib", true).unwrap();
+        // Never overwrites, never escapes the folder.
+        assert!(create_entry(&d, "new.txt", false).is_err());
+        assert!(create_entry(&d, "lib", true).is_err());
+        for bad in ["", "  ", ".", "..", "a/b", "../x", "a\\b"] {
+            assert!(create_entry(&d, bad, false).is_err(), "{bad:?}");
+        }
+        let mut names: Vec<(String, bool)> = list_dir(&d).unwrap().into_iter().map(|e| (e.name, e.is_dir)).collect();
+        names.sort();
+        assert_eq!(names, [("lib".into(), true), ("new.txt".into(), false), ("src".into(), true)]);
+        assert!(list_dir(&d.join("nope")).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     fn tmp(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("mdt-files-{name}-{}", std::process::id()));

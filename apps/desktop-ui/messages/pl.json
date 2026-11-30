@@ -3484,6 +3484,15 @@
     "statusRenamed": "Zmieniona nazwa",
     "statusUntracked": "Nieśledzony",
     "statusConflict": "Konflikt",
-    "openInFinder": "Pokaż w Finderze"
+    "openInFinder": "Pokaż w Finderze",
+    "filesTab": "Pliki",
+    "sortBy": "Sortuj według",
+    "sortName": "Nazwa",
+    "sortModified": "Data modyfikacji",
+    "newFile": "Nowy plik",
+    "newFolder": "Nowy folder",
+    "showHidden": "Pokaż ukryte pliki",
+    "hideHidden": "Ukryj ukryte pliki",
+    "emptyFolder": "Pusty folder"
   }
 }

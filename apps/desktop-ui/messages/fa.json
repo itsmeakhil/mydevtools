@@ -3484,6 +3484,15 @@
     "statusRenamed": "تغییر نام‌یافته",
     "statusUntracked": "پیگیری‌نشده",
     "statusConflict": "تناقض",
-    "openInFinder": "نمایش در Finder"
+    "openInFinder": "نمایش در Finder",
+    "filesTab": "پرونده‌ها",
+    "sortBy": "مرتب‌سازی بر اساس",
+    "sortName": "نام",
+    "sortModified": "تاریخ تغییر",
+    "newFile": "پروندهٔ جدید",
+    "newFolder": "پوشهٔ جدید",
+    "showHidden": "نمایش پرونده‌های پنهان",
+    "hideHidden": "پنهان کردن پرونده‌های پنهان",
+    "emptyFolder": "پوشهٔ خالی"
   }
 }

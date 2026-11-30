@@ -3484,6 +3484,15 @@
     "statusRenamed": "Đã đổi tên",
     "statusUntracked": "Chưa theo dõi",
     "statusConflict": "Xung đột",
-    "openInFinder": "Hiện trong Finder"
+    "openInFinder": "Hiện trong Finder",
+    "filesTab": "Tệp",
+    "sortBy": "Sắp xếp theo",
+    "sortName": "Tên",
+    "sortModified": "Ngày sửa",
+    "newFile": "Tệp mới",
+    "newFolder": "Thư mục mới",
+    "showHidden": "Hiện tệp ẩn",
+    "hideHidden": "Ẩn tệp ẩn",
+    "emptyFolder": "Thư mục trống"
   }
 }

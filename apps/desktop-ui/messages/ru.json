@@ -3484,6 +3484,15 @@
     "statusRenamed": "Переименован",
     "statusUntracked": "Не отслеживается",
     "statusConflict": "Конфликт",
-    "openInFinder": "Показать в Finder"
+    "openInFinder": "Показать в Finder",
+    "filesTab": "Файлы",
+    "sortBy": "Сортировать по",
+    "sortName": "Имя",
+    "sortModified": "Дата изменения",
+    "newFile": "Новый файл",
+    "newFolder": "Новая папка",
+    "showHidden": "Показать скрытые файлы",
+    "hideHidden": "Скрыть скрытые файлы",
+    "emptyFolder": "Пустая папка"
   }
 }

@@ -3484,6 +3484,15 @@
     "statusRenamed": "Renommé",
     "statusUntracked": "Non suivi",
     "statusConflict": "Conflit",
-    "openInFinder": "Afficher dans le Finder"
+    "openInFinder": "Afficher dans le Finder",
+    "filesTab": "Fichiers",
+    "sortBy": "Trier par",
+    "sortName": "Nom",
+    "sortModified": "Modification",
+    "newFile": "Nouveau fichier",
+    "newFolder": "Nouveau dossier",
+    "showHidden": "Afficher les fichiers cachés",
+    "hideHidden": "Masquer les fichiers cachés",
+    "emptyFolder": "Dossier vide"
   }
 }

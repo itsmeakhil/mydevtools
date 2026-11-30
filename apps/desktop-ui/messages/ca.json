@@ -3484,6 +3484,15 @@
     "statusRenamed": "Reanomenat",
     "statusUntracked": "Sense seguiment",
     "statusConflict": "Conflicte",
-    "openInFinder": "Mostra al Finder"
+    "openInFinder": "Mostra al Finder",
+    "filesTab": "Fitxers",
+    "sortBy": "Ordena per",
+    "sortName": "Nom",
+    "sortModified": "Modificació",
+    "newFile": "Fitxer nou",
+    "newFolder": "Carpeta nova",
+    "showHidden": "Mostra els fitxers ocults",
+    "hideHidden": "Amaga els fitxers ocults",
+    "emptyFolder": "Carpeta buida"
   }
 }

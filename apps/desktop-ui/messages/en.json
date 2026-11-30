@@ -3484,6 +3484,15 @@
     "statusRenamed": "Renamed",
     "statusUntracked": "Untracked",
     "statusConflict": "Conflict",
-    "openInFinder": "Show in Finder"
+    "openInFinder": "Show in Finder",
+    "filesTab": "Files",
+    "sortBy": "Sort by",
+    "sortName": "Name",
+    "sortModified": "Modified",
+    "newFile": "New file",
+    "newFolder": "New folder",
+    "showHidden": "Show hidden files",
+    "hideHidden": "Hide hidden files",
+    "emptyFolder": "Empty folder"
   }
 }

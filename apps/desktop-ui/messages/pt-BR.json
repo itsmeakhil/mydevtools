@@ -3484,6 +3484,15 @@
     "statusRenamed": "Renomeado",
     "statusUntracked": "Não rastreado",
     "statusConflict": "Conflito",
-    "openInFinder": "Mostrar no Finder"
+    "openInFinder": "Mostrar no Finder",
+    "filesTab": "Arquivos",
+    "sortBy": "Ordenar por",
+    "sortName": "Nome",
+    "sortModified": "Modificação",
+    "newFile": "Novo arquivo",
+    "newFolder": "Nova pasta",
+    "showHidden": "Mostrar arquivos ocultos",
+    "hideHidden": "Ocultar arquivos ocultos",
+    "emptyFolder": "Pasta vazia"
   }
 }

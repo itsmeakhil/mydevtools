@@ -3484,6 +3484,15 @@
     "statusRenamed": "名前変更",
     "statusUntracked": "未追跡",
     "statusConflict": "競合",
-    "openInFinder": "Finder で表示"
+    "openInFinder": "Finder で表示",
+    "filesTab": "ファイル",
+    "sortBy": "並べ替え",
+    "sortName": "名前",
+    "sortModified": "更新日時",
+    "newFile": "新規ファイル",
+    "newFolder": "新規フォルダー",
+    "showHidden": "隠しファイルを表示",
+    "hideHidden": "隠しファイルを非表示",
+    "emptyFolder": "空のフォルダー"
   }
 }

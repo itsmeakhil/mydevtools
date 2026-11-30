@@ -3484,6 +3484,15 @@
     "statusRenamed": "Omdöpt",
     "statusUntracked": "Ospårad",
     "statusConflict": "Konflikt",
-    "openInFinder": "Visa i Finder"
+    "openInFinder": "Visa i Finder",
+    "filesTab": "Filer",
+    "sortBy": "Sortera efter",
+    "sortName": "Namn",
+    "sortModified": "Ändrad",
+    "newFile": "Ny fil",
+    "newFolder": "Ny mapp",
+    "showHidden": "Visa dolda filer",
+    "hideHidden": "Dölj dolda filer",
+    "emptyFolder": "Tom mapp"
   }
 }

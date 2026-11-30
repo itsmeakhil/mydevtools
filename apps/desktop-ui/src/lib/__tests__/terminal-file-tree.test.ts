@@ -1,0 +1,29 @@
+import { createTarget, sortEntries } from "@/lib/terminal/file-tree"
+
+const e = (name: string, isDir = false, modified = 0) => ({ name, isDir, modified })
+
+describe("sortEntries", () => {
+  const list = [e("b.ts", false, 5), e(".git", true, 1), e("apps", true, 2), e("A.md", false, 9), e("file10", false, 1), e("file2", false, 1)]
+
+  it("puts folders first, then names, case-insensitive and numeric-aware", () => {
+    expect(sortEntries(list, "name", true).map((x) => x.name)).toEqual([".git", "apps", "A.md", "b.ts", "file2", "file10"])
+  })
+
+  it("sorts newest first within folders and files", () => {
+    expect(sortEntries(list, "modified", true).map((x) => x.name)).toEqual(["apps", ".git", "A.md", "b.ts", "file2", "file10"])
+  })
+
+  it("drops dotfiles when hidden files are off, without mutating the input", () => {
+    const before = list.map((x) => x.name)
+    expect(sortEntries(list, "name", false).map((x) => x.name)).not.toContain(".git")
+    expect(list.map((x) => x.name)).toEqual(before)
+  })
+})
+
+describe("createTarget", () => {
+  it("uses the selected folder, a selected file's folder, or the root", () => {
+    expect(createTarget("/r", null)).toBe("/r")
+    expect(createTarget("/r", { path: "/r/src", isDir: true })).toBe("/r/src")
+    expect(createTarget("/r", { path: "/r/src/a.ts", isDir: false })).toBe("/r/src")
+  })
+})

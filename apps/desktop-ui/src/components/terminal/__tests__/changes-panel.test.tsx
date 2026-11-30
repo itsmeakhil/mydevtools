@@ -29,6 +29,8 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
   terminalGitChanges: () => new Promise(() => {}),
   terminalGitCommits: () => new Promise(() => {}),
   terminalGitBranches: () => new Promise(() => {}),
+  terminalListDir: () => new Promise(() => {}),
+  terminalCreateEntry: jest.fn(),
   terminalOpenPath: jest.fn(),
   terminalWrite: jest.fn(),
 }))
@@ -44,11 +46,15 @@ const render = () =>
   renderToStaticMarkup(<ChangesPanel project={project} visible onClose={() => {}} />)
 
 describe("ChangesPanel", () => {
-  it("mounts with both tabs and the empty state before any git read resolves", () => {
+  it("mounts on the Files tab with all three tabs and the file toolbar", () => {
     const html = render()
+    expect(html).toContain("Workspaces.filesTab")
     expect(html).toContain("Workspaces.changesTab")
     expect(html).toContain("Workspaces.commitsTab")
-    expect(html).toContain("Workspaces.noChanges")
+    expect(html).toContain('aria-label="Workspaces.newFile"')
+    expect(html).toContain('aria-label="Workspaces.newFolder"')
+    expect(html).toContain('aria-label="Workspaces.hideHidden"')
+    expect(html).toContain('aria-label="Workspaces.sortBy"')
   })
 
   it("labels the panel and its controls", () => {
@@ -56,10 +62,5 @@ describe("ChangesPanel", () => {
     expect(html).toContain('aria-label="Workspaces.changesPanel"')
     expect(html).toContain('aria-label="Workspaces.refresh"')
     expect(html).toContain('aria-label="Workspaces.hideChanges"')
-    expect(html).toContain('aria-label="Workspaces.expandAll"')
-  })
-
-  it("falls back to the project name until git reports a branch", () => {
-    expect(render()).toContain("repo")
   })
 })

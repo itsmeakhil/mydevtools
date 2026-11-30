@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
-  IconChevronRight, IconFold, IconFoldDown, IconGitBranch, IconGitCommit, IconRefresh, IconX,
+  IconChevronRight, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch, IconGitCommit, IconRefresh, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -19,9 +19,15 @@ import {
   type GitChanges, type GitCommit,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
+import { FilesPanel } from "./files-panel"
 
 const POLL_MS = 5000
 const COMMIT_COUNT = 50
+const TABS = [
+  { key: "files", label: "filesTab", Icon: IconFiles },
+  { key: "changes", label: "changesTab", Icon: IconFileDiff },
+  { key: "commits", label: "commitsTab", Icon: IconGitCommit },
+] as const
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 /** `+12` / `−3`, hidden when zero so a rename or a binary file stays quiet. */
@@ -207,7 +213,7 @@ export function ChangesPanel({ project, visible, onClose }: {
   const locale = useLocale()
   const editor = useTerminalStore((s) => s.prefs.editor)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
-  const [tab, setTab] = React.useState<"changes" | "commits">("changes")
+  const [tab, setTab] = React.useState<"files" | "changes" | "commits">("files")
   const now = useNow(tab === "commits")
   // Folders start open — a changed-file list the user has to unfold is a list
   // they can't read — so only the ones they collapsed are tracked.
@@ -237,14 +243,20 @@ export function ChangesPanel({ project, visible, onClose }: {
     return focusedId && ids.includes(focusedId) ? focusedId : ids[0] ?? null
   }, [project, focusedId])
 
-  const openFile = React.useMemo(
+  const openAbs = React.useMemo(
     () => (paneId
-      ? (rel: string) => {
-        terminalOpenPath(paneId, `${project.path}/${rel}`, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))
+      ? (abs: string) => {
+        terminalOpenPath(paneId, abs, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))
       }
       : null),
-    [paneId, project.path, editor],
+    [paneId, editor],
   )
+  const openFile = React.useMemo(
+    () => (openAbs ? (rel: string) => openAbs(`${project.path}/${rel}`) : null),
+    [openAbs, project.path],
+  )
+  // The file tree follows the tab: a worktree task browses its own checkout.
+  const filesRoot = (project.tabs.find((x) => x.id === project.activeTabId) ?? project.tabs[0])?.worktree?.path ?? project.path
 
   /** Types `git switch <branch>` into the focused pane, without running it. */
   const typeSwitch = (branch: string) => {
@@ -257,6 +269,35 @@ export function ChangesPanel({ project, visible, onClose }: {
   return (
     <aside className="flex h-full min-h-0 flex-col border-l border-border" aria-label={t("changesPanel")}>
       <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
+        <div role="tablist" aria-label={t("changesPanel")} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+          {TABS.map(({ key, label, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              onClick={() => setTab(key)}
+              className={cn(
+                "flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] transition-colors",
+                tab === key ? "bg-primary/[0.12] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+              )}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              {t(label)}
+              {key === "changes" && count > 0 && <span className="tabular-nums text-muted-foreground">{count}</span>}
+            </button>
+          ))}
+        </div>
+        <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" onClick={onClose} aria-label={t("hideChanges")} title={t("hideChanges")}>
+          <IconX className="h-4 w-4" />
+        </Button>
+      </div>
+
+      {tab === "files" ? (
+        <FilesPanel key={filesRoot} root={filesRoot} visible={visible} onOpen={openAbs} />
+      ) : (
+        <>
+      <div className="flex h-9 shrink-0 items-center gap-1 border-b border-border px-2">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="h-7 min-w-0 gap-1.5 px-1.5" disabled={!branches.length}>
@@ -298,30 +339,9 @@ export function ChangesPanel({ project, visible, onClose }: {
           >
             <IconRefresh className={cn("h-4 w-4", spinning && "animate-spin")} />
           </Button>
-          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onClose} aria-label={t("hideChanges")} title={t("hideChanges")}>
-            <IconX className="h-4 w-4" />
-          </Button>
         </span>
       </div>
 
-      <div role="tablist" aria-label={t("changesPanel")} className="flex h-8 shrink-0 items-center gap-1 border-b border-border px-2">
-        {(["changes", "commits"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={tab === key}
-            onClick={() => setTab(key)}
-            className={cn(
-              "flex h-6 items-center gap-1.5 rounded-md px-2 text-[12px] transition-colors",
-              tab === key ? "bg-primary/[0.12] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
-            )}
-          >
-            {t(key === "changes" ? "changesTab" : "commitsTab")}
-            {key === "changes" && count > 0 && <span className="tabular-nums text-muted-foreground">{count}</span>}
-          </button>
-        ))}
-      </div>
 
       {error ? (
         <p className="p-4 text-[13px] text-muted-foreground">{t("notARepo")}</p>
@@ -364,6 +384,8 @@ export function ChangesPanel({ project, visible, onClose }: {
             ))
           )}
         </ul>
+      )}
+        </>
       )}
     </aside>
   )
