@@ -13,7 +13,7 @@
     "dataExplorer": "Data Explorer",
     "snippetManager": "Fragmentos de código",
     "secureFiles": "Archivos",
-    "terminal": "Terminal"
+    "workspaces": "Espacios de trabajo"
   },
   "Help": {
     "title": "Ayuda y documentación",
@@ -359,8 +359,8 @@
         "title": "Archivos",
         "description": "Cifra archivos y carpetas en objetos .mydt enmascarados; explóralos y previsualízalos tras desbloquear."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Espacios de trabajo",
         "description": "Terminales por proyecto con pestañas, paneles divididos y una lista «Te necesitan» para Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Sustituye el cristal por superficies sólidas.",
     "goToDashboard": "Ir al panel"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Espacios de trabajo",
     "desktopOnly": "El terminal está disponible en la aplicación de escritorio.",
     "needsYou": "Te necesitan · {count}",
     "projects": "Proyectos",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Abrir en el cliente de API",
     "portCopyUrl": "Copiar URL",
     "portUrlCopied": "URL copiada",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Cambios del repositorio",
+    "changesTab": "Cambios",
+    "commitsTab": "Commits",
+    "hideChanges": "Ocultar cambios",
+    "noChanges": "Sin cambios en este repositorio.",
+    "noCommits": "Aún no hay commits.",
+    "notARepo": "Esta carpeta de proyecto no es un repositorio git.",
+    "refresh": "Actualizar",
+    "expandAll": "Expandir todas las carpetas",
+    "collapseAll": "Contraer todas las carpetas",
+    "staged": "Preparado",
+    "moreFiles": "y {count} más",
+    "switchBranchHint": "Escribe git switch en el terminal activo",
+    "linesAdded": "Añadidas",
+    "linesDeleted": "Eliminadas",
+    "statusModified": "Modificado",
+    "statusAdded": "Añadido",
+    "statusDeleted": "Eliminado",
+    "statusRenamed": "Renombrado",
+    "statusUntracked": "Sin seguimiento",
+    "statusConflict": "Conflicto",
+    "openInFinder": "Mostrar en Finder"
   }
 }

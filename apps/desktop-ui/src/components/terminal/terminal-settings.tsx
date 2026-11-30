@@ -33,7 +33,7 @@ function Toggle({ id, label, hint, k }: { id: string; label: string; hint?: stri
 
 /** Appearance and notification settings shared by every pane. */
 export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const locale = useLocale()
   const prefs = useTerminalStore((s) => s.prefs)
   const fontSize = useTerminalStore((s) => s.fontSize)

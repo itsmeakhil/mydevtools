@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Fragmenty kodu",
     "secureFiles": "Pliki",
-    "terminal": "Terminal"
+    "workspaces": "Obszary robocze"
   },
   "Help": {
     "title": "Pomoc i dokumentacja",
@@ -359,8 +359,8 @@
         "title": "Pliki",
         "description": "Szyfruj pliki i foldery do zamaskowanych obiektów .mydt; przeglądaj je po odblokowaniu."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Obszary robocze",
         "description": "Terminale według projektów z kartami, dzielonymi panelami i listą „Czeka na Ciebie” dla Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Zastępuje szkło jednolitymi powierzchniami.",
     "goToDashboard": "Przejdź do pulpitu"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Obszary robocze",
     "desktopOnly": "Terminal jest dostępny w aplikacji komputerowej.",
     "needsYou": "Czeka na Ciebie · {count}",
     "projects": "Projekty",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Otwórz w kliencie API",
     "portCopyUrl": "Kopiuj URL",
     "portUrlCopied": "Skopiowano URL",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Zmiany w repozytorium",
+    "changesTab": "Zmiany",
+    "commitsTab": "Commity",
+    "hideChanges": "Ukryj zmiany",
+    "noChanges": "Brak zmian w tym repozytorium.",
+    "noCommits": "Brak commitów.",
+    "notARepo": "Ten folder projektu nie jest repozytorium git.",
+    "refresh": "Odśwież",
+    "expandAll": "Rozwiń wszystkie foldery",
+    "collapseAll": "Zwiń wszystkie foldery",
+    "staged": "W przechowalni",
+    "moreFiles": "i {count} więcej",
+    "switchBranchHint": "Wpisuje git switch w aktywnym terminalu",
+    "linesAdded": "Dodane",
+    "linesDeleted": "Usunięte",
+    "statusModified": "Zmieniony",
+    "statusAdded": "Dodany",
+    "statusDeleted": "Usunięty",
+    "statusRenamed": "Zmieniona nazwa",
+    "statusUntracked": "Nieśledzony",
+    "statusConflict": "Konflikt",
+    "openInFinder": "Pokaż w Finderze"
   }
 }

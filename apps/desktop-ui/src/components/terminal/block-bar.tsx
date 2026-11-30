@@ -22,7 +22,7 @@ export interface BlockBarProps {
 
 /** Hover toolbar for one command block: how it ended, and what you can do with it. */
 export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBlocked, onCopyCommand, onCopyOutput, onRerun }: BlockBarProps) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const locale = useLocale()
   const failed = exit !== undefined && exit !== 0
   const btn = "rounded p-1 text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground disabled:pointer-events-none disabled:opacity-40"

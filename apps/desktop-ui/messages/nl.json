@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Codefragmenten",
     "secureFiles": "Bestanden",
-    "terminal": "Terminal"
+    "workspaces": "Werkruimten"
   },
   "Help": {
     "title": "Help en documentatie",
@@ -359,8 +359,8 @@
         "title": "Bestanden",
         "description": "Versleutel bestanden en mappen tot gemaskeerde .mydt-objecten; blader en bekijk ze na ontgrendeling."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Werkruimten",
         "description": "Terminals per project met tabbladen, gesplitste vensters en een «Heeft jou nodig»-lijst voor Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Vervangt glas door ondoorzichtige vlakken.",
     "goToDashboard": "Naar dashboard"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Werkruimten",
     "desktopOnly": "De terminal is beschikbaar in de desktop-app.",
     "needsYou": "Heeft jou nodig · {count}",
     "projects": "Projecten",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Openen in API-client",
     "portCopyUrl": "URL kopiëren",
     "portUrlCopied": "URL gekopieerd",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Repo-wijzigingen",
+    "changesTab": "Wijzigingen",
+    "commitsTab": "Commits",
+    "hideChanges": "Wijzigingen verbergen",
+    "noChanges": "Geen wijzigingen in deze repo.",
+    "noCommits": "Nog geen commits.",
+    "notARepo": "Deze projectmap is geen git-repository.",
+    "refresh": "Vernieuwen",
+    "expandAll": "Alle mappen uitklappen",
+    "collapseAll": "Alle mappen inklappen",
+    "staged": "Gestaged",
+    "moreFiles": "en nog {count}",
+    "switchBranchHint": "Typt git switch in de actieve terminal",
+    "linesAdded": "Toegevoegd",
+    "linesDeleted": "Verwijderd",
+    "statusModified": "Gewijzigd",
+    "statusAdded": "Toegevoegd",
+    "statusDeleted": "Verwijderd",
+    "statusRenamed": "Hernoemd",
+    "statusUntracked": "Niet gevolgd",
+    "statusConflict": "Conflict",
+    "openInFinder": "Weergeven in Finder"
   }
 }

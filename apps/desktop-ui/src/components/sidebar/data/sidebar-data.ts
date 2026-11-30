@@ -32,10 +32,10 @@ export const sidebarData: SidebarData = {
       icon: IconTerminal2,
       items: [
         {
-          title: 'Terminal',
-          url: '/app/terminal',
+          title: 'Workspaces',
+          url: '/app/workspaces',
           icon: IconTerminal2,
-          description: 'Terminals by project with tabs, split panes and a Needs you inbox for Claude Code.',
+          description: 'A workspace per project: tabs, split panes, git changes and a Needs you inbox for Claude Code.',
         },
       ],
     },

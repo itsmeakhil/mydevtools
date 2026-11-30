@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Snippet di codice",
     "secureFiles": "File",
-    "terminal": "Terminale"
+    "workspaces": "Aree di lavoro"
   },
   "Help": {
     "title": "Guida e documentazione",
@@ -359,8 +359,8 @@
         "title": "File",
         "description": "Cifra file e cartelle in oggetti .mydt mascherati; sfogliali e visualizzali dopo lo sblocco."
       },
-      "terminal": {
-        "title": "Terminale",
+      "workspaces": {
+        "title": "Aree di lavoro",
         "description": "Terminali per progetto con schede, pannelli divisi e un elenco «Ti aspettano» per Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Sostituisce il vetro con superfici opache.",
     "goToDashboard": "Vai alla dashboard"
   },
-  "Terminal": {
-    "title": "Terminale",
+  "Workspaces": {
+    "title": "Aree di lavoro",
     "desktopOnly": "Il terminale è disponibile nell'app desktop.",
     "needsYou": "Ti aspettano · {count}",
     "projects": "Progetti",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Apri nel client API",
     "portCopyUrl": "Copia URL",
     "portUrlCopied": "URL copiato",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Modifiche del repository",
+    "changesTab": "Modifiche",
+    "commitsTab": "Commit",
+    "hideChanges": "Nascondi le modifiche",
+    "noChanges": "Nessuna modifica in questo repository.",
+    "noCommits": "Ancora nessun commit.",
+    "notARepo": "Questa cartella di progetto non è un repository git.",
+    "refresh": "Aggiorna",
+    "expandAll": "Espandi tutte le cartelle",
+    "collapseAll": "Comprimi tutte le cartelle",
+    "staged": "In stage",
+    "moreFiles": "e altri {count}",
+    "switchBranchHint": "Scrive git switch nel terminale attivo",
+    "linesAdded": "Aggiunte",
+    "linesDeleted": "Eliminate",
+    "statusModified": "Modificato",
+    "statusAdded": "Aggiunto",
+    "statusDeleted": "Eliminato",
+    "statusRenamed": "Rinominato",
+    "statusUntracked": "Non tracciato",
+    "statusConflict": "Conflitto",
+    "openInFinder": "Mostra nel Finder"
   }
 }

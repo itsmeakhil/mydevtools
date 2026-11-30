@@ -4,12 +4,14 @@ import * as React from "react"
 import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
-  IconArrowsMaximize, IconBell, IconFolderPlus, IconGitBranch, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus,
+  IconArrowsMaximize, IconBell, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus,
   IconKeyboard, IconLayoutKanban, IconSettings, IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+import { useIsMobile } from "@/components/hooks/use-mobile"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject } from "@/store/terminal-store"
@@ -18,7 +20,7 @@ import { needsAttention, needsYou } from "@/lib/terminal/status"
 import {
   isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor, tildify, type PaneRect,
 } from "@/lib/terminal/util"
-import { onClosePane, terminalGitInfo, terminalSetViewing, terminalWorktreeRemove, type Worktree } from "@/lib/desktop/terminal-bridge"
+import { onClosePane, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove, type Worktree } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
@@ -26,11 +28,12 @@ import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
 import { AgentBoard } from "./agent-board"
+import { ChangesPanel } from "./changes-panel"
 import { SplitView } from "./split-view"
 import { StatusDot, TerminalSidebar, useTabReorder, type GitInfo } from "./terminal-sidebar"
 import { anyBusy, CloseGuardContext, useCloseGuard, type CloseGuard } from "./close-guard"
 
-const TOOL_PATH = "/app/terminal"
+const TOOL_PATH = "/app/workspaces"
 const GIT_POLL_MS = 5000
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
@@ -107,8 +110,10 @@ function useGitInfo(visible: boolean, activeProjectId: string | null) {
 function TabBar({ project, isRepo, onWorktreeClosed }: {
   project: TerminalProject; isRepo: boolean; onWorktreeClosed: (wt: Worktree) => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const boardOpen = useTerminalStore((s) => s.boardOpen)
+  const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
+  const editor = useTerminalStore((s) => s.prefs.editor)
   const statuses = useTerminalStore((s) => s.statuses)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const [editing, setEditing] = React.useState<string | null>(null)
@@ -124,6 +129,12 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
   const focusedInProject = !!focusedId && !!activeTab && leafIds(activeTab.layout).includes(focusedId)
+  // Finder opens the folder this tab's panes run in — a worktree task's checkout
+  // rather than the project folder when the tab has one. It goes through a pane
+  // because that is the command that owns the system opener; any pane of the tab
+  // will do, since the path is absolute.
+  const tabFolder = activeTab?.worktree?.path ?? project.path
+  const anyPane = activeTab ? leafIds(activeTab.layout)[0] : undefined
 
   return (
     <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
@@ -230,6 +241,19 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
           <IconPlus className="h-4 w-4" />
         </Button>
         <LaunchMenu project={project} isRepo={isRepo} />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 shrink-0"
+          disabled={!anyPane}
+          onClick={() =>
+            anyPane
+            && terminalOpenPath(anyPane, tabFolder, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))}
+          aria-label={t("openInFinder")}
+          title={t("openInFinder")}
+        >
+          <IconFolderOpen className="h-4 w-4" />
+        </Button>
       </div>
       <div className="h-5 w-px bg-border" />
       <Button
@@ -265,6 +289,17 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
       >
         <IconLayoutKanban className="h-4 w-4" />
       </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className={cn("h-7 w-7", changesOpen && "bg-primary/[0.12] text-foreground")}
+        onClick={() => S().setPrefs({ changesPanel: !changesOpen })}
+        aria-pressed={changesOpen}
+        aria-label={t("changesPanel")}
+        title={`${t("changesPanel")} (⌘⇧G)`}
+      >
+        <IconGitCompare className="h-4 w-4" />
+      </Button>
     </div>
   )
 }
@@ -295,7 +330,7 @@ function Empty({ message, action, onAction, secondary, icon: Icon }: {
 }
 
 export function TerminalLayout() {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const { confirm, dialog } = useConfirm()
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
@@ -306,6 +341,11 @@ export function TerminalLayout() {
   const home = useHomeDir()
   const cwds = useTerminalStore((s) => s.cwds)
   const boardOpen = useTerminalStore((s) => s.boardOpen)
+  const changesPref = useTerminalStore((s) => s.prefs.changesPanel)
+  const isMobile = useIsMobile()
+  // The panel is a third column: on a phone there is no room for one, and the
+  // panes come first.
+  const changesOpen = changesPref && !isMobile
   const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
 
@@ -405,6 +445,9 @@ export function TerminalLayout() {
         case "board":
           st.toggleBoard()
           break
+        case "changes":
+          st.setPrefs({ changesPanel: !st.prefs.changesPanel })
+          break
         case "shortcuts":
           setShortcutsOpen(true)
           break
@@ -495,6 +538,8 @@ export function TerminalLayout() {
         { id: "terminal-settings", title: t("settings"), Icon: IconSettings, run: () => setSettingsOpen(true) },
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
         { id: "terminal-board", title: t("board"), hint: "⌘B", Icon: IconLayoutKanban, run: () => S().toggleBoard() },
+        { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconGitCompare,
+          run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
       ],
     }
   }, [toolActive, t, addProject])
@@ -535,7 +580,7 @@ export function TerminalLayout() {
   return (
     <CloseGuardContext.Provider value={guardClose}>
     <ToolSidebarLayout
-      toolId="terminal"
+      toolId="workspaces"
       icon={IconTerminal2}
       title={t("title")}
       primaryAction={{ icon: IconFolderPlus, label: t("addProject"), onClick: addProject }}
@@ -547,7 +592,8 @@ export function TerminalLayout() {
         ) : (
           <>
             {project.tabs.length > 0 && <TabBar project={project} isRepo={!!info?.branch} onWorktreeClosed={offerRemoveWorktree} />}
-            <div className="relative min-h-0 flex-1">
+            <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
+            <ResizablePanel id="panes" order={1} minSize={35} className="relative min-w-0">
               {/* Over the panes, which stay mounted underneath. */}
               {boardOpen && (
                 <div className="absolute inset-0 z-30">
@@ -580,7 +626,20 @@ export function TerminalLayout() {
                     )
                   }),
               )}
-            </div>
+            </ResizablePanel>
+            {changesOpen && (
+              <>
+                <ResizableHandle />
+                <ResizablePanel id="changes" order={2} defaultSize={26} minSize={16} maxSize={50} className="min-w-0">
+                  <ChangesPanel
+                    project={project}
+                    visible={toolActive && windowFocused}
+                    onClose={() => S().setPrefs({ changesPanel: false })}
+                  />
+                </ResizablePanel>
+              </>
+            )}
+            </ResizablePanelGroup>
             <div className="flex h-7 shrink-0 items-center gap-3 border-t border-border px-3 text-[12px] text-muted-foreground">
               {info?.branch && (
                 <span className="flex min-w-0 shrink-0 items-center gap-1">

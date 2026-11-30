@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kodestykker",
     "secureFiles": "Filer",
-    "terminal": "Terminal"
+    "workspaces": "Arbejdsområder"
   },
   "Help": {
     "title": "Hjælp og dokumentation",
@@ -359,8 +359,8 @@
         "title": "Filer",
         "description": "Krypter filer og mapper til maskerede .mydt-objekter; gennemse og forhåndsvis dem efter oplåsning."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Arbejdsområder",
         "description": "Terminaler pr. projekt med faner, delte ruder og en «Har brug for dig»-liste til Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Erstat glas med faste flader.",
     "goToDashboard": "Gå til oversigten"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Arbejdsområder",
     "desktopOnly": "Terminalen er tilgængelig i desktop-appen.",
     "needsYou": "Har brug for dig · {count}",
     "projects": "Projekter",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Åbn i API-klient",
     "portCopyUrl": "Kopiér URL",
     "portUrlCopied": "URL kopieret",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Ændringer i repoet",
+    "changesTab": "Ændringer",
+    "commitsTab": "Commits",
+    "hideChanges": "Skjul ændringer",
+    "noChanges": "Ingen ændringer i dette repo.",
+    "noCommits": "Ingen commits endnu.",
+    "notARepo": "Denne projektmappe er ikke et git-repo.",
+    "refresh": "Opdater",
+    "expandAll": "Udvid alle mapper",
+    "collapseAll": "Fold alle mapper sammen",
+    "staged": "Klargjort",
+    "moreFiles": "og {count} mere",
+    "switchBranchHint": "Skriver git switch i den aktive terminal",
+    "linesAdded": "Tilføjet",
+    "linesDeleted": "Slettet",
+    "statusModified": "Ændret",
+    "statusAdded": "Tilføjet",
+    "statusDeleted": "Slettet",
+    "statusRenamed": "Omdøbt",
+    "statusUntracked": "Usporet",
+    "statusConflict": "Konflikt",
+    "openInFinder": "Vis i Finder"
   }
 }

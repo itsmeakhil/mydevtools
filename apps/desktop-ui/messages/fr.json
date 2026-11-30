@@ -13,7 +13,7 @@
     "dataExplorer": "Data Explorer",
     "snippetManager": "Extraits de code",
     "secureFiles": "Fichiers",
-    "terminal": "Terminal"
+    "workspaces": "Espaces de travail"
   },
   "Help": {
     "title": "Aide & documentation",
@@ -359,8 +359,8 @@
         "title": "Fichiers",
         "description": "Chiffrez fichiers et dossiers en objets .mydt masqués ; parcourez-les et prévisualisez-les après déverrouillage."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Espaces de travail",
         "description": "Des terminaux par projet avec onglets, volets scindés et une liste « On a besoin de vous » pour Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Remplace le verre par des surfaces opaques.",
     "goToDashboard": "Aller au tableau de bord"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Espaces de travail",
     "desktopOnly": "Le terminal est disponible dans l'application de bureau.",
     "needsYou": "On a besoin de vous · {count}",
     "projects": "Projets",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Ouvrir dans le client API",
     "portCopyUrl": "Copier l'URL",
     "portUrlCopied": "URL copiée",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Modifications du dépôt",
+    "changesTab": "Modifications",
+    "commitsTab": "Commits",
+    "hideChanges": "Masquer les modifications",
+    "noChanges": "Aucune modification dans ce dépôt.",
+    "noCommits": "Aucun commit pour l'instant.",
+    "notARepo": "Ce dossier de projet n'est pas un dépôt git.",
+    "refresh": "Actualiser",
+    "expandAll": "Déplier tous les dossiers",
+    "collapseAll": "Replier tous les dossiers",
+    "staged": "Indexé",
+    "moreFiles": "et {count} de plus",
+    "switchBranchHint": "Écrit git switch dans le terminal actif",
+    "linesAdded": "Ajoutées",
+    "linesDeleted": "Supprimées",
+    "statusModified": "Modifié",
+    "statusAdded": "Ajouté",
+    "statusDeleted": "Supprimé",
+    "statusRenamed": "Renommé",
+    "statusUntracked": "Non suivi",
+    "statusConflict": "Conflit",
+    "openInFinder": "Afficher dans le Finder"
   }
 }

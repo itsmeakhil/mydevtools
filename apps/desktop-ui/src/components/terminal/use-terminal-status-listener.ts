@@ -24,7 +24,7 @@ import { useTabStore } from "@/store/tab-store"
 import { setTerminalSay, useTerminalStore } from "@/store/terminal-store"
 
 const S = () => useTerminalStore.getState()
-const TERMINAL_PATH = "/app/terminal"
+const TERMINAL_PATH = "/app/workspaces"
 const QUIT_FLUSH_MAX_MS = 1500
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
@@ -102,7 +102,7 @@ export async function finishQuit(ok: boolean, saveFailedMsg = "") {
 
 /** Mount once in the app shell. Returns the quit-confirm dialog to render. */
 export function useTerminalStatusListener() {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const router = useRouter()
   const { confirm, dialog } = useConfirm()
 

@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "コードスニペット",
     "secureFiles": "ファイル",
-    "terminal": "ターミナル"
+    "workspaces": "ワークスペース"
   },
   "Help": {
     "title": "ヘルプとドキュメント",
@@ -359,8 +359,8 @@
         "title": "ファイル",
         "description": "ファイルやフォルダーを名前が伏せられた .mydt オブジェクトに暗号化。ロック解除後に閲覧・プレビューできます。"
       },
-      "terminal": {
-        "title": "ターミナル",
+      "workspaces": {
+        "title": "ワークスペース",
         "description": "プロジェクトごとのターミナル。タブ、分割ペイン、Claude Code 用の「対応が必要」リストを備えています。"
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "ガラスを不透明な面に置き換えます。",
     "goToDashboard": "ダッシュボードへ"
   },
-  "Terminal": {
-    "title": "ターミナル",
+  "Workspaces": {
+    "title": "ワークスペース",
     "desktopOnly": "ターミナルはデスクトップアプリで利用できます。",
     "needsYou": "対応が必要 · {count}",
     "projects": "プロジェクト",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "API クライアントで開く",
     "portCopyUrl": "URL をコピー",
     "portUrlCopied": "URL をコピーしました",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "リポジトリの変更",
+    "changesTab": "変更",
+    "commitsTab": "コミット",
+    "hideChanges": "変更を隠す",
+    "noChanges": "このリポジトリに変更はありません。",
+    "noCommits": "コミットはまだありません。",
+    "notARepo": "このプロジェクトフォルダーは git リポジトリではありません。",
+    "refresh": "再読み込み",
+    "expandAll": "すべてのフォルダーを展開",
+    "collapseAll": "すべてのフォルダーを折りたたむ",
+    "staged": "ステージ済み",
+    "moreFiles": "ほか {count} 件",
+    "switchBranchHint": "アクティブなターミナルに git switch を入力します",
+    "linesAdded": "追加",
+    "linesDeleted": "削除",
+    "statusModified": "変更",
+    "statusAdded": "追加",
+    "statusDeleted": "削除",
+    "statusRenamed": "名前変更",
+    "statusUntracked": "未追跡",
+    "statusConflict": "競合",
+    "openInFinder": "Finder で表示"
   }
 }

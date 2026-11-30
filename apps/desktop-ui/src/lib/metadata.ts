@@ -20,11 +20,11 @@ export interface ToolMetadataEntry {
 
 // Tool metadata definitions
 export const toolsMetadata: Record<string, ToolMetadataEntry> = {
-    'terminal': {
-        title: 'Terminal',
-        description: 'A terminal organized by project, with tabs, split panes, git branch at a glance and a "Needs you" inbox for Claude Code sessions waiting on input.',
-        keywords: ['terminal', 'terminal emulator', 'split panes', 'claude code', 'developer terminal', 'project terminal'],
-        aiSummary: 'Desktop terminal grouped by project folder: tabs and split panes per project, git branch and changed-file count, and a "Needs you" list that surfaces Claude Code sessions waiting for input. Runs locally on your device.',
+    'workspaces': {
+        title: 'Workspaces',
+        description: 'One workspace per project: shell tabs and split panes, the changed files and commits of the repo beside them, and a "Needs you" inbox for Claude Code sessions waiting on input.',
+        keywords: ['workspace', 'terminal', 'split panes', 'git changes', 'claude code', 'coding agent', 'project workspace'],
+        aiSummary: 'Desktop workspaces grouped by project folder: shell tabs and split panes per project, a side panel with the repo\'s branch, changed files and recent commits, and a "Needs you" list that surfaces Claude Code sessions waiting for input. Runs locally on your device.',
     },
     'to-do': {
         title: 'Task Manager',

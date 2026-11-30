@@ -17,7 +17,7 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 /** Local servers this pane started (listening now): open in the browser or the API client. */
 export function PortChips({ id }: { id: string }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const router = useRouter()
   const ports = useTerminalStore((s) => s.ports[id])
   if (!ports?.length) return null

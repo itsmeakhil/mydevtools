@@ -26,7 +26,7 @@ import { TrustDialog } from "./trust-dialog"
 
 const S = () => useTerminalStore.getState()
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
-type T = ReturnType<typeof useTranslations<"Terminal">>
+type T = ReturnType<typeof useTranslations<"Workspaces">>
 
 /** The pane's mask for `env` (see `maskEntries`); warns, by name only, about values it can't mask. */
 function maskOrWarn(env: Record<string, string>, all: boolean, t: T) {
@@ -70,7 +70,7 @@ const PRESETS = [
 
 /** "New tab with…": a coding agent, one of the project's saved commands, or a split layout. */
 export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRepo: boolean }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [editing, setEditing] = React.useState(false)
   const [worktree, setWorktree] = React.useState(false)
   const [envOpen, setEnvOpen] = React.useState(false)
@@ -188,7 +188,7 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
 }
 
 function CommandsDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [name, setName] = React.useState("")
   const [command, setCommand] = React.useState("")
   const files = useTerminalStore((s) => s.projectFiles)
@@ -281,7 +281,7 @@ function CommandsDialog({ project, open, onOpenChange }: { project: TerminalProj
 
 /** New task = new branch + its own checkout, so parallel agents never edit the same files. */
 function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [name, setName] = React.useState("")
   const [busy, setBusy] = React.useState(false)
   const create = async (e: React.FormEvent) => {
@@ -324,7 +324,7 @@ function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProj
  * until the pane spawns, never saved with the terminal and never typed into it.
  */
 function EnvDialog({ project, onOpenChange }: { project: TerminalProject; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const key = useCipherKey()
   const [sets, setSets] = React.useState<EnvSet[] | null>(null)
   React.useEffect(() => {
@@ -386,7 +386,7 @@ const FIELD_LABEL = { password: "secretFieldPassword", username: "secretFieldUse
  * spawns; never saved with the terminal, never typed into it, never shown.
  */
 function SecretsDialog({ project, onOpenChange }: { project: TerminalProject; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const key = useCipherKey()
   const [secrets, setSecrets] = React.useState<VaultSecret[] | null>(null)
   /** `source:id:field` → its env var name, for the picked fields. */

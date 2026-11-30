@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Фрагменты кода",
     "secureFiles": "Файлы",
-    "terminal": "Терминал"
+    "workspaces": "Рабочие пространства"
   },
   "Help": {
     "title": "Справка и документация",
@@ -359,8 +359,8 @@
         "title": "Файлы",
         "description": "Шифруйте файлы и папки в замаскированные объекты .mydt; просматривайте их после разблокировки."
       },
-      "terminal": {
-        "title": "Терминал",
+      "workspaces": {
+        "title": "Рабочие пространства",
         "description": "Терминалы по проектам с вкладками, разделёнными панелями и списком «Ждут вас» для Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Заменяет стекло непрозрачными поверхностями.",
     "goToDashboard": "Перейти на панель"
   },
-  "Terminal": {
-    "title": "Терминал",
+  "Workspaces": {
+    "title": "Рабочие пространства",
     "desktopOnly": "Терминал доступен в приложении для компьютера.",
     "needsYou": "Ждут вас · {count}",
     "projects": "Проекты",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Открыть в API-клиенте",
     "portCopyUrl": "Копировать URL",
     "portUrlCopied": "URL скопирован",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Изменения репозитория",
+    "changesTab": "Изменения",
+    "commitsTab": "Коммиты",
+    "hideChanges": "Скрыть изменения",
+    "noChanges": "В этом репозитории нет изменений.",
+    "noCommits": "Коммитов пока нет.",
+    "notARepo": "Эта папка проекта не является репозиторием git.",
+    "refresh": "Обновить",
+    "expandAll": "Развернуть все папки",
+    "collapseAll": "Свернуть все папки",
+    "staged": "В индексе",
+    "moreFiles": "и ещё {count}",
+    "switchBranchHint": "Вводит git switch в активном терминале",
+    "linesAdded": "Добавлено",
+    "linesDeleted": "Удалено",
+    "statusModified": "Изменён",
+    "statusAdded": "Добавлен",
+    "statusDeleted": "Удалён",
+    "statusRenamed": "Переименован",
+    "statusUntracked": "Не отслеживается",
+    "statusConflict": "Конфликт",
+    "openInFinder": "Показать в Finder"
   }
 }

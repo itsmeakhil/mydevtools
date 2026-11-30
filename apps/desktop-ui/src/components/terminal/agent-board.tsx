@@ -44,7 +44,7 @@ const BoardCard = React.memo(function BoardCard({ card, status, selected, now, o
   card: Card; status: TermStatus; selected: boolean; now: number
   onSelect: () => void; onOpen: () => void; replyRef: React.RefObject<HTMLInputElement | null> | null
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const locale = useLocale()
   const tab = useTerminalStore((s) => s.projects.find((p) => p.id === card.projectId)?.tabs.find((x) => x.id === card.tabId))
   const titles = useTerminalStore((s) => s.titles)
@@ -137,7 +137,7 @@ const BoardCard = React.memo(function BoardCard({ card, status, selected, now, o
 
 /** Every pane as a card, grouped for triage: what's blocked on you first, longest wait on top. */
 export function AgentBoard() {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
   const attention = useTerminalStore((s) => s.attention)

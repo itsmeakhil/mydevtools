@@ -13,7 +13,7 @@
     "dataExplorer": "Data Explorer",
     "snippetManager": "Code-Snippets",
     "secureFiles": "Dateien",
-    "terminal": "Terminal"
+    "workspaces": "Arbeitsbereiche"
   },
   "Help": {
     "title": "Hilfe & Dokumentation",
@@ -359,8 +359,8 @@
         "title": "Dateien",
         "description": "Verschlüsseln Sie Dateien und Ordner in maskierte .mydt-Objekte; nach dem Entsperren durchsuchen und ansehen."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Arbeitsbereiche",
         "description": "Terminals pro Projekt mit Tabs, geteilten Bereichen und einer Liste „Braucht dich“ für Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Glas durch deckende Flächen ersetzen.",
     "goToDashboard": "Zum Dashboard"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Arbeitsbereiche",
     "desktopOnly": "Das Terminal ist in der Desktop-App verfügbar.",
     "needsYou": "Braucht dich · {count}",
     "projects": "Projekte",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Im API-Client öffnen",
     "portCopyUrl": "URL kopieren",
     "portUrlCopied": "URL kopiert",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Repo-Änderungen",
+    "changesTab": "Änderungen",
+    "commitsTab": "Commits",
+    "hideChanges": "Änderungen ausblenden",
+    "noChanges": "Keine Änderungen in diesem Repo.",
+    "noCommits": "Noch keine Commits.",
+    "notARepo": "Dieser Projektordner ist kein Git-Repository.",
+    "refresh": "Aktualisieren",
+    "expandAll": "Alle Ordner ausklappen",
+    "collapseAll": "Alle Ordner einklappen",
+    "staged": "Vorgemerkt",
+    "moreFiles": "und {count} weitere",
+    "switchBranchHint": "Schreibt git switch in das aktive Terminal",
+    "linesAdded": "Hinzugefügt",
+    "linesDeleted": "Gelöscht",
+    "statusModified": "Geändert",
+    "statusAdded": "Hinzugefügt",
+    "statusDeleted": "Gelöscht",
+    "statusRenamed": "Umbenannt",
+    "statusUntracked": "Unversioniert",
+    "statusConflict": "Konflikt",
+    "openInFinder": "Im Finder anzeigen"
   }
 }

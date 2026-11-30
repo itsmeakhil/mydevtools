@@ -46,7 +46,7 @@ const TOOL_SLUGS = [
   "s3-drive",
   "secure-files",
   "snippet-manager",
-  "terminal",
+  "workspaces",
 ] as const;
 
 const toolPages: Record<string, () => Promise<{ default: React.ComponentType }>> = {
@@ -61,7 +61,7 @@ const toolPages: Record<string, () => Promise<{ default: React.ComponentType }>>
   "s3-drive": () => import("@/app/app/s3-drive/page"),
   "secure-files": () => import("@/app/app/secure-files/page"),
   "snippet-manager": () => import("@/app/app/snippet-manager/page"),
-  terminal: () => import("@/app/app/terminal/page"),
+  workspaces: () => import("@/app/app/workspaces/page"),
 };
 
 /** Window title for a path, from route-config; falls back to the app name. */

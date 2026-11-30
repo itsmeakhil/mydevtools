@@ -9,7 +9,7 @@ import { terminalLabel } from "./terminal-sidebar"
 
 /** Screen-reader announcement when a pane starts needing you (the dots and outlines are visual only). */
 export function TerminalAnnouncer() {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [text, setText] = React.useState("")
   React.useEffect(
     () =>

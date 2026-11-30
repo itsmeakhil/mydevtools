@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Petikan kod",
     "secureFiles": "Fail",
-    "terminal": "Terminal"
+    "workspaces": "Ruang kerja"
   },
   "Help": {
     "title": "Bantuan & Dokumentasi",
@@ -362,8 +362,8 @@
         "title": "Fail",
         "description": "Sulitkan fail dan folder menjadi objek .mydt bernama samar; layari dan pratonton selepas dibuka kunci."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Ruang kerja",
         "description": "Terminal mengikut projek dengan tab, anak tetingkap terbahagi dan senarai «Perlukan anda» untuk Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Gantikan kaca dengan permukaan pepejal.",
     "goToDashboard": "Pergi ke papan pemuka"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Ruang kerja",
     "desktopOnly": "Terminal tersedia dalam aplikasi desktop.",
     "needsYou": "Perlukan anda · {count}",
     "projects": "Projek",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Buka dalam Klien API",
     "portCopyUrl": "Salin URL",
     "portUrlCopied": "URL disalin",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Perubahan repo",
+    "changesTab": "Perubahan",
+    "commitsTab": "Commit",
+    "hideChanges": "Sembunyikan perubahan",
+    "noChanges": "Tiada perubahan dalam repo ini.",
+    "noCommits": "Belum ada commit.",
+    "notARepo": "Folder projek ini bukan repositori git.",
+    "refresh": "Muat semula",
+    "expandAll": "Buka semua folder",
+    "collapseAll": "Tutup semua folder",
+    "staged": "Disediakan",
+    "moreFiles": "dan {count} lagi",
+    "switchBranchHint": "Menaip git switch dalam terminal aktif",
+    "linesAdded": "Ditambah",
+    "linesDeleted": "Dibuang",
+    "statusModified": "Diubah",
+    "statusAdded": "Ditambah",
+    "statusDeleted": "Dibuang",
+    "statusRenamed": "Dinamakan semula",
+    "statusUntracked": "Tidak dijejak",
+    "statusConflict": "Konflik",
+    "openInFinder": "Tunjuk dalam Finder"
   }
 }

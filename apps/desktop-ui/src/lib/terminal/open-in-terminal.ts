@@ -1,7 +1,7 @@
 import { useTabStore } from "@/store/tab-store"
 import { useTerminalStore } from "@/store/terminal-store"
 
-const TERMINAL_PATH = "/app/terminal"
+const TERMINAL_PATH = "/app/workspaces"
 
 /**
  * Run `run` in a new tab of the active terminal project (the home folder becomes a project

@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "مقاطع الشيفرة",
     "secureFiles": "الملفات",
-    "terminal": "الطرفية"
+    "workspaces": "مساحات العمل"
   },
   "Help": {
     "title": "المساعدة والتوثيق",
@@ -359,8 +359,8 @@
         "title": "الملفات",
         "description": "شفّر الملفات والمجلدات إلى كائنات ‎.mydt‎ مُقنَّعة الأسماء؛ تصفّحها وعاينها بعد فتح القفل."
       },
-      "terminal": {
-        "title": "الطرفية",
+      "workspaces": {
+        "title": "مساحات العمل",
         "description": "طرفيات لكل مشروع مع علامات تبويب وألواح مقسّمة وقائمة «بحاجة إليك» لـ Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "استبدال الزجاج بأسطح صلبة.",
     "goToDashboard": "الانتقال إلى لوحة التحكم"
   },
-  "Terminal": {
-    "title": "الطرفية",
+  "Workspaces": {
+    "title": "مساحات العمل",
     "desktopOnly": "الطرفية متاحة في تطبيق سطح المكتب.",
     "needsYou": "بحاجة إليك · {count}",
     "projects": "المشاريع",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "فتح في عميل API",
     "portCopyUrl": "نسخ الرابط",
     "portUrlCopied": "تم نسخ الرابط",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "تغييرات المستودع",
+    "changesTab": "التغييرات",
+    "commitsTab": "الالتزامات",
+    "hideChanges": "إخفاء التغييرات",
+    "noChanges": "لا تغييرات في هذا المستودع.",
+    "noCommits": "لا التزامات بعد.",
+    "notARepo": "مجلد المشروع هذا ليس مستودع git.",
+    "refresh": "تحديث",
+    "expandAll": "توسيع كل المجلدات",
+    "collapseAll": "طي كل المجلدات",
+    "staged": "مُجهَّز",
+    "moreFiles": "و{count} أخرى",
+    "switchBranchHint": "يكتب git switch في الطرفية المحددة",
+    "linesAdded": "مضافة",
+    "linesDeleted": "محذوفة",
+    "statusModified": "معدَّل",
+    "statusAdded": "مضاف",
+    "statusDeleted": "محذوف",
+    "statusRenamed": "أُعيد تسميته",
+    "statusUntracked": "غير متتبَّع",
+    "statusConflict": "تعارض",
+    "openInFinder": "إظهار في Finder"
   }
 }

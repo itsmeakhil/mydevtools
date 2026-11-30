@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kodutdrag",
     "secureFiles": "Filer",
-    "terminal": "Terminal"
+    "workspaces": "Arbetsytor"
   },
   "Help": {
     "title": "Hjälp och dokumentation",
@@ -359,8 +359,8 @@
         "title": "Filer",
         "description": "Kryptera filer och mappar till maskerade .mydt-objekt; bläddra och förhandsgranska dem efter upplåsning."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Arbetsytor",
         "description": "Terminaler per projekt med flikar, delade rutor och en «Behöver dig»-lista för Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Ersätter glas med heltäckande ytor.",
     "goToDashboard": "Gå till översikten"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Arbetsytor",
     "desktopOnly": "Terminalen finns i skrivbordsappen.",
     "needsYou": "Behöver dig · {count}",
     "projects": "Projekt",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Öppna i API-klienten",
     "portCopyUrl": "Kopiera URL",
     "portUrlCopied": "URL kopierad",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Ändringar i repot",
+    "changesTab": "Ändringar",
+    "commitsTab": "Commits",
+    "hideChanges": "Dölj ändringar",
+    "noChanges": "Inga ändringar i det här repot.",
+    "noCommits": "Inga commits än.",
+    "notARepo": "Den här projektmappen är inte ett git-repo.",
+    "refresh": "Uppdatera",
+    "expandAll": "Expandera alla mappar",
+    "collapseAll": "Fäll in alla mappar",
+    "staged": "Köad",
+    "moreFiles": "och {count} fler",
+    "switchBranchHint": "Skriver git switch i den aktiva terminalen",
+    "linesAdded": "Tillagda",
+    "linesDeleted": "Borttagna",
+    "statusModified": "Ändrad",
+    "statusAdded": "Tillagd",
+    "statusDeleted": "Borttagen",
+    "statusRenamed": "Omdöpt",
+    "statusUntracked": "Ospårad",
+    "statusConflict": "Konflikt",
+    "openInFinder": "Visa i Finder"
   }
 }

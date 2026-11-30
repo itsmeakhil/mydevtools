@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "代码片段",
     "secureFiles": "文件",
-    "terminal": "终端"
+    "workspaces": "工作区"
   },
   "Help": {
     "title": "帮助与文档",
@@ -359,8 +359,8 @@
         "title": "文件",
         "description": "将文件和文件夹加密为名称已掩码的 .mydt 对象；解锁后即可浏览和预览。"
       },
-      "terminal": {
-        "title": "终端",
+      "workspaces": {
+        "title": "工作区",
         "description": "按项目管理的终端，支持标签页、分屏，并为 Claude Code 提供“需要你”列表。"
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "用不透明表面替代玻璃效果。",
     "goToDashboard": "前往仪表板"
   },
-  "Terminal": {
-    "title": "终端",
+  "Workspaces": {
+    "title": "工作区",
     "desktopOnly": "终端在桌面应用中可用。",
     "needsYou": "需要你 · {count}",
     "projects": "项目",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "在 API 客户端中打开",
     "portCopyUrl": "复制 URL",
     "portUrlCopied": "已复制 URL",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "仓库更改",
+    "changesTab": "更改",
+    "commitsTab": "提交",
+    "hideChanges": "隐藏更改",
+    "noChanges": "此仓库没有更改。",
+    "noCommits": "还没有提交。",
+    "notARepo": "此项目文件夹不是 git 仓库。",
+    "refresh": "刷新",
+    "expandAll": "展开所有文件夹",
+    "collapseAll": "折叠所有文件夹",
+    "staged": "已暂存",
+    "moreFiles": "还有 {count} 个",
+    "switchBranchHint": "在当前终端中输入 git switch",
+    "linesAdded": "新增",
+    "linesDeleted": "删除",
+    "statusModified": "已修改",
+    "statusAdded": "已新增",
+    "statusDeleted": "已删除",
+    "statusRenamed": "已重命名",
+    "statusUntracked": "未跟踪",
+    "statusConflict": "冲突",
+    "openInFinder": "在 Finder 中显示"
   }
 }
