@@ -630,6 +630,9 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
   }
 
   return (
+    /* eslint-disable-next-line jsx-a11y/no-static-element-interactions --
+       not a control: this forwards a click anywhere in the pane to the
+       terminal, whose own textarea is the real focus target. */
     <div
       data-terminal-id={id}
       onFocus={onFocus}
