@@ -4,19 +4,19 @@
  * The app's whole routing surface.
  *
  * Every component navigates through this module instead of importing the
- * framework directly, so the router can be swapped in one place. The types are
- * deliberately narrower than what the current router offers: only `push`,
- * `replace` and `back` are exposed, and `href` is always a string. Anything
- * that has no meaning in an offline desktop SPA — server refreshes, route
- * prefetching, object hrefs — is not available on purpose.
+ * router directly, which is what made replacing Next's router a change to
+ * this one file. The types are deliberately narrow: only `push`, `replace`
+ * and `back`, and `href` is always a string. Anything with no meaning in an
+ * offline desktop SPA — server refreshes, route prefetching, object hrefs —
+ * is unavailable on purpose.
  */
-import { forwardRef, type AnchorHTMLAttributes } from "react";
-import NextLink from "next/link";
+import { forwardRef, useMemo, type AnchorHTMLAttributes } from "react";
 import {
-  usePathname as useNextPathname,
-  useRouter as useNextRouter,
-  useSearchParams as useNextSearchParams,
-} from "next/navigation";
+  Link as RouterLink,
+  useLocation,
+  useNavigate,
+  useSearchParams as useRouterSearchParams,
+} from "react-router";
 
 export type AppRouter = {
   push(href: string): void;
@@ -25,12 +25,20 @@ export type AppRouter = {
 };
 
 export function useRouter(): AppRouter {
-  return useNextRouter();
+  const navigate = useNavigate();
+  return useMemo(
+    () => ({
+      push: (href: string) => void navigate(href),
+      replace: (href: string) => void navigate(href, { replace: true }),
+      back: () => void navigate(-1),
+    }),
+    [navigate],
+  );
 }
 
 /** Current path, without query or hash (e.g. `/app/json-formatter`). */
 export function usePathname(): string {
-  return useNextPathname();
+  return useLocation().pathname;
 }
 
 /** Read-only view of the query string. */
@@ -40,7 +48,7 @@ export type NavSearchParams = Pick<
 >;
 
 export function useSearchParams(): NavSearchParams {
-  return useNextSearchParams();
+  return useRouterSearchParams()[0];
 }
 
 export type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
@@ -57,5 +65,5 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
   { href, replace, ...rest },
   ref,
 ) {
-  return <NextLink ref={ref} href={href} replace={replace} {...rest} />;
+  return <RouterLink ref={ref} to={href} replace={replace} {...rest} />;
 });

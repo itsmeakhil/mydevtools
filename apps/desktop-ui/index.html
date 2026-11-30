@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MyDevTools</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- The app ships its own dark theme; stop Dark Reader re-painting it. -->
+    <meta name="darkreader-lock" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="white" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="black" />
+    <!-- Pre-paint: apply the cached accent scale and flag native macOS
+         vibrancy (tauri.macos.conf.json) before first render — no flash.
+         Classic script, so it runs before the module entry below. -->
+    <script>
+      try{var d=document.documentElement,v=JSON.parse(localStorage.getItem('app-color-theme-vars')||'{}');for(var k in v)d.style.setProperty(k,v[k]);if('__TAURI_INTERNALS__' in window&&/Mac/.test(navigator.userAgent))d.setAttribute('data-vibrancy','');if(localStorage.getItem('app-reduce-transparency')==='1')d.setAttribute('data-reduce-transparency','')}catch(e){}
+    </script>
+  </head>
+  <body class="min-h-screen bg-background font-sans text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

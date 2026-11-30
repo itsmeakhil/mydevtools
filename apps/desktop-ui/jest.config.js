@@ -32,6 +32,10 @@ const customJestConfig = {
   },
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
+    // react-router v8 is ESM-only ("type": "module", no CJS build). Jest
+    // classifies it from package.json, so no transform can make it requirable
+    // from this CJS suite — see the header of the stub for what that costs.
+    '^react-router$': '<rootDir>/test/stubs/react-router.tsx',
     // marked ships ESM only as its main entry; jest (CJS) loads the UMD build.
     '^marked$': '<rootDir>/node_modules/marked/lib/marked.umd.js',
   },
@@ -42,6 +46,7 @@ const customJestConfig = {
   // next/jest ignored these by default; without it, jest tries to collect from
   // the build output and node_modules.
   testPathIgnorePatterns: ['/node_modules/', '/.next/', '/out/'],
+  transformIgnorePatterns: ['/node_modules/'],
 }
 
 module.exports = customJestConfig

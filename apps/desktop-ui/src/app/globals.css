@@ -186,6 +186,13 @@
   }
 
   :root {
+    /* Family names of the @fontsource packages imported in src/main.tsx. These
+       used to be injected by next/font as hashed class variables; the app is
+       offline, so the files ship in the bundle either way. */
+    --font-geist-sans: "Geist Variable";
+    --font-geist-mono: "Geist Mono Variable";
+    --font-courier-prime: "Courier Prime";
+
     --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
       var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
   }

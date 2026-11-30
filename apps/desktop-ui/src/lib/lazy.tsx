@@ -2,15 +2,14 @@
 
 /**
  * Code-splitting facade. Heavy tools (Monaco, the terminal, the API client)
- * load on demand through this module rather than importing the framework's
- * loader directly, so the mechanism can be swapped in one place.
+ * load on demand through this module rather than importing a framework
+ * loader, which is what made replacing next/dynamic a change to this one file.
  *
- * `ssr` is accepted and ignored by design — this is a client-rendered desktop
- * app; call sites pass `{ ssr: false }` only because the current loader
- * required it.
+ * `ssr` is accepted and ignored: nothing here is server-rendered. Call sites
+ * pass `{ ssr: false }` only because next/dynamic required it to skip the
+ * server pass.
  */
-import dynamicImport from "next/dynamic";
-import type { ComponentType, ReactNode } from "react";
+import { Suspense, lazy as reactLazy, type ComponentType, type ReactNode } from "react";
 
 export type LazyOptions = {
   /** Rendered while the chunk is in flight. */
@@ -22,15 +21,22 @@ export function dynamic<P extends object>(
   loader: () => Promise<ComponentType<P> | { default: ComponentType<P> }>,
   opts?: LazyOptions,
 ): ComponentType<P> {
-  // The options have to stay a syntactic object literal here: Next's SWC
-  // transform reads `ssr` at compile time and refuses a forwarded variable
-  // ("next/dynamic options must be an object literal"). `ssr: false` is
-  // hardcoded rather than taken from `opts` for the same reason — every call
-  // site in this app passes it, since nothing here is server-rendered.
-  return dynamicImport(loader, {
-    ssr: false,
-    loading: opts?.loading,
-  } as never) as ComponentType<P>;
+  // Call sites resolve named exports too (`.then(m => m.Thing)`), which
+  // React.lazy does not accept — normalize to a module shape.
+  const Lazy = reactLazy(async () => {
+    const mod = await loader();
+    return "default" in mod ? (mod as { default: ComponentType<P> }) : { default: mod };
+  });
+
+  const Loading = opts?.loading;
+
+  return function LazyBoundary(props: P) {
+    return (
+      <Suspense fallback={Loading ? <Loading /> : null}>
+        <Lazy {...props} />
+      </Suspense>
+    );
+  };
 }
 
 export default dynamic;
