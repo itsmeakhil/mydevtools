@@ -644,7 +644,9 @@
       "cancel": "Cancel",
       "confirmDelete": "Delete",
       "noteOptionsAria": "Note options",
-      "hideSidebarAria": "Hide sidebar"
+      "hideSidebarAria": "Hide sidebar",
+      "expand": "Expand",
+      "collapse": "Collapse"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",

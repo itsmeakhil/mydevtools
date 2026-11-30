@@ -46,6 +46,17 @@ export default defineConfig([
   // rules, so the rest went unchecked for the life of the app.
   jsxA11y.flatConfigs.recommended,
   {
+    rules: {
+      // Off deliberately. Every one of the 30 occurrences is a modal dialog or
+      // an inline "new item" field — the user opened the dialog or clicked
+      // "New folder", and focus belongs in the name field. The ARIA authoring
+      // practices *require* focus to move into a modal; this rule exists for
+      // autofocus on page load in a document, which this app does not have.
+      // Removing them would cost every user an extra Tab, keyboard users most.
+      "jsx-a11y/no-autofocus": "off",
+    },
+  },
+  {
     // Design-system primitives are generic wrappers — `<h5 {...props}/>`,
     // `<a {...props}/>` — whose content always arrives from the caller. The
     // "must have content" rules only see the wrapper and always fire. The call
