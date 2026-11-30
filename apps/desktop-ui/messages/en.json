@@ -802,7 +802,8 @@
       "toastUpdated": "Password updated successfully",
       "toastUpdateFailed": "Failed to update password",
       "totpTooShort": "TOTP secret is too short (minimum 8 characters)",
-      "totpNotBase32": "TOTP secret must be Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP secret must be Base32 (A–Z, 2–7)",
+      "removeTag": "Remove tag {tag}"
     },
     "security": {
       "vaultHealth": "Vault health",
@@ -1349,7 +1350,8 @@
       "bulkDeleting": "Deleting...",
       "bulkDeleteConfirm": "Delete All",
       "queryErrorTitle": "Failed to load documents",
-      "retry": "Retry"
+      "retry": "Retry",
+      "resizeColumn": "Resize column {name}"
     },
     "tabs": {
       "filterActive": "Active filter applied",

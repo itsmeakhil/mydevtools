@@ -238,6 +238,10 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
           <div className="flex flex-col gap-1 truncate min-w-0 flex-1">
             {/* Timer chip */}
             {(elapsed > 0 || task.isTimerRunning || task.timeEstimate) && (
+              /* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events --
+                 not a control: this only stops a click on the timer buttons
+                 inside from also opening the card. Giving it a role and a tab
+                 stop would put a phantom control in the keyboard path. */
               <div
                 className={cn(
                   "flex items-center gap-1 w-fit rounded-md px-1.5 py-0.5 text-[10px] select-none",
@@ -293,6 +297,9 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
           </div>
 
           {/* Mobile-friendly Actions */}
+          {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events --
+              event barrier only: keeps clicks on the assignee picker and the
+              other controls inside from also opening the card. */}
           <div
             onClick={(e) => e.stopPropagation()}
             className="flex items-center gap-1 flex-shrink-0"

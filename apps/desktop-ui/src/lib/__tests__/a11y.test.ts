@@ -39,7 +39,7 @@ describe("activateProps", () => {
 
   it("fires on click", () => {
     let fired = 0;
-    activateProps(() => fired++).onClick();
+    activateProps(() => fired++).onClick({} as never);
     expect(fired).toBe(1);
   });
 
@@ -77,6 +77,21 @@ describe("activateProps", () => {
     expect(plain.calls.stopped).toBe(0);
   });
 
+  it("forwards the originating event, so callers can guard on it", () => {
+    // Some rows must ignore a click that landed on a checkbox inside them,
+    // which is only knowable from the event.
+    const seen: unknown[] = [];
+    const props = activateProps((event) => seen.push(event));
+    const click = { target: "checkbox" };
+    props.onClick(click as never);
+    expect(seen).toEqual([click]);
+
+    const { event } = press("Enter");
+    props.onKeyDown(event as never);
+    expect(seen).toHaveLength(2);
+    expect((seen[1] as { key: string }).key).toBe("Enter");
+  });
+
   it("takes an accessible name", () => {
     expect(activateProps(() => {}, { label: "Expand note" })["aria-label"]).toBe("Expand note");
     expect(activateProps(() => {})["aria-label"]).toBeUndefined();
@@ -92,7 +107,7 @@ describe("activateProps", () => {
     const props = activateProps(() => fired++, { disabled: true });
     expect(props["aria-disabled"]).toBe(true);
     expect(props.tabIndex).toBe(-1);
-    props.onClick();
+    props.onClick({} as never);
     const { event } = press("Enter");
     props.onKeyDown(event as never);
     expect(fired).toBe(0);

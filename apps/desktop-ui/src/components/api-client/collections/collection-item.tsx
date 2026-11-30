@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { activateProps } from "@/lib/a11y"
 import { ChevronRight, ChevronDown, Folder, MoreHorizontal, Trash2, FolderPlus, Pencil, Copy, FolderInput } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { DropPosition } from "@/lib/api-client/collection-tree"
@@ -130,14 +131,15 @@ function CollectionItemImpl({
                     dropHint === "inside" && "bg-primary/10 ring-1 ring-inset ring-primary/40",
                 )}
                 style={{ paddingLeft }}
-                onClick={() => {
-                    if (isRenaming) return
+                // Not a <button>: the row carries its own menu and an inline
+                // rename field.
+                {...activateProps(() => {
                     if (isFolder) {
                         onToggle(item.id)
                     } else {
                         onLoadRequest(item as CollectionRequest)
                     }
-                }}
+                }, { disabled: isRenaming, pressed: isFolder ? !!item.isOpen : undefined })}
             >
                 {(dropHint === "before" || dropHint === "after") && (
                     <span

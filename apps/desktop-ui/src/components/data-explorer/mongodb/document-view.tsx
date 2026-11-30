@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { activateProps } from "@/lib/a11y"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Document } from "./types";
@@ -935,16 +936,41 @@ export function DocumentView({
                                                 maxWidth: `${columnWidths[key] ?? DEFAULT_COL_WIDTH}px`,
                                             }}
                                         >
-                                            <div className="flex items-center gap-1 truncate" onClick={() => handleSort(key)}>
+                                            {/* A column header that sorts. Inside a <th>
+                                                that also holds a resize handle. */}
+                                            <div
+                                                className="flex items-center gap-1 truncate"
+                                                {...activateProps(() => handleSort(key))}
+                                            >
                                                 {key}
                                                 <span className={cn("text-muted-foreground w-3 h-3 flex items-center justify-center text-[10px]", sortField !== key && "opacity-0 group-hover/th:opacity-50")}>
                                                     {sortField === key ? (sortDirection === 'asc' ? '▲' : '▼') : '↕'}
                                                 </span>
                                             </div>
+                                            {/* eslint-disable jsx-a11y/no-noninteractive-element-interactions,
+                                                jsx-a11y/no-noninteractive-tabindex -- the ARIA
+                                                window-splitter pattern, as in tools/tool-sidebar.tsx:
+                                                a focusable separator that resizes with the arrow
+                                                keys. Both rules treat every separator as static. */}
                                             <div
-                                                className="absolute right-0 top-0 bottom-0 w-2 bg-transparent hover:bg-primary/30 cursor-col-resize z-50 flex items-center justify-center after:content-[''] after:w-[1px] after:h-4 after:bg-border group-hover/th:after:bg-muted-foreground/30"
+                                                role="separator"
+                                                aria-orientation="vertical"
+                                                aria-label={t("resizeColumn", { name: key })}
+                                                tabIndex={0}
+                                                className="absolute right-0 top-0 bottom-0 w-2 bg-transparent hover:bg-primary/30 cursor-col-resize z-50 flex items-center justify-center after:content-[''] after:w-[1px] after:h-4 after:bg-border group-hover/th:after:bg-muted-foreground/30 focus-visible:bg-primary/60 focus-visible:outline-none"
                                                 onMouseDown={(e) => handleColumnResize(key, e)}
+                                                onKeyDown={(e) => {
+                                                    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+                                                    e.preventDefault()
+                                                    const step = e.shiftKey ? 40 : 10
+                                                    setColumnWidths(prev => {
+                                                        const current = prev[key] ?? 300
+                                                        return { ...prev, [key]: Math.max(50, current + (e.key === "ArrowRight" ? step : -step)) }
+                                                    })
+                                                }}
                                             />
+                                            {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions,
+                                                jsx-a11y/no-noninteractive-tabindex */}
                                         </th>
                                     ))}
                                     <th className="px-4 py-2 w-[120px] bg-muted whitespace-nowrap font-medium sticky top-0 right-0 z-30 border-l border-border">{t("actions")}</th>

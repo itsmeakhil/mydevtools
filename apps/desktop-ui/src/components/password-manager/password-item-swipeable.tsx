@@ -1,6 +1,7 @@
 "use client"
 
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion"
+import { activateProps } from "@/lib/a11y"
 import { Copy, Trash2, Eye, EyeOff, ExternalLink, MoreVertical, Pencil, KeyRound, User } from "lucide-react"
 import { PasswordEntry } from "@/store/password-store"
 import { Button } from "@/components/ui/button"
@@ -97,7 +98,8 @@ export function PasswordItemSwipeable({
                         "flex items-center gap-3 p-3 cursor-pointer",
                         // Add hover effect if needed, mostly for desktop but this is mobile specific
                     )}
-                    onClick={handleTap}
+                    // Not a <button>: the row carries its own overflow menu.
+                    {...activateProps(handleTap)}
                 >
                     {/* Icon */}
                     <div className="h-10 w-10 shrink-0 rounded-xl bg-muted flex items-center justify-center text-muted-foreground font-medium text-base overflow-hidden">
@@ -115,6 +117,9 @@ export function PasswordItemSwipeable({
                     </div>
 
                     {/* Kebab Menu */}
+                    {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events --
+                        event barrier only: keeps a click on the menu button from
+                        also opening the row. The menu itself is a real button. */}
                     <div onClick={(e) => e.stopPropagation()}>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>

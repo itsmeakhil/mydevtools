@@ -1,6 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/desktop/api-fetch";
+import { activateProps } from "@/lib/a11y"
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -192,7 +193,7 @@ export function SearchWorkbench({ redisUrl, db, onSelectKey }: { redisUrl: strin
                         <div
                             key={r.key}
                             className="rounded-md border border-border bg-muted/40 p-2 text-xs transition-colors hover:bg-foreground/[0.05]"
-                            onClick={() => onSelectKey?.(r.key)}
+                            {...activateProps(() => onSelectKey?.(r.key), { disabled: !onSelectKey })}
                         >
                             <Badge variant="outline" className="mb-1 font-mono">{r.key}</Badge>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-0.5 font-mono text-[11px]">

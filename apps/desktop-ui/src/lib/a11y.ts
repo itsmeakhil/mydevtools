@@ -1,4 +1,4 @@
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 
 /**
  * Props that make a non-button element behave like one for keyboard users.
@@ -22,18 +22,26 @@ export type ActivateOptions = {
   disabled?: boolean;
 };
 
+export type ActivateEvent = MouseEvent | KeyboardEvent;
+
 export type ActivateProps = {
   role: "button";
   tabIndex: number;
   "aria-label"?: string;
   "aria-pressed"?: boolean;
   "aria-disabled"?: boolean;
-  onClick: () => void;
+  onClick: (event: MouseEvent) => void;
   onKeyDown: (event: KeyboardEvent) => void;
 };
 
+/**
+ * `onActivate` receives the originating event. Some rows have to ignore a
+ * click that landed on a control inside them, which is only knowable from the
+ * event — and doing that here, rather than re-declaring `onClick` after the
+ * spread, keeps the element's role visible to the linter.
+ */
 export function activateProps(
-  onActivate: () => void,
+  onActivate: (event: ActivateEvent) => void,
   opts: ActivateOptions = {},
 ): ActivateProps {
   const { label, pressed, stopPropagation, disabled } = opts;
@@ -45,9 +53,9 @@ export function activateProps(
     ...(label === undefined ? {} : { "aria-label": label }),
     ...(pressed === undefined ? {} : { "aria-pressed": pressed }),
     ...(disabled ? { "aria-disabled": true } : {}),
-    onClick: () => {
+    onClick: (event: MouseEvent) => {
       if (disabled) return;
-      onActivate();
+      onActivate(event);
     },
     onKeyDown: (event: KeyboardEvent) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -55,7 +63,7 @@ export function activateProps(
       // Space scrolls the page by default, and Enter can submit a form.
       event.preventDefault();
       if (stopPropagation) event.stopPropagation();
-      onActivate();
+      onActivate(event);
     },
   };
 }

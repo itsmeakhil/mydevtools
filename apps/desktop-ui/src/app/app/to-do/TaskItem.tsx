@@ -263,6 +263,9 @@ function TaskItem({
 
             {/* Timer chip */}
             {(elapsed > 0 || task.isTimerRunning || task.timeEstimate) && (
+              /* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events --
+                 not a control: this only stops a click on the timer buttons
+                 inside from also opening the task. */
               <span
                 className={cn(
                   "hidden sm:flex items-center gap-1 h-5 px-1.5 rounded-full text-[10px] font-medium select-none",
