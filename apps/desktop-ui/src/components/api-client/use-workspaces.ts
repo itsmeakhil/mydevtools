@@ -4,7 +4,7 @@ import * as React from "react"
 import useAuth from "@/utils/useAuth"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export interface Workspace {
     id: string

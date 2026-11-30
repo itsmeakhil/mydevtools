@@ -21,7 +21,7 @@ import { encryptData } from "@/lib/encryption"
 import { updateEnvSetEntry } from "@/lib/environment-manager-api"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 type VarRow = EnvVariableRow & { _uid: string }
 

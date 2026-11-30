@@ -1,13 +1,18 @@
 "use client";
 
-import dynamic from 'next/dynamic';
+import { dynamic } from "@/lib/lazy";
 import { useTheme } from 'next-themes';
 import type { editor } from 'monaco-editor';
 import { defineMdtThemes, mdtThemeName } from '@/lib/monaco-theme';
 
 // Dynamically import Monaco — ~3 MB, only loads when a code editor is first rendered
+// monaco-setup first and in the same chunk: it points the loader at the
+// bundled Monaco, and must run before the editor module reads its config.
 const Editor = dynamic(
-    () => import('@monaco-editor/react').then((m) => m.Editor),
+    () =>
+        import('@/lib/monaco-setup')
+            .then(() => import('@monaco-editor/react'))
+            .then((m) => m.Editor),
     {
         ssr: false,
         loading: () => (

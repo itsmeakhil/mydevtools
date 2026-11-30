@@ -15,7 +15,7 @@ import {
 import { RequestMethod } from "./types"
 import { STANDARD_METHODS, normalizeMethod } from "@/lib/api-client/http-method"
 import { cn } from "@/lib/utils"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { useEnvironmentsState } from "./context/environments-context"
 import { useDebouncedValue } from "@/lib/use-debounced-value"

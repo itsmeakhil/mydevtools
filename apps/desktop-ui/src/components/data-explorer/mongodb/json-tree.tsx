@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { IconChevronRight, IconChevronDown } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';

@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Αποσπάσματα κώδικα",
     "secureFiles": "Αρχεία",
-    "terminal": "Τερματικό"
+    "workspaces": "Χώροι εργασίας"
   },
   "Help": {
     "title": "Βοήθεια και τεκμηρίωση",
@@ -359,8 +359,8 @@
         "title": "Αρχεία",
         "description": "Κρυπτογραφήστε αρχεία και φακέλους σε μεταμφιεσμένα αντικείμενα .mydt· περιηγηθείτε και δείτε τα μετά το ξεκλείδωμα."
       },
-      "terminal": {
-        "title": "Τερματικό",
+      "workspaces": {
+        "title": "Χώροι εργασίας",
         "description": "Τερματικά ανά έργο με καρτέλες, χωρισμένα πάνελ και λίστα «Σε χρειάζονται» για το Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Αντικατάσταση γυαλιού με συμπαγείς επιφάνειες.",
     "goToDashboard": "Μετάβαση στον πίνακα ελέγχου"
   },
-  "Terminal": {
-    "title": "Τερματικό",
+  "Workspaces": {
+    "title": "Χώροι εργασίας",
     "desktopOnly": "Το τερματικό είναι διαθέσιμο στην εφαρμογή υπολογιστή.",
     "needsYou": "Σε χρειάζονται · {count}",
     "projects": "Έργα",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Άνοιγμα στο πρόγραμμα-πελάτη API",
     "portCopyUrl": "Αντιγραφή URL",
     "portUrlCopied": "Η διεύθυνση URL αντιγράφηκε",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Αλλαγές αποθετηρίου",
+    "changesTab": "Αλλαγές",
+    "commitsTab": "Commits",
+    "hideChanges": "Απόκρυψη αλλαγών",
+    "noChanges": "Καμία αλλαγή σε αυτό το αποθετήριο.",
+    "noCommits": "Δεν υπάρχουν ακόμη commits.",
+    "notARepo": "Αυτός ο φάκελος έργου δεν είναι αποθετήριο git.",
+    "refresh": "Ανανέωση",
+    "expandAll": "Ανάπτυξη όλων των φακέλων",
+    "collapseAll": "Σύμπτυξη όλων των φακέλων",
+    "staged": "Σε στάδιο",
+    "moreFiles": "και {count} ακόμη",
+    "switchBranchHint": "Γράφει git switch στο ενεργό τερματικό",
+    "linesAdded": "Προστέθηκαν",
+    "linesDeleted": "Διαγράφηκαν",
+    "statusModified": "Τροποποιημένο",
+    "statusAdded": "Προστέθηκε",
+    "statusDeleted": "Διαγράφηκε",
+    "statusRenamed": "Μετονομάστηκε",
+    "statusUntracked": "Χωρίς παρακολούθηση",
+    "statusConflict": "Διένεξη",
+    "openInFinder": "Εμφάνιση στο Finder"
   }
 }

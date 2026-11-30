@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import { IconMenu } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'

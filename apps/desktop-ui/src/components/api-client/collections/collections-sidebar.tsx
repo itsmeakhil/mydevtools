@@ -11,7 +11,7 @@ import { filterTree, moveDestinations, resolveDrop, type DropPosition } from "@/
 import { buildShareUrl } from "@/lib/share-link"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { toast } from "sonner"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import type { HistoryRequest } from "../types"
 // Runner (+ csv/junit libs) only loads when a run is opened.
 const CollectionRunnerDialog = dynamic(
@@ -56,7 +56,7 @@ import {
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { getApiClientRequestDisplayName } from "../display-name"
 import { useCollectionsState, useCollectionsActions } from "../context/collections-context"
 import { useHistoryState, useHistoryActions } from "../context/history-context"

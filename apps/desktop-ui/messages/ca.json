@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Fragments de codi",
     "secureFiles": "Fitxers",
-    "terminal": "Terminal"
+    "workspaces": "Espais de treball"
   },
   "Help": {
     "title": "Ajuda i documentació",
@@ -359,8 +359,8 @@
         "title": "Fitxers",
         "description": "Xifra fitxers i carpetes en objectes .mydt emmascarats; navega-hi i previsualitza'ls després de desbloquejar."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Espais de treball",
         "description": "Terminals per projecte amb pestanyes, panells dividits i una llista «Et necessiten» per a Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Substitueix el vidre per superfícies sòlides.",
     "goToDashboard": "Ves al tauler"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Espais de treball",
     "desktopOnly": "El terminal està disponible a l'aplicació d'escriptori.",
     "needsYou": "Et necessiten · {count}",
     "projects": "Projectes",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Obre al client d'API",
     "portCopyUrl": "Copia l'URL",
     "portUrlCopied": "URL copiat",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Canvis del repositori",
+    "changesTab": "Canvis",
+    "commitsTab": "Comissions",
+    "hideChanges": "Amaga els canvis",
+    "noChanges": "Cap canvi en aquest repositori.",
+    "noCommits": "Encara no hi ha comissions.",
+    "notARepo": "Aquesta carpeta de projecte no és un repositori git.",
+    "refresh": "Actualitza",
+    "expandAll": "Desplega totes les carpetes",
+    "collapseAll": "Replega totes les carpetes",
+    "staged": "Preparat",
+    "moreFiles": "i {count} més",
+    "switchBranchHint": "Escriu git switch al terminal actiu",
+    "linesAdded": "Afegides",
+    "linesDeleted": "Esborrades",
+    "statusModified": "Modificat",
+    "statusAdded": "Afegit",
+    "statusDeleted": "Esborrat",
+    "statusRenamed": "Reanomenat",
+    "statusUntracked": "Sense seguiment",
+    "statusConflict": "Conflicte",
+    "openInFinder": "Mostra al Finder"
   }
 }

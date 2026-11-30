@@ -17,7 +17,7 @@ import { ApiRequestState } from "./types"
 import { getApiClientRequestDisplayName } from "./display-name"
 import { isTabDirty } from "@/lib/api-client/saved-request"
 import { isMacPlatform, shortcutHint } from "@/lib/api-client/shortcuts"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface TabBarProps {
     tabs: ApiRequestState[]

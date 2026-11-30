@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge"
 import { formatDistanceToNow } from "date-fns"
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 const TOTP_PERIOD = 30
 

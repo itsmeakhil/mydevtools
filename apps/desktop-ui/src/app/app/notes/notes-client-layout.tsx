@@ -4,7 +4,7 @@ import { NotesProvider, useNotesUI } from "./context/NotesContext";
 import NotesSidebar from "@/components/notes/NotesSidebar";
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar";
 import { NotebookPen } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useVaultGuard } from "@/hooks/use-vault-guard";
 import { VaultLockedPlaceholder } from "@/components/vault-locked-placeholder";
 import { VaultRestoringSkeleton } from "@/components/vault-restoring-skeleton";

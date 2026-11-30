@@ -35,4 +35,25 @@ describe('dropDeadTabs', () => {
     expect(state.tabs).toEqual([{ path: '/app/api-client' }])
     expect(state.activeTabPath).toBe('/app/api-client')
   })
+
+  it('reopens a renamed tool on its new path instead of dropping it', () => {
+    const state = dropDeadTabs({
+      tabs: [{ path: '/app/terminal' }, { path: '/app/api-client' }],
+      activeTabPath: '/app/terminal',
+    })
+    expect(state.tabs).toEqual([{ path: '/app/workspaces' }, { path: '/app/api-client' }])
+    expect(state.activeTabPath).toBe('/app/workspaces')
+  })
+
+  it('keeps one tab when both the old and the new path were persisted', () => {
+    const state = dropDeadTabs({
+      tabs: [{ path: '/app/workspaces' }, { path: '/app/terminal' }],
+      activeTabPath: '/app/terminal',
+    })
+    expect(state.tabs).toEqual([{ path: '/app/workspaces' }])
+  })
+
+  it('leaves an empty tab list with no active tab', () => {
+    expect(dropDeadTabs({ tabs: [], activeTabPath: null }).activeTabPath).toBeNull()
+  })
 })

@@ -57,6 +57,34 @@ export const terminalKill = (id: string) => invoke<void>("terminal_kill", { id }
 export const terminalClearScrollback = (id: string) => invoke<void>("terminal_clear_scrollback", { id })
 export const terminalGitInfo = (path: string, withChanged: boolean) =>
   invoke<{ branch: string | null; changed: number | null }>("terminal_git_info", { path, withChanged })
+
+/** One changed file: `status` is git's porcelain XY code (`??` = untracked). */
+export interface GitFile {
+  path: string
+  status: string
+  staged: boolean
+  added: number
+  deleted: number
+  renamedFrom: string | null
+}
+export interface GitChanges {
+  files: GitFile[]
+  added: number
+  deleted: number
+  /** Files left out because the repo has more changes than the panel lists. */
+  truncated: number
+}
+/** Changed files of the repo containing `path`, with per-file line counts. Read-only. */
+export const terminalGitChanges = (path: string) => invoke<GitChanges>("terminal_git_changes", { path })
+
+export interface GitCommit { sha: string; short: string; subject: string; author: string; unix: number }
+/** Newest commits of HEAD; Rust clamps `limit` to 1–200. */
+export const terminalGitCommits = (path: string, limit: number) =>
+  invoke<GitCommit[]>("terminal_git_commits", { path, limit })
+
+/** Local branches, newest-committed first. Nothing here checks one out. */
+export const terminalGitBranches = (path: string) =>
+  invoke<{ current: string | null; all: string[] }>("terminal_git_branches", { path })
 export const terminalStatuses = () => invoke<Record<string, TermStatus>>("terminal_statuses")
 /** Last non-empty lines of a pane's rendered screen (board previews); `lines` is clamped to 1–40 in Rust. */
 export const terminalScreenTail = (id: string, lines: number) => invoke<string>("terminal_screen_tail", { id, lines })

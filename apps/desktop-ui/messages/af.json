@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kodesnippette",
     "secureFiles": "Lêers",
-    "terminal": "Terminaal"
+    "workspaces": "Werkruimtes"
   },
   "Help": {
     "title": "Hulp en dokumentasie",
@@ -359,8 +359,8 @@
         "title": "Lêers",
         "description": "Enkripteer lêers en vouers na gemaskerde .mydt-objekte; blaai en voorskou hulle nadat jy ontsluit het."
       },
-      "terminal": {
-        "title": "Terminaal",
+      "workspaces": {
+        "title": "Werkruimtes",
         "description": "Terminale per projek met oortjies, gesplete panele en 'n Het jou nodig-lys vir Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Vervang glas met soliede oppervlakke.",
     "goToDashboard": "Gaan na kontroleskerm"
   },
-  "Terminal": {
-    "title": "Terminaal",
+  "Workspaces": {
+    "title": "Werkruimtes",
     "desktopOnly": "Die terminaal is beskikbaar in die lessenaartoepassing.",
     "needsYou": "Het jou nodig · {count}",
     "projects": "Projekte",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Maak oop in API-kliënt",
     "portCopyUrl": "Kopieer URL",
     "portUrlCopied": "URL gekopieer",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Bewaarplekwysigings",
+    "changesTab": "Wysigings",
+    "commitsTab": "Vastleggings",
+    "hideChanges": "Versteek wysigings",
+    "noChanges": "Geen wysigings in hierdie bewaarplek nie.",
+    "noCommits": "Nog geen vastleggings nie.",
+    "notARepo": "Hierdie projekvouer is nie 'n git-bewaarplek nie.",
+    "refresh": "Herlaai",
+    "expandAll": "Vou alle vouers oop",
+    "collapseAll": "Vou alle vouers toe",
+    "staged": "Verhoog",
+    "moreFiles": "en {count} meer",
+    "switchBranchHint": "Tik git switch in die gefokusde terminaal",
+    "linesAdded": "Bygevoeg",
+    "linesDeleted": "Verwyder",
+    "statusModified": "Gewysig",
+    "statusAdded": "Bygevoeg",
+    "statusDeleted": "Verwyder",
+    "statusRenamed": "Herbenoem",
+    "statusUntracked": "Ongemonitor",
+    "statusConflict": "Konflik",
+    "openInFinder": "Wys in Finder"
   }
 }

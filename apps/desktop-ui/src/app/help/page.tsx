@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import {
   BookOpen,
   LayoutGrid,
@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 import { cn } from '@/lib/utils'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { getToolMessageKey } from '@/lib/tool-i18n'
 
 const appItems = sidebarData.navGroups.flatMap((g) => g.items)

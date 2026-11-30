@@ -1,11 +1,10 @@
-import type { LinkProps } from 'next/link'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 
 // ─── Core Types ─────────────────────────────────────────────────────────────
 
 export interface ToolItem {
   title: string
-  url?: LinkProps['href']
+  url?: string
   icon?: React.ElementType
   badge?: string
   description?: string

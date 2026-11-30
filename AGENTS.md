@@ -1,6 +1,6 @@
 # MyDevTools — Codex instructions
 
-All-in-one developer toolkit (80+ tools: formatters, security, generators, notes, bookmarks, tasks, API client…). Architecture doc: `docs/ARCHITECTURE.md`. Public tool count everywhere is "80+" (never a precise number — registries drift). `docs/` is public (README translations in `docs/readme/`); only `docs/superpowers/` is gitignored. Maintainer-only punch lists live in `.Codex/`.
+Offline developer workstation (API client, database clients, S3 drive, encrypted vault, formatters, notes/snippets/tasks), being trimmed to a focused core. Architecture doc: `docs/ARCHITECTURE.md`. Never state a tool count in public copy (the set keeps shrinking) — name the flagship capabilities instead. `docs/` is public (README translations in `docs/readme/`); only `docs/superpowers/` is gitignored. Maintainer-only punch lists live in `.Codex/`.
 
 ## Product model (current direction — do not regress)
 
@@ -16,35 +16,36 @@ All-in-one developer toolkit (80+ tools: formatters, security, generators, notes
 
 | App | Role |
 |---|---|
-| `apps/desktop-ui` | Next.js UI the Tauri app builds from — **all tool work happens here** (clone-then-prune of apps/web) |
+| `apps/desktop-ui` | React UI (Vite + react-router) the Tauri app builds from — **all tool work happens here** (originally a clone-then-prune of apps/web; no longer a Next app) |
 | `apps/desktop` | Tauri v2 shell — SQLCipher keyed by macOS Keychain, native Rust DB drivers |
 | `apps/web` | Marketing/SEO site (Next.js 16, React 19, Tailwind, shadcn/ui, next-intl) |
-| `packages/cli` | `mdt run` collection runner for terminals/CI — runs desktop-ui's runner sources directly (`register.mjs`); collection YAML spec in `packages/cli/COLLECTION-FORMAT.md` |
+| `packages/cli` | `mdt run` collection runner for terminals/CI — runs desktop-ui's runner sources directly (`register.mjs`); collection YAML spec in `packages/cli/COLLECTION-FORMAT.md` (doc drift is tested) |
 
 ## Build / verify
 
-- `pnpm exec` is broken (implicit install fails on ignored build scripts). Use repo-local bins: `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/jest`, `./node_modules/.bin/next dev`. Node at `/Users/max/.nvm/versions/node/v24.18.0/bin`.
-- Run `next typegen` after adding routes, else tsc errors on stale `.next/dev/types`.
+- `pnpm exec` is broken (implicit install fails on ignored build scripts). Use repo-local bins: `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/jest`, `./node_modules/.bin/vite`. Node at `/Users/max/.nvm/versions/node/v24.18.0/bin`.
+- `apps/desktop-ui` has no Next.js: routes live in `src/routes.tsx`, i18n is `use-intl` fed by `src/i18n/locales.ts`, the entry is `src/main.tsx` + `index.html`. Only `apps/web` is still a Next app.
 - Known pre-existing failing suite (ignore): react-window (`react-window` is not installed).
 - Rust: `cargo check` / `cargo test` in `apps/desktop/src-tauri`.
 - Desktop-ui: `pnpm dev:tauri` (sets `NEXT_PUBLIC_TAURI=1`), `pnpm build:tauri`.
 
 ## Adding a tool
 
-Per-tool files (`page.tsx`, `layout.tsx` with `generateToolMetadata`, `components/<slug>/<slug>-layout.tsx`, pure logic in `lib/<slug>.ts` + jest test) **plus six registries**: `lib/metadata.ts`, `lib/route-config.ts`, `lib/tab-registry.tsx`, `lib/tool-categories.ts`, `lib/tool-i18n.ts`, `components/sidebar/data/sidebar-data.ts`. Then i18n: `Navigation.<key>`, `Dashboard.tools.<key>`, top-level `<Namespace>` block in `messages/en.json` **and all 26 other locales** (preserve ICU plurals; ru/uk/pl/cs need few/many, ar full set). This list now applies to `apps/desktop-ui`.
+Per-tool files (`page.tsx`, `components/<slug>/<slug>-layout.tsx`, pure logic in `lib/<slug>.ts` + jest test) **plus a route entry in `src/routes.tsx`** (path + `handle.title`; `src/__tests__/routes.test.ts` fails if a registered tool has no route) **plus six registries**: `lib/metadata.ts`, `lib/route-config.ts`, `lib/tab-registry.tsx`, `lib/tool-categories.ts`, `lib/tool-i18n.ts`, `components/sidebar/data/sidebar-data.ts`. Then i18n: `Navigation.<key>`, `Dashboard.tools.<key>`, top-level `<Namespace>` block in `messages/en.json` **and all 26 other locales** (preserve ICU plurals; ru/uk/pl/cs need few/many, ar full set). This list now applies to `apps/desktop-ui`.
 
 ## Design patterns (follow these)
 
 - Every user-visible string through `useTranslations("<Namespace>")` — no hardcoded UI text.
-- Async mutations (notes/bookmarks/vault) can throw user-facing reasons (vault locked, no workspace). Wrap in try/catch and `toast.error(message)` (sonner) — never let them bubble as uncaught rejections.
+- Async mutations (notes/vault) can throw user-facing reasons (vault locked, no workspace). Wrap in try/catch and `toast.error(message)` (sonner) — never let them bubble as uncaught rejections.
 - Failed autosave: set dirty flag back to true and reset save state so the next edit retries — never silently drop edits.
 - Collapsible sidebar sections: header button with `IconChevronRight` (`rotate-90` when open) + framer-motion `AnimatePresence` height/opacity collapse, `overflow-hidden`, ~0.2s; render nothing when the section is empty.
 - `React.memo` on list-item components in long sidebars.
-- Tool headers: `ToolPageHeader` + `RevealItem` + `CATEGORY_ACCENT[category]`. Sidebar icons @tabler, route-config icons lucide (`Image` imported `as ImageIcon`).
+- **Visual design = `apps/desktop-ui/DESIGN.md` (Adaptive Liquid Glass).** Glass only via the `.liquid` / `.glass*` / `.glass-card` material classes (no raw `backdrop-*` — lint-enforced), editors/tables/inputs solid, tokens only (no raw zinc/gray/hex, no `dark:` color pairs), user accent via `primary` (never per-category hues), `font-mono` only for code/data, no gradients/glows/hover lifts.
+- Tool headers: `ToolPageHeader` + `RevealItem`. Sidebar icons @tabler, route-config icons lucide (`Image` imported `as ImageIcon`).
 
 ## Marketing/SEO copy rules
 
-- Never say "online", "browser-based", "in your browser", "no install" in marketing prose/meta/JSON-LD. Say: desktop app, offline, local-first, on your device, privacy-first. Tool count = "80+".
+- Never say "online", "browser-based", "in your browser", "no install" in marketing prose/meta/JSON-LD. Say: desktop app, offline, local-first, on your device, privacy-first. No tool counts — lead with the API client, database clients and encrypted vault.
 - **Never rename slugs/URLs**, even ones containing "online" — rewrite words, keep the URL.
 - Marketing surface is English-only; 27 locales cover in-app UI only.
 

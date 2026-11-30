@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
 import { IconChevronRight, IconFolder, IconFolderPlus, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
@@ -14,7 +14,7 @@ import { agentName } from "@/lib/terminal/agents"
 import { cn } from "@/lib/utils"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const label =
     status === "waiting" ? t("statusWaiting") : status === "done" ? t("statusDone") : status === "running" ? t("statusRunning") : t("statusIdle")
   return (
@@ -93,7 +93,7 @@ function NeedsYouBox() {
 
 /** Mounted only while something needs you, so its clock starts fresh each time. */
 function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
   const titles = useTerminalStore((s) => s.titles)
   const focusTerminal = useTerminalStore((s) => s.focusTerminal)
@@ -159,7 +159,7 @@ const TerminalRow = React.memo(function TerminalRow({
   helper: boolean
   onSelect: (id: string) => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
   const dnd = useTabReorder()
   const commit = () => {
@@ -224,7 +224,7 @@ const ProjectRow = React.memo(function ProjectRow({
   focusedId: string | null
   onRemove: (p: TerminalProject) => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
   const focusTerminal = useTerminalStore((s) => s.focusTerminal)
@@ -300,7 +300,7 @@ const ProjectRow = React.memo(function ProjectRow({
 export function TerminalSidebar({
   git, onAddProject, onRemoveProject,
 }: { git: Record<string, GitInfo>; onAddProject: () => void; onRemoveProject: (p: TerminalProject) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
   const titles = useTerminalStore((s) => s.titles)

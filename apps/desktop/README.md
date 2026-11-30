@@ -29,9 +29,8 @@ cloud-backed and require sign-in.
 ## Dev workflow
 
 ```sh
-nvm use 20.19.5        # Node >= 20.19 required (older 20.x breaks the export)
-pnpm dev:desktop       # tauri dev against next dev :3000
-pnpm build:desktop     # static export → release build → .app + .dmg
+pnpm dev:desktop       # tauri dev against the Vite dev server :3000
+pnpm build:desktop     # vite build → release build → .app + .dmg
 ```
 
 Artifacts land in `apps/desktop/src-tauri/target/release/bundle/`.

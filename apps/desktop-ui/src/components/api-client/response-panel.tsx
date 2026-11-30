@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 
 const CodeEditor = dynamic(
     () => import("@/components/ui/code-editor"),
@@ -17,7 +17,7 @@ function tryParseJson(text: string | undefined): unknown {
     if (!text) return null
     try { return JSON.parse(text) } catch { return null }
 }
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { CheckCircle2, AlertCircle, Copy, Download, Search, Info, Clock, Database, Cookie, Bookmark, ListFilter } from "lucide-react"

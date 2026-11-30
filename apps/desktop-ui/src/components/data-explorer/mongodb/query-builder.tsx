@@ -18,7 +18,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { IconSearch, IconHistory, IconX, IconPlus, IconTrash, IconCheck, IconFilter, IconMaximize, IconBraces, IconPlayerPlay, IconBookmark, IconBookmarkFilled, IconReportSearch, IconStack2, IconCode } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { defineMdtThemes, mdtThemeName } from "@/lib/monaco-theme";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { PipelineBuilder, PipelineStage, newStage, parsePipeline, stagesToPipeline } from "./pipeline-builder";
 import { MONGO_OPERATORS, MONGO_SNIPPETS } from "@/lib/nosql-snippets";
 import { CodegenDialog } from "./codegen-dialog";

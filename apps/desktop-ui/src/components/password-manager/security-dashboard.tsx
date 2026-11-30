@@ -10,7 +10,7 @@ import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { motion, AnimatePresence } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
     const t = useTranslations("PasswordManager.security")

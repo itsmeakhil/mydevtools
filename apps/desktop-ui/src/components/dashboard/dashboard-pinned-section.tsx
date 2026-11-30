@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Pin, ChevronDown } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { type RenderToolItem, type ToolCardProps } from './types'
 import { ToolCard, ToolCardSkeleton, HScrollFade } from './dashboard-tool-card'
 import { DashboardSectionHeader } from './dashboard-section-header'

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconArrowsMinimize, IconChevronDown, IconChevronUp, IconLock, IconPlayerPlay, IconRefresh, IconX } from "@tabler/icons-react"
 import { agentName, resumeCommand } from "@/lib/terminal/agents"
@@ -39,7 +39,7 @@ const fontStack = (family: string) => {
 }
 /** " · running 3m" for a busy pane; its own component so the clock only re-renders this text. */
 function RunningFor({ id }: { id: string }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const locale = useLocale()
   const since = useTerminalStore((s) => s.runningSince[id])
   const [now, setNow] = React.useState(() => Date.now())
@@ -116,7 +116,7 @@ interface Props {
 }
 
 function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focused, visible, split }: Props) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const hostRef = React.useRef<HTMLDivElement>(null)
   const termRef = React.useRef<XTerm | null>(null)
   const searchRef = React.useRef<SearchAddon | null>(null)

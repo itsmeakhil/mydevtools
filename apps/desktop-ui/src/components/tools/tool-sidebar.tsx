@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 // `PanelLeftOpen` draw a panel *and* a chevron inside 16px, which reads as two
 // overlapping icons rather than one control.
 import { PanelLeft } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useIsMobile } from '@/components/hooks/use-mobile'

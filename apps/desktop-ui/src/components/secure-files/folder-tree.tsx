@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { IconChevronRight, IconDots, IconFolder, IconFolderOpen, IconPencil, IconTrash } from "@tabler/icons-react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,

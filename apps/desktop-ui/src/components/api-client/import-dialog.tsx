@@ -23,7 +23,7 @@ import { useCollectionsActions } from "./context/collections-context"
 import { useEnvironmentsActions } from "./context/environments-context"
 import type { EnvironmentVariable } from "./use-environments"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
 
 interface ImportDialogProps {

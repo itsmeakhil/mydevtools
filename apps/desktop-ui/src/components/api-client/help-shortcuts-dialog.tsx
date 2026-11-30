@@ -4,7 +4,7 @@ import * as React from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { IconKeyboard } from "@tabler/icons-react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { SHORTCUTS, formatKeys, isMacPlatform } from "@/lib/api-client/shortcuts"
 
 interface HelpShortcutsDialogProps {

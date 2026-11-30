@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kod parçacıkları",
     "secureFiles": "Dosyalar",
-    "terminal": "Terminal"
+    "workspaces": "Çalışma alanları"
   },
   "Help": {
     "title": "Yardım ve Dokümantasyon",
@@ -359,8 +359,8 @@
         "title": "Dosyalar",
         "description": "Dosyaları ve klasörleri maskelenmiş .mydt nesnelerine şifreleyin; kilidi açtıktan sonra göz atın ve önizleyin."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Çalışma alanları",
         "description": "Projeye göre terminaller; sekmeler, bölünmüş bölmeler ve Claude Code için «Sizi bekliyor» listesi."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Camı opak yüzeylerle değiştirir.",
     "goToDashboard": "Panoya git"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Çalışma alanları",
     "desktopOnly": "Terminal masaüstü uygulamasında kullanılabilir.",
     "needsYou": "Sizi bekliyor · {count}",
     "projects": "Projeler",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "API İstemcisinde aç",
     "portCopyUrl": "URL'yi kopyala",
     "portUrlCopied": "URL kopyalandı",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Depo değişiklikleri",
+    "changesTab": "Değişiklikler",
+    "commitsTab": "Commit'ler",
+    "hideChanges": "Değişiklikleri gizle",
+    "noChanges": "Bu depoda değişiklik yok.",
+    "noCommits": "Henüz commit yok.",
+    "notARepo": "Bu proje klasörü bir git deposu değil.",
+    "refresh": "Yenile",
+    "expandAll": "Tüm klasörleri genişlet",
+    "collapseAll": "Tüm klasörleri daralt",
+    "staged": "Hazırlandı",
+    "moreFiles": "ve {count} tane daha",
+    "switchBranchHint": "Etkin terminale git switch yazar",
+    "linesAdded": "Eklendi",
+    "linesDeleted": "Silindi",
+    "statusModified": "Değiştirildi",
+    "statusAdded": "Eklendi",
+    "statusDeleted": "Silindi",
+    "statusRenamed": "Yeniden adlandırıldı",
+    "statusUntracked": "İzlenmiyor",
+    "statusConflict": "Çakışma",
+    "openInFinder": "Finder'da göster"
   }
 }

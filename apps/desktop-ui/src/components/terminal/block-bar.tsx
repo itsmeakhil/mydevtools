@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { IconCheck, IconCopy, IconPlayerPlay, IconTerminal2, IconX } from "@tabler/icons-react"
 import { duration } from "@/lib/terminal/util"
 import { cn } from "@/lib/utils"
@@ -22,7 +22,7 @@ export interface BlockBarProps {
 
 /** Hover toolbar for one command block: how it ended, and what you can do with it. */
 export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBlocked, onCopyCommand, onCopyOutput, onRerun }: BlockBarProps) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const locale = useLocale()
   const failed = exit !== undefined && exit !== 0
   const btn = "rounded p-1 text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground disabled:pointer-events-none disabled:opacity-40"

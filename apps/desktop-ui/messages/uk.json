@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Фрагменти коду",
     "secureFiles": "Файли",
-    "terminal": "Термінал"
+    "workspaces": "Робочі простори"
   },
   "Help": {
     "title": "Довідка та документація",
@@ -359,8 +359,8 @@
         "title": "Файли",
         "description": "Шифруйте файли та теки в замасковані об'єкти .mydt; переглядайте їх після розблокування."
       },
-      "terminal": {
-        "title": "Термінал",
+      "workspaces": {
+        "title": "Робочі простори",
         "description": "Термінали за проєктами з вкладками, розділеними панелями та списком «Чекають на вас» для Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Замінює скло непрозорими поверхнями.",
     "goToDashboard": "Перейти до панелі"
   },
-  "Terminal": {
-    "title": "Термінал",
+  "Workspaces": {
+    "title": "Робочі простори",
     "desktopOnly": "Термінал доступний у застосунку для комп'ютера.",
     "needsYou": "Чекають на вас · {count}",
     "projects": "Проєкти",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Відкрити в API-клієнті",
     "portCopyUrl": "Копіювати URL",
     "portUrlCopied": "URL скопійовано",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Зміни репозиторію",
+    "changesTab": "Зміни",
+    "commitsTab": "Коміти",
+    "hideChanges": "Сховати зміни",
+    "noChanges": "У цьому репозиторії немає змін.",
+    "noCommits": "Комітів ще немає.",
+    "notARepo": "Ця тека проєкту не є репозиторієм git.",
+    "refresh": "Оновити",
+    "expandAll": "Розгорнути всі теки",
+    "collapseAll": "Згорнути всі теки",
+    "staged": "В індексі",
+    "moreFiles": "і ще {count}",
+    "switchBranchHint": "Вводить git switch в активному терміналі",
+    "linesAdded": "Додано",
+    "linesDeleted": "Видалено",
+    "statusModified": "Змінено",
+    "statusAdded": "Додано",
+    "statusDeleted": "Видалено",
+    "statusRenamed": "Перейменовано",
+    "statusUntracked": "Не відслідковується",
+    "statusConflict": "Конфлікт",
+    "openInFinder": "Показати у Finder"
   }
 }

@@ -92,12 +92,12 @@ export function nextWaiting(ids: string[], current: string | null): string | nul
 
 export type PaneDir = "left" | "right" | "up" | "down"
 export type TerminalShortcut =
-  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "board"
+  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "board" | "changes"
   | { focus: PaneDir } | { tab: number }
 
 /**
  * ⌘D, ⌘⇧D, ⌘T, ⌘⇧], ⌘⇧[, ⌘J, ⌘⇧↵ (maximize pane), ⌘⌥ arrows (focus pane), ⌘1–⌘9 (tab; ⌘9 = last),
- * ⌘/ (shortcut list), ⌘B (triage board).
+ * ⌘/ (shortcut list), ⌘B (triage board), ⌘⇧G (repo changes panel).
  * ⌘W is not here: the macOS menu owns it (Rust emits terminal://close-pane).
  */
 export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; code: string }): TerminalShortcut | null {
@@ -116,6 +116,7 @@ export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: b
     case "KeyJ": return e.shiftKey ? null : "nextWaiting"
     case "Slash": return e.shiftKey ? null : "shortcuts"
     case "KeyB": return e.shiftKey ? null : "board"
+    case "KeyG": return e.shiftKey ? "changes" : null
     case "BracketRight": return e.shiftKey ? "nextTab" : null
     case "BracketLeft": return e.shiftKey ? "prevTab" : null
     default: return null
@@ -250,6 +251,8 @@ export interface TerminalPrefs {
   notifySound: boolean
   /** The editor that file references in output open in. */
   editor: Editor
+  /** The repo changes panel is open beside the panes (⌘⇧G). */
+  changesPanel: boolean
 }
 
 export const EDITORS = ["vscode", "cursor", "zed", "system"] as const
@@ -257,7 +260,7 @@ export type Editor = (typeof EDITORS)[number]
 
 export const DEFAULT_PREFS: TerminalPrefs = {
   fontFamily: "", lineHeight: 1, cursorStyle: "block", cursorBlink: true, scrollback: 10_000, copyOnSelect: false, screenReader: false,
-  notifyBlocked: true, notifyDone: true, notifySound: false, editor: "vscode",
+  notifyBlocked: true, notifyDone: true, notifySound: false, editor: "vscode", changesPanel: true,
 }
 export const LINE_HEIGHTS = [1, 1.1, 1.2, 1.3, 1.4] as const
 export const SCROLLBACK_SIZES = [1_000, 5_000, 10_000, 50_000] as const
@@ -279,6 +282,7 @@ export function normalizePrefs(raw: unknown): TerminalPrefs {
     notifyDone: bool("notifyDone"),
     notifySound: bool("notifySound"),
     editor: pick(r.editor, EDITORS, DEFAULT_PREFS.editor),
+    changesPanel: bool("changesPanel"),
   }
 }
 

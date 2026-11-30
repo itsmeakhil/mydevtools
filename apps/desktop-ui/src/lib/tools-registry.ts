@@ -16,7 +16,7 @@ export function getAllToolsMetadata(): ToolMetadata[] {
       if (!item.items) {
         // Top-level item
         if (item.url) {
-          const url = typeof item.url === 'string' ? item.url : item.url.toString();
+          const url = item.url;
           tools.push({
             title: item.title,
             url,
@@ -32,7 +32,7 @@ export function getAllToolsMetadata(): ToolMetadata[] {
         // Nested items
         item.items.forEach((subItem) => {
           if (subItem.url) {
-            const url = typeof subItem.url === 'string' ? subItem.url : subItem.url.toString();
+            const url = subItem.url;
             tools.push({
               title: subItem.title,
               url,

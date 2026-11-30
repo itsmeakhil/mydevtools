@@ -1,6 +1,6 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import type { ProjectConfigV1 } from "@/lib/terminal/project-config"
@@ -12,7 +12,7 @@ import type { ProjectConfigV1 } from "@/lib/terminal/project-config"
 export function TrustDialog({ path, config, onTrust, onCancel }: {
   path: string; config: ProjectConfigV1; onTrust: () => void; onCancel: () => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   return (
     <Dialog open onOpenChange={(o) => !o && onCancel()}>
       <DialogContent className="sm:max-w-lg">

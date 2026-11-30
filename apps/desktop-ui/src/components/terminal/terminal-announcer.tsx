@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { leafIds } from "@/lib/terminal/layout"
 import { newlyNeedingYou } from "@/lib/terminal/status"
 import { useTerminalStore } from "@/store/terminal-store"
@@ -9,7 +9,7 @@ import { terminalLabel } from "./terminal-sidebar"
 
 /** Screen-reader announcement when a pane starts needing you (the dots and outlines are visual only). */
 export function TerminalAnnouncer() {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [text, setText] = React.useState("")
   React.useEffect(
     () =>

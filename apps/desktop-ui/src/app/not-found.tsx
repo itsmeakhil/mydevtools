@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import { ArrowRight, Home } from 'lucide-react'
 import { MdtStatusPage } from '@/components/mdt-status-page'
 import { Button } from '@/components/ui/button'

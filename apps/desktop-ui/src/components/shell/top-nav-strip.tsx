@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { useRouter, usePathname } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { useRouter, usePathname } from "@/lib/nav"
+import { useTranslations } from 'use-intl'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {

@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "قطعه‌کدها",
     "secureFiles": "پرونده‌ها",
-    "terminal": "ترمینال"
+    "workspaces": "فضاهای کاری"
   },
   "Help": {
     "title": "راهنما و مستندات",
@@ -359,8 +359,8 @@
         "title": "پرونده‌ها",
         "description": "پرونده‌ها و پوشه‌ها را به شیء‌های ‎.mydt‎ با نام پوشیده رمزگذاری کنید؛ پس از باز کردن قفل مرور و پیش‌نمایش کنید."
       },
-      "terminal": {
-        "title": "ترمینال",
+      "workspaces": {
+        "title": "فضاهای کاری",
         "description": "ترمینال‌ها بر اساس پروژه با زبانه‌ها، پنل‌های تقسیم‌شده و فهرست «به شما نیاز دارند» برای Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "جایگزینی شیشه با سطوح مات.",
     "goToDashboard": "رفتن به داشبورد"
   },
-  "Terminal": {
-    "title": "ترمینال",
+  "Workspaces": {
+    "title": "فضاهای کاری",
     "desktopOnly": "ترمینال در برنامه دسکتاپ در دسترس است.",
     "needsYou": "به شما نیاز دارند · {count}",
     "projects": "پروژه‌ها",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "باز کردن در کلاینت API",
     "portCopyUrl": "کپی نشانی",
     "portUrlCopied": "نشانی کپی شد",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "تغییرات مخزن",
+    "changesTab": "تغییرات",
+    "commitsTab": "کامیت‌ها",
+    "hideChanges": "پنهان کردن تغییرات",
+    "noChanges": "تغییری در این مخزن نیست.",
+    "noCommits": "هنوز کامیتی نیست.",
+    "notARepo": "این پوشهٔ پروژه مخزن git نیست.",
+    "refresh": "بازخوانی",
+    "expandAll": "باز کردن همهٔ پوشه‌ها",
+    "collapseAll": "بستن همهٔ پوشه‌ها",
+    "staged": "آماده‌شده",
+    "moreFiles": "و {count} مورد دیگر",
+    "switchBranchHint": "git switch را در ترمینال فعال می‌نویسد",
+    "linesAdded": "افزوده",
+    "linesDeleted": "حذف‌شده",
+    "statusModified": "تغییریافته",
+    "statusAdded": "افزوده‌شده",
+    "statusDeleted": "حذف‌شده",
+    "statusRenamed": "تغییر نام‌یافته",
+    "statusUntracked": "پیگیری‌نشده",
+    "statusConflict": "تناقض",
+    "openInFinder": "نمایش در Finder"
   }
 }

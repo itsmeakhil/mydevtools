@@ -41,7 +41,7 @@ The monorepo holds three workspaces:
 
 | Workspace | Role |
 |---|---|
-| `apps/desktop-ui` | The Next.js UI the desktop app is built from. **Tool work happens here.** |
+| `apps/desktop-ui` | The React UI (Vite) the desktop app is built from. **Tool work happens here.** |
 | `apps/desktop` | The Tauri v2 (Rust) shell — SQLCipher storage, native database drivers, HTTP/gRPC |
 | `apps/web` | mydevtools.tech — the marketing and SEO site. No tools run here. |
 
@@ -94,7 +94,7 @@ Working on a tool's UI without Rust? Run the desktop UI on its own:
 
 ```bash
 cd apps/desktop-ui
-pnpm dev:tauri     # Next.js dev server with NEXT_PUBLIC_TAURI=1
+pnpm dev:tauri     # Vite dev server with NEXT_PUBLIC_TAURI=1
 ```
 
 Some features (database drivers, the request proxy, SQLCipher storage) only work
@@ -113,12 +113,13 @@ apps/
 │       ├── http/                  Request proxy, gRPC, mock server
 │       └── db/                    Schema migrations, device key
 │
-├── desktop-ui/                    Next.js UI the desktop app is built from
-│   ├── src/app/app/<slug>/        One folder per tool: page.tsx + layout.tsx
+├── desktop-ui/                    React UI (Vite) the desktop app is built from
+│   ├── src/routes.tsx             Route table (react-router) + window titles
+│   ├── src/app/app/<slug>/        One folder per tool: page.tsx
 │   ├── src/components/<slug>/     That tool's components
 │   ├── src/lib/<slug>.ts          Pure tool logic — unit tested, no React
 │   ├── src/lib/__tests__/         Jest tests
-│   └── messages/                  next-intl locale files (27 languages)
+│   └── messages/                  use-intl locale files (27 languages)
 │
 └── web/                           Marketing and SEO site
     └── src/lib/seo/               Platform, comparison and structured-data pages
@@ -238,14 +239,19 @@ the sidebar, the dashboard and the metadata. All of this happens in
 **1. The tool itself**
 
 ```
-src/app/app/<slug>/page.tsx                       the route
-src/app/app/<slug>/layout.tsx                     metadata via generateToolMetadata
+src/app/app/<slug>/page.tsx                       the page
 src/components/<slug>/<slug>-layout.tsx           the UI
 src/lib/<slug>.ts                                 pure logic
 src/lib/__tests__/<slug>.test.ts                  its test
 ```
 
-**2. Register it in all six registries**
+**2. Add the route**
+
+Add an entry to `src/routes.tsx` — the path (unchanged URLs only; they are
+persisted in open tabs and pinned tools) and a `handle.title` for the window
+title. `src/__tests__/routes.test.ts` fails if a registered tool has no route.
+
+**3. Register it in all six registries**
 
 | File | What to add |
 |---|---|
@@ -259,14 +265,14 @@ src/lib/__tests__/<slug>.test.ts                  its test
 Miss one and the tool will look half-installed — for example present in the
 sidebar but missing from search.
 
-**3. Translations**
+**4. Translations**
 
 Add `Navigation.<key>`, `Dashboard.tools.<key>` and a top-level `<Namespace>`
 block to `messages/en.json`, then run `pnpm i18n:sync` to propagate the keys and
 `pnpm i18n:audit` to confirm nothing is missing. See
 [Translations](#translations) below.
 
-**4. UI conventions**
+**5. UI conventions**
 
 Use `ToolPageHeader` with `RevealItem` and `CATEGORY_ACCENT[category]` so the
 header matches every other tool.
@@ -291,7 +297,7 @@ Two things to watch:
 
 - **Preserve ICU plural forms.** Russian, Ukrainian, Polish and Czech need
   `few`/`many`; Arabic needs the full set (`zero`/`one`/`two`/`few`/`many`/`other`).
-- **Avoid `<tag>`-shaped text in strings read with a plain `t()`** — next-intl
+- **Avoid `<tag>`-shaped text in strings read with a plain `t()`** — use-intl
   treats it as markup and the call fails client-side. Use tag-free strings, or
   `t.rich` when you genuinely need markup.
 

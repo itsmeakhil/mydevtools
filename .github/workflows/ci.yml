@@ -1,8 +1,9 @@
 name: CI
 
-# Typecheck + unit tests for the Next.js apps. Lint is deliberately not here yet:
-# the tree has a large pre-existing eslint backlog; it joins CI once that is
-# cleared so the badge means something.
+# Typecheck + unit tests. apps/desktop-ui is a Vite + React SPA and apps/web is
+# the Next.js marketing site; neither build runs here, only tsc and jest.
+# Lint is deliberately not here yet: the tree has a large pre-existing eslint
+# backlog; it joins CI once that is cleared so the badge means something.
 
 on:
   push:

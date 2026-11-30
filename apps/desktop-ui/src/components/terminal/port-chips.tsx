@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useRouter } from "@/lib/nav"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconApi, IconCopy, IconExternalLink } from "@tabler/icons-react"
 import { openExternal } from "@/lib/desktop/external-links"
@@ -17,7 +17,7 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 
 /** Local servers this pane started (listening now): open in the browser or the API client. */
 export function PortChips({ id }: { id: string }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const router = useRouter()
   const ports = useTerminalStore((s) => s.ports[id])
   if (!ports?.length) return null

@@ -26,7 +26,7 @@ import { PRIORITY_CONFIG } from "./config/constants";
 import { useStatuses } from "./hooks/useStatuses";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { AssigneePicker } from "./components/AssigneePicker";
 
 interface TaskItemProps {

@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Cuplikan kode",
     "secureFiles": "Berkas",
-    "terminal": "Terminal"
+    "workspaces": "Ruang kerja"
   },
   "Help": {
     "title": "Bantuan & Dokumentasi",
@@ -359,8 +359,8 @@
         "title": "Berkas",
         "description": "Enkripsi berkas dan folder menjadi objek .mydt bernama samar; jelajahi dan pratinjau setelah dibuka."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Ruang kerja",
         "description": "Terminal per proyek dengan tab, panel terbagi, dan daftar «Butuh Anda» untuk Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Ganti kaca dengan permukaan solid.",
     "goToDashboard": "Buka dasbor"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Ruang kerja",
     "desktopOnly": "Terminal tersedia di aplikasi desktop.",
     "needsYou": "Butuh Anda · {count}",
     "projects": "Proyek",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Buka di Klien API",
     "portCopyUrl": "Salin URL",
     "portUrlCopied": "URL disalin",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Perubahan repo",
+    "changesTab": "Perubahan",
+    "commitsTab": "Commit",
+    "hideChanges": "Sembunyikan perubahan",
+    "noChanges": "Tidak ada perubahan di repo ini.",
+    "noCommits": "Belum ada commit.",
+    "notARepo": "Folder proyek ini bukan repositori git.",
+    "refresh": "Segarkan",
+    "expandAll": "Buka semua folder",
+    "collapseAll": "Tutup semua folder",
+    "staged": "Disiapkan",
+    "moreFiles": "dan {count} lainnya",
+    "switchBranchHint": "Menulis git switch di terminal aktif",
+    "linesAdded": "Ditambahkan",
+    "linesDeleted": "Dihapus",
+    "statusModified": "Diubah",
+    "statusAdded": "Ditambahkan",
+    "statusDeleted": "Dihapus",
+    "statusRenamed": "Diganti nama",
+    "statusUntracked": "Tidak terlacak",
+    "statusConflict": "Konflik",
+    "openInFinder": "Tampilkan di Finder"
   }
 }

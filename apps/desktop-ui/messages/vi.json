@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Đoạn mã",
     "secureFiles": "Tệp",
-    "terminal": "Terminal"
+    "workspaces": "Không gian làm việc"
   },
   "Help": {
     "title": "Trợ giúp & Tài liệu",
@@ -359,8 +359,8 @@
         "title": "Tệp",
         "description": "Mã hóa tệp và thư mục thành các đối tượng .mydt được che tên; duyệt và xem trước sau khi mở khóa."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Không gian làm việc",
         "description": "Terminal theo dự án với tab, ngăn chia đôi và danh sách «Cần bạn» cho Claude Code."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "Thay kính bằng bề mặt đặc.",
     "goToDashboard": "Về bảng điều khiển"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "title": "Không gian làm việc",
     "desktopOnly": "Terminal có trong ứng dụng máy tính.",
     "needsYou": "Cần bạn · {count}",
     "projects": "Dự án",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Mở trong API Client",
     "portCopyUrl": "Sao chép URL",
     "portUrlCopied": "Đã sao chép URL",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Thay đổi của repo",
+    "changesTab": "Thay đổi",
+    "commitsTab": "Commit",
+    "hideChanges": "Ẩn thay đổi",
+    "noChanges": "Không có thay đổi nào trong repo này.",
+    "noCommits": "Chưa có commit nào.",
+    "notARepo": "Thư mục dự án này không phải repo git.",
+    "refresh": "Làm mới",
+    "expandAll": "Mở tất cả thư mục",
+    "collapseAll": "Thu gọn tất cả thư mục",
+    "staged": "Đã staged",
+    "moreFiles": "và {count} nữa",
+    "switchBranchHint": "Gõ git switch vào terminal đang chọn",
+    "linesAdded": "Đã thêm",
+    "linesDeleted": "Đã xoá",
+    "statusModified": "Đã sửa",
+    "statusAdded": "Đã thêm",
+    "statusDeleted": "Đã xoá",
+    "statusRenamed": "Đã đổi tên",
+    "statusUntracked": "Chưa theo dõi",
+    "statusConflict": "Xung đột",
+    "openInFinder": "Hiện trong Finder"
   }
 }

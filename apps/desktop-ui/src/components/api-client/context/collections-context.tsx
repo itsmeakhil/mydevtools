@@ -5,7 +5,7 @@ import { Collection } from "../types"
 import { useCollections } from "../collections/use-collections"
 import { useEnvironmentsActions } from "./environments-context"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import type { Location } from "@/lib/api-client/collection-tree"
 
 // ── Types ──────────────────────────────────────────────────────────────────

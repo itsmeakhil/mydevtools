@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 import { drainQueue, listQueue, subscribe, type QueuedMutation } from "@/lib/offline/queue"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export function OfflineIndicator() {
     const t = useTranslations("ApiClient.offline")

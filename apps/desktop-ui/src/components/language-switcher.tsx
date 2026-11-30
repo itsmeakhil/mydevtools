@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -9,16 +8,17 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations, useLocale } from 'use-intl';
+import { useSetLocale } from '@/i18n/i18n-provider';
+import { resolveLocale } from '@/i18n/locales';
 
 export function LanguageSwitcher() {
   const t = useTranslations('Settings');
   const locale = useLocale();
-  const router = useRouter();
+  const setLocale = useSetLocale();
 
   const switchLanguage = (newLocale: string) => {
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    router.refresh();
+    setLocale(resolveLocale(newLocale));
   };
 
   return (

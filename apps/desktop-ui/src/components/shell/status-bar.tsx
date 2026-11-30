@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { IconLock, IconLockOpen, IconStack2 } from '@tabler/icons-react'
 import { useMasterKeyStore } from '@/store/master-key-store'
 import { useActiveWorkspace } from '@/store/workspace-store'

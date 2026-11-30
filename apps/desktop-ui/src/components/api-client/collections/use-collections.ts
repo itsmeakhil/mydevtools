@@ -13,7 +13,7 @@ import { cloneWithNewIds, findItem, insertAt, locate, moveWithin, removeItem, ty
 import { useCipherKey } from "@/lib/use-cipher-key"
 import { importBrunoFolder } from "@/lib/import/bruno"
 import { BrunoWriteError, readBrunoLink, serializeBrunoCollection } from "@/lib/import/bruno-write"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import type { Environment } from "../use-environments"
 
 const STORAGE_KEY = "api-client-collections"

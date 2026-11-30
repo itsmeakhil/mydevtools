@@ -5,7 +5,7 @@ import { Project, NewProject } from "@/app/app/to-do/types/Project";
 import useAuth from "@/utils/useAuth";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface ProjectContextType {
     projects: Project[];

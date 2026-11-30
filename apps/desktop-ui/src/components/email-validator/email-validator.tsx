@@ -42,7 +42,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { motion } from "framer-motion";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { validateEmail, validateEmails, type EmailValidationResult } from "@/lib/email-validator";
 import { downloadFile } from "@/lib/desktop/save-file";
 import { downloadWorkbook } from "@/lib/csv-excel-json-utils";

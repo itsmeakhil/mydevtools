@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
-import { useTranslations } from "next-intl"
+import { useRouter } from "@/lib/nav"
+import { useTranslations } from "use-intl"
 import { CommandGroup, CommandItem } from "@/components/ui/command"
 import { leafIds } from "@/lib/terminal/layout"
 import { needsAttention } from "@/lib/terminal/status"
@@ -11,7 +11,7 @@ import { useTabStore } from "@/store/tab-store"
 import { useTerminalStore } from "@/store/terminal-store"
 import { AgentTag, StatusDot, terminalLabel } from "./terminal-sidebar"
 
-const TERMINAL_PATH = "/app/terminal"
+const TERMINAL_PATH = "/app/workspaces"
 const rank = (s: string | undefined) => (s === "waiting" ? 0 : s === "done" ? 1 : 2)
 
 /**
@@ -21,7 +21,7 @@ const rank = (s: string | undefined) => (s === "waiting" ? 0 : s === "done" ? 1 
 export function TerminalPaletteGroup({ query, onPick, itemClass, chipClass }: {
   query: string; onPick: (run: () => void) => void; itemClass: string; chipClass: string
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const router = useRouter()
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)

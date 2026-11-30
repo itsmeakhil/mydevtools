@@ -13,7 +13,7 @@
     "dataExplorer": "Data Explorer",
     "snippetManager": "Code Snippets",
     "secureFiles": "Files",
-    "terminal": "Terminal"
+    "workspaces": "Workspaces"
   },
   "Help": {
     "title": "Help & Documentation",
@@ -430,9 +430,9 @@
         "title": "Files",
         "description": "Encrypt files and folders into masked .mydt objects; browse and preview them after unlocking."
       },
-      "terminal": {
-        "title": "Terminal",
-        "description": "Terminals by project with tabs, split panes and a Needs you list for Claude Code."
+      "workspaces": {
+        "title": "Workspaces",
+        "description": "A workspace per project: tabs, split panes, git changes and a Needs you list for Claude Code."
       }
     }
   },
@@ -3285,9 +3285,9 @@
     "reduceTransparencyHint": "Replace glass with solid surfaces.",
     "goToDashboard": "Go to dashboard"
   },
-  "Terminal": {
-    "title": "Terminal",
-    "desktopOnly": "The terminal is available in the desktop app.",
+  "Workspaces": {
+    "title": "Workspaces",
+    "desktopOnly": "Workspaces are available in the desktop app.",
     "needsYou": "Needs you · {count}",
     "projects": "Projects",
     "addProject": "Add project",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "Open in API Client",
     "portCopyUrl": "Copy URL",
     "portUrlCopied": "URL copied",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "Repo changes",
+    "changesTab": "Changes",
+    "commitsTab": "Commits",
+    "hideChanges": "Hide changes",
+    "noChanges": "No changes in this repo.",
+    "noCommits": "No commits yet.",
+    "notARepo": "This project folder isn't a git repository.",
+    "refresh": "Refresh",
+    "expandAll": "Expand all folders",
+    "collapseAll": "Collapse all folders",
+    "staged": "Staged",
+    "moreFiles": "and {count} more",
+    "switchBranchHint": "Types git switch in the focused terminal",
+    "linesAdded": "Added",
+    "linesDeleted": "Deleted",
+    "statusModified": "Modified",
+    "statusAdded": "Added",
+    "statusDeleted": "Deleted",
+    "statusRenamed": "Renamed",
+    "statusUntracked": "Untracked",
+    "statusConflict": "Conflict",
+    "openInFinder": "Show in Finder"
   }
 }

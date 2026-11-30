@@ -1,9 +1,9 @@
 'use client'
 
 import React, { useState } from 'react'
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import { Clock, ChevronDown, History } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { type FavoriteItem, type ToolCardProps } from './types'
 import { ToolCard, HScrollFade } from './dashboard-tool-card'
 import { DashboardSectionHeader } from './dashboard-section-header'

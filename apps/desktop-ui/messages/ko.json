@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "코드 스니펫",
     "secureFiles": "파일",
-    "terminal": "터미널"
+    "workspaces": "워크스페이스"
   },
   "Help": {
     "title": "도움말 및 문서",
@@ -359,8 +359,8 @@
         "title": "파일",
         "description": "파일과 폴더를 이름이 가려진 .mydt 객체로 암호화하고, 잠금을 해제한 뒤 탐색·미리 볼 수 있습니다."
       },
-      "terminal": {
-        "title": "터미널",
+      "workspaces": {
+        "title": "워크스페이스",
         "description": "프로젝트별 터미널. 탭, 분할 창, Claude Code용 '확인 필요' 목록을 제공합니다."
       }
     },
@@ -3285,8 +3285,8 @@
     "reduceTransparencyHint": "유리 효과를 불투명한 표면으로 바꿉니다.",
     "goToDashboard": "대시보드로 이동"
   },
-  "Terminal": {
-    "title": "터미널",
+  "Workspaces": {
+    "title": "워크스페이스",
     "desktopOnly": "터미널은 데스크톱 앱에서 사용할 수 있습니다.",
     "needsYou": "확인 필요 · {count}",
     "projects": "프로젝트",
@@ -3468,6 +3468,28 @@
     "portOpenApiClient": "API 클라이언트에서 열기",
     "portCopyUrl": "URL 복사",
     "portUrlCopied": "URL을 복사했습니다",
-    "portsMore": "+{count}"
+    "portsMore": "+{count}",
+    "changesPanel": "저장소 변경",
+    "changesTab": "변경",
+    "commitsTab": "커밋",
+    "hideChanges": "변경 숨기기",
+    "noChanges": "이 저장소에 변경이 없습니다.",
+    "noCommits": "아직 커밋이 없습니다.",
+    "notARepo": "이 프로젝트 폴더는 git 저장소가 아닙니다.",
+    "refresh": "새로 고침",
+    "expandAll": "모든 폴더 펼치기",
+    "collapseAll": "모든 폴더 접기",
+    "staged": "스테이징됨",
+    "moreFiles": "외 {count}개",
+    "switchBranchHint": "활성 터미널에 git switch를 입력합니다",
+    "linesAdded": "추가",
+    "linesDeleted": "삭제",
+    "statusModified": "수정됨",
+    "statusAdded": "추가됨",
+    "statusDeleted": "삭제됨",
+    "statusRenamed": "이름 변경됨",
+    "statusUntracked": "추적되지 않음",
+    "statusConflict": "충돌",
+    "openInFinder": "Finder에서 보기"
   }
 }

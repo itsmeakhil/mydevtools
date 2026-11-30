@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -17,7 +17,7 @@ import {
     IconTerminal2,
     IconTrash,
 } from "@tabler/icons-react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/nav";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 import { dbCli } from "@/lib/terminal/db-cli";
 import { openInTerminal } from "@/lib/terminal/open-in-terminal";
