@@ -87,7 +87,7 @@
     "lowlight": "^3.3.0",
     "lucide-react": "^1.72.0",
     "marked": "^18.2.0",
-    "monaco-editor": "^0.57.0",
+    "monaco-editor": "0.55.1",
     "mongodb": "^7.9.0",
     "mysql2": "^3.24.6",
     "next": "^16.4.6",
