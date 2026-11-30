@@ -18,6 +18,7 @@ import "./app/globals.css";
 import { I18nProvider } from "@/i18n/i18n-provider";
 import { DesktopInit } from "@/components/desktop/desktop-init";
 import { UpdateProgressModal } from "@/components/desktop/update-progress-modal";
+import { ErrorBoundary } from "@/components/error-boundary";
 import { routes } from "./routes";
 
 const router = createBrowserRouter(routes);
@@ -27,17 +28,23 @@ if (!rootEl) throw new Error("#root missing from index.html");
 
 createRoot(rootEl).render(
   <StrictMode>
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="dark"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <I18nProvider>
-        <DesktopInit />
-        <UpdateProgressModal />
-        <RouterProvider router={router} />
-      </I18nProvider>
-    </ThemeProvider>
+    {/* Nothing below the router can catch a throw from the providers, the
+        updater modal or the router itself, and a desktop window has no address
+        bar to escape a blank screen with. Next's global-error.tsx covered this
+        layer. */}
+    <ErrorBoundary label="app root">
+      <ThemeProvider
+        attribute="class"
+        defaultTheme="dark"
+        enableSystem
+        disableTransitionOnChange
+      >
+        <I18nProvider>
+          <DesktopInit />
+          <UpdateProgressModal />
+          <RouterProvider router={router} />
+        </I18nProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

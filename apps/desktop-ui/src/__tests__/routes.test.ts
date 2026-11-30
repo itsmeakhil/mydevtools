@@ -90,9 +90,16 @@ describe("the route table", () => {
     }
   });
 
+  it("leaves no path rendering an empty layout", () => {
+    // `/app` has children but used to have no index route, so AppContent
+    // mounted around an empty Outlet: a blank content pane where Next served
+    // the 404 page (src/app/app/ had a layout and no page).
+    expect(paths).toContain("/app");
+  });
+
   it("gives every page a window title", () => {
     const untitled = found
-      .filter((l) => l.path !== "*")
+      .filter((l) => l.path !== "/*")
       .filter((l) => typeof l.title !== "string" || l.title === "")
       .map((l) => l.path);
     expect(untitled).toEqual([]);

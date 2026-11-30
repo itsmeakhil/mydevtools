@@ -107,6 +107,48 @@ export function initialLocale(): AppLocale {
   return resolveLocale(readCookie(LEGACY_COOKIE));
 }
 
+/** Whether `app-locale` already holds a shipped locale. */
+export function hasStoredLocale(): boolean {
+  const stored = readLocalStorage(LOCALE_STORAGE_KEY);
+  return !!stored && LOCALES.includes(stored as AppLocale);
+}
+
+/**
+ * Whether the webview holds a language the user actually picked, as opposed to
+ * falling back to English. The legacy cookie counts: it is where the choice of
+ * every pre-`app-locale` install lives.
+ */
+export function hasExplicitLocalePreference(): boolean {
+  if (hasStoredLocale()) return true;
+  const cookie = readCookie(LEGACY_COOKIE);
+  return !!cookie && LOCALES.includes(cookie as AppLocale);
+}
+
+/**
+ * Reconciles the webview's locale with the one in the preferences row.
+ *
+ * The local choice wins whenever there is one. Packaged builds ignored the
+ * language picker until this release, so the stored row says "en" for users who
+ * had chosen otherwise — letting it win would revert them on upgrade. Returning
+ * `adoptFromDb: false` with a local locale is also what makes the save effect
+ * see a difference and finally write the real value back.
+ *
+ * The database only wins when the webview has nothing, which is the case that
+ * matters after restoring a backup onto a fresh install.
+ */
+export function resolvePreferredLocale(opts: {
+  local: AppLocale;
+  localIsExplicit: boolean;
+  stored: string | undefined | null;
+}): { locale: AppLocale; adoptFromDb: boolean } {
+  const { local, localIsExplicit, stored } = opts;
+  const dbLocale = stored && LOCALES.includes(stored as AppLocale) ? (stored as AppLocale) : null;
+  if (localIsExplicit || !dbLocale || dbLocale === local) {
+    return { locale: local, adoptFromDb: false };
+  }
+  return { locale: dbLocale, adoptFromDb: true };
+}
+
 export function storeLocale(locale: AppLocale): void {
   if (typeof localStorage === "undefined") return;
   try {

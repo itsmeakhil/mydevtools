@@ -3,10 +3,14 @@ import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
     darkMode: ["class"],
+    // index.html carries the body classes that used to live on Next's root
+    // layout, and src/* now holds the route table (the `todo-app contents`
+    // wrapper among others). Scanning all of src/ rather than three
+    // directories under it means moving a component cannot silently drop its
+    // styles. Pinned by src/__tests__/tailwind-content.test.ts.
     content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
   	extend: {

@@ -144,7 +144,12 @@ export const routes: RouteObject[] = [
             <Outlet />
           </AppContent>
         ),
+        handle: { title: "Not found" },
         children: [
+          // /app itself is not a page. Without this the layout would mount
+          // around an empty Outlet and show a blank pane; Next served the 404
+          // here, since src/app/app/ had a layout and no page.
+          { index: true, element: <NotFoundPage /> },
           ...TOOL_SLUGS.map(toolRoute),
           {
             path: "notes",
@@ -174,6 +179,7 @@ export const routes: RouteObject[] = [
 /** Every absolute path the table resolves. Asserted against the table itself. */
 export const ROUTE_PATHS: string[] = [
   "/",
+  "/app",
   "/dashboard",
   "/dashboard/activity",
   "/help",

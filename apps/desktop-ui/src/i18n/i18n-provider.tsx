@@ -5,6 +5,8 @@ import { IntlProvider } from "use-intl";
 
 import {
   EN_MESSAGES,
+  hasExplicitLocalePreference,
+  hasStoredLocale,
   htmlAttrs,
   initialLocale,
   loadMessages,
@@ -28,17 +30,22 @@ export function useSetLocale(): SetLocale {
 /**
  * Supplies messages to `useTranslations` and keeps <html lang/dir> in step.
  *
- * Starts on English and switches to the stored locale in an effect rather than
- * reading `localStorage` during the first render: while this still runs under
- * Next, the first client render has to match the server's HTML or hydration
- * breaks. Non-English users therefore get one English paint before their
- * catalogue chunk resolves.
+ * The locale is read synchronously on the first render — there is no server
+ * render to match, so deferring it to an effect would only buy an English,
+ * LTR first frame that then mirrors itself in front of an Arabic reader.
+ * `index.html`'s pre-paint script has already set `lang`/`dir` from the same
+ * key, so the effect below is a no-op on startup and only matters when the
+ * user switches language.
+ *
+ * Only the catalogue is asynchronous: every locale but English is its own
+ * chunk, so a non-English start shows English strings for the moment that
+ * import takes.
  */
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [{ locale, messages }, setState] = useState<{
     locale: AppLocale;
     messages: Messages;
-  }>({ locale: "en", messages: EN_MESSAGES });
+  }>(() => ({ locale: initialLocale(), messages: EN_MESSAGES }));
 
   // Guards against a stale catalogue landing last: switching ar → de resolves
   // two dynamic imports, and only the newest request may apply.
@@ -50,26 +57,46 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       setState({ locale: "en", messages: EN_MESSAGES });
       return;
     }
-    void loadMessages(next).then((loaded) => {
-      if (requestRef.current === token) setState({ locale: next, messages: loaded });
-    });
+    setState((prev) => (prev.locale === next ? prev : { ...prev, locale: next }));
+    void loadMessages(next)
+      .then((loaded) => {
+        if (requestRef.current === token) setState({ locale: next, messages: loaded });
+      })
+      .catch((error) => {
+        // Stay on English strings rather than crash; say why in the console.
+        console.error(`[i18n] could not load the ${next} catalogue`, error);
+      });
   }, []);
 
-  // Adopt the stored choice once, after mount. English is already in state, so
-  // only a non-English choice has anything to do.
+  // Finish migrating a legacy NEXT_LOCALE install: `initialLocale()` reads that
+  // cookie but does not write it, so without this the choice would be re-derived
+  // from the cookie on every launch and would never become the stored value.
   useEffect(() => {
-    const stored = initialLocale();
-    if (stored === "en") return;
+    if (hasStoredLocale()) return;
+    if (hasExplicitLocalePreference()) storeLocale(locale);
+    // Startup only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Fetch the catalogue for the locale the first render already adopted.
+  useEffect(() => {
+    if (locale === "en") return;
     let cancelled = false;
     const token = ++requestRef.current;
-    void loadMessages(stored).then((loaded) => {
-      if (!cancelled && requestRef.current === token) {
-        setState({ locale: stored, messages: loaded });
-      }
-    });
+    void loadMessages(locale)
+      .then((loaded) => {
+        if (!cancelled && requestRef.current === token) {
+          setState({ locale, messages: loaded });
+        }
+      })
+      .catch((error) => {
+        console.error(`[i18n] could not load the ${locale} catalogue`, error);
+      });
     return () => {
       cancelled = true; // discard an in-flight load on unmount
     };
+    // Startup only: later changes go through `load`, which fetches itself.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

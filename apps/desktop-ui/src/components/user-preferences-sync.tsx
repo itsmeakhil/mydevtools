@@ -4,7 +4,12 @@ import { useEffect, useMemo, useRef } from "react";
 import { useTheme } from "next-themes";
 import { useLocale } from "use-intl";
 import { useSetLocale } from "@/i18n/i18n-provider";
-import { LOCALES, type AppLocale } from "@/i18n/locales";
+import {
+  LOCALES,
+  hasExplicitLocalePreference,
+  resolvePreferredLocale,
+  type AppLocale,
+} from "@/i18n/locales";
 import useAuth from "@/utils/useAuth";
 import { useColorTheme } from "@/hooks/use-color-theme";
 import { isAccentColor } from "@/lib/accent-color";
@@ -26,6 +31,12 @@ export function UserPreferencesSync() {
   const { theme, setTheme } = useTheme();
   const locale = useLocale();
   const setLocale = useSetLocale();
+  /**
+   * Whether the webview already held a language the user picked, sampled once
+   * before anything in this component can write one. Decides who wins when the
+   * preferences row disagrees — see resolvePreferredLocale.
+   */
+  const localeIsLocalChoiceRef = useRef(hasExplicitLocalePreference());
   const { colorTheme, setColorTheme } = useColorTheme();
 
   const hydratedRef = useRef(false);
@@ -76,7 +87,12 @@ export function UserPreferencesSync() {
         // Apply server snapshot to lastSavedRef BEFORE setTheme/setLocale/setColorTheme so the
         // save effect never sees hydrated=true with a stale lastSavedRef mismatch.
         const nextTheme = isThemePreference(data.theme) ? data.theme : normalizedTheme;
-        const nextLocale = isSupportedLocale(data.locale) ? data.locale : locale;
+        const preferredLocale = resolvePreferredLocale({
+          local: locale as AppLocale,
+          localIsExplicit: localeIsLocalChoiceRef.current,
+          stored: data.locale,
+        })
+        const nextLocale = preferredLocale.locale;
         const nextAccent = isColorTheme(data.accentColor) ? data.accentColor : colorTheme;
         lastSavedRef.current = JSON.stringify({
           theme: nextTheme,
@@ -88,8 +104,22 @@ export function UserPreferencesSync() {
           setTheme(data.theme);
         }
 
-        if (isSupportedLocale(data.locale) && data.locale !== locale) {
-          setLocale(data.locale);
+        if (preferredLocale.adoptFromDb) {
+          setLocale(preferredLocale.locale);
+        } else if (isSupportedLocale(data.locale) && data.locale !== nextLocale) {
+          // The row still holds the value from before packaged builds could
+          // apply the picker (always "en"), so the save effect would never see
+          // a difference and the real choice would never be written. Write it
+          // once, here, rather than reworking the suppress window below — which
+          // exists to stop exactly this kind of echo and would swallow it.
+          const migrated = { theme: nextTheme, locale: nextLocale, accentColor: nextAccent };
+          void patchUserPreferences(migrated)
+            .then(() => {
+              lastSavedRef.current = JSON.stringify(migrated);
+            })
+            .catch((error) => {
+              console.error("Error writing the migrated locale:", error);
+            });
         }
 
         if (isColorTheme(data.accentColor) && data.accentColor !== colorTheme) {
