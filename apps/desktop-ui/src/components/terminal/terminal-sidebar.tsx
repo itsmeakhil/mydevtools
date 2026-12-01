@@ -3,12 +3,12 @@
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
-import { IconChevronRight, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
+import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { WorktreeDialog } from "@/components/terminal/launch-menu"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
-import type { PullRequest } from "@/lib/desktop/terminal-bridge"
+import { terminalAgentUsage, type AgentUsage, type PullRequest } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
 import { ago, duration } from "@/lib/terminal/util"
@@ -385,14 +385,87 @@ const ProjectRow = React.memo(function ProjectRow({
   )
 })
 
+/** How often an agent's limit file is re-read. It only changes when the agent answers a prompt. */
+const USAGE_POLL_MS = 60_000
+
+/**
+ * Agent limit meters, from what the agent CLIs already wrote on this machine. Only Codex records
+ * its windows locally today, so this is usually one or two chips or nothing at all — an agent that
+ * reports nothing gets no chip, never a 0% that would read as headroom.
+ */
+function UsageMeters() {
+  const t = useTranslations("Workspaces")
+  const locale = useLocale()
+  // The reading and the moment it was taken, so the countdown is dated by the poll, not by render.
+  const [got, setGot] = React.useState<{ rows: AgentUsage[]; at: number }>({ rows: [], at: 0 })
+  React.useEffect(() => {
+    let live = true
+    const tick = () =>
+      terminalAgentUsage().then(
+        (r) => live && setGot({ rows: r, at: Date.now() }),
+        () => {},
+      )
+    void tick()
+    const h = setInterval(tick, USAGE_POLL_MS)
+    return () => {
+      live = false
+      clearInterval(h)
+    }
+  }, [])
+  if (got.rows.length === 0) return null
+  const pct = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100)
+  return (
+    <div className="flex flex-wrap items-center gap-1 px-2.5 pb-1.5" aria-label={t("usageTitle")}>
+      {got.rows.map((r) => {
+        const window = duration(r.windowMinutes * 60_000, locale)
+        return (
+          <span
+            key={`${r.agent}-${r.windowMinutes}`}
+            title={t("usageTooltip", {
+              agent: agentName(r.agent),
+              percent: pct(r.percent),
+              window,
+              when: duration(r.resetsAt * 1000 - got.at, locale),
+            })}
+            className="rounded bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] tabular-nums text-muted-foreground"
+          >
+            {pct(r.percent)} {window}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
+function FooterButton({ icon: Icon, label, shortcut, onClick }: {
+  icon: React.ElementType
+  label: string
+  shortcut?: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+    >
+      <Icon className="size-4 shrink-0" aria-hidden />
+      {label}
+      {shortcut && <kbd className="ml-auto font-sans text-[11px] text-muted-foreground">{shortcut}</kbd>}
+    </button>
+  )
+}
+
 export function TerminalSidebar({
-  git, onAddProject, onRemoveProject, onSearch,
+  git, onAddProject, onRemoveProject, onSearch, onSchedules,
 }: {
   git: Record<string, GitInfo>
   onAddProject: () => void
   onRemoveProject: (p: TerminalProject) => void
   /** Opens the search + History dialog (⌘⇧F). */
   onSearch: () => void
+  /** Opens the active project's Schedules; absent while there is no project to schedule for. */
+  onSchedules?: () => void
 }) {
   const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
@@ -442,23 +515,10 @@ export function TerminalSidebar({
         ))}
       </div>
       <div className="shrink-0 border-t border-border p-2">
-        <button
-          type="button"
-          onClick={onSearch}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
-        >
-          <IconSearch className="size-4 shrink-0" aria-hidden />
-          {t("searchTitle")}
-          <kbd className="ml-auto font-sans text-[11px] text-muted-foreground">⌘⇧F</kbd>
-        </button>
-        <button
-          type="button"
-          onClick={onAddProject}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
-        >
-          <IconFolderPlus className="size-4 shrink-0" aria-hidden />
-          {t("addProject")}
-        </button>
+        <UsageMeters />
+        <FooterButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
+        {onSchedules && <FooterButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
+        <FooterButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
       </div>
     </>
   )

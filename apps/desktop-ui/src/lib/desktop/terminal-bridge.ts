@@ -131,6 +131,12 @@ export interface SearchOpts { ignoreCase: boolean; regex: boolean }
 export const terminalSearch = (path: string, query: string, opts?: SearchOpts) =>
   invoke<SearchHit[]>("terminal_search", { path, query, opts })
 
+/** One agent rate-limit window still open; `resetsAt` is in seconds since the epoch. */
+export interface AgentUsage { agent: string; percent: number; windowMinutes: number; resetsAt: number }
+/** Limit windows the agent CLIs recorded on this machine (Codex only today). Empty for an agent
+ *  that records nothing, so the UI shows no meter rather than a zero that looks like headroom. */
+export const terminalAgentUsage = () => invoke<AgentUsage[]>("terminal_agent_usage")
+
 /** One entry of a folder; `modified` is seconds since the epoch (0 = unknown). */
 export interface DirEntry { name: string; isDir: boolean; modified: number }
 /** One level of the folder at `path`, unsorted. */

@@ -33,7 +33,7 @@ beforeEach(() => {
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true })
+  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [] })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -850,6 +850,44 @@ describe("terminal store", () => {
       expect(S().prs).toBe(first) // same number, same state: nothing the sidebar draws moved
       S().setPr("/x/app", { ...pr, state: "MERGED" })
       expect(S().prs["/x/app"]?.state).toBe("MERGED")
+    })
+
+    it("a due schedule opens one tab with its command, and only once", async () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Morning", command: "claude", at: "09:00" })
+      S().addSchedule({ projectId: pid, name: "Evening", command: "npm test", at: "18:00" })
+
+      S().runDueSchedules()
+      const tabs = S().projects[0].tabs
+      expect(tabs.map((t) => t.name)).toEqual(["Terminal 1", "Morning"])
+      expect(S().runOnStart[tabLeafIds(tabs[1])[0]]).toBe("claude")
+      expect(S().schedules[0].lastRun).toBe(Date.now())
+
+      // A tick a minute later must not open it again.
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 1, 0))
+      S().runDueSchedules()
+      expect(S().projects[0].tabs).toHaveLength(2)
+
+      // Saved with the layout and restored on load.
+      await S().flushNow()
+      expect(mockSave.mock.calls.at(-1)![0].schedules).toHaveLength(2)
+      useTerminalStore.setState({ loaded: false, dirty: false, schedules: [] })
+      mockLoad.mockResolvedValue({
+        projects: [],
+        activeProjectId: null,
+        schedules: [{ id: "s1", projectId: pid, name: "Morning", command: "claude", at: "09:00" }],
+      })
+      await S().load()
+      expect(S().schedules.map((s) => s.command)).toEqual(["claude"])
+    })
+
+    it("a schedule whose project was removed is marked run, not thrown on", () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addSchedule({ projectId: "gone", name: "x", command: "claude", at: "09:00" })
+      expect(() => S().runDueSchedules()).not.toThrow()
+      expect(S().schedules[0].lastRun).toBe(Date.now())
     })
 
     it("load pushes every project's preference to Rust", async () => {
