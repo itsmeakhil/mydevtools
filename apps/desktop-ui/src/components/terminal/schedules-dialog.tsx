@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
+import { dueAt } from "@/lib/terminal/schedules"
 import { cn } from "@/lib/utils"
 
 const S = () => useTerminalStore.getState()
@@ -67,6 +68,7 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
   onOpenChange: (o: boolean) => void
 }) {
   const t = useTranslations("Workspaces")
+  const locale = useLocale()
   const all = useTerminalStore((s) => s.schedules)
   const mine = React.useMemo(() => all.filter((s) => s.projectId === project.id), [all, project.id])
 
@@ -76,6 +78,12 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
   const [days, setDays] = React.useState<number[]>([])
 
   const toggleDay = (list: number[], day: number) => (list.includes(day) ? list.filter((d) => d !== day) : [...list, day])
+  // The row reads the clock the way the input writes it — 10:46 PM where the machine says so.
+  const clock = (at: string) => {
+    // Any day will do: only the hour and minute are drawn.
+    const d = dueAt(at, 0)
+    return d === null ? at : new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }).format(d)
+  }
 
   const add = (e: React.FormEvent) => {
     e.preventDefault()
@@ -101,7 +109,7 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
             {mine.map((s) => (
               <li key={s.id} className="grid gap-1 rounded-md border border-border px-2 py-1.5 text-[13px]">
                 <span className="flex items-center gap-2">
-                  <span className="shrink-0 tabular-nums">{s.at}</span>
+                  <span className="shrink-0 tabular-nums">{clock(s.at)}</span>
                   <span className="min-w-0 flex-1">
                     {s.name && <span className="block truncate">{s.name}</span>}
                     <span className="block truncate font-mono text-[12px] text-muted-foreground">{s.command}</span>
