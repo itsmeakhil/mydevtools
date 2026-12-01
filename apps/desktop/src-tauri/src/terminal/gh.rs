@@ -93,26 +93,62 @@ fn parse_pr(text: &str) -> Option<PullRequest> {
     })
 }
 
+/// `gh` makes a network call; a hung one must not hold a blocking thread for the session.
+const TIMEOUT: std::time::Duration = std::time::Duration::from_secs(20);
+const POLL: std::time::Duration = std::time::Duration::from_millis(50);
+
+/// Runs `cmd`, killing it if it outlives [`TIMEOUT`].
+///
+/// `Err(())` means it could not start at all (the binary is missing). `Ok(None)` covers every
+/// other failure — a non-zero exit, unreadable output, or the timeout — so a caller that only
+/// wants the happy answer cannot mistake "did not finish" for "nothing there".
+fn capped(cmd: std::process::Command) -> Result<Option<Vec<u8>>, ()> {
+    capped_with(cmd, TIMEOUT)
+}
+
+fn capped_with(mut cmd: std::process::Command, timeout: std::time::Duration) -> Result<Option<Vec<u8>>, ()> {
+    let mut child = cmd.stdout(std::process::Stdio::piped()).spawn().map_err(|_| ())?;
+    let start = std::time::Instant::now();
+    let status = loop {
+        match child.try_wait() {
+            Ok(Some(s)) => break s,
+            Ok(None) => {}
+            Err(_) => return Ok(None),
+        }
+        if start.elapsed() >= timeout {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Ok(None);
+        }
+        std::thread::sleep(POLL);
+    };
+    if !status.success() {
+        return Ok(None); // no PR for this branch, not signed in, not a GitHub remote
+    }
+    // Read after exit: `gh pr view --json` writes far less than a pipe buffer, and a command that
+    // did fill one would have been killed by the timeout above rather than deadlock us here.
+    let mut buf = Vec::new();
+    let Some(mut out) = child.stdout.take() else { return Ok(None) };
+    std::io::Read::read_to_end(&mut out, &mut buf).map_err(|_| ()).ok();
+    Ok(Some(buf))
+}
+
 /// The PR of the branch checked out in `dir`.
 pub fn pr(dir: &Path) -> GhPr {
-    // ponytail: no timeout — `gh` makes a network call and `std::process` cannot cap it. The UI
-    // polls this behind a single-flight, so a slow call delays the panel but never stacks up.
-    // Give it a real timeout if a hung `gh` ever leaks blocking threads.
-    let out = std::process::Command::new("gh")
-        .args(["pr", "view", "--json", FIELDS])
+    let mut cmd = std::process::Command::new("gh");
+    cmd.args(["pr", "view", "--json", FIELDS])
         .current_dir(dir)
         .env("GH_NO_UPDATE_NOTIFIER", "1")
         .env("GH_PAGER", "cat")
         .env("CLICOLOR", "0")
         .stdin(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .output();
-    let Ok(out) = out else {
-        return GhPr::default(); // gh is not installed
-    };
-    GhPr {
-        available: true,
-        pr: out.status.success().then(|| parse_pr(&String::from_utf8_lossy(&out.stdout))).flatten(),
+        .stderr(std::process::Stdio::null());
+    match capped(cmd) {
+        Err(()) => GhPr::default(), // gh is not installed
+        Ok(out) => GhPr {
+            available: true,
+            pr: out.and_then(|o| parse_pr(&String::from_utf8_lossy(&o))),
+        },
     }
 }
 
@@ -126,6 +162,21 @@ pub async fn terminal_gh_pr(path: String) -> GhPr {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_hung_command_is_killed_and_a_missing_one_is_told_apart() {
+        let out = capped_with(std::process::Command::new("echo"), std::time::Duration::from_secs(5));
+        assert_eq!(out, Ok(Some(b"\n".to_vec())));
+
+        let mut slow = std::process::Command::new("sleep");
+        slow.arg("30");
+        let start = std::time::Instant::now();
+        assert_eq!(capped_with(slow, std::time::Duration::from_millis(100)), Ok(None));
+        assert!(start.elapsed() < std::time::Duration::from_secs(5), "it waited for the command");
+
+        let missing = std::process::Command::new("mydevtools-no-such-binary");
+        assert_eq!(capped_with(missing, std::time::Duration::from_secs(1)), Err(()));
+    }
 
     #[test]
     fn rolls_up_both_check_shapes_and_treats_the_unknown_as_pending() {

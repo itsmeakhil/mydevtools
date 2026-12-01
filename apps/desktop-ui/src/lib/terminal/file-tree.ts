@@ -42,6 +42,17 @@ export function languageForFile(nameOrPath: string): string {
   return (dot > 0 && LANGUAGES[name.slice(dot + 1).toLowerCase()]) || "plaintext"
 }
 
+/**
+ * Folders between `root` and `file`, outermost first — what the tree has to open for `file`'s row
+ * to exist. Empty for a file outside the root, for the root's own children, and for no file.
+ */
+export function ancestors(root: string, file: string | undefined): string[] {
+  if (!file || !file.startsWith(`${root}/`)) return []
+  const parts = file.slice(root.length + 1).split("/").slice(0, -1)
+  let dir = root
+  return parts.map((part) => (dir = `${dir}/${part}`))
+}
+
 /** Folder a new entry goes into: the selected folder, a selected file's folder, else the root. */
 export const createTarget = (root: string, selected: { path: string; isDir: boolean } | null) =>
   !selected ? root : selected.isDir ? selected.path : selected.path.slice(0, selected.path.lastIndexOf("/")) || root

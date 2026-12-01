@@ -1,4 +1,4 @@
-import { createTarget, languageForFile, sortEntries } from "@/lib/terminal/file-tree"
+import { ancestors, createTarget, languageForFile, sortEntries } from "@/lib/terminal/file-tree"
 
 const e = (name: string, isDir = false, modified = 0) => ({ name, isDir, modified })
 
@@ -45,5 +45,19 @@ describe("createTarget", () => {
     expect(createTarget("/r", null)).toBe("/r")
     expect(createTarget("/r", { path: "/r/src", isDir: true })).toBe("/r/src")
     expect(createTarget("/r", { path: "/r/src/a.ts", isDir: false })).toBe("/r/src")
+  })
+})
+
+describe("ancestors", () => {
+  it("lists the folders the tree must open for a file, outermost first", () => {
+    expect(ancestors("/r", "/r/src/app/page.tsx")).toEqual(["/r/src", "/r/src/app"])
+    expect(ancestors("/r", "/r/README.md")).toEqual([])
+  })
+
+  it("stays empty for no file and for one outside the workspace", () => {
+    expect(ancestors("/r", undefined)).toEqual([])
+    expect(ancestors("/r", "/other/src/a.ts")).toEqual([])
+    // A sibling whose name merely starts with the root is not inside it.
+    expect(ancestors("/r", "/root/src/a.ts")).toEqual([])
   })
 })

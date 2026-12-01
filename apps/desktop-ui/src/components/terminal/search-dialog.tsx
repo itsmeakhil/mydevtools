@@ -43,6 +43,24 @@ function Row({ icon: Icon, title, subtitle, trailing, onSelect }: {
   )
 }
 
+/** One of the two search modifiers, drawn the way editors draw them: the symbol itself, pressed. */
+function Toggle({ on, label, text, onClick }: { on: boolean; label: string; text: string; onClick: () => void }) {
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      aria-pressed={on}
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className={cn("h-8 w-8 shrink-0 font-mono text-[12px]", on ? "bg-primary/[0.14] text-foreground" : "text-muted-foreground")}
+    >
+      {text}
+    </Button>
+  )
+}
+
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <>
@@ -72,9 +90,11 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
   const projects = useTerminalStore((s) => s.projects)
   const closed = useTerminalStore((s) => s.closed)
   const [query, setQuery] = React.useState("")
+  const [ignoreCase, setIgnoreCase] = React.useState(false)
+  const [regex, setRegex] = React.useState(false)
   // The answer is kept with the question it answers, so a slow `rg` finishing after the query
   // moved on is simply ignored — and clearing the box needs no state change at all.
-  const [got, setGot] = React.useState<{ q: string; folder: string; hits: SearchHit[]; error: string | null } | null>(null)
+  const [got, setGot] = React.useState<{ key: string; hits: SearchHit[]; error: string | null } | null>(null)
   // Fixed for one visit: the layout mounts this only while it is open, so each open is fresh.
   const [now] = React.useState(() => Date.now())
 
@@ -86,22 +106,25 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
   )
 
   const searching = open && !!folder && q.length >= MIN_QUERY
+  // One key for the whole question — query, folder and both toggles — so an answer is only ever
+  // shown for the question that is still on screen.
+  const key = `${+ignoreCase}${+regex}\u0000${folder}\u0000${q}`
   React.useEffect(() => {
     if (!searching) return
     let live = true
     const h = setTimeout(() => {
-      terminalSearch(folder, q).then(
-        (r) => live && setGot({ q, folder, hits: r, error: null }),
-        (e: unknown) => live && setGot({ q, folder, hits: [], error: errMsg(e) }),
+      terminalSearch(folder, q, { ignoreCase, regex }).then(
+        (r) => live && setGot({ key, hits: r, error: null }),
+        (e: unknown) => live && setGot({ key, hits: [], error: errMsg(e) }),
       )
     }, DEBOUNCE_MS)
     return () => {
       live = false
       clearTimeout(h)
     }
-  }, [searching, folder, q])
+  }, [searching, folder, q, ignoreCase, regex, key])
 
-  const answer = searching && got?.q === q && got.folder === folder ? got : null
+  const answer = searching && got?.key === key ? got : null
   const hits = answer?.hits ?? []
   const error = answer?.error ?? null
   const busy = searching && !answer
@@ -134,13 +157,17 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
           <DialogTitle>{t("searchTitle")}</DialogTitle>
           <DialogDescription>{t("searchBody")}</DialogDescription>
         </DialogHeader>
-        <Input
-          autoFocus
-          value={query}
-          aria-label={t("searchTitle")}
-          placeholder={t("searchPlaceholder")}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <div className="flex items-center gap-1">
+          <Input
+            autoFocus
+            value={query}
+            aria-label={t("searchTitle")}
+            placeholder={t("searchPlaceholder")}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <Toggle on={ignoreCase} label={t("searchIgnoreCase")} text="Aa" onClick={() => setIgnoreCase((v) => !v)} />
+          <Toggle on={regex} label={t("searchRegex")} text=".*" onClick={() => setRegex((v) => !v)} />
+        </div>
         <div className="max-h-96 min-h-24 overflow-y-auto">
           {tabs.length > 0 && (
             <Section label={t("searchWorkspaces")}>

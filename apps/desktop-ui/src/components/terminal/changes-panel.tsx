@@ -324,12 +324,14 @@ function PrPanel({ pr }: { pr: PullRequest }) {
   )
 }
 
-export function ChangesPanel({ project, visible, pr, onClose }: {
+export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   project: TerminalProject
   /** False while the tool is in the background: stops the poll. */
   visible: boolean
   /** The workspace's pull request, polled by the layout; null when there is none to show. */
   pr: PullRequest | null
+  /** Absolute path of the open file tab, so the Files tree can follow it. */
+  activeFile?: string
   onClose: () => void
 }) {
   const t = useTranslations("Workspaces")
@@ -455,7 +457,7 @@ export function ChangesPanel({ project, visible, pr, onClose }: {
       </div>
 
       {tab === "files" ? (
-        <FilesPanel key={filesRoot} root={filesRoot} visible={visible} onOpen={openAbs} />
+        <FilesPanel key={filesRoot} root={filesRoot} visible={visible} activeFile={activeFile} onOpen={openAbs} />
       ) : tab === "pr" && pr ? (
         <PrPanel pr={pr} />
       ) : (
