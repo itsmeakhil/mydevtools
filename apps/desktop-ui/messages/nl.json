@@ -644,7 +644,9 @@
       "cancel": "Annuleren",
       "confirmDelete": "Verwijderen",
       "noteOptionsAria": "Notitieopties",
-      "hideSidebarAria": "Zijbalk verbergen"
+      "hideSidebarAria": "Zijbalk verbergen",
+      "expand": "Uitvouwen",
+      "collapse": "Samenvouwen"
     },
     "editor": {
       "emptyState": "Selecteer een notitie of maak een nieuwe aan om te beginnen.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Wachtwoord succesvol bijgewerkt",
       "toastUpdateFailed": "Wachtwoord bijwerken mislukt",
       "totpTooShort": "TOTP-geheim is te kort (minimaal 8 tekens)",
-      "totpNotBase32": "TOTP-geheim moet Base32 zijn (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-geheim moet Base32 zijn (A–Z, 2–7)",
+      "removeTag": "Tag {tag} verwijderen"
     },
     "security": {
       "vaultHealth": "Kluisgezondheid",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Verwijderen …",
       "bulkDeleteConfirm": "Alles verwijderen",
       "queryErrorTitle": "Kan documenten niet laden",
-      "retry": "Opnieuw proberen"
+      "retry": "Opnieuw proberen",
+      "resizeColumn": "Grootte van kolom {name} wijzigen"
     },
     "tabs": {
       "filterActive": "Actief filter toegepast",

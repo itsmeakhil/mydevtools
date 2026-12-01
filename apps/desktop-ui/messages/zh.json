@@ -644,7 +644,9 @@
       "cancel": "取消",
       "confirmDelete": "删除",
       "noteOptionsAria": "笔记选项",
-      "hideSidebarAria": "隐藏侧边栏"
+      "hideSidebarAria": "隐藏侧边栏",
+      "expand": "展开",
+      "collapse": "折叠"
     },
     "editor": {
       "emptyState": "选择一篇笔记或新建一篇以开始。",
@@ -800,7 +802,8 @@
       "toastUpdated": "密码更新成功",
       "toastUpdateFailed": "更新密码失败",
       "totpTooShort": "TOTP 密钥太短（至少 8 个字符）",
-      "totpNotBase32": "TOTP 密钥必须为 Base32（A–Z、2–7）"
+      "totpNotBase32": "TOTP 密钥必须为 Base32（A–Z、2–7）",
+      "removeTag": "移除标签 {tag}"
     },
     "security": {
       "vaultHealth": "保险库健康度",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "正在删除…",
       "bulkDeleteConfirm": "全部删除",
       "queryErrorTitle": "加载文档失败",
-      "retry": "重试"
+      "retry": "重试",
+      "resizeColumn": "调整{name}列的宽度"
     },
     "tabs": {
       "filterActive": "已应用筛选",

@@ -644,7 +644,9 @@
       "cancel": "Отмена",
       "confirmDelete": "Удалить",
       "noteOptionsAria": "Параметры заметки",
-      "hideSidebarAria": "Скрыть боковую панель"
+      "hideSidebarAria": "Скрыть боковую панель",
+      "expand": "Развернуть",
+      "collapse": "Свернуть"
     },
     "editor": {
       "emptyState": "Выберите заметку или создайте новую, чтобы начать.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Пароль успешно обновлён",
       "toastUpdateFailed": "Не удалось обновить пароль",
       "totpTooShort": "Секрет TOTP слишком короткий (минимум 8 символов)",
-      "totpNotBase32": "Секрет TOTP должен быть в Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Секрет TOTP должен быть в Base32 (A–Z, 2–7)",
+      "removeTag": "Удалить тег {tag}"
     },
     "security": {
       "vaultHealth": "Состояние хранилища",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Удаление…",
       "bulkDeleteConfirm": "Удалить все",
       "queryErrorTitle": "Не удалось загрузить документы",
-      "retry": "Повторить"
+      "retry": "Повторить",
+      "resizeColumn": "Изменить размер столбца {name}"
     },
     "tabs": {
       "filterActive": "Активный фильтр применён",

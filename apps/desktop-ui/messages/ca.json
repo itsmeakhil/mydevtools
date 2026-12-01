@@ -644,7 +644,9 @@
       "cancel": "Cancel·la",
       "confirmDelete": "Elimina",
       "noteOptionsAria": "Opcions de la nota",
-      "hideSidebarAria": "Amaga la barra lateral"
+      "hideSidebarAria": "Amaga la barra lateral",
+      "expand": "Desplega",
+      "collapse": "Replega"
     },
     "editor": {
       "emptyState": "Selecciona una nota o crea'n una de nova per començar.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Contrasenya actualitzada correctament",
       "toastUpdateFailed": "No s'ha pogut actualitzar la contrasenya",
       "totpTooShort": "El secret TOTP és massa curt (mínim 8 caràcters)",
-      "totpNotBase32": "El secret TOTP ha de ser Base32 (A–Z, 2–7)"
+      "totpNotBase32": "El secret TOTP ha de ser Base32 (A–Z, 2–7)",
+      "removeTag": "Elimina l'etiqueta {tag}"
     },
     "security": {
       "vaultHealth": "Salut del coffre",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "S'està suprimint…",
       "bulkDeleteConfirm": "Suprimeix-ho tot",
       "queryErrorTitle": "No s'han pogut carregar els documents",
-      "retry": "Torna-ho a provar"
+      "retry": "Torna-ho a provar",
+      "resizeColumn": "Redimensiona la columna {name}"
     },
     "tabs": {
       "filterActive": "Filtre actiu aplicat",

@@ -644,7 +644,9 @@
       "cancel": "إلغاء",
       "confirmDelete": "حذف",
       "noteOptionsAria": "خيارات الملاحظة",
-      "hideSidebarAria": "إخفاء الشريط الجانبي"
+      "hideSidebarAria": "إخفاء الشريط الجانبي",
+      "expand": "توسيع",
+      "collapse": "طي"
     },
     "editor": {
       "emptyState": "اختر ملاحظة أو أنشئ ملاحظة جديدة للبدء.",
@@ -800,7 +802,8 @@
       "toastUpdated": "تم تحديث كلمة المرور بنجاح",
       "toastUpdateFailed": "فشل تحديث كلمة المرور",
       "totpTooShort": "سر TOTP قصير جدًا (٨ أحرف على الأقل)",
-      "totpNotBase32": "يجب أن يكون سر TOTP بترميز Base32 (A–Z، 2–7)"
+      "totpNotBase32": "يجب أن يكون سر TOTP بترميز Base32 (A–Z، 2–7)",
+      "removeTag": "إزالة الوسم {tag}"
     },
     "security": {
       "vaultHealth": "صحة الخزنة",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "جارٍ الحذف...",
       "bulkDeleteConfirm": "حذف الكل",
       "queryErrorTitle": "فشل تحميل المستندات",
-      "retry": "إعادة المحاولة"
+      "retry": "إعادة المحاولة",
+      "resizeColumn": "تغيير حجم العمود {name}"
     },
     "tabs": {
       "filterActive": "مرشح نشط مطبّق",

@@ -644,7 +644,9 @@
       "cancel": "Cancel",
       "confirmDelete": "Delete",
       "noteOptionsAria": "Note options",
-      "hideSidebarAria": "Ukryj pasek boczny"
+      "hideSidebarAria": "Ukryj pasek boczny",
+      "expand": "Rozwiń",
+      "collapse": "Zwiń"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Password updated successfully",
       "toastUpdateFailed": "Failed to update password",
       "totpTooShort": "Sekret TOTP jest za krótki (minimum 8 znaków)",
-      "totpNotBase32": "Sekret TOTP musi być w Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Sekret TOTP musi być w Base32 (A–Z, 2–7)",
+      "removeTag": "Usuń tag {tag}"
     },
     "security": {
       "vaultHealth": "Vault health",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Usuwanie…",
       "bulkDeleteConfirm": "Usuń wszystko",
       "queryErrorTitle": "Nie udało się załadować dokumentów",
-      "retry": "Spróbuj ponownie"
+      "retry": "Spróbuj ponownie",
+      "resizeColumn": "Zmień szerokość kolumny {name}"
     },
     "tabs": {
       "filterActive": "Active filter applied",

@@ -644,7 +644,9 @@
       "cancel": "Batal",
       "confirmDelete": "Padam",
       "noteOptionsAria": "Pilihan nota",
-      "hideSidebarAria": "Sembunyikan bar sisi"
+      "hideSidebarAria": "Sembunyikan bar sisi",
+      "expand": "Kembangkan",
+      "collapse": "Kuncupkan"
     },
     "editor": {
       "emptyState": "Pilih nota atau cipta yang baharu untuk bermula.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Kata laluan berjaya dikemas kini",
       "toastUpdateFailed": "Gagal mengemas kini kata laluan",
       "totpTooShort": "Rahsia TOTP terlalu pendek (minimum 8 aksara)",
-      "totpNotBase32": "Rahsia TOTP mestilah Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Rahsia TOTP mestilah Base32 (A–Z, 2–7)",
+      "removeTag": "Buang tag {tag}"
     },
     "security": {
       "vaultHealth": "Kesihatan peti besi",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Memadam...",
       "bulkDeleteConfirm": "Padam Semua",
       "queryErrorTitle": "Gagal memuatkan dokumen",
-      "retry": "Cuba Semula"
+      "retry": "Cuba Semula",
+      "resizeColumn": "Ubah saiz lajur {name}"
     },
     "tabs": {
       "filterActive": "Penapis aktif digunakan",

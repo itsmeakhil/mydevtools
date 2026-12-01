@@ -644,7 +644,9 @@
       "cancel": "Avbryt",
       "confirmDelete": "Ta bort",
       "noteOptionsAria": "Anteckningsalternativ",
-      "hideSidebarAria": "Dölj sidopanel"
+      "hideSidebarAria": "Dölj sidopanel",
+      "expand": "Expandera",
+      "collapse": "Fäll ihop"
     },
     "editor": {
       "emptyState": "Välj en anteckning eller skapa en ny för att komma igång.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Lösenord uppdaterat",
       "toastUpdateFailed": "Misslyckades att uppdatera lösenord",
       "totpTooShort": "TOTP-hemligheten är för kort (minst 8 tecken)",
-      "totpNotBase32": "TOTP-hemligheten måste vara Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-hemligheten måste vara Base32 (A–Z, 2–7)",
+      "removeTag": "Ta bort tagg {tag}"
     },
     "security": {
       "vaultHealth": "Valvhälsa",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Raderar...",
       "bulkDeleteConfirm": "Radera alla",
       "queryErrorTitle": "Misslyckades att läsa in dokument",
-      "retry": "Försök igen"
+      "retry": "Försök igen",
+      "resizeColumn": "Ändra storlek på kolumnen {name}"
     },
     "tabs": {
       "filterActive": "Aktivt filter tillämpat",

@@ -644,7 +644,9 @@
       "cancel": "Скасувати",
       "confirmDelete": "Видалити",
       "noteOptionsAria": "Опції нотатки",
-      "hideSidebarAria": "Приховати бічну панель"
+      "hideSidebarAria": "Приховати бічну панель",
+      "expand": "Розгорнути",
+      "collapse": "Згорнути"
     },
     "editor": {
       "emptyState": "Оберіть нотатку або створіть нову, щоб почати.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Пароль оновлено успішно",
       "toastUpdateFailed": "Не вдалося оновити пароль",
       "totpTooShort": "Секрет TOTP закороткий (щонайменше 8 символів)",
-      "totpNotBase32": "Секрет TOTP має бути в Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Секрет TOTP має бути в Base32 (A–Z, 2–7)",
+      "removeTag": "Видалити тег {tag}"
     },
     "security": {
       "vaultHealth": "Стан сховища",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Видалення...",
       "bulkDeleteConfirm": "Видалити все",
       "queryErrorTitle": "Не вдалося завантажити документи",
-      "retry": "Повторити"
+      "retry": "Повторити",
+      "resizeColumn": "Змінити розмір стовпця {name}"
     },
     "tabs": {
       "filterActive": "Активний фільтр застосовано",
