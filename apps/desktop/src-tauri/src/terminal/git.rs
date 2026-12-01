@@ -347,6 +347,122 @@ pub fn branches(dir: &Path) -> Result<Branches, String> {
     })
 }
 
+/// Paths accepted by one stage/unstage call.
+const MAX_STAGE_PATHS: usize = 500;
+
+/// The repo root of `dir`; every write below runs from there, so the panel's
+/// repo-relative paths mean the same thing whatever folder the project points at.
+fn root(dir: &Path) -> Result<PathBuf, String> {
+    Ok(PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?))
+}
+
+/// Paths come from `git status`, but they still reach a command line: refuse the
+/// shapes git would read as something other than a path.
+fn checked_paths(paths: &[String]) -> Result<Vec<&str>, String> {
+    if paths.is_empty() || paths.len() > MAX_STAGE_PATHS {
+        return Err("bad path list".into());
+    }
+    if paths.iter().any(|p| p.is_empty() || p.contains('\0') || p.starts_with('-')) {
+        return Err("bad path".into());
+    }
+    Ok(paths.iter().map(String::as_str).collect())
+}
+
+/// Runs `git <verb> [extra] -- <paths>` from the repo root.
+fn on_paths(dir: &Path, verb: &[&str], paths: &[String]) -> Result<(), String> {
+    let root = root(dir)?;
+    let checked = checked_paths(paths)?;
+    let mut args = verb.to_vec();
+    args.push("--");
+    args.extend(checked);
+    git_out(&root, &args).map(|_| ())
+}
+
+/// Adds `paths` to the index (`git add`). Paths are repo-relative, as the panel lists them.
+pub fn stage(dir: &Path, paths: &[String]) -> Result<(), String> {
+    on_paths(dir, &["add"], paths)
+}
+
+/// Takes `paths` out of the index, leaving the working tree alone.
+pub fn unstage(dir: &Path, paths: &[String]) -> Result<(), String> {
+    on_paths(dir, &["restore", "--staged"], paths)
+}
+
+/// Throws away a file's uncommitted work: **this cannot be undone**, so the UI confirms first.
+/// A tracked file goes back to the index; an untracked one is deleted.
+pub fn discard(dir: &Path, path: &str, untracked: bool) -> Result<(), String> {
+    let one = [path.to_string()];
+    if untracked {
+        // `git clean` only removes what git does not track, so a mislabelled
+        // path cannot take committed work with it.
+        on_paths(dir, &["clean", "-fd"], &one)
+    } else {
+        on_paths(dir, &["restore", "--worktree"], &one)
+    }
+}
+
+/// Commits what is staged. Returns the new commit's short sha.
+pub fn commit(dir: &Path, message: &str) -> Result<String, String> {
+    let message = message.trim();
+    if message.is_empty() {
+        return Err("empty message".into());
+    }
+    let root = root(dir)?;
+    // `-m` takes the message as one argument, so no shell ever sees it.
+    git_out(&root, &["commit", "-m", message])?;
+    git(&root, &["rev-parse", "--short", "HEAD"])
+}
+
+/// The committed text of a file (`HEAD:<file>`), as the baseline a diff is read against.
+/// A file that HEAD doesn't have — untracked, or newly added — has an empty baseline,
+/// which is what makes it show up as all-added rather than as an error.
+pub fn committed_text(dir: &Path, file: &str) -> Result<String, String> {
+    let root = root(dir)?;
+    let one = [file.to_string()];
+    let checked = checked_paths(&one)?;
+    match git_out(&root, &["show", &format!("HEAD:{}", checked[0])]) {
+        Ok(text) => Ok(text),
+        // "exists on disk, but not in 'HEAD'" and "unknown revision" both mean: no baseline.
+        Err(e) if e.contains("not in") || e.contains("unknown revision") || e.contains("does not exist") => Ok(String::new()),
+        Err(e) => Err(e),
+    }
+}
+
+#[tauri::command]
+pub async fn terminal_git_committed_text(path: String, file: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || committed_text(Path::new(&path), &file))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_stage(path: String, paths: Vec<String>) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || stage(Path::new(&path), &paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_unstage(path: String, paths: Vec<String>) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || unstage(Path::new(&path), &paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_discard(path: String, file: String, untracked: bool) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || discard(Path::new(&path), &file, untracked))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_commit(path: String, message: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || commit(Path::new(&path), &message))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 pub async fn terminal_git_changes(path: String) -> Result<GitChanges, String> {
     tauri::async_runtime::spawn_blocking(move || changes(Path::new(&path)))
@@ -486,6 +602,74 @@ mod tests {
 
     fn file<'a>(c: &'a GitChanges, path: &str) -> &'a GitFile {
         c.files.iter().find(|f| f.path == path).unwrap_or_else(|| panic!("{path} not in {:?}", c.files))
+    }
+
+    #[test]
+    fn stage_unstage_and_commit_round_trip() {
+        let Some(d) = repo("stage") else { return };
+        git_in(&d, &["config", "user.name", "t"]);
+        git_in(&d, &["config", "user.email", "t@t"]);
+        fs::write(d.join("new.txt"), "a\n").unwrap();
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+
+        stage(&d, &["new.txt".into(), "kept.txt".into()]).unwrap();
+        let c = changes(&d).unwrap();
+        assert!(file(&c, "new.txt").staged && file(&c, "kept.txt").staged);
+
+        unstage(&d, &["kept.txt".into()]).unwrap();
+        let c = changes(&d).unwrap();
+        assert!(file(&c, "new.txt").staged && !file(&c, "kept.txt").staged);
+
+        // Only what is staged lands in the commit; the unstaged edit survives it.
+        let sha = commit(&d, "  add new  ").unwrap();
+        assert_eq!(sha.len(), 7, "{sha}");
+        assert_eq!(commits(&d, 1).unwrap()[0].subject, "add new");
+        let c = changes(&d).unwrap();
+        assert_eq!(c.files.len(), 1);
+        assert_eq!(file(&c, "kept.txt").status, " M");
+
+        assert_eq!(commit(&d, "   "), Err("empty message".into()));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn discard_restores_tracked_and_deletes_untracked() {
+        let Some(d) = repo("discard") else { return };
+        fs::write(d.join("kept.txt"), "wrecked\n").unwrap();
+        fs::write(d.join("junk.txt"), "x\n").unwrap();
+
+        discard(&d, "kept.txt", false).unwrap();
+        assert_eq!(fs::read_to_string(d.join("kept.txt")).unwrap(), "one\ntwo\nthree\n");
+        assert!(d.join("junk.txt").exists(), "a tracked discard must not touch untracked files");
+
+        discard(&d, "junk.txt", true).unwrap();
+        assert!(!d.join("junk.txt").exists());
+        assert_eq!(changes(&d).unwrap(), GitChanges::default());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn committed_text_is_the_head_blob_and_empty_for_new_files() {
+        let Some(d) = repo("baseline") else { return };
+        fs::write(d.join("kept.txt"), "edited\n").unwrap();
+        fs::write(d.join("fresh.txt"), "new\n").unwrap();
+        // The baseline is what HEAD holds, not what is on disk now.
+        assert_eq!(committed_text(&d, "kept.txt").unwrap(), "one\ntwo\nthree\n");
+        // Untracked and newly staged files have no baseline, so they diff as all-added.
+        assert_eq!(committed_text(&d, "fresh.txt").unwrap(), "");
+        git_in(&d, &["add", "fresh.txt"]);
+        assert_eq!(committed_text(&d, "fresh.txt").unwrap(), "");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn path_lists_that_git_would_misread_are_refused() {
+        assert!(checked_paths(&[]).is_err());
+        assert!(checked_paths(&["".into()]).is_err());
+        assert!(checked_paths(&["--cached".into()]).is_err());
+        assert!(checked_paths(&["a\0b".into()]).is_err());
+        assert!(checked_paths(&vec!["a.txt".to_string(); MAX_STAGE_PATHS + 1]).is_err());
+        assert_eq!(checked_paths(&["src/a.ts".into()]).unwrap(), ["src/a.ts"]);
     }
 
     #[test]

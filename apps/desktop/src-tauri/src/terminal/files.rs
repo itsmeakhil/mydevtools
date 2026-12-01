@@ -72,6 +72,8 @@ pub fn terminal_resolve_paths(state: tauri::State<'_, Arc<TerminalState>>, id: S
 
 /// Opens a path printed in pane `id`: a directory in the file manager, a file at `line`:`col`
 /// in `editor` ("vscode" | "cursor" | "zed"), else (or if that fails) with the system default.
+/// `editor_dir` opts a directory into `editor` too — for the "open in" button, which asks for one
+/// app by name. Without it a directory always goes to the file manager, as a printed path should.
 #[tauri::command]
 pub fn terminal_open_path(
     app: tauri::AppHandle,
@@ -81,12 +83,13 @@ pub fn terminal_open_path(
     line: Option<u32>,
     col: Option<u32>,
     editor: String,
+    editor_dir: Option<bool>,
 ) -> Result<(), String> {
     use tauri_plugin_opener::OpenerExt;
     let cwd = state.get(&id)?.cwd();
     let r = resolve(&cwd, &path).ok_or_else(|| format!("{path}: not found"))?;
     let opener = app.opener();
-    if !r.is_dir {
+    if !r.is_dir || editor_dir == Some(true) {
         if let Some(url) = editor_url(&editor, &r.abs, line, col) {
             if opener.open_url(url, None::<&str>).is_ok() {
                 return Ok(());
@@ -96,9 +99,188 @@ pub fn terminal_open_path(
     opener.open_path(r.abs, None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Entries per directory listing; a folder with more is cut off rather than freezing the panel.
+const MAX_ENTRIES: usize = 5000;
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct DirEntry {
+    pub name: String,
+    pub is_dir: bool,
+    /// Seconds since the epoch; 0 when the filesystem doesn't say.
+    pub modified: u64,
+}
+
+/// One level of `dir`, unsorted (the panel sorts). A symlink counts as what it points at.
+pub fn list_dir(dir: &Path) -> Result<Vec<DirEntry>, String> {
+    let rd = std::fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    Ok(rd
+        .flatten()
+        .take(MAX_ENTRIES)
+        .filter_map(|e| {
+            let name = e.file_name().to_str()?.to_string();
+            let meta = std::fs::metadata(e.path()).ok();
+            let modified = meta
+                .as_ref()
+                .and_then(|m| m.modified().ok())
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map_or(0, |d| d.as_secs());
+            Some(DirEntry { name, is_dir: meta.is_some_and(|m| m.is_dir()), modified })
+        })
+        .collect())
+}
+
+/// Creates an empty file or a folder named `name` directly inside `dir`. Never overwrites.
+pub fn create_entry(dir: &Path, name: &str, is_dir: bool) -> Result<(), String> {
+    let name = name.trim();
+    if name.is_empty() || name == "." || name == ".." || name.len() > 255 || name.contains(['/', '\\', '\0']) {
+        return Err("invalid name".into());
+    }
+    let target = dir.join(name);
+    let made = if is_dir {
+        std::fs::create_dir(&target)
+    } else {
+        std::fs::OpenOptions::new().write(true).create_new(true).open(&target).map(|_| ())
+    };
+    made.map_err(|e| format!("{name}: {e}"))
+}
+
+/// Files past this open in the user's editor instead; Monaco is miserable above it anyway.
+const MAX_FILE_BYTES: u64 = 2 << 20;
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct FileText {
+    /// Empty when `binary` or `too_large`.
+    pub text: String,
+    pub bytes: u64,
+    /// Milliseconds since the epoch; the write path compares it to catch edits made elsewhere.
+    pub mtime: u64,
+    pub binary: bool,
+    pub too_large: bool,
+}
+
+fn mtime_ms(meta: &std::fs::Metadata) -> u64 {
+    meta.modified()
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map_or(0, |d| d.as_millis() as u64)
+}
+
+/// A file's text for the editor. Binary and oversized files come back empty, not as an error:
+/// the panel says which it is rather than showing a failure.
+pub fn read_file(path: &Path) -> Result<FileText, String> {
+    let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    if meta.is_dir() {
+        return Err(format!("{}: is a directory", path.display()));
+    }
+    let (bytes, mtime) = (meta.len(), mtime_ms(&meta));
+    if bytes > MAX_FILE_BYTES {
+        return Ok(FileText { text: String::new(), bytes, mtime, binary: false, too_large: true });
+    }
+    let raw = std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    // A NUL in the first 8 KB is what `git` calls binary, and it is what Monaco chokes on.
+    let binary = raw.iter().take(8 << 10).any(|b| *b == 0);
+    let text = if binary { String::new() } else { String::from_utf8_lossy(&raw).into_owned() };
+    Ok(FileText { text, bytes, mtime, binary, too_large: false })
+}
+
+/// Overwrites `path`, refusing when the file changed since `expected_mtime` was read.
+/// Returns the new mtime so the editor can save again without re-reading.
+pub fn write_file(path: &Path, text: &str, expected_mtime: Option<u64>) -> Result<u64, String> {
+    if let Some(expected) = expected_mtime {
+        let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        if mtime_ms(&meta) != expected {
+            return Err("changed on disk".into());
+        }
+    }
+    std::fs::write(path, text).map_err(|e| format!("{}: {e}", path.display()))?;
+    let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    Ok(mtime_ms(&meta))
+}
+
+#[tauri::command]
+pub async fn terminal_read_file(path: String) -> Result<FileText, String> {
+    tauri::async_runtime::spawn_blocking(move || read_file(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_write_file(path: String, text: String, expected_mtime: Option<u64>) -> Result<u64, String> {
+    tauri::async_runtime::spawn_blocking(move || write_file(Path::new(&path), &text, expected_mtime))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_list_dir(path: String) -> Result<Vec<DirEntry>, String> {
+    tauri::async_runtime::spawn_blocking(move || list_dir(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub fn terminal_create_entry(path: String, name: String, is_dir: bool) -> Result<(), String> {
+    create_entry(Path::new(&path), &name, is_dir)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn list_and_create_entries() {
+        let d = tmp("list");
+        create_entry(&d, "new.txt", false).unwrap();
+        create_entry(&d, "lib", true).unwrap();
+        // Never overwrites, never escapes the folder.
+        assert!(create_entry(&d, "new.txt", false).is_err());
+        assert!(create_entry(&d, "lib", true).is_err());
+        for bad in ["", "  ", ".", "..", "a/b", "../x", "a\\b"] {
+            assert!(create_entry(&d, bad, false).is_err(), "{bad:?}");
+        }
+        let mut names: Vec<(String, bool)> = list_dir(&d).unwrap().into_iter().map(|e| (e.name, e.is_dir)).collect();
+        names.sort();
+        assert_eq!(names, [("lib".into(), true), ("new.txt".into(), false), ("src".into(), true)]);
+        assert!(list_dir(&d.join("nope")).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn reads_text_and_refuses_a_stale_write() {
+        let d = tmp("read");
+        let f = d.join("src/a.ts");
+        let got = read_file(&f).unwrap();
+        assert_eq!((got.text.as_str(), got.bytes, got.binary, got.too_large), ("x", 1, false, false));
+        assert!(got.mtime > 0);
+
+        // A write that knows the current mtime wins; the same (now stale) one loses.
+        let after = write_file(&f, "hello", Some(got.mtime)).unwrap();
+        assert_eq!(read_file(&f).unwrap().text, "hello");
+        assert_eq!(write_file(&f, "nope", Some(got.mtime.wrapping_sub(1))), Err("changed on disk".into()));
+        assert_eq!(read_file(&f).unwrap().text, "hello");
+        // No expectation = force; a fresh one still works.
+        write_file(&f, "forced", None).unwrap();
+        assert!(after > 0);
+
+        assert!(read_file(&d).is_err());
+        assert!(read_file(&d.join("nope.ts")).is_err());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn binary_and_oversized_files_come_back_empty() {
+        let d = tmp("binary");
+        std::fs::write(d.join("b.bin"), [b'a', 0, b'b']).unwrap();
+        let bin = read_file(&d.join("b.bin")).unwrap();
+        assert!(bin.binary && bin.text.is_empty() && bin.bytes == 3);
+
+        std::fs::write(d.join("big.txt"), vec![b'a'; (MAX_FILE_BYTES + 1) as usize]).unwrap();
+        let big = read_file(&d.join("big.txt")).unwrap();
+        assert!(big.too_large && !big.binary && big.text.is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     fn tmp(name: &str) -> PathBuf {
         let d = std::env::temp_dir().join(format!("mdt-files-{name}-{}", std::process::id()));

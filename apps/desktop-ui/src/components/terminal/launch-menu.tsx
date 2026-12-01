@@ -280,7 +280,8 @@ function CommandsDialog({ project, open, onOpenChange }: { project: TerminalProj
 }
 
 /** New task = new branch + its own checkout, so parallel agents never edit the same files. */
-function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
+/** New task in its own git worktree. Also opened straight from the sidebar's project row. */
+export function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
   const t = useTranslations("Workspaces")
   const [name, setName] = React.useState("")
   const [busy, setBusy] = React.useState(false)

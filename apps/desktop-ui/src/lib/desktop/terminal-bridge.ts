@@ -42,9 +42,11 @@ export interface Worktree { path: string; branch: string }
 export interface ResolvedPath { abs: string; isDir: boolean }
 export const terminalResolvePaths = (id: string, paths: string[]) =>
   invoke<(ResolvedPath | null)[]>("terminal_resolve_paths", { id, paths })
-/** Opens a path printed in pane `id`: a file at line:col in `editor`, a directory in Finder. */
-export const terminalOpenPath = (id: string, path: string, line: number | undefined, col: number | undefined, editor: string) =>
-  invoke<void>("terminal_open_path", { id, path, line: line ?? null, col: col ?? null, editor })
+/** Opens a path printed in pane `id`: a file at line:col in `editor`, a directory in Finder —
+ *  or in `editor` as well with `editorDir`, which is what the "open in" button asks for. */
+export const terminalOpenPath = (
+  id: string, path: string, line: number | undefined, col: number | undefined, editor: string, editorDir?: boolean,
+) => invoke<void>("terminal_open_path", { id, path, line: line ?? null, col: col ?? null, editor, editorDir: editorDir ?? null })
 /** New branch + checkout for a task, beside the repo (`<repo>.worktrees/<slug>`). */
 export const terminalWorktreeAdd = (path: string, name: string) => invoke<Worktree>("terminal_worktree_add", { path, name })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
@@ -77,6 +79,40 @@ export interface GitChanges {
 /** Changed files of the repo containing `path`, with per-file line counts. Read-only. */
 export const terminalGitChanges = (path: string) => invoke<GitChanges>("terminal_git_changes", { path })
 
+/** The committed (`HEAD`) text of a repo-relative file; empty when HEAD doesn't have it. */
+export const terminalGitCommittedText = (path: string, file: string) =>
+  invoke<string>("terminal_git_committed_text", { path, file })
+/** Adds repo-relative `paths` to the index. */
+export const terminalGitStage = (path: string, paths: string[]) => invoke<void>("terminal_git_stage", { path, paths })
+/** Takes `paths` out of the index, leaving the working tree alone. */
+export const terminalGitUnstage = (path: string, paths: string[]) => invoke<void>("terminal_git_unstage", { path, paths })
+/** Throws away a file's uncommitted work — not undoable, so confirm before calling. */
+export const terminalGitDiscard = (path: string, file: string, untracked: boolean) =>
+  invoke<void>("terminal_git_discard", { path, file, untracked })
+/** Commits what is staged; resolves to the new commit's short sha. */
+export const terminalGitCommit = (path: string, message: string) =>
+  invoke<string>("terminal_git_commit", { path, message })
+
+/** Rolled-up CI state of a PR's head commit. Anything `gh` reports oddly counts as pending. */
+export interface PrChecks { passed: number; failed: number; pending: number }
+export interface PullRequest {
+  number: number
+  title: string
+  /** `OPEN` | `MERGED` | `CLOSED`. */
+  state: string
+  /** `MERGEABLE` | `CONFLICTING` | `UNKNOWN`. */
+  mergeable: string
+  url: string
+  /** Branches the PR merges into and from; empty when `gh` didn't say. */
+  base: string
+  head: string
+  checks: PrChecks
+}
+/** The PR of the branch checked out in `path`, through the user's own `gh`.
+ *  `available: false` means `gh` is not installed: hide every PR control, including "create". */
+export const terminalGhPr = (path: string) =>
+  invoke<{ available: boolean; pr: PullRequest | null }>("terminal_gh_pr", { path })
+
 export interface GitCommit { sha: string; short: string; subject: string; author: string; unix: number }
 /** Newest commits of HEAD; Rust clamps `limit` to 1–200. */
 export const terminalGitCommits = (path: string, limit: number) =>
@@ -85,7 +121,30 @@ export const terminalGitCommits = (path: string, limit: number) =>
 /** Local branches, newest-committed first. Nothing here checks one out. */
 export const terminalGitBranches = (path: string) =>
   invoke<{ current: string | null; all: string[] }>("terminal_git_branches", { path })
-export const terminalStatuses = () => invoke<Record<string, TermStatus>>("terminal_statuses")
+
+/** One matching line; `path` is relative to the folder searched. */
+export interface SearchHit { path: string; line: number; text: string }
+/** Literal find-in-files through the user's `rg`, falling back to `git grep`.
+ *  Rejects only when neither tool could run. Capped at 200 hits in Rust. */
+export const terminalSearch = (path: string, query: string) =>
+  invoke<SearchHit[]>("terminal_search", { path, query })
+
+/** One entry of a folder; `modified` is seconds since the epoch (0 = unknown). */
+export interface DirEntry { name: string; isDir: boolean; modified: number }
+/** One level of the folder at `path`, unsorted. */
+export const terminalListDir = (path: string) => invoke<DirEntry[]>("terminal_list_dir", { path })
+/** A file's text. `text` is empty when `binary` or `tooLarge`; `mtime` is ms since the epoch. */
+export interface FileText { text: string; bytes: number; mtime: number; binary: boolean; tooLarge: boolean }
+/** Reads a file for the editor. Files over 2 MB and binary ones come back empty, not as an error. */
+export const terminalReadFile = (path: string) => invoke<FileText>("terminal_read_file", { path })
+/** Overwrites `path`, refusing when its mtime moved since `expectedMtime`. Returns the new mtime. */
+export const terminalWriteFile = (path: string, text: string, expectedMtime: number | null) =>
+  invoke<number>("terminal_write_file", { path, text, expectedMtime })
+
+/** Empty file or folder `name` directly inside `path`; Rust refuses separators and never overwrites. */
+export const terminalCreateEntry = (path: string, name: string, isDir: boolean) =>
+  invoke<void>("terminal_create_entry", { path, name, isDir })
+export const terminalStatuses =() => invoke<Record<string, TermStatus>>("terminal_statuses")
 /** Last non-empty lines of a pane's rendered screen (board previews); `lines` is clamped to 1–40 in Rust. */
 export const terminalScreenTail = (id: string, lines: number) => invoke<string>("terminal_screen_tail", { id, lines })
 /** Save a pasted PNG (base64) as an owner-only file in the app's data dir; resolves to its path. */

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useTranslations } from "use-intl"
-import { leafIds } from "@/lib/terminal/layout"
+import { tabLeafIds } from "@/lib/terminal/layout"
 import { newlyNeedingYou } from "@/lib/terminal/status"
 import { useTerminalStore } from "@/store/terminal-store"
 import { terminalLabel } from "./terminal-sidebar"
@@ -19,7 +19,7 @@ export function TerminalAnnouncer() {
         if (!id) return
         for (const p of s.projects)
           for (const tab of p.tabs)
-            if (leafIds(tab.layout).includes(id)) {
+            if (tabLeafIds(tab).includes(id)) {
               const status = s.statuses[id] === "waiting" ? t("statusWaiting") : t("statusDone")
               return setText(`${p.name} / ${terminalLabel(tab, id, s.titles)}: ${status}`)
             }

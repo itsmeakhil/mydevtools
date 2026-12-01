@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTerminalStore } from "@/store/terminal-store"
-import { EDITORS, FONT_SIZE, LINE_HEIGHTS, SCROLLBACK_SIZES, type CursorStyle, type Editor, type TerminalPrefs } from "@/lib/terminal/util"
+import { EDITORS, editorLabel, FONT_SIZE, LINE_HEIGHTS, SCROLLBACK_SIZES, type CursorStyle, type Editor, type TerminalPrefs } from "@/lib/terminal/util"
 
 function Row({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -107,9 +107,7 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
               <SelectTrigger id="term-editor" className="h-8 w-36"><SelectValue /></SelectTrigger>
               <SelectContent>
                 {EDITORS.map((e) => (
-                  <SelectItem key={e} value={e}>
-                    {e === "vscode" ? "VS Code" : e === "cursor" ? "Cursor" : e === "zed" ? "Zed" : t("editorSystem")}
-                  </SelectItem>
+                  <SelectItem key={e} value={e}>{editorLabel(e, t("editorSystem"))}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

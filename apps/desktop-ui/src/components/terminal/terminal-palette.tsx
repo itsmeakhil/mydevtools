@@ -4,7 +4,7 @@ import * as React from "react"
 import { useRouter } from "@/lib/nav"
 import { useTranslations } from "use-intl"
 import { CommandGroup, CommandItem } from "@/components/ui/command"
-import { leafIds } from "@/lib/terminal/layout"
+import { tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention } from "@/lib/terminal/status"
 import { agentName } from "@/lib/terminal/agents"
 import { useTabStore } from "@/store/tab-store"
@@ -31,7 +31,7 @@ export function TerminalPaletteGroup({ query, onPick, itemClass, chipClass }: {
   const items = React.useMemo(() => {
     const all = projects.flatMap((p) =>
       p.tabs.flatMap((tab) =>
-        leafIds(tab.layout).map((id) => ({ id, label: `${p.name} / ${terminalLabel(tab, id, titles)}`, status: statuses[id], agent: agents[id] })),
+        tabLeafIds(tab).map((id) => ({ id, label: `${p.name} / ${terminalLabel(tab, id, titles)}`, status: statuses[id], agent: agents[id] })),
       ),
     )
     return all

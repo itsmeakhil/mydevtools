@@ -54,7 +54,11 @@ describe("terminal util", () => {
     expect(k("BracketLeft", true)).toBe("prevTab")
     expect(k("KeyJ")).toBe("nextWaiting")
     expect(k("Slash")).toBe("shortcuts")
-    expect(k("KeyB")).toBe("board")
+    expect(k("KeyF", true)).toBe("search")
+    // Plain ⌘F belongs to whatever is running in the pane.
+    expect(k("KeyF")).toBeNull()
+    // Unbound since the triage board was removed: ⌘B must reach the pane.
+    expect(k("KeyB")).toBeNull()
     expect(k("KeyB", true)).toBeNull()
     expect(k("Slash", true)).toBeNull()
     expect(k("KeyW")).toBeNull()

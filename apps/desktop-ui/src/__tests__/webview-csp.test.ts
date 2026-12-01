@@ -65,6 +65,7 @@ test("every Monaco entry point initializes the local loader", () => {
         "components/lazy/LazyMonaco.tsx",
         "components/ui/code-editor.tsx",
         "components/snippet-manager/snippet-monaco.tsx",
+        "components/terminal/file-tab.tsx",
     ]
     for (const rel of entries) {
         const text = fs.readFileSync(path.join(SRC, rel), "utf8")

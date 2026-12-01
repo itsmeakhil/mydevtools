@@ -1,6 +1,6 @@
 import { create } from "zustand"
 import { toast } from "sonner"
-import { cloneLayout, leaf, splitAt, removeLeaf, leafIds, setSizes, replaceLeaf, type SplitNode } from "@/lib/terminal/layout"
+import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLeaf, type SplitNode } from "@/lib/terminal/layout"
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
@@ -14,6 +14,17 @@ export interface TerminalTab {
   id: string; name: string; layout: SplitNode; terminalNames: Record<string, string>
   /** Tab opened as a task in its own git worktree: its panes start there instead of the project folder. */
   worktree?: Worktree
+  /**
+   * File tab: shows this absolute path in the editor instead of panes. Its `layout` is a
+   * placeholder that never mounts, so `tabLeafIds` reports no panes for it.
+   */
+  file?: string
+  /** A file tab that opened on its diff against HEAD; the header toggles the view either way. */
+  diff?: boolean
+  /** A file tab opened from a search hit: the editor scrolls to this 1-based line. */
+  line?: number
+  /** When the tab was opened (ms), for the sidebar's age. Saves made before this shipped lack it. */
+  createdAt?: number
 }
 export interface TerminalProject {
   id: string; path: string; name: string; collapsed: boolean; tabs: TerminalTab[]; activeTabId: string | null
@@ -28,6 +39,19 @@ export interface TerminalProject {
 }
 
 export interface SavedLayout { name: string; layout: SplitNode }
+
+/** A tab that was closed, kept so History can open it again. */
+export interface ClosedTab {
+  name: string
+  projectId: string
+  /** Set when it was a worktree task: reopening checks the same worktree out again. */
+  worktree?: Worktree
+  /** Set when it was a file tab: reopening reopens the file. */
+  file?: string
+  closedAt: number
+}
+/** History is a way back to this morning's work, not an archive. */
+const CLOSED_CAP = 200
 
 export interface ProjectFile {
   text: string
@@ -63,6 +87,8 @@ export interface TerminalPersisted {
   prefs?: Partial<TerminalPrefs>
   /** Project path → SHA-256 of the repo config text the user trusted to run. Local only, never in the repo. */
   trusted?: Record<string, string>
+  /** Closed tabs, newest first (History). Older saves lack it. */
+  closed?: ClosedTab[]
 }
 
 export interface Attention {
@@ -74,11 +100,10 @@ export interface Attention {
 
 interface TerminalState extends TerminalPersisted {
   statuses: Record<string, TermStatus>
+  /** File tabs with unsaved edits, by tab id; not persisted. (`dirty` below is the save flag.) */
+  dirtyFiles: Record<string, boolean>
   /** Who last reported each pane's status (shown as a tooltip); not persisted. */
   sources: Record<string, StatusSource>
-  /** Triage board shown instead of the panes (⌘B); session-only. */
-  boardOpen: boolean
-  toggleBoard: () => void
   /** When each running pane started running (ms); not persisted. */
   runningSince: Record<string, number>
   /** Coding agent running in the foreground of a pane (manifest id); not persisted. */
@@ -156,6 +181,18 @@ interface TerminalState extends TerminalPersisted {
   addCommand: (projectId: string, cmd: SavedCommand) => void
   removeCommand: (projectId: string, index: number) => void
   closeTab: (projectId: string, tabId: string) => void
+  /** Show a tab without touching pane focus — the only way to reach a file tab. */
+  selectTab: (projectId: string, tabId: string) => void
+  /** Open `path` (absolute) as a file tab, reusing the tab that already holds it.
+   * `diff` starts it on the diff against HEAD — what a click in the Changes list means;
+   * `line` scrolls to a 1-based line, which is what a search hit wants. */
+  openFile: (projectId: string, path: string, diff?: boolean, line?: number) => void
+  closed: ClosedTab[]
+  /** Open a closed tab again and drop it from History. */
+  reopenClosed: (entry: ClosedTab) => void
+  clearClosed: () => void
+  /** Unsaved edits in a file tab, so the tab strip can mark it and closing can warn. */
+  setTabDirty: (tabId: string, dirty: boolean) => void
   renameTab: (projectId: string, tabId: string, name: string) => void
   /** Move tab `fromId` into `toId`'s position within the project (drag-and-drop reorder). */
   moveTab: (projectId: string, fromId: string, toId: string) => void
@@ -177,11 +214,11 @@ interface TerminalState extends TerminalPersisted {
 }
 
 const uid = () => crypto.randomUUID()
-const makeTab = (n: number, name?: string): TerminalTab => ({ id: uid(), name: name || `Terminal ${n}`, layout: leaf(uid()), terminalNames: {} })
+const makeTab = (n: number, name?: string): TerminalTab => ({ id: uid(), name: name || `Terminal ${n}`, layout: leaf(uid()), terminalNames: {}, createdAt: Date.now() })
 const kill = (ids: string[]) => ids.forEach((id) => terminalKill(id).catch(() => {}))
 const find = (projects: TerminalProject[], terminalId: string) => {
   for (const p of projects)
-    for (const t of p.tabs) if (leafIds(t.layout).includes(terminalId)) return { p, t }
+    for (const t of p.tabs) if (tabLeafIds(t).includes(terminalId)) return { p, t }
   return null
 }
 
@@ -241,9 +278,9 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       let ok = false
       do {
         rerun = false
-        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted } = get()
+        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed } = get()
         try {
-          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted })
+          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed })
           ok = true
         } catch (e) {
           ok = false
@@ -359,6 +396,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           optionAsMeta: s.dirty || d.optionAsMeta === undefined ? s.optionAsMeta : d.optionAsMeta === true,
           prefs: s.dirty || d.prefs === undefined ? s.prefs : normalizePrefs(d.prefs),
           trusted: { ...(d.trusted ?? {}), ...s.trusted },
+          // Anything closed while loading is newer than what was saved.
+          closed: [...s.closed, ...(d.closed ?? [])].slice(0, CLOSED_CAP),
           loaded: true,
         }
       })
@@ -377,8 +416,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, boardOpen: false, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
-    optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null,
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
     // Idempotent: a no-op once loaded; concurrent callers share one request.
@@ -407,7 +446,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     removeProject: (id) => {
       const p = get().projects.find((x) => x.id === id)
       if (p) {
-        const ids = p.tabs.flatMap((t) => leafIds(t.layout))
+        const ids = p.tabs.flatMap((t) => tabLeafIds(t))
         kill(ids)
         dropStatuses(ids)
       }
@@ -433,8 +472,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         ...(worktree && { worktree }),
         ...(layout && { layout: cloneLayout(layout, uid) }),
       }
-      const ids = leafIds(tab.layout)
-      const leafId = ids[0]
+      const ids = tabLeafIds(tab)
       const from = get().focusedTerminalId
       // A worktree tab starts in its worktree, not wherever the focused pane is.
       if (!worktree && from && find([p], from))
@@ -459,8 +497,6 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         })
       return run
     },
-
-    toggleBoard: () => set((s) => ({ boardOpen: !s.boardOpen })),
 
     takeEnvOnStart: (terminalId) => {
       const env = get().envOnStart[terminalId]
@@ -575,14 +611,72 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     closeTab: (projectId, tabId) => {
       const t = get().projects.find((p) => p.id === projectId)?.tabs.find((x) => x.id === tabId)
       if (t) {
-        kill(leafIds(t.layout))
-        dropStatuses(leafIds(t.layout))
+        kill(tabLeafIds(t))
+        dropStatuses(tabLeafIds(t))
       }
-      mutate(mapProject(projectId, (p) => {
-        const tabs = p.tabs.filter((x) => x.id !== tabId)
-        return { ...p, tabs, activeTabId: p.activeTabId === tabId ? (tabs[tabs.length - 1]?.id ?? null) : p.activeTabId }
+      get().setTabDirty(tabId, false)
+      mutate((s) => ({
+        // Newest first, capped: History is a way back to this morning's task, not an archive.
+        closed: t
+          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
+          : s.closed,
+        ...mapProject(projectId, (p) => {
+          const tabs = p.tabs.filter((x) => x.id !== tabId)
+          return { ...p, tabs, activeTabId: p.activeTabId === tabId ? (tabs[tabs.length - 1]?.id ?? null) : p.activeTabId }
+        })(s),
       }))
     },
+
+    reopenClosed: (entry) => {
+      // The project may be gone; drop the entry either way, so the list can't grow stale items.
+      if (get().projects.some((x) => x.id === entry.projectId)) {
+        if (entry.file) get().openFile(entry.projectId, entry.file)
+        else get().newTab(entry.projectId, entry.name, { worktree: entry.worktree })
+      }
+      mutate((s) => ({ closed: s.closed.filter((c) => c !== entry) }))
+    },
+
+    clearClosed: () => mutate(() => ({ closed: [] })),
+
+    selectTab: (projectId, tabId) =>
+      mutate(({ projects }) => ({
+        projects: projects.map((p) => (p.id === projectId ? { ...p, activeTabId: tabId, collapsed: false } : p)),
+        activeProjectId: projectId,
+      })),
+
+    openFile: (projectId, path, diff, line) => {
+      const p = get().projects.find((x) => x.id === projectId)
+      if (!p) return
+      const open = p.tabs.find((t) => t.file === path)
+      // Already open: show it. A line from a new search hit still moves the cursor there.
+      if (open) {
+        if (line) mutate(mapProject(projectId, (x) => ({
+          ...x,
+          tabs: x.tabs.map((tb) => (tb.id === open.id ? { ...tb, line } : tb)),
+        })))
+        return get().selectTab(projectId, open.id)
+      }
+      const n = nextTabNumber(p)
+      const tab: TerminalTab = {
+        ...makeTab(n, path.slice(path.lastIndexOf("/") + 1) || path),
+        file: path,
+        ...(diff && { diff: true }),
+        ...(line && { line }),
+      }
+      mutate(({ projects }) => ({
+        projects: projects.map((x) => (x.id === projectId ? { ...x, tabs: [...x.tabs, tab], activeTabId: tab.id, tabSeq: n } : x)),
+        activeProjectId: projectId,
+      }))
+    },
+
+    setTabDirty: (tabId, dirty) =>
+      set((s) => {
+        if (!!s.dirtyFiles[tabId] === dirty) return s
+        const next = { ...s.dirtyFiles }
+        if (dirty) next[tabId] = true
+        else delete next[tabId]
+        return { dirtyFiles: next }
+      }),
 
     renameTab: (projectId, tabId, name) =>
       mutate(mapProject(projectId, (p) => ({ ...p, tabs: p.tabs.map((t) => (t.id === tabId ? { ...t, name } : t)) }))),
@@ -675,7 +769,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     toggleZoom: (terminalId) => {
       const hit = find(get().projects, terminalId)
-      if (!hit || leafIds(hit.t.layout).length < 2) return
+      if (!hit || tabLeafIds(hit.t).length < 2) return
       set((s) => ({ zoomedId: s.zoomedId === terminalId ? null : terminalId, focusedTerminalId: terminalId }))
     },
 
