@@ -644,7 +644,9 @@
       "cancel": "Abbrechen",
       "confirmDelete": "Löschen",
       "noteOptionsAria": "Notizoptionen",
-      "hideSidebarAria": "Seitenleiste ausblenden"
+      "hideSidebarAria": "Seitenleiste ausblenden",
+      "expand": "Ausklappen",
+      "collapse": "Einklappen"
     },
     "editor": {
       "emptyState": "Wählen Sie eine Notiz oder legen Sie eine neue an.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Passwort aktualisiert",
       "toastUpdateFailed": "Aktualisierung fehlgeschlagen",
       "totpTooShort": "TOTP-Geheimnis ist zu kurz (mindestens 8 Zeichen)",
-      "totpNotBase32": "TOTP-Geheimnis muss Base32 sein (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-Geheimnis muss Base32 sein (A–Z, 2–7)",
+      "removeTag": "Tag {tag} entfernen"
     },
     "security": {
       "vaultHealth": "Tresor-Gesundheit",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Wird gelöscht …",
       "bulkDeleteConfirm": "Alle löschen",
       "queryErrorTitle": "Dokumente konnten nicht geladen werden",
-      "retry": "Erneut versuchen"
+      "retry": "Erneut versuchen",
+      "resizeColumn": "Spalte {name} in der Größe ändern"
     },
     "tabs": {
       "filterActive": "Filter aktiv",

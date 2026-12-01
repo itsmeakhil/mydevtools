@@ -1,6 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/desktop/api-fetch";
+import { activateProps } from "@/lib/a11y"
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -315,10 +316,12 @@ export function ConnectionForm({
                                             <>
                                                 <span
                                                     className="flex-1 cursor-pointer truncate hover:text-foreground"
-                                                    onClick={() => {
+                                                    // A sibling delete button rules out
+                                                    // wrapping the row in a <button>.
+                                                    {...activateProps(() => {
                                                         onConnect(conn);
                                                         onClose();
-                                                    }}
+                                                    })}
                                                 >
                                                     {conn.name}
                                                 </span>

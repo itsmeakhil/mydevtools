@@ -644,7 +644,9 @@
       "cancel": "キャンセル",
       "confirmDelete": "削除",
       "noteOptionsAria": "ノートオプション",
-      "hideSidebarAria": "サイドバーを非表示"
+      "hideSidebarAria": "サイドバーを非表示",
+      "expand": "展開",
+      "collapse": "折りたたむ"
     },
     "editor": {
       "emptyState": "ノートを選択するか、新しいノートを作成してください。",
@@ -800,7 +802,8 @@
       "toastUpdated": "パスワードが正常に更新されました",
       "toastUpdateFailed": "パスワードの更新に失敗しました",
       "totpTooShort": "TOTP シークレットが短すぎます（8文字以上）",
-      "totpNotBase32": "TOTP シークレットは Base32（A–Z、2–7）である必要があります"
+      "totpNotBase32": "TOTP シークレットは Base32（A–Z、2–7）である必要があります",
+      "removeTag": "タグ {tag} を削除"
     },
     "security": {
       "vaultHealth": "ボールトの健全性",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "削除中...",
       "bulkDeleteConfirm": "すべて削除",
       "queryErrorTitle": "ドキュメントの読み込みに失敗しました",
-      "retry": "再試行"
+      "retry": "再試行",
+      "resizeColumn": "{name}列のサイズを変更"
     },
     "tabs": {
       "filterActive": "アクティブなフィルターが適用されています",

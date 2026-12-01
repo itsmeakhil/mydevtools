@@ -644,7 +644,9 @@
       "cancel": "Hủy",
       "confirmDelete": "Xóa",
       "noteOptionsAria": "Tùy chọn ghi chú",
-      "hideSidebarAria": "Ẩn thanh bên"
+      "hideSidebarAria": "Ẩn thanh bên",
+      "expand": "Mở rộng",
+      "collapse": "Thu gọn"
     },
     "editor": {
       "emptyState": "Chọn ghi chú hoặc tạo mới để bắt đầu.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Đã cập nhật mật khẩu thành công",
       "toastUpdateFailed": "Không thể cập nhật mật khẩu",
       "totpTooShort": "Khóa bí mật TOTP quá ngắn (tối thiểu 8 ký tự)",
-      "totpNotBase32": "Khóa bí mật TOTP phải ở dạng Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Khóa bí mật TOTP phải ở dạng Base32 (A–Z, 2–7)",
+      "removeTag": "Xóa thẻ {tag}"
     },
     "security": {
       "vaultHealth": "Sức khỏe kho",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Đang xóa...",
       "bulkDeleteConfirm": "Xóa tất cả",
       "queryErrorTitle": "Không tải được tài liệu",
-      "retry": "Thử lại"
+      "retry": "Thử lại",
+      "resizeColumn": "Thay đổi kích thước cột {name}"
     },
     "tabs": {
       "filterActive": "Bộ lọc đang áp dụng",

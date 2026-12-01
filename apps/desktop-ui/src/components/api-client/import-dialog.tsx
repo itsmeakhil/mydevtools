@@ -135,7 +135,9 @@ export function ImportDialog({ open, onOpenChange }: ImportDialogProps) {
 
                 <div className="flex flex-col gap-3 flex-1 min-h-0">
                     <div className="flex items-center gap-2">
-                        <label className="inline-flex">
+                        {/* The visible text lives in a <Button> child, which the
+                            linter cannot see through — name the label directly. */}
+                        <label className="inline-flex" aria-label={t("chooseFile")}>
                             <input
                                 type="file"
                                 accept=".json,.har,.yaml,.yml,.bru,application/json,application/x-yaml,text/yaml"

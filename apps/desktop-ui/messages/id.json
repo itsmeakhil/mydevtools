@@ -644,7 +644,9 @@
       "cancel": "Batalkan",
       "confirmDelete": "Hapus ",
       "noteOptionsAria": "Opsi catatan",
-      "hideSidebarAria": "Sembunyikan bilah samping"
+      "hideSidebarAria": "Sembunyikan bilah samping",
+      "expand": "Bentangkan",
+      "collapse": "Ciutkan"
     },
     "editor": {
       "emptyState": "Pilih catatan atau buat catatan baru untuk memulai.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Kata sandi berhasil diperbarui",
       "toastUpdateFailed": "Gagal memperbarui kata sandi",
       "totpTooShort": "Rahasia TOTP terlalu pendek (minimal 8 karakter)",
-      "totpNotBase32": "Rahasia TOTP harus Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Rahasia TOTP harus Base32 (A–Z, 2–7)",
+      "removeTag": "Hapus tag {tag}"
     },
     "security": {
       "vaultHealth": "Kesehatan lemari besi",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Menghapus...",
       "bulkDeleteConfirm": "Hapus semua",
       "queryErrorTitle": "Gagal memuat dokumen",
-      "retry": "Coba lagi"
+      "retry": "Coba lagi",
+      "resizeColumn": "Ubah ukuran kolom {name}"
     },
     "tabs": {
       "filterActive": "Filter aktif diterapkan",

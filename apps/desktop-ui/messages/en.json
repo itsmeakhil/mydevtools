@@ -644,7 +644,9 @@
       "cancel": "Cancel",
       "confirmDelete": "Delete",
       "noteOptionsAria": "Note options",
-      "hideSidebarAria": "Hide sidebar"
+      "hideSidebarAria": "Hide sidebar",
+      "expand": "Expand",
+      "collapse": "Collapse"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Password updated successfully",
       "toastUpdateFailed": "Failed to update password",
       "totpTooShort": "TOTP secret is too short (minimum 8 characters)",
-      "totpNotBase32": "TOTP secret must be Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP secret must be Base32 (A–Z, 2–7)",
+      "removeTag": "Remove tag {tag}"
     },
     "security": {
       "vaultHealth": "Vault health",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Deleting...",
       "bulkDeleteConfirm": "Delete All",
       "queryErrorTitle": "Failed to load documents",
-      "retry": "Retry"
+      "retry": "Retry",
+      "resizeColumn": "Resize column {name}"
     },
     "tabs": {
       "filterActive": "Active filter applied",

@@ -27,8 +27,10 @@ export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBl
   const failed = exit !== undefined && exit !== 0
   const btn = "rounded p-1 text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
   return (
+    /* eslint-disable-next-line jsx-a11y/no-static-element-interactions --
+       not a control: the handler only keeps the pointer over the bar from
+       re-targeting the rows underneath. Its buttons are real buttons. */
     <div
-      // Keep the pointer over the bar from re-targeting the rows underneath it.
       onMouseDown={(e) => e.preventDefault()}
       style={{ top }}
       className="absolute right-3 z-10 flex items-center gap-0.5 rounded-md border border-border bg-popover p-0.5 text-[11px] text-muted-foreground"

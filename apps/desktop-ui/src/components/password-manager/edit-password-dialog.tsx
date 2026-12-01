@@ -256,7 +256,15 @@ export function EditPasswordDialog({ entry, open, onOpenChange }: EditPasswordDi
                     {formData.tags.map(tag => (
                         <Badge key={tag} variant="secondary" className="gap-1 pr-1">
                             {tag}
-                            <span className="cursor-pointer hover:text-destructive" onClick={() => removeTag(tag)}>×</span>
+                            {/* "×" alone names nothing; the label says which tag. */}
+                            <button
+                                type="button"
+                                aria-label={t("removeTag", { tag })}
+                                className="cursor-pointer hover:text-destructive"
+                                onClick={() => removeTag(tag)}
+                            >
+                                ×
+                            </button>
                         </Badge>
                     ))}
                 </div>

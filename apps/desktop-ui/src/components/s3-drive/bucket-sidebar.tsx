@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { activateProps } from "@/lib/a11y"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -135,12 +136,13 @@ export function BucketSidebar({ encryptionKey }: Props) {
                                         ? "bg-primary/[0.12] text-foreground"
                                         : "hover:bg-foreground/[0.05] text-foreground",
                                 )}
-                                onClick={() => {
+                                // Not a <button>: the row carries its own menu.
+                                {...activateProps(() => {
                                     setActiveConnection(conn.id)
                                     // On mobile the panel is a sheet covering the
                                     // browser — close it so the pick is visible.
                                     if (panel?.isOverlay) panel.close()
-                                }}
+                                }, { pressed: isActive })}
                             >
                                 <ProviderIcon provider={conn.provider} className={cn(isActive && "text-primary")} />
 

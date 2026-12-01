@@ -398,6 +398,11 @@ function RequestPanelImpl({
                     {showSuggestions && urlSuggestions.length > 0 && (
                         <div
                             role="listbox"
+                            // Out of the tab order on purpose: this is the combobox pattern,
+                            // where focus stays in the URL input and the list is reached with
+                            // the arrow keys. -1 still makes it programmatically focusable,
+                            // which is what the listbox role requires.
+                            tabIndex={-1}
                             // Catch pointer-down on the whole list (not just buttons) so blur
                             // is suppressed even on touchstart → focus shift on mobile.
                             onMouseDown={() => { suppressBlurRef.current = true }}

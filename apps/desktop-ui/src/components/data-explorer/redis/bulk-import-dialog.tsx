@@ -118,8 +118,9 @@ export function BulkImportDialog({
                             </div>
                         )}
                     </div>
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
+                    <label htmlFor="redis-bulk-overwrite" className="flex items-center gap-2 text-xs cursor-pointer">
                         <Checkbox
+                            id="redis-bulk-overwrite"
                             checked={overwrite}
                             onCheckedChange={(c) => setOverwrite(c === true)}
                         />

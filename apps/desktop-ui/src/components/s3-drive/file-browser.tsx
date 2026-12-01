@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { activateProps } from "@/lib/a11y"
 import { toast } from "sonner"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
@@ -769,7 +770,8 @@ export function FileBrowser({ credentials, connectionName }: Props) {
                 ) : allCount === 0 ? (
                     <div
                         className="flex flex-col items-center justify-center h-full min-h-64 gap-3 text-muted-foreground cursor-default select-none"
-                        onClick={() => fileInputRef.current?.click()}
+                        // Its own text ("Drop files or click to upload") names it.
+                        {...activateProps(() => fileInputRef.current?.click())}
                     >
                         <IconCloudUpload className="size-8 text-muted-foreground/60" />
                         <div className="text-center space-y-1">
@@ -1112,7 +1114,13 @@ function GridView({
                                     ? "border-primary/50 ring-2 ring-primary/20"
                                     : "border-border hover:bg-foreground/[0.03]",
                             )}
-                            onClick={(e) => { if (!isCheckboxClick(e)) onNavigateInto(prefix) }}
+                            // Not a <button>: the card holds a checkbox and a menu.
+                            // The checkbox guard runs inside the handler so the
+                            // element keeps one source of truth for activation.
+                            {...activateProps((e) => {
+                                if (isCheckboxClick(e as React.MouseEvent)) return
+                                onNavigateInto(prefix)
+                            }, { pressed: selected })}
                         >
                             <div className={cn(
                                 "relative flex items-center justify-center h-28",
@@ -1167,7 +1175,10 @@ function GridView({
                                     ? "border-primary/50 ring-2 ring-primary/20"
                                     : "border-border hover:bg-foreground/[0.03]",
                             )}
-                            onClick={(e) => { if (!isCheckboxClick(e)) onToggleKey(obj.key) }}
+                            {...activateProps((e) => {
+                                if (isCheckboxClick(e as React.MouseEvent)) return
+                                onToggleKey(obj.key)
+                            }, { pressed: selected })}
                             onDoubleClick={() => prevable ? onOpenPreview(obj.key) : onDownload(obj.key)}
                         >
                             <div className={cn(

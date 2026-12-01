@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { activateProps } from "@/lib/a11y"
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -138,7 +139,9 @@ export function ImportDialog({ open, onOpenChange, onImport, collectionName }: I
                             onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                             onDragLeave={() => setIsDragging(false)}
                             onDrop={handleDrop}
-                            onClick={() => fileRef.current?.click()}
+                            // Its own text names it; the file input inside stays
+                            // hidden, so this is the only way in by keyboard.
+                            {...activateProps(() => fileRef.current?.click())}
                         >
                             <input
                                 ref={fileRef}

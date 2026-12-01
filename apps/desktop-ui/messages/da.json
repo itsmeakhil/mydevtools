@@ -644,7 +644,9 @@
       "cancel": "Ophæve",
       "confirmDelete": "Slet",
       "noteOptionsAria": "Bemærk muligheder",
-      "hideSidebarAria": "Skjul sidepanel"
+      "hideSidebarAria": "Skjul sidepanel",
+      "expand": "Udvid",
+      "collapse": "Skjul"
     },
     "editor": {
       "emptyState": "Vælg en note, eller opret en ny for at komme i gang.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Adgangskoden blev opdateret",
       "toastUpdateFailed": "Kunne ikke opdatere adgangskoden",
       "totpTooShort": "TOTP-hemmeligheden er for kort (mindst 8 tegn)",
-      "totpNotBase32": "TOTP-hemmeligheden skal være Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-hemmeligheden skal være Base32 (A–Z, 2–7)",
+      "removeTag": "Fjern tag {tag}"
     },
     "security": {
       "vaultHealth": "Vault sundhed",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Sletter …",
       "bulkDeleteConfirm": "Slet alle",
       "queryErrorTitle": "Dokumenterne kunne ikke indlæses",
-      "retry": "Prøv igen"
+      "retry": "Prøv igen",
+      "resizeColumn": "Tilpas størrelsen på kolonnen {name}"
     },
     "tabs": {
       "filterActive": "Aktivt filter anvendt",

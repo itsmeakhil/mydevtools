@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { activateProps } from "@/lib/a11y"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -108,7 +109,11 @@ export function EnvironmentManager({ open, onOpenChange }: EnvironmentManagerPro
                                         <div
                                             key={env.id}
                                             className={`group flex items-center justify-between p-2 rounded-md cursor-pointer text-sm ${selectedEnvId === env.id ? "bg-secondary" : "hover:bg-muted"}`}
-                                            onClick={() => setSelectedEnvId(env.id)}
+                                            // Not a <button>: the row holds an
+                                            // inline rename field and its own actions.
+                                            {...activateProps(() => setSelectedEnvId(env.id), {
+                                                pressed: selectedEnvId === env.id,
+                                            })}
                                         >
                                             {editingEnvId === env.id ? (
                                                 <Input

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { activateProps } from "@/lib/a11y"
 import { X, Plus, Copy, Plug, Boxes } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -178,9 +179,11 @@ function TabBarImpl({
                                 dragOverId === tab.id && draggedId !== tab.id && "ring-2 ring-primary/50 ring-inset",
                                 draggedId === tab.id && "opacity-50"
                             )}
-                            onClick={() => {
+                            // Not a <button>: the tab holds its own close button
+                            // and an inline rename field.
+                            {...activateProps(() => {
                                 if (editingTabId !== tab.id) onTabChange(tab.id)
-                            }}
+                            }, { pressed: tab.id === activeTabId })}
                             onDoubleClick={() => handleDoubleClick(tab)}
                         >
                             <span className={cn(

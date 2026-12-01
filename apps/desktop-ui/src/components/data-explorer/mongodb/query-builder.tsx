@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { activateProps } from "@/lib/a11y"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -644,11 +645,13 @@ export function QueryBuilder({
                                                 <div
                                                     key={i}
                                                     className="flex items-center justify-between px-2 h-8 hover:bg-foreground/[0.05] rounded-md group text-xs font-mono"
-                                                    onClick={() => {
+                                                    // Not a <button>: each row carries
+                                                    // its own delete action.
+                                                    {...activateProps(() => {
                                                         setTextQuery(q);
                                                         setHistoryOpen(false);
                                                         onSearch(q);
-                                                    }}
+                                                    })}
                                                 >
                                                     <div className="truncate flex-1 mr-2" title={q}>
                                                         {q}
@@ -698,11 +701,11 @@ export function QueryBuilder({
                                                     <div
                                                         key={sq.name}
                                                         className="flex items-center justify-between p-2 hover:bg-foreground/[0.05] rounded-md group text-xs gap-2"
-                                                        onClick={() => {
+                                                        {...activateProps(() => {
                                                             setTextQuery(sq.query);
                                                             setHistoryOpen(false);
                                                             onSearch(sq.query);
-                                                        }}
+                                                        })}
                                                     >
                                                         <IconBookmarkFilled className="h-3 w-3 text-primary shrink-0" />
                                                         <div className="flex-1 min-w-0">

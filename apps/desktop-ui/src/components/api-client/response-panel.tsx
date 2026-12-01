@@ -239,7 +239,7 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }
             }
             if (contentType.includes("application/pdf")) {
                 return (
-                    <iframe src={`data:application/pdf;base64,${response.body}`} className="w-full h-full border-0 absolute inset-0" />
+                    <iframe title={t("responsePreviewAlt")} src={`data:application/pdf;base64,${response.body}`} className="w-full h-full border-0 absolute inset-0" />
                 )
             }
         } else if (isHtmlResponse) {

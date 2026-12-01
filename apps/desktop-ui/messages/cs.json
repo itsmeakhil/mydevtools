@@ -644,7 +644,9 @@
       "cancel": "Zrušit",
       "confirmDelete": "Smazat",
       "noteOptionsAria": "Možnosti poznámky",
-      "hideSidebarAria": "Skrýt boční panel"
+      "hideSidebarAria": "Skrýt boční panel",
+      "expand": "Rozbalit",
+      "collapse": "Sbalit"
     },
     "editor": {
       "emptyState": "Vyberte poznámku nebo vytvořte novou.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Heslo aktualizováno",
       "toastUpdateFailed": "Aktualizace hesla se nezdařila",
       "totpTooShort": "Tajemství TOTP je příliš krátké (minimálně 8 znaků)",
-      "totpNotBase32": "Tajemství TOTP musí být Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Tajemství TOTP musí být Base32 (A–Z, 2–7)",
+      "removeTag": "Odebrat štítek {tag}"
     },
     "security": {
       "vaultHealth": "Stav trezoru",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Mazání…",
       "bulkDeleteConfirm": "Smazat vše",
       "queryErrorTitle": "Nepodařilo se načíst dokumenty",
-      "retry": "Zkusit znovu"
+      "retry": "Zkusit znovu",
+      "resizeColumn": "Změnit šířku sloupce {name}"
     },
     "tabs": {
       "filterActive": "Aktivní filtr",

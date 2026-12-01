@@ -644,7 +644,9 @@
       "cancel": "İptal",
       "confirmDelete": "Sil",
       "noteOptionsAria": "Not seçenekleri",
-      "hideSidebarAria": "Kenar çubuğunu gizle"
+      "hideSidebarAria": "Kenar çubuğunu gizle",
+      "expand": "Genişlet",
+      "collapse": "Daralt"
     },
     "editor": {
       "emptyState": "Başlamak için bir not seçin veya yeni bir not oluşturun.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Şifre başarıyla güncellendi",
       "toastUpdateFailed": "Şifre güncellenemedi",
       "totpTooShort": "TOTP gizli anahtarı çok kısa (en az 8 karakter)",
-      "totpNotBase32": "TOTP gizli anahtarı Base32 olmalı (A–Z, 2–7)"
+      "totpNotBase32": "TOTP gizli anahtarı Base32 olmalı (A–Z, 2–7)",
+      "removeTag": "{tag} etiketini kaldır"
     },
     "security": {
       "vaultHealth": "Kasa sağlığı",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Siliniyor...",
       "bulkDeleteConfirm": "Tümünü Sil",
       "queryErrorTitle": "Belgeler yüklenemedi",
-      "retry": "Yeniden dene"
+      "retry": "Yeniden dene",
+      "resizeColumn": "{name} sütununu yeniden boyutlandır"
     },
     "tabs": {
       "filterActive": "Aktif filtre uygulandı",

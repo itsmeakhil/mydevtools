@@ -644,7 +644,9 @@
       "cancel": "Avbryt",
       "confirmDelete": "Slett",
       "noteOptionsAria": "Notatalternativer",
-      "hideSidebarAria": "Skjul sidepanel"
+      "hideSidebarAria": "Skjul sidepanel",
+      "expand": "Utvid",
+      "collapse": "Skjul"
     },
     "editor": {
       "emptyState": "Velg et notat eller opprett et nytt for å komme i gang.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Passord oppdatert",
       "toastUpdateFailed": "Kunne ikke oppdatere passord",
       "totpTooShort": "TOTP-hemmeligheten er for kort (minst 8 tegn)",
-      "totpNotBase32": "TOTP-hemmeligheten må være Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-hemmeligheten må være Base32 (A–Z, 2–7)",
+      "removeTag": "Fjern etikett {tag}"
     },
     "security": {
       "vaultHealth": "Hvelvhelse",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Sletter …",
       "bulkDeleteConfirm": "Slett alle",
       "queryErrorTitle": "Kunne ikke laste inn dokumentene",
-      "retry": "Prøv igjen"
+      "retry": "Prøv igjen",
+      "resizeColumn": "Endre størrelsen på kolonnen {name}"
     },
     "tabs": {
       "filterActive": "Aktivt filter brukt",

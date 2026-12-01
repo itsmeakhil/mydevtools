@@ -644,7 +644,9 @@
       "cancel": "Kanselleer",
       "confirmDelete": "Vee uit",
       "noteOptionsAria": "Nota-opsies",
-      "hideSidebarAria": "Versteek sypaneel"
+      "hideSidebarAria": "Versteek sypaneel",
+      "expand": "Vou oop",
+      "collapse": "Vou toe"
     },
     "editor": {
       "emptyState": "Kies 'n nota of skep 'n nuwe een om te begin.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Wagwoord suksesvol bygewerk",
       "toastUpdateFailed": "Kon nie wagwoord bywerk nie",
       "totpTooShort": "TOTP-geheim is te kort (minstens 8 karakters)",
-      "totpNotBase32": "TOTP-geheim moet Base32 wees (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-geheim moet Base32 wees (A–Z, 2–7)",
+      "removeTag": "Verwyder etiket {tag}"
     },
     "security": {
       "vaultHealth": "Kluisgesondheid",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Vee tans uit...",
       "bulkDeleteConfirm": "Vee alles uit",
       "queryErrorTitle": "Kon nie dokumente laai nie",
-      "retry": "Probeer weer"
+      "retry": "Probeer weer",
+      "resizeColumn": "Verstel kolom {name} se grootte"
     },
     "tabs": {
       "filterActive": "Aktiewe filter toegepas",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useMemo } from "react";
+import { activateProps } from "@/lib/a11y"
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -591,7 +592,9 @@ export function EmailValidator() {
                     {!bulkLoading && bulkResults.length === 0 && (
                         <div className={`rounded-xl border-2 border-dashed max-w-2xl mx-auto mt-6 md:mt-10 transition-colors ${dragActive ? "border-primary/50 bg-primary/[0.06]" : "border-border bg-muted/40"}`}>
                             <div className="flex flex-col items-center justify-center py-12 px-4 text-center"
-                                onClick={() => fileInputRef.current?.click()}
+                                // Its own heading names it; the file input inside
+                                // is hidden, so this is the only keyboard route in.
+                                {...activateProps(() => fileInputRef.current?.click())}
                                 onDragOver={onDragOver}
                                 onDrop={onDrop}
                                 onDragLeave={onDragLeave}

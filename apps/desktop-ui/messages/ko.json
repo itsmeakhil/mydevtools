@@ -644,7 +644,9 @@
       "cancel": "취소",
       "confirmDelete": "삭제",
       "noteOptionsAria": "메모 옵션",
-      "hideSidebarAria": "사이드바 숨기기"
+      "hideSidebarAria": "사이드바 숨기기",
+      "expand": "펼치기",
+      "collapse": "접기"
     },
     "editor": {
       "emptyState": "메모를 선택하거나 새로 만들어 시작하세요.",
@@ -800,7 +802,8 @@
       "toastUpdated": "비밀번호가 업데이트되었습니다",
       "toastUpdateFailed": "비밀번호 업데이트에 실패했습니다",
       "totpTooShort": "TOTP 비밀키가 너무 짧습니다(최소 8자)",
-      "totpNotBase32": "TOTP 비밀키는 Base32(A–Z, 2–7)여야 합니다"
+      "totpNotBase32": "TOTP 비밀키는 Base32(A–Z, 2–7)여야 합니다",
+      "removeTag": "태그 {tag} 제거"
     },
     "security": {
       "vaultHealth": "볼트 상태",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "삭제하는 중...",
       "bulkDeleteConfirm": "모두 삭제",
       "queryErrorTitle": "문서를 불러오지 못했습니다",
-      "retry": "다시 시도"
+      "retry": "다시 시도",
+      "resizeColumn": "{name} 열 크기 조정"
     },
     "tabs": {
       "filterActive": "활성 필터 적용됨",

@@ -644,7 +644,9 @@
       "cancel": "Annuler",
       "confirmDelete": "Supprimer",
       "noteOptionsAria": "Options de la note",
-      "hideSidebarAria": "Masquer la barre latérale"
+      "hideSidebarAria": "Masquer la barre latérale",
+      "expand": "Développer",
+      "collapse": "Réduire"
     },
     "editor": {
       "emptyState": "Sélectionnez une note ou créez-en une pour commencer.",
@@ -800,7 +802,8 @@
       "toastUpdated": "Mot de passe mis à jour",
       "toastUpdateFailed": "Impossible de mettre à jour",
       "totpTooShort": "Le secret TOTP est trop court (8 caractères minimum)",
-      "totpNotBase32": "Le secret TOTP doit être en Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Le secret TOTP doit être en Base32 (A–Z, 2–7)",
+      "removeTag": "Supprimer l'étiquette {tag}"
     },
     "security": {
       "vaultHealth": "Santé du coffre",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "Suppression...",
       "bulkDeleteConfirm": "Tout supprimer",
       "queryErrorTitle": "Échec du chargement des documents",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "resizeColumn": "Redimensionner la colonne {name}"
     },
     "tabs": {
       "filterActive": "Filtre actif",

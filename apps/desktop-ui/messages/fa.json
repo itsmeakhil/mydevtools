@@ -644,7 +644,9 @@
       "cancel": "لغو کنید",
       "confirmDelete": "حذف کنید",
       "noteOptionsAria": "گزینه های یادداشت",
-      "hideSidebarAria": "پنهان کردن نوار کناری"
+      "hideSidebarAria": "پنهان کردن نوار کناری",
+      "expand": "گستردن",
+      "collapse": "جمع کردن"
     },
     "editor": {
       "emptyState": "برای شروع یادداشتی را انتخاب کنید یا یادداشت جدیدی ایجاد کنید.",
@@ -800,7 +802,8 @@
       "toastUpdated": "رمز عبور با موفقیت به روز شد",
       "toastUpdateFailed": "رمز عبور به روز نشد",
       "totpTooShort": "سرّ TOTP خیلی کوتاه است (حداقل ۸ نویسه)",
-      "totpNotBase32": "سرّ TOTP باید Base32 باشد (A–Z، 2–7)"
+      "totpNotBase32": "سرّ TOTP باید Base32 باشد (A–Z، 2–7)",
+      "removeTag": "حذف برچسب {tag}"
     },
     "security": {
       "vaultHealth": "سلامت خرک",
@@ -1347,7 +1350,8 @@
       "bulkDeleting": "در حال حذف...",
       "bulkDeleteConfirm": "حذف همه",
       "queryErrorTitle": "بارگذاری اسناد ناموفق بود",
-      "retry": "تلاش دوباره"
+      "retry": "تلاش دوباره",
+      "resizeColumn": "تغییر اندازه ستون {name}"
     },
     "tabs": {
       "filterActive": "فیلتر فعال اعمال شد",
