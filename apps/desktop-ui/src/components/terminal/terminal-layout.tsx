@@ -140,7 +140,12 @@ function usePr(folder: string, visible: boolean) {
     if (!visible || !folder) return
     const tick = () => {
       run("pr", () => terminalGhPr(folder))
-        .then((r) => r && setGot({ folder, available: r.available, pr: r.pr }))
+        .then((r) => {
+          if (!r) return
+          setGot({ folder, available: r.available, pr: r.pr })
+          // The sidebar reads this; it never asks `gh` itself, so rows cost no requests.
+          S().setPr(folder, r.pr)
+        })
         .catch(() => {}) // no `gh`, no login, no PR: all of them mean "nothing to show"
     }
     tick()
@@ -843,6 +848,7 @@ export function TerminalLayout() {
                     project={project}
                     visible={toolActive && windowFocused}
                     pr={gh?.pr ?? null}
+                    activeFile={activeTab?.file}
                     onClose={() => S().setPrefs({ changesPanel: false })}
                   />
                 </ResizablePanel>

@@ -124,10 +124,12 @@ export const terminalGitBranches = (path: string) =>
 
 /** One matching line; `path` is relative to the folder searched. */
 export interface SearchHit { path: string; line: number; text: string }
-/** Literal find-in-files through the user's `rg`, falling back to `git grep`.
- *  Rejects only when neither tool could run. Capped at 200 hits in Rust. */
-export const terminalSearch = (path: string, query: string) =>
-  invoke<SearchHit[]>("terminal_search", { path, query })
+/** Literal by default; `regex` asks the tool for a pattern instead. */
+export interface SearchOpts { ignoreCase: boolean; regex: boolean }
+/** Find-in-files through the user's `rg`, falling back to `git grep`. The query is one argument
+ *  after `-e`, never a shell word. Rejects only when neither tool could run. 200 hits max. */
+export const terminalSearch = (path: string, query: string, opts?: SearchOpts) =>
+  invoke<SearchHit[]>("terminal_search", { path, query, opts })
 
 /** One entry of a folder; `modified` is seconds since the epoch (0 = unknown). */
 export interface DirEntry { name: string; isDir: boolean; modified: number }

@@ -4,8 +4,9 @@ import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLe
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
-  type CommandEnd, type LocalPort, type Worktree,
+  type CommandEnd, type LocalPort, type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
+import { resumeCommand } from "@/lib/terminal/agents"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
@@ -48,6 +49,8 @@ export interface ClosedTab {
   worktree?: Worktree
   /** Set when it was a file tab: reopening reopens the file. */
   file?: string
+  /** Agent that was running in it (manifest id): reopening offers its conversation back. */
+  agent?: string
   closedAt: number
 }
 /** History is a way back to this morning's work, not an archive. */
@@ -112,6 +115,14 @@ interface TerminalState extends TerminalPersisted {
   attention: Record<string, Attention>
   /** Live window titles set by the shell/program (OSC 0/2); not persisted. */
   titles: Record<string, string>
+  /**
+   * PR of each workspace folder we have already asked `gh` about — the top bar polls the folder on
+   * screen, and the sidebar reads its answers. Nothing here starts a call of its own, so a row
+   * shows a number once you have visited that workspace and never costs a request per row.
+   * Not persisted: a PR merges while the app is closed.
+   */
+  prs: Record<string, PullRequest | null>
+  setPr: (folder: string, pr: PullRequest | null) => void
   fontSize: number
   optionAsMeta: boolean
   prefs: TerminalPrefs
@@ -416,7 +427,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
@@ -610,6 +621,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     closeTab: (projectId, tabId) => {
       const t = get().projects.find((p) => p.id === projectId)?.tabs.find((x) => x.id === tabId)
+      // Read the agent before the panes are killed: after `kill` there is nothing left to ask.
+      const agent = t && tabLeafIds(t).map((id) => get().agents[id]).find(Boolean)
       if (t) {
         kill(tabLeafIds(t))
         dropStatuses(tabLeafIds(t))
@@ -618,7 +631,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       mutate((s) => ({
         // Newest first, capped: History is a way back to this morning's task, not an archive.
         closed: t
-          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
+          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
           : s.closed,
         ...mapProject(projectId, (p) => {
           const tabs = p.tabs.filter((x) => x.id !== tabId)
@@ -631,7 +644,12 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       // The project may be gone; drop the entry either way, so the list can't grow stale items.
       if (get().projects.some((x) => x.id === entry.projectId)) {
         if (entry.file) get().openFile(entry.projectId, entry.file)
-        else get().newTab(entry.projectId, entry.name, { worktree: entry.worktree })
+        else {
+          // An agent workspace comes back with its own resume command typed into the new pane —
+          // the agent picks the conversation, since the session id never leaves Rust.
+          const run = entry.agent ? (resumeCommand({ agent: entry.agent }) ?? undefined) : undefined
+          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, run })
+        }
       }
       mutate((s) => ({ closed: s.closed.filter((c) => c !== entry) }))
     },
@@ -842,6 +860,14 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       set((st) => {
         const { [id]: _gone, ...rest } = st.ports
         return { ports: ports.length ? { ...rest, [id]: ports } : rest }
+      }),
+
+    setPr: (folder, pr) =>
+      set((st) => {
+        const had = st.prs[folder]
+        // The poll repeats every minute; only a real change should re-render the sidebar.
+        if (had === pr || (had?.number === pr?.number && had?.state === pr?.state)) return st
+        return { prs: { ...st.prs, [folder]: pr } }
       }),
     setCwd: (id, cwd) => set((st) => (st.cwds[id] === cwd ? st : { cwds: { ...st.cwds, [id]: cwd } })),
   }

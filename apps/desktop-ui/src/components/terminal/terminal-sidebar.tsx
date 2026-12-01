@@ -8,6 +8,7 @@ import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { WorktreeDialog } from "@/components/terminal/launch-menu"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
+import type { PullRequest } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
 import { ago, duration } from "@/lib/terminal/util"
@@ -166,7 +167,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -176,6 +177,9 @@ const TerminalRow = React.memo(function TerminalRow({
   age?: string
   branch?: string
   file?: boolean
+  /** PR number of this workspace's folder, when the top bar has already asked `gh` about it. */
+  pr?: number
+  prState?: string
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -230,6 +234,17 @@ const TerminalRow = React.memo(function TerminalRow({
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {indent === "helper" && <span className="shrink-0 rounded bg-foreground/[0.06] px-1 text-[11px] leading-4 text-muted-foreground">{t("helperTag")}</span>}
       <AgentTag agent={agent} />
+      {pr !== undefined && (
+        <span
+          title={prState ? t("prState", { state: prState }) : undefined}
+          className={cn(
+            "shrink-0 text-[11px] tabular-nums",
+            prState === "OPEN" ? "text-muted-foreground" : "text-muted-foreground/60 line-through",
+          )}
+        >
+          #{pr}
+        </span>
+      )}
       {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
       {age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
     </button>
@@ -237,7 +252,7 @@ const TerminalRow = React.memo(function TerminalRow({
 })
 
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, branch, waiting, statuses, agents, titles, focusedId, now, onRemove,
+  project, active, branch, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
@@ -246,6 +261,8 @@ const ProjectRow = React.memo(function ProjectRow({
   statuses: Record<string, TermStatus>
   agents: Record<string, string>
   titles: Record<string, string>
+  /** PRs already fetched by the top bar, by workspace folder. Nothing here fetches. */
+  prs: Record<string, PullRequest | null>
   focusedId: string | null
   /** Ticks in the sidebar so every row's age stays current. */
   now: number
@@ -325,6 +342,7 @@ const ProjectRow = React.memo(function ProjectRow({
           >
             {blocks.map(({ tab, panes }) => {
               const lone = panes.length === 1 && !tab.file
+              const pr = tab.file ? null : prs[tab.worktree?.path ?? project.path]
               return (
                 <React.Fragment key={tab.id}>
                   <TerminalRow
@@ -339,6 +357,8 @@ const ProjectRow = React.memo(function ProjectRow({
                     age={tab.createdAt ? ago(tab.createdAt, now, locale) : undefined}
                     branch={tab.worktree?.branch}
                     file={!!tab.file}
+                    pr={pr?.number}
+                    prState={pr?.state}
                   />
                   {!lone
                     && panes.map((r) => (
@@ -379,6 +399,7 @@ export function TerminalSidebar({
   const statuses = useTerminalStore((s) => s.statuses)
   const titles = useTerminalStore((s) => s.titles)
   const agents = useTerminalStore((s) => s.agents)
+  const prs = useTerminalStore((s) => s.prs)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const activeId = useTerminalStore((s) => s.activeProjectId) ?? projects[0]?.id
   const now = useClock()
@@ -413,6 +434,7 @@ export function TerminalSidebar({
             statuses={statuses}
             agents={agents}
             titles={titles}
+            prs={prs}
             focusedId={focusedId}
             now={now}
             onRemove={onRemoveProject}

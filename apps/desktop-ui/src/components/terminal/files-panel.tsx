@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { createTarget, sortEntries, type FileSort } from "@/lib/terminal/file-tree"
+import { ancestors, createTarget, sortEntries, type FileSort } from "@/lib/terminal/file-tree"
 import { terminalCreateEntry, terminalListDir, type DirEntry } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 
@@ -102,10 +102,12 @@ function Level({ dir, depth, ctx }: { dir: string; depth: number; ctx: TreeCtx }
  * The folder tree of a workspace. Folders load one level at a time, on expand.
  * Mount it with `key={root}` so a different workspace starts clean.
  */
-export function FilesPanel({ root, visible, onOpen }: {
+export function FilesPanel({ root, visible, activeFile, onOpen }: {
   root: string
   /** False while the tool is in the background. */
   visible: boolean
+  /** Absolute path of the file tab on screen: the tree opens down to it and marks the row. */
+  activeFile?: string
   /** Opens a file by absolute path; `external` for a ⌘-click, which bypasses the file tab. */
   onOpen: (abs: string, external: boolean) => void
 }) {
@@ -141,7 +143,9 @@ export function FilesPanel({ root, visible, onOpen }: {
     [root],
   )
 
-  // ponytail: no file watcher — reloads on show and on the refresh button; add a watcher if stale trees bite.
+  // ponytail: no file watcher — reloads on show, on window focus, and on the refresh button. A
+  // real watcher means one Rust FS watch per open workspace; this catches the case that bites
+  // (files written by a build or an agent while you were in another app).
   const refresh = React.useCallback(
     () => Promise.all([root, ...expandedRef.current].map(load)).then(() => {}),
     [root, load],
@@ -149,6 +153,20 @@ export function FilesPanel({ root, visible, onOpen }: {
   React.useEffect(() => {
     if (visible) void refresh()
   }, [visible, refresh])
+  React.useEffect(() => {
+    if (!visible) return
+    const onFocus = () => void refresh()
+    window.addEventListener("focus", onFocus)
+    return () => window.removeEventListener("focus", onFocus)
+  }, [visible, refresh])
+
+  // Follow the open file tab: every folder down to it counts as open, so its row is on screen to
+  // mark. Derived rather than stored — closing the tab folds the tree back the way it was.
+  const followed = React.useMemo(() => ancestors(root, activeFile), [root, activeFile])
+  React.useEffect(() => {
+    if (!visible) return
+    followed.filter((d) => !dirs[d]).forEach((d) => void load(d))
+  }, [followed, dirs, visible, load])
 
   const onPick = React.useCallback(
     (path: string, isDir: boolean, external: boolean) => {
@@ -187,7 +205,15 @@ export function FilesPanel({ root, visible, onOpen }: {
     }
   }
 
-  const ctx: TreeCtx = { dirs, expanded, selected: selected?.path ?? null, sort, showHidden, onPick }
+  // The open file wins over an older click, so the marked row is always the one you are editing.
+  const ctx: TreeCtx = {
+    dirs,
+    expanded: followed.length ? new Set([...expanded, ...followed]) : expanded,
+    selected: activeFile ?? selected?.path ?? null,
+    sort,
+    showHidden,
+    onPick,
+  }
 
   return (
     <>

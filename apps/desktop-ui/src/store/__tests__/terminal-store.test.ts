@@ -813,6 +813,45 @@ describe("terminal store", () => {
       await S().flushNow()
       expect(mockSave.mock.calls.at(-1)[0].projects[0].agentsCanSpawn).toBe(true)
     })
+    it("reopening an agent workspace from History brings its conversation back", () => {
+      useTerminalStore.setState({ closed: [], prs: {} })
+      S().addProject("/x/app")
+      const p = S().projects[0]
+      const pane = tabLeafIds(p.tabs[0])[0]
+      S().setAgent(pane, "claude")
+      S().closeTab(p.id, p.tabs[0].id)
+
+      const entry = S().closed[0]
+      expect(entry.agent).toBe("claude")
+
+      S().reopenClosed(entry)
+      const fresh = S().projects[0].tabs.at(-1)!
+      // The agent picks the conversation: the session id never leaves Rust.
+      expect(S().runOnStart[tabLeafIds(fresh)[0]]).toBe("claude --continue")
+      expect(S().closed).toHaveLength(0)
+    })
+
+    it("a workspace with no agent reopens as a plain shell", () => {
+      useTerminalStore.setState({ closed: [], prs: {} })
+      S().addProject("/x/app")
+      const p = S().projects[0]
+      S().closeTab(p.id, p.tabs[0].id)
+      S().reopenClosed(S().closed[0])
+      const fresh = S().projects[0].tabs.at(-1)!
+      expect(S().runOnStart[tabLeafIds(fresh)[0]]).toBeUndefined()
+    })
+
+    it("setPr only re-renders on a real change", () => {
+      useTerminalStore.setState({ prs: {} })
+      const pr = { number: 7, title: "t", state: "OPEN", mergeable: "MERGEABLE", url: "https://x/7", base: "main", head: "f", checks: { passed: 0, failed: 0, pending: 0 } }
+      S().setPr("/x/app", pr)
+      const first = S().prs
+      S().setPr("/x/app", { ...pr, title: "renamed" })
+      expect(S().prs).toBe(first) // same number, same state: nothing the sidebar draws moved
+      S().setPr("/x/app", { ...pr, state: "MERGED" })
+      expect(S().prs["/x/app"]?.state).toBe("MERGED")
+    })
+
     it("load pushes every project's preference to Rust", async () => {
       useTerminalStore.setState({ loaded: false })
       mockLoad.mockResolvedValue({ projects: [{ id: "p1", path: "/a", name: "a", collapsed: false, tabs: [], activeTabId: null, agentsCanSpawn: true }, { id: "p2", path: "/b", name: "b", collapsed: false, tabs: [], activeTabId: null }], activeProjectId: "p1" })
