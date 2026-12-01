@@ -18,7 +18,7 @@ import { toast } from "sonner"
 import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, withHelpers, setTerminalSay } from "../terminal-store"
 import { serializeProjectConfig } from "@/lib/terminal/project-config"
 import { DEFAULT_PREFS } from "@/lib/terminal/util"
-import { leafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
+import { leafIds, tabLeafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
 
 const S = () => useTerminalStore.getState()
 
@@ -33,7 +33,7 @@ beforeEach(() => {
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, loaded: true })
+  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -43,13 +43,66 @@ describe("terminal store", () => {
     const p = S().projects[0]
     expect(p.name).toBe("app")
     expect(p.tabs).toHaveLength(1)
-    expect(leafIds(p.tabs[0].layout)).toHaveLength(1)
+    expect(tabLeafIds(p.tabs[0])).toHaveLength(1)
     expect(S().activeProjectId).toBe(p.id)
   })
+  describe("file tabs", () => {
+    const open = (path: string) => {
+      S().openFile(S().projects[0].id, path)
+      return S().projects[0].tabs.at(-1)!
+    }
+
+    it("opens a file as a tab named after it, with no panes of its own", () => {
+      S().addProject("/x/app")
+      const tab = open("/x/app/src/a.ts")
+      expect(tab.name).toBe("a.ts")
+      expect(tab.file).toBe("/x/app/src/a.ts")
+      // No panes: nothing spawns, and pane-wide actions skip it.
+      expect(tabLeafIds(tab)).toEqual([])
+      expect(terminalExists(leafIds(tab.layout)[0])).toBe(false)
+      expect(S().projects[0].activeTabId).toBe(tab.id)
+    })
+
+    it("reuses the tab already holding that file", () => {
+      S().addProject("/x/app")
+      const first = open("/x/app/a.ts")
+      S().newTab(S().projects[0].id, "other")
+      S().openFile(S().projects[0].id, "/x/app/a.ts")
+      expect(S().projects[0].tabs.filter((t) => t.file === "/x/app/a.ts")).toHaveLength(1)
+      expect(S().projects[0].activeTabId).toBe(first.id)
+    })
+
+    it("closing a file tab kills nothing and clears its unsaved mark", () => {
+      S().addProject("/x/app")
+      const tab = open("/x/app/a.ts")
+      S().setTabDirty(tab.id, true)
+      expect(S().dirtyFiles[tab.id]).toBe(true)
+      mockKill.mockClear()
+      S().closeTab(S().projects[0].id, tab.id)
+      expect(mockKill).not.toHaveBeenCalled()
+      expect(S().dirtyFiles[tab.id]).toBeUndefined()
+      expect(S().projects[0].tabs.some((t) => t.id === tab.id)).toBe(false)
+    })
+
+    it("selectTab shows a tab and expands its project without moving pane focus", () => {
+      S().addProject("/x/a")
+      S().addProject("/x/b")
+      const [pa] = S().projects
+      const tab = open("/x/b/a.ts")
+      S().toggleCollapsed(pa.id)
+      S().selectTab(pa.id, pa.tabs[0].id)
+      expect(S().activeProjectId).toBe(pa.id)
+      expect(S().projects[0].collapsed).toBe(false)
+      expect(S().projects[0].activeTabId).toBe(pa.tabs[0].id)
+      expect(S().focusedTerminalId).toBeNull()
+      expect(tab.file).toBe("/x/b/a.ts")
+    })
+  })
+
   it("closeTerminal of the last leaf closes the tab", () => {
     S().addProject("/x/app")
     const p = S().projects[0]
-    const id = leafIds(p.tabs[0].layout)[0]
+    const id = tabLeafIds(p.tabs[0])[0]
     S().closeTerminal(id)
     expect(S().projects[0].tabs).toHaveLength(0)
     expect(mockKill).toHaveBeenCalledWith(id)
@@ -101,7 +154,7 @@ describe("terminal store", () => {
     S().addProject("/x/a")
     S().addProject("/x/b")
     const [pa] = S().projects
-    const id = leafIds(pa.tabs[0].layout)[0]
+    const id = tabLeafIds(pa.tabs[0])[0]
     S().focusTerminal(id)
     expect(S().activeProjectId).toBe(pa.id)
     expect(S().focusedTerminalId).toBe(id)
@@ -197,7 +250,7 @@ describe("terminal store", () => {
     const p = S().projects[0]
     S().newTab(p.id, "Codex", { run: "  codex  " })
     const tab = S().projects[0].tabs.at(-1)!
-    const id = leafIds(tab.layout)[0]
+    const id = tabLeafIds(tab)[0]
     expect(tab.name).toBe("Codex")
     expect(S().takeRunOnStart(id)).toBe("codex")
     expect(S().takeRunOnStart(id)).toBeUndefined()
@@ -208,11 +261,11 @@ describe("terminal store", () => {
   it("a worktree tab keeps its worktree and doesn't inherit the focused pane's folder", () => {
     S().addProject("/x/a")
     const p = S().projects[0]
-    S().focusTerminal(leafIds(p.tabs[0].layout)[0])
+    S().focusTerminal(tabLeafIds(p.tabs[0])[0])
     S().newTab(p.id, "fix login", { worktree: { path: "/x/a.worktrees/fix-login", branch: "fix-login" } })
     const tab = S().projects[0].tabs.at(-1)!
     expect(tab.worktree).toEqual({ path: "/x/a.worktrees/fix-login", branch: "fix-login" })
-    expect(S().cwdFrom[leafIds(tab.layout)[0]]).toBeUndefined()
+    expect(S().cwdFrom[tabLeafIds(tab)[0]]).toBeUndefined()
   })
 
   it("layouts: a tab from a template gets fresh panes; saveLayout keeps splits only", () => {
@@ -220,8 +273,8 @@ describe("terminal store", () => {
     const pid = S().projects[0].id
     S().newTab(pid, "Grid", { layout: LAYOUT_PRESETS.grid })
     const tab = S().projects[0].tabs.at(-1)!
-    expect(leafIds(tab.layout)).toHaveLength(4)
-    expect(leafIds(tab.layout)).not.toContain("a")
+    expect(tabLeafIds(tab)).toHaveLength(4)
+    expect(tabLeafIds(tab)).not.toContain("a")
     S().saveLayout(pid, tab.id)
     S().saveLayout(pid, S().projects[0].tabs[0].id) // single pane: ignored
     expect(S().projects[0].layouts).toEqual([{ name: "Grid", layout: tab.layout }])
@@ -507,7 +560,7 @@ describe("terminal store", () => {
     const p = S().projects[0]
     S().toggleCollapsed(p.id)
     expect(S().projects[0].collapsed).toBe(true)
-    S().focusTerminal(leafIds(p.tabs[0].layout)[0])
+    S().focusTerminal(tabLeafIds(p.tabs[0])[0])
     expect(S().projects[0].collapsed).toBe(false)
   })
 
@@ -624,7 +677,7 @@ describe("terminal store", () => {
     S().setStatus(a, "running")
     S().restartTerminal(a)
     const tab = S().projects[0].tabs[0]
-    const [fresh, second] = leafIds(tab.layout)
+    const [fresh, second] = tabLeafIds(tab)
     expect(fresh).not.toBe(a)
     expect(second).toBe(b)
     expect(tab.terminalNames[fresh]).toBe("server")
@@ -692,7 +745,7 @@ describe("terminal store", () => {
     it("spawn-child inserts the helper next to its parent", () => {
       const parent = setup()
       const tab = S().projects[0].tabs[0]
-      expect(leafIds(tab.layout)).toEqual([parent, "h1"])
+      expect(tabLeafIds(tab)).toEqual([parent, "h1"])
       expect(tab.terminalNames.h1).toBe("tests")
       expect(S().children[parent]).toEqual(["h1"])
       expect(S().focusedTerminalId).not.toBe("h1")

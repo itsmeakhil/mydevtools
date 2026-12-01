@@ -1,4 +1,4 @@
-import { createTarget, sortEntries } from "@/lib/terminal/file-tree"
+import { createTarget, languageForFile, sortEntries } from "@/lib/terminal/file-tree"
 
 const e = (name: string, isDir = false, modified = 0) => ({ name, isDir, modified })
 
@@ -17,6 +17,26 @@ describe("sortEntries", () => {
     const before = list.map((x) => x.name)
     expect(sortEntries(list, "name", false).map((x) => x.name)).not.toContain(".git")
     expect(list.map((x) => x.name)).toEqual(before)
+  })
+})
+
+describe("languageForFile", () => {
+  it("maps by extension, case-insensitively, from a bare name or a path", () => {
+    expect(languageForFile("a.TS")).toBe("typescript")
+    expect(languageForFile("/r/src/main.rs")).toBe("rust")
+    expect(languageForFile("x.d.ts")).toBe("typescript")
+  })
+
+  it("maps whole names that carry no extension", () => {
+    expect(languageForFile("Dockerfile")).toBe("dockerfile")
+    expect(languageForFile("/r/.env")).toBe("ini")
+  })
+
+  it("falls back to plaintext for unknown and dot-only names", () => {
+    expect(languageForFile("notes")).toBe("plaintext")
+    expect(languageForFile("a.unknownext")).toBe("plaintext")
+    // A leading dot is the name, not an extension: `.ts` is not TypeScript source.
+    expect(languageForFile(".ts")).toBe("plaintext")
   })
 })
 

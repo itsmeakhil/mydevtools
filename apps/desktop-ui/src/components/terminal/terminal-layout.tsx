@@ -4,36 +4,54 @@ import * as React from "react"
 import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
-  IconArrowsMaximize, IconBell, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus,
-  IconKeyboard, IconSettings, IconTerminal2, IconX,
+  IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
+  IconChevronDown, IconFile, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconGitMerge,
+  IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
+  IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { openExternal } from "@/lib/desktop/external-links"
 import { Input } from "@/components/ui/input"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
-import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject } from "@/store/terminal-store"
-import { leafIds } from "@/lib/terminal/layout"
-import { needsAttention, needsYou } from "@/lib/terminal/status"
+import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
+import { tabLeafIds } from "@/lib/terminal/layout"
+import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
 import {
-  isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor, tildify, type PaneRect,
+  EDITORS, editorLabel, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor, tildify,
+  type Editor, type PaneRect,
 } from "@/lib/terminal/util"
-import { onClosePane, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove, type Worktree } from "@/lib/desktop/terminal-bridge"
+import { typeInPane } from "@/lib/terminal/pane-input"
+import {
+  onClosePane, terminalGhPr, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove,
+  type PullRequest, type Worktree,
+} from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
 import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
+import { SearchDialog } from "./search-dialog"
 import { ChangesPanel } from "./changes-panel"
+import { FileTab } from "./file-tab"
 import { SplitView } from "./split-view"
 import { StatusDot, TerminalSidebar, useTabReorder, type GitInfo } from "./terminal-sidebar"
 import { anyBusy, CloseGuardContext, useCloseGuard, type CloseGuard } from "./close-guard"
 
 const TOOL_PATH = "/app/workspaces"
+/** Show a tab: a file tab has no pane to focus, so it is selected directly. */
+const showTab = (projectId: string, tab: TerminalTab) =>
+  tab.file ? S().selectTab(projectId, tab.id) : S().focusTerminal(tabLeafIds(tab)[0])
 const GIT_POLL_MS = 5000
+/** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
+const PR_POLL_MS = 60_000
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
 /** Panes of the tab on screen (active project's active tab), read fresh from the store. */
@@ -41,7 +59,7 @@ const visibleLeaves = () => {
   const st = S()
   const p = st.projects.find((x) => x.id === st.activeProjectId) ?? st.projects[0]
   const tab = p?.tabs.find((x) => x.id === p.activeTabId)
-  return tab ? leafIds(tab.layout) : []
+  return tab ? tabLeafIds(tab) : []
 }
 /** On-screen boxes of the visible panes (hidden tabs measure 0×0 and are skipped). */
 const paneRects = (ids: string[]): PaneRect[] =>
@@ -50,6 +68,10 @@ const paneRects = (ids: string[]): PaneRect[] =>
     const r = el?.getBoundingClientRect()
     return r && r.width > 0 ? [{ id, left: r.left, top: r.top, right: r.right, bottom: r.bottom }] : []
   })
+
+/** Any live pane of a project, for the commands that need one (opening a path, typing git). */
+const anyVisiblePane = (p: TerminalProject): string | null =>
+  p.tabs.flatMap((t) => tabLeafIds(t))[0] ?? null
 
 /** Home folder, for "Open home folder" and shortening paths to ~. */
 function useHomeDir() {
@@ -106,13 +128,191 @@ function useGitInfo(visible: boolean, activeProjectId: string | null) {
   return git
 }
 
-function TabBar({ project, isRepo, onWorktreeClosed }: {
-  project: TerminalProject; isRepo: boolean; onWorktreeClosed: (wt: Worktree) => void
+/**
+ * The PR of the workspace on screen, through the user's own `gh`. One folder at a time: `gh pr
+ * view` is a network call, and polling every open workspace would mean one a minute each. The
+ * answer is kept with its folder, so switching tabs never shows the last workspace's PR.
+ */
+function usePr(folder: string, visible: boolean) {
+  const [got, setGot] = React.useState<{ folder: string; available: boolean; pr: PullRequest | null } | null>(null)
+  const run = React.useMemo(() => singleFlight<string>(), [])
+  React.useEffect(() => {
+    if (!visible || !folder) return
+    const tick = () => {
+      run("pr", () => terminalGhPr(folder))
+        .then((r) => r && setGot({ folder, available: r.available, pr: r.pr }))
+        .catch(() => {}) // no `gh`, no login, no PR: all of them mean "nothing to show"
+    }
+    tick()
+    const h = setInterval(tick, PR_POLL_MS)
+    return () => clearInterval(h)
+  }, [folder, visible, run])
+  return got?.folder === folder ? got : null
+}
+
+const MERGE_METHODS = [["merge", "mergeCommit"], ["squash", "squashMerge"], ["rebase", "rebaseMerge"]] as const
+
+/**
+ * Every git and `gh` action for the workspace, in one split button: the main half does the
+ * obvious thing (merge the PR, or create one), the chevron opens the rest. Nothing here runs —
+ * each item types its command into the pane, so a merge or a push is still the user's keystroke.
+ * PR items need `gh`; plain git ones do not, so the menu stays even without it.
+ */
+function GitMenu({ gh, paneId, worktree, onArchive }: {
+  gh: { available: boolean; pr: PullRequest | null } | null
+  paneId: string | undefined
+  /** The active tab is a worktree task, so it can be archived (closed, checkout offered up). */
+  worktree: boolean
+  onArchive: () => void
+}) {
+  const t = useTranslations("Workspaces")
+  if (!paneId) return null
+  const pr = gh?.pr ?? null
+  const open = pr?.state === "OPEN"
+  const type = (command: string) => void typeInPane(paneId, command)
+  const primary = open
+    ? { label: `${t("mergePr")} (${t("mergeCommit")})`, Icon: IconGitMerge, run: () => type("gh pr merge --merge") }
+    : gh?.available
+      ? { label: t("createPr"), Icon: IconGitPullRequest, run: () => type("gh pr create") }
+      : null
+
+  return (
+    <div className="flex shrink-0 items-center">
+      {primary && (
+        <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-[13px]" onClick={primary.run} title={t("prCommandHint")}>
+          <primary.Icon className="h-3.5 w-3.5" aria-hidden />
+          <span className="max-w-48 truncate">{primary.label}</span>
+        </Button>
+      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-7 w-5" aria-label={t("gitActions")} title={t("gitActions")}>
+            <IconChevronDown className="h-3 w-3" aria-hidden />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-56">
+          <DropdownMenuLabel className="text-[11px] font-normal text-muted-foreground">{t("prCommandHint")}</DropdownMenuLabel>
+          <DropdownMenuItem onSelect={() => type("git pull")}>
+            <IconArrowDown className="h-4 w-4" aria-hidden />
+            {t("pull")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => type("git push")}>
+            <IconArrowUp className="h-4 w-4" aria-hidden />
+            {t("push")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => type("git pull && git push")}>
+            <IconArrowsUpDown className="h-4 w-4" aria-hidden />
+            {t("pullAndPush")}
+          </DropdownMenuItem>
+          {/* These name the PR's base branch, so they appear only once `gh` has told us what it is. */}
+          {open && pr.base && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => type(`git fetch origin ${pr.base} && git merge origin/${pr.base}`)}>
+                <IconRefresh className="h-4 w-4" aria-hidden />
+                {t("updateFrom", { branch: pr.base })}
+              </DropdownMenuItem>
+              {pr.head && (
+                <DropdownMenuItem onSelect={() => type(`git switch ${pr.base} && git merge ${pr.head}`)}>
+                  <IconGitMerge className="h-4 w-4" aria-hidden />
+                  {t("mergeLocally")}
+                </DropdownMenuItem>
+              )}
+            </>
+          )}
+          {pr?.url.startsWith("https://") && (
+            <DropdownMenuItem onSelect={() => void openExternal(pr.url).catch((e) => toast.error(errMsg(e)))}>
+              <IconBrandGithub className="h-4 w-4" aria-hidden />
+              {t("viewPr")}
+            </DropdownMenuItem>
+          )}
+          {open && (
+            <>
+              <DropdownMenuSeparator />
+              {MERGE_METHODS.map(([flag, label]) => (
+                <DropdownMenuItem key={flag} onSelect={() => type(`gh pr merge --${flag}`)}>
+                  <IconBrandGithub className="h-4 w-4" aria-hidden />
+                  {t("mergePr")} ({t(label)})
+                </DropdownMenuItem>
+              ))}
+            </>
+          )}
+          {worktree && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={onArchive}>
+                <IconArchive className="h-4 w-4" aria-hidden />
+                {t("archiveWorkspace")}
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+
+/**
+ * Opens the workspace folder in the app the chevron last picked (Finder by default). A folder
+ * only reaches an editor when it was asked for by name, so the click passes `editorDir`.
+ */
+function OpenInButton({ folder, paneId }: { folder: string; paneId: string | undefined }) {
+  const t = useTranslations("Workspaces")
+  const openIn = useTerminalStore((s) => s.prefs.openIn)
+  // "system" means the file manager for a folder, so it keeps the Finder wording.
+  const label = (app: Editor) => editorLabel(app, t("openInFinder"))
+  const title = openIn === "system" ? t("openInFinder") : t("openIn", { app: label(openIn) })
+  const open = (app: Editor) => {
+    if (!paneId) return
+    terminalOpenPath(paneId, folder, undefined, undefined, app, app !== "system").catch((e) => toast.error(errMsg(e)))
+  }
+  return (
+    <div className="flex shrink-0 items-center">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-7 w-7"
+        disabled={!paneId}
+        onClick={() => open(openIn)}
+        aria-label={title}
+        title={title}
+      >
+        <IconFolderOpen className="h-4 w-4" />
+      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon" className="h-7 w-5" disabled={!paneId} aria-label={t("openInPick")} title={t("openInPick")}>
+            <IconChevronDown className="h-3 w-3" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="start">
+          {EDITORS.map((app) => (
+            <DropdownMenuItem
+              key={app}
+              onSelect={() => {
+                S().setPrefs({ openIn: app })
+                open(app)
+              }}
+            >
+              {label(app)}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+
+function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
+  project: TerminalProject; isRepo: boolean
+  /** The active workspace's PR, polled once for the whole layout; null when `gh` has nothing. */
+  gh: { available: boolean; pr: PullRequest | null } | null
+  onWorktreeClosed: (wt: Worktree) => void
 }) {
   const t = useTranslations("Workspaces")
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
-  const editor = useTerminalStore((s) => s.prefs.editor)
   const statuses = useTerminalStore((s) => s.statuses)
+  const dirtyFiles = useTerminalStore((s) => s.dirtyFiles)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const [editing, setEditing] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState("")
@@ -126,22 +326,22 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
     setEditing(null)
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
-  const focusedInProject = !!focusedId && !!activeTab && leafIds(activeTab.layout).includes(focusedId)
+  const focusedInProject = !!focusedId && !!activeTab && tabLeafIds(activeTab).includes(focusedId)
   // Finder opens the folder this tab's panes run in — a worktree task's checkout
   // rather than the project folder when the tab has one. It goes through a pane
   // because that is the command that owns the system opener; any pane of the tab
   // will do, since the path is absolute.
   const tabFolder = activeTab?.worktree?.path ?? project.path
-  const anyPane = activeTab ? leafIds(activeTab.layout)[0] : undefined
+  const anyPane = activeTab ? tabLeafIds(activeTab)[0] : undefined
 
   return (
     <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
       <div role="tablist" aria-label={project.name} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
         {project.tabs.map((tab, i) => {
           const active = tab.id === project.activeTabId
-          // Blocked outranks finished when a tab has both.
-          const tabStatuses = leafIds(tab.layout).map((id) => statuses[id])
-          const attention = tabStatuses.includes("waiting") ? "waiting" : tabStatuses.includes("done") ? "done" : null
+          // Blocked outranks finished when a tab has both; running needs no chip here.
+          const roll = tabStatus(tab, statuses)
+          const attention = roll === "waiting" || roll === "done" ? roll : null
           return (
             <div
               key={tab.id}
@@ -154,6 +354,13 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
               )}
             >
               {attention && <StatusDot status={attention} />}
+              {tab.file && (
+                <IconFile
+                  className={cn("h-3.5 w-3.5 shrink-0", dirtyFiles[tab.id] ? "text-warning" : "text-muted-foreground")}
+                  aria-label={dirtyFiles[tab.id] ? t("unsaved") : undefined}
+                  aria-hidden={dirtyFiles[tab.id] ? undefined : true}
+                />
+              )}
               {tab.worktree && (
                 <IconGitBranch className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-label={tab.worktree.branch} />
               )}
@@ -180,7 +387,7 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
                   role="tab"
                   aria-selected={active}
                   tabIndex={active ? 0 : -1}
-                  onClick={() => S().focusTerminal(leafIds(tab.layout)[0])}
+                  onClick={() => showTab(project.id, tab)}
                   onDoubleClick={() => {
                     setDraft(tab.name)
                     setEditing(tab.id)
@@ -199,7 +406,7 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
                     if (to === null) return
                     e.preventDefault()
                     const next = project.tabs[to]
-                    S().focusTerminal(leafIds(next.layout)[0])
+                    showTab(project.id, next)
                     tabRefs.current.get(next.id)?.focus()
                   }}
                   title={tab.name}
@@ -211,10 +418,10 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
               <button
                 type="button"
                 onClick={() =>
-                  guardClose(withHelpers(leafIds(tab.layout)), () => {
+                  guardClose(withHelpers(tabLeafIds(tab)), () => {
                     S().closeTab(project.id, tab.id)
                     if (tab.worktree) onWorktreeClosed(tab.worktree)
-                  })
+                  }, dirtyFiles[tab.id] ? "unsaved" : undefined)
                 }
                 aria-label={t("closeTab")}
                 title={t("closeTab")}
@@ -239,19 +446,19 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
           <IconPlus className="h-4 w-4" />
         </Button>
         <LaunchMenu project={project} isRepo={isRepo} />
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-7 w-7 shrink-0"
-          disabled={!anyPane}
-          onClick={() =>
-            anyPane
-            && terminalOpenPath(anyPane, tabFolder, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))}
-          aria-label={t("openInFinder")}
-          title={t("openInFinder")}
-        >
-          <IconFolderOpen className="h-4 w-4" />
-        </Button>
+        <OpenInButton folder={tabFolder} paneId={anyPane} />
+        <GitMenu
+          gh={gh}
+          paneId={anyPane}
+          worktree={!!activeTab?.worktree}
+          onArchive={() =>
+            activeTab
+            && guardClose(withHelpers(tabLeafIds(activeTab)), () => {
+              S().closeTab(project.id, activeTab.id)
+              if (activeTab.worktree) onWorktreeClosed(activeTab.worktree)
+            }, dirtyFiles[activeTab.id] ? "unsaved" : undefined)
+          }
+        />
       </div>
       <div className="h-5 w-px bg-border" />
       <Button
@@ -334,11 +541,14 @@ export function TerminalLayout() {
   const changesOpen = changesPref && !isMobile
   const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
+  const [searchOpen, setSearchOpen] = React.useState(false)
 
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
-  const activeLeaves = React.useMemo(() => (activeTab ? leafIds(activeTab.layout) : []), [activeTab])
+  const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
   const git = useGitInfo(toolActive && windowFocused, project?.id ?? null)
+  // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
+  const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
 
   // Load once on mount (idempotent; a later app-wide listener may have done it already).
   React.useEffect(() => void S().load(), [])
@@ -364,15 +574,19 @@ export function TerminalLayout() {
   }, [viewing, viewingWaiting])
   React.useEffect(() => () => void terminalSetViewing(null).catch(() => {}), [])
 
-  // Closing always asks; running commands, waiting agents and helper panes get the stronger warning.
+  // Asks only when closing would lose something: a running command, an agent waiting on you,
+  // helper panes, or unsaved file edits. An idle pane and a saved file tab just close — a dialog
+  // that always says yes is a dialog nobody reads.
   const guardClose = React.useCallback<CloseGuard>(
-    async (ids, close) => {
+    async (ids, close, reason) => {
       const kids = useTerminalStore.getState().children
       const helpers = ids.filter((id) => kids[id]).reduce((n, id) => n + kids[id].length, 0)
       const busy = anyBusy(ids)
+      const unsaved = reason === "unsaved"
+      if (!unsaved && !helpers && !busy) return close()
       const ok = await confirm({
-        title: t(helpers || busy ? "closeRunningTitle" : "closeTitle"),
-        description: helpers ? t("closeWithHelpers") : busy ? t("closeRunningBody") : undefined,
+        title: t("closeRunningTitle"),
+        description: unsaved ? t("closeUnsavedBody") : helpers ? t("closeWithHelpers") : t("closeRunningBody"),
         confirmLabel: t("close"),
         cancelLabel: t("cancel"),
         destructive: true,
@@ -419,7 +633,7 @@ export function TerminalLayout() {
       if (typeof action === "object") {
         if ("tab" in action) {
           const i = p ? tabIndexFor(action.tab, p.tabs.length) : null
-          if (p && i !== null) st.focusTerminal(leafIds(p.tabs[i].layout)[0])
+          if (p && i !== null) showTab(p.id, p.tabs[i])
         } else if (focused) {
           const ids = visibleLeaves()
           const id = ids.includes(focused) ? neighborPane(paneRects(ids), focused, action.focus) : null
@@ -433,6 +647,9 @@ export function TerminalLayout() {
           break
         case "shortcuts":
           setShortcutsOpen(true)
+          break
+        case "search":
+          setSearchOpen(true)
           break
         case "zoomPane":
           if (focused && visibleLeaves().includes(focused)) st.toggleZoom(focused)
@@ -452,7 +669,7 @@ export function TerminalLayout() {
           if (!p || p.tabs.length < 2) return
           const n = p.tabs.length
           const next = p.tabs[(tabIdx + (action === "nextTab" ? 1 : n - 1) + n) % n]
-          st.focusTerminal(leafIds(next.layout)[0])
+          showTab(p.id, next)
           break
         }
         case "nextWaiting": {
@@ -566,14 +783,18 @@ export function TerminalLayout() {
       icon={IconTerminal2}
       title={t("title")}
       primaryAction={{ icon: IconFolderPlus, label: t("addProject"), onClick: addProject }}
-      sidebar={<TerminalSidebar git={git} onAddProject={addProject} onRemoveProject={removeProject} />}
+      sidebar={
+        <TerminalSidebar git={git} onAddProject={addProject} onRemoveProject={removeProject} onSearch={() => setSearchOpen(true)} />
+      }
     >
       <div className="flex h-full min-h-0 min-w-0 flex-col">
         {!project ? (
           <Empty icon={IconTerminal2} message={t("noProjects")} action={t("addProject")} onAction={addProject} secondary={openHome} />
         ) : (
           <>
-            {project.tabs.length > 0 && <TabBar project={project} isRepo={!!info?.branch} onWorktreeClosed={offerRemoveWorktree} />}
+            {project.tabs.length > 0 && (
+              <TabBar project={project} isRepo={!!info?.branch} gh={gh} onWorktreeClosed={offerRemoveWorktree} />
+            )}
             <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
             <ResizablePanel id="panes" order={1} minSize={35} className="relative min-w-0">
               {project.tabs.length === 0 && (
@@ -593,11 +814,22 @@ export function TerminalLayout() {
                     const shown = tab.id === activeTab?.id
                     return (
                       <div key={tab.id} className={cn("absolute inset-0", !shown && "hidden")}>
-                        <SplitView
-                          node={tab.layout}
-                          path={[]}
-                          ctx={{ tab, cwd: tab.worktree?.path ?? p.path, projectName: p.name, projectId: p.id, visible: shown && toolActive }}
-                        />
+                        {tab.file ? (
+                          <FileTab
+                            path={tab.file}
+                            tabId={tab.id}
+                            repo={p.path}
+                            startInDiff={!!tab.diff}
+                            line={tab.line}
+                            paneId={anyVisiblePane(p)}
+                          />
+                        ) : (
+                          <SplitView
+                            node={tab.layout}
+                            path={[]}
+                            ctx={{ tab, cwd: tab.worktree?.path ?? p.path, projectName: p.name, projectId: p.id, visible: shown && toolActive }}
+                          />
+                        )}
                       </div>
                     )
                   }),
@@ -610,6 +842,7 @@ export function TerminalLayout() {
                   <ChangesPanel
                     project={project}
                     visible={toolActive && windowFocused}
+                    pr={gh?.pr ?? null}
                     onClose={() => S().setPrefs({ changesPanel: false })}
                   />
                 </ResizablePanel>
@@ -645,6 +878,15 @@ export function TerminalLayout() {
       {dialog}
       {settingsOpen && <TerminalSettings open onOpenChange={setSettingsOpen} />}
       <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+      {/* Mounted only while open, so its clock and its query start fresh each time. */}
+      {searchOpen && (
+        <SearchDialog
+          folder={activeTab?.worktree?.path ?? project?.path ?? ""}
+          projectId={project?.id ?? null}
+          open
+          onOpenChange={setSearchOpen}
+        />
+      )}
     </ToolSidebarLayout>
     </CloseGuardContext.Provider>
   )

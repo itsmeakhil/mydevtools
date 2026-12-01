@@ -4,19 +4,25 @@ import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
-  IconChevronRight, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch, IconGitCommit, IconRefresh, IconX,
+  IconArrowBackUp, IconChevronRight, IconExternalLink, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch,
+  IconGitCommit, IconGitPullRequest, IconMinus, IconPlus, IconRefresh, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
+import { Textarea } from "@/components/ui/textarea"
+import { useConfirm } from "@/components/confirm-dialog"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
-import { leafIds } from "@/lib/terminal/layout"
+import { tabLeafIds } from "@/lib/terminal/layout"
 import { allDirPaths, buildChangesTree, statusKind, statusLetter, type TreeNode } from "@/lib/terminal/changes-tree"
-import { ago, encodeInput, singleFlight } from "@/lib/terminal/util"
+import { ago, singleFlight } from "@/lib/terminal/util"
+import { typeInPane } from "@/lib/terminal/pane-input"
+import { openExternal } from "@/lib/desktop/external-links"
 import {
-  terminalGitBranches, terminalGitChanges, terminalGitCommits, terminalOpenPath, terminalWrite,
-  type GitChanges, type GitCommit,
+  terminalGitBranches, terminalGitChanges, terminalGitCommit, terminalGitCommits, terminalGitDiscard,
+  terminalGitStage, terminalGitUnstage, terminalOpenPath,
+  type GitChanges, type GitCommit, type GitFile, type PullRequest,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { FilesPanel } from "./files-panel"
@@ -27,8 +33,11 @@ const TABS = [
   { key: "files", label: "filesTab", Icon: IconFiles },
   { key: "changes", label: "changesTab", Icon: IconFileDiff },
   { key: "commits", label: "commitsTab", Icon: IconGitCommit },
+  // Last, and only while the workspace has a PR: its label is the number, like the reference app.
+  { key: "pr", label: "prTab", Icon: IconGitPullRequest },
 ] as const
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
+const S = () => useTerminalStore.getState()
 
 /** `+12` / `−3`, hidden when zero so a rename or a binary file stays quiet. */
 function Lines({ added, deleted }: { added: number; deleted: number }) {
@@ -71,40 +80,52 @@ function StatusLetter({ status }: { status: string }) {
   )
 }
 
-/** One tree row. Folders toggle, files open in the editor set in settings. */
-const Row = React.memo(function Row({ node, depth, open, onToggle, onOpen }: {
+/** A row's stage/unstage/discard button; hidden until the row is hovered or focused. */
+function RowAction({ label, icon: Icon, onClick }: { label: string; icon: React.ElementType; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={(e) => {
+        e.stopPropagation() // the row itself opens the file
+        onClick()
+      }}
+      className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100 group-hover/row:opacity-100"
+    >
+      <Icon className="h-3.5 w-3.5" aria-hidden />
+    </button>
+  )
+}
+
+/** One tree row. Folders toggle, files open in a tab and carry the git actions. */
+const Row = React.memo(function Row({ node, depth, open, onToggle, onOpen, onAct }: {
   node: TreeNode; depth: number; open: boolean
   onToggle: (path: string) => void
-  onOpen: ((path: string) => void) | null
+  onOpen: (path: string, external: boolean) => void
+  onAct: (file: GitFile, kind: "stage" | "unstage" | "discard") => void
 }) {
   const t = useTranslations("Workspaces")
   const isDir = node.kind === "dir"
-  const interactive = isDir || !!onOpen
   const label = node.kind === "file" && node.file.renamedFrom
     ? `${node.file.renamedFrom} → ${node.path}`
     : node.path
   return (
     <div
       role="treeitem"
+      aria-selected={false}
       aria-expanded={isDir ? open : undefined}
       aria-level={depth + 1}
-      className={cn(
-        "flex h-7 items-center gap-1.5 rounded-md pr-1.5 text-[13px] transition-colors",
-        interactive && "cursor-pointer hover:bg-foreground/[0.05]",
-      )}
+      className="group/row flex h-7 cursor-pointer items-center gap-1.5 rounded-md pr-1.5 text-[13px] transition-colors hover:bg-foreground/[0.05]"
       style={{ paddingLeft: depth * 12 + 6 }}
-      {...(interactive
-        ? {
-          tabIndex: 0,
-          onClick: () => (isDir ? onToggle(node.path) : onOpen?.(node.path)),
-          onKeyDown: (e: React.KeyboardEvent) => {
-            if (e.key !== "Enter" && e.key !== " ") return
-            e.preventDefault()
-            if (isDir) onToggle(node.path)
-            else onOpen?.(node.path)
-          },
-        }
-        : {})}
+      tabIndex={0}
+      onClick={(e) => (isDir ? onToggle(node.path) : onOpen(node.path, e.metaKey || e.altKey))}
+      onKeyDown={(e: React.KeyboardEvent) => {
+        if (e.key !== "Enter" && e.key !== " ") return
+        e.preventDefault()
+        if (isDir) onToggle(node.path)
+        else onOpen(node.path, e.metaKey || e.altKey)
+      }}
       title={isDir ? node.path : label}
     >
       {isDir ? (
@@ -119,14 +140,25 @@ const Row = React.memo(function Row({ node, depth, open, onToggle, onOpen }: {
         <span className="shrink-0 rounded bg-primary/[0.12] px-1 text-[10px] leading-4 text-muted-foreground">{t("staged")}</span>
       )}
       {node.kind === "file" ? <Lines added={node.file.added} deleted={node.file.deleted} /> : !open && <Lines added={node.added} deleted={node.deleted} />}
+      {node.kind === "file" && (
+        <span className="flex shrink-0 items-center">
+          <RowAction label={t("discardFile")} icon={IconArrowBackUp} onClick={() => onAct(node.file, "discard")} />
+          <RowAction
+            label={node.file.staged ? t("unstage") : t("stage")}
+            icon={node.file.staged ? IconMinus : IconPlus}
+            onClick={() => onAct(node.file, node.file.staged ? "unstage" : "stage")}
+          />
+        </span>
+      )}
     </div>
   )
 })
 
-function Tree({ nodes, depth, collapsed, onToggle, onOpen }: {
+function Tree({ nodes, depth, collapsed, onToggle, onOpen, onAct }: {
   nodes: TreeNode[]; depth: number; collapsed: Set<string>
   onToggle: (path: string) => void
-  onOpen: ((path: string) => void) | null
+  onOpen: (path: string, external: boolean) => void
+  onAct: (file: GitFile, kind: "stage" | "unstage" | "discard") => void
 }) {
   return (
     <>
@@ -134,9 +166,9 @@ function Tree({ nodes, depth, collapsed, onToggle, onOpen }: {
         const open = node.kind === "dir" && !collapsed.has(node.path)
         return (
           <React.Fragment key={node.path}>
-            <Row node={node} depth={depth} open={open} onToggle={onToggle} onOpen={onOpen} />
+            <Row node={node} depth={depth} open={open} onToggle={onToggle} onOpen={onOpen} onAct={onAct} />
             {node.kind === "dir" && open && (
-              <Tree nodes={node.children} depth={depth + 1} collapsed={collapsed} onToggle={onToggle} onOpen={onOpen} />
+              <Tree nodes={node.children} depth={depth + 1} collapsed={collapsed} onToggle={onToggle} onOpen={onOpen} onAct={onAct} />
             )}
           </React.Fragment>
         )
@@ -203,17 +235,110 @@ function useGit(path: string, visible: boolean) {
   return { changes, commits, branch, branches, error, refresh }
 }
 
-export function ChangesPanel({ project, visible, onClose }: {
+/** Commit what is staged. Clears only once git accepted the message. */
+function CommitBox({ path, staged, onCommitted }: { path: string; staged: number; onCommitted: () => void }) {
+  const t = useTranslations("Workspaces")
+  const [message, setMessage] = React.useState("")
+  const [busy, setBusy] = React.useState(false)
+
+  const commit = async () => {
+    if (!message.trim() || busy) return
+    setBusy(true)
+    try {
+      const sha = await terminalGitCommit(path, message)
+      // The text stays put on failure, so a rejected commit (hook, identity) loses nothing.
+      setMessage("")
+      toast.success(t("committed", { sha }))
+      onCommitted()
+    } catch (e) {
+      toast.error(errMsg(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="shrink-0 border-t border-border p-2">
+      <Textarea
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        onKeyDown={(e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+            e.preventDefault()
+            void commit()
+          }
+        }}
+        aria-label={t("commitMessage")}
+        placeholder={t("commitMessage")}
+        rows={2}
+        className="min-h-0 resize-none text-[13px]"
+      />
+      <Button
+        size="sm"
+        className="mt-1.5 w-full"
+        disabled={busy || !message.trim() || staged === 0}
+        onClick={() => void commit()}
+        title={staged === 0 ? t("nothingStaged") : undefined}
+      >
+        {t("commitStaged", { count: staged })}
+      </Button>
+    </div>
+  )
+}
+
+/** What `gh` knows about the workspace's PR. Read-only: merging lives in the top bar, which
+ *  types the command into a pane. */
+function PrPanel({ pr }: { pr: PullRequest }) {
+  const t = useTranslations("Workspaces")
+  const { passed, failed, pending } = pr.checks
+  const state = pr.state === "OPEN" ? t("prOpen") : pr.state === "MERGED" ? t("prMerged") : t("prClosed")
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto p-3 text-[13px]">
+      <p className="font-medium text-foreground">{pr.title}</p>
+      <p className="mt-1 flex items-center gap-2 text-[12px] text-muted-foreground">
+        <span className="tabular-nums">#{pr.number}</span>
+        <span>·</span>
+        <span>{state}</span>
+      </p>
+      {passed + failed + pending > 0 && (
+        <p className={cn("mt-2 text-[12px]", failed > 0 ? "text-destructive" : "text-muted-foreground")}>
+          {t("prChecks", { passed, failed, pending })}
+        </p>
+      )}
+      {pr.state === "OPEN" && pr.mergeable === "CONFLICTING" && (
+        <p className="mt-2 text-[12px] text-warning">{t("prConflicting")}</p>
+      )}
+      {/* `gh` gives the PR's own page; anything else is not a link we opened. */}
+      {pr.url.startsWith("https://") && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="mt-3 h-7 gap-1.5 text-[12px]"
+          onClick={() => void openExternal(pr.url).catch((e) => toast.error(errMsg(e)))}
+        >
+          <IconExternalLink className="h-3.5 w-3.5" aria-hidden />
+          {t("prOpenPage")}
+        </Button>
+      )}
+    </div>
+  )
+}
+
+export function ChangesPanel({ project, visible, pr, onClose }: {
   project: TerminalProject
   /** False while the tool is in the background: stops the poll. */
   visible: boolean
+  /** The workspace's pull request, polled by the layout; null when there is none to show. */
+  pr: PullRequest | null
   onClose: () => void
 }) {
   const t = useTranslations("Workspaces")
   const locale = useLocale()
   const editor = useTerminalStore((s) => s.prefs.editor)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
-  const [tab, setTab] = React.useState<"files" | "changes" | "commits">("files")
+  const [picked, setTab] = React.useState<(typeof TABS)[number]["key"]>("files")
+  // The PR tab disappears when the workspace has no PR (branch switched, PR merged and pruned).
+  const tab = picked === "pr" && !pr ? "files" : picked
   const now = useNow(tab === "commits")
   // Folders start open — a changed-file list the user has to unfold is a list
   // they can't read — so only the ones they collapsed are tracked.
@@ -223,8 +348,42 @@ export function ChangesPanel({ project, visible, onClose }: {
   // seconds would read as something going wrong.
   const [spinning, setSpinning] = React.useState(false)
 
-  const tree = React.useMemo(() => buildChangesTree(changes?.files ?? []), [changes])
-  const dirPaths = React.useMemo(() => allDirPaths(tree), [tree])
+  const { confirm, dialog } = useConfirm()
+  // Two trees, because staging is the one thing you do to a changed file and the
+  // index is what the next commit will hold.
+  const staged = React.useMemo(() => (changes?.files ?? []).filter((f) => f.staged), [changes])
+  const unstaged = React.useMemo(() => (changes?.files ?? []).filter((f) => !f.staged), [changes])
+  const stagedTree = React.useMemo(() => buildChangesTree(staged), [staged])
+  const unstagedTree = React.useMemo(() => buildChangesTree(unstaged), [unstaged])
+  // One collapse set across both sections: the same folder reads the same in each.
+  const dirPaths = React.useMemo(
+    () => [...new Set([...allDirPaths(stagedTree), ...allDirPaths(unstagedTree)])],
+    [stagedTree, unstagedTree],
+  )
+
+  const act = React.useCallback(
+    async (file: GitFile, kind: "stage" | "unstage" | "discard") => {
+      try {
+        if (kind === "stage") await terminalGitStage(project.path, [file.path])
+        else if (kind === "unstage") await terminalGitUnstage(project.path, [file.path])
+        else {
+          const ok = await confirm({
+            title: t("discardFile"),
+            description: t(file.status === "??" ? "discardUntrackedBody" : "discardBody", { file: file.path }),
+            confirmLabel: t("discardFile"),
+            cancelLabel: t("cancel"),
+            destructive: true,
+          })
+          if (!ok) return
+          await terminalGitDiscard(project.path, file.path, file.status === "??")
+        }
+        await refresh()
+      } catch (e) {
+        toast.error(errMsg(e))
+      }
+    },
+    [project.path, confirm, t, refresh],
+  )
 
   const toggle = React.useCallback((path: string) => {
     setCollapsed((c) => {
@@ -239,20 +398,22 @@ export function ChangesPanel({ project, visible, onClose }: {
   // editor; with no pane in the project the rows are plain text.
   const paneId = React.useMemo(() => {
     const open = project.tabs.find((x) => x.id === project.activeTabId) ?? project.tabs[0]
-    const ids = open ? leafIds(open.layout) : []
+    const ids = open ? tabLeafIds(open) : []
     return focusedId && ids.includes(focusedId) ? focusedId : ids[0] ?? null
   }, [project, focusedId])
 
-  const openAbs = React.useMemo(
-    () => (paneId
-      ? (abs: string) => {
-        terminalOpenPath(paneId, abs, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))
-      }
-      : null),
-    [paneId, editor],
+  // A plain click opens the file in a tab; ⌘ (or ⌥) sends it to the external editor,
+  // which needs a pane — that is the command that owns the system opener.
+  const openAbs = React.useCallback(
+    (abs: string, external: boolean, diff = false) => {
+      if (!external) return S().openFile(project.id, abs, diff)
+      if (paneId) terminalOpenPath(paneId, abs, undefined, undefined, editor).catch((e) => toast.error(errMsg(e)))
+    },
+    [project.id, paneId, editor],
   )
-  const openFile = React.useMemo(
-    () => (openAbs ? (rel: string) => openAbs(`${project.path}/${rel}`) : null),
+  // A changed file opens on its diff: that is what the user clicked it to see.
+  const openFile = React.useCallback(
+    (rel: string, external: boolean) => openAbs(`${project.path}/${rel}`, external, true),
     [openAbs, project.path],
   )
   // The file tree follows the tab: a worktree task browses its own checkout.
@@ -260,8 +421,7 @@ export function ChangesPanel({ project, visible, onClose }: {
 
   /** Types `git switch <branch>` into the focused pane, without running it. */
   const typeSwitch = (branch: string) => {
-    if (!paneId) return
-    terminalWrite(paneId, encodeInput(`git switch ${branch}`)).catch((e) => toast.error(errMsg(e)))
+    if (paneId) void typeInPane(paneId, `git switch ${branch}`)
   }
 
   const count = changes?.files.length ?? 0
@@ -270,20 +430,21 @@ export function ChangesPanel({ project, visible, onClose }: {
     <aside className="flex h-full min-h-0 flex-col border-l border-border" aria-label={t("changesPanel")}>
       <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
         <div role="tablist" aria-label={t("changesPanel")} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-          {TABS.map(({ key, label, Icon }) => (
+          {TABS.filter(({ key }) => key !== "pr" || pr).map(({ key, label, Icon }) => (
             <button
               key={key}
               type="button"
               role="tab"
               aria-selected={tab === key}
               onClick={() => setTab(key)}
+              title={key === "pr" ? t(label) : undefined}
               className={cn(
                 "flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2 text-[13px] transition-colors",
                 tab === key ? "bg-primary/[0.12] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
               )}
             >
               <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
-              {t(label)}
+              {key === "pr" && pr ? <span className="tabular-nums">#{pr.number}</span> : t(label)}
               {key === "changes" && count > 0 && <span className="tabular-nums text-muted-foreground">{count}</span>}
             </button>
           ))}
@@ -295,6 +456,8 @@ export function ChangesPanel({ project, visible, onClose }: {
 
       {tab === "files" ? (
         <FilesPanel key={filesRoot} root={filesRoot} visible={visible} onOpen={openAbs} />
+      ) : tab === "pr" && pr ? (
+        <PrPanel pr={pr} />
       ) : (
         <>
       <div className="flex h-9 shrink-0 items-center gap-1 border-b border-border px-2">
@@ -358,13 +521,24 @@ export function ChangesPanel({ project, visible, onClose }: {
               <p className="p-3 text-[13px] text-muted-foreground">{t("noChanges")}</p>
             ) : (
               <>
-                <Tree nodes={tree} depth={0} collapsed={collapsed} onToggle={toggle} onOpen={openFile} />
+                {[
+                  { key: "staged", nodes: stagedTree, files: staged },
+                  { key: "unstaged", nodes: unstagedTree, files: unstaged },
+                ].map(({ key, nodes, files }) => files.length > 0 && (
+                  <React.Fragment key={key}>
+                    <p className="px-2 pb-0.5 pt-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                      {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
+                    </p>
+                    <Tree nodes={nodes} depth={0} collapsed={collapsed} onToggle={toggle} onOpen={openFile} onAct={act} />
+                  </React.Fragment>
+                ))}
                 {!!changes?.truncated && (
                   <p className="px-2.5 py-1.5 text-[12px] text-muted-foreground">{t("moreFiles", { count: changes.truncated })}</p>
                 )}
               </>
             )}
           </div>
+          {count > 0 && <CommitBox path={project.path} staged={staged.length} onCommitted={() => void refresh()} />}
         </>
       ) : (
         <ul className="min-h-0 flex-1 overflow-y-auto p-1">
@@ -387,6 +561,7 @@ export function ChangesPanel({ project, visible, onClose }: {
       )}
         </>
       )}
+      {dialog}
     </aside>
   )
 }

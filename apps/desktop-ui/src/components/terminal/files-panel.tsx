@@ -42,12 +42,12 @@ interface TreeCtx {
   selected: string | null
   sort: FileSort
   showHidden: boolean
-  onPick: (path: string, isDir: boolean) => void
+  onPick: (path: string, isDir: boolean, external: boolean) => void
 }
 
 const FileRow = React.memo(function FileRow({ entry, path, depth, open, selected, onPick }: {
   entry: DirEntry; path: string; depth: number; open: boolean; selected: boolean
-  onPick: (path: string, isDir: boolean) => void
+  onPick: (path: string, isDir: boolean, external: boolean) => void
 }) {
   return (
     <div
@@ -57,11 +57,11 @@ const FileRow = React.memo(function FileRow({ entry, path, depth, open, selected
       aria-level={depth + 1}
       tabIndex={0}
       title={path}
-      onClick={() => onPick(path, entry.isDir)}
+      onClick={(e) => onPick(path, entry.isDir, e.metaKey || e.altKey)}
       onKeyDown={(e) => {
         if (e.key !== "Enter" && e.key !== " ") return
         e.preventDefault()
-        onPick(path, entry.isDir)
+        onPick(path, entry.isDir, e.metaKey || e.altKey)
       }}
       className={cn(
         "flex h-7 cursor-pointer items-center gap-2 rounded-md pr-1.5 text-[13px] transition-colors hover:bg-foreground/[0.05]",
@@ -106,8 +106,8 @@ export function FilesPanel({ root, visible, onOpen }: {
   root: string
   /** False while the tool is in the background. */
   visible: boolean
-  /** Opens a file by absolute path; null when there is no pane to open it through. */
-  onOpen: ((abs: string) => void) | null
+  /** Opens a file by absolute path; `external` for a ⌘-click, which bypasses the file tab. */
+  onOpen: (abs: string, external: boolean) => void
 }) {
   const t = useTranslations("Workspaces")
   const [dirs, setDirs] = React.useState<Record<string, DirEntry[]>>({})
@@ -151,9 +151,9 @@ export function FilesPanel({ root, visible, onOpen }: {
   }, [visible, refresh])
 
   const onPick = React.useCallback(
-    (path: string, isDir: boolean) => {
+    (path: string, isDir: boolean, external: boolean) => {
       setSelected({ path, isDir })
-      if (!isDir) return onOpen?.(path)
+      if (!isDir) return onOpen(path, external)
       const opening = !expandedRef.current.has(path)
       setExpanded((x) => {
         const next = new Set(x)
