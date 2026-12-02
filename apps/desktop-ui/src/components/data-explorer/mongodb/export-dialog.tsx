@@ -9,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { IconDownload } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { downloadFile } from "@/lib/desktop/save-file";
 import { downloadWorkbook } from "@/lib/csv-excel-json-utils";
 

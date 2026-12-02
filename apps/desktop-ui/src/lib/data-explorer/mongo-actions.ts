@@ -4,7 +4,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { normalizeConnectionString } from "@/lib/nosql-dialects";

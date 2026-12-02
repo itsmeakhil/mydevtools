@@ -21,7 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface AuthEditorProps {
     auth: RequestAuth

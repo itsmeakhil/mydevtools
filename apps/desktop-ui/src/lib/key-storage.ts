@@ -3,7 +3,10 @@
 const DB_NAME = "PasswordManagerDB";
 const STORE_NAME = "keys";
 const KEY_ID = "vaultKey";
-const IS_DEV = typeof process !== "undefined" && process.env?.NODE_ENV === "development";
+// Plain member read on purpose: the bundler substitutes the literal
+// `process.env.NODE_ENV`, and an optional-chained or computed read would be
+// left as-is and throw in the browser. Pinned by lib/__tests__/process-env-literals.test.ts.
+const IS_DEV = process.env.NODE_ENV === "development";
 
 export const openDB = (): Promise<IDBDatabase> => {
     return new Promise((resolve, reject) => {

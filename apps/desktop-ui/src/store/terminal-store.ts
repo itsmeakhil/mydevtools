@@ -1,11 +1,13 @@
 import { create } from "zustand"
 import { toast } from "sonner"
-import { cloneLayout, leaf, splitAt, removeLeaf, leafIds, setSizes, replaceLeaf, type SplitNode } from "@/lib/terminal/layout"
+import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLeaf, type SplitNode } from "@/lib/terminal/layout"
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
-  type CommandEnd, type Worktree,
+  type CommandEnd, type LocalPort, type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
+import { resumeCommand } from "@/lib/terminal/agents"
+import { isDue, type Schedule } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
@@ -14,6 +16,17 @@ export interface TerminalTab {
   id: string; name: string; layout: SplitNode; terminalNames: Record<string, string>
   /** Tab opened as a task in its own git worktree: its panes start there instead of the project folder. */
   worktree?: Worktree
+  /**
+   * File tab: shows this absolute path in the editor instead of panes. Its `layout` is a
+   * placeholder that never mounts, so `tabLeafIds` reports no panes for it.
+   */
+  file?: string
+  /** A file tab that opened on its diff against HEAD; the header toggles the view either way. */
+  diff?: boolean
+  /** A file tab opened from a search hit: the editor scrolls to this 1-based line. */
+  line?: number
+  /** When the tab was opened (ms), for the sidebar's age. Saves made before this shipped lack it. */
+  createdAt?: number
 }
 export interface TerminalProject {
   id: string; path: string; name: string; collapsed: boolean; tabs: TerminalTab[]; activeTabId: string | null
@@ -28,6 +41,21 @@ export interface TerminalProject {
 }
 
 export interface SavedLayout { name: string; layout: SplitNode }
+
+/** A tab that was closed, kept so History can open it again. */
+export interface ClosedTab {
+  name: string
+  projectId: string
+  /** Set when it was a worktree task: reopening checks the same worktree out again. */
+  worktree?: Worktree
+  /** Set when it was a file tab: reopening reopens the file. */
+  file?: string
+  /** Agent that was running in it (manifest id): reopening offers its conversation back. */
+  agent?: string
+  closedAt: number
+}
+/** History is a way back to this morning's work, not an archive. */
+const CLOSED_CAP = 200
 
 export interface ProjectFile {
   text: string
@@ -63,6 +91,10 @@ export interface TerminalPersisted {
   prefs?: Partial<TerminalPrefs>
   /** Project path → SHA-256 of the repo config text the user trusted to run. Local only, never in the repo. */
   trusted?: Record<string, string>
+  /** Closed tabs, newest first (History). Older saves lack it. */
+  closed?: ClosedTab[]
+  /** Timed tabs (Schedules). Older saves lack it. */
+  schedules?: Schedule[]
 }
 
 export interface Attention {
@@ -74,11 +106,10 @@ export interface Attention {
 
 interface TerminalState extends TerminalPersisted {
   statuses: Record<string, TermStatus>
+  /** File tabs with unsaved edits, by tab id; not persisted. (`dirty` below is the save flag.) */
+  dirtyFiles: Record<string, boolean>
   /** Who last reported each pane's status (shown as a tooltip); not persisted. */
   sources: Record<string, StatusSource>
-  /** Triage board shown instead of the panes (⌘B); session-only. */
-  boardOpen: boolean
-  toggleBoard: () => void
   /** When each running pane started running (ms); not persisted. */
   runningSince: Record<string, number>
   /** Coding agent running in the foreground of a pane (manifest id); not persisted. */
@@ -87,12 +118,23 @@ interface TerminalState extends TerminalPersisted {
   attention: Record<string, Attention>
   /** Live window titles set by the shell/program (OSC 0/2); not persisted. */
   titles: Record<string, string>
+  /**
+   * PR of each workspace folder we have already asked `gh` about — the top bar polls the folder on
+   * screen, and the sidebar reads its answers. Nothing here starts a call of its own, so a row
+   * shows a number once you have visited that workspace and never costs a request per row.
+   * Not persisted: a PR merges while the app is closed.
+   */
+  prs: Record<string, PullRequest | null>
+  setPr: (folder: string, pr: PullRequest | null) => void
   fontSize: number
   optionAsMeta: boolean
   prefs: TerminalPrefs
   setPrefs: (patch: Partial<TerminalPrefs>) => void
   /** Live current directory per pane from OSC 7; not persisted. */
   cwds: Record<string, string>
+  /** Local servers each pane started that are listening now (from Rust); not persisted. */
+  ports: Record<string, LocalPort[]>
+  setPorts: (id: string, ports: LocalPort[]) => void
   /** Pane maximized over its tab (⌘⇧↵); only honoured while it is also the focused pane. Not persisted. */
   zoomedId: string | null
   /** Agent pane id → helper panes it started (one level deep); not persisted. */
@@ -108,6 +150,10 @@ interface TerminalState extends TerminalPersisted {
   runOnStart: Record<string, string>
   /** New pane id → extra environment for its process (secrets; read once at spawn); never persisted. */
   envOnStart: Record<string, Record<string, string>>
+  /** New pane id → secrets to mask in its output, label → value (read once at spawn); never persisted. */
+  maskOnStart: Record<string, Record<string, string>>
+  /** Pane id → labels of the secrets masked in it (names only, for the header); not persisted. */
+  masked: Record<string, string[]>
   focusedTerminalId: string | null
   dirty: boolean
   loaded: boolean
@@ -133,9 +179,14 @@ interface TerminalState extends TerminalPersisted {
   newTab: (
     projectId: string,
     name?: string,
-    opts?: { run?: string; env?: Record<string, string>; worktree?: Worktree; layout?: SplitNode; panes?: { run?: string; env?: Record<string, string> }[] },
+    opts?: {
+      run?: string; env?: Record<string, string>; mask?: Record<string, string>; worktree?: Worktree; layout?: SplitNode
+      panes?: { run?: string; env?: Record<string, string>; mask?: Record<string, string> }[]
+    },
   ) => void
   takeEnvOnStart: (terminalId: string) => Record<string, string> | undefined
+  /** The pane's mask, removed as it's read; its labels stay in `masked`. Build it with `maskFor`. */
+  takeMaskOnStart: (terminalId: string) => Record<string, string> | undefined
   /** Save a tab's split shape under its name; `removeLayout` by index. */
   saveLayout: (projectId: string, tabId: string) => void
   removeLayout: (projectId: string, index: number) => void
@@ -144,6 +195,27 @@ interface TerminalState extends TerminalPersisted {
   addCommand: (projectId: string, cmd: SavedCommand) => void
   removeCommand: (projectId: string, index: number) => void
   closeTab: (projectId: string, tabId: string) => void
+  /** Show a tab without touching pane focus — the only way to reach a file tab. */
+  selectTab: (projectId: string, tabId: string) => void
+  /** Open `path` (absolute) as a file tab, reusing the tab that already holds it.
+   * `diff` starts it on the diff against HEAD — what a click in the Changes list means;
+   * `line` scrolls to a 1-based line, which is what a search hit wants. */
+  openFile: (projectId: string, path: string, diff?: boolean, line?: number) => void
+  closed: ClosedTab[]
+  /** Open a closed tab again and drop it from History. */
+  reopenClosed: (entry: ClosedTab) => void
+  clearClosed: () => void
+  schedules: Schedule[]
+  addSchedule: (s: Omit<Schedule, "id">) => void
+  updateSchedule: (id: string, patch: Partial<Omit<Schedule, "id">>) => void
+  removeSchedule: (id: string) => void
+  /**
+   * Open a tab for every schedule that is due now, and mark them run. Called on a timer by the
+   * Workspaces tool — there is no daemon, so a schedule fires only while that tool is open.
+   */
+  runDueSchedules: () => void
+  /** Unsaved edits in a file tab, so the tab strip can mark it and closing can warn. */
+  setTabDirty: (tabId: string, dirty: boolean) => void
   renameTab: (projectId: string, tabId: string, name: string) => void
   /** Move tab `fromId` into `toId`'s position within the project (drag-and-drop reorder). */
   moveTab: (projectId: string, fromId: string, toId: string) => void
@@ -165,11 +237,11 @@ interface TerminalState extends TerminalPersisted {
 }
 
 const uid = () => crypto.randomUUID()
-const makeTab = (n: number, name?: string): TerminalTab => ({ id: uid(), name: name || `Terminal ${n}`, layout: leaf(uid()), terminalNames: {} })
+const makeTab = (n: number, name?: string): TerminalTab => ({ id: uid(), name: name || `Terminal ${n}`, layout: leaf(uid()), terminalNames: {}, createdAt: Date.now() })
 const kill = (ids: string[]) => ids.forEach((id) => terminalKill(id).catch(() => {}))
 const find = (projects: TerminalProject[], terminalId: string) => {
   for (const p of projects)
-    for (const t of p.tabs) if (leafIds(t.layout).includes(terminalId)) return { p, t }
+    for (const t of p.tabs) if (tabLeafIds(t).includes(terminalId)) return { p, t }
   return null
 }
 
@@ -229,9 +301,9 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       let ok = false
       do {
         rerun = false
-        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted } = get()
+        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed, schedules } = get()
         try {
-          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted })
+          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed, schedules })
           ok = true
         } catch (e) {
           ok = false
@@ -262,6 +334,10 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       const agents = { ...s.agents }
       const runningSince = { ...s.runningSince }
       const sources = { ...s.sources }
+      const masked = { ...s.masked }
+      // A pane closed before it spawned: drop the secrets it was holding.
+      const envOnStart = { ...s.envOnStart }
+      const maskOnStart = { ...s.maskOnStart }
       const children: Record<string, string[]> = {}
       for (const [parent, list] of Object.entries(s.children)) {
         const kept = list.filter((c) => !ids.includes(c))
@@ -273,8 +349,11 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         delete statuses[id]
         delete attention[id]
         delete agents[id]
+        delete masked[id]
+        delete envOnStart[id]
+        delete maskOnStart[id]
       })
-      return { statuses, attention, agents, runningSince, sources, children }
+      return { statuses, attention, agents, runningSince, sources, children, masked, envOnStart, maskOnStart }
     })
   /**
    * File-backed project: apply `fn` to its repo config and write the file back. False when not file-backed.
@@ -340,6 +419,9 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           optionAsMeta: s.dirty || d.optionAsMeta === undefined ? s.optionAsMeta : d.optionAsMeta === true,
           prefs: s.dirty || d.prefs === undefined ? s.prefs : normalizePrefs(d.prefs),
           trusted: { ...(d.trusted ?? {}), ...s.trusted },
+          // Anything closed while loading is newer than what was saved.
+          closed: [...s.closed, ...(d.closed ?? [])].slice(0, CLOSED_CAP),
+          schedules: s.dirty || d.schedules === undefined ? s.schedules : d.schedules,
           loaded: true,
         }
       })
@@ -358,8 +440,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, boardOpen: false, projectFiles: {}, trusted: {}, titles: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {},
-    optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null,
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
     // Idempotent: a no-op once loaded; concurrent callers share one request.
@@ -388,7 +470,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     removeProject: (id) => {
       const p = get().projects.find((x) => x.id === id)
       if (p) {
-        const ids = p.tabs.flatMap((t) => leafIds(t.layout))
+        const ids = p.tabs.flatMap((t) => tabLeafIds(t))
         kill(ids)
         dropStatuses(ids)
       }
@@ -405,7 +487,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     },
 
     // Opens where the focused pane is, when that pane belongs to this project.
-    newTab: (projectId, name, { run, env, worktree, layout, panes } = {}) => {
+    newTab: (projectId, name, { run, env, mask, worktree, layout, panes } = {}) => {
       const p = get().projects.find((x) => x.id === projectId)
       if (!p) return
       const n = nextTabNumber(p)
@@ -414,18 +496,18 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         ...(worktree && { worktree }),
         ...(layout && { layout: cloneLayout(layout, uid) }),
       }
-      const ids = leafIds(tab.layout)
-      const leafId = ids[0]
+      const ids = tabLeafIds(tab)
       const from = get().focusedTerminalId
       // A worktree tab starts in its worktree, not wherever the focused pane is.
       if (!worktree && from && find([p], from))
         set((s) => ({ cwdFrom: { ...s.cwdFrom, ...Object.fromEntries(ids.map((id) => [id, from])) } }))
       // `panes` (a workspace) gives each pane its own command/env; `run`/`env` are for the first pane.
-      const perPane = panes ?? [{ run, env }]
+      const perPane = panes ?? [{ run, env, mask }]
       ids.forEach((id, i) => {
         const p = perPane[i]
         if (p?.run?.trim()) set((s) => ({ runOnStart: { ...s.runOnStart, [id]: p.run!.trim() } }))
         if (p?.env && Object.keys(p.env).length) set((s) => ({ envOnStart: { ...s.envOnStart, [id]: p.env! } }))
+        if (p?.mask && Object.keys(p.mask).length) set((s) => ({ maskOnStart: { ...s.maskOnStart, [id]: p.mask! } }))
       })
       mutate(mapProject(projectId, (x) => ({ ...x, tabs: [...x.tabs, tab], activeTabId: tab.id, tabSeq: n })))
     },
@@ -440,8 +522,6 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       return run
     },
 
-    toggleBoard: () => set((s) => ({ boardOpen: !s.boardOpen })),
-
     takeEnvOnStart: (terminalId) => {
       const env = get().envOnStart[terminalId]
       if (env)
@@ -450,6 +530,16 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           return { envOnStart: rest }
         })
       return env
+    },
+
+    takeMaskOnStart: (terminalId) => {
+      const mask = get().maskOnStart[terminalId]
+      if (mask)
+        set((s) => {
+          const { [terminalId]: _taken, ...rest } = s.maskOnStart
+          return { maskOnStart: rest, masked: { ...s.masked, [terminalId]: Object.keys(mask) } }
+        })
+      return mask
     },
 
     addCommand: (projectId, cmd) => {
@@ -544,15 +634,100 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     closeTab: (projectId, tabId) => {
       const t = get().projects.find((p) => p.id === projectId)?.tabs.find((x) => x.id === tabId)
+      // Read the agent before the panes are killed: after `kill` there is nothing left to ask.
+      const agent = t && tabLeafIds(t).map((id) => get().agents[id]).find(Boolean)
       if (t) {
-        kill(leafIds(t.layout))
-        dropStatuses(leafIds(t.layout))
+        kill(tabLeafIds(t))
+        dropStatuses(tabLeafIds(t))
       }
-      mutate(mapProject(projectId, (p) => {
-        const tabs = p.tabs.filter((x) => x.id !== tabId)
-        return { ...p, tabs, activeTabId: p.activeTabId === tabId ? (tabs[tabs.length - 1]?.id ?? null) : p.activeTabId }
+      get().setTabDirty(tabId, false)
+      mutate((s) => ({
+        // Newest first, capped: History is a way back to this morning's task, not an archive.
+        closed: t
+          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
+          : s.closed,
+        ...mapProject(projectId, (p) => {
+          const tabs = p.tabs.filter((x) => x.id !== tabId)
+          return { ...p, tabs, activeTabId: p.activeTabId === tabId ? (tabs[tabs.length - 1]?.id ?? null) : p.activeTabId }
+        })(s),
       }))
     },
+
+    reopenClosed: (entry) => {
+      // The project may be gone; drop the entry either way, so the list can't grow stale items.
+      if (get().projects.some((x) => x.id === entry.projectId)) {
+        if (entry.file) get().openFile(entry.projectId, entry.file)
+        else {
+          // An agent workspace comes back with its own resume command typed into the new pane —
+          // the agent picks the conversation, since the session id never leaves Rust.
+          const run = entry.agent ? (resumeCommand({ agent: entry.agent }) ?? undefined) : undefined
+          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, run })
+        }
+      }
+      mutate((s) => ({ closed: s.closed.filter((c) => c !== entry) }))
+    },
+
+    clearClosed: () => mutate(() => ({ closed: [] })),
+
+    schedules: [],
+    addSchedule: (s) => mutate((st) => ({ schedules: [...st.schedules, { ...s, id: uid() }] })),
+    updateSchedule: (id, patch) =>
+      mutate((st) => ({ schedules: st.schedules.map((s) => (s.id === id ? { ...s, ...patch } : s)) })),
+    removeSchedule: (id) => mutate((st) => ({ schedules: st.schedules.filter((s) => s.id !== id) })),
+
+    runDueSchedules: () => {
+      const now = Date.now()
+      const due = get().schedules.filter((s) => isDue(s, now))
+      if (!due.length) return
+      // Marked before anything opens: a schedule whose tab fails to open has still had its turn,
+      // and the next tick a second later must not fire it again.
+      const ids = new Set(due.map((s) => s.id))
+      mutate((st) => ({ schedules: st.schedules.map((s) => (ids.has(s.id) ? { ...s, lastRun: now } : s)) }))
+      due.forEach((s) => {
+        if (!get().projects.some((p) => p.id === s.projectId)) return // its project was removed
+        get().newTab(s.projectId, s.name || undefined, { run: s.command })
+      })
+    },
+
+    selectTab: (projectId, tabId) =>
+      mutate(({ projects }) => ({
+        projects: projects.map((p) => (p.id === projectId ? { ...p, activeTabId: tabId, collapsed: false } : p)),
+        activeProjectId: projectId,
+      })),
+
+    openFile: (projectId, path, diff, line) => {
+      const p = get().projects.find((x) => x.id === projectId)
+      if (!p) return
+      const open = p.tabs.find((t) => t.file === path)
+      // Already open: show it. A line from a new search hit still moves the cursor there.
+      if (open) {
+        if (line) mutate(mapProject(projectId, (x) => ({
+          ...x,
+          tabs: x.tabs.map((tb) => (tb.id === open.id ? { ...tb, line } : tb)),
+        })))
+        return get().selectTab(projectId, open.id)
+      }
+      const n = nextTabNumber(p)
+      const tab: TerminalTab = {
+        ...makeTab(n, path.slice(path.lastIndexOf("/") + 1) || path),
+        file: path,
+        ...(diff && { diff: true }),
+        ...(line && { line }),
+      }
+      mutate(({ projects }) => ({
+        projects: projects.map((x) => (x.id === projectId ? { ...x, tabs: [...x.tabs, tab], activeTabId: tab.id, tabSeq: n } : x)),
+        activeProjectId: projectId,
+      }))
+    },
+
+    setTabDirty: (tabId, dirty) =>
+      set((s) => {
+        if (!!s.dirtyFiles[tabId] === dirty) return s
+        const next = { ...s.dirtyFiles }
+        if (dirty) next[tabId] = true
+        else delete next[tabId]
+        return { dirtyFiles: next }
+      }),
 
     renameTab: (projectId, tabId, name) =>
       mutate(mapProject(projectId, (p) => ({ ...p, tabs: p.tabs.map((t) => (t.id === tabId ? { ...t, name } : t)) }))),
@@ -645,7 +820,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
 
     toggleZoom: (terminalId) => {
       const hit = find(get().projects, terminalId)
-      if (!hit || leafIds(hit.t.layout).length < 2) return
+      if (!hit || tabLeafIds(hit.t).length < 2) return
       set((s) => ({ zoomedId: s.zoomedId === terminalId ? null : terminalId, focusedTerminalId: terminalId }))
     },
 
@@ -714,6 +889,19 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       if (on !== get().optionAsMeta) mutate(() => ({ optionAsMeta: on }))
     },
 
+    setPorts: (id, ports) =>
+      set((st) => {
+        const { [id]: _gone, ...rest } = st.ports
+        return { ports: ports.length ? { ...rest, [id]: ports } : rest }
+      }),
+
+    setPr: (folder, pr) =>
+      set((st) => {
+        const had = st.prs[folder]
+        // The poll repeats every minute; only a real change should re-render the sidebar.
+        if (had === pr || (had?.number === pr?.number && had?.state === pr?.state)) return st
+        return { prs: { ...st.prs, [folder]: pr } }
+      }),
     setCwd: (id, cwd) => set((st) => (st.cwds[id] === cwd ? st : { cwds: { ...st.cwds, [id]: cwd } })),
   }
 })

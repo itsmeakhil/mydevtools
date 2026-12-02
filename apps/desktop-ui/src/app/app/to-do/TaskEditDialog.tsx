@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/components/hooks/use-mobile";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
 import { Folder, UserRound } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useWorkspaceMembers, memberLabel } from "@/app/app/to-do/hooks/useWorkspaceMembers";
 import { useStatuses } from "./hooks/useStatuses";
 

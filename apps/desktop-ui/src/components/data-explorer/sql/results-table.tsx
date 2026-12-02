@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { IconAlertTriangle, IconDownload, IconSearch, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { QueryResult, SchemaInfo } from "./types";
 import type { AnySqlConfig } from "@/lib/data-explorer/sql-api";
 import { sqlBody } from "@/lib/sql-request";

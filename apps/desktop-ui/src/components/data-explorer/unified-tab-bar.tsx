@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import { useTranslations } from "next-intl";
+import { activateProps } from "@/lib/a11y"
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
@@ -59,7 +60,9 @@ export function UnifiedTabBar({
                                                     ? "bg-card font-medium text-foreground"
                                                     : "text-muted-foreground hover:bg-foreground/[0.05]"
                                             )}
-                                            onClick={() => onTabChange(tab.id)}
+                                            // Not a <button>: the tab carries its
+                                            // own close button.
+                                            {...activateProps(() => onTabChange(tab.id), { pressed: isActive })}
                                             style={
                                                 tab.connectionColor
                                                     ? { boxShadow: `inset 0 2px 0 0 ${tab.connectionColor}` }

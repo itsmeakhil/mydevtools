@@ -1,5 +1,5 @@
 /**
- * Terminal "needs you" badge in the app sidebar. Jest node-env (no DOM, no
+ * Workspaces "needs you" badge in the app sidebar. Jest node-env (no DOM, no
  * testing-library): the sidebar is rendered to static markup.
  */
 import React from "react"
@@ -7,11 +7,11 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { leaf, splitAt } from "@/lib/terminal/layout"
 import type { TermStatus } from "@/lib/terminal/status"
 
-jest.mock("next/navigation", () => ({
+jest.mock("@/lib/nav", () => ({
   usePathname: () => "/dashboard",
   useRouter: () => ({ push: jest.fn() }),
 }))
-jest.mock("next-intl", () => ({
+jest.mock("use-intl", () => ({
   useTranslations: (ns: string) => (key: string, v?: Record<string, unknown>) =>
     v ? `${ns}.${key}(${Object.values(v).join(",")})` : `${ns}.${key}`,
 }))
@@ -50,8 +50,8 @@ beforeEach(() => {
   mockStatuses = {}
 })
 
-describe("AppSidebar terminal badge", () => {
-  it("shows the waiting count on the Terminal row", () => {
+describe("AppSidebar workspaces badge", () => {
+  it("shows the waiting count on the Workspaces row", () => {
     mockStatuses = { a: "waiting", b: "running" }
     const html = render()
     expect(badges(html)).toEqual(["1"])
@@ -60,7 +60,7 @@ describe("AppSidebar terminal badge", () => {
     // "Needs you" is a warning, not an error.
     expect(cls).toEqual(expect.arrayContaining(["bg-warning/[0.18]", "text-foreground"]))
     expect(html).not.toContain("destructive")
-    expect(html).toContain("Terminal.needsYou(1)")
+    expect(html).toContain("Workspaces.needsYou(1)")
   })
 
   it("renders no badge when nothing is waiting", () => {
@@ -73,6 +73,6 @@ describe("AppSidebar terminal badge", () => {
     mockStatuses = { a: "waiting", b: "waiting" }
     const html = render()
     expect(html).toContain('data-sidebar-badge="dot"')
-    expect(html).toContain('aria-label="Navigation.terminal, Terminal.needsYou(2)"')
+    expect(html).toContain('aria-label="Navigation.workspaces, Workspaces.needsYou(2)"')
   })
 })

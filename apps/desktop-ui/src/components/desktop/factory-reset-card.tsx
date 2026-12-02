@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 
 import {
@@ -41,8 +41,11 @@ function deleteIdb(name: string): Promise<void> {
  * orphaned cache anyway (their backing rows are already gone).
  */
 async function clearWebviewStorage(): Promise<void> {
-  localStorage.clear();
+  localStorage.clear(); // includes the `app-locale` language choice
   sessionStorage.clear();
+  // Legacy pre-`app-locale` cookie. Still deleted: i18n/locales.ts migrates it
+  // into localStorage on first read, so leaving it would restore the old
+  // language after a reset.
   document.cookie = "NEXT_LOCALE=; path=/; max-age=0";
   let names = KNOWN_IDB_NAMES;
   try {

@@ -6,7 +6,7 @@ import { Inbox, Plus } from "lucide-react";
 import { Task } from "@/app/app/to-do/types/Task";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { TaskSkeletonList } from "./components/TaskSkeleton";
 import { useStatuses } from "./hooks/useStatuses";
 

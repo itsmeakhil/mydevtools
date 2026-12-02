@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select"
 import { Collection, CollectionFolder, CollectionRequest } from "../types"
 import { FolderPlus, Save } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { isMacPlatform, shortcutHint } from "@/lib/api-client/shortcuts"
 
 interface SaveRequestDialogProps {

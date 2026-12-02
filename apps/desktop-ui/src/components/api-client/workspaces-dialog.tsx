@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Trash2, Plus, Pencil } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 import { useWorkspacesContext } from "./context/workspaces-context"
 

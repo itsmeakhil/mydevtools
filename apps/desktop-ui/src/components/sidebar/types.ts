@@ -1,4 +1,3 @@
-import { LinkProps } from 'next/link'
 
 interface User {
   name: string
@@ -18,12 +17,12 @@ interface BaseNavItem {
 }
 
 type NavLink = BaseNavItem & {
-  url: LinkProps['href']
+  url: string
   items?: never
 }
 
 type NavCollapsible = BaseNavItem & {
-  items: (BaseNavItem & { url: LinkProps['href']; description?: string })[] // ✅ Added description in items
+  items: (BaseNavItem & { url: string; description?: string })[] // ✅ Added description in items
   url?: never
 }
 

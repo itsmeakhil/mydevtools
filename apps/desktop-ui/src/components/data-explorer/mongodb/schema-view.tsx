@@ -6,7 +6,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { IconRefresh, IconShieldCheck, IconChevronRight, IconDownload } from "@tabler/icons-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 import { generateSchemaExport, SchemaExportFormat } from "@/lib/nosql-schema-export";
 import { downloadFile } from "@/lib/desktop/save-file";

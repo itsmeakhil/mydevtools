@@ -1,11 +1,17 @@
 pub mod ctl;
 pub mod detect;
 pub mod env;
+pub mod files;
+pub mod gh;
 pub mod git;
 pub mod hooks;
+pub mod mask;
 pub mod notify;
 pub mod osc;
 pub mod paste;
 pub mod project_file;
+pub mod ports;
 pub mod pty;
 pub mod restore;
+pub mod search;
+pub mod usage;

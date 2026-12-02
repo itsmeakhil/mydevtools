@@ -26,7 +26,7 @@ import { PRIORITY_CONFIG } from "./config/constants";
 import { useStatuses } from "./hooks/useStatuses";
 import { motion, useMotionValue, useTransform, PanInfo } from "framer-motion";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { AssigneePicker } from "./components/AssigneePicker";
 
 interface TaskItemProps {
@@ -136,7 +136,7 @@ function TaskItem({
 
   return (
     <>
-      <li className="relative group" role="listitem" aria-label={`Task: ${task.text}`}>
+      <li className="relative group" aria-label={`Task: ${task.text}`}>
         {/* Swipe Backgrounds */}
         <div className="absolute inset-0 rounded-md overflow-hidden flex pointer-events-none">
           <motion.div
@@ -263,6 +263,9 @@ function TaskItem({
 
             {/* Timer chip */}
             {(elapsed > 0 || task.isTimerRunning || task.timeEstimate) && (
+              /* eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events --
+                 not a control: this only stops a click on the timer buttons
+                 inside from also opening the task. */
               <span
                 className={cn(
                   "hidden sm:flex items-center gap-1 h-5 px-1.5 rounded-full text-[10px] font-medium select-none",

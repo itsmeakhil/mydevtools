@@ -70,8 +70,9 @@ pub async fn terminal_git_info(path: String, with_changed: bool) -> GitInfo {
     .unwrap_or_default()
 }
 
-/// Run git in `dir` without prompts and with the repo's fsmonitor off; stdout, or stderr as the error.
-fn git(dir: &Path, args: &[&str]) -> Result<String, String> {
+/// Run git in `dir` without prompts and with the repo's fsmonitor off; stdout
+/// byte for byte, or stderr as the error.
+fn git_out(dir: &Path, args: &[&str]) -> Result<String, String> {
     let out = std::process::Command::new("git")
         .arg("-C")
         .arg(dir)
@@ -82,10 +83,17 @@ fn git(dir: &Path, args: &[&str]) -> Result<String, String> {
         .output()
         .map_err(|e| e.to_string())?;
     if out.status.success() {
-        Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
+        Ok(String::from_utf8_lossy(&out.stdout).to_string())
     } else {
         Err(String::from_utf8_lossy(&out.stderr).trim().to_string())
     }
+}
+
+/// `git_out` trimmed, for commands whose output is one value or a line list.
+/// Never for `-z` output: a porcelain status line starts with a meaningful
+/// space (` M path`), which trimming would swallow.
+fn git(dir: &Path, args: &[&str]) -> Result<String, String> {
+    git_out(dir, args).map(|s| s.trim().to_string())
 }
 
 /// Branch/folder name for a task: lowercase letters, digits and single dashes, at most 48 chars.
@@ -140,6 +148,338 @@ pub async fn terminal_worktree_add(path: String, name: String) -> Result<Worktre
 #[tauri::command]
 pub async fn terminal_worktree_remove(path: String) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || worktree_remove(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+// ---------------------------------------------------------------------------
+// Reads for the Workspaces changes panel. All read-only: nothing here writes to
+// the user's repository, so a panel poll can never fight their own git commands.
+// ---------------------------------------------------------------------------
+
+/// Files per `terminal_git_changes` call. A repo with more changes than this is
+/// being used in a way the panel can't usefully show; the count stays honest.
+const MAX_FILES: usize = 2000;
+/// Largest untracked file whose lines are counted (bigger ones report 0 added).
+const MAX_UNTRACKED_BYTES: u64 = 1 << 20;
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct GitFile {
+    pub path: String,
+    /// The porcelain XY code: `X` is the index, `Y` the worktree (`??` = untracked).
+    pub status: String,
+    /// True when the index column holds a change (the file is at least partly staged).
+    pub staged: bool,
+    pub added: u32,
+    pub deleted: u32,
+    /// Previous path of a rename or copy.
+    pub renamed_from: Option<String>,
+}
+
+#[derive(Serialize, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct GitChanges {
+    pub files: Vec<GitFile>,
+    /// Lines added/deleted over every file listed (not the whole repo).
+    pub added: u32,
+    pub deleted: u32,
+    /// Files beyond `MAX_FILES` that were left out of `files`.
+    pub truncated: u32,
+}
+
+/// `added`/`deleted` per path from one `git diff --numstat -z` run, keyed by the
+/// path `git status` reports (a rename's *new* path). Binary files (`-`) count
+/// as 0.
+///
+/// `-z` records are `<added>\t<deleted>\t<path>\0`, except a rename or copy,
+/// which leaves the path empty and follows with `<from>\0<to>\0` — so rename
+/// detection stays on and a pure rename correctly counts as no lines changed.
+fn numstat(dir: &Path, args: &[&str]) -> Vec<(String, u32, u32)> {
+    let mut all = vec!["diff", "--numstat", "-z"];
+    all.extend_from_slice(args);
+    let Ok(out) = git_out(dir, &all) else { return Vec::new() };
+    let mut fields = out.split('\0');
+    let mut counts = Vec::new();
+    while let Some(rec) = fields.next() {
+        if rec.is_empty() {
+            continue; // trailing NUL
+        }
+        let mut it = rec.splitn(3, '\t');
+        let Some(added) = it.next().map(|a| a.parse().unwrap_or(0)) else { continue };
+        let Some(deleted) = it.next().map(|d| d.parse().unwrap_or(0)) else { continue };
+        let path = match it.next() {
+            Some("") | None => {
+                let _from = fields.next();
+                match fields.next() {
+                    Some(to) => to.to_string(),
+                    None => break, // truncated record
+                }
+            }
+            Some(p) => p.to_string(),
+        };
+        counts.push((path, added, deleted));
+    }
+    counts
+}
+
+/// Lines in an untracked file: `git diff` never sees it, so the panel would
+/// otherwise show every new file as +0. Binary and oversized files report 0.
+fn untracked_added(root: &Path, rel: &str) -> u32 {
+    let full = root.join(rel);
+    let Ok(meta) = std::fs::metadata(&full) else { return 0 };
+    if !meta.is_file() || meta.len() > MAX_UNTRACKED_BYTES {
+        return 0;
+    }
+    let Ok(bytes) = std::fs::read(&full) else { return 0 };
+    if bytes.contains(&0) {
+        return 0; // binary
+    }
+    let nl = bytes.iter().filter(|&&b| b == b'\n').count();
+    // A last line without a trailing newline still counts.
+    (if bytes.last() == Some(&b'\n') || bytes.is_empty() { nl } else { nl + 1 }) as u32
+}
+
+/// Changed files of the repo at `dir`, with per-file line counts.
+pub fn changes(dir: &Path) -> Result<GitChanges, String> {
+    let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
+    let status = git_out(&root, &["status", "--porcelain=v1", "-z"])?;
+
+    // Worktree counts come from the unstaged diff, index counts from the staged
+    // one; a file staged *and* edited sums both, which is what the user changed.
+    let mut counts: std::collections::HashMap<String, (u32, u32)> = std::collections::HashMap::new();
+    for args in [&[][..], &["--cached"][..]] {
+        for (p, a, d) in numstat(&root, args) {
+            let e = counts.entry(p).or_insert((0, 0));
+            e.0 += a;
+            e.1 += d;
+        }
+    }
+
+    // `-z` records are `XY <path>` and, for a rename or copy, the original path
+    // in the record that follows.
+    let mut recs = status.split('\0').filter(|r| !r.is_empty());
+    let mut files = Vec::new();
+    let mut truncated = 0u32;
+    while let Some(rec) = recs.next() {
+        if rec.len() < 4 {
+            continue; // not "XY path"
+        }
+        let (code, path) = rec.split_at(2);
+        let path = path[1..].to_string(); // drop the single separating space
+        let renamed_from = code
+            .starts_with(['R', 'C'])
+            .then(|| recs.next().map(str::to_string))
+            .flatten();
+        if files.len() >= MAX_FILES {
+            truncated += 1;
+            continue;
+        }
+        let (mut added, mut deleted) = counts.get(&path).copied().unwrap_or((0, 0));
+        if code == "??" {
+            added = untracked_added(&root, &path);
+            deleted = 0;
+        }
+        files.push(GitFile {
+            path,
+            status: code.to_string(),
+            staged: !matches!(code.as_bytes()[0], b' ' | b'?'),
+            added,
+            deleted,
+            renamed_from,
+        });
+    }
+
+    Ok(GitChanges {
+        added: files.iter().map(|f| f.added).sum(),
+        deleted: files.iter().map(|f| f.deleted).sum(),
+        files,
+        truncated,
+    })
+}
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Commit {
+    pub sha: String,
+    pub short: String,
+    pub subject: String,
+    pub author: String,
+    /// Author time, seconds since the epoch (the UI formats it).
+    pub unix: i64,
+}
+
+/// Newest `limit` commits of HEAD. Unit separators keep a subject containing
+/// tabs or newlines in one piece.
+pub fn commits(dir: &Path, limit: u32) -> Result<Vec<Commit>, String> {
+    let n = limit.clamp(1, 200).to_string();
+    let out = git(dir, &["log", "-n", &n, "--no-color", "--pretty=format:%H%x1f%h%x1f%s%x1f%an%x1f%at%x1e"])?;
+    Ok(out
+        .split('\x1e')
+        .map(|r| r.trim_start_matches('\n')) // git puts a newline between records
+        .filter(|r| !r.is_empty())
+        .filter_map(|rec| {
+            let f: Vec<&str> = rec.split('\x1f').collect();
+            (f.len() == 5).then(|| Commit {
+                sha: f[0].to_string(),
+                short: f[1].to_string(),
+                subject: f[2].to_string(),
+                author: f[3].to_string(),
+                unix: f[4].parse().unwrap_or(0),
+            })
+        })
+        .collect())
+}
+
+#[derive(Serialize, Debug, Default, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct Branches {
+    pub current: Option<String>,
+    pub all: Vec<String>,
+}
+
+/// Local branches, newest-committed first, plus the one HEAD is on.
+pub fn branches(dir: &Path) -> Result<Branches, String> {
+    let out = git(dir, &["branch", "--sort=-committerdate", "--format=%(refname:short)"])?;
+    Ok(Branches {
+        current: read_branch(dir),
+        all: out.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect(),
+    })
+}
+
+/// Paths accepted by one stage/unstage call.
+const MAX_STAGE_PATHS: usize = 500;
+
+/// The repo root of `dir`; every write below runs from there, so the panel's
+/// repo-relative paths mean the same thing whatever folder the project points at.
+fn root(dir: &Path) -> Result<PathBuf, String> {
+    Ok(PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?))
+}
+
+/// Paths come from `git status`, but they still reach a command line: refuse the
+/// shapes git would read as something other than a path.
+fn checked_paths(paths: &[String]) -> Result<Vec<&str>, String> {
+    if paths.is_empty() || paths.len() > MAX_STAGE_PATHS {
+        return Err("bad path list".into());
+    }
+    if paths.iter().any(|p| p.is_empty() || p.contains('\0') || p.starts_with('-')) {
+        return Err("bad path".into());
+    }
+    Ok(paths.iter().map(String::as_str).collect())
+}
+
+/// Runs `git <verb> [extra] -- <paths>` from the repo root.
+fn on_paths(dir: &Path, verb: &[&str], paths: &[String]) -> Result<(), String> {
+    let root = root(dir)?;
+    let checked = checked_paths(paths)?;
+    let mut args = verb.to_vec();
+    args.push("--");
+    args.extend(checked);
+    git_out(&root, &args).map(|_| ())
+}
+
+/// Adds `paths` to the index (`git add`). Paths are repo-relative, as the panel lists them.
+pub fn stage(dir: &Path, paths: &[String]) -> Result<(), String> {
+    on_paths(dir, &["add"], paths)
+}
+
+/// Takes `paths` out of the index, leaving the working tree alone.
+pub fn unstage(dir: &Path, paths: &[String]) -> Result<(), String> {
+    on_paths(dir, &["restore", "--staged"], paths)
+}
+
+/// Throws away a file's uncommitted work: **this cannot be undone**, so the UI confirms first.
+/// A tracked file goes back to the index; an untracked one is deleted.
+pub fn discard(dir: &Path, path: &str, untracked: bool) -> Result<(), String> {
+    let one = [path.to_string()];
+    if untracked {
+        // `git clean` only removes what git does not track, so a mislabelled
+        // path cannot take committed work with it.
+        on_paths(dir, &["clean", "-fd"], &one)
+    } else {
+        on_paths(dir, &["restore", "--worktree"], &one)
+    }
+}
+
+/// Commits what is staged. Returns the new commit's short sha.
+pub fn commit(dir: &Path, message: &str) -> Result<String, String> {
+    let message = message.trim();
+    if message.is_empty() {
+        return Err("empty message".into());
+    }
+    let root = root(dir)?;
+    // `-m` takes the message as one argument, so no shell ever sees it.
+    git_out(&root, &["commit", "-m", message])?;
+    git(&root, &["rev-parse", "--short", "HEAD"])
+}
+
+/// The committed text of a file (`HEAD:<file>`), as the baseline a diff is read against.
+/// A file that HEAD doesn't have — untracked, or newly added — has an empty baseline,
+/// which is what makes it show up as all-added rather than as an error.
+pub fn committed_text(dir: &Path, file: &str) -> Result<String, String> {
+    let root = root(dir)?;
+    let one = [file.to_string()];
+    let checked = checked_paths(&one)?;
+    match git_out(&root, &["show", &format!("HEAD:{}", checked[0])]) {
+        Ok(text) => Ok(text),
+        // "exists on disk, but not in 'HEAD'" and "unknown revision" both mean: no baseline.
+        Err(e) if e.contains("not in") || e.contains("unknown revision") || e.contains("does not exist") => Ok(String::new()),
+        Err(e) => Err(e),
+    }
+}
+
+#[tauri::command]
+pub async fn terminal_git_committed_text(path: String, file: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || committed_text(Path::new(&path), &file))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_stage(path: String, paths: Vec<String>) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || stage(Path::new(&path), &paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_unstage(path: String, paths: Vec<String>) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || unstage(Path::new(&path), &paths))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_discard(path: String, file: String, untracked: bool) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || discard(Path::new(&path), &file, untracked))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_commit(path: String, message: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || commit(Path::new(&path), &message))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_changes(path: String) -> Result<GitChanges, String> {
+    tauri::async_runtime::spawn_blocking(move || changes(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_commits(path: String, limit: u32) -> Result<Vec<Commit>, String> {
+    tauri::async_runtime::spawn_blocking(move || commits(Path::new(&path), limit))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_git_branches(path: String) -> Result<Branches, String> {
+    tauri::async_runtime::spawn_blocking(move || branches(Path::new(&path)))
         .await
         .map_err(|e| e.to_string())?
 }
@@ -235,6 +575,195 @@ mod tests {
         assert!(set.success());
         assert!(changed_count(&d).is_some());
         assert!(!marker.exists(), "git status ran the repo's core.fsmonitor");
+    }
+
+    /// A repo with one commit, or `None` when git isn't installed.
+    fn repo(name: &str) -> Option<PathBuf> {
+        let d = tmp(name);
+        let run = |args: &[&str]| {
+            std::process::Command::new("git").arg("-C").arg(&d).args(args).output().ok().is_some_and(|o| o.status.success())
+        };
+        if !run(&["init", "-q", "-b", "main"]) {
+            return None; // git not available
+        }
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\n").unwrap();
+        assert!(run(&["add", "."]));
+        assert!(run(&["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init"]));
+        Some(d)
+    }
+
+    fn git_in(dir: &Path, args: &[&str]) {
+        let ok = std::process::Command::new("git")
+            .arg("-C").arg(dir)
+            .args(["-c", "user.name=t", "-c", "user.email=t@t"])
+            .args(args).output().unwrap().status.success();
+        assert!(ok, "git {args:?}");
+    }
+
+    fn file<'a>(c: &'a GitChanges, path: &str) -> &'a GitFile {
+        c.files.iter().find(|f| f.path == path).unwrap_or_else(|| panic!("{path} not in {:?}", c.files))
+    }
+
+    #[test]
+    fn stage_unstage_and_commit_round_trip() {
+        let Some(d) = repo("stage") else { return };
+        git_in(&d, &["config", "user.name", "t"]);
+        git_in(&d, &["config", "user.email", "t@t"]);
+        fs::write(d.join("new.txt"), "a\n").unwrap();
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+
+        stage(&d, &["new.txt".into(), "kept.txt".into()]).unwrap();
+        let c = changes(&d).unwrap();
+        assert!(file(&c, "new.txt").staged && file(&c, "kept.txt").staged);
+
+        unstage(&d, &["kept.txt".into()]).unwrap();
+        let c = changes(&d).unwrap();
+        assert!(file(&c, "new.txt").staged && !file(&c, "kept.txt").staged);
+
+        // Only what is staged lands in the commit; the unstaged edit survives it.
+        let sha = commit(&d, "  add new  ").unwrap();
+        assert_eq!(sha.len(), 7, "{sha}");
+        assert_eq!(commits(&d, 1).unwrap()[0].subject, "add new");
+        let c = changes(&d).unwrap();
+        assert_eq!(c.files.len(), 1);
+        assert_eq!(file(&c, "kept.txt").status, " M");
+
+        assert_eq!(commit(&d, "   "), Err("empty message".into()));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn discard_restores_tracked_and_deletes_untracked() {
+        let Some(d) = repo("discard") else { return };
+        fs::write(d.join("kept.txt"), "wrecked\n").unwrap();
+        fs::write(d.join("junk.txt"), "x\n").unwrap();
+
+        discard(&d, "kept.txt", false).unwrap();
+        assert_eq!(fs::read_to_string(d.join("kept.txt")).unwrap(), "one\ntwo\nthree\n");
+        assert!(d.join("junk.txt").exists(), "a tracked discard must not touch untracked files");
+
+        discard(&d, "junk.txt", true).unwrap();
+        assert!(!d.join("junk.txt").exists());
+        assert_eq!(changes(&d).unwrap(), GitChanges::default());
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn committed_text_is_the_head_blob_and_empty_for_new_files() {
+        let Some(d) = repo("baseline") else { return };
+        fs::write(d.join("kept.txt"), "edited\n").unwrap();
+        fs::write(d.join("fresh.txt"), "new\n").unwrap();
+        // The baseline is what HEAD holds, not what is on disk now.
+        assert_eq!(committed_text(&d, "kept.txt").unwrap(), "one\ntwo\nthree\n");
+        // Untracked and newly staged files have no baseline, so they diff as all-added.
+        assert_eq!(committed_text(&d, "fresh.txt").unwrap(), "");
+        git_in(&d, &["add", "fresh.txt"]);
+        assert_eq!(committed_text(&d, "fresh.txt").unwrap(), "");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn path_lists_that_git_would_misread_are_refused() {
+        assert!(checked_paths(&[]).is_err());
+        assert!(checked_paths(&["".into()]).is_err());
+        assert!(checked_paths(&["--cached".into()]).is_err());
+        assert!(checked_paths(&["a\0b".into()]).is_err());
+        assert!(checked_paths(&vec!["a.txt".to_string(); MAX_STAGE_PATHS + 1]).is_err());
+        assert_eq!(checked_paths(&["src/a.ts".into()]).unwrap(), ["src/a.ts"]);
+    }
+
+    #[test]
+    fn changes_counts_staged_unstaged_and_untracked() {
+        let Some(d) = repo("changes") else { return };
+        fs::write(d.join("staged.txt"), "a\nb\n").unwrap();
+        git_in(&d, &["add", "staged.txt"]);
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap(); // +1 unstaged
+        fs::write(d.join("new.txt"), "x\ny\n").unwrap(); // untracked, no trailing-line edge
+        fs::write(d.join("noeol.txt"), "only").unwrap(); // untracked, no trailing newline
+
+        let c = changes(&d).unwrap();
+        assert_eq!(file(&c, "staged.txt"), &GitFile {
+            path: "staged.txt".into(), status: "A ".into(), staged: true, added: 2, deleted: 0, renamed_from: None,
+        });
+        let kept = file(&c, "kept.txt");
+        assert_eq!((kept.added, kept.deleted, kept.staged), (1, 0, false));
+        assert_eq!(file(&c, "new.txt").added, 2);
+        assert_eq!(file(&c, "noeol.txt").added, 1, "a last line without \\n still counts");
+        assert_eq!(c.added, 2 + 1 + 2 + 1);
+        assert_eq!(c.deleted, 0);
+        assert_eq!(c.truncated, 0);
+    }
+
+    #[test]
+    fn changes_reports_a_rename_as_one_file() {
+        let Some(d) = repo("rename") else { return };
+        git_in(&d, &["mv", "kept.txt", "moved.txt"]);
+        let c = changes(&d).unwrap();
+        assert_eq!(c.files.len(), 1, "{:?}", c.files);
+        let f = &c.files[0];
+        assert_eq!((f.path.as_str(), f.renamed_from.as_deref()), ("moved.txt", Some("kept.txt")));
+        assert!(f.status.starts_with('R'), "{}", f.status);
+        assert_eq!((f.added, f.deleted), (0, 0), "a pure rename changes no lines");
+    }
+
+    #[test]
+    fn changes_counts_a_deletion() {
+        let Some(d) = repo("delete") else { return };
+        fs::remove_file(d.join("kept.txt")).unwrap();
+        let c = changes(&d).unwrap();
+        assert_eq!((c.added, c.deleted), (0, 3));
+        assert_eq!(file(&c, "kept.txt").status, " D");
+    }
+
+    #[test]
+    fn changes_ignores_binary_and_huge_untracked_files() {
+        let Some(d) = repo("binary") else { return };
+        fs::write(d.join("bin.dat"), [0u8, 1, 2, b'\n']).unwrap();
+        fs::write(d.join("big.txt"), "x\n".repeat((MAX_UNTRACKED_BYTES as usize / 2) + 1)).unwrap();
+        let c = changes(&d).unwrap();
+        assert_eq!(file(&c, "bin.dat").added, 0);
+        assert_eq!(file(&c, "big.txt").added, 0);
+    }
+
+    #[test]
+    fn changes_is_clean_for_a_clean_repo() {
+        let Some(d) = repo("clean") else { return };
+        assert_eq!(changes(&d).unwrap(), GitChanges::default());
+    }
+
+    #[test]
+    fn changes_errors_outside_a_repo() {
+        let d = tmp("norepo");
+        if std::process::Command::new("git").arg("--version").output().is_err() {
+            return;
+        }
+        assert!(changes(&d).is_err());
+    }
+
+    #[test]
+    fn commits_reads_subject_author_and_time() {
+        let Some(d) = repo("log") else { return };
+        fs::write(d.join("kept.txt"), "changed\n").unwrap();
+        git_in(&d, &["commit", "-qam", "second\twith a tab"]);
+        let list = commits(&d, 10).unwrap();
+        assert_eq!(list.len(), 2);
+        assert_eq!(list[0].subject, "second\twith a tab");
+        assert_eq!(list[1].subject, "init");
+        assert_eq!(list[0].author, "t");
+        assert_eq!(list[0].short, list[0].sha[..list[0].short.len()]);
+        assert!(list[0].unix > 0);
+        assert_eq!(commits(&d, 1).unwrap().len(), 1, "limit is honoured");
+        assert_eq!(commits(&d, 0).unwrap().len(), 1, "0 clamps to 1 rather than erroring");
+    }
+
+    #[test]
+    fn branches_lists_locals_and_current() {
+        let Some(d) = repo("branches") else { return };
+        git_in(&d, &["branch", "feature"]);
+        let b = branches(&d).unwrap();
+        assert_eq!(b.current.as_deref(), Some("main"));
+        assert_eq!(b.all.len(), 2);
+        assert!(b.all.contains(&"main".to_string()) && b.all.contains(&"feature".to_string()), "{:?}", b.all);
     }
 
     #[test]

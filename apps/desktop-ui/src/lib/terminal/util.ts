@@ -92,12 +92,16 @@ export function nextWaiting(ids: string[], current: string | null): string | nul
 
 export type PaneDir = "left" | "right" | "up" | "down"
 export type TerminalShortcut =
-  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "board"
+  | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "changes"
+  | "search"
   | { focus: PaneDir } | { tab: number }
 
 /**
  * ⌘D, ⌘⇧D, ⌘T, ⌘⇧], ⌘⇧[, ⌘J, ⌘⇧↵ (maximize pane), ⌘⌥ arrows (focus pane), ⌘1–⌘9 (tab; ⌘9 = last),
- * ⌘/ (shortcut list), ⌘B (triage board).
+ * ⌘/ (shortcut list), ⌘⇧G (repo changes panel).
+ * ⌘B is deliberately unbound: it opened the triage board, and a shortcut that
+ * swallows the key with nothing behind it would stop ⌘B reaching whatever is
+ * running in the pane.
  * ⌘W is not here: the macOS menu owns it (Rust emits terminal://close-pane).
  */
 export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; code: string }): TerminalShortcut | null {
@@ -115,7 +119,8 @@ export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: b
     case "KeyT": return e.shiftKey ? null : "newTab"
     case "KeyJ": return e.shiftKey ? null : "nextWaiting"
     case "Slash": return e.shiftKey ? null : "shortcuts"
-    case "KeyB": return e.shiftKey ? null : "board"
+    case "KeyG": return e.shiftKey ? "changes" : null
+    case "KeyF": return e.shiftKey ? "search" : null
     case "BracketRight": return e.shiftKey ? "nextTab" : null
     case "BracketLeft": return e.shiftKey ? "prevTab" : null
     default: return null
@@ -179,13 +184,22 @@ export const FONT_SIZE = { min: 9, max: 24, default: 13 } as const
 export const clampFontSize = (n: number) =>
   Number.isFinite(n) ? Math.min(FONT_SIZE.max, Math.max(FONT_SIZE.min, Math.round(n))) : FONT_SIZE.default
 
-export type PaneShortcut = "find" | "clear" | "zoomIn" | "zoomOut" | "zoomReset" | "prevPrompt" | "nextPrompt"
+export type PaneShortcut =
+  | "find" | "clear" | "zoomIn" | "zoomOut" | "zoomReset" | "prevPrompt" | "nextPrompt"
+  | "prevFailed" | "nextFailed" | "copyLastOutput"
 
-/** Shortcuts the focused pane handles itself: ⌘F, ⌘K, ⌘= (⌘+), ⌘−, ⌘0, ⌘↑, ⌘↓. */
+/** Shortcuts the focused pane handles itself: ⌘F, ⌘K, ⌘= (⌘+), ⌘−, ⌘0, ⌘↑, ⌘↓, ⌘⇧↑, ⌘⇧↓, ⌘⇧C. */
 export function matchPaneShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; code: string }): PaneShortcut | null {
   if (!e.metaKey || e.ctrlKey || e.altKey) return null
   if (e.code === "Equal") return "zoomIn" // ⌘= and ⌘+ (⇧=)
-  if (e.shiftKey) return null
+  if (e.shiftKey) {
+    switch (e.code) {
+      case "ArrowUp": return "prevFailed"
+      case "ArrowDown": return "nextFailed"
+      case "KeyC": return "copyLastOutput"
+      default: return null
+    }
+  }
   switch (e.code) {
     case "KeyF": return "find"
     case "KeyK": return "clear"
@@ -216,10 +230,14 @@ export function ago(since: number, now: number, locale: string): string {
   return h < 24 ? rtf.format(-h, "hour") : rtf.format(-Math.floor(h / 24), "day")
 }
 
-/** A command's run time in the user's locale ("45s", "3m", "2h"); one unit, rounded down. */
+/** A span in the user's locale ("45s", "3m", "2h", "7d"); one unit, rounded down. */
 export function duration(ms: number, locale: string): string {
-  const s = Math.floor(ms / 1000)
-  const [n, unit] = s < 60 ? [s, "second"] : s < 3600 ? [Math.floor(s / 60), "minute"] : [Math.floor(s / 3600), "hour"]
+  const s = Math.max(0, Math.floor(ms / 1000))
+  const [n, unit] =
+    s < 60 ? [s, "second"]
+    : s < 3600 ? [Math.floor(s / 60), "minute"]
+    : s < 86_400 ? [Math.floor(s / 3600), "hour"]
+    : [Math.floor(s / 86_400), "day"]
   return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: "narrow" }).format(n)
 }
 
@@ -239,11 +257,24 @@ export interface TerminalPrefs {
   notifyBlocked: boolean
   notifyDone: boolean
   notifySound: boolean
+  /** The editor that file references in output open in. */
+  editor: Editor
+  /** The app the "open in" button opens the workspace folder in; remembered from the last pick. */
+  openIn: Editor
+  /** The repo changes panel is open beside the panes (⌘⇧G). */
+  changesPanel: boolean
 }
+
+export const EDITORS = ["vscode", "cursor", "zed", "system"] as const
+export type Editor = (typeof EDITORS)[number]
+
+/** Name of an editor choice. `system` means the OS default, which only the caller can name. */
+export const editorLabel = (e: Editor, system: string) =>
+  e === "vscode" ? "VS Code" : e === "cursor" ? "Cursor" : e === "zed" ? "Zed" : system
 
 export const DEFAULT_PREFS: TerminalPrefs = {
   fontFamily: "", lineHeight: 1, cursorStyle: "block", cursorBlink: true, scrollback: 10_000, copyOnSelect: false, screenReader: false,
-  notifyBlocked: true, notifyDone: true, notifySound: false,
+  notifyBlocked: true, notifyDone: true, notifySound: false, editor: "vscode", openIn: "system", changesPanel: true,
 }
 export const LINE_HEIGHTS = [1, 1.1, 1.2, 1.3, 1.4] as const
 export const SCROLLBACK_SIZES = [1_000, 5_000, 10_000, 50_000] as const
@@ -264,6 +295,9 @@ export function normalizePrefs(raw: unknown): TerminalPrefs {
     notifyBlocked: bool("notifyBlocked"),
     notifyDone: bool("notifyDone"),
     notifySound: bool("notifySound"),
+    editor: pick(r.editor, EDITORS, DEFAULT_PREFS.editor),
+    openIn: pick(r.openIn, EDITORS, DEFAULT_PREFS.openIn),
+    changesPanel: bool("changesPanel"),
   }
 }
 

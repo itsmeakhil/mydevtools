@@ -23,7 +23,7 @@ import { useCollectionsActions } from "./context/collections-context"
 import { useEnvironmentsActions } from "./context/environments-context"
 import type { EnvironmentVariable } from "./use-environments"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
 
 interface ImportDialogProps {
@@ -135,7 +135,9 @@ export function ImportDialog({ open, onOpenChange }: ImportDialogProps) {
 
                 <div className="flex flex-col gap-3 flex-1 min-h-0">
                     <div className="flex items-center gap-2">
-                        <label className="inline-flex">
+                        {/* The visible text lives in a <Button> child, which the
+                            linter cannot see through — name the label directly. */}
+                        <label className="inline-flex" aria-label={t("chooseFile")}>
                             <input
                                 type="file"
                                 accept=".json,.har,.yaml,.yml,.bru,application/json,application/x-yaml,text/yaml"

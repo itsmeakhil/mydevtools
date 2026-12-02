@@ -36,6 +36,31 @@ export function removeLeaf(root: SplitNode, id: string): SplitNode | null {
   return { ...root, children: kept.map((k) => k.node), sizes: kept.map((k) => (k.size / total) * 100) }
 }
 
+/**
+ * The panes of a tab: none for a file tab, whose placeholder layout never mounts.
+ * Anything that kills, focuses, counts or guards panes goes through this, not `leafIds`.
+ */
+export const tabLeafIds = (tab: { layout: SplitNode; file?: string }): string[] => (tab.file ? [] : leafIds(tab.layout))
+
+/**
+ * A tab's panes in sidebar order: each pane followed by the helper panes it started.
+ * `children` is the whole store map, so a helper is placed under its own agent and
+ * never listed twice.
+ */
+export const tabPanes = (
+  tab: { layout: SplitNode; file?: string },
+  children: Record<string, string[]>,
+): { id: string; helper: boolean }[] => {
+  const ids = tabLeafIds(tab)
+  const helpers = new Set(Object.values(children).flat())
+  return ids
+    .filter((id) => !helpers.has(id))
+    .flatMap((id) => [
+      { id, helper: false },
+      ...(children[id] ?? []).filter((c) => ids.includes(c)).map((c) => ({ id: c, helper: true })),
+    ])
+}
+
 export function leafIds(root: SplitNode): string[] {
   return root.kind === "leaf" ? [root.id] : root.children.flatMap(leafIds)
 }

@@ -18,7 +18,7 @@ import { toast } from "sonner"
 import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, withHelpers, setTerminalSay } from "../terminal-store"
 import { serializeProjectConfig } from "@/lib/terminal/project-config"
 import { DEFAULT_PREFS } from "@/lib/terminal/util"
-import { leafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
+import { leafIds, tabLeafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
 
 const S = () => useTerminalStore.getState()
 
@@ -33,7 +33,7 @@ beforeEach(() => {
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, loaded: true })
+  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [] })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -43,13 +43,66 @@ describe("terminal store", () => {
     const p = S().projects[0]
     expect(p.name).toBe("app")
     expect(p.tabs).toHaveLength(1)
-    expect(leafIds(p.tabs[0].layout)).toHaveLength(1)
+    expect(tabLeafIds(p.tabs[0])).toHaveLength(1)
     expect(S().activeProjectId).toBe(p.id)
   })
+  describe("file tabs", () => {
+    const open = (path: string) => {
+      S().openFile(S().projects[0].id, path)
+      return S().projects[0].tabs.at(-1)!
+    }
+
+    it("opens a file as a tab named after it, with no panes of its own", () => {
+      S().addProject("/x/app")
+      const tab = open("/x/app/src/a.ts")
+      expect(tab.name).toBe("a.ts")
+      expect(tab.file).toBe("/x/app/src/a.ts")
+      // No panes: nothing spawns, and pane-wide actions skip it.
+      expect(tabLeafIds(tab)).toEqual([])
+      expect(terminalExists(leafIds(tab.layout)[0])).toBe(false)
+      expect(S().projects[0].activeTabId).toBe(tab.id)
+    })
+
+    it("reuses the tab already holding that file", () => {
+      S().addProject("/x/app")
+      const first = open("/x/app/a.ts")
+      S().newTab(S().projects[0].id, "other")
+      S().openFile(S().projects[0].id, "/x/app/a.ts")
+      expect(S().projects[0].tabs.filter((t) => t.file === "/x/app/a.ts")).toHaveLength(1)
+      expect(S().projects[0].activeTabId).toBe(first.id)
+    })
+
+    it("closing a file tab kills nothing and clears its unsaved mark", () => {
+      S().addProject("/x/app")
+      const tab = open("/x/app/a.ts")
+      S().setTabDirty(tab.id, true)
+      expect(S().dirtyFiles[tab.id]).toBe(true)
+      mockKill.mockClear()
+      S().closeTab(S().projects[0].id, tab.id)
+      expect(mockKill).not.toHaveBeenCalled()
+      expect(S().dirtyFiles[tab.id]).toBeUndefined()
+      expect(S().projects[0].tabs.some((t) => t.id === tab.id)).toBe(false)
+    })
+
+    it("selectTab shows a tab and expands its project without moving pane focus", () => {
+      S().addProject("/x/a")
+      S().addProject("/x/b")
+      const [pa] = S().projects
+      const tab = open("/x/b/a.ts")
+      S().toggleCollapsed(pa.id)
+      S().selectTab(pa.id, pa.tabs[0].id)
+      expect(S().activeProjectId).toBe(pa.id)
+      expect(S().projects[0].collapsed).toBe(false)
+      expect(S().projects[0].activeTabId).toBe(pa.tabs[0].id)
+      expect(S().focusedTerminalId).toBeNull()
+      expect(tab.file).toBe("/x/b/a.ts")
+    })
+  })
+
   it("closeTerminal of the last leaf closes the tab", () => {
     S().addProject("/x/app")
     const p = S().projects[0]
-    const id = leafIds(p.tabs[0].layout)[0]
+    const id = tabLeafIds(p.tabs[0])[0]
     S().closeTerminal(id)
     expect(S().projects[0].tabs).toHaveLength(0)
     expect(mockKill).toHaveBeenCalledWith(id)
@@ -101,7 +154,7 @@ describe("terminal store", () => {
     S().addProject("/x/a")
     S().addProject("/x/b")
     const [pa] = S().projects
-    const id = leafIds(pa.tabs[0].layout)[0]
+    const id = tabLeafIds(pa.tabs[0])[0]
     S().focusTerminal(id)
     expect(S().activeProjectId).toBe(pa.id)
     expect(S().focusedTerminalId).toBe(id)
@@ -197,7 +250,7 @@ describe("terminal store", () => {
     const p = S().projects[0]
     S().newTab(p.id, "Codex", { run: "  codex  " })
     const tab = S().projects[0].tabs.at(-1)!
-    const id = leafIds(tab.layout)[0]
+    const id = tabLeafIds(tab)[0]
     expect(tab.name).toBe("Codex")
     expect(S().takeRunOnStart(id)).toBe("codex")
     expect(S().takeRunOnStart(id)).toBeUndefined()
@@ -208,11 +261,11 @@ describe("terminal store", () => {
   it("a worktree tab keeps its worktree and doesn't inherit the focused pane's folder", () => {
     S().addProject("/x/a")
     const p = S().projects[0]
-    S().focusTerminal(leafIds(p.tabs[0].layout)[0])
+    S().focusTerminal(tabLeafIds(p.tabs[0])[0])
     S().newTab(p.id, "fix login", { worktree: { path: "/x/a.worktrees/fix-login", branch: "fix-login" } })
     const tab = S().projects[0].tabs.at(-1)!
     expect(tab.worktree).toEqual({ path: "/x/a.worktrees/fix-login", branch: "fix-login" })
-    expect(S().cwdFrom[leafIds(tab.layout)[0]]).toBeUndefined()
+    expect(S().cwdFrom[tabLeafIds(tab)[0]]).toBeUndefined()
   })
 
   it("layouts: a tab from a template gets fresh panes; saveLayout keeps splits only", () => {
@@ -220,8 +273,8 @@ describe("terminal store", () => {
     const pid = S().projects[0].id
     S().newTab(pid, "Grid", { layout: LAYOUT_PRESETS.grid })
     const tab = S().projects[0].tabs.at(-1)!
-    expect(leafIds(tab.layout)).toHaveLength(4)
-    expect(leafIds(tab.layout)).not.toContain("a")
+    expect(tabLeafIds(tab)).toHaveLength(4)
+    expect(tabLeafIds(tab)).not.toContain("a")
     S().saveLayout(pid, tab.id)
     S().saveLayout(pid, S().projects[0].tabs[0].id) // single pane: ignored
     expect(S().projects[0].layouts).toEqual([{ name: "Grid", layout: tab.layout }])
@@ -238,6 +291,28 @@ describe("terminal store", () => {
     expect(JSON.stringify(mockSave.mock.calls.at(-1)![0])).not.toContain("s3cret")
     expect(S().takeEnvOnStart(id)).toEqual({ PGPASSWORD: "s3cret" })
     expect(S().takeEnvOnStart(id)).toBeUndefined()
+  })
+
+  it("a mask for a new pane is read once at spawn, never saved; only its names stay for the header", async () => {
+    S().addProject("/x/a")
+    const pid = S().projects[0].id
+    S().newTab(pid, "s", { env: { GH_TOKEN: "ghp_secret1" }, mask: { GH_TOKEN: "ghp_secret1" } })
+    const id = leafIds(S().projects[0].tabs.at(-1)!.layout)[0]
+    await jest.advanceTimersByTimeAsync(500)
+    expect(JSON.stringify(mockSave.mock.calls.at(-1)![0])).not.toContain("ghp_secret1")
+    expect(S().masked[id]).toBeUndefined()
+    expect(S().takeMaskOnStart(id)).toEqual({ GH_TOKEN: "ghp_secret1" })
+    expect(S().takeMaskOnStart(id)).toBeUndefined()
+    expect(S().masked[id]).toEqual(["GH_TOKEN"])
+    expect(JSON.stringify(S().masked)).not.toContain("ghp_secret1")
+    S().closeTerminal(id)
+    expect(S().masked[id]).toBeUndefined()
+    // Closed before it ever spawned: the secrets it was holding go too.
+    S().newTab(pid, "s2", { env: { GH_TOKEN: "ghp_secret2" }, mask: { GH_TOKEN: "ghp_secret2" } })
+    const id2 = leafIds(S().projects[0].tabs.at(-1)!.layout)[0]
+    S().closeTerminal(id2)
+    expect(S().envOnStart[id2]).toBeUndefined()
+    expect(S().maskOnStart[id2]).toBeUndefined()
   })
 
   describe("repo config file", () => {
@@ -386,10 +461,11 @@ describe("terminal store", () => {
     it("a workspace tab gets each pane's command and env in layout order", () => {
       S().addProject("/x/a")
       const id = S().projects[0].id
-      S().newTab(id, "W", { layout: LAYOUT_PRESETS.columns3, panes: [{ run: "claude" }, {}, { run: "npm test", env: { A: "1" } }] })
+      S().newTab(id, "W", { layout: LAYOUT_PRESETS.columns3, panes: [{ run: "claude" }, {}, { run: "npm test", env: { A: "1", T_TOKEN: "abcdefgh" }, mask: { T_TOKEN: "abcdefgh" } }] })
       const ids = leafIds(S().projects[0].tabs.at(-1)!.layout)
       expect(S().runOnStart).toEqual({ [ids[0]]: "claude", [ids[2]]: "npm test" })
-      expect(S().envOnStart).toEqual({ [ids[2]]: { A: "1" } })
+      expect(S().envOnStart).toEqual({ [ids[2]]: { A: "1", T_TOKEN: "abcdefgh" } })
+      expect(S().maskOnStart).toEqual({ [ids[2]]: { T_TOKEN: "abcdefgh" } })
     })
 
     it("share writes the local commands and layouts to a new file (and trusts it: the user wrote it)", async () => {
@@ -428,17 +504,6 @@ describe("terminal store", () => {
     expect(S().sources[id]).toBe("program")
     S().closeTerminal(id)
     expect(S().sources).toEqual({})
-  })
-
-  it("board toggles and is never saved", async () => {
-    S().addProject("/x/a")
-    expect(S().boardOpen).toBe(false)
-    S().toggleBoard()
-    expect(S().boardOpen).toBe(true)
-    await jest.advanceTimersByTimeAsync(500)
-    expect(mockSave.mock.calls.at(-1)![0]).not.toHaveProperty("boardOpen")
-    S().toggleBoard()
-    expect(S().boardOpen).toBe(false)
   })
 
   it("runningSince keeps the start across repeated running, clears on any other status", () => {
@@ -495,7 +560,7 @@ describe("terminal store", () => {
     const p = S().projects[0]
     S().toggleCollapsed(p.id)
     expect(S().projects[0].collapsed).toBe(true)
-    S().focusTerminal(leafIds(p.tabs[0].layout)[0])
+    S().focusTerminal(tabLeafIds(p.tabs[0])[0])
     expect(S().projects[0].collapsed).toBe(false)
   })
 
@@ -612,7 +677,7 @@ describe("terminal store", () => {
     S().setStatus(a, "running")
     S().restartTerminal(a)
     const tab = S().projects[0].tabs[0]
-    const [fresh, second] = leafIds(tab.layout)
+    const [fresh, second] = tabLeafIds(tab)
     expect(fresh).not.toBe(a)
     expect(second).toBe(b)
     expect(tab.terminalNames[fresh]).toBe("server")
@@ -680,7 +745,7 @@ describe("terminal store", () => {
     it("spawn-child inserts the helper next to its parent", () => {
       const parent = setup()
       const tab = S().projects[0].tabs[0]
-      expect(leafIds(tab.layout)).toEqual([parent, "h1"])
+      expect(tabLeafIds(tab)).toEqual([parent, "h1"])
       expect(tab.terminalNames.h1).toBe("tests")
       expect(S().children[parent]).toEqual(["h1"])
       expect(S().focusedTerminalId).not.toBe("h1")
@@ -748,6 +813,83 @@ describe("terminal store", () => {
       await S().flushNow()
       expect(mockSave.mock.calls.at(-1)[0].projects[0].agentsCanSpawn).toBe(true)
     })
+    it("reopening an agent workspace from History brings its conversation back", () => {
+      useTerminalStore.setState({ closed: [], prs: {} })
+      S().addProject("/x/app")
+      const p = S().projects[0]
+      const pane = tabLeafIds(p.tabs[0])[0]
+      S().setAgent(pane, "claude")
+      S().closeTab(p.id, p.tabs[0].id)
+
+      const entry = S().closed[0]
+      expect(entry.agent).toBe("claude")
+
+      S().reopenClosed(entry)
+      const fresh = S().projects[0].tabs.at(-1)!
+      // The agent picks the conversation: the session id never leaves Rust.
+      expect(S().runOnStart[tabLeafIds(fresh)[0]]).toBe("claude --continue")
+      expect(S().closed).toHaveLength(0)
+    })
+
+    it("a workspace with no agent reopens as a plain shell", () => {
+      useTerminalStore.setState({ closed: [], prs: {} })
+      S().addProject("/x/app")
+      const p = S().projects[0]
+      S().closeTab(p.id, p.tabs[0].id)
+      S().reopenClosed(S().closed[0])
+      const fresh = S().projects[0].tabs.at(-1)!
+      expect(S().runOnStart[tabLeafIds(fresh)[0]]).toBeUndefined()
+    })
+
+    it("setPr only re-renders on a real change", () => {
+      useTerminalStore.setState({ prs: {} })
+      const pr = { number: 7, title: "t", state: "OPEN", mergeable: "MERGEABLE", url: "https://x/7", base: "main", head: "f", checks: { passed: 0, failed: 0, pending: 0 } }
+      S().setPr("/x/app", pr)
+      const first = S().prs
+      S().setPr("/x/app", { ...pr, title: "renamed" })
+      expect(S().prs).toBe(first) // same number, same state: nothing the sidebar draws moved
+      S().setPr("/x/app", { ...pr, state: "MERGED" })
+      expect(S().prs["/x/app"]?.state).toBe("MERGED")
+    })
+
+    it("a due schedule opens one tab with its command, and only once", async () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Morning", command: "claude", at: "09:00" })
+      S().addSchedule({ projectId: pid, name: "Evening", command: "npm test", at: "18:00" })
+
+      S().runDueSchedules()
+      const tabs = S().projects[0].tabs
+      expect(tabs.map((t) => t.name)).toEqual(["Terminal 1", "Morning"])
+      expect(S().runOnStart[tabLeafIds(tabs[1])[0]]).toBe("claude")
+      expect(S().schedules[0].lastRun).toBe(Date.now())
+
+      // A tick a minute later must not open it again.
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 1, 0))
+      S().runDueSchedules()
+      expect(S().projects[0].tabs).toHaveLength(2)
+
+      // Saved with the layout and restored on load.
+      await S().flushNow()
+      expect(mockSave.mock.calls.at(-1)![0].schedules).toHaveLength(2)
+      useTerminalStore.setState({ loaded: false, dirty: false, schedules: [] })
+      mockLoad.mockResolvedValue({
+        projects: [],
+        activeProjectId: null,
+        schedules: [{ id: "s1", projectId: pid, name: "Morning", command: "claude", at: "09:00" }],
+      })
+      await S().load()
+      expect(S().schedules.map((s) => s.command)).toEqual(["claude"])
+    })
+
+    it("a schedule whose project was removed is marked run, not thrown on", () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addSchedule({ projectId: "gone", name: "x", command: "claude", at: "09:00" })
+      expect(() => S().runDueSchedules()).not.toThrow()
+      expect(S().schedules[0].lastRun).toBe(Date.now())
+    })
+
     it("load pushes every project's preference to Rust", async () => {
       useTerminalStore.setState({ loaded: false })
       mockLoad.mockResolvedValue({ projects: [{ id: "p1", path: "/a", name: "a", collapsed: false, tabs: [], activeTabId: null, agentsCanSpawn: true }, { id: "p2", path: "/b", name: "b", collapsed: false, tabs: [], activeTabId: null }], activeProjectId: "p1" })

@@ -56,7 +56,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Note } from "@/app/app/notes/types/Note";
 import { ToolSidebarActions, useToolSidebarPanel, useToolSidebarRail } from "@/components/tools/tool-sidebar";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
+import { activateProps } from "@/lib/a11y";
 import { extractSnippet } from "@/app/app/notes/utils/noteContentUtils";
 import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, getCachedPlainText } from "./notes-helpers";
 import { EmojiPicker } from "./emoji-picker";
@@ -140,23 +141,33 @@ const NoteItem = React.memo(({
                     isActive ? "bg-primary/[0.12] text-foreground" : "hover:bg-foreground/[0.05] text-foreground/80 hover:text-foreground"
                 )}
                 style={{ paddingLeft: `${level * 12 + 8}px` }}
-                onClick={handleSelect}
+                // Not a <button>: the row contains its own controls, which
+                // cannot be nested inside one. Its text supplies the name.
+                {...activateProps(handleSelect)}
             >
-                <div
+                <button
+                    type="button"
                     className={cn(
                         "h-5 w-5 flex items-center justify-center rounded-sm hover:bg-muted-foreground/20 transition-colors mt-0.5 flex-shrink-0",
                         !hasChildren && "opacity-0 group-hover:opacity-100"
                     )}
+                    aria-label={isExpanded ? t("collapse") : t("expand")}
+                    aria-expanded={hasChildren ? isExpanded : undefined}
+                    tabIndex={hasChildren ? 0 : -1}
                     onClick={hasChildren ? handleExpand : undefined}
                 >
                     {hasChildren && (
                         isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />
                     )}
-                </div>
+                </button>
 
                 <DropdownMenu open={emojiPickerOpen} onOpenChange={setEmojiPickerOpen}>
                     <DropdownMenuTrigger asChild>
-                        <span
+                        {/* A button, so Radix's asChild gives it real trigger
+                            semantics and keyboard handling instead of layering
+                            them onto a bare span. */}
+                        <button
+                            type="button"
                             className="mr-1 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center text-sm cursor-pointer hover:opacity-70"
                             onClick={(e) => { e.stopPropagation(); setEmojiPickerOpen(true); }}
                             title="Change icon"
@@ -164,7 +175,7 @@ const NoteItem = React.memo(({
                             {note.icon
                                 ? note.icon
                                 : <FileText className="h-3.5 w-3.5 text-muted-foreground" />}
-                        </span>
+                        </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="p-0">
                         <EmojiPicker onSelect={handleEmojiSelect} onClose={() => setEmojiPickerOpen(false)} />

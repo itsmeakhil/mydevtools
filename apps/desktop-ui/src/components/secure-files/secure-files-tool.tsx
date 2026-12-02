@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { FolderLock } from "lucide-react"
 import {
@@ -537,7 +537,6 @@ export function SecureFilesTool() {
             {isFolder ? (
               <IconFolder className="size-10 text-primary/80" strokeWidth={1.5} />
             ) : thumb ? (
-              // eslint-disable-next-line @next/next/no-img-element
               <img src={thumb} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
             ) : (
               <FileIconComp

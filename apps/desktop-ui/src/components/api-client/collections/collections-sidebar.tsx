@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { activateProps } from "@/lib/a11y"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -11,7 +12,7 @@ import { filterTree, moveDestinations, resolveDrop, type DropPosition } from "@/
 import { buildShareUrl } from "@/lib/share-link"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { toast } from "sonner"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import type { HistoryRequest } from "../types"
 // Runner (+ csv/junit libs) only loads when a run is opened.
 const CollectionRunnerDialog = dynamic(
@@ -56,7 +57,7 @@ import {
     DropdownMenuSubTrigger,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { getApiClientRequestDisplayName } from "../display-name"
 import { useCollectionsState, useCollectionsActions } from "../context/collections-context"
 import { useHistoryState, useHistoryActions } from "../context/history-context"
@@ -281,7 +282,8 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
         <div key={item.id} style={style} className="px-2 py-0.5">
             <div
                 className="group flex flex-col justify-center gap-0.5 px-2.5 hover:bg-foreground/[0.05] rounded-lg transition-colors text-[13px] h-full"
-                onClick={() => onLoadRequest(item)}
+                // Not a <button>: the row carries its own menu.
+                {...activateProps(() => onLoadRequest(item))}
             >
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 flex-1 min-w-0">

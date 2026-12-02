@@ -16,7 +16,7 @@ import useAuth, { AuthState } from "@/utils/useAuth";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { fetchAllPages } from "@/lib/fetch-all-pages";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import {
   enqueuePendingDelete,
   removePendingDelete,

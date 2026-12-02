@@ -193,6 +193,10 @@ pub fn run() {
                 let _ = handle.emit("terminal://agent", serde_json::json!({"id": id, "agent": agent}));
             }));
             let handle = app.handle().clone();
+            let _ = term.on_ports.set(std::sync::Arc::new(move |id, ports| {
+                let _ = handle.emit("terminal://ports", serde_json::json!({"id": id, "ports": ports}));
+            }));
+            let handle = app.handle().clone();
             let _ = term.on_spawn_child.set(std::sync::Arc::new(move |v| {
                 let _ = handle.emit("terminal://spawn-child", v);
             }));
@@ -277,7 +281,25 @@ pub fn run() {
             terminal::hooks::terminal_statuses,
             terminal::hooks::terminal_clear_waiting,
             terminal::git::terminal_git_info,
+            terminal::git::terminal_git_changes,
+            terminal::git::terminal_git_commits,
+            terminal::git::terminal_git_branches,
+            terminal::git::terminal_git_committed_text,
+            terminal::git::terminal_git_stage,
+            terminal::git::terminal_git_unstage,
+            terminal::git::terminal_git_discard,
+            terminal::git::terminal_git_commit,
+            terminal::gh::terminal_gh_pr,
+            terminal::search::terminal_search,
+            terminal::usage::terminal_agent_usage,
             terminal::pty::terminal_screen_tail,
+            terminal::pty::terminal_ports,
+            terminal::files::terminal_resolve_paths,
+            terminal::files::terminal_open_path,
+            terminal::files::terminal_list_dir,
+            terminal::files::terminal_read_file,
+            terminal::files::terminal_write_file,
+            terminal::files::terminal_create_entry,
             terminal::paste::terminal_save_image,
             terminal::project_file::terminal_project_file_read,
             terminal::project_file::terminal_project_file_write,

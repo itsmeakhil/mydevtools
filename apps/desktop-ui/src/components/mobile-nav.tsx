@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
-import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { Link } from "@/lib/nav"
+import { usePathname, useRouter } from "@/lib/nav"
 import { Home, LayoutGrid, Lock, User as UserIcon, Moon, Sun, Settings, HelpCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
 import {

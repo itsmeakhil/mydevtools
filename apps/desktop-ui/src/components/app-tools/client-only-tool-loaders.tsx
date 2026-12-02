@@ -1,6 +1,6 @@
 'use client'
 
-import dynamic from 'next/dynamic'
+import { dynamic } from "@/lib/lazy"
 
 const toolLoading = () => (
   <div className="flex h-full min-h-[8rem] w-full min-w-0 items-center justify-center">

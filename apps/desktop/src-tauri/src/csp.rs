@@ -11,12 +11,13 @@
 use std::borrow::Cow;
 use tauri::http::{header::CONTENT_SECURITY_POLICY, HeaderValue, Response};
 
-/// Monaco is loaded from jsdelivr (`@monaco-editor/loader` default, see commit
-/// abf5190e) — allowed by exact package path only, not the whole CDN, which also
-/// serves arbitrary GitHub/npm content. Keep in sync with the loader's `vs` path;
-/// `src/__tests__/webview-csp.test.ts` in desktop-ui fails on drift.
-pub const CSP: &str = "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' \
-https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/; \
+/// No remote script host is trusted. Monaco used to be fetched from jsdelivr
+/// (`@monaco-editor/loader`'s default), which this policy had to allow by exact
+/// package path; it now ships inside the bundle via desktop-ui's
+/// `src/lib/monaco-setup.ts`, so the exception is gone. Do not add a host back:
+/// this window holds decrypted vault contents, and
+/// `src/__tests__/webview-csp.test.ts` in desktop-ui fails if one appears.
+pub const CSP: &str = "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; \
 worker-src 'self' blob: data:; object-src 'none'; base-uri 'self'";
 
 pub fn apply(res: &mut Response<Cow<'static, [u8]>>) {
@@ -32,10 +33,14 @@ mod tests {
     }
 
     #[test]
-    fn scripts_are_locked_to_self_and_the_monaco_package() {
+    fn scripts_are_locked_to_self_with_no_remote_host() {
+        // Monaco is bundled (desktop-ui's src/lib/monaco-setup.ts), so no CDN
+        // needs allowing. This window renders decrypted vault contents: a
+        // remote script host here would be able to read them.
         let script = directive("script-src ").expect("script-src");
         let hosts: Vec<_> = script.split_whitespace().filter(|s| !s.starts_with('\'')).collect();
-        assert_eq!(hosts, ["https://cdn.jsdelivr.net/npm/monaco-editor@0.55.1/"]);
+        assert_eq!(hosts, Vec::<&str>::new());
+        assert!(script.starts_with("'self'"));
     }
 
     #[test]

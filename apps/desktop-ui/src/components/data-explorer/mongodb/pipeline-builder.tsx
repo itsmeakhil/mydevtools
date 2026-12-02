@@ -8,7 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { JsonTree } from "./json-tree";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import {
     IconPlus, IconTrash, IconArrowUp, IconArrowDown,
     IconPlayerPlay, IconLoader2, IconAlertCircle,

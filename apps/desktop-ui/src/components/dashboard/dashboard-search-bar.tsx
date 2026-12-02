@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useMemo } from 'react'
 import { Search, X, SlidersHorizontal } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'

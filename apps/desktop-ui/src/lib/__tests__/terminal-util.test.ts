@@ -54,7 +54,11 @@ describe("terminal util", () => {
     expect(k("BracketLeft", true)).toBe("prevTab")
     expect(k("KeyJ")).toBe("nextWaiting")
     expect(k("Slash")).toBe("shortcuts")
-    expect(k("KeyB")).toBe("board")
+    expect(k("KeyF", true)).toBe("search")
+    // Plain ⌘F belongs to whatever is running in the pane.
+    expect(k("KeyF")).toBeNull()
+    // Unbound since the triage board was removed: ⌘B must reach the pane.
+    expect(k("KeyB")).toBeNull()
     expect(k("KeyB", true)).toBeNull()
     expect(k("Slash", true)).toBeNull()
     expect(k("KeyW")).toBeNull()
@@ -199,6 +203,10 @@ describe("terminal util", () => {
     expect(k("KeyK", { ctrlKey: true })).toBeNull()
     expect(k("KeyF", { metaKey: false })).toBeNull()
     expect(k("KeyD")).toBeNull() // layout-level shortcut, not the pane's
+    expect(k("ArrowUp", { shiftKey: true })).toBe("prevFailed")
+    expect(k("ArrowDown", { shiftKey: true })).toBe("nextFailed")
+    expect(k("KeyC", { shiftKey: true })).toBe("copyLastOutput")
+    expect(k("KeyC")).toBeNull() // plain ⌘C stays copy
   })
 
   it("promptTarget finds the prompt above/below the top visible line", () => {

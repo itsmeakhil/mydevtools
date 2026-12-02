@@ -21,7 +21,7 @@ import { usePasswordStrengthReady } from "@/lib/use-password-strength"
 import { createPasswordEntry } from "@/lib/password-manager-api"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export function AddPasswordDialog({ children }: { children?: React.ReactNode }) {
     const t = useTranslations("PasswordManager.form")
@@ -246,7 +246,15 @@ export function AddPasswordDialog({ children }: { children?: React.ReactNode }) 
                     {formData.tags.map(tag => (
                         <Badge key={tag} variant="secondary" className="gap-1 pr-1">
                             {tag}
-                            <span className="cursor-pointer hover:text-destructive" onClick={() => removeTag(tag)}>×</span>
+                            {/* "×" alone names nothing; the label says which tag. */}
+                            <button
+                                type="button"
+                                aria-label={t("removeTag", { tag })}
+                                className="cursor-pointer hover:text-destructive"
+                                onClick={() => removeTag(tag)}
+                            >
+                                ×
+                            </button>
                         </Badge>
                     ))}
                 </div>

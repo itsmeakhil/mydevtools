@@ -28,9 +28,9 @@ See [the architecture guide](../../docs/ARCHITECTURE.md) for the full data flow.
 From the repository root, with Rust and the platform build dependencies installed:
 
 ```sh
-nvm use                        # Node 22, pinned in .nvmrc
+nvm use                         # Node 22, pinned in .nvmrc
 pnpm install --frozen-lockfile  # pnpm version is pinned in root package.json
-pnpm dev:desktop               # Tauri shell + desktop UI dev server
+pnpm dev:desktop                # Tauri shell against the Vite dev server :3000
 ```
 
 ## Build

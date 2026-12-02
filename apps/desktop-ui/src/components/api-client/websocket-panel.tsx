@@ -9,7 +9,7 @@ import { ArrowDownLeft, ArrowUpRight, Plug, X, Trash2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { ApiRequestState, WebSocketMessage, WebSocketState } from "./types"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 const STATUS_KEY = {
     idle: "statusIdle",

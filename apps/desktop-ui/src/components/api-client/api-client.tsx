@@ -16,6 +16,7 @@ import { OfflineIndicator } from "./offline-indicator"
 import { putCachedResponse, getCachedResponse } from "@/lib/cache/response-cache"
 import { registerApiClientServiceWorker } from "@/lib/sw/register-api-client-sw"
 import { listenForExtensionImports, capturedToTab } from "@/lib/extension/listen"
+import { onApiClientHandoff, takeApiClientHandoff } from "@/lib/api-client/handoff"
 import { recordExchange } from "@/lib/recorder/traffic-recorder"
 import type { RequestSettings, SavedExample } from "./types"
 import { HelpShortcutsDialog } from "./help-shortcuts-dialog"
@@ -24,12 +25,12 @@ import { parseCurlCommand } from "@/utils/curl-parser"
 import { generateCode } from "./generate-code"
 import { mapStrings, RUN_REQUEST } from "@/lib/terminal/request-curl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/nav"
 import { openInTerminal } from "@/lib/terminal/open-in-terminal"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { CollectionsSidebar } from "./collections/collections-sidebar"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import {
     RequestMethod,
     ApiRequestState,
@@ -42,7 +43,7 @@ import {
     type ApiResponse,
 } from "./types"
 import type { ScriptContext } from "./workers/scripts-runner.worker"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
@@ -172,6 +173,16 @@ function ApiClientInner() {
         appendTab({ ...tab, name: API_CLIENT_IMPORTED_TAB_NAME, ...capturedToTab(captured) })
         toast.success(t("toolbar.extensionImported", { method: captured.method, url: captured.url }))
     }), [appendTab, t])
+
+    /** Terminal port chips: open the handed-over URL as a new tab (on mount, and whenever one arrives). */
+    React.useEffect(() => {
+        const take = () => {
+            const r = takeApiClientHandoff()
+            if (r) appendTab({ ...createNewTab(), name: r.name, ...capturedToTab({ method: r.method, url: r.url }) })
+        }
+        take()
+        return onApiClientHandoff(take)
+    }, [appendTab])
 
     /** Rehydrate the active tab's response from IndexedDB if missing.
      *  Bodies are stripped from localStorage tabs to dodge the 5MB quota; this

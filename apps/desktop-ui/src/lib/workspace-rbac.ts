@@ -103,7 +103,7 @@ export function useActiveToolPermissions(): {
 
 // usePathname lives in next/navigation but importing it at module scope keeps
 // this hook framework-tied; thin wrapper so tests can stub the route.
-import { usePathname } from "next/navigation"
+import { usePathname } from "@/lib/nav"
 function usePathnameSafe(): string | null {
   try {
     return usePathname()

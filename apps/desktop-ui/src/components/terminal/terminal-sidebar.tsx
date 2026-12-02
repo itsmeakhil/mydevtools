@@ -1,20 +1,22 @@
 "use client"
 
 import * as React from "react"
-import { useLocale, useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
-import { IconChevronRight, IconFolder, IconFolderPlus, IconTrash } from "@tabler/icons-react"
+import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
+import { WorktreeDialog } from "@/components/terminal/launch-menu"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
-import { leafIds } from "@/lib/terminal/layout"
-import { needsYou, projectWaitingCount, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
+import { terminalAgentUsage, type AgentUsage, type PullRequest } from "@/lib/desktop/terminal-bridge"
+import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
+import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
 import { cn } from "@/lib/utils"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const label =
     status === "waiting" ? t("statusWaiting") : status === "done" ? t("statusDone") : status === "running" ? t("statusRunning") : t("statusIdle")
   return (
@@ -40,7 +42,7 @@ export function AgentTag({ agent }: { agent: string | undefined }) {
 
 /** Display name for a pane: explicit name, else the program's window title, else the tab name (numbered when split). */
 export function terminalLabel(tab: TerminalTab, id: string, titles: Record<string, string>) {
-  const ids = leafIds(tab.layout)
+  const ids = tabLeafIds(tab)
   return tab.terminalNames[id] ?? titles[id] ?? (ids.length > 1 ? `${tab.name} · ${ids.indexOf(id) + 1}` : tab.name)
 }
 
@@ -84,6 +86,16 @@ export function useTabReorder() {
   return { over, draggingId, props }
 }
 
+/** Re-renders every 30 s so "5m ago" labels stay current. */
+function useClock() {
+  const [now, setNow] = React.useState(() => Date.now())
+  React.useEffect(() => {
+    const h = setInterval(() => setNow(Date.now()), 30_000)
+    return () => clearInterval(h)
+  }, [])
+  return now
+}
+
 function NeedsYouBox() {
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
@@ -93,22 +105,17 @@ function NeedsYouBox() {
 
 /** Mounted only while something needs you, so its clock starts fresh each time. */
 function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
   const titles = useTerminalStore((s) => s.titles)
   const focusTerminal = useTerminalStore((s) => s.focusTerminal)
   const attention = useTerminalStore((s) => s.attention)
   const agents = useTerminalStore((s) => s.agents)
   const locale = useLocale()
-  // Re-render periodically so "5m ago" stays current.
-  const [now, setNow] = React.useState(() => Date.now())
-  React.useEffect(() => {
-    const h = setInterval(() => setNow(Date.now()), 30_000)
-    return () => clearInterval(h)
-  }, [])
+  const now = useClock()
   // Same precedence as the sidebar rows: custom name, then the live shell title, then the tab name.
   const labelOf = (projectId: string, id: string, fallback: string) => {
-    const tab = projects.find((p) => p.id === projectId)?.tabs.find((tb) => leafIds(tb.layout).includes(id))
+    const tab = projects.find((p) => p.id === projectId)?.tabs.find((tb) => tabLeafIds(tb).includes(id))
     return tab ? terminalLabel(tab, id, titles) : fallback
   }
   return (
@@ -152,29 +159,49 @@ function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
   )
 }
 
+const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
+
+/**
+ * One sidebar row. `indent: "tab"` is a workspace (a tab): it shows the age and branch and,
+ * with no pane of its own (`paneId` null), selects the tab instead of focusing a pane.
+ * Every prop is primitive so `React.memo` holds in a long sidebar.
+ */
 const TerminalRow = React.memo(function TerminalRow({
-  id, projectId, tabId, label, status, agent, active, helper, onSelect,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState,
 }: {
-  id: string; projectId: string; tabId: string; label: string; status: TermStatus | undefined; agent: string | undefined; active: boolean
-  helper: boolean
-  onSelect: (id: string) => void
+  /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
+  paneId: string | null
+  projectId: string; tabId: string; label: string; status: TermStatus | undefined; agent: string | undefined; active: boolean
+  indent: keyof typeof INDENT
+  /** Workspace rows: relative age ("2h ago"), the worktree branch, and whether the tab shows a file. */
+  age?: string
+  branch?: string
+  file?: boolean
+  /** PR number of this workspace's folder, when the top bar has already asked `gh` about it. */
+  pr?: number
+  prState?: string
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
   const dnd = useTabReorder()
+  const select = () => (paneId ? useTerminalStore.getState().focusTerminal(paneId) : useTerminalStore.getState().selectTab(projectId, tabId))
   const commit = () => {
-    if (draft !== null) useTerminalStore.getState().renameTerminal(id, draft)
+    if (draft !== null) {
+      const s = useTerminalStore.getState()
+      if (paneId) s.renameTerminal(paneId, draft)
+      else if (draft.trim()) s.renameTab(projectId, tabId, draft.trim())
+    }
     setDraft(null)
   }
 
   if (draft !== null)
     return (
-      <div className="flex h-7 items-center gap-2 pl-7 pr-1">
+      <div className={cn("flex h-7 items-center gap-2 pr-1", INDENT[indent])}>
         <StatusDot status={status} />
         <Input
           autoFocus
           value={draft}
-          aria-label={t("renameTerminal")}
+          aria-label={paneId ? t("renameTerminal") : t("renameTab")}
           onChange={(e) => setDraft(e.target.value)}
           onFocus={(e) => e.target.select()}
           onBlur={commit}
@@ -192,27 +219,40 @@ const TerminalRow = React.memo(function TerminalRow({
       type="button"
       aria-current={active ? "true" : undefined}
       title={label}
-      onClick={() => onSelect(id)}
+      onClick={select}
       onDoubleClick={() => setDraft(label)}
       {...dnd.props(projectId, tabId)}
       className={cn(
         "flex h-7 w-full items-center gap-2 rounded-lg pr-2.5 text-left text-[13px] transition-colors",
-        helper ? "pl-11" : "pl-7",
+        INDENT[indent],
         active ? "bg-primary/[0.12] font-medium text-foreground" : "text-foreground/80 hover:bg-foreground/[0.05] hover:text-foreground",
         dnd.over && "ring-2 ring-inset ring-primary/50",
         dnd.draggingId && "opacity-50",
       )}
     >
-      <StatusDot status={status} />
+      {file ? <IconFile className="size-3.5 shrink-0 text-muted-foreground" aria-hidden /> : <StatusDot status={status} />}
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      {helper && <span className="shrink-0 rounded bg-foreground/[0.06] px-1 text-[11px] leading-4 text-muted-foreground">{t("helperTag")}</span>}
+      {indent === "helper" && <span className="shrink-0 rounded bg-foreground/[0.06] px-1 text-[11px] leading-4 text-muted-foreground">{t("helperTag")}</span>}
       <AgentTag agent={agent} />
+      {pr !== undefined && (
+        <span
+          title={prState ? t("prState", { state: prState }) : undefined}
+          className={cn(
+            "shrink-0 text-[11px] tabular-nums",
+            prState === "OPEN" ? "text-muted-foreground" : "text-muted-foreground/60 line-through",
+          )}
+        >
+          #{pr}
+        </span>
+      )}
+      {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
+      {age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
     </button>
   )
 })
 
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, branch, waiting, statuses, agents, titles, focusedId, onRemove,
+  project, active, branch, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
@@ -221,21 +261,23 @@ const ProjectRow = React.memo(function ProjectRow({
   statuses: Record<string, TermStatus>
   agents: Record<string, string>
   titles: Record<string, string>
+  /** PRs already fetched by the top bar, by workspace folder. Nothing here fetches. */
+  prs: Record<string, PullRequest | null>
   focusedId: string | null
+  /** Ticks in the sidebar so every row's age stays current. */
+  now: number
   onRemove: (p: TerminalProject) => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
+  const locale = useLocale()
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
-  const focusTerminal = useTerminalStore((s) => s.focusTerminal)
   const open = !project.collapsed
   const children = useTerminalStore((s) => s.children)
-  const helperIds = React.useMemo(() => new Set(Object.values(children).flat()), [children])
-  const rows = project.tabs.flatMap((tab) => {
-    const all = leafIds(tab.layout).map((id) => ({ id, tabId: tab.id, label: terminalLabel(tab, id, titles), helper: helperIds.has(id) }))
-    // Helpers sit right under the agent that started them.
-    return all.filter((r) => !r.helper).flatMap((r) => [r, ...(children[r.id] ?? []).flatMap((c) => all.filter((x) => x.id === c))])
-  })
+  const [newWorkspace, setNewWorkspace] = React.useState(false)
+  // One workspace row per tab. A tab with a single pane is that row — same as before, so its
+  // live shell title and rename still work; only split tabs and file tabs get a header of their own.
+  const blocks = project.tabs.map((tab) => ({ tab, panes: tabPanes(tab, children) }))
 
   return (
     <div>
@@ -268,6 +310,17 @@ const ProjectRow = React.memo(function ProjectRow({
             <span className="ml-auto min-w-0 max-w-[50%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>
           ) : null}
         </button>
+        {branch && (
+          <button
+            type="button"
+            onClick={() => setNewWorkspace(true)}
+            aria-label={t("worktreeTitle")}
+            title={t("worktreeTitle")}
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100 group-hover/row:opacity-100"
+          >
+            <IconPlus className="h-3.5 w-3.5" aria-hidden />
+          </button>
+        )}
         <button
           type="button"
           onClick={() => onRemove(project)}
@@ -279,7 +332,7 @@ const ProjectRow = React.memo(function ProjectRow({
         </button>
       </div>
       <AnimatePresence initial={false}>
-        {open && rows.length > 0 && (
+        {open && blocks.length > 0 && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -287,26 +340,142 @@ const ProjectRow = React.memo(function ProjectRow({
             transition={{ duration: 0.2 }}
             className="space-y-0.5 overflow-hidden px-2"
           >
-            {rows.map((r) => (
-              <TerminalRow key={r.id} id={r.id} projectId={project.id} tabId={r.tabId} label={r.label} status={statuses[r.id]} agent={agents[r.id]} active={r.id === focusedId} helper={r.helper} onSelect={focusTerminal} />
-            ))}
+            {blocks.map(({ tab, panes }) => {
+              const lone = panes.length === 1 && !tab.file
+              const pr = tab.file ? null : prs[tab.worktree?.path ?? project.path]
+              return (
+                <React.Fragment key={tab.id}>
+                  <TerminalRow
+                    paneId={lone ? panes[0].id : null}
+                    projectId={project.id}
+                    tabId={tab.id}
+                    label={lone ? terminalLabel(tab, panes[0].id, titles) : tab.name}
+                    status={lone ? statuses[panes[0].id] : tabStatus(tab, statuses)}
+                    agent={lone ? agents[panes[0].id] : undefined}
+                    active={lone ? panes[0].id === focusedId : tab.id === project.activeTabId}
+                    indent="tab"
+                    age={tab.createdAt ? ago(tab.createdAt, now, locale) : undefined}
+                    branch={tab.worktree?.branch}
+                    file={!!tab.file}
+                    pr={pr?.number}
+                    prState={pr?.state}
+                  />
+                  {!lone
+                    && panes.map((r) => (
+                      <TerminalRow
+                        key={r.id}
+                        paneId={r.id}
+                        projectId={project.id}
+                        tabId={tab.id}
+                        label={terminalLabel(tab, r.id, titles)}
+                        status={statuses[r.id]}
+                        agent={agents[r.id]}
+                        active={r.id === focusedId}
+                        indent={r.helper ? "helper" : "pane"}
+                      />
+                    ))}
+                </React.Fragment>
+              )
+            })}
           </motion.div>
         )}
       </AnimatePresence>
+      {newWorkspace && <WorktreeDialog project={project} open onOpenChange={setNewWorkspace} />}
     </div>
   )
 })
 
+/** How often an agent's limit file is re-read. It only changes when the agent answers a prompt. */
+const USAGE_POLL_MS = 60_000
+
+/**
+ * Agent limit meters, from what the agent CLIs already wrote on this machine. Only Codex records
+ * its windows locally today, so this is usually one or two chips or nothing at all — an agent that
+ * reports nothing gets no chip, never a 0% that would read as headroom.
+ */
+function UsageMeters() {
+  const t = useTranslations("Workspaces")
+  const locale = useLocale()
+  // The reading and the moment it was taken, so the countdown is dated by the poll, not by render.
+  const [got, setGot] = React.useState<{ rows: AgentUsage[]; at: number }>({ rows: [], at: 0 })
+  React.useEffect(() => {
+    let live = true
+    const tick = () =>
+      terminalAgentUsage().then(
+        (r) => live && setGot({ rows: r, at: Date.now() }),
+        () => {},
+      )
+    void tick()
+    const h = setInterval(tick, USAGE_POLL_MS)
+    return () => {
+      live = false
+      clearInterval(h)
+    }
+  }, [])
+  if (got.rows.length === 0) return null
+  const pct = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100)
+  return (
+    <div className="flex flex-wrap items-center gap-1 px-2.5 pb-1.5" aria-label={t("usageTitle")}>
+      {got.rows.map((r) => {
+        const window = duration(r.windowMinutes * 60_000, locale)
+        return (
+          <span
+            key={`${r.agent}-${r.windowMinutes}`}
+            title={t("usageTooltip", {
+              agent: agentName(r.agent),
+              percent: pct(r.percent),
+              window,
+              when: duration(r.resetsAt * 1000 - got.at, locale),
+            })}
+            className="rounded bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] tabular-nums text-muted-foreground"
+          >
+            {pct(r.percent)} {window}
+          </span>
+        )
+      })}
+    </div>
+  )
+}
+
+function FooterButton({ icon: Icon, label, shortcut, onClick }: {
+  icon: React.ElementType
+  label: string
+  shortcut?: string
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+    >
+      <Icon className="size-4 shrink-0" aria-hidden />
+      {label}
+      {shortcut && <kbd className="ml-auto font-sans text-[11px] text-muted-foreground">{shortcut}</kbd>}
+    </button>
+  )
+}
+
 export function TerminalSidebar({
-  git, onAddProject, onRemoveProject,
-}: { git: Record<string, GitInfo>; onAddProject: () => void; onRemoveProject: (p: TerminalProject) => void }) {
-  const t = useTranslations("Terminal")
+  git, onAddProject, onRemoveProject, onSearch, onSchedules,
+}: {
+  git: Record<string, GitInfo>
+  onAddProject: () => void
+  onRemoveProject: (p: TerminalProject) => void
+  /** Opens the search + History dialog (⌘⇧F). */
+  onSearch: () => void
+  /** Opens the active project's Schedules; absent while there is no project to schedule for. */
+  onSchedules?: () => void
+}) {
+  const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
   const titles = useTerminalStore((s) => s.titles)
   const agents = useTerminalStore((s) => s.agents)
+  const prs = useTerminalStore((s) => s.prs)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const activeId = useTerminalStore((s) => s.activeProjectId) ?? projects[0]?.id
+  const now = useClock()
 
   // Collapsed-sidebar rail: one entry per project with its waiting count.
   useToolSidebarRail(
@@ -338,20 +507,18 @@ export function TerminalSidebar({
             statuses={statuses}
             agents={agents}
             titles={titles}
+            prs={prs}
             focusedId={focusedId}
+            now={now}
             onRemove={onRemoveProject}
           />
         ))}
       </div>
       <div className="shrink-0 border-t border-border p-2">
-        <button
-          type="button"
-          onClick={onAddProject}
-          className="flex h-8 w-full items-center gap-2 rounded-lg px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
-        >
-          <IconFolderPlus className="size-4 shrink-0" aria-hidden />
-          {t("addProject")}
-        </button>
+        <UsageMeters />
+        <FooterButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
+        {onSchedules && <FooterButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
+        <FooterButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
       </div>
     </>
   )

@@ -1,8 +1,8 @@
 'use client'
 
 import React, { useCallback, useState } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import { useTranslations } from 'next-intl'
+import { usePathname, useRouter } from "@/lib/nav"
+import { useTranslations } from 'use-intl'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   IconChevronRight,
@@ -277,7 +277,7 @@ export function AppSidebar() {
   const collapsed = useSidebarState((s) => s.collapsed)
   const { trafficLightInset } = useMacChrome()
   const tSide = useTranslations('ToolSidebar')
-  const tTerm = useTranslations('Terminal')
+  const tTerm = useTranslations('Workspaces')
   // Select only the number so status churn re-renders the sidebar just when the count changes.
   const terminalWaiting = useTerminalStore((s) => totalWaiting(s.projects, s.statuses))
   const pinnedUrls = usePinnedToolsForActiveWorkspace()
@@ -301,7 +301,7 @@ export function AppSidebar() {
     const url = String(tool.url)
     const name = label(tool)
     const on = isPinned(url)
-    const badge = url === '/app/terminal' ? terminalWaiting : 0
+    const badge = url === '/app/workspaces' ? terminalWaiting : 0
     return (
       <SidebarRow
         key={url}

@@ -38,7 +38,6 @@ export function FilePreviewDialog({
         if (preview.fileType === "image") {
             return (
                 <div className="flex items-center justify-center bg-muted/50 min-h-72 max-h-[80vh] overflow-auto p-6">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={preview.url} alt={name} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain rounded-md shadow-elev-2" />
                 </div>
             )
@@ -56,7 +55,9 @@ export function FilePreviewDialog({
         if (preview.fileType === "video") {
             return (
                 <div className="flex items-center justify-center bg-black min-h-72 max-h-[80vh]">
-                    {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                    {/* eslint-disable-next-line jsx-a11y/media-has-caption -- this plays
+                        an arbitrary file out of the user's own bucket; there is no caption
+                        track to attach and nowhere to get one from. */}
                     <video controls src={preview.url} className="max-w-full max-h-[75vh] outline-none" />
                 </div>
             )
@@ -64,7 +65,8 @@ export function FilePreviewDialog({
         if (preview.fileType === "audio") {
             return (
                 <div className="flex items-center justify-center bg-muted/30 min-h-40 p-8">
-                    {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                    {/* eslint-disable-next-line jsx-a11y/media-has-caption -- same as the
+                        video case: an arbitrary object from the user's bucket. */}
                     <audio controls src={preview.url} className="w-full" />
                 </div>
             )

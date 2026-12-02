@@ -2,6 +2,72 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.2] — Unreleased
+
+The Terminal grows up into **Workspaces**: one tab per piece of work, with the project's git changes, its files, its pull request and its agents in the same window. Panes learn where a command started and ended, so a finished command carries its exit code and duration, printed file paths and local server URLs become clickable, and vault secrets can be handed to a pane without ever showing in its output. Underneath, the desktop UI drops Next.js for Vite — which is also why the language picker finally works in a packaged build and why the code editor and fonts no longer reach for a CDN.
+
+### Changed — read before upgrading
+
+- **The Terminal tool is now Workspaces**, at `/app/workspaces`. Open tabs, pins and favourites saved as `/app/terminal` are rewritten to the new path on first launch, so nothing disappears from your sidebar.
+- **The triage board (⌘B) is gone.** The workspace sidebar, where every tab shows its branch, age, status and PR number, replaced it. ⌘B is now unbound rather than bound to nothing, so the keystroke reaches whatever runs in the pane again (tmux reads it as its prefix).
+- **The language picker works in packaged builds.** Before, a packaged app was always English: the choice was written to a cookie nothing read back. Your language now lives in local preferences; an existing install adopts the choice it had stored and the local choice wins over the one in the database, so upgrading does not revert you.
+- **The bundled code editor is pinned to Monaco 0.55.1** — the version the CDN was actually serving. The `^0.57.0` in `package.json` was never what shipped to anyone.
+
+### Added — Workspaces
+
+**Git changes**
+- A changes panel (⌘⇧G) for the workspace's repo: status tree, commits and branches.
+- Stage, unstage, discard (with a confirm) and commit from the panel, plus a diff of any file against its committed text.
+- A git dropdown in the top bar: pull, push, update from the base branch, merge locally, view the PR, and the three merge methods. Nothing destructive runs on a click — `git` and `gh` commands are typed into the pane, visible and editable before you press enter.
+- Pull request state from your local `gh`, polled per workspace folder, in a PR tab. Checks `gh` reports in a shape the app does not recognise count as pending, never as passed, so a green panel can't hide a broken build. A hung `gh` call is killed after 20 s and reads as "no PR", never as stale data; "gh is missing" is still told apart from "gh failed".
+
+**Files**
+- A files panel beside the changes panel: project tree with per-entry icons, expand/collapse, new file and folder, hidden-file toggle, and open in your editor.
+- Folders sort first, by name or modified time.
+- A file tab opens any file in Monaco and saves it. A changed mtime refuses the write instead of clobbering someone else's edit, and a failed save keeps the buffer dirty so the next attempt retries.
+- The tree follows the open file tab, expanding to it and marking the row, and folds back when the tab closes. It also reloads on window focus, which catches a build or an agent writing files while you were in another app.
+
+**Workspaces as things you pick**
+- Every tab is a sidebar row with its branch, age, status and, once you have visited it, its PR number — struck through when the PR is no longer open.
+- A top bar with the tab title and an "open in" split button (Finder, VS Code, Cursor, Zed); the choice is remembered.
+- Search (⌘⇧F) finds open workspaces by name, recently closed ones, and lines in the current workspace's files, with case and regex toggles. Find-in-files runs `rg` with `--fixed-strings`, falling back to `git grep`, so a query is always a literal and never a shell word.
+- Closed workspaces are kept (up to 200) and reopen to the same file or worktree. Reopening one types the resume command of the agent that was running there, and the agent's own picker chooses the conversation.
+- Schedules: a timed tab per project — name, command, time of day and the weekdays you pick. No daemon and no cron syntax: the app has to be open for a schedule to fire, a schedule may fire up to 10 minutes late and then the moment passes, so opening the app at night never replays the day.
+- Agent usage meters: a chip per rate-limit window for agents that record one locally. Only Codex does today, read from its own rollout files; an agent that reports nothing gets no chip, because a 0% meter would read as headroom.
+
+### Added — Terminal panes
+
+- Command blocks. Shells mark where each prompt ends (OSC 133), so hovering a finished command shows its exit code and duration and offers copy command, copy output (never the prompt) and run again. Works in bash 3.2–5.2 and zsh 5.9, including themes that rebuild `PS1`.
+- Failed commands get a tick on the scrollbar; ⌘⇧↑ / ⌘⇧↓ jump between them. ⌘⇧C copies the last command's output.
+- Click a file reference in pane output to open it at that line in your editor. Recognises `path:line:col`, `tsc`'s `file(line,col)`, Python tracebacks, Rust and Node locations, and `~/` and `./` paths; skips URLs, versions and plain words; and underlines only paths that exist in the pane's current directory. Editor choice (VS Code, Cursor, Zed or the system default) is in Terminal settings.
+- Local server chips. A pane lists the `localhost` URLs it printed while something is still listening on them, and each chip opens the URL in your browser, hands it to the API Client as a new request, or copies it.
+- Open a pane with secrets from your vault. Values are set as environment variables and masked everywhere the pane's output is shown or stored — live screen, scrollback, the replay after reattach, and the restore files. Values shorter than 8 bytes can't be masked safely and are named in a warning instead.
+- Blocks, ticks and masking all survive a restart, because they are rebuilt from the replayed scrollback.
+
+### Fixed
+
+- The language picker had no effect in packaged builds; the stored choice is now read back and applied. (Also: no more flash of English or of a left-to-right layout before an Arabic or Hebrew UI settles — the theme class and `lang`/`dir` are set before the first frame.)
+- MongoDB: queries holding Extended JSON wrappers (`{"$oid": …}`, `{"$date": …}`) were rejected with `unknown operator: $oid`. They are decoded to native BSON now; query operators like `$regex` are untouched.
+- MongoDB: the query builder's field dropdown emptied itself — and hid the field you had picked — whenever a filter returned no documents. It now remembers every field seen in the collection.
+- Closing a workspace asked for confirmation every time and only varied its wording. It asks when something would be lost: a running command, an agent waiting on you, helper panes, or unsaved edits.
+- Opening a tool from a scrolled dashboard no longer starts you part-way down the new page.
+- A failing code chunk (a stale asset after an update, say) showed a blank window with nothing to click. There is an error boundary around the app and around every lazily loaded page, with a Try again that actually retries the import.
+- Schedules printed the stored 24-hour time next to a field showing 10:46 PM; both now use your locale's clock.
+
+### Security
+
+- The code editor is bundled locally instead of being pulled from `cdn.jsdelivr.net` at runtime. Editors open with no network, and the desktop Content Security Policy no longer trusts any remote script host inside the window that renders decrypted vault contents.
+- Fonts ship with the app, so a fully offline launch no longer depends on a webfont request that cannot succeed.
+- Secret masking covers the paths a review found open: helper panes inherit their parent's secrets, `mdt-term run`/`send` refuse text containing a masked secret (the shell would echo it into its history), overlapping secrets merge into one masked run, multi-line values match as the PTY prints them, and server URLs are re-masked after colour codes are stripped. The secrets dialog drops its decrypted values the moment the vault locks.
+- Opening a file from pane output goes through Rust, so the webview is never handed a custom-scheme URL; paths are re-checked at open time, and line and column are percent-encoded.
+- Find-in-files and search always pass the query as one argument, so a leading dash stays a query and nothing reaches a shell; regex search runs in linear time.
+
+### Known limitations
+
+- Schedules need the app to be open; nothing fires in the background.
+- Usage meters exist only for Codex. Claude Code and the other agents keep no local record of their limit windows.
+- Running a command again is offered only for single-line commands, while the pane is idle, in shells that mark the end of the prompt.
+
 ## [0.2.1] — 2026-11-20
 
 Mostly an API Client release: it closes most of the gap with Bruno for day-to-day use. The Terminal becomes a place to run coding agents side by side: it shows which agent each pane runs and whether it needs you, starts tasks in their own git worktrees, and connects to your saved databases, environments and API requests.

@@ -1,11 +1,11 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
 /** Every Terminal shortcut in one place (⌘/). ⌘W/⌘C/⌘V come from the menu bar and the pane itself. */
 export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   const rows: [string, string][] = [
     ["⌘T", t("newTab")],
     ["⌘D", t("splitRight")],
@@ -16,10 +16,12 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     ["⌘⇧[  ⌘⇧]", t("scNextPrevTab")],
     ["⌘1 – ⌘9", t("scGoToTab")],
     ["⌘J", t("nextWaitingHint")],
-    ["⌘B", t("board")],
+    ["⌘⇧G", t("changesPanel")],
     ["⌘F", t("find")],
     ["⌘K", t("clear")],
     ["⌘↑  ⌘↓", t("scPromptJump")],
+    ["⌘⇧↑  ⌘⇧↓", t("scFailedJump")],
+    ["⌘⇧C", t("copyLastOutput")],
     ["⌘+  ⌘−  ⌘0", t("scFontSize")],
     ["⌘/", t("shortcutsTitle")],
   ]

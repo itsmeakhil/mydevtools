@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { toast } from "sonner"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import useAuth from "@/utils/useAuth"
 import { getUserPreferences, patchUserPreferences } from "@/lib/user-preferences-api"
 import { apiFetch } from "@/lib/desktop/api-fetch"

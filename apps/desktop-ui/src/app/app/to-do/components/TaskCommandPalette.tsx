@@ -16,7 +16,7 @@ import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
 import { useStatuses } from "@/app/app/to-do/hooks/useStatuses";
 import { Archive, ArchiveRestore, LayoutGrid, List, Plus, X, Folder } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface TaskCommandPaletteProps {
   open: boolean;
