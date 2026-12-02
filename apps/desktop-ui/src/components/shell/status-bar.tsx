@@ -32,7 +32,7 @@ export function StatusBar() {
   return (
     <footer
       aria-label={t('status')}
-      className="liquid chrome mt-3 hidden h-7 shrink-0 items-center gap-4 rounded-full px-3.5 text-xs font-medium text-muted-foreground md:flex"
+      className="desktop-status liquid chrome mt-3 hidden h-7 shrink-0 items-center gap-4 rounded-full px-3.5 text-xs font-medium text-muted-foreground md:flex"
     >
       <span className="flex items-center gap-1.5">
         <Lock

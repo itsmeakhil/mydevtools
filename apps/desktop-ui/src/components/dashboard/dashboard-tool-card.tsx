@@ -10,7 +10,6 @@ import { Badge } from '@/components/ui/badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TOOL_PATH_TO_MESSAGE_KEY } from '@/lib/tool-i18n'
 import { cn } from '@/lib/utils'
-import { glassLift } from '@/lib/motion'
 import { type ToolCardProps, formatRelativeTime } from './types'
 
 /** Wraps a horizontal scroll row with a right-edge fade affordance. */
@@ -47,6 +46,7 @@ export const ToolCard = React.memo(function ToolCard({
   timestamp,
 }: ToolCardProps) {
   const tTools = useTranslations('Dashboard.tools')
+  const tSidebar = useTranslations('ToolSidebar')
   const pathname = item.url?.toString().split('?')[0] ?? ''
   const toolKey = TOOL_PATH_TO_MESSAGE_KEY[pathname]
   const displayTitle = toolKey
@@ -62,101 +62,84 @@ export const ToolCard = React.memo(function ToolCard({
       })()
     : item.description
 
-  const pinned = item.url ? isPinned(item.url.toString()) : false
+  const url = item.url?.toString()
+  const pinned = !!url && isPinned(url)
+  const pinLabel = tSidebar(pinned ? 'unpin' : 'pin', { tool: displayTitle })
 
   return (
-    <motion.div className="rounded-xl h-full" {...glassLift}>
+    <Card variant="glass" className="dashboard-tool-card group/card h-full">
       <Link
         href={item.url || '#'}
-        className="block group h-full rounded-xl focus-visible:outline-none"
+        className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         title={displayTitle}
       >
-        <Card
-          variant="glass"
-          className={cn(
-            'h-full overflow-hidden rounded-xl',
-            'group-focus-visible:ring-2 group-focus-visible:ring-ring/60',
-          )}
-        >
-          <CardContent className="flex items-start gap-3 p-3 sm:p-3">
-            <div className="shrink-0 flex h-9 w-9 items-center justify-center rounded-lg bg-foreground/[0.05] text-primary">
-              {item.icon ? (
-                <item.icon size={18} strokeWidth={1.75} />
-              ) : (
-                <Sparkles size={18} strokeWidth={1.75} />
-              )}
-            </div>
-
-            <div className="min-w-0 flex-1 pr-7">
-              <div className="flex items-center gap-1.5">
-                <h3 className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
-                  {displayTitle}
-                </h3>
-                {item.badge && (
-                  <Badge className="shrink-0 px-1.5 py-0 text-[10px]">{item.badge}</Badge>
-                )}
-              </div>
-              {displayDescription && (
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                  {displayDescription}
-                </p>
-              )}
-              {timestamp && (
-                <p className="mt-0.5 text-[11px] text-muted-foreground/70 tabular-nums">
-                  {formatRelativeTime(timestamp)}
-                </p>
-              )}
-            </div>
-
-            {item.url && (
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={pinned}
-                    aria-label={`${pinned ? 'Unpin' : 'Pin'} ${displayTitle}`}
-                    className={cn(
-                      'absolute top-2 right-2 rounded-md transition-opacity',
-                      'flex items-center justify-center h-7 w-7',
-                      'hover:bg-foreground/[0.05]',
-                      pinned
-                        ? 'opacity-100'
-                        : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100',
-                    )}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      togglePin(item.url!.toString())
-                    }}
-                  >
-                    <motion.span
-                      key={pinned ? 'pinned' : 'unpinned'}
-                      initial={{ scale: 0.8 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="inline-flex"
-                    >
-                      <Pin
-                        className={cn(
-                          'transition-colors',
-                          pinned
-                            ? 'text-primary fill-primary'
-                            : 'text-muted-foreground/70 hover:text-primary',
-                        )}
-                        size={14}
-                      />
-                    </motion.span>
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="top" sideOffset={4} className="text-xs">
-                  {pinned ? 'Unpin' : 'Pin'}
-                </TooltipContent>
-              </Tooltip>
+        <CardContent className={cn('dashboard-tool-content flex items-start gap-3 p-3 sm:p-3', url && 'pe-10 sm:pe-10')}>
+          <div className="dashboard-tool-icon shrink-0 flex h-9 w-9 items-center justify-center rounded-lg bg-foreground/[0.05] text-primary">
+            {item.icon ? (
+              <item.icon size={18} strokeWidth={1.75} />
+            ) : (
+              <Sparkles size={18} strokeWidth={1.75} />
             )}
-          </CardContent>
-        </Card>
+          </div>
+          <div className="dashboard-tool-copy min-w-0 flex-1">
+            <div className="dashboard-tool-name flex min-w-0 items-center gap-1.5">
+              <h3 className="dashboard-tool-title min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
+                {displayTitle}
+              </h3>
+              {item.badge && (
+                <Badge className="shrink-0 px-1.5 py-0 text-[10px]">{item.badge}</Badge>
+              )}
+            </div>
+            {displayDescription && (
+              <p className="dashboard-tool-description mt-0.5 truncate text-xs text-muted-foreground">
+                {displayDescription}
+              </p>
+            )}
+            {timestamp && (
+              <p className="dashboard-tool-time mt-0.5 text-[11px] text-muted-foreground/70 tabular-nums">
+                {formatRelativeTime(timestamp)}
+              </p>
+            )}
+          </div>
+        </CardContent>
       </Link>
-    </motion.div>
+      {url && (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              aria-pressed={pinned}
+              aria-label={pinLabel}
+              className={cn(
+                'absolute end-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-md transition-opacity',
+                'hover:bg-foreground/[0.05]',
+                !pinned && 'md:opacity-0 group-hover/card:opacity-100 group-focus-within/card:opacity-100 focus-visible:opacity-100',
+              )}
+              onClick={() => togglePin(url)}
+            >
+              <motion.span
+                key={pinned ? 'pinned' : 'unpinned'}
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex"
+              >
+                <Pin
+                  className={cn(
+                    'transition-colors',
+                    pinned ? 'text-primary fill-primary' : 'text-muted-foreground/70 hover:text-primary',
+                  )}
+                  size={14}
+                  aria-hidden
+                />
+              </motion.span>
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="top" sideOffset={4} className="text-xs">
+            {pinLabel}
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </Card>
   )
 })

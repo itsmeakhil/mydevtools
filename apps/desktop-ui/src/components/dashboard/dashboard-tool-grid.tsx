@@ -49,7 +49,7 @@ export function DashboardToolGrid({
               0,
             )}
           />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="dashboard-tool-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
             {group.items.map((item: any, itemIndex: number) => (
               <React.Fragment key={`${groupIndex}-${itemIndex}`}>
                 {/* Render search result items (flattened) */}
@@ -101,7 +101,7 @@ export function DashboardToolGrid({
               <p className="text-[13px] font-semibold text-foreground">
                 {t('popularTools')}
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+              <div className="dashboard-tool-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
                 {popularItems.map((item, index) => (
                   <ToolCard
                     key={`popular-${item.originalId}`}

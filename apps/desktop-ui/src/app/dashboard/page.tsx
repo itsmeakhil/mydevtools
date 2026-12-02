@@ -243,19 +243,20 @@ const DashboardPage: React.FC = () => {
       <div className="px-3 pt-4 md:px-8 md:pt-8 pb-24 md:pb-12">
         <div className="max-w-6xl mx-auto space-y-5 md:space-y-6">
           {/* ── Desktop Hero (inside padded container for alignment) ── */}
-          <RevealItem index={0}>
-            <DashboardHero
-              totalTools={totalTools}
-              pinnedCount={pinnedItems.length}
-              recentCount={recentlyUsedItems.length}
-              desktopOnly
-            />
-          </RevealItem>
-          <div className="w-full">
-            <div className="mb-3 flex items-center justify-end gap-3">
+          <div className="dashboard-intro">
+            <RevealItem index={0}>
+              <DashboardHero
+                totalTools={totalTools}
+                pinnedCount={pinnedItems.length}
+                recentCount={recentlyUsedItems.length}
+                desktopOnly
+              />
+            </RevealItem>
+            <div className="dashboard-activity mt-3 flex items-center justify-end gap-3">
               <ActivityLogDrawer />
             </div>
-
+          </div>
+          <div className="w-full">
             <div className="space-y-6 md:space-y-8">
               {/* ── Search ── */}
               <DashboardSearchBar
@@ -267,9 +268,6 @@ const DashboardPage: React.FC = () => {
                 onShowFiltersChange={setShowFilters}
                 totalTools={totalTools}
               />
-
-
-
               {/* ── Curated home (launchpad) ── */}
               {showCurated && (
                 <>

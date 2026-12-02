@@ -51,7 +51,7 @@ export function DashboardWhatsNew({
         </HScrollFade>
       </div>
       {/* Desktop: grid */}
-      <div className="hidden md:grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="dashboard-tool-grid hidden md:grid grid-cols-2 lg:grid-cols-4 gap-3">
         {whatsNewItems.map((item, index) => (
           <ToolCard
             key={`new-${item.originalId}`}

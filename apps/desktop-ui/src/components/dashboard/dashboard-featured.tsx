@@ -31,7 +31,7 @@ export function DashboardFeatured({
   return (
     <section className="space-y-3">
       <DashboardSectionHeader icon={TrendingUp} title={t('popularTools')} />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="dashboard-tool-grid grid grid-cols-2 gap-3 md:grid-cols-3">
         {items.map((item, index) => (
           <ToolCard
             key={`featured-${item.originalId}`}

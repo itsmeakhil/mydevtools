@@ -73,7 +73,7 @@ export function DashboardRecentTools({
         </HScrollFade>
       </div>
       {/* Desktop: grid */}
-      <div className="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+      <div className="dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
         {visible.map((item, index) => (
           <ToolCard
             key={`recent-${item.id}`}

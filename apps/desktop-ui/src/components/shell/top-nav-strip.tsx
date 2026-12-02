@@ -42,7 +42,7 @@ export function NavIcon({
           aria-label={label}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[color,transform] duration-150 active:scale-95',
+            'desktop-toolbar-control liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[color,transform] duration-150 active:scale-95',
             active ? 'text-primary' : 'text-foreground/70 hover:text-foreground',
           )}
         >
@@ -149,7 +149,7 @@ export function TopNavStrip() {
   return (
     <TooltipProvider delayDuration={300}>
       {tabs.length === 0 ? null : (
-      <nav aria-label="Tools" className="liquid flex h-10 min-w-0 items-center rounded-full px-1">
+      <nav aria-label="Tools" className="desktop-tabs liquid flex h-10 min-w-0 items-center rounded-full px-1">
         {/* overflow-hidden wrapper physically clips the horizontal scrollbar
             (which the scroll child pushes below its own box via pb+/-mb). */}
         <div className="relative flex min-w-0 items-center overflow-hidden">
@@ -186,6 +186,7 @@ export function TopNavStrip() {
                       <div
                         role="button"
                         tabIndex={0}
+                        aria-current={isActive ? 'page' : undefined}
                         ref={isActive ? activeTabRef : undefined}
                         draggable
                         onDragStart={(e) => {
@@ -220,7 +221,7 @@ export function TopNavStrip() {
                           if (tab.path !== pathname) router.push(tab.path)
                         }}
                         className={cn(
-                          'group relative flex h-8 min-w-[128px] max-w-[210px] shrink-0 select-none items-center gap-2 rounded-full px-3 text-[13px] leading-none outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring',
+                          'desktop-tab group relative flex h-8 min-w-[128px] max-w-[210px] shrink-0 select-none items-center gap-2 rounded-full px-3 text-[13px] leading-none outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring',
                           isActive
                             ? 'bg-[hsl(var(--segment-active))] font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.5)]'
                             : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground',

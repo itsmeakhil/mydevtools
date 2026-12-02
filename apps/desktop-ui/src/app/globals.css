@@ -1587,6 +1587,175 @@ html[data-linux-desktop] :is(.liquid, .content-surface)::before {
   content: none;
 }
 
+html[data-linux-desktop] :is(.glass-card, .surface) {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  box-shadow: none;
+}
+
+html[data-linux-desktop] :is(.glass, .glass-subtle, .glass-prominent, .glass-overlay) {
+  --muted-foreground: var(--on-glass-muted);
+  background: hsl(var(--popover));
+  border-color: hsl(var(--border));
+  box-shadow: var(--shadow-3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-linux-desktop] .glass-sheen::after,
+html[data-linux-desktop] :is(.glass, .glass-prominent, .glass-overlay)::before {
+  content: none;
+}
+
+html[data-linux-desktop] .scrim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-linux-desktop] .desktop-shell :where(button, [role="button"], a):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+
+html[data-linux-desktop] .dashboard-search:focus-within {
+  border-color: hsl(var(--ring));
+}
+
+html[data-linux-desktop] .dashboard-search input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+html[data-linux-desktop] .dashboard-tool-card:hover {
+  background: hsl(var(--secondary));
+}
+
+html[data-linux-desktop] :is(.dashboard-tool-title, .dashboard-tool-description) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[data-linux-desktop] .dashboard-tool-title {
+  font-weight: 600;
+}
+
+html[data-linux-desktop] .dashboard-tool-description {
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  html[data-linux-desktop] .desktop-shell {
+    gap: 0;
+    padding: 0;
+  }
+
+  html[data-linux-desktop] .desktop-sidebar {
+    border-inline-end: 1px solid hsl(var(--border));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-sidebar [aria-current="page"] {
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-toolbar {
+    height: 48px;
+    margin-block-end: 0;
+    padding-inline: 8px;
+    background: hsl(var(--sidebar-background));
+    border-block-end: 1px solid hsl(var(--border));
+  }
+
+  html[data-linux-desktop] :is(.desktop-toolbar-control, .desktop-tabs) {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-toolbar-control {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+  }
+
+  html[data-linux-desktop] button.desktop-toolbar-control:hover {
+    background: hsl(var(--accent));
+  }
+
+  html[data-linux-desktop] .desktop-tab {
+    border: 1px solid transparent;
+    border-radius: 8px;
+  }
+
+  html[data-linux-desktop] .desktop-tab[aria-current="page"] {
+    background: hsl(var(--card));
+    border-color: hsl(var(--border));
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-shell > div > .content-surface {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-status {
+    margin-block-start: 0;
+    padding-inline: 16px;
+    border-block-start: 1px solid hsl(var(--border));
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  html[data-linux-desktop] .desktop-tool-heading {
+    font-size: 0.9375rem;
+  }
+
+  html[data-linux-desktop] .dashboard-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+
+  html[data-linux-desktop] :is(.dashboard-greeting, .dashboard-activity:empty) {
+    display: none;
+  }
+
+  html[data-linux-desktop] .dashboard-activity {
+    margin-block-start: 0;
+  }
+
+  html[data-linux-desktop] .dashboard-tool-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+
+  html[data-linux-desktop] .dashboard-tool-content {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 8px;
+    padding-inline: 12px;
+  }
+
+  html[data-linux-desktop] .dashboard-tool-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  html[data-linux-desktop] .dashboard-tool-copy {
+    display: contents;
+  }
+
+  html[data-linux-desktop] .dashboard-tool-card:has(button) .dashboard-tool-name {
+    padding-inline-end: 24px;
+  }
+
+  html[data-linux-desktop] :is(.dashboard-tool-description, .dashboard-tool-time) {
+    grid-column: 1 / -1;
+    margin-block-start: 0;
+  }
+}
+
 /* Reduce transparency — OS setting or Settings → Appearance toggle. */
 html[data-reduce-transparency] .liquid,
 html[data-reduce-transparency] .glass,

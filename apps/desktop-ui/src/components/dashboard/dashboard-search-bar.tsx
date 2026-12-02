@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 import { cn } from '@/lib/utils'
 import { groupDisplayTitle } from './types'
+import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 
 interface DashboardSearchBarProps {
   searchQuery: string
@@ -33,6 +34,7 @@ export function DashboardSearchBar({
   totalTools,
 }: DashboardSearchBarProps) {
   const t = useTranslations('Dashboard')
+  const { openPalette } = useShellShortcuts()
   const searchInputRef = useRef<HTMLInputElement>(null)
 
   // Cmd/Ctrl + K focuses search
@@ -57,7 +59,7 @@ export function DashboardSearchBar({
   )
 
   return (
-    <div className="sticky top-[56px] md:top-0 z-30 space-y-2 glass-card rounded-xl px-2 py-1.5 transition-[border-color,box-shadow] duration-150 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/25">
+    <div className="dashboard-search sticky top-[56px] md:top-0 z-30 space-y-2 glass-card rounded-xl px-2 py-1.5 transition-[border-color,box-shadow] duration-150 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/25">
       <div className="relative flex items-center gap-1">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
@@ -92,9 +94,9 @@ export function DashboardSearchBar({
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </Button>
-          <span className="hidden md:inline-flex items-center rounded-md border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
-            Ctrl/⌘ K
-          </span>
+          <kbd className="hidden md:inline-flex items-center rounded-md border border-border px-1.5 py-0.5 font-sans text-[11px] text-muted-foreground">
+            {openPalette}
+          </kbd>
         </div>
       </div>
       {/* Category filter chips — hidden until toggled */}

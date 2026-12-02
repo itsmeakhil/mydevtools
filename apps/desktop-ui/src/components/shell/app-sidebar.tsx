@@ -328,7 +328,7 @@ export function AppSidebar() {
     <aside
       aria-label={t('sidebar')}
       className={cn(
-        'liquid chrome hidden shrink-0 flex-col overflow-hidden rounded-[22px] transition-[width] duration-300 ease-[cubic-bezier(0.32,1.2,0.56,1)] md:flex',
+        'desktop-sidebar liquid chrome hidden shrink-0 flex-col overflow-hidden rounded-[22px] transition-[width] duration-300 ease-[cubic-bezier(0.32,1.2,0.56,1)] md:flex',
         rail ? 'w-[72px]' : 'w-[var(--sidebar-width)]',
       )}
     >

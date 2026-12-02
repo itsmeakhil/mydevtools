@@ -105,7 +105,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div
       data-tauri-drag-region
-      className="relative isolate flex h-screen w-full overflow-hidden md:gap-3 md:p-3"
+      className="desktop-shell relative isolate flex h-screen w-full overflow-hidden md:gap-3 md:p-3"
     >
       <div className="app-backdrop" aria-hidden />
       <TabSyncer />

@@ -111,7 +111,7 @@ export function DashboardHero({
       {!mobileOnly && (
         <div className="hidden md:flex flex-col gap-3">
           <div className="space-y-1">
-            <p className="text-[13px] text-muted-foreground">{dashboardGreeting(t)}</p>
+            <p className="dashboard-greeting text-[13px] text-muted-foreground">{dashboardGreeting(t)}</p>
             <h1 className="text-2xl font-semibold tracking-[-0.01em] leading-tight text-foreground">
               {firstName ? t('welcomeBackNamed', { name: firstName }) : t('welcomeBack')}
             </h1>

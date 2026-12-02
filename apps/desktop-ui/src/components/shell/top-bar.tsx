@@ -41,11 +41,11 @@ export function TopBar() {
     <header
       data-tauri-drag-region
       className={cn(
-        'chrome relative z-30 flex h-10 w-full shrink-0 items-center gap-2 px-2 md:mb-3 md:px-0',
+        'desktop-toolbar chrome relative z-30 flex h-10 w-full shrink-0 items-center gap-2 px-2 md:mb-3 md:px-0',
       )}
     >
       {/* Same spot whether the sidebar is expanded or collapsed. */}
-      <div className="liquid hidden h-10 w-10 shrink-0 items-center justify-center rounded-full md:flex">
+      <div className="desktop-toolbar-control liquid hidden h-10 w-10 shrink-0 items-center justify-center rounded-full md:flex">
         <SidebarToggle />
       </div>
       <TopNavStrip />

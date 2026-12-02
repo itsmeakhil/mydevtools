@@ -20,7 +20,7 @@ interface DashboardPinnedSectionProps {
 const VISIBLE_CAP = 8
 
 const SKELETON_GRID_CLASS =
-  'hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'
+  'dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'
 
 /**
  * Pinned tools section.
@@ -91,7 +91,7 @@ export function DashboardPinnedSection({
       {/* Desktop: grid */}
       <motion.div
         layout
-        className="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
+        className="dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((item, index) => (
