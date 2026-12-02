@@ -26,6 +26,28 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.2',
+    date: '2026-12-02',
+    title: 'Workspaces: one tab per piece of work',
+    summary:
+      'The terminal becomes Workspaces — each tab keeps its project\'s git changes, files, pull request and coding agents in one window. Panes now know where each command began and ended, so finished commands carry their exit code, printed file paths open in your editor, and vault secrets stay masked in everything a pane shows or saves.',
+    changes: [
+      { type: 'added', text: 'A changes panel per workspace: status tree, commits and branches, with stage, unstage, discard, commit and diffs against the committed file.' },
+      { type: 'added', text: 'Pull request state from your local gh, plus pull, push, update from base, merge and the three merge methods — typed into the pane so you see every command before it runs.' },
+      { type: 'added', text: 'A files panel and file editing: open any project file, save it, and have the tree follow the file you are on. A changed file on disk refuses the write instead of overwriting someone else\'s edit.' },
+      { type: 'added', text: 'Every workspace is a sidebar row with its branch, age, status and PR number. Search finds open and recently closed workspaces and lines inside the current one, and closed workspaces reopen where you left them.' },
+      { type: 'added', text: 'Scheduled tabs that start a command at a time of day on the weekdays you pick, and usage meters for agents that record their own limit windows.' },
+      { type: 'added', text: 'Command blocks: hover a finished command for its exit code and duration, copy its output, or run it again. Failed commands get a mark on the scrollbar and a shortcut to jump between them.' },
+      { type: 'added', text: 'Clickable file references and local server chips in pane output — open a file at its line in VS Code, Cursor or Zed, and open a server a pane started in your browser or as an API Client request.' },
+      { type: 'added', text: 'Open a pane with secrets from your vault. Values are masked in the live screen, the scrollback, the replay after reattach and the saved session.' },
+      { type: 'improved', text: 'The code editor and all fonts now ship inside the app, so editors open with no network and the desktop app trusts no remote script host.' },
+      { type: 'improved', text: 'Closing a workspace asks only when something would be lost: a running command, an agent waiting on you, helper panes or unsaved edits.' },
+      { type: 'fixed', text: 'The language picker now works in packaged builds — your choice is read back on launch instead of being stored and ignored.' },
+      { type: 'fixed', text: 'Database explorer: MongoDB queries with Extended JSON values ($oid, $date) no longer fail, and the query builder keeps its field list when a filter returns no documents.' },
+      { type: 'removed', text: 'The terminal triage board, replaced by the workspace sidebar. Its shortcut is free again, so it reaches whatever runs in the pane.' },
+    ],
+  },
+  {
     version: '0.2.1',
     date: '2026-11-20',
     title: 'Deeper API testing and terminals for coding agents',
