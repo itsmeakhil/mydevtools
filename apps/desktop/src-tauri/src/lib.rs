@@ -291,6 +291,7 @@ pub fn run() {
             terminal::git::terminal_git_commit,
             terminal::gh::terminal_gh_pr,
             terminal::search::terminal_search,
+            terminal::usage::terminal_agent_usage,
             terminal::pty::terminal_screen_tail,
             terminal::pty::terminal_ports,
             terminal::files::terminal_resolve_paths,

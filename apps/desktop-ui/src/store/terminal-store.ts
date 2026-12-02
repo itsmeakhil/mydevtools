@@ -7,6 +7,7 @@ import {
   type CommandEnd, type LocalPort, type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { resumeCommand } from "@/lib/terminal/agents"
+import { isDue, type Schedule } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
@@ -92,6 +93,8 @@ export interface TerminalPersisted {
   trusted?: Record<string, string>
   /** Closed tabs, newest first (History). Older saves lack it. */
   closed?: ClosedTab[]
+  /** Timed tabs (Schedules). Older saves lack it. */
+  schedules?: Schedule[]
 }
 
 export interface Attention {
@@ -202,6 +205,15 @@ interface TerminalState extends TerminalPersisted {
   /** Open a closed tab again and drop it from History. */
   reopenClosed: (entry: ClosedTab) => void
   clearClosed: () => void
+  schedules: Schedule[]
+  addSchedule: (s: Omit<Schedule, "id">) => void
+  updateSchedule: (id: string, patch: Partial<Omit<Schedule, "id">>) => void
+  removeSchedule: (id: string) => void
+  /**
+   * Open a tab for every schedule that is due now, and mark them run. Called on a timer by the
+   * Workspaces tool — there is no daemon, so a schedule fires only while that tool is open.
+   */
+  runDueSchedules: () => void
   /** Unsaved edits in a file tab, so the tab strip can mark it and closing can warn. */
   setTabDirty: (tabId: string, dirty: boolean) => void
   renameTab: (projectId: string, tabId: string, name: string) => void
@@ -289,9 +301,9 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       let ok = false
       do {
         rerun = false
-        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed } = get()
+        const { projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed, schedules } = get()
         try {
-          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed })
+          await saveTerminalState({ projects, activeProjectId, fontSize, optionAsMeta, prefs, trusted, closed, schedules })
           ok = true
         } catch (e) {
           ok = false
@@ -409,6 +421,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           trusted: { ...(d.trusted ?? {}), ...s.trusted },
           // Anything closed while loading is newer than what was saved.
           closed: [...s.closed, ...(d.closed ?? [])].slice(0, CLOSED_CAP),
+          schedules: s.dirty || d.schedules === undefined ? s.schedules : d.schedules,
           loaded: true,
         }
       })
@@ -655,6 +668,26 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     },
 
     clearClosed: () => mutate(() => ({ closed: [] })),
+
+    schedules: [],
+    addSchedule: (s) => mutate((st) => ({ schedules: [...st.schedules, { ...s, id: uid() }] })),
+    updateSchedule: (id, patch) =>
+      mutate((st) => ({ schedules: st.schedules.map((s) => (s.id === id ? { ...s, ...patch } : s)) })),
+    removeSchedule: (id) => mutate((st) => ({ schedules: st.schedules.filter((s) => s.id !== id) })),
+
+    runDueSchedules: () => {
+      const now = Date.now()
+      const due = get().schedules.filter((s) => isDue(s, now))
+      if (!due.length) return
+      // Marked before anything opens: a schedule whose tab fails to open has still had its turn,
+      // and the next tick a second later must not fire it again.
+      const ids = new Set(due.map((s) => s.id))
+      mutate((st) => ({ schedules: st.schedules.map((s) => (ids.has(s.id) ? { ...s, lastRun: now } : s)) }))
+      due.forEach((s) => {
+        if (!get().projects.some((p) => p.id === s.projectId)) return // its project was removed
+        get().newTab(s.projectId, s.name || undefined, { run: s.command })
+      })
+    },
 
     selectTab: (projectId, tabId) =>
       mutate(({ projects }) => ({

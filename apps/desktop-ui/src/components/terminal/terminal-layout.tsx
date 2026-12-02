@@ -39,6 +39,7 @@ import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
 import { SearchDialog } from "./search-dialog"
+import { SchedulesDialog } from "./schedules-dialog"
 import { ChangesPanel } from "./changes-panel"
 import { FileTab } from "./file-tab"
 import { SplitView } from "./split-view"
@@ -52,6 +53,8 @@ const showTab = (projectId: string, tab: TerminalTab) =>
 const GIT_POLL_MS = 5000
 /** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
 const PR_POLL_MS = 60_000
+/** Close enough to the minute a schedule names, without a timer that wakes every second. */
+const SCHEDULE_TICK_MS = 30_000
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
 /** Panes of the tab on screen (active project's active tab), read fresh from the store. */
@@ -547,6 +550,7 @@ export function TerminalLayout() {
   const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
+  const [schedulesOpen, setSchedulesOpen] = React.useState(false)
 
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
@@ -557,6 +561,16 @@ export function TerminalLayout() {
 
   // Load once on mount (idempotent; a later app-wide listener may have done it already).
   React.useEffect(() => void S().load(), [])
+
+  // Schedules fire while this tool is open — there is no daemon in an offline app. Mounted is
+  // enough: looking at another tool shouldn't hold back a tab you asked for at 09:00. A tick only
+  // reads the store, and a missed one is caught by the next within the grace window.
+  React.useEffect(() => {
+    const tick = () => S().runDueSchedules()
+    tick()
+    const h = setInterval(tick, SCHEDULE_TICK_MS)
+    return () => clearInterval(h)
+  }, [])
 
   // Keep visited tabs mounted (hidden) so switching back doesn't reattach; unvisited tabs never spawn.
   const [mounted, setMounted] = React.useState<Set<string>>(() => new Set())
@@ -789,7 +803,13 @@ export function TerminalLayout() {
       title={t("title")}
       primaryAction={{ icon: IconFolderPlus, label: t("addProject"), onClick: addProject }}
       sidebar={
-        <TerminalSidebar git={git} onAddProject={addProject} onRemoveProject={removeProject} onSearch={() => setSearchOpen(true)} />
+        <TerminalSidebar
+          git={git}
+          onAddProject={addProject}
+          onRemoveProject={removeProject}
+          onSearch={() => setSearchOpen(true)}
+          onSchedules={project ? () => setSchedulesOpen(true) : undefined}
+        />
       }
     >
       <div className="flex h-full min-h-0 min-w-0 flex-col">
@@ -893,6 +913,7 @@ export function TerminalLayout() {
           onOpenChange={setSearchOpen}
         />
       )}
+      {schedulesOpen && project && <SchedulesDialog project={project} open onOpenChange={setSchedulesOpen} />}
     </ToolSidebarLayout>
     </CloseGuardContext.Provider>
   )
