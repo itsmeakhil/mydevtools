@@ -25,7 +25,8 @@ const ProjectManagerDialog = lazy(() =>
 import { useTaskContext } from "@/app/app/to-do/context/TaskContext";
 import { useWorkspaceMembers, memberLabel } from "@/app/app/to-do/hooks/useWorkspaceMembers";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { ListTodo, Circle, LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, UserRound, Palette } from "lucide-react";
+import { ListTodo, LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, UserRound, Palette } from "lucide-react";
+import { IconCheck, IconProgress, IconSquareDashed } from "@tabler/icons-react";
 import {
   ToolSidebarFilterList,
   ToolSidebarLayout,
@@ -34,6 +35,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStatuses } from "./hooks/useStatuses";
+import type { BuiltInStatus } from "./utils/statusSettings";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/components/hooks/use-mobile";
 import { useTranslations } from "next-intl";
@@ -46,6 +48,12 @@ import {
   SelectValue,
   SelectSeparator,
 } from "@/components/ui/select";
+
+const summaryIcons: Record<BuiltInStatus, typeof IconCheck> = {
+  "not-started": IconSquareDashed,
+  ongoing: IconProgress,
+  completed: IconCheck,
+};
 
 export const TaskContainer = () => {
   const tPage = useTranslations("Tasks.page");
@@ -379,39 +387,30 @@ export const TaskContainer = () => {
         {!isMobile && (
           <div className="glass-card rounded-xl text-card-foreground">
             <CardHeader className="p-3 md:pb-3">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-                {/* Tool name + icon live in the ToolSidebarLayout panel header. */}
-                <p className="text-[13px] tabular-nums text-muted-foreground hidden sm:block">
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2 border-b border-border px-1 pb-3">
+                <p className="text-[13px] font-medium tabular-nums text-foreground">
                   {tPage("statsLineDesktop", { total: allTaskStats.total, percent: completionRate })}
                 </p>
 
-                {/* Enhanced Stats with Progress Bars - Hidden on mobile to save space */}
-                <div className="hidden lg:flex items-center gap-2">
-                  <div className="flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-lg bg-muted/50 border border-border">
-                    <div className="flex items-center gap-1 text-xs font-medium">
-                      <Circle className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span className="text-foreground tabular-nums">{allTaskStats.total}</span>
-                    </div>
-                    <span className="text-[11px] text-muted-foreground">{tFilters("total")}</span>
-                  </div>
-
-                  {statuses.filter((config) => config.builtIn).map((config) => (
-                    <div
-                      key={config.id}
-                      className={cn(
-                        "flex flex-col items-center gap-0.5 px-2.5 py-1.5 rounded-lg border",
-                        config.bgColor,
-                        config.borderColor
-                      )}
-                    >
-                      <div className="flex items-center gap-1 text-xs font-medium">
-                        <config.icon className={cn("h-3.5 w-3.5", config.color)} />
-                        <span className={cn(config.color, "tabular-nums")}>{statusCounts[config.id]}</span>
+                <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                  {statuses.filter((config) => config.builtIn).map((config) => {
+                    const Icon = summaryIcons[config.id as BuiltInStatus];
+                    const count = statusCounts[config.id] ?? 0;
+                    return (
+                      <div key={config.id} className="flex items-center gap-1.5">
+                        <dt className="flex items-center gap-1.5 text-muted-foreground">
+                          <Icon
+                            aria-hidden
+                            className={cn("h-3.5 w-3.5 shrink-0", count > 0 && config.color)}
+                            stroke={1.8}
+                          />
+                          {config.label}
+                        </dt>
+                        <dd className="font-medium tabular-nums text-foreground">{count}</dd>
                       </div>
-                      <span className="text-[11px] text-muted-foreground">{config.label}</span>
-                    </div>
-                  ))}
-                </div>
+                    );
+                  })}
+                </dl>
               </div>
 
               {/* Enhanced Toolbar */}
