@@ -11,7 +11,7 @@ export default {
   theme: {
   	extend: {
   		fontFamily: {
-  			sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'var(--font-geist-sans)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-system)'],
   			mono: ['ui-monospace', '"SF Mono"', 'SFMono-Regular', 'var(--font-geist-mono)', 'Menlo', 'monospace'],
   		},
   		colors: {

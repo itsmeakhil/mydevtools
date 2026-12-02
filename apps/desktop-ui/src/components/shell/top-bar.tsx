@@ -7,6 +7,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { TopNavStrip, NavIcon } from '@/components/shell/top-nav-strip'
 import { SidebarToggle } from '@/components/shell/app-sidebar'
 import { useNativeWindowTheme, useSidebarState } from '@/components/shell/use-mac-chrome'
+import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { cn } from '@/lib/utils'
 
 /**
@@ -17,6 +18,7 @@ import { cn } from '@/lib/utils'
  */
 export function TopBar() {
   const t = useTranslations('Shell')
+  const { openPalette: paletteShortcut } = useShellShortcuts()
   const toggle = useSidebarState((s) => s.toggle)
   const hydrate = useSidebarState((s) => s.hydrate)
 
@@ -50,7 +52,7 @@ export function TopBar() {
       <div data-tauri-drag-region className="h-full min-w-6 flex-1" />
       <TooltipProvider delayDuration={300}>
         <NavIcon
-          label={`${t('openTool')} (⌘K)`}
+          label={`${t('openTool')} (${paletteShortcut})`}
           icon={Grid2x2Plus}
           onClick={() => document.dispatchEvent(new CustomEvent('open-command-palette'))}
         />

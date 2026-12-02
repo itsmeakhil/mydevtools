@@ -22,11 +22,12 @@ import {
   getToolEntries, paletteFilter, type PaletteEntry,
 } from './palette-entries'
 import { useRegisteredPaletteActions, type PaletteAction } from '@/lib/palette-actions'
+import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { TerminalPaletteGroup } from './terminal/terminal-palette'
 
 export function GlobalCommandPalette() {
   const [open, setOpen] = React.useState(false)
-  const [modLabel, setModLabel] = React.useState('⌘')
+  const { openPalette: shortcut } = useShellShortcuts()
   const [recentEntries, setRecentEntries] = React.useState<PaletteEntry[]>([])
   const [query, setQuery] = React.useState('')
   // Every close clears the search, so the next open starts from the default view.
@@ -88,18 +89,13 @@ export function GlobalCommandPalette() {
   }, [entries])
 
   React.useEffect(() => {
-    setModLabel(
-      typeof navigator !== 'undefined' &&
-        /Mac|iPhone|iPad|iPod/.test(navigator.userAgent)
-        ? '⌘'
-        : 'Ctrl'
-    )
-  }, [])
-
-  React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key !== 'k' && e.key !== 'K') return
       if (!(e.metaKey || e.ctrlKey)) return
+      if (document.querySelector('[data-onboarding]')) {
+        e.preventDefault()
+        return
+      }
 
       if (open) {
         e.preventDefault()
@@ -122,12 +118,16 @@ export function GlobalCommandPalette() {
       e.preventDefault()
       setOpen(true)
     }
-    const openPalette = () => setOpen(true)
+    const openPalette = () => {
+      if (!document.querySelector('[data-onboarding]')) setOpen(true)
+    }
     document.addEventListener('keydown', down)
     document.addEventListener('open-command-palette', openPalette)
+    document.addEventListener('onboarding-opened', closePalette)
     return () => {
       document.removeEventListener('keydown', down)
       document.removeEventListener('open-command-palette', openPalette)
+      document.removeEventListener('onboarding-opened', closePalette)
     }
   }, [open, closePalette])
 
@@ -364,7 +364,7 @@ export function GlobalCommandPalette() {
             </span>
             <span className="ml-auto inline-flex items-center gap-1.5">
               <kbd className="pointer-events-none rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground">
-                {modLabel}K
+                {shortcut}
               </kbd>
               toggle
             </span>

@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ModeToggle } from '@/components/modeToggle'
 import { useAppUser } from '@/hooks/use-app-user'
+import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { usePinnedToolsForActiveWorkspace, usePinnedToolsStore, usePinWorkspaceId } from '@/store/pinned-tools-store'
 import { normalizePinnedToolPath } from '@/lib/pinned-tools-path'
 import { useActiveWorkspace } from '@/store/workspace-store'
@@ -51,6 +52,7 @@ const isActivePath = (pathname: string, url: string) =>
 /** Sidebar toggle — always at the toolbar's leading edge, expanded or collapsed. */
 export function SidebarToggle() {
   const t = useTranslations('Shell')
+  const { toggleSidebar: shortcut } = useShellShortcuts()
   const toggle = useSidebarState((s) => s.toggle)
   const collapsed = useSidebarState((s) => s.collapsed)
   const Icon = collapsed ? IconLayoutSidebarLeftExpand : IconLayoutSidebarLeftCollapse
@@ -59,7 +61,7 @@ export function SidebarToggle() {
       type="button"
       onClick={toggle}
       aria-label={t('toggleSidebar')}
-      title={`${t('toggleSidebar')} (⌃⌘S)`}
+      title={shortcut ? `${t('toggleSidebar')} (${shortcut})` : t('toggleSidebar')}
       className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-foreground/[0.07] hover:text-foreground md:flex"
     >
       <Icon className="h-[18px] w-[18px]" stroke={1.6} aria-hidden />
@@ -269,6 +271,7 @@ function AccountMenu() {
  * pane frosts the real desktop; elsewhere it frosts the accent backdrop.
  */
 export function AppSidebar() {
+  const { openPalette: paletteShortcut } = useShellShortcuts()
   const t = useTranslations('Shell')
   const tNav = useTranslations('Navigation')
   const tDash = useTranslations('Dashboard')
@@ -368,7 +371,7 @@ export function AppSidebar() {
             type="button"
             onClick={() => document.dispatchEvent(new CustomEvent('open-command-palette'))}
             aria-label={rail ? t('searchTools') : undefined}
-            title={rail ? `${t('searchTools')} (⌘K)` : undefined}
+            title={rail ? `${t('searchTools')} (${paletteShortcut})` : undefined}
             className={cn(
               'flex h-8 w-full items-center gap-2 rounded-full bg-foreground/[0.06] text-[13px] text-muted-foreground shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] transition-colors duration-150 hover:bg-foreground/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               rail ? 'justify-center px-0' : 'px-3',
@@ -378,7 +381,7 @@ export function AppSidebar() {
             {rail ? null : (
               <>
                 <span className="flex-1 text-left">{t('searchTools')}</span>
-                <kbd className="font-sans text-[11px] text-muted-foreground/80">⌘K</kbd>
+                <kbd className="font-sans text-[11px] text-muted-foreground/80">{paletteShortcut}</kbd>
               </>
             )}
           </button>

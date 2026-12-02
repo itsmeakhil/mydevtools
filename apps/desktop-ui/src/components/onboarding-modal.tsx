@@ -30,6 +30,7 @@ import {
 import { sidebarData } from "@/components/sidebar/data/sidebar-data"
 import type { NavLink, NavCollapsible } from "@/components/sidebar/types"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { useShellShortcuts } from "@/hooks/use-shell-shortcuts"
 
 // ── Tool category icons by title ──────────────────────────────────────────────
 
@@ -64,7 +65,7 @@ const TOUR_SLIDES = [
     bg: "",
     title: "Command palette",
     description:
-      "Press ⌘K (or Ctrl+K) to instantly search and launch any tool, jump to settings, or switch tabs — without touching the mouse.",
+      "After setup, use the command palette to search for tools, jump to settings, or switch tabs.",
   },
   {
     icon: IconPin,
@@ -93,7 +94,7 @@ function StepDot({ active, done }: { active: boolean; done: boolean }) {
 
 const WELCOME_HIGHLIGHTS = [
   { icon: IconBraces, label: "API client & databases" },
-  { icon: IconCommand, label: "⌘K to launch" },
+  { icon: IconCommand, label: "Command palette" },
   { icon: IconShield, label: "Encrypted vault" },
   { icon: IconLayout, label: "Offline, on your device" },
 ]
@@ -621,10 +622,16 @@ interface OnboardingModalProps {
 }
 
 export function OnboardingModal({ onComplete }: OnboardingModalProps) {
+  const { openPalette: paletteShortcut } = useShellShortcuts()
   const [step, setStep] = useState(0)
   const [tourSlide, setTourSlide] = useState(0)
   const [completing, setCompleting] = useState(false)
   const [celebrating, setCelebrating] = useState(false)
+
+  // Close a palette opened while the first-run preference check was in flight.
+  React.useLayoutEffect(() => {
+    document.dispatchEvent(new Event("onboarding-opened"))
+  }, [])
 
   const setPinnedTools = usePinnedToolsStore((s) => s.setPinnedTools)
   const activeWorkspaceId = useWorkspaceStore((s) => s.activeWorkspaceId)
@@ -738,7 +745,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
     : "Continue"
 
   return (
-    <div className="scrim fixed inset-0 z-[9999] flex items-center justify-center p-4">
+    <div data-onboarding className="scrim fixed inset-0 z-[9999] flex items-center justify-center p-4">
       <motion.div
         initial={{ scale: 0.97, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -888,7 +895,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
                 <p className="text-sm text-muted-foreground">
                   {selectedUrls.size} tools pinned. Press{" "}
                   <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans text-xs font-medium">
-                    ⌘K
+                    {paletteShortcut}
                   </kbd>{" "}
                   anytime to launch.
                 </p>

@@ -41,6 +41,7 @@ export function DashboardSearchBar({
       // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
       if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        if (document.querySelector('[data-onboarding]')) return
         event.preventDefault()
         searchInputRef.current?.focus()
       }

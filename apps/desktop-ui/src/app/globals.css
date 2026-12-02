@@ -190,6 +190,10 @@
       var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
   }
 
+  html[data-linux-desktop] {
+    --font-system: system-ui, sans-serif;
+  }
+
   ::selection {
     background: hsl(var(--primary) / 0.24);
   }
@@ -1561,6 +1565,26 @@ html[data-vibrancy] .app-backdrop {
 .glass-overlay[data-state="closed"] {
   animation-duration: 120ms;
   animation-timing-function: ease-out;
+}
+
+/* Linux uses the window manager's decorations and opaque app surfaces. */
+html[data-linux-desktop] .app-backdrop {
+  background: hsl(var(--muted));
+}
+html[data-linux-desktop] :is(.liquid, .content-surface, .glass-bar) {
+  background: hsl(var(--background));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-linux-desktop] :is(.liquid, .content-surface) {
+  box-shadow: 0 0 0 1px hsl(var(--border));
+}
+html[data-linux-desktop] .liquid {
+  background: hsl(var(--sidebar-background));
+  --muted-foreground: var(--sidebar-foreground);
+}
+html[data-linux-desktop] :is(.liquid, .content-surface)::before {
+  content: none;
 }
 
 /* Reduce transparency — OS setting or Settings → Appearance toggle. */
