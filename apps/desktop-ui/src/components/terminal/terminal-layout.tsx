@@ -265,10 +265,12 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
  * Opens the workspace folder in the app the chevron last picked (Finder by default). A folder
  * only reaches an editor when it was asked for by name, so the click passes `editorDir`.
  */
-/** The app's own icon (Finder's for "Show in Finder"), falling back to a folder glyph while it
- *  loads and on any host that can't hand one over. */
+/** The app's own icon (Finder's for "Show in Finder", the IDE's for an editor), falling back to a
+ *  glyph while it loads and on any host that can't hand one over. GitHub is a page rather than an
+ *  installed app, so it always wears the GitHub mark. */
 function AppIcon({ app }: { app: Editor }) {
-  const src = useAppIcon(app)
+  const src = useAppIcon(app === "github" ? null : app)
+  if (app === "github") return <IconBrandGithub className="h-4 w-4 shrink-0" aria-hidden />
   return src
     ? <img src={src} alt="" aria-hidden className="h-4 w-4 shrink-0" />
     : <IconFolderOpen className="h-4 w-4 shrink-0" aria-hidden />

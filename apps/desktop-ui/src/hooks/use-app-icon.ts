@@ -20,15 +20,17 @@ const load = (id: string) => {
   return p
 }
 
-/** The app's icon as a data URL, or null while it loads and when there is none. */
-export function useAppIcon(id: string): string | null {
+/** The app's icon as a data URL, or null while it loads and when there is none. `null` for `id`
+ *  is for a target with no app to ask about, such as a web page: it skips the request. */
+export function useAppIcon(id: string | null): string | null {
   const [src, setSrc] = React.useState<string | null>(null)
   React.useEffect(() => {
+    if (!id) return
     let live = true
     void load(id).then((v) => live && setSrc(v))
     return () => {
       live = false
     }
   }, [id])
-  return src
+  return id ? src : null
 }

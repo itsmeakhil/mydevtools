@@ -44,10 +44,13 @@ fn encode_path(p: &str) -> String {
         .collect()
 }
 
-/// The editor's "open this file at this line" URL; None for "system" or an unknown editor.
+/// The editor's "open this file at this line" URL; None for "system", "github" (a page, not a
+/// file) or an unknown editor. Antigravity is a VS Code fork, but its scheme carries the IDE
+/// suffix its bundle registers.
 pub fn editor_url(editor: &str, abs: &str, line: Option<u32>, col: Option<u32>) -> Option<String> {
     let scheme = match editor {
         "vscode" | "cursor" | "zed" => editor,
+        "antigravity" => "antigravity-ide",
         _ => return None,
     };
     let mut url = format!("{scheme}://file{}", encode_path(abs));
@@ -89,6 +92,14 @@ pub fn terminal_open_path(
     let cwd = state.get(&id)?.cwd();
     let r = resolve(&cwd, &path).ok_or_else(|| format!("{path}: not found"))?;
     let opener = app.opener();
+    // "github" is the repo's own web page, not an app that takes a path, so it answers before the
+    // editor URLs. A file points at the repo it sits in, same as the folder does.
+    if editor == "github" {
+        let abs = Path::new(&r.abs);
+        let dir = if r.is_dir { abs } else { abs.parent().unwrap_or(abs) };
+        let url = super::git::remote_url(dir).ok_or_else(|| format!("{}: no remote to open", dir.display()))?;
+        return opener.open_url(url, None::<&str>).map_err(|e| e.to_string());
+    }
     if !r.is_dir || editor_dir == Some(true) {
         if let Some(url) = editor_url(&editor, &r.abs, line, col) {
             if opener.open_url(url, None::<&str>).is_ok() {
@@ -225,17 +236,20 @@ pub fn terminal_create_entry(path: String, name: String, is_dir: bool) -> Result
     create_entry(Path::new(&path), &name, is_dir)
 }
 
-/// Bundle behind an "open in" target. The web layer sends the target's id, never a path, so
-/// nothing it can say points this at an arbitrary file.
+/// Bundles behind an "open in" target, in the order to try them: an app can ship under more than
+/// one name. The web layer sends the target's id, never a path, so nothing it can say points this
+/// at an arbitrary file. "github" is absent on purpose — it is a web page, and the UI draws the
+/// GitHub mark itself.
 #[cfg(target_os = "macos")]
-fn app_bundle(id: &str) -> Option<&'static str> {
-    Some(match id {
-        "system" => "/System/Library/CoreServices/Finder.app",
-        "vscode" => "/Applications/Visual Studio Code.app",
-        "cursor" => "/Applications/Cursor.app",
-        "zed" => "/Applications/Zed.app",
-        _ => return None,
-    })
+fn app_bundles(id: &str) -> &'static [&'static str] {
+    match id {
+        "system" => &["/System/Library/CoreServices/Finder.app"],
+        "vscode" => &["/Applications/Visual Studio Code.app"],
+        "cursor" => &["/Applications/Cursor.app"],
+        "zed" => &["/Applications/Zed.app"],
+        "antigravity" => &["/Applications/Antigravity IDE.app", "/Applications/Antigravity.app"],
+        _ => &[],
+    }
 }
 
 /// The bundle's `.icns`: the one named after the bundle when it is there (`Finder.app` →
@@ -273,11 +287,15 @@ pub fn terminal_app_icon(id: String) -> Result<String, String> {
     #[cfg(target_os = "macos")]
     {
         use base64::Engine;
-        let bundle = app_bundle(&id).ok_or_else(|| format!("{id}: not an app target"))?;
-        let bundle = Path::new(bundle);
-        if !bundle.is_dir() {
-            return Err(format!("{}: not installed", bundle.display()));
+        let candidates = app_bundles(&id);
+        if candidates.is_empty() {
+            return Err(format!("{id}: not an app target"));
         }
+        let bundle = candidates
+            .iter()
+            .map(Path::new)
+            .find(|p| p.is_dir())
+            .ok_or_else(|| format!("{id}: not installed"))?;
         let icns = icns_path(bundle).ok_or_else(|| format!("{}: no icon", bundle.display()))?;
         // sips writes a file, so the PNG goes to a private temp path and is read straight back.
         let out = std::env::temp_dir().join(format!("mydt-app-icon-{}.png", uuid::Uuid::new_v4()));
@@ -411,20 +429,30 @@ mod tests {
         assert_eq!(editor_url("emacs", "/x", Some(1), None), None);
     }
 
+    #[test]
+    fn antigravity_url_uses_its_own_scheme() {
+        assert_eq!(editor_url("antigravity", "/x/y.ts", Some(4), Some(2)).as_deref(), Some("antigravity-ide://file/x/y.ts:4:2"));
+        // The repo page has no file URL to build.
+        assert_eq!(editor_url("github", "/x/y.ts", None, None), None);
+    }
+
     /// Only known ids map to a bundle: the web layer can't name a path to convert.
     #[cfg(target_os = "macos")]
     #[test]
-    fn app_bundle_only_knows_the_open_in_targets() {
-        assert_eq!(app_bundle("system"), Some("/System/Library/CoreServices/Finder.app"));
-        assert_eq!(app_bundle("emacs"), None);
-        assert_eq!(app_bundle("/Applications/Evil.app"), None);
+    fn app_bundles_only_knows_the_open_in_targets() {
+        assert_eq!(app_bundles("system"), ["/System/Library/CoreServices/Finder.app"]);
+        assert_eq!(app_bundles("antigravity").len(), 2);
+        // A web page and an unknown name have no bundle; neither has a path.
+        assert!(app_bundles("github").is_empty());
+        assert!(app_bundles("emacs").is_empty());
+        assert!(app_bundles("/Applications/Evil.app").is_empty());
     }
 
     /// Finder ships with every macOS, so its icon is a fixture we can rely on.
     #[cfg(target_os = "macos")]
     #[test]
     fn icns_path_finds_the_bundles_icon() {
-        let finder = Path::new(app_bundle("system").unwrap());
+        let finder = Path::new(app_bundles("system")[0]);
         let icns = icns_path(finder).expect("Finder has an icon");
         assert!(icns.ends_with("Contents/Resources/Finder.icns"), "{}", icns.display());
     }
