@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
-  IconChevronDown, IconFile, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconGitMerge,
+  IconChevronDown, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
   IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
   IconTerminal2, IconX,
 } from "@tabler/icons-react"
@@ -477,7 +477,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
         aria-label={t("changesPanel")}
         title={`${t("changesPanel")} (⌘⇧G)`}
       >
-        <IconGitCompare className="h-4 w-4" />
+        <IconFolderCode className="h-4 w-4" />
       </Button>
     </div>
   )
@@ -733,7 +733,7 @@ export function TerminalLayout() {
         { id: "terminal-add-project", title: t("addProject"), Icon: IconFolderPlus, run: () => void addProject() },
         { id: "terminal-settings", title: t("settings"), Icon: IconSettings, run: () => setSettingsOpen(true) },
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
-        { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconGitCompare,
+        { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconFolderCode,
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
       ],
     }
