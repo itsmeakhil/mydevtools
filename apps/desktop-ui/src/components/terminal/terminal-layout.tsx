@@ -5,19 +5,21 @@ import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
-  IconChevronDown, IconFile, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitCompare, IconGitMerge,
+  IconChevronDown, IconCode, IconDots, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
   IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
   IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { openExternal } from "@/lib/desktop/external-links"
 import { Input } from "@/components/ui/input"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { useIsMobile } from "@/components/hooks/use-mobile"
+import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
@@ -264,9 +266,25 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
  * Opens the workspace folder in the app the chevron last picked (Finder by default). A folder
  * only reaches an editor when it was asked for by name, so the click passes `editorDir`.
  */
+/**
+ * The target's own icon: GitHub's mark for the repo page, the installed app's real icon for
+ * everything else. An editor that isn't installed has no icon to read, and no icon set carries the
+ * editors' marks, so it shows a code glyph rather than a wrong-looking drawing of a logo. Finder
+ * falls back to its own icon, which is also the stand-in for the button before any icon arrives.
+ */
+function AppIcon({ app, src, finder }: { app: Editor; src: string | undefined; finder: string | undefined }) {
+  if (app === "github") return <IconBrandGithub className="h-4 w-4 shrink-0" aria-hidden />
+  const icon = src ?? (app === "system" ? finder : undefined)
+  if (icon) return <img src={icon} alt="" aria-hidden className="h-4 w-4 shrink-0" />
+  return app === "system"
+    ? <IconFolderOpen className="h-4 w-4 shrink-0" aria-hidden />
+    : <IconCode className="h-4 w-4 shrink-0" aria-hidden />
+}
+
 function OpenInButton({ folder, paneId }: { folder: string; paneId: string | undefined }) {
   const t = useTranslations("Workspaces")
   const openIn = useTerminalStore((s) => s.prefs.openIn)
+  const icons = useAppIcons(EDITORS)
   // "system" means the file manager for a folder, so it keeps the Finder wording.
   const label = (app: Editor) => editorLabel(app, t("openInFinder"))
   const title = openIn === "system" ? t("openInFinder") : t("openIn", { app: label(openIn) })
@@ -285,7 +303,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
         aria-label={title}
         title={title}
       >
-        <IconFolderOpen className="h-4 w-4" />
+        <AppIcon app={openIn} src={icons[openIn]} finder={icons.system} />
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -302,12 +320,72 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
                 open(app)
               }}
             >
+              <AppIcon app={app} src={icons[app]} finder={icons.system} />
               {label(app)}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
+  )
+}
+
+/**
+ * Pane actions for the tab in view: splitting, maximizing, closing. A menu rather than the pair of
+ * toolbar buttons this replaces — the buttons sat on the bar whether or not a pane was focused, and
+ * said nothing about the shortcuts. Acts on the focused pane, so it is dimmed until a pane of this
+ * tab has focus.
+ */
+function PaneMenu({ tab }: { tab: TerminalTab | undefined }) {
+  const t = useTranslations("Workspaces")
+  const focusedId = useTerminalStore((s) => s.focusedTerminalId)
+  const zoomed = useTerminalStore((s) => s.zoomedId)
+  const leaves = tab ? tabLeafIds(tab) : []
+  const target = focusedId && leaves.includes(focusedId) ? focusedId : null
+  const split = leaves.length > 1
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 shrink-0"
+          disabled={!target}
+          aria-label={t("palettePanes")}
+          title={t("palettePanes")}
+        >
+          <IconDots className="h-4 w-4" aria-hidden />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-52">
+        <DropdownMenuItem onSelect={() => target && S().split(target, "row")}>
+          <IconLayoutColumns className="h-4 w-4" aria-hidden />
+          {t("splitRight")}
+          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => target && S().split(target, "col")}>
+          <IconLayoutRows className="h-4 w-4" aria-hidden />
+          {t("splitDown")}
+          <DropdownMenuShortcut>⌘⇧D</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        {/* Maximizing and closing a pane only mean something once the tab holds more than one. */}
+        {split && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => target && S().toggleZoom(target)}>
+              <IconArrowsMaximize className="h-4 w-4" aria-hidden />
+              {zoomed === target ? t("restorePane") : t("maximizePane")}
+              <DropdownMenuShortcut>⌘⇧↵</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => target && S().closeTerminal(target)}>
+              <IconX className="h-4 w-4" aria-hidden />
+              {t("closePane")}
+              <DropdownMenuShortcut>⌘W</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
@@ -321,7 +399,6 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
   const statuses = useTerminalStore((s) => s.statuses)
   const dirtyFiles = useTerminalStore((s) => s.dirtyFiles)
-  const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const [editing, setEditing] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState("")
   const dnd = useTabReorder()
@@ -334,7 +411,6 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
     setEditing(null)
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
-  const focusedInProject = !!focusedId && !!activeTab && tabLeafIds(activeTab).includes(focusedId)
   // Finder opens the folder this tab's panes run in — a worktree task's checkout
   // rather than the project folder when the tab has one. It goes through a pane
   // because that is the command that owns the system opener; any pane of the tab
@@ -343,106 +419,155 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   const anyPane = activeTab ? tabLeafIds(activeTab)[0] : undefined
 
   return (
-    <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
-      <div role="tablist" aria-label={project.name} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-        {project.tabs.map((tab, i) => {
-          const active = tab.id === project.activeTabId
-          // Blocked outranks finished when a tab has both; running needs no chip here.
-          const roll = tabStatus(tab, statuses)
-          const attention = roll === "waiting" || roll === "done" ? roll : null
-          return (
-            <div
-              key={tab.id}
-              {...(editing === tab.id ? {} : dnd.props(project.id, tab.id))}
-              className={cn(
-                "group/tab flex h-7 shrink-0 items-center gap-1.5 rounded-md pl-2.5 pr-1 text-[13px] transition-colors",
-                active ? "bg-primary/[0.12] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
-                dnd.over === tab.id && "ring-2 ring-inset ring-primary/50",
-                dnd.draggingId === tab.id && "opacity-50",
-              )}
-            >
-              {attention && <StatusDot status={attention} />}
-              {tab.file && (
-                <IconFile
-                  className={cn("h-3.5 w-3.5 shrink-0", dirtyFiles[tab.id] ? "text-warning" : "text-muted-foreground")}
-                  aria-label={dirtyFiles[tab.id] ? t("unsaved") : undefined}
-                  aria-hidden={dirtyFiles[tab.id] ? undefined : true}
-                />
-              )}
-              {tab.worktree && (
-                <IconGitBranch className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-label={tab.worktree.branch} />
-              )}
-              {editing === tab.id ? (
-                <Input
-                  autoFocus
-                  value={draft}
-                  aria-label={t("renameTab")}
-                  onChange={(e) => setDraft(e.target.value)}
-                  onBlur={() => commit(tab.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") commit(tab.id)
-                    if (e.key === "Escape") setEditing(null)
-                  }}
-                  className="h-5 w-32 px-1 text-[13px]"
-                />
-              ) : (
-                <button
-                  ref={(el) => {
-                    if (el) tabRefs.current.set(tab.id, el)
-                    else tabRefs.current.delete(tab.id)
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => showTab(project.id, tab)}
-                  onDoubleClick={() => {
-                    setDraft(tab.name)
-                    setEditing(tab.id)
-                  }}
-                  onKeyDown={(e) => {
-                    // Roving tabindex: ←/→ (Home/End) select the neighbouring tab; F2 renames.
-                    const n = project.tabs.length
-                    const to =
-                      e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n
-                        : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null
-                    if (e.key === "F2") {
-                      e.preventDefault()
-                      setDraft(tab.name)
-                      setEditing(tab.id)
-                    }
-                    if (to === null) return
-                    e.preventDefault()
-                    const next = project.tabs[to]
-                    showTab(project.id, next)
-                    tabRefs.current.get(next.id)?.focus()
-                  }}
-                  title={tab.name}
-                  className="max-w-40 truncate rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                >
-                  {tab.name}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() =>
-                  guardClose(withHelpers(tabLeafIds(tab)), () => {
-                    S().closeTab(project.id, tab.id)
-                    if (tab.worktree) onWorktreeClosed(tab.worktree)
-                  }, dirtyFiles[tab.id] ? "unsaved" : undefined)
-                }
-                aria-label={t("closeTab")}
-                title={t("closeTab")}
+    <div className="shrink-0 border-b border-border">
+      {/*
+        Row one says what this workspace is and what to do with it; row two is tabs alone. One row
+        for both made the tab labels shrink as actions crowded them, and moved every button
+        sideways whenever a tab opened or closed.
+      */}
+      <div className="flex h-9 items-center gap-2 px-2">
+        <div className="flex min-w-0 items-center gap-1.5">
+          {activeTab?.worktree
+            ? <IconGitBranch className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+            : <IconHome className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />}
+          <span className="truncate text-[13px] font-medium">{activeTab?.name ?? project.name}</span>
+          {/* Second: which checkout the panes run in. A task tab names its branch, since that is
+              what tells two tasks on the same project apart; any other tab names the project. */}
+          <span className="truncate text-[12px] text-muted-foreground">
+            {activeTab?.worktree?.branch ?? project.name}
+          </span>
+        </div>
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <OpenInButton folder={tabFolder} paneId={anyPane} />
+          <GitMenu
+            gh={gh}
+            paneId={anyPane}
+            worktree={!!activeTab?.worktree}
+            onArchive={() =>
+              activeTab
+              && guardClose(withHelpers(tabLeafIds(activeTab)), () => {
+                S().closeTab(project.id, activeTab.id)
+                if (activeTab.worktree) onWorktreeClosed(activeTab.worktree)
+              }, dirtyFiles[activeTab.id] ? "unsaved" : undefined)
+            }
+          />
+          <div className="h-5 w-px bg-border" />
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn("h-7 w-7", changesOpen && "bg-primary/[0.12] text-foreground")}
+            onClick={() => S().setPrefs({ changesPanel: !changesOpen })}
+            aria-pressed={changesOpen}
+            aria-label={t("changesPanel")}
+            title={`${t("changesPanel")} (⌘⇧G)`}
+          >
+            <IconFolderCode className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+      <div className="flex h-8 items-center gap-1 px-2">
+        <div role="tablist" aria-label={project.name} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+          {project.tabs.map((tab, i) => {
+            const active = tab.id === project.activeTabId
+            // Blocked outranks finished when a tab has both; running needs no chip here.
+            const roll = tabStatus(tab, statuses)
+            const attention = roll === "waiting" || roll === "done" ? roll : null
+            return (
+              <div
+                key={tab.id}
+                {...(editing === tab.id ? {} : dnd.props(project.id, tab.id))}
                 className={cn(
-                  "rounded p-0.5 text-muted-foreground transition-opacity hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100",
-                  active ? "opacity-100" : "opacity-0 group-hover/tab:opacity-100",
+                  "group/tab flex h-7 shrink-0 items-center gap-1.5 rounded-md pl-2.5 pr-1 text-[13px] transition-colors",
+                  active ? "bg-primary/[0.12] text-foreground" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+                  dnd.over === tab.id && "ring-2 ring-inset ring-primary/50",
+                  dnd.draggingId === tab.id && "opacity-50",
                 )}
               >
-                <IconX className="h-3 w-3" aria-hidden />
-              </button>
-            </div>
-          )
-        })}
+                {attention && <StatusDot status={attention} />}
+                {tab.file && (
+                  <IconFile
+                    className={cn("h-3.5 w-3.5 shrink-0", dirtyFiles[tab.id] ? "text-warning" : "text-muted-foreground")}
+                    aria-label={dirtyFiles[tab.id] ? t("unsaved") : undefined}
+                    aria-hidden={dirtyFiles[tab.id] ? undefined : true}
+                  />
+                )}
+                {tab.worktree && (
+                  <IconGitBranch className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-label={tab.worktree.branch} />
+                )}
+                {editing === tab.id ? (
+                  <Input
+                    autoFocus
+                    value={draft}
+                    aria-label={t("renameTab")}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onBlur={() => commit(tab.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") commit(tab.id)
+                      if (e.key === "Escape") setEditing(null)
+                    }}
+                    className="h-5 w-32 px-1 text-[13px]"
+                  />
+                ) : (
+                  <button
+                    ref={(el) => {
+                      if (el) tabRefs.current.set(tab.id, el)
+                      else tabRefs.current.delete(tab.id)
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    tabIndex={active ? 0 : -1}
+                    onClick={() => showTab(project.id, tab)}
+                    onDoubleClick={() => {
+                      setDraft(tab.name)
+                      setEditing(tab.id)
+                    }}
+                    onKeyDown={(e) => {
+                      // Roving tabindex: ←/→ (Home/End) select the neighbouring tab; F2 renames.
+                      const n = project.tabs.length
+                      const to =
+                        e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n
+                          : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null
+                      if (e.key === "F2") {
+                        e.preventDefault()
+                        setDraft(tab.name)
+                        setEditing(tab.id)
+                      }
+                      if (to === null) return
+                      e.preventDefault()
+                      const next = project.tabs[to]
+                      showTab(project.id, next)
+                      tabRefs.current.get(next.id)?.focus()
+                    }}
+                    title={tab.name}
+                    className="max-w-40 truncate rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  >
+                    {tab.name}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    guardClose(withHelpers(tabLeafIds(tab)), () => {
+                      S().closeTab(project.id, tab.id)
+                      if (tab.worktree) onWorktreeClosed(tab.worktree)
+                    }, dirtyFiles[tab.id] ? "unsaved" : undefined)
+                  }
+                  aria-label={t("closeTab")}
+                  title={t("closeTab")}
+                  className={cn(
+                    "rounded p-0.5 text-muted-foreground transition-opacity hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100",
+                    active ? "opacity-100" : "opacity-0 group-hover/tab:opacity-100",
+                  )}
+                >
+                  <IconX className="h-3 w-3" aria-hidden />
+                </button>
+              </div>
+            )
+          })}
+        </div>
+        {/* Outside the scrolling tablist, so "new tab" stays put however many tabs are open —
+            and so the list holds tabs alone, which is all a tablist may contain. */}
         <Button
           variant="ghost"
           size="icon"
@@ -454,54 +579,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <IconPlus className="h-4 w-4" />
         </Button>
         <LaunchMenu project={project} isRepo={isRepo} />
-        <OpenInButton folder={tabFolder} paneId={anyPane} />
-        <GitMenu
-          gh={gh}
-          paneId={anyPane}
-          worktree={!!activeTab?.worktree}
-          onArchive={() =>
-            activeTab
-            && guardClose(withHelpers(tabLeafIds(activeTab)), () => {
-              S().closeTab(project.id, activeTab.id)
-              if (activeTab.worktree) onWorktreeClosed(activeTab.worktree)
-            }, dirtyFiles[activeTab.id] ? "unsaved" : undefined)
-          }
-        />
+        <PaneMenu tab={activeTab} />
       </div>
-      <div className="h-5 w-px bg-border" />
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7"
-        disabled={!focusedInProject}
-        onClick={() => focusedId && S().split(focusedId, "row")}
-        aria-label={t("splitRight")}
-        title={`${t("splitRight")} (⌘D)`}
-      >
-        <IconLayoutColumns className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7"
-        disabled={!focusedInProject}
-        onClick={() => focusedId && S().split(focusedId, "col")}
-        aria-label={t("splitDown")}
-        title={`${t("splitDown")} (⌘⇧D)`}
-      >
-        <IconLayoutRows className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className={cn("h-7 w-7", changesOpen && "bg-primary/[0.12] text-foreground")}
-        onClick={() => S().setPrefs({ changesPanel: !changesOpen })}
-        aria-pressed={changesOpen}
-        aria-label={t("changesPanel")}
-        title={`${t("changesPanel")} (⌘⇧G)`}
-      >
-        <IconGitCompare className="h-4 w-4" />
-      </Button>
     </div>
   )
 }
@@ -756,7 +835,7 @@ export function TerminalLayout() {
         { id: "terminal-add-project", title: t("addProject"), Icon: IconFolderPlus, run: () => void addProject() },
         { id: "terminal-settings", title: t("settings"), Icon: IconSettings, run: () => setSettingsOpen(true) },
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
-        { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconGitCompare,
+        { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconFolderCode,
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
       ],
     }

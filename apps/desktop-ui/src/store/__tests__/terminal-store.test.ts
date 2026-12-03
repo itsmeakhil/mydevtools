@@ -624,6 +624,10 @@ describe("terminal store", () => {
     // Saves from before tabSeq existed: highest trailing number in the names.
     expect(nextTabNumber({ tabs: [{ ...p().tabs[0], name: "Terminal 2" }] })).toBe(3)
     expect(nextTabNumber({ tabs: [] })).toBe(1)
+    // Every tab closed: the sequence restarts rather than remembering the old count.
+    for (const t of [...p().tabs]) S().closeTab(pid, t.id)
+    expect(p().tabs).toEqual([])
+    expect(nextTabNumber(p())).toBe(1)
   })
 
   it("moveTab moves a tab into the target's slot and saves", () => {

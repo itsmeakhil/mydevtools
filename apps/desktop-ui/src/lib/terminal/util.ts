@@ -265,12 +265,21 @@ export interface TerminalPrefs {
   changesPanel: boolean
 }
 
-export const EDITORS = ["vscode", "cursor", "zed", "system"] as const
+export const EDITORS = ["vscode", "cursor", "zed", "antigravity", "system", "github"] as const
 export type Editor = (typeof EDITORS)[number]
+/** The targets that can open a file at a line. `github` opens the repo's page, so it is not one:
+ *  it belongs in the "open in" menu but never in the "open files in" preference. */
+export const FILE_EDITORS = EDITORS.filter((e) => e !== "github")
 
-/** Name of an editor choice. `system` means the OS default, which only the caller can name. */
+/** Name of an "open in" choice. `system` means the OS default (Finder on a Mac), which only the
+ *  caller can name; `github` is the repo's page on its remote host rather than an app. */
 export const editorLabel = (e: Editor, system: string) =>
-  e === "vscode" ? "VS Code" : e === "cursor" ? "Cursor" : e === "zed" ? "Zed" : system
+  e === "vscode" ? "VS Code"
+    : e === "cursor" ? "Cursor"
+      : e === "zed" ? "Zed"
+        : e === "antigravity" ? "Antigravity"
+          : e === "github" ? "GitHub"
+            : system
 
 export const DEFAULT_PREFS: TerminalPrefs = {
   fontFamily: "", lineHeight: 1, cursorStyle: "block", cursorBlink: true, scrollback: 10_000, copyOnSelect: false, screenReader: false,
