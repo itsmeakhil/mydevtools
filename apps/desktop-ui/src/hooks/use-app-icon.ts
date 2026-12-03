@@ -1,7 +1,9 @@
 /**
- * The real icon of an "open in" target's app — Finder's own icon for "Show in Finder" — read from
- * the installed bundle by the desktop shell. One request per app id for the whole session: the
- * icon can't change while the app runs, and the menu asks for the same four every time it opens.
+ * Real icons for the "open in" targets — Finder's own icon for "Show in Finder", each editor's for
+ * its entry — read from the installed bundles by the desktop shell. One request per app id for the
+ * whole session: an icon can't change while the app runs, and the menu asks for the same few every
+ * time it opens. An id with no icon is an app that isn't installed, which is also the menu's cue to
+ * leave it out.
  */
 import * as React from "react"
 
@@ -20,17 +22,21 @@ const load = (id: string) => {
   return p
 }
 
-/** The app's icon as a data URL, or null while it loads and when there is none. `null` for `id`
- *  is for a target with no app to ask about, such as a web page: it skips the request. */
-export function useAppIcon(id: string | null): string | null {
-  const [src, setSrc] = React.useState<string | null>(null)
+/** Icons for several targets at once, as a data URL each; an id is absent until its icon arrives,
+ *  and stays absent when there is none. */
+export function useAppIcons(ids: readonly string[]): Record<string, string> {
+  const key = ids.join(",")
+  const [icons, setIcons] = React.useState<Record<string, string>>({})
   React.useEffect(() => {
-    if (!id) return
     let live = true
-    void load(id).then((v) => live && setSrc(v))
+    for (const id of key.split(",").filter(Boolean)) {
+      void load(id).then((src) => {
+        if (live && src) setIcons((prev) => (prev[id] === src ? prev : { ...prev, [id]: src }))
+      })
+    }
     return () => {
       live = false
     }
-  }, [id])
-  return id ? src : null
+  }, [key])
+  return icons
 }

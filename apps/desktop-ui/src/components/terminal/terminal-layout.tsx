@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { useIsMobile } from "@/components/hooks/use-mobile"
-import { useAppIcon } from "@/hooks/use-app-icon"
+import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
@@ -265,11 +265,9 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
  * Opens the workspace folder in the app the chevron last picked (Finder by default). A folder
  * only reaches an editor when it was asked for by name, so the click passes `editorDir`.
  */
-/** The app's own icon (Finder's for "Show in Finder", the IDE's for an editor), falling back to a
- *  glyph while it loads and on any host that can't hand one over. GitHub is a page rather than an
- *  installed app, so it always wears the GitHub mark. */
-function AppIcon({ app }: { app: Editor }) {
-  const src = useAppIcon(app === "github" ? null : app)
+/** The target's own icon: GitHub's mark for the repo page, the app's real icon for anything
+ *  installed, and the folder glyph for Finder's stand-in while its icon loads. */
+function AppIcon({ app, src }: { app: Editor; src: string | undefined }) {
   if (app === "github") return <IconBrandGithub className="h-4 w-4 shrink-0" aria-hidden />
   return src
     ? <img src={src} alt="" aria-hidden className="h-4 w-4 shrink-0" />
@@ -279,6 +277,10 @@ function AppIcon({ app }: { app: Editor }) {
 function OpenInButton({ folder, paneId }: { folder: string; paneId: string | undefined }) {
   const t = useTranslations("Workspaces")
   const openIn = useTerminalStore((s) => s.prefs.openIn)
+  const icons = useAppIcons(EDITORS)
+  // An editor with no icon isn't installed, so it would only offer a choice that does nothing.
+  // Finder and the repo page are always there: neither waits on an app.
+  const targets = EDITORS.filter((e) => e === "system" || e === "github" || icons[e])
   // "system" means the file manager for a folder, so it keeps the Finder wording.
   const label = (app: Editor) => editorLabel(app, t("openInFinder"))
   const title = openIn === "system" ? t("openInFinder") : t("openIn", { app: label(openIn) })
@@ -297,7 +299,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
         aria-label={title}
         title={title}
       >
-        <AppIcon app={openIn} />
+        <AppIcon app={openIn} src={icons[openIn]} />
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -306,7 +308,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start">
-          {EDITORS.map((app) => (
+          {targets.map((app) => (
             <DropdownMenuItem
               key={app}
               onSelect={() => {
@@ -314,7 +316,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
                 open(app)
               }}
             >
-              <AppIcon app={app} />
+              <AppIcon app={app} src={icons[app]} />
               {label(app)}
             </DropdownMenuItem>
           ))}
