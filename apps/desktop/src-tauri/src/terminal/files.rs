@@ -225,6 +225,82 @@ pub fn terminal_create_entry(path: String, name: String, is_dir: bool) -> Result
     create_entry(Path::new(&path), &name, is_dir)
 }
 
+/// Bundle behind an "open in" target. The web layer sends the target's id, never a path, so
+/// nothing it can say points this at an arbitrary file.
+#[cfg(target_os = "macos")]
+fn app_bundle(id: &str) -> Option<&'static str> {
+    Some(match id {
+        "system" => "/System/Library/CoreServices/Finder.app",
+        "vscode" => "/Applications/Visual Studio Code.app",
+        "cursor" => "/Applications/Cursor.app",
+        "zed" => "/Applications/Zed.app",
+        _ => return None,
+    })
+}
+
+/// The bundle's `.icns`: the one named after the bundle when it is there (`Finder.app` →
+/// `Finder.icns`), else whichever single icon the Resources folder holds.
+#[cfg(target_os = "macos")]
+fn icns_path(bundle: &Path) -> Option<PathBuf> {
+    let res = bundle.join("Contents/Resources");
+    let named = bundle.file_stem().map(|s| res.join(s).with_extension("icns"));
+    if let Some(p) = named.filter(|p| p.is_file()) {
+        return Some(p);
+    }
+    std::fs::read_dir(res)
+        .ok()?
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.extension().is_some_and(|x| x == "icns"))
+}
+
+/// Icon size asked of `sips`, in points at 2x — enough for a 16–32px menu row on any display.
+#[cfg(target_os = "macos")]
+const ICON_PX: &str = "128";
+
+/// The real icon of the app behind an "open in" target, as a PNG data URL: Finder's own icon for
+/// "Show in Finder" rather than a stand-in glyph. Converted from the installed bundle by the
+/// system `sips`, so no Apple artwork lives in this repo and the icon follows the user's macOS.
+/// Every failure (another platform, app not installed, unreadable icon) is the caller's cue to
+/// draw its glyph instead, so none of them is worth a toast.
+#[tauri::command]
+pub fn terminal_app_icon(id: String) -> Result<String, String> {
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = id;
+        Err("app icons are macOS-only".to_string())
+    }
+    #[cfg(target_os = "macos")]
+    {
+        use base64::Engine;
+        let bundle = app_bundle(&id).ok_or_else(|| format!("{id}: not an app target"))?;
+        let bundle = Path::new(bundle);
+        if !bundle.is_dir() {
+            return Err(format!("{}: not installed", bundle.display()));
+        }
+        let icns = icns_path(bundle).ok_or_else(|| format!("{}: no icon", bundle.display()))?;
+        // sips writes a file, so the PNG goes to a private temp path and is read straight back.
+        let out = std::env::temp_dir().join(format!("mydt-app-icon-{}.png", uuid::Uuid::new_v4()));
+        let r = std::process::Command::new("/usr/bin/sips")
+            .args(["-s", "format", "png"])
+            .arg(&icns)
+            .args(["-Z", ICON_PX, "--out"])
+            .arg(&out)
+            .output()
+            .map_err(|e| format!("sips: {e}"))?;
+        if !r.status.success() {
+            let _ = std::fs::remove_file(&out);
+            return Err(format!("sips: {}", String::from_utf8_lossy(&r.stderr).trim()));
+        }
+        let png = std::fs::read(&out).map_err(|e| format!("{}: {e}", out.display()));
+        let _ = std::fs::remove_file(&out);
+        Ok(format!(
+            "data:image/png;base64,{}",
+            base64::engine::general_purpose::STANDARD.encode(png?)
+        ))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -333,5 +409,23 @@ mod tests {
     fn unknown_editor_is_none() {
         assert_eq!(editor_url("system", "/x", Some(1), None), None);
         assert_eq!(editor_url("emacs", "/x", Some(1), None), None);
+    }
+
+    /// Only known ids map to a bundle: the web layer can't name a path to convert.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn app_bundle_only_knows_the_open_in_targets() {
+        assert_eq!(app_bundle("system"), Some("/System/Library/CoreServices/Finder.app"));
+        assert_eq!(app_bundle("emacs"), None);
+        assert_eq!(app_bundle("/Applications/Evil.app"), None);
+    }
+
+    /// Finder ships with every macOS, so its icon is a fixture we can rely on.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn icns_path_finds_the_bundles_icon() {
+        let finder = Path::new(app_bundle("system").unwrap());
+        let icns = icns_path(finder).expect("Finder has an icon");
+        assert!(icns.ends_with("Contents/Resources/Finder.icns"), "{}", icns.display());
     }
 }

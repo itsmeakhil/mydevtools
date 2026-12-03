@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
 import { useIsMobile } from "@/components/hooks/use-mobile"
+import { useAppIcon } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
@@ -264,6 +265,15 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
  * Opens the workspace folder in the app the chevron last picked (Finder by default). A folder
  * only reaches an editor when it was asked for by name, so the click passes `editorDir`.
  */
+/** The app's own icon (Finder's for "Show in Finder"), falling back to a folder glyph while it
+ *  loads and on any host that can't hand one over. */
+function AppIcon({ app }: { app: Editor }) {
+  const src = useAppIcon(app)
+  return src
+    ? <img src={src} alt="" aria-hidden className="h-4 w-4 shrink-0" />
+    : <IconFolderOpen className="h-4 w-4 shrink-0" aria-hidden />
+}
+
 function OpenInButton({ folder, paneId }: { folder: string; paneId: string | undefined }) {
   const t = useTranslations("Workspaces")
   const openIn = useTerminalStore((s) => s.prefs.openIn)
@@ -285,7 +295,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
         aria-label={title}
         title={title}
       >
-        <IconFolderOpen className="h-4 w-4" />
+        <AppIcon app={openIn} />
       </Button>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -302,6 +312,7 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
                 open(app)
               }}
             >
+              <AppIcon app={app} />
               {label(app)}
             </DropdownMenuItem>
           ))}
@@ -321,7 +332,6 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
   const statuses = useTerminalStore((s) => s.statuses)
   const dirtyFiles = useTerminalStore((s) => s.dirtyFiles)
-  const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const [editing, setEditing] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState("")
   const dnd = useTabReorder()

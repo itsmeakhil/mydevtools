@@ -300,6 +300,7 @@ pub fn run() {
             terminal::files::terminal_read_file,
             terminal::files::terminal_write_file,
             terminal::files::terminal_create_entry,
+            terminal::files::terminal_app_icon,
             terminal::paste::terminal_save_image,
             terminal::project_file::terminal_project_file_read,
             terminal::project_file::terminal_project_file_write,
