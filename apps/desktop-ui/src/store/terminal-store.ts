@@ -78,9 +78,12 @@ export function projectView(p: TerminalProject, files: Record<string, ProjectFil
 
 export interface SavedCommand { name: string; command: string }
 
-/** Number for the project's next untitled tab. Older saves lack `tabSeq`: use the highest trailing number in tab names. */
+/**
+ * Number for the project's next untitled tab. Older saves lack `tabSeq`: use the highest trailing
+ * number in tab names. With every tab closed the sequence restarts, so a fresh tab is "Terminal 1".
+ */
 export const nextTabNumber = (p: Pick<TerminalProject, "tabs" | "tabSeq">) =>
-  (p.tabSeq ?? Math.max(p.tabs.length, ...p.tabs.map((t) => Number(/\s(\d+)$/.exec(t.name)?.[1] ?? 0)))) + 1
+  p.tabs.length === 0 ? 1 : (p.tabSeq ?? Math.max(p.tabs.length, ...p.tabs.map((t) => Number(/\s(\d+)$/.exec(t.name)?.[1] ?? 0)))) + 1
 export interface TerminalPersisted {
   projects: TerminalProject[]; activeProjectId: string | null
   /** Shared by every pane (⌘+ / ⌘− / ⌘0). Older saves lack it. */
