@@ -27,7 +27,7 @@ export const changeTypeLabels: Record<ChangeType, string> = {
 export const changelog: ChangelogEntry[] = [
   {
     version: '0.2.2',
-    date: '2026-12-02',
+    date: '2026-12-03',
     title: 'Workspaces: one tab per piece of work',
     summary:
       'The terminal becomes Workspaces — each tab keeps its project\'s git changes, files, pull request and coding agents in one window. Panes now know where each command began and ended, so finished commands carry their exit code, printed file paths open in your editor, and vault secrets stay masked in everything a pane shows or saves.',

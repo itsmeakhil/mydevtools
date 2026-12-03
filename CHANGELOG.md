@@ -2,7 +2,7 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.2.2] — Unreleased
+## [0.2.2] — 2026-12-03
 
 The Terminal grows up into **Workspaces**: one tab per piece of work, with the project's git changes, its files, its pull request and its agents in the same window. Panes learn where a command started and ended, so a finished command carries its exit code and duration, printed file paths and local server URLs become clickable, and vault secrets can be handed to a pane without ever showing in its output. Underneath, the desktop UI drops Next.js for Vite — which is also why the language picker finally works in a packaged build and why the code editor and fonts no longer reach for a CDN.
 
