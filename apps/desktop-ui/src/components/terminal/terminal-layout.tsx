@@ -334,7 +334,6 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
     setEditing(null)
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
-  const focusedInProject = !!focusedId && !!activeTab && tabLeafIds(activeTab).includes(focusedId)
   // Finder opens the folder this tab's panes run in — a worktree task's checkout
   // rather than the project folder when the tab has one. It goes through a pane
   // because that is the command that owns the system opener; any pane of the tab
@@ -469,28 +468,6 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
         />
       </div>
       <div className="h-5 w-px bg-border" />
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7"
-        disabled={!focusedInProject}
-        onClick={() => focusedId && S().split(focusedId, "row")}
-        aria-label={t("splitRight")}
-        title={`${t("splitRight")} (⌘D)`}
-      >
-        <IconLayoutColumns className="h-4 w-4" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7"
-        disabled={!focusedInProject}
-        onClick={() => focusedId && S().split(focusedId, "col")}
-        aria-label={t("splitDown")}
-        title={`${t("splitDown")} (⌘⇧D)`}
-      >
-        <IconLayoutRows className="h-4 w-4" />
-      </Button>
       <Button
         variant="ghost"
         size="icon"
