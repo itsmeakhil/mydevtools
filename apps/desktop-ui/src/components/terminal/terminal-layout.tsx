@@ -5,13 +5,14 @@ import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
-  IconChevronDown, IconCode, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
+  IconChevronDown, IconCode, IconDots, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
   IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
   IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { openExternal } from "@/lib/desktop/external-links"
 import { Input } from "@/components/ui/input"
@@ -329,6 +330,65 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
   )
 }
 
+/**
+ * Pane actions for the tab in view: splitting, maximizing, closing. A menu rather than the pair of
+ * toolbar buttons this replaces — the buttons sat on the bar whether or not a pane was focused, and
+ * said nothing about the shortcuts. Acts on the focused pane, so it is dimmed until a pane of this
+ * tab has focus.
+ */
+function PaneMenu({ tab }: { tab: TerminalTab | undefined }) {
+  const t = useTranslations("Workspaces")
+  const focusedId = useTerminalStore((s) => s.focusedTerminalId)
+  const zoomed = useTerminalStore((s) => s.zoomedId)
+  const leaves = tab ? tabLeafIds(tab) : []
+  const target = focusedId && leaves.includes(focusedId) ? focusedId : null
+  const split = leaves.length > 1
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 shrink-0"
+          disabled={!target}
+          aria-label={t("palettePanes")}
+          title={t("palettePanes")}
+        >
+          <IconDots className="h-4 w-4" aria-hidden />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-52">
+        <DropdownMenuItem onSelect={() => target && S().split(target, "row")}>
+          <IconLayoutColumns className="h-4 w-4" aria-hidden />
+          {t("splitRight")}
+          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => target && S().split(target, "col")}>
+          <IconLayoutRows className="h-4 w-4" aria-hidden />
+          {t("splitDown")}
+          <DropdownMenuShortcut>⌘⇧D</DropdownMenuShortcut>
+        </DropdownMenuItem>
+        {/* Maximizing and closing a pane only mean something once the tab holds more than one. */}
+        {split && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={() => target && S().toggleZoom(target)}>
+              <IconArrowsMaximize className="h-4 w-4" aria-hidden />
+              {zoomed === target ? t("restorePane") : t("maximizePane")}
+              <DropdownMenuShortcut>⌘⇧↵</DropdownMenuShortcut>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => target && S().closeTerminal(target)}>
+              <IconX className="h-4 w-4" aria-hidden />
+              {t("closePane")}
+              <DropdownMenuShortcut>⌘W</DropdownMenuShortcut>
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   project: TerminalProject; isRepo: boolean
   /** The active workspace's PR, polled once for the whole layout; null when `gh` has nothing. */
@@ -519,6 +579,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <IconPlus className="h-4 w-4" />
         </Button>
         <LaunchMenu project={project} isRepo={isRepo} />
+        <PaneMenu tab={activeTab} />
       </div>
     </div>
   )
