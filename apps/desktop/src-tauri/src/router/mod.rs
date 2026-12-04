@@ -1,3 +1,4 @@
+pub mod agent_activity;
 pub mod api_client;
 pub mod backup;
 pub mod backup_codes;
@@ -116,6 +117,9 @@ pub fn route(state: &AppState, method: &str, full_path: &str, body: Option<&str>
     }
     if let Some(rest) = rel.strip_prefix("/projects") {
         return tasks::handle_projects(state, method, rest, body);
+    }
+    if let Some(rest) = rel.strip_prefix("/agent-activity") {
+        return agent_activity::handle(state, method, rest, query, body);
     }
     if let Some(rest) = rel.strip_prefix("/api-client") {
         return api_client::handle(state, method, rest, query, body);

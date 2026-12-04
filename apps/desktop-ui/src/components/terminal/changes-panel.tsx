@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArrowBackUp, IconChevronRight, IconExternalLink, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch,
-  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconX,
+  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -27,6 +27,7 @@ import {
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { FilesPanel } from "./files-panel"
+import { ActivityPanel } from "./activity-panel"
 
 const POLL_MS = 5000
 const COMMIT_COUNT = 50
@@ -34,6 +35,7 @@ const TABS = [
   { key: "files", label: "filesTab", Icon: IconFiles },
   { key: "changes", label: "changesTab", Icon: IconFileDiff },
   { key: "commits", label: "commitsTab", Icon: IconGitCommit },
+  { key: "activity", label: "activityTab", Icon: IconRobot },
   // Last, and only while the workspace has a PR: its label is the number, like the reference app.
   { key: "pr", label: "prTab", Icon: IconGitPullRequest },
 ] as const
@@ -490,6 +492,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
       {tab === "files" ? (
         <FilesPanel key={filesRoot} root={filesRoot} visible={visible} activeFile={activeFile} onOpen={openAbs} />
+      ) : tab === "activity" ? (
+        <ActivityPanel projectId={project.id} tabId={project.activeTabId ?? undefined} visible={visible} />
       ) : tab === "pr" && pr ? (
         <PrPanel pr={pr} />
       ) : (

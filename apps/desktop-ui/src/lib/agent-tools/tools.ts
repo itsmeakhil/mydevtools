@@ -17,6 +17,13 @@ export interface ToolRequest {
 
 export type ToolFn = (req: ToolRequest) => unknown | Promise<unknown>
 
+/**
+ * A call the app would not make: an unknown tool, a group the project has not
+ * enabled, an answer too big for a context. Distinct from a tool that ran and
+ * failed, which the activity log calls an error.
+ */
+export class Refused extends Error {}
+
 /** Fallback cap, for a request that arrives without one. */
 export const MAX_BYTES = 256 * 1024
 
@@ -45,8 +52,8 @@ export async function runTool(registry: Record<string, { group: string; run: Too
   const entry = registry[req.tool]
   // Rust decides what a project allows; this is the same check on the other side of
   // the socket, so a mismatched request is refused rather than trusted.
-  if (!entry || (req.group && entry.group !== req.group)) throw new Error(`no such tool: ${req.tool}`)
+  if (!entry || (req.group && entry.group !== req.group)) throw new Refused(`no such tool: ${req.tool}`)
   const value = await entry.run(req)
-  if (JSON.stringify(value ?? null).length > req.maxBytes) throw new Error("result too large")
+  if (JSON.stringify(value ?? null).length > req.maxBytes) throw new Refused("result too large")
   return value
 }

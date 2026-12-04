@@ -6,6 +6,19 @@ import { agentReply, onAgentRequest } from "@/lib/desktop/agent-bridge"
 import { agentHandlers, dispatch, registerAgentHandler } from "@/lib/agent-tools/dispatch"
 import { AGENT_TOOLS } from "@/lib/agent-tools/registry"
 import { runTool } from "@/lib/agent-tools/tools"
+import { runLogged } from "@/lib/agent-tools/activity"
+import { useTerminalStore } from "@/store/terminal-store"
+import { tabLeafIds } from "@/lib/terminal/layout"
+
+/** Which task the pane belongs to, and which agent is in it. */
+function callSite(pane: string) {
+  const s = useTerminalStore.getState()
+  const tab = s.projects.flatMap((p) => p.tabs).find((t) => tabLeafIds(t).includes(pane))
+  return { tabId: tab?.id ?? "", agent: s.agents[pane] ?? "" }
+}
+
+const runAndLog = (body: unknown) =>
+  runLogged(body, { run: (req) => runTool(AGENT_TOOLS, req), site: callSite })
 
 /**
  * Answers Rust's questions for as long as the app is open. Renders nothing, and is
@@ -14,7 +27,7 @@ import { runTool } from "@/lib/agent-tools/tools"
  */
 export function AgentRequestHost() {
   // Agent tool calls all arrive as one kind; the tool name is inside the request.
-  React.useEffect(() => registerAgentHandler("tool", (body) => runTool(AGENT_TOOLS, body)), [])
+  React.useEffect(() => registerAgentHandler("tool", runAndLog), [])
 
   React.useEffect(() => {
     if (!isDesktop()) return
