@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
-import { WorktreeDialog } from "@/components/terminal/launch-menu"
+import { TaskDialog } from "@/components/terminal/task-dialog"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -388,8 +388,8 @@ const ProjectRow = React.memo(function ProjectRow({
           <button
             type="button"
             onClick={() => setNewWorkspace(true)}
-            aria-label={t("worktreeTitle")}
-            title={t("worktreeTitle")}
+            aria-label={t("taskTitle")}
+            title={t("taskTitle")}
             className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-foreground/[0.06] hover:text-foreground focus-visible:opacity-100 group-hover/row:opacity-100"
           >
             <IconPlus className="h-3.5 w-3.5" aria-hidden />
@@ -454,7 +454,7 @@ const ProjectRow = React.memo(function ProjectRow({
           </motion.div>
         )}
       </AnimatePresence>
-      {newWorkspace && <WorktreeDialog project={project} open onOpenChange={setNewWorkspace} />}
+      {newWorkspace && <TaskDialog project={project} open onOpenChange={setNewWorkspace} isRepo={!!branch} />}
     </div>
   )
 })

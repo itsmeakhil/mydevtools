@@ -32,6 +32,18 @@ export const AGENT_CLIS: { cmd: string; id: string }[] = [
   { cmd: "qwen", id: "qwen" },
 ]
 
+/**
+ * Agent CLIs that take their first prompt as an argument. The task sheet passes the
+ * user's text in `TASK_PROMPT` and references it, so nothing of theirs is quoted into
+ * a shell line. An agent not listed here starts bare and the variable is still there
+ * for them to use.
+ */
+const PROMPT_ARG = new Set(["claude", "codex"])
+
+/** Command to start `cmd`, with the task's first prompt when the CLI accepts one. */
+export const agentRun = (cmd: string, withPrompt: boolean) =>
+  withPrompt && PROMPT_ARG.has(cmd) ? `${cmd} "$TASK_PROMPT"` : cmd
+
 /** The four that were offered before anything was looked up; used until the probe answers. */
 export const LAUNCH_AGENTS = ["claude", "codex", "gemini", "opencode"] as const
 

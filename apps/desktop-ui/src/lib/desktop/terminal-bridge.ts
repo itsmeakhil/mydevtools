@@ -58,6 +58,8 @@ export type WorktreeMode =
 /** Worktree for a task, beside the repo (`<repo>.worktrees/<slug>`), whatever folder of it you ask from. */
 export const terminalWorktreeAdd = (path: string, name: string, mode?: WorktreeMode) =>
   invoke<Worktree>("terminal_worktree_add", { path, name, mode: mode ?? null })
+/** A loopback port nothing is listening on. Free when handed out, not reserved. */
+export const terminalFreePort = () => invoke<number>("terminal_free_port", {})
 /** Every worktree of this repo, main checkout first; `branch` is empty when detached. */
 export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */

@@ -316,6 +316,7 @@ pub fn run() {
             terminal::git::terminal_worktree_add,
             terminal::git::terminal_worktree_remove,
             terminal::git::terminal_worktree_list,
+            terminal::ports::terminal_free_port,
             terminal::notify::terminal_set_viewing,
             terminal::notify::terminal_set_strings,
             terminal::notify::app_quit_confirmed,

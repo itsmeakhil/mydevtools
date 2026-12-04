@@ -33,7 +33,7 @@ beforeEach(() => {
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [] })
+  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [], attention: {}, closed: [] })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -266,6 +266,53 @@ describe("terminal store", () => {
     const tab = S().projects[0].tabs.at(-1)!
     expect(tab.worktree).toEqual({ path: "/x/a.worktrees/fix-login", branch: "fix-login" })
     expect(S().cwdFrom[tabLeafIds(tab)[0]]).toBeUndefined()
+  })
+
+  describe("task tabs", () => {
+    const task = { managed: true as const, base: "main", port: 4321 }
+    const open = () => {
+      S().addProject("/x/a")
+      const pid = S().projects[0].id
+      S().newTab(pid, "Fix login", { worktree: { path: "/x/a.worktrees/fix-login", branch: "fix-login" }, task })
+      const tab = S().projects[0].tabs.at(-1)!
+      return { pid, tab, pane: tabLeafIds(tab)[0] }
+    }
+
+    it("is ready to review when a pane finishes and not while one works", () => {
+      const { pid, tab, pane } = open()
+      const review = () => S().projects[0].tabs.find((x) => x.id === tab.id)!.task?.review
+      expect(review()).toBeUndefined()
+      S().setStatus(pane, "done")
+      expect(review()).toBe("ready")
+      S().setStatus(pane, "running")
+      expect(review()).toBeUndefined()
+      S().setStatus(pane, "done")
+      S().setTaskReview(pid, tab.id, "reviewed")
+      expect(review()).toBe("reviewed")
+      // The rest of the task is untouched by the mark.
+      expect(S().projects[0].tabs.find((x) => x.id === tab.id)!.task).toEqual({ ...task, review: "reviewed" })
+    })
+
+    it("leaves a plain tab alone and survives a save round-trip", () => {
+      const { pid, tab, pane } = open()
+      S().newTab(pid, "plain")
+      const plain = S().projects[0].tabs.at(-1)!
+      S().setStatus(tabLeafIds(plain)[0], "done")
+      expect(S().projects[0].tabs.find((x) => x.id === plain.id)!.task).toBeUndefined()
+      S().setStatus(pane, "done")
+      // What is persisted is what comes back: review is part of the tab, not of `statuses`.
+      const saved = JSON.parse(JSON.stringify(S().projects))
+      expect(saved[0].tabs.find((x: { id: string }) => x.id === tab.id).task).toEqual({ ...task, review: "ready" })
+    })
+
+    it("History reopens a task with its fields", () => {
+      const { pid, tab } = open()
+      S().closeTab(pid, tab.id)
+      const entry = S().closed[0]
+      expect(entry.task).toEqual(task)
+      S().reopenClosed(entry)
+      expect(S().projects[0].tabs.at(-1)!.task).toEqual(task)
+    })
   })
 
   it("layouts: a tab from a template gets fresh panes; saveLayout keeps splits only", () => {

@@ -13,10 +13,30 @@ import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type 
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
 
+/** What a tab opened from the new-task sheet knows about itself, beyond its panes. */
+export interface TabTask {
+  /** We made the worktree, so archiving the tab may remove it. */
+  managed?: boolean
+  /** Ref the branch was cut from, for the header. */
+  base?: string
+  /** Opened from this pull request. */
+  pr?: number
+  /** Environment Manager set its panes were given, so History can reopen with it. */
+  envName?: string
+  /** Port handed to the panes as `TASK_PORT`. */
+  port?: number
+  /** "ready": a pane finished since the last one started. "reviewed": the user said so. */
+  review?: "ready" | "reviewed"
+  /** Sorts first inside its project. */
+  pinned?: boolean
+}
+
 export interface TerminalTab {
   id: string; name: string; layout: SplitNode; terminalNames: Record<string, string>
   /** Tab opened as a task in its own git worktree: its panes start there instead of the project folder. */
   worktree?: Worktree
+  /** Set when the tab was opened as a task; unlike `statuses`, it is persisted. */
+  task?: TabTask
   /**
    * File tab: shows this absolute path in the editor instead of panes. Its `layout` is a
    * placeholder that never mounts, so `tabLeafIds` reports no panes for it.
@@ -49,6 +69,8 @@ export interface ClosedTab {
   projectId: string
   /** Set when it was a worktree task: reopening checks the same worktree out again. */
   worktree?: Worktree
+  /** Task fields it carried, so History reopens it with its env set and base. */
+  task?: TabTask
   /** Set when it was a file tab: reopening reopens the file. */
   file?: string
   /** Agent that was running in it (manifest id): reopening offers its conversation back. */
@@ -190,8 +212,11 @@ interface TerminalState extends TerminalPersisted {
     opts?: {
       run?: string; env?: Record<string, string>; mask?: Record<string, string>; worktree?: Worktree; layout?: SplitNode
       panes?: { run?: string; env?: Record<string, string>; mask?: Record<string, string> }[]
+      task?: TabTask
     },
   ) => void
+  /** Mark a task tab reviewed, or clear the mark; `undefined` drops `review` entirely. */
+  setTaskReview: (projectId: string, tabId: string, review?: TabTask["review"]) => void
   takeEnvOnStart: (terminalId: string) => Record<string, string> | undefined
   /** The pane's mask, removed as it's read; its labels stay in `masked`. Build it with `maskFor`. */
   takeMaskOnStart: (terminalId: string) => Record<string, string> | undefined
@@ -497,13 +522,14 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     },
 
     // Opens where the focused pane is, when that pane belongs to this project.
-    newTab: (projectId, name, { run, env, mask, worktree, layout, panes } = {}) => {
+    newTab: (projectId, name, { run, env, mask, worktree, layout, panes, task } = {}) => {
       const p = get().projects.find((x) => x.id === projectId)
       if (!p) return
       const n = nextTabNumber(p)
       const tab: TerminalTab = {
         ...makeTab(n, name),
         ...(worktree && { worktree }),
+        ...(task && { task }),
         ...(layout && { layout: cloneLayout(layout, uid) }),
       }
       const ids = tabLeafIds(tab)
@@ -654,7 +680,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       mutate((s) => ({
         // Newest first, capped: History is a way back to this morning's task, not an archive.
         closed: t
-          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
+          ? [{ name: t.name, projectId, worktree: t.worktree, task: t.task, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
           : s.closed,
         ...mapProject(projectId, (p) => {
           const tabs = p.tabs.filter((x) => x.id !== tabId)
@@ -671,7 +697,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           // An agent workspace comes back with its own resume command typed into the new pane —
           // the agent picks the conversation, since the session id never leaves Rust.
           const run = entry.agent ? (resumeCommand({ agent: entry.agent }) ?? undefined) : undefined
-          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, run })
+          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, task: entry.task, run })
         }
       }
       mutate((s) => ({ closed: s.closed.filter((c) => c !== entry) }))
@@ -858,7 +884,25 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       }))
     },
 
-    setStatus: (id, s, message, command, source) =>
+    setTaskReview: (projectId, tabId, review) =>
+      mutate(
+        mapProject(projectId, (p) => ({
+          ...p,
+          tabs: p.tabs.map((t) => {
+            if (t.id !== tabId || !t.task || t.task.review === review) return t
+            const { review: _old, ...rest } = t.task
+            return { ...t, task: review ? { ...rest, review } : rest }
+          }),
+        })),
+      ),
+
+    setStatus: (id, s, message, command, source) => {
+      // A task tab is "ready to review" once a pane of it finishes, and stops being
+      // ready as soon as one starts working again.
+      if (s === "done" || s === "running") {
+        const hit = find(get().projects, id)
+        if (hit?.t.task) get().setTaskReview(hit.p.id, hit.t.id, s === "done" ? "ready" : undefined)
+      }
       set((st) => {
         if (!find(st.projects, id)) return st
         const { [id]: was, ...attention } = st.attention
@@ -873,7 +917,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           return { statuses: rest, attention, runningSince, sources }
         }
         return { statuses: { ...st.statuses, [id]: s }, attention, runningSince, sources }
-      }),
+      })
+    },
 
     setAgent: (id, agent) =>
       set((st) => {
