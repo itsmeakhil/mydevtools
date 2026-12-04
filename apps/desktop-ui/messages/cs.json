@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "{names} nelze maskovat; tyto hodnoty se mohou v kartě zobrazit.",
     "secretsMasked": "{count, plural, one {# tajný údaj maskován} few {# tajné údaje maskovány} many {# tajného údaje maskováno} other {# tajných údajů maskováno}}: {names}",
     "agents": "Agenti",
+    "noAgentCli": "Nenalezeno žádné CLI agenta",
     "projectCommands": "Příkazy projektu",
     "editCommands": "Upravit příkazy…",
     "commandsTitle": "Příkazy pro {name}",

@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Não é possível ocultar {names}; esses valores podem aparecer no separador.",
     "secretsMasked": "{count, plural, one {# segredo ocultado} other {# segredos ocultados}}: {names}",
     "agents": "Agentes",
+    "noAgentCli": "Nenhuma CLI de agente encontrada",
     "projectCommands": "Comandos do projeto",
     "editCommands": "Editar comandos…",
     "commandsTitle": "Comandos de {name}",

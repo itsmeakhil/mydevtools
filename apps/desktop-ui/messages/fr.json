@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Impossible de masquer {names} ; ces valeurs peuvent apparaître dans l'onglet.",
     "secretsMasked": "{count, plural, one {# secret masqué} other {# secrets masqués}} : {names}",
     "agents": "Agents",
+    "noAgentCli": "Aucune CLI d'agent trouvée",
     "projectCommands": "Commandes du projet",
     "editCommands": "Modifier les commandes…",
     "commandsTitle": "Commandes de {name}",

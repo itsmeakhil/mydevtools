@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Tidak dapat menyamarkan {names}; nilai tersebut mungkin terlihat di tab.",
     "secretsMasked": "{count, plural, other {# rahasia disamarkan}}: {names}",
     "agents": "Agen",
+    "noAgentCli": "Tidak ada CLI agen ditemukan",
     "projectCommands": "Perintah proyek",
     "editCommands": "Edit perintah…",
     "commandsTitle": "Perintah untuk {name}",

@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "نمی‌توان {names} را پوشاند؛ این مقدارها ممکن است در زبانه دیده شوند.",
     "secretsMasked": "{count, plural, one {# رمز پوشانده شد} other {# رمز پوشانده شد}}: {names}",
     "agents": "عامل‌ها",
+    "noAgentCli": "هیچ CLI عاملی پیدا نشد",
     "projectCommands": "فرمان‌های پروژه",
     "editCommands": "ویرایش فرمان‌ها…",
     "commandsTitle": "فرمان‌های {name}",

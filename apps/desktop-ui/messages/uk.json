@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Не вдається замаскувати {names}; ці значення можуть з'явитися у вкладці.",
     "secretsMasked": "{count, plural, one {# секрет замасковано} few {# секрети замасковано} many {# секретів замасковано} other {# секрету замасковано}}: {names}",
     "agents": "Агенти",
+    "noAgentCli": "CLI агента не знайдено",
     "projectCommands": "Команди проєкту",
     "editCommands": "Редагувати команди…",
     "commandsTitle": "Команди для {name}",

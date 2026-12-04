@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Không thể che {names}; các giá trị đó có thể hiện trong thẻ.",
     "secretsMasked": "{count, plural, other {Đã che # bí mật}}: {names}",
     "agents": "Tác tử",
+    "noAgentCli": "Không tìm thấy CLI tác tử",
     "projectCommands": "Lệnh của dự án",
     "editCommands": "Sửa lệnh…",
     "commandsTitle": "Lệnh cho {name}",

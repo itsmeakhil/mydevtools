@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Can't mask {names}; those values may show in the tab.",
     "secretsMasked": "{count, plural, one {# secret masked} other {# secrets masked}}: {names}",
     "agents": "Agents",
+    "noAgentCli": "No agent CLI found",
     "projectCommands": "Project commands",
     "editCommands": "Edit commands…",
     "commandsTitle": "Commands for {name}",

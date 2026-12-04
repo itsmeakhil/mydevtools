@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Impossibile mascherare {names}; questi valori potrebbero comparire nella scheda.",
     "secretsMasked": "{count, plural, one {# segreto mascherato} other {# segreti mascherati}}: {names}",
     "agents": "Agenti",
+    "noAgentCli": "Nessuna CLI di agenti trovata",
     "projectCommands": "Comandi del progetto",
     "editCommands": "Modifica comandi…",
     "commandsTitle": "Comandi per {name}",

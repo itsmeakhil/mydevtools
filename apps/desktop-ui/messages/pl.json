@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Nie można zamaskować {names}; te wartości mogą pojawić się w karcie.",
     "secretsMasked": "{count, plural, one {# sekret zamaskowany} few {# sekrety zamaskowane} many {# sekretów zamaskowanych} other {# sekretu zamaskowanego}}: {names}",
     "agents": "Agenci",
+    "noAgentCli": "Nie znaleziono CLI agenta",
     "projectCommands": "Polecenia projektu",
     "editCommands": "Edytuj polecenia…",
     "commandsTitle": "Polecenia dla {name}",

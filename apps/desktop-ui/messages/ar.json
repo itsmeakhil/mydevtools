@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "تعذّر إخفاء {names}؛ قد تظهر هذه القيم في علامة التبويب.",
     "secretsMasked": "{count, plural, zero {لا أسرار مخفية} one {سر واحد مخفي} two {سرّان مخفيان} few {# أسرار مخفية} many {# سرًا مخفيًا} other {# سر مخفي}}: {names}",
     "agents": "الوكلاء",
+    "noAgentCli": "لم يتم العثور على واجهة سطر أوامر لأي وكيل",
     "projectCommands": "أوامر المشروع",
     "editCommands": "تعديل الأوامر…",
     "commandsTitle": "أوامر {name}",

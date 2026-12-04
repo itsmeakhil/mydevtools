@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Δεν είναι δυνατή η απόκρυψη των {names}· αυτές οι τιμές μπορεί να εμφανιστούν στην καρτέλα.",
     "secretsMasked": "{count, plural, one {# μυστικό αποκρυμμένο} other {# μυστικά αποκρυμμένα}}: {names}",
     "agents": "Πράκτορες",
+    "noAgentCli": "Δεν βρέθηκε CLI πράκτορα",
     "projectCommands": "Εντολές έργου",
     "editCommands": "Επεξεργασία εντολών…",
     "commandsTitle": "Εντολές για {name}",

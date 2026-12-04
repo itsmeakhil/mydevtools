@@ -186,6 +186,8 @@ async function on<T>(event: string, cb: (p: T) => void): Promise<() => void> {
 export interface CommandEnd { code: number | null; ms: number }
 export const onTerminalStatus = (cb: (p: { id: string; status: TermStatus; message?: string | null; command?: CommandEnd | null; source?: StatusSource }) => void) =>
   on("terminal://status", cb)
+/** Of `names`, the agent CLIs a new pane could run (looked up in the user's login shell). */
+export const terminalAgentsInstalled = (names: string[]) => invoke<string[]>("terminal_agents_installed", { names })
 /** A tool an agent pane started, from its hooks. */
 export interface ToolFact { name: string; detail?: string | null }
 /** What an agent pane's hooks reported about its turn: the prompt it was given, or a tool it ran. */

@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "{names} maskelenemiyor; bu değerler sekmede görünebilir.",
     "secretsMasked": "{count, plural, one {# gizli bilgi maskelendi} other {# gizli bilgi maskelendi}}: {names}",
     "agents": "Ajanlar",
+    "noAgentCli": "Ajan CLI'si bulunamadı",
     "projectCommands": "Proje komutları",
     "editCommands": "Komutları düzenle…",
     "commandsTitle": "{name} komutları",

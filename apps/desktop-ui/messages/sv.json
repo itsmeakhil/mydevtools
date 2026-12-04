@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "Kan inte maskera {names}; de värdena kan synas i fliken.",
     "secretsMasked": "{count, plural, one {# hemlighet maskerad} other {# hemligheter maskerade}}: {names}",
     "agents": "Agenter",
+    "noAgentCli": "Ingen agent-CLI hittades",
     "projectCommands": "Projektkommandon",
     "editCommands": "Redigera kommandon…",
     "commandsTitle": "Kommandon för {name}",

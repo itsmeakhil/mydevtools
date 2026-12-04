@@ -3325,6 +3325,7 @@
     "secretsNotMasked": "No es pot emmascarar {names}; aquests valors poden aparèixer a la pestanya.",
     "secretsMasked": "{count, plural, one {# secret emmascarat} other {# secrets emmascarats}}: {names}",
     "agents": "Agents",
+    "noAgentCli": "No s'ha trobat cap CLI d'agent",
     "projectCommands": "Ordres del projecte",
     "editCommands": "Edita les ordres…",
     "commandsTitle": "Ordres de {name}",
