@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "fra agent",
+    "fromAgentHint": "En agent lagret denne forespørselen. Åpne og lagre den for å godkjenne den; inntil da kan den ikke bruke hemmelighetene i hvelvet eller miljøet.",
     "defaults": {
       "newRequest": "Ny forespørsel",
       "importedRequest": "Importert forespørsel",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Kopier MCP-oppsett",
     "copiedMcpConfig": "MCP-oppsett kopiert",
     "agentToolData": "Databaser agenter får lese",
+    "agentToolApi": "Agenter kan bruke API-klienten",
+    "agentToolApiHint": "De kan liste lagrede forespørsler, sende én og lagre en ny. En forespørsel en agent har lagret kan ikke bruke hemmelighetene i hvelvet eller miljøet før du åpner og lagrer den selv.",
     "agentToolDataHint": "Rader fra en tilkobling du slår på går til agenten, og dermed til modelleverandøren dens. Bare lesing: økten åpnes skrivebeskyttet, så ingenting kan skrives.",
     "agentToolDataNone": "Ingen lagrede SQL-tilkoblinger ennå.",
     "activityTab": "Aktivitet",

@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "aracıdan",
+    "fromAgentHint": "Bu isteği bir aracı kaydetti. Onaylamak için açıp kaydedin; o zamana kadar kasanızdaki ya da ortamdaki sırları kullanamaz.",
     "defaults": {
       "newRequest": "Yeni İstek",
       "importedRequest": "İçe Aktarılan İstek",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "MCP yapılandırmasını kopyala",
     "copiedMcpConfig": "MCP yapılandırması kopyalandı",
     "agentToolData": "Aracıların okuyabileceği veritabanları",
+    "agentToolApi": "Aracılar API istemcisini kullanabilir",
+    "agentToolApiHint": "Kayıtlı istekleri listeleyebilir, birini gönderebilir ve yeni bir tane kaydedebilirler. Bir aracının kaydettiği istek, siz onu açıp kendiniz kaydedene kadar kasanızdaki ya da ortamdaki sırları kullanamaz.",
     "agentToolDataHint": "Açtığınız bir bağlantının satırları aracıya, dolayısıyla model sağlayıcısına gider. Yalnızca okuma: oturum salt okunur açılır, bu yüzden hiçbir şey yazılamaz.",
     "agentToolDataNone": "Henüz kayıtlı SQL bağlantısı yok.",
     "activityTab": "Etkinlik",

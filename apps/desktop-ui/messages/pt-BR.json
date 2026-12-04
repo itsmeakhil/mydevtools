@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "do agente",
+    "fromAgentHint": "Um agente salvou esta requisição. Abra e salve para aprová-la; até então ela não pode usar os segredos do cofre nem do ambiente.",
     "defaults": {
       "newRequest": "Nova Requisição",
       "importedRequest": "Requisição Importada",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Copiar configuração MCP",
     "copiedMcpConfig": "Configuração MCP copiada",
     "agentToolData": "Bancos de dados que os agentes podem ler",
+    "agentToolApi": "Os agentes podem usar o cliente de API",
+    "agentToolApiHint": "Podem listar as requisições salvas, enviar uma e salvar uma nova. Uma requisição salva por um agente não pode usar os segredos do seu cofre nem do ambiente até que você a abra e salve.",
     "agentToolDataHint": "As linhas de uma conexão que você ativar vão para o agente e, portanto, para o provedor do modelo dele. Somente leitura: a sessão é aberta como somente leitura, então nada pode ser escrito.",
     "agentToolDataNone": "Ainda não há conexões SQL salvas.",
     "activityTab": "Atividade",

@@ -189,6 +189,16 @@ function CollectionItemImpl({
                         <span className="truncate text-foreground/90">
                             {getApiClientRequestDisplayName((item as CollectionRequest).name, tRoot)}
                         </span>
+                        {/* An agent wrote this one and nobody has read it yet: until a person
+                            saves it, it cannot resolve {{vault.*}} / {{env.*}}. */}
+                        {(item as CollectionRequest).createdBy === "agent" && (
+                            <span
+                                className="shrink-0 rounded-sm bg-foreground/[0.08] px-1 text-[10px] text-muted-foreground"
+                                title={tRoot("fromAgentHint")}
+                            >
+                                {tRoot("fromAgent")}
+                            </span>
+                        )}
                     </div>
                 )}
 

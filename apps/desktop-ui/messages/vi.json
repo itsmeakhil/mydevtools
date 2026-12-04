@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "từ agent",
+    "fromAgentHint": "Một agent đã lưu yêu cầu này. Mở và lưu lại để phê duyệt; trước đó nó không thể dùng bí mật trong kho hay môi trường của bạn.",
     "defaults": {
       "newRequest": "Yêu cầu mới",
       "importedRequest": "Yêu cầu đã nhập",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Sao chép cấu hình MCP",
     "copiedMcpConfig": "Đã sao chép cấu hình MCP",
     "agentToolData": "Cơ sở dữ liệu agent được đọc",
+    "agentToolApi": "Agent có thể dùng API client",
+    "agentToolApiHint": "Chúng có thể liệt kê các yêu cầu đã lưu, gửi một yêu cầu và lưu yêu cầu mới. Yêu cầu do agent lưu không thể dùng bí mật trong kho hay môi trường của bạn cho đến khi bạn tự mở và lưu nó.",
     "agentToolDataHint": "Các dòng từ kết nối bạn bật sẽ đến agent, và do đó đến nhà cung cấp mô hình của nó. Chỉ đọc: phiên được mở ở chế độ chỉ đọc, nên không thể ghi gì.",
     "agentToolDataNone": "Chưa lưu kết nối SQL nào.",
     "activityTab": "Hoạt động",

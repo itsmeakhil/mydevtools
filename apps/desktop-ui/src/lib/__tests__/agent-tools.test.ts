@@ -49,9 +49,14 @@ describe("runTool", () => {
       "db_schema",
       "db_query",
       "db_explain",
+      "api_list",
+      "api_run",
+      "api_last_response",
+      "api_save_request",
     ])
     expect(AGENT_TOOLS.tasks_list.group).toBe("tasks")
     expect(AGENT_TOOLS.db_query.group).toBe("data")
+    expect(AGENT_TOOLS.api_run.group).toBe("api")
   })
 })
 

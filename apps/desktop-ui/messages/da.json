@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "fra agent",
+    "fromAgentHint": "En agent gemte denne forespørgsel. Åbn og gem den for at godkende den; indtil da kan den ikke bruge dine hvælvings- eller miljøhemmeligheder.",
     "defaults": {
       "newRequest": "Ny anmodning",
       "importedRequest": "Importeret anmodning",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Kopiér MCP-konfiguration",
     "copiedMcpConfig": "MCP-konfiguration kopieret",
     "agentToolData": "Databaser agenter må læse",
+    "agentToolApi": "Agenter kan bruge API-klienten",
+    "agentToolApiHint": "De kan liste gemte forespørgsler, sende en og gemme en ny. En forespørgsel en agent har gemt kan ikke bruge dine hvælvings- eller miljøhemmeligheder, før du selv åbner og gemmer den.",
     "agentToolDataHint": "Rækker fra en forbindelse du slår til går til agenten og dermed til dens modeludbyder. Kun læsning: sessionen åbnes skrivebeskyttet, så intet kan skrives.",
     "agentToolDataNone": "Der er endnu ingen gemte SQL-forbindelser.",
     "activityTab": "Aktivitet",

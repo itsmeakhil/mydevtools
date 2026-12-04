@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "do agente",
+    "fromAgentHint": "Um agente guardou este pedido. Abra-o e guarde-o para o aprovar; até então não pode usar os segredos do cofre nem do ambiente.",
     "defaults": {
       "newRequest": "Novo Pedido",
       "importedRequest": "Pedido Importado",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Copiar configuração MCP",
     "copiedMcpConfig": "Configuração MCP copiada",
     "agentToolData": "Bases de dados que os agentes podem ler",
+    "agentToolApi": "Os agentes podem usar o cliente de API",
+    "agentToolApiHint": "Podem listar os pedidos guardados, enviar um e guardar um novo. Um pedido guardado por um agente não pode usar os segredos do seu cofre nem do ambiente até que o abra e o guarde você.",
     "agentToolDataHint": "As linhas de uma ligação que ativar vão para o agente e, por isso, para o fornecedor do seu modelo. Apenas leitura: a sessão é aberta só para leitura, pelo que nada pode ser escrito.",
     "agentToolDataNone": "Ainda não há ligações SQL guardadas.",
     "activityTab": "Atividade",

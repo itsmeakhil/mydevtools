@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "from agent",
+    "fromAgentHint": "An agent saved this request. Open and save it to approve it; until then it cannot use your vault or environment secrets.",
     "defaults": {
       "newRequest": "New Request",
       "importedRequest": "Imported Request",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Copy MCP config",
     "copiedMcpConfig": "MCP config copied",
     "agentToolData": "Databases agents may read",
+    "agentToolApi": "Agents can use the API client",
+    "agentToolApiHint": "They can list saved requests, send one and save a new one. A request an agent saved cannot use your vault or environment secrets until you open it and save it yourself.",
     "agentToolDataHint": "Rows from a connection you turn on go to the agent, and so to its model provider. Reads only: the session is opened read-only, so nothing can be written.",
     "agentToolDataNone": "No SQL connections saved yet.",
     "activityTab": "Activity",

@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "エージェント作成",
+    "fromAgentHint": "このリクエストはエージェントが保存しました。開いて保存すると承認されます。それまでは保管庫や環境のシークレットを使えません。",
     "defaults": {
       "newRequest": "新しいリクエスト",
       "importedRequest": "インポートされたリクエスト",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "MCP 設定をコピー",
     "copiedMcpConfig": "MCP 設定をコピーしました",
     "agentToolData": "エージェントが読めるデータベース",
+    "agentToolApi": "エージェントが API クライアントを使える",
+    "agentToolApiHint": "保存済みリクエストの一覧、1 件の送信、新規保存ができます。エージェントが保存したリクエストは、あなたが自分で開いて保存するまで、保管庫や環境のシークレットを使えません。",
     "agentToolDataHint": "オンにした接続の行はエージェントに渡り、そのモデル提供者にも渡ります。読み取りのみ: セッションは読み取り専用で開くため、書き込みはできません。",
     "agentToolDataNone": "保存された SQL 接続はまだありません。",
     "activityTab": "アクティビティ",

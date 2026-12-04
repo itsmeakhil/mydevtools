@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "daripada ejen",
+    "fromAgentHint": "Seorang ejen menyimpan permintaan ini. Buka dan simpan untuk meluluskannya; sebelum itu ia tidak boleh menggunakan rahsia bilik kebal atau persekitaran anda.",
     "defaults": {
       "newRequest": "Permintaan Baharu",
       "importedRequest": "Permintaan Diimport",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Salin konfigurasi MCP",
     "copiedMcpConfig": "Konfigurasi MCP disalin",
     "agentToolData": "Pangkalan data yang boleh dibaca ejen",
+    "agentToolApi": "Ejen boleh menggunakan klien API",
+    "agentToolApiHint": "Mereka boleh menyenaraikan permintaan tersimpan, menghantar satu dan menyimpan yang baharu. Permintaan yang disimpan ejen tidak boleh menggunakan rahsia bilik kebal atau persekitaran anda sehingga anda membukanya dan menyimpannya sendiri.",
     "agentToolDataHint": "Baris daripada sambungan yang anda buka pergi kepada ejen, jadi juga kepada penyedia modelnya. Baca sahaja: sesi dibuka baca-sahaja, jadi tiada apa boleh ditulis.",
     "agentToolDataNone": "Belum ada sambungan SQL disimpan.",
     "activityTab": "Aktiviti",

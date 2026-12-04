@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "de l'agent",
+    "fromAgentHint": "Un agent ha desat aquesta sol·licitud. Obre-la i desa-la per aprovar-la; fins aleshores no pot fer servir els secrets de la teva caixa forta ni de l'entorn.",
     "defaults": {
       "newRequest": "Petició nova",
       "importedRequest": "Petició importada",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Copia la configuració MCP",
     "copiedMcpConfig": "Configuració MCP copiada",
     "agentToolData": "Bases de dades que els agents poden llegir",
+    "agentToolApi": "Els agents poden fer servir el client d'API",
+    "agentToolApiHint": "Poden llistar les sol·licituds desades, enviar-ne una i desar-ne una de nova. Una sol·licitud desada per un agent no pot fer servir els secrets de la teva caixa forta ni de l'entorn fins que l'obris i la desis tu.",
     "agentToolDataHint": "Les files d'una connexió que activis van a l'agent i, per tant, al seu proveïdor de models. Només lectura: la sessió s'obre en mode lectura, de manera que no s'hi pot escriure res.",
     "agentToolDataNone": "Encara no hi ha connexions SQL desades.",
     "activityTab": "Activitat",

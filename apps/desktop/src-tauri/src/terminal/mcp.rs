@@ -60,6 +60,30 @@ pub const TOOLS: &[ToolSpec] = &[
         description: "Query plan for one statement (EXPLAIN, never ANALYZE, so nothing runs).",
         schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"sql":{"type":"string"}},"required":["connection","sql"],"additionalProperties":false}"#,
     },
+    ToolSpec {
+        name: "api_list",
+        group: "api",
+        description: "Saved API requests: name, method and URL as written, with variables left unresolved.",
+        schema: r#"{"type":"object","properties":{"collection":{"type":"string"}},"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "api_run",
+        group: "api",
+        description: "Send one saved request and return its masked response. A request you saved yourself cannot use the user's secrets until a person approves it.",
+        schema: r#"{"type":"object","properties":{"request":{"type":"string","description":"Request id or name from api_list"},"environment":{"type":"string"}},"required":["request"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "api_last_response",
+        group: "api",
+        description: "What a request last returned, from history: method, URL, status and when. Not the body.",
+        schema: r#"{"type":"object","properties":{"request":{"type":"string"}},"required":["request"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "api_save_request",
+        group: "api",
+        description: "Save a new request into a collection. It is marked as yours until a person opens and saves it, and cannot carry scripts.",
+        schema: r#"{"type":"object","properties":{"collection":{"type":"string"},"name":{"type":"string"},"method":{"type":"string"},"url":{"type":"string"},"headers":{"type":"object"},"body":{"type":"string"}},"required":["collection","name","url"],"additionalProperties":false}"#,
+    },
 ];
 
 pub fn tool(name: &str) -> Option<&'static ToolSpec> {
@@ -325,6 +349,13 @@ mod tests {
         let data = listing(|g| g == "data");
         let names: Vec<_> = data.iter().map(|t| t["name"].as_str().unwrap()).collect();
         assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        let api = listing(|g| g == "api");
+        let api_names: Vec<_> = api.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request"]);
+        // A script runs with the user's own sandbox and auth: not an agent's to write.
+        for t in TOOLS {
+            assert!(!t.schema.contains("Script"), "{} must not take a script", t.name);
+        }
         // Read-only is the webview's to set, so no tool offers it as an argument.
         for t in TOOLS {
             assert!(!t.schema.contains("readOnly"), "{} must not take readOnly", t.name);

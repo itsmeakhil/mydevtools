@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "dall'agente",
+    "fromAgentHint": "Un agente ha salvato questa richiesta. Aprila e salvala per approvarla; fino ad allora non può usare i segreti della cassaforte né dell'ambiente.",
     "defaults": {
       "newRequest": "Nuova richiesta",
       "importedRequest": "Richiesta importata",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Copia la configurazione MCP",
     "copiedMcpConfig": "Configurazione MCP copiata",
     "agentToolData": "Database che gli agenti possono leggere",
+    "agentToolApi": "Gli agenti possono usare il client API",
+    "agentToolApiHint": "Possono elencare le richieste salvate, inviarne una e salvarne una nuova. Una richiesta salvata da un agente non può usare i segreti della tua cassaforte né dell'ambiente finché non la apri e la salvi tu.",
     "agentToolDataHint": "Le righe di una connessione che attivi vanno all'agente, e quindi al fornitore del suo modello. Solo lettura: la sessione si apre in sola lettura, così non si può scrivere nulla.",
     "agentToolDataNone": "Nessuna connessione SQL salvata.",
     "activityTab": "Attività",

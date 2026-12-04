@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "van agent",
+    "fromAgentHint": "'n Agent het hierdie versoek gestoor. Maak oop en stoor dit om dit goed te keur; tot dan kan dit nie jou kluis- of omgewingsgeheime gebruik nie.",
     "defaults": {
       "newRequest": "Nuwe versoek",
       "importedRequest": "Ingevoerde versoek",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Kopieer MCP-konfigurasie",
     "copiedMcpConfig": "MCP-konfigurasie gekopieer",
     "agentToolData": "Databasisse wat agente mag lees",
+    "agentToolApi": "Agente kan die API-kliënt gebruik",
+    "agentToolApiHint": "Hulle kan gestoorde versoeke lys, een stuur en 'n nuwe een stoor. 'n Versoek wat 'n agent gestoor het kan nie jou kluis- of omgewingsgeheime gebruik nie totdat jy dit self oopmaak en stoor.",
     "agentToolDataHint": "Rye uit 'n verbinding wat jy aanskakel gaan na die agent, en dus na sy modelverskaffer. Slegs lees: die sessie word leesalleen oopgemaak, so niks kan geskryf word nie.",
     "agentToolDataNone": "Nog geen SQL-verbindings gestoor nie.",
     "activityTab": "Aktiwiteit",

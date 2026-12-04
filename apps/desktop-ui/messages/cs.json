@@ -1846,6 +1846,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "od agenta",
+    "fromAgentHint": "Tento požadavek uložil agent. Otevřete jej a uložte, čímž jej schválíte; do té doby nemůže použít tajemství z trezoru ani z prostředí.",
     "defaults": {
       "newRequest": "Nový požadavek",
       "importedRequest": "Importovaný požadavek",
@@ -3357,6 +3359,8 @@
     "copyMcpConfig": "Kopírovat konfiguraci MCP",
     "copiedMcpConfig": "Konfigurace MCP zkopírována",
     "agentToolData": "Databáze, které mohou agenti číst",
+    "agentToolApi": "Agenti mohou používat API klienta",
+    "agentToolApiHint": "Mohou vypsat uložené požadavky, jeden odeslat a nový uložit. Požadavek uložený agentem nemůže použít tajemství z vašeho trezoru ani z prostředí, dokud jej sami neotevřete a neuložíte.",
     "agentToolDataHint": "Řádky z připojení, které zapnete, jdou agentovi, a tím i poskytovateli jeho modelu. Jen čtení: sezení se otevírá jen pro čtení, takže zapsat nelze nic.",
     "agentToolDataNone": "Zatím nejsou uložena žádná SQL připojení.",
     "activityTab": "Aktivita",

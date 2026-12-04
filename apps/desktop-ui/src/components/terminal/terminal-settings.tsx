@@ -197,6 +197,13 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
                 onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, tasks: v })}
               />
             </Row>
+            <Row label={t("agentToolApi")} htmlFor="term-tool-api" hint={t("agentToolApiHint")}>
+              <Switch
+                id="term-tool-api"
+                checked={project.agentTools?.api === true}
+                onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, api: v })}
+              />
+            </Row>
             <DataConnections projectId={project.id} allowed={project.agentTools?.data ?? []} />
             <Button
               variant="outline"
