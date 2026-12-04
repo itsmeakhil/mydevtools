@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { useConfirm } from "@/components/confirm-dialog"
+import { Lines } from "./lines"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -43,18 +44,6 @@ const TABS = [
 ] as const
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
-
-/** `+12` / `−3`, hidden when zero so a rename or a binary file stays quiet. */
-function Lines({ added, deleted }: { added: number; deleted: number }) {
-  const t = useTranslations("Workspaces")
-  if (!added && !deleted) return null
-  return (
-    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
-      {added > 0 && <span className="text-success" aria-label={t("linesAdded", { count: added })}>+{added}</span>}
-      {deleted > 0 && <span className="text-destructive" aria-label={t("linesDeleted", { count: deleted })}>−{deleted}</span>}
-    </span>
-  )
-}
 
 const LETTER_CLASS: Record<ReturnType<typeof statusKind>, string> = {
   added: "text-success",

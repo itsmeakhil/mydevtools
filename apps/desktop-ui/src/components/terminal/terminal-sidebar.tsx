@@ -21,6 +21,7 @@ import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
 import { promptView } from "@/lib/terminal/agent-facts"
 import { cn } from "@/lib/utils"
+import { Lines } from "./lines"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
   const t = useTranslations("Workspaces")
@@ -53,7 +54,13 @@ export function terminalLabel(tab: TerminalTab, id: string, titles: Record<strin
   return tab.terminalNames[id] ?? titles[id] ?? (ids.length > 1 ? `${tab.name} · ${ids.indexOf(id) + 1}` : tab.name)
 }
 
-export interface GitInfo { branch: string | null; changed: number | null }
+export interface GitInfo {
+  branch: string | null
+  changed: number | null
+  /** Lines behind the changed files; null until a poll has read the diff. */
+  added: number | null
+  deleted: number | null
+}
 
 // Tab being dragged (tab bar chip or sidebar row); module-level so both surfaces share it.
 let dragging: { projectId: string; tabId: string } | null = null
@@ -241,7 +248,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -254,6 +261,10 @@ const TerminalRow = React.memo(function TerminalRow({
   /** PR number of this workspace's folder, when the top bar has already asked `gh` about it. */
   pr?: number
   prState?: string
+  /** Lines changed in this workspace's folder, from the sidebar's own git poll. */
+  git?: GitInfo
+  /** How long this pane has been running ("3m"), while it is. */
+  runningFor?: string
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -320,17 +331,21 @@ const TerminalRow = React.memo(function TerminalRow({
         </span>
       )}
       {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
-      {age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
+      {git && <Lines added={git.added ?? 0} deleted={git.deleted ?? 0} />}
+      {runningFor
+        ? <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{t("runningFor", { duration: runningFor })}</span>
+        : age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
     </button>
   )
 })
 
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, branch, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
+  project, active, git, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
-  branch: string | null | undefined
+  /** Branch and line counts per folder, keyed by path: the project's and each worktree task's. */
+  git: Record<string, GitInfo>
   waiting: number
   statuses: Record<string, TermStatus>
   agents: Record<string, string>
@@ -346,6 +361,8 @@ const ProjectRow = React.memo(function ProjectRow({
   const locale = useLocale()
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
+  const runningSince = useTerminalStore((s) => s.runningSince)
+  const branch = git[project.path]?.branch
   const open = !project.collapsed
   const children = useTerminalStore((s) => s.children)
   const [newWorkspace, setNewWorkspace] = React.useState(false)
@@ -416,7 +433,12 @@ const ProjectRow = React.memo(function ProjectRow({
           >
             {blocks.map(({ tab, panes }) => {
               const lone = panes.length === 1 && !tab.file
-              const pr = tab.file ? null : prs[tab.worktree?.path ?? project.path]
+              const folder = tab.worktree?.path ?? project.path
+              const pr = tab.file ? null : prs[folder]
+              // A pane that has been running a while says so instead of its age:
+              // "how long has this been going" is the live question of the two.
+              const since = lone ? runningSince[panes[0].id] : undefined
+              const running = since !== undefined && now - since >= 10_000
               return (
                 <React.Fragment key={tab.id}>
                   <TerminalRow
@@ -433,6 +455,8 @@ const ProjectRow = React.memo(function ProjectRow({
                     file={!!tab.file}
                     pr={pr?.number}
                     prState={pr?.state}
+                    git={tab.file ? undefined : git[folder]}
+                    runningFor={running && since !== undefined ? duration(now - since, locale) : undefined}
                   />
                   {!lone
                     && panes.map((r) => (
@@ -587,7 +611,7 @@ export function TerminalSidebar({
             key={p.id}
             project={p}
             active={p.id === activeId}
-            branch={git[p.id]?.branch}
+            git={git}
             waiting={projectWaitingCount(p, statuses)}
             statuses={statuses}
             agents={agents}

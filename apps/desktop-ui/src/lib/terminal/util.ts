@@ -9,6 +9,16 @@ export function encodeInput(s: string): string {
   return btoa(bin)
 }
 
+/**
+ * Every folder the sidebar shows git for, once each: a project's own checkout
+ * and each worktree task's. A task without a worktree works in the project's
+ * folder, so it shares that row's figures.
+ */
+export const gitPaths = (
+  projects: readonly { path: string; tabs: readonly { worktree?: { path: string } | null }[] }[],
+): string[] =>
+  [...new Set(projects.flatMap((p) => [p.path, ...p.tabs.map((t) => t.worktree?.path ?? p.path)]))].filter(Boolean)
+
 /** PTY output base64 → raw bytes for `term.write` (xterm reassembles UTF-8 split across chunks). */
 export function decodeOutput(b64: string): Uint8Array {
   const bin = atob(b64)

@@ -26,7 +26,8 @@ import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, typ
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
 import {
-  EDITORS, editorLabel, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor, tildify,
+  EDITORS, editorLabel, gitPaths, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor,
+  tildify,
   type Editor, type PaneRect,
 } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
@@ -112,19 +113,30 @@ function useWindowFocused() {
   return focused
 }
 
-/** Branch for every project + changed count for the active one; on show/focus and every 5 s while visible. */
-function useGitInfo(visible: boolean, activeProjectId: string | null) {
+const sameGit = (a: GitInfo | undefined, b: GitInfo) =>
+  a?.branch === b.branch && a?.changed === b.changed && a?.added === b.added && a?.deleted === b.deleted
+
+/**
+ * Branch and change counts per folder, keyed by path: a project's checkout and
+ * each worktree task's own. On show/focus and every 5 s while visible.
+ *
+ * A worktree task has its own branch and its own diff, so one poll per project
+ * could only ever show the project folder's. `singleFlight` per path is the
+ * backpressure: while a folder's read is slow, its next ticks are skipped
+ * rather than queued.
+ */
+function useGitInfo(visible: boolean) {
   const [git, setGit] = React.useState<Record<string, GitInfo>>({})
   const run = React.useMemo(() => singleFlight<string>(), [])
-  const projectsKey = useTerminalStore((s) => s.projects.map((p) => `${p.id}=${p.path}`).join("\n"))
+  const pathsKey = useTerminalStore((s) => gitPaths(s.projects).join("\n"))
   React.useEffect(() => {
     if (!visible) return
     const tick = () => {
-      for (const p of S().projects) {
-        run(p.id, () => terminalGitInfo(p.path, p.id === activeProjectId))
+      for (const path of gitPaths(S().projects)) {
+        run(path, () => terminalGitInfo(path, true))
           .then((info) => {
-            if (!info) return // previous call for this project still in flight
-            setGit((g) => (g[p.id]?.branch === info.branch && g[p.id]?.changed === info.changed ? g : { ...g, [p.id]: info }))
+            if (!info) return // previous call for this folder still in flight
+            setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
           })
           .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
       }
@@ -132,7 +144,7 @@ function useGitInfo(visible: boolean, activeProjectId: string | null) {
     tick()
     const h = setInterval(tick, GIT_POLL_MS)
     return () => clearInterval(h)
-  }, [visible, activeProjectId, projectsKey, run])
+  }, [visible, pathsKey, run])
   return git
 }
 
@@ -644,7 +656,7 @@ export function TerminalLayout() {
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
   const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
-  const git = useGitInfo(toolActive && windowFocused, project?.id ?? null)
+  const git = useGitInfo(toolActive && windowFocused)
   // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
   const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
 
@@ -872,7 +884,8 @@ export function TerminalLayout() {
     [confirm, t],
   )
 
-  const info = project ? git[project.id] : undefined
+  // The status bar follows the tab on screen: a worktree task's branch and diff are its own.
+  const info = git[activeTab?.worktree?.path ?? project?.path ?? ""]
   // Closing a worktree tab: offer to delete its checkout (the branch always stays).
   const offerRemoveWorktree = React.useCallback(
     async (wt: Worktree) => {

@@ -71,7 +71,10 @@ export const terminalKill = (id: string) => invoke<void>("terminal_kill", { id }
 /** Drop the saved scrollback (⌘K), so a remount doesn't replay what was cleared. */
 export const terminalClearScrollback = (id: string) => invoke<void>("terminal_clear_scrollback", { id })
 export const terminalGitInfo = (path: string, withChanged: boolean) =>
-  invoke<{ branch: string | null; changed: number | null }>("terminal_git_info", { path, withChanged })
+  invoke<{ branch: string | null; changed: number | null; added: number | null; deleted: number | null }>(
+    "terminal_git_info",
+    { path, withChanged },
+  )
 
 /** One changed file: `status` is git's porcelain XY code (`??` = untracked). */
 export interface GitFile {

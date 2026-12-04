@@ -7,6 +7,11 @@ use serde::Serialize;
 pub struct GitInfo {
     pub branch: Option<String>,
     pub changed: Option<u32>,
+    /// Lines added/deleted over the changed files, as the changes panel counts
+    /// them (staged plus unstaged, untracked files included). Only with
+    /// `with_changed`, and `None` when git could not answer.
+    pub added: Option<u32>,
+    pub deleted: Option<u32>,
 }
 
 /// Walk up from `dir` to the first `.git` (dir, or file with `gitdir:` for worktrees/submodules)
@@ -60,14 +65,33 @@ pub fn changed_count(dir: &Path) -> Option<u32> {
 #[tauri::command]
 pub async fn terminal_git_info(path: String, with_changed: bool) -> GitInfo {
     tauri::async_runtime::spawn_blocking(move || {
-        let dir = PathBuf::from(path);
-        GitInfo {
-            branch: read_branch(&dir),
-            changed: if with_changed { changed_count(&dir) } else { None },
-        }
+        info(&PathBuf::from(path), with_changed)
     })
     .await
     .unwrap_or_default()
+}
+
+/// What a sidebar row shows for one folder: branch, changed files, and the lines
+/// behind them when the caller asked for counts.
+pub fn info(dir: &Path, with_changed: bool) -> GitInfo {
+    let branch = read_branch(dir);
+    // One `changes` call instead of a second status plus two numstats: the row
+    // then shows the same figures as the changes panel, by construction. Falls
+    // back to the file count alone when the diff read fails.
+    match if with_changed { changes(dir).ok() } else { None } {
+        Some(c) => GitInfo {
+            branch,
+            changed: Some(c.files.len() as u32 + c.truncated),
+            added: Some(c.added),
+            deleted: Some(c.deleted),
+        },
+        None => GitInfo {
+            branch,
+            changed: if with_changed { changed_count(dir) } else { None },
+            added: None,
+            deleted: None,
+        },
+    }
 }
 
 /// Run git in `dir` without prompts and with the repo's fsmonitor off; stdout
@@ -744,6 +768,25 @@ mod tests {
         assert!(run(&["add", "."]));
         assert!(run(&["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init"]));
         Some(d)
+    }
+
+    #[test]
+    fn info_counts_lines_only_when_asked() {
+        let Some(d) = repo("info") else { return };
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("new.txt"), "a\nb\n").unwrap();
+
+        // Branch only: no diff is read, so no counts are offered.
+        let plain = info(&d, false);
+        assert_eq!(plain.branch.as_deref(), Some("main"));
+        assert_eq!((plain.changed, plain.added, plain.deleted), (None, None, None));
+
+        // The same figures the changes panel shows: the untracked file's two
+        // lines count, which a plain `git diff` would miss.
+        let full = info(&d, true);
+        assert_eq!(full.changed, Some(2));
+        assert_eq!(full.added, Some(3));
+        assert_eq!(full.deleted, Some(0));
     }
 
     fn git_in(dir: &Path, args: &[&str]) {
