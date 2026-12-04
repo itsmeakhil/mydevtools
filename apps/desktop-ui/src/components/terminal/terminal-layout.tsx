@@ -4,7 +4,7 @@ import * as React from "react"
 import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
-  IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
+  IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsMinimize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
   IconChevronDown, IconCode, IconDots, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
   IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
   IconTerminal2, IconX,
@@ -331,12 +331,11 @@ function OpenInButton({ folder, paneId }: { folder: string; paneId: string | und
 }
 
 /**
- * Pane actions for the tab in view: splitting, maximizing, closing. A menu rather than the pair of
- * toolbar buttons this replaces — the buttons sat on the bar whether or not a pane was focused, and
- * said nothing about the shortcuts. Acts on the focused pane, so it is dimmed until a pane of this
- * tab has focus.
+ * Pane actions for the tab in view: maximize as a button of its own, the rest — splitting, closing
+ * — behind a menu that names each shortcut, which the icon buttons this replaces never did. Both
+ * act on the focused pane, so they are dimmed until a pane of this tab has focus.
  */
-function PaneMenu({ tab }: { tab: TerminalTab | undefined }) {
+function PaneActions({ tab }: { tab: TerminalTab | undefined }) {
   const t = useTranslations("Workspaces")
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const zoomed = useTerminalStore((s) => s.zoomedId)
@@ -344,48 +343,62 @@ function PaneMenu({ tab }: { tab: TerminalTab | undefined }) {
   const target = focusedId && leaves.includes(focusedId) ? focusedId : null
   const split = leaves.length > 1
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+    <>
+      {/* Maximize sits outside the menu, as the one pane action worth a click of its own. */}
+      {split && (
         <Button
           variant="ghost"
           size="icon"
           className="h-7 w-7 shrink-0"
           disabled={!target}
-          aria-label={t("palettePanes")}
-          title={t("palettePanes")}
+          onClick={() => target && S().toggleZoom(target)}
+          aria-pressed={zoomed === target}
+          aria-label={zoomed === target ? t("restorePane") : t("maximizePane")}
+          title={`${zoomed === target ? t("restorePane") : t("maximizePane")} (⌘⇧↵)`}
         >
-          <IconDots className="h-4 w-4" aria-hidden />
+          {zoomed === target
+            ? <IconArrowsMinimize className="h-4 w-4" aria-hidden />
+            : <IconArrowsMaximize className="h-4 w-4" aria-hidden />}
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-52">
-        <DropdownMenuItem onSelect={() => target && S().split(target, "row")}>
-          <IconLayoutColumns className="h-4 w-4" aria-hidden />
-          {t("splitRight")}
-          <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
-        </DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => target && S().split(target, "col")}>
-          <IconLayoutRows className="h-4 w-4" aria-hidden />
-          {t("splitDown")}
-          <DropdownMenuShortcut>⌘⇧D</DropdownMenuShortcut>
-        </DropdownMenuItem>
-        {/* Maximizing and closing a pane only mean something once the tab holds more than one. */}
-        {split && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => target && S().toggleZoom(target)}>
-              <IconArrowsMaximize className="h-4 w-4" aria-hidden />
-              {zoomed === target ? t("restorePane") : t("maximizePane")}
-              <DropdownMenuShortcut>⌘⇧↵</DropdownMenuShortcut>
-            </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => target && S().closeTerminal(target)}>
-              <IconX className="h-4 w-4" aria-hidden />
-              {t("closePane")}
-              <DropdownMenuShortcut>⌘W</DropdownMenuShortcut>
-            </DropdownMenuItem>
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      )}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 shrink-0"
+            disabled={!target}
+            aria-label={t("palettePanes")}
+            title={t("palettePanes")}
+          >
+            <IconDots className="h-4 w-4" aria-hidden />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="min-w-52">
+          <DropdownMenuItem onSelect={() => target && S().split(target, "row")}>
+            <IconLayoutColumns className="h-4 w-4" aria-hidden />
+            {t("splitRight")}
+            <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => target && S().split(target, "col")}>
+            <IconLayoutRows className="h-4 w-4" aria-hidden />
+            {t("splitDown")}
+            <DropdownMenuShortcut>⌘⇧D</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          {/* Closing a pane only means something once the tab holds more than one. */}
+          {split && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => target && S().closeTerminal(target)}>
+                <IconX className="h-4 w-4" aria-hidden />
+                {t("closePane")}
+                <DropdownMenuShortcut>⌘W</DropdownMenuShortcut>
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
   )
 }
 
@@ -466,7 +479,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
         </div>
       </div>
       <div className="flex h-8 items-center gap-1 px-2">
-        <div role="tablist" aria-label={project.name} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+        <div role="tablist" aria-label={project.name} className="flex min-w-0 shrink items-center gap-1 overflow-x-auto">
           {project.tabs.map((tab, i) => {
             const active = tab.id === project.activeTabId
             // Blocked outranks finished when a tab has both; running needs no chip here.
@@ -579,7 +592,10 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <IconPlus className="h-4 w-4" />
         </Button>
         <LaunchMenu project={project} isRepo={isRepo} />
-        <PaneMenu tab={activeTab} />
+        {/* Pane actions keep the far end; everything that makes a tab stays beside the tabs. */}
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <PaneActions tab={activeTab} />
+        </div>
       </div>
     </div>
   )
