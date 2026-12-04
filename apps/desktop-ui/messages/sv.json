@@ -3361,6 +3361,8 @@
     "agentToolData": "Databaser agenter får läsa",
     "agentToolApi": "Agenter får använda API-klienten",
     "agentToolApiHint": "De kan lista sparade förfrågningar, skicka en och spara en ny. En förfrågan som en agent sparat kan inte använda hemligheterna i ditt valv eller din miljö förrän du själv öppnar och sparar den.",
+    "agentToolNotes": "Anteckningar och att göra",
+    "agentToolNotesHint": "De kan läsa dina anteckningar och punkter, lägga text sist i en anteckning och lägga till eller ändra en punkt. Inget här skriver över eller tar bort; det en agent lägger till märks så att du hittar det.",
     "agentToolDataHint": "Rader från en anslutning du slår på går till agenten, och därmed till dess modellleverantör. Bara läsning: sessionen öppnas skrivskyddad, så inget kan skrivas.",
     "agentToolDataNone": "Inga sparade SQL-anslutningar än.",
     "activityTab": "Aktivitet",

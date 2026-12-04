@@ -3361,6 +3361,8 @@
     "agentToolData": "Databáze, které mohou agenti číst",
     "agentToolApi": "Agenti mohou používat API klienta",
     "agentToolApiHint": "Mohou vypsat uložené požadavky, jeden odeslat a nový uložit. Požadavek uložený agentem nemůže použít tajemství z vašeho trezoru ani z prostředí, dokud jej sami neotevřete a neuložíte.",
+    "agentToolNotes": "Poznámky a úkoly",
+    "agentToolNotesHint": "Mohou číst vaše poznámky a úkoly, přidat text na konec poznámky a přidat nebo změnit úkol. Nic tady nepřepisuje ani nemaže; co agent přidá, je označeno, abyste to našli.",
     "agentToolDataHint": "Řádky z připojení, které zapnete, jdou agentovi, a tím i poskytovateli jeho modelu. Jen čtení: sezení se otevírá jen pro čtení, takže zapsat nelze nic.",
     "agentToolDataNone": "Zatím nejsou uložena žádná SQL připojení.",
     "activityTab": "Aktivita",

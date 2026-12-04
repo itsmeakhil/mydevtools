@@ -3361,6 +3361,8 @@
     "agentToolData": "Databases die agents mogen lezen",
     "agentToolApi": "Agents mogen de API-client gebruiken",
     "agentToolApiHint": "Ze kunnen opgeslagen verzoeken opsommen, er een versturen en een nieuw verzoek opslaan. Een verzoek dat een agent opsloeg kan je kluis- en omgevingsgeheimen niet gebruiken tot je het zelf opent en opslaat.",
+    "agentToolNotes": "Notities en taken",
+    "agentToolNotesHint": "Ze kunnen je notities en taken lezen, tekst aan het eind van een notitie zetten, en een taak toevoegen of wijzigen. Niets hiervan overschrijft of verwijdert; wat een agent toevoegt krijgt een label zodat je het terugvindt.",
     "agentToolDataHint": "Rijen uit een verbinding die je aanzet gaan naar de agent, en dus naar zijn modelaanbieder. Alleen lezen: de sessie wordt alleen-lezen geopend, dus er kan niets worden geschreven.",
     "agentToolDataNone": "Nog geen SQL-verbindingen opgeslagen.",
     "activityTab": "Activiteit",

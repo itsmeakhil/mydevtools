@@ -3361,6 +3361,8 @@
     "agentToolData": "Databaser agenter må læse",
     "agentToolApi": "Agenter kan bruge API-klienten",
     "agentToolApiHint": "De kan liste gemte forespørgsler, sende en og gemme en ny. En forespørgsel en agent har gemt kan ikke bruge dine hvælvings- eller miljøhemmeligheder, før du selv åbner og gemmer den.",
+    "agentToolNotes": "Noter og opgaver",
+    "agentToolNotesHint": "De kan læse dine noter og opgaver, føje tekst til slutningen af en note og tilføje eller ændre en opgave. Intet her overskriver eller sletter; hvad en agent tilføjer, er mærket, så du kan finde det.",
     "agentToolDataHint": "Rækker fra en forbindelse du slår til går til agenten og dermed til dens modeludbyder. Kun læsning: sessionen åbnes skrivebeskyttet, så intet kan skrives.",
     "agentToolDataNone": "Der er endnu ingen gemte SQL-forbindelser.",
     "activityTab": "Aktivitet",

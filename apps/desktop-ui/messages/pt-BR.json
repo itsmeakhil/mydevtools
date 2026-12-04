@@ -3361,6 +3361,8 @@
     "agentToolData": "Bancos de dados que os agentes podem ler",
     "agentToolApi": "Os agentes podem usar o cliente de API",
     "agentToolApiHint": "Podem listar as requisições salvas, enviar uma e salvar uma nova. Uma requisição salva por um agente não pode usar os segredos do seu cofre nem do ambiente até que você a abra e salve.",
+    "agentToolNotes": "Notas e tarefas",
+    "agentToolNotesHint": "Podem ler suas notas e tarefas, acrescentar texto ao fim de uma nota e criar ou alterar uma tarefa. Nada aqui substitui nem exclui; o que um agente acrescenta fica etiquetado para você encontrar.",
     "agentToolDataHint": "As linhas de uma conexão que você ativar vão para o agente e, portanto, para o provedor do modelo dele. Somente leitura: a sessão é aberta como somente leitura, então nada pode ser escrito.",
     "agentToolDataNone": "Ainda não há conexões SQL salvas.",
     "activityTab": "Atividade",

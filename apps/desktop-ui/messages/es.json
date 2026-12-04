@@ -3361,6 +3361,8 @@
     "agentToolData": "Bases de datos que los agentes pueden leer",
     "agentToolApi": "Los agentes pueden usar el cliente de API",
     "agentToolApiHint": "Pueden listar las solicitudes guardadas, enviar una y guardar una nueva. Una solicitud guardada por un agente no puede usar los secretos de tu bóveda ni del entorno hasta que la abras y la guardes tú.",
+    "agentToolNotes": "Notas y tareas",
+    "agentToolNotesHint": "Pueden leer tus notas y tareas, añadir texto al final de una nota y añadir o cambiar una tarea. Nada de esto sobrescribe ni borra; lo que añade un agente queda etiquetado para que lo encuentres.",
     "agentToolDataHint": "Las filas de una conexión que active van al agente y, por tanto, a su proveedor de modelos. Solo lectura: la sesión se abre en modo lectura, así que no se puede escribir nada.",
     "agentToolDataNone": "Aún no hay conexiones SQL guardadas.",
     "activityTab": "Actividad",

@@ -3361,6 +3361,8 @@
     "agentToolData": "Datenbanken, die Agenten lesen dürfen",
     "agentToolApi": "Agenten dürfen den API-Client nutzen",
     "agentToolApiHint": "Sie können gespeicherte Anfragen auflisten, eine senden und eine neue speichern. Eine von einem Agenten gespeicherte Anfrage kann Ihre Tresor- und Umgebungsgeheimnisse erst nutzen, wenn Sie sie selbst öffnen und speichern.",
+    "agentToolNotes": "Notizen und Aufgaben",
+    "agentToolNotesHint": "Sie können Ihre Notizen und Aufgaben lesen, Text an eine Notiz anhängen und eine Aufgabe anlegen oder ändern. Nichts hiervon überschreibt oder löscht; was ein Agent anlegt, ist markiert und darum auffindbar.",
     "agentToolDataHint": "Zeilen aus einer Verbindung, die Sie einschalten, gehen an den Agenten und damit an seinen Modellanbieter. Nur lesend: die Sitzung wird nur zum Lesen geöffnet, es kann also nichts geschrieben werden.",
     "agentToolDataNone": "Noch keine SQL-Verbindungen gespeichert.",
     "activityTab": "Aktivität",

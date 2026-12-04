@@ -3361,6 +3361,8 @@
     "agentToolData": "Bazy danych, które agenci mogą czytać",
     "agentToolApi": "Agenci mogą korzystać z klienta API",
     "agentToolApiHint": "Mogą wypisać zapisane żądania, wysłać jedno i zapisać nowe. Żądanie zapisane przez agenta nie może użyć sekretów z twojego sejfu ani środowiska, dopóki sam go nie otworzysz i nie zapiszesz.",
+    "agentToolNotes": "Notatki i zadania",
+    "agentToolNotesHint": "Mogą czytać twoje notatki i zadania, dopisywać tekst na końcu notatki oraz dodawać lub zmieniać zadanie. Nic tutaj nie nadpisuje ani nie usuwa; to, co doda agent, jest oznaczone, żebyś to znalazł.",
     "agentToolDataHint": "Wiersze z włączonego połączenia trafiają do agenta, a więc i do dostawcy jego modelu. Tylko czytanie: sesja otwierana jest w trybie tylko do odczytu, więc nic nie da się zapisać.",
     "agentToolDataNone": "Nie zapisano jeszcze żadnych połączeń SQL.",
     "activityTab": "Aktywność",

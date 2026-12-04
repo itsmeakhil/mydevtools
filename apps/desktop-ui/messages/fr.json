@@ -3361,6 +3361,8 @@
     "agentToolData": "Bases de données que les agents peuvent lire",
     "agentToolApi": "Les agents peuvent utiliser le client d'API",
     "agentToolApiHint": "Ils peuvent lister les requêtes enregistrées, en envoyer une et en enregistrer une nouvelle. Une requête enregistrée par un agent ne peut pas utiliser les secrets de votre coffre ni de l'environnement avant que vous l'ouvriez et l'enregistriez vous-même.",
+    "agentToolNotes": "Notes et tâches",
+    "agentToolNotesHint": "Ils peuvent lire vos notes et vos tâches, ajouter du texte à la fin d'une note, et créer ou modifier une tâche. Rien ici n'écrase ni ne supprime ; ce qu'un agent ajoute est étiqueté pour que vous le retrouviez.",
     "agentToolDataHint": "Les lignes d'une connexion que vous activez vont à l'agent, et donc au fournisseur de son modèle. Lecture seule : la session est ouverte en lecture seule, rien ne peut donc être écrit.",
     "agentToolDataNone": "Aucune connexion SQL enregistrée pour l'instant.",
     "activityTab": "Activité",

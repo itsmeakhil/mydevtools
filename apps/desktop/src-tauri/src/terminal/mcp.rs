@@ -37,6 +37,42 @@ pub const TOOLS: &[ToolSpec] = &[
         schema: r#"{"type":"object","additionalProperties":false}"#,
     },
     ToolSpec {
+        name: "todo_list",
+        group: "tasks",
+        description: "The user's to-do list: text, status and tags. Not the terminal's task tabs (tasks_list).",
+        schema: r#"{"type":"object","properties":{"status":{"type":"string","enum":["not-started","ongoing","completed"]}},"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "todo_add",
+        group: "tasks",
+        description: "Add one to-do. It is tagged `agent`, so the user can find and remove what you added.",
+        schema: r#"{"type":"object","properties":{"text":{"type":"string"},"status":{"type":"string","enum":["not-started","ongoing","completed"]},"tags":{"type":"array","items":{"type":"string"}},"dueDate":{"type":"string"}},"required":["text"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "todo_update",
+        group: "tasks",
+        description: "Change one to-do's status or text. There is no tool that deletes or archives one.",
+        schema: r#"{"type":"object","properties":{"task":{"type":"string","description":"Task id from todo_list"},"status":{"type":"string","enum":["not-started","ongoing","completed"]},"text":{"type":"string"}},"required":["task"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_list",
+        group: "notes",
+        description: "The user's notes: id, title and when each changed. No bodies.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_read",
+        group: "notes",
+        description: "One note's text, by id or title.",
+        schema: r#"{"type":"object","properties":{"note":{"type":"string","description":"Note id or title from notes_list"}},"required":["note"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_append",
+        group: "notes",
+        description: "Add text to the end of a note. Nothing already written is changed, and there is no tool that overwrites or deletes a note.",
+        schema: r#"{"type":"object","properties":{"note":{"type":"string"},"text":{"type":"string"}},"required":["note","text"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
         name: "db_list_connections",
         group: "data",
         description: "List the database connections this project may read. Returns id, name and engine; never a host, user or password.",
@@ -346,6 +382,20 @@ mod tests {
         }
         assert!(tool("tasks_list").is_some() && tool("nope").is_none());
         // A project with only the data group on gets exactly the data tools.
+        let tasks = listing(|g| g == "tasks");
+        let task_names: Vec<_> = tasks.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(task_names, ["tasks_list", "todo_list", "todo_add", "todo_update"]);
+        let notes = listing(|g| g == "notes");
+        let note_names: Vec<_> = notes.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(note_names, ["notes_list", "notes_read", "notes_append"]);
+        // Writing is append-only on the user's own content: nothing overwrites or removes.
+        for t in TOOLS {
+            assert!(
+                !["notes_write", "notes_delete", "todo_delete", "todo_archive"].contains(&t.name),
+                "{} must not exist",
+                t.name
+            );
+        }
         let data = listing(|g| g == "data");
         let names: Vec<_> = data.iter().map(|t| t["name"].as_str().unwrap()).collect();
         assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);

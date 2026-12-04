@@ -3361,6 +3361,8 @@
     "agentToolData": "Databases agents may read",
     "agentToolApi": "Agents can use the API client",
     "agentToolApiHint": "They can list saved requests, send one and save a new one. A request an agent saved cannot use your vault or environment secrets until you open it and save it yourself.",
+    "agentToolNotes": "Notes and to-dos",
+    "agentToolNotesHint": "They can read your notes and to-dos, add text to the end of a note, and add or change a to-do. Nothing here overwrites or deletes; what an agent adds is tagged so you can find it.",
     "agentToolDataHint": "Rows from a connection you turn on go to the agent, and so to its model provider. Reads only: the session is opened read-only, so nothing can be written.",
     "agentToolDataNone": "No SQL connections saved yet.",
     "activityTab": "Activity",

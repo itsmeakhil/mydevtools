@@ -2,6 +2,8 @@ import { useTerminalStore } from "@/store/terminal-store"
 import { taskList } from "./tasks"
 import { DATA_TOOLS } from "./data"
 import { API_TOOLS } from "./api"
+import { TODO_TOOLS } from "./todos"
+import { NOTES_TOOLS } from "./notes"
 import type { ToolFn } from "./tools"
 
 /**
@@ -19,6 +21,8 @@ export const AGENT_TOOLS: Record<string, { group: string; run: ToolFn }> = {
       return { tasks: taskList(project, s.statuses) }
     },
   },
+  ...TODO_TOOLS,
+  ...NOTES_TOOLS,
   ...DATA_TOOLS,
   ...API_TOOLS,
 }

@@ -3361,6 +3361,8 @@
     "agentToolData": "Databaser agenter får lese",
     "agentToolApi": "Agenter kan bruke API-klienten",
     "agentToolApiHint": "De kan liste lagrede forespørsler, sende én og lagre en ny. En forespørsel en agent har lagret kan ikke bruke hemmelighetene i hvelvet eller miljøet før du åpner og lagrer den selv.",
+    "agentToolNotes": "Notater og oppgaver",
+    "agentToolNotesHint": "De kan lese notatene og oppgavene dine, legge tekst til slutten av et notat, og legge til eller endre en oppgave. Ingenting her overskriver eller sletter; det en agent legger til, merkes slik at du finner det.",
     "agentToolDataHint": "Rader fra en tilkobling du slår på går til agenten, og dermed til modelleverandøren dens. Bare lesing: økten åpnes skrivebeskyttet, så ingenting kan skrives.",
     "agentToolDataNone": "Ingen lagrede SQL-tilkoblinger ennå.",
     "activityTab": "Aktivitet",

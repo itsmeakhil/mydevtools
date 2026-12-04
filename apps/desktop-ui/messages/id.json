@@ -3361,6 +3361,8 @@
     "agentToolData": "Basis data yang boleh dibaca agen",
     "agentToolApi": "Agen boleh memakai klien API",
     "agentToolApiHint": "Mereka dapat mendaftar permintaan tersimpan, mengirim satu, dan menyimpan yang baru. Permintaan yang disimpan agen tidak dapat memakai rahasia vault atau lingkungan Anda sampai Anda membukanya dan menyimpannya sendiri.",
+    "agentToolNotes": "Catatan dan tugas",
+    "agentToolNotesHint": "Mereka dapat membaca catatan dan tugas Anda, menambahkan teks di akhir catatan, serta menambah atau mengubah tugas. Tidak ada yang menimpa atau menghapus di sini; yang ditambahkan agen diberi tanda agar Anda dapat menemukannya.",
     "agentToolDataHint": "Baris dari koneksi yang Anda hidupkan dikirim ke agen, jadi juga ke penyedia modelnya. Hanya baca: sesi dibuka baca-saja, sehingga tidak ada yang bisa ditulis.",
     "agentToolDataNone": "Belum ada koneksi SQL yang disimpan.",
     "activityTab": "Aktivitas",

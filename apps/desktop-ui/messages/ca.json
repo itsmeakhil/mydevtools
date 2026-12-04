@@ -3361,6 +3361,8 @@
     "agentToolData": "Bases de dades que els agents poden llegir",
     "agentToolApi": "Els agents poden fer servir el client d'API",
     "agentToolApiHint": "Poden llistar les sol·licituds desades, enviar-ne una i desar-ne una de nova. Una sol·licitud desada per un agent no pot fer servir els secrets de la teva caixa forta ni de l'entorn fins que l'obris i la desis tu.",
+    "agentToolNotes": "Notes i tasques",
+    "agentToolNotesHint": "Poden llegir les teves notes i tasques, afegir text al final d'una nota i afegir o canviar una tasca. Aquí res no sobreescriu ni esborra; el que afegeix un agent queda etiquetat perquè el puguis trobar.",
     "agentToolDataHint": "Les files d'una connexió que activis van a l'agent i, per tant, al seu proveïdor de models. Només lectura: la sessió s'obre en mode lectura, de manera que no s'hi pot escriure res.",
     "agentToolDataNone": "Encara no hi ha connexions SQL desades.",
     "activityTab": "Activitat",

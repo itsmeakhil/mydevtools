@@ -3361,6 +3361,8 @@
     "agentToolData": "Databasisse wat agente mag lees",
     "agentToolApi": "Agente kan die API-kliënt gebruik",
     "agentToolApiHint": "Hulle kan gestoorde versoeke lys, een stuur en 'n nuwe een stoor. 'n Versoek wat 'n agent gestoor het kan nie jou kluis- of omgewingsgeheime gebruik nie totdat jy dit self oopmaak en stoor.",
+    "agentToolNotes": "Notas en take",
+    "agentToolNotesHint": "Hulle kan jou notas en take lees, teks aan die einde van 'n nota voeg, en 'n taak byvoeg of verander. Niks hier oorskryf of verwyder nie; wat 'n agent byvoeg word gemerk sodat jy dit kan vind.",
     "agentToolDataHint": "Rye uit 'n verbinding wat jy aanskakel gaan na die agent, en dus na sy modelverskaffer. Slegs lees: die sessie word leesalleen oopgemaak, so niks kan geskryf word nie.",
     "agentToolDataNone": "Nog geen SQL-verbindings gestoor nie.",
     "activityTab": "Aktiwiteit",

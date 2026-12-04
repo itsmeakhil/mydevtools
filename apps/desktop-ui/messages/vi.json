@@ -3361,6 +3361,8 @@
     "agentToolData": "Cơ sở dữ liệu agent được đọc",
     "agentToolApi": "Agent có thể dùng API client",
     "agentToolApiHint": "Chúng có thể liệt kê các yêu cầu đã lưu, gửi một yêu cầu và lưu yêu cầu mới. Yêu cầu do agent lưu không thể dùng bí mật trong kho hay môi trường của bạn cho đến khi bạn tự mở và lưu nó.",
+    "agentToolNotes": "Ghi chú và việc cần làm",
+    "agentToolNotesHint": "Chúng có thể đọc ghi chú và việc cần làm của bạn, thêm văn bản vào cuối một ghi chú, và thêm hoặc sửa một việc. Không có gì ở đây ghi đè hay xóa; những gì tác nhân thêm đều được gắn thẻ để bạn tìm lại.",
     "agentToolDataHint": "Các dòng từ kết nối bạn bật sẽ đến agent, và do đó đến nhà cung cấp mô hình của nó. Chỉ đọc: phiên được mở ở chế độ chỉ đọc, nên không thể ghi gì.",
     "agentToolDataNone": "Chưa lưu kết nối SQL nào.",
     "activityTab": "Hoạt động",

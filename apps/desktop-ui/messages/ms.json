@@ -3361,6 +3361,8 @@
     "agentToolData": "Pangkalan data yang boleh dibaca ejen",
     "agentToolApi": "Ejen boleh menggunakan klien API",
     "agentToolApiHint": "Mereka boleh menyenaraikan permintaan tersimpan, menghantar satu dan menyimpan yang baharu. Permintaan yang disimpan ejen tidak boleh menggunakan rahsia bilik kebal atau persekitaran anda sehingga anda membukanya dan menyimpannya sendiri.",
+    "agentToolNotes": "Nota dan tugasan",
+    "agentToolNotesHint": "Mereka boleh membaca nota dan tugasan anda, menambah teks di hujung nota, serta menambah atau mengubah tugasan. Tiada apa-apa di sini menindih atau memadam; apa yang ditambah ejen ditandakan supaya anda boleh mencarinya.",
     "agentToolDataHint": "Baris daripada sambungan yang anda buka pergi kepada ejen, jadi juga kepada penyedia modelnya. Baca sahaja: sesi dibuka baca-sahaja, jadi tiada apa boleh ditulis.",
     "agentToolDataNone": "Belum ada sambungan SQL disimpan.",
     "activityTab": "Aktiviti",
