@@ -1,0 +1,22 @@
+# Which blocking prompts can be answered from the sidebar, and the key each answer sends.
+# Ours, not herdr's: the files beside this one are a vendored copy (see NOTICE), so keeping
+# our table separate leaves them a clean import.
+#
+# Keyed by `<agent id>.<rule id>` from those manifests. A rule that is not listed here gets
+# no buttons — the row only offers "Open", and the user answers in the pane. A key must be
+# checked against that agent's current TUI before its rule is added, because a wrong key
+# answers a different option. Only the plain yes/no options are ever listed: "and don't ask
+# again" widens permission for the rest of the session and stays a decision made in the pane.
+#
+# Allowed keys: 1, 2, 3, y, n, enter, esc (see `KEYS` in answers.rs).
+
+# "Do you want to proceed?" for a shell command. 1 = Yes; esc leaves it refused
+# without typing the "tell Claude what to do differently" text.
+[claude.bash_permission_prompt]
+yes = "1"
+no = "esc"
+
+# Same shape for edits and the other tool approvals.
+[claude.generic_permission_prompt]
+yes = "1"
+no = "esc"

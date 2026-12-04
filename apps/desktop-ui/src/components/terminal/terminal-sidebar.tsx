@@ -8,12 +8,18 @@ import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { WorktreeDialog } from "@/components/terminal/launch-menu"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
-import { terminalAgentUsage, type AgentUsage, type PullRequest } from "@/lib/desktop/terminal-bridge"
+import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
+import { isDesktop } from "@/lib/desktop/is-desktop"
+import {
+  terminalAgentUsage, terminalAnswer, terminalPrompt,
+  type AgentUsage, type PromptInfo, type PullRequest, type ToolFact,
+} from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
-import { toolLabel } from "@/lib/terminal/agent-facts"
+import { promptView } from "@/lib/terminal/agent-facts"
 import { cn } from "@/lib/utils"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
@@ -129,36 +135,100 @@ function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
       {items.map((it) => {
         const a = attention[it.terminalId]
         // What it is blocked on, in order of how much it tells you: the program's own
-        // reason, how a long shell command ended, else the tool its hooks last reported.
-        const detail =
+        // reason, how a long shell command ended, else what the row reads off the pane.
+        const reason =
           a?.message ??
           (a?.command
             ? a.command.code
               ? t("commandFailed", { code: a.command.code, duration: duration(a.command.ms, locale) })
               : t("commandFinished", { duration: duration(a.command.ms, locale) })
-            : toolLabel(tools[it.terminalId]))
+            : undefined)
         return (
-          <button
+          <NeedsYouRow
             key={it.terminalId}
-            type="button"
-            onClick={() => focusTerminal(it.terminalId)}
-            title={detail}
-            className="flex w-full items-start gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] text-foreground/90 transition-colors hover:bg-foreground/[0.05]"
-          >
-            <span className="flex h-5 items-center"><StatusDot status={it.status} /></span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-baseline gap-2">
-                <span className="min-w-0 truncate">
-                  {it.projectName} / {labelOf(it.projectId, it.terminalId, it.terminalName)}
-                </span>
-                <AgentTag agent={agents[it.terminalId]} />
-                {a && <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{ago(a.since, now, locale)}</span>}
-              </span>
-              {detail && <span className="block truncate text-[12px] text-muted-foreground">{detail}</span>}
-            </span>
-          </button>
+            item={it}
+            reason={reason}
+            label={`${it.projectName} / ${labelOf(it.projectId, it.terminalId, it.terminalName)}`}
+            agent={agents[it.terminalId]}
+            tool={tools[it.terminalId]}
+            since={a?.since}
+            now={now}
+            onOpen={() => focusTerminal(it.terminalId)}
+          />
         )
       })}
+    </div>
+  )
+}
+
+/**
+ * One row of the Needs-you box. A blocked pane is asked what it is waiting on, and when
+ * that prompt is one we have verified keys for, the row offers its answers: a click sends
+ * exactly one key, and Rust refuses it if the screen moved on meanwhile.
+ */
+function NeedsYouRow({
+  item, reason, label, agent, tool, since, now, onOpen,
+}: {
+  item: NeedsYouItem
+  reason?: string
+  label: string
+  agent?: string
+  tool?: ToolFact
+  since?: number
+  now: number
+  onOpen: () => void
+}) {
+  const t = useTranslations("Workspaces")
+  const locale = useLocale()
+  const [prompt, setPrompt] = React.useState<PromptInfo | null>(null)
+  const [reread, rereadPrompt] = React.useReducer((n: number) => n + 1, 0)
+  const blocked = item.status === "waiting"
+
+  React.useEffect(() => {
+    // Not blocked: leave whatever was read last in place; `promptView` below ignores it
+    // until the pane blocks again, and `since` changing re-reads it then.
+    if (!blocked || !isDesktop()) return
+    let live = true
+    terminalPrompt(item.terminalId).then((p) => void (live && setPrompt(p)), () => {})
+    return () => void (live = false)
+  }, [blocked, item.terminalId, since, reread])
+
+  const view = promptView(blocked ? prompt : null, tool)
+  const detail = reason ?? view.detail
+  const answer = (name: string) => {
+    if (!view.rule) return
+    terminalAnswer(item.terminalId, view.rule, name).then(
+      () => setPrompt(null), // the next poll brings the pane's new status
+      (e: unknown) => {
+        const msg = e instanceof Error ? e.message : String(e)
+        toast.error(msg === "prompt changed" ? t("promptChanged") : msg)
+        rereadPrompt()
+      },
+    )
+  }
+
+  return (
+    <div className="rounded-lg px-1.5 py-1 transition-colors hover:bg-foreground/[0.05]">
+      <button type="button" onClick={onOpen} title={detail} className="flex w-full items-start gap-2 text-left text-[13px] text-foreground/90">
+        <span className="flex h-5 items-center"><StatusDot status={item.status} /></span>
+        <span className="min-w-0 flex-1">
+          <span className="flex items-baseline gap-2">
+            <span className="min-w-0 truncate">{label}</span>
+            <AgentTag agent={agent} />
+            {since && <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{ago(since, now, locale)}</span>}
+          </span>
+          {detail && <span className="block truncate text-[12px] text-muted-foreground">{detail}</span>}
+        </span>
+      </button>
+      {view.answers.length > 0 && (
+        <div className="flex gap-1 pl-5 pt-1">
+          {view.answers.map((name) => (
+            <Button key={name} variant="outline" size="sm" className="h-6 px-2 text-[11px]" onClick={() => answer(name)}>
+              {name === "yes" ? t("answerYes") : name === "no" ? t("answerNo") : name}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

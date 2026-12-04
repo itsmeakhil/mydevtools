@@ -186,6 +186,16 @@ async function on<T>(event: string, cb: (p: T) => void): Promise<() => void> {
 export interface CommandEnd { code: number | null; ms: number }
 export const onTerminalStatus = (cb: (p: { id: string; status: TermStatus; message?: string | null; command?: CommandEnd | null; source?: StatusSource }) => void) =>
   on("terminal://status", cb)
+/** What a blocked pane is waiting on: the rule its agent's screen matches, and the answers it allows. */
+export interface PromptInfo { agent: string; rule: string; answers: string[]; tail: string }
+/** `null` when the pane is not blocked on a prompt we can read. */
+export const terminalPrompt = (id: string) => invoke<PromptInfo | null>("terminal_prompt", { id })
+/**
+ * Send one key for the prompt on screen. Rust re-checks that the pane is still blocked on
+ * `rule` and rejects with "prompt changed" otherwise, so an answer never lands on the next prompt.
+ */
+export const terminalAnswer = (id: string, rule: string, answer: string) =>
+  invoke<void>("terminal_answer", { id, rule, answer })
 /** Of `names`, the agent CLIs a new pane could run (looked up in the user's login shell). */
 export const terminalAgentsInstalled = (names: string[]) => invoke<string[]>("terminal_agents_installed", { names })
 /** A tool an agent pane started, from its hooks. */

@@ -282,6 +282,8 @@ pub fn run() {
             terminal::hooks::terminal_clear_waiting,
             terminal::hooks::terminal_agent_facts,
             terminal::detect::terminal_agents_installed,
+            terminal::answers::terminal_prompt,
+            terminal::answers::terminal_answer,
             terminal::git::terminal_git_info,
             terminal::git::terminal_git_changes,
             terminal::git::terminal_git_commits,

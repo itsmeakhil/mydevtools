@@ -213,6 +213,17 @@ impl Session {
         self.det.lock().unwrap().agent_id()
     }
 
+    /// Agent, rule and state matching the screen right now (see `detect::Pane::detect_now`).
+    pub fn detect_now(&self) -> Option<(&'static str, &'static str, super::detect::State)> {
+        self.det.lock().unwrap().detect_now()
+    }
+
+    /// One key for a prompt the user answered from the sidebar: the same bytes typing it
+    /// would send. Checked against the screen first (see `answers.rs`).
+    pub fn write_key(&self, bytes: &[u8]) -> Result<(), String> {
+        self.write(bytes)
+    }
+
     pub fn scrollback(&self) -> Vec<u8> {
         self.masked(self.inner.lock().unwrap().scrollback.snapshot())
     }

@@ -39,6 +39,9 @@ pub struct Manifest {
 
 #[derive(Deserialize)]
 struct Rule {
+    /// Rule name from the manifest; what `answers.toml` keys its buttons by.
+    #[serde(default)]
+    id: String,
     state: Option<State>,
     #[serde(default)]
     priority: i32,
@@ -112,9 +115,20 @@ pub struct Screen<'a> {
     pub progress: &'a str,
 }
 
+/// What the screen matched: the state to report, and the rule that won (empty when no rule
+/// matched at all, i.e. a known agent sitting at its prompt).
+pub struct Match<'a> {
+    pub state: State,
+    pub rule: &'a str,
+}
+
 impl Manifest {
+    pub fn state(&self, s: &Screen) -> Option<State> {
+        self.detect(s).map(|m| m.state)
+    }
+
     /// `None` when the winning rule says the screen isn't live state (a transcript viewer).
-    pub fn detect(&self, s: &Screen) -> Option<State> {
+    pub fn detect(&self, s: &Screen) -> Option<Match<'_>> {
         let mut best: Option<&Rule> = None;
         for r in &self.rules {
             // Ties go to the earlier rule.
@@ -128,9 +142,9 @@ impl Manifest {
         }
         match best {
             // A known agent with nothing on screen to say otherwise sits at its prompt.
-            None => Some(State::Idle),
+            None => Some(Match { state: State::Idle, rule: "" }),
             Some(r) if r.skip_state_update => None,
-            Some(r) => Some(r.state.unwrap_or(State::Unknown)),
+            Some(r) => Some(Match { state: r.state.unwrap_or(State::Unknown), rule: &r.id }),
         }
     }
 }
@@ -308,8 +322,19 @@ impl Pane {
         }
         self.dirty = false;
         let text = self.screen.screen().contents();
-        let state = agent.detect(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
+        let state = agent.state(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
         self.transition(state)
+    }
+
+    /// The agent and rule matching the screen **as it is now**, re-detected rather than read
+    /// from the last poll: what answering a prompt must agree with, so there is no gap
+    /// between seeing a prompt and sending a key for it. `None` when no agent is in front or
+    /// no rule matched (the agent is at its prompt, nothing to answer).
+    pub fn detect_now(&self) -> Option<(&'static str, &'static str, State)> {
+        let agent = self.agent?;
+        let text = self.screen.screen().contents();
+        let m = agent.detect(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
+        (!m.rule.is_empty()).then_some((agent.id.as_str(), m.rule, m.state))
     }
 
     fn transition(&mut self, state: State) -> Option<TermStatus> {
@@ -475,7 +500,12 @@ mod tests {
     }
 
     fn detect(id: &str, text: &str, title: &str) -> Option<State> {
-        agent(id).detect(&Screen { text, title, progress: "" })
+        agent(id).state(&Screen { text, title, progress: "" })
+    }
+
+    /// The rule a screen matches, as `answers.toml` names them.
+    fn rule(id: &str, text: &str) -> Option<&'static str> {
+        agent(id).detect(&Screen { text, title: "", progress: "" }).map(|m| m.rule)
     }
 
     #[test]
@@ -513,7 +543,7 @@ line_regex = ["^exact line$"]
 "#,
         )
         .unwrap();
-        let d = |t: &str| m.detect(&Screen { text: t, title: "", progress: "" });
+        let d = |t: &str| m.state(&Screen { text: t, title: "", progress: "" });
         assert_eq!(d("match win"), Some(State::Working));
         assert_eq!(d("match fallback"), Some(State::Working));
         assert_eq!(d("match win blocked"), Some(State::Idle));
@@ -549,6 +579,24 @@ line_regex = ["^exact line$"]
         assert_eq!(detect("codex", "", "⠋ my-repo"), Some(State::Working));
         assert_eq!(detect("codex", "", "Action Required"), Some(State::Blocked));
         assert_eq!(detect("codex", "• Working (12s • esc to interrupt)\n\n› ", ""), Some(State::Working));
+    }
+
+    /// `answers.toml` keys its buttons by rule id, so the id a screen matches is part of the
+    /// contract, not an internal detail.
+    #[test]
+    fn rule_ids_reach_the_caller() {
+        let bash = "Bash command\n\n  rm -rf build\n\nDo you want to proceed?\n❯ 1. Yes\n  2. Yes, and don't ask again\n  3. No, and tell Claude what to do differently (esc)";
+        assert_eq!(rule("claude", bash), Some("bash_permission_prompt"));
+        let edit = "─────────\nEdit file\n\nDo you want to proceed?\n❯ 1. Yes\n  2. No (esc to cancel)";
+        assert_eq!(rule("claude", edit), Some("generic_permission_prompt"));
+        // At its prompt nothing matched, so there is no rule and nothing to answer.
+        assert_eq!(rule("claude", "> Try \"fix the login bug\""), Some(""));
+        // Every rule in every bundled manifest carries an id (ours or herdr's).
+        for m in MANIFESTS.iter() {
+            for r in &m.rules {
+                assert!(!r.id.is_empty(), "{}: a rule has no id", m.id);
+            }
+        }
     }
 
     #[test]
