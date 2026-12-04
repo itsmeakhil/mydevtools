@@ -77,6 +77,7 @@ describe("runTool", () => {
       "api_run",
       "api_last_response",
       "api_save_request",
+      "env_list",
     ])
     expect(AGENT_TOOLS.tasks_list.group).toBe("tasks")
     expect(AGENT_TOOLS.db_query.group).toBe("data")
@@ -84,6 +85,8 @@ describe("runTool", () => {
     expect(AGENT_TOOLS.notes_append.group).toBe("notes")
     // The to-do tools sit behind the same gate as the terminal's task tabs.
     expect(AGENT_TOOLS.todo_add.group).toBe("tasks")
+    // Names of environments say nothing an agent with the API tools cannot already use.
+    expect(AGENT_TOOLS.env_list.group).toBe("api")
   })
 })
 

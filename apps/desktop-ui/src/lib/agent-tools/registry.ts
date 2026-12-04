@@ -4,6 +4,7 @@ import { DATA_TOOLS } from "./data"
 import { API_TOOLS } from "./api"
 import { TODO_TOOLS } from "./todos"
 import { NOTES_TOOLS } from "./notes"
+import { ENV_TOOLS } from "./env"
 import type { ToolFn } from "./tools"
 
 /**
@@ -25,4 +26,5 @@ export const AGENT_TOOLS: Record<string, { group: string; run: ToolFn }> = {
   ...NOTES_TOOLS,
   ...DATA_TOOLS,
   ...API_TOOLS,
+  ...ENV_TOOLS,
 }

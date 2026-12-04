@@ -120,6 +120,12 @@ pub const TOOLS: &[ToolSpec] = &[
         description: "Save a new request into a collection. It is marked as yours until a person opens and saves it, and cannot carry scripts.",
         schema: r#"{"type":"object","properties":{"collection":{"type":"string"},"name":{"type":"string"},"method":{"type":"string"},"url":{"type":"string"},"headers":{"type":"object"},"body":{"type":"string"}},"required":["collection","name","url"],"additionalProperties":false}"#,
     },
+    ToolSpec {
+        name: "env_list",
+        group: "api",
+        description: "Names of the user's environments and of the variables in them. Never a value: no tool reads one, and running a process with a set applied is the user's own action in New task → Environment.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
+    },
 ];
 
 pub fn tool(name: &str) -> Option<&'static ToolSpec> {
@@ -401,7 +407,12 @@ mod tests {
         assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);
         let api = listing(|g| g == "api");
         let api_names: Vec<_> = api.iter().map(|t| t["name"].as_str().unwrap()).collect();
-        assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request"]);
+        assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request", "env_list"]);
+        // No tool offers to read a secret's value or to run with a set applied.
+        for t in TOOLS {
+            assert!(!t.schema.contains("variable"), "{} must not take a variable name", t.name);
+            assert!(!["env_read", "env_get", "vault_read", "run_with_env"].contains(&t.name), "{} must not exist", t.name);
+        }
         // A script runs with the user's own sandbox and auth: not an agent's to write.
         for t in TOOLS {
             assert!(!t.schema.contains("Script"), "{} must not take a script", t.name);
