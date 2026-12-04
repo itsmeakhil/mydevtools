@@ -23,7 +23,7 @@ it — prefer them over hand-rolled markup.
    `bg-white`, `bg-black`, `#hex`, or `dark:` color pairs in feature code.
    Semantic status colors are fine when meaning-bearing (`text-destructive`,
    `text-success`, `text-warning`; HTTP method / log-level colors in tools).
-5. **Native conventions** — system font, default cursor on controls, no hover
+5. **Native conventions** — readable UI typography, default cursor on controls, no hover
    lift/glow, restrained motion, selection that feels like a source list.
 
 ## Tokens (Tailwind classes)
@@ -55,12 +55,27 @@ Page roots inside the pane must not paint `bg-background` — let the pane show.
 
 ## Typography
 
-System stack (SF Pro on macOS). Body 14px / 1.5. Sizes in use:
+Suisse Int’l if installed, then the bundled Inter Variable and system fallbacks.
+Body 14px / 1.5. Sizes in use:
 `text-[11px]` caption/section label · `text-xs` 12 small · `text-[13px]` dense UI
 (rows, toolbar, tabs) · `text-sm` 14 body · `text-[15px]` card title ·
 `text-[17px]` dialog title · `text-xl`/`text-2xl` page titles (semibold,
 `tracking-[-0.01em]`). Weights: 400, 500, 600 only (no 700+ in UI).
 Sentence case. No ALL-CAPS labels with wide tracking.
+
+### Rex reference
+
+[Rex](https://www.superlogical.com/rex) sets its 34px desktop headline in
+regular-weight Suisse Int’l with −0.035em tracking and a 1.06 line height.
+Its body uses the same family at 16px / 1.5. Tonal changes distinguish supporting
+copy, and solid neutrals give each area a clear purpose.
+
+MyDevTools uses that hierarchy at desktop-app density. The dashboard title is
+34px regular, or 28px in a split window, with a quieter subtitle. A recessed
+intro, a distinct search field, and solid tool tiles establish three levels
+without adding decoration. Warm-neutral light and dark palettes retain the
+existing user-selected accent for interaction and state. The font is available
+offline, and the code and terminal keep their monospace stacks.
 
 **`font-mono` only for code and data** — editors, JSON/HTTP bodies, keys,
 hashes, IDs, URLs inside inputs, SQL. Never for labels, buttons, headings, nav,

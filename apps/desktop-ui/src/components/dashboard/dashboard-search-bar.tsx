@@ -58,7 +58,7 @@ export function DashboardSearchBar({
   )
 
   return (
-    <div className="dashboard-search sticky top-[56px] md:top-0 z-30 space-y-2 glass-card rounded-xl px-2 py-1.5 transition-[border-color,box-shadow] duration-150 focus-within:border-primary/50 focus-within:ring-2 focus-within:ring-ring/25">
+    <div className="dashboard-search sticky top-[56px] md:top-0 z-30 space-y-2 rounded-xl border border-input bg-card px-2 py-1.5 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25">
       <div className="flex items-center gap-1 px-2">
         <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <Input
@@ -67,7 +67,7 @@ export function DashboardSearchBar({
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={tShell('searchTools')}
           aria-label={tShell('searchTools')}
-          className="h-10 min-w-0 flex-1 px-2 text-sm border-transparent bg-transparent shadow-none placeholder:text-muted-foreground/70 focus-visible:ring-0 focus-visible:border-transparent"
+          className="h-10 min-w-0 flex-1 border-0 bg-transparent px-2 text-sm shadow-none placeholder:text-muted-foreground focus-visible:ring-0"
         />
         <div className="flex shrink-0 items-center gap-1">
           {searchQuery && (
@@ -91,6 +91,7 @@ export function DashboardSearchBar({
             )}
             onClick={() => onShowFiltersChange(!showFilters)}
             aria-label="Toggle category filters"
+            aria-expanded={showFilters || filterGroup !== null}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
           </Button>

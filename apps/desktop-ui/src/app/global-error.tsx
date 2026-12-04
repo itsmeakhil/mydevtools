@@ -1,6 +1,5 @@
 'use client'
 
-import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { RotateCw } from 'lucide-react'
 import './globals.css'
@@ -13,7 +12,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={GeistMono.variable}>
       <body>
         <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
           <h1 className="text-lg font-semibold">Something went wrong</h1>

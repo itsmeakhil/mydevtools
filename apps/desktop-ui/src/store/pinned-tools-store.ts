@@ -72,10 +72,9 @@ export const usePinnedToolsStore = create<PinnedToolsStore>()(
 
 /** Returns true once the persisted state has finished rehydrating from storage. */
 export function usePinnedToolsHydrated(): boolean {
-  // `.persist` is absent during the static-export prerender (no storage on the
-  // server), so guard every access — "hydrated" is simply false there, and the
-  // real value resolves on the client where the persist API exists.
-  const [hydrated, setHydrated] = useState(() => usePinnedToolsStore.persist?.hasHydrated?.() ?? false)
+  // Keep the skeleton for both prerender and the first client render. Persist
+  // can finish synchronously in the browser, before React has hydrated.
+  const [hydrated, setHydrated] = useState(false)
   useEffect(() => {
     if (usePinnedToolsStore.persist?.hasHydrated?.()) {
       setHydrated(true)

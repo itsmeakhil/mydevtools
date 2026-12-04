@@ -67,14 +67,14 @@ export const ToolCard = React.memo(function ToolCard({
   const pinLabel = tSidebar(pinned ? 'unpin' : 'pin', { tool: displayTitle })
 
   return (
-    <Card variant="glass" className="dashboard-tool-card group/card h-full">
+    <Card className="dashboard-tool-card group/card h-full">
       <Link
         href={item.url || '#'}
         className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         title={displayTitle}
       >
         <CardContent className={cn('dashboard-tool-content flex items-start gap-3 p-3 sm:p-3', url && 'pe-10 sm:pe-10')}>
-          <div className="dashboard-tool-icon shrink-0 flex h-9 w-9 items-center justify-center rounded-lg bg-foreground/[0.05] text-primary">
+          <div className="dashboard-tool-icon shrink-0 flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
             {item.icon ? (
               <item.icon size={18} strokeWidth={1.75} />
             ) : (
@@ -83,7 +83,7 @@ export const ToolCard = React.memo(function ToolCard({
           </div>
           <div className="dashboard-tool-copy min-w-0 flex-1">
             <div className="dashboard-tool-name flex min-w-0 items-center gap-1.5">
-              <h3 className="dashboard-tool-title min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">
+              <h3 className="dashboard-tool-title min-w-0 flex-1 truncate text-sm font-medium text-foreground">
                 {displayTitle}
               </h3>
               {item.badge && (

@@ -42,7 +42,7 @@ function Stat({
   const display = useCountUp(value)
   const isZero = value === 0
   return (
-    <div className={cn('flex items-center gap-1.5 text-[13px]', isZero && 'opacity-60')}>
+    <div className="flex items-center gap-1.5 text-[13px]">
       <Icon size={14} className="shrink-0 text-muted-foreground" />
       <span
         className={cn(
@@ -74,7 +74,7 @@ export function DashboardHero({
     <>
       {/* ── Mobile Sticky Header ────────────────────────────────────────── */}
       {!desktopOnly && (
-        <div className="dashboard-mobile-hero sticky top-0 z-40 md:hidden glass-bar border-b border-border">
+        <div className="dashboard-mobile-hero sticky top-0 z-40 md:static md:hidden glass-bar border-b border-border">
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-lg bg-foreground/[0.05] flex items-center justify-center">
@@ -112,10 +112,10 @@ export function DashboardHero({
         <div className="dashboard-hero hidden md:flex min-w-0 flex-col gap-3">
           <div className="space-y-1">
             <p className="dashboard-greeting text-[13px] text-muted-foreground">{dashboardGreeting(t)}</p>
-            <h1 className="break-words text-2xl font-semibold tracking-[-0.01em] leading-tight text-foreground">
+            <h1 className="dashboard-title min-w-0 break-words text-foreground">
               {firstName ? t('welcomeBackNamed', { name: firstName }) : t('welcomeBack')}
             </h1>
-            <p className="text-sm text-muted-foreground">{t('tagline')}</p>
+            <p className="max-w-prose text-[15px] leading-normal text-muted-foreground">{t('tagline')}</p>
           </div>
 
           {/* Quick stats — quiet inline text with count-up */}

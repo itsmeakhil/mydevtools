@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Courier_Prime } from 'next/font/google'
 
@@ -126,7 +125,6 @@ export default async function RootLayout({
 
   return (
     <html lang={htmlLang} dir={dir} suppressHydrationWarning className={cn(
-      GeistSans.variable,
       GeistMono.variable,
       courierPrime.variable
     )}>

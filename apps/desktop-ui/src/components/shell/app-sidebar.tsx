@@ -362,7 +362,7 @@ export function AppSidebar() {
                 className="truncate text-[15px] font-bold leading-none tracking-wide"
                 style={{ fontFamily: 'var(--font-courier-prime), ui-monospace, monospace' }}
               >
-                mydevtools<span className="text-primary">.tech</span>
+                mydevtools<span className="desktop-wordmark-accent">.tech</span>
               </span>
             )}
           </button>

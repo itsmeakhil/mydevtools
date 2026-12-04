@@ -32,7 +32,7 @@ export function DashboardSectionHeader({
     <div className={cn('flex min-h-7 items-center justify-between gap-3', className)}>
       <div className="flex min-w-0 items-center gap-2">
         <Icon size={15} strokeWidth={1.75} className="shrink-0 text-muted-foreground" />
-        <h2 className="truncate text-[13px] font-semibold text-foreground">{title}</h2>
+        <h2 className="min-w-0 break-words text-[15px] font-medium text-foreground">{title}</h2>
         {typeof count === 'number' && (
           <span className="shrink-0 text-[13px] tabular-nums text-muted-foreground">{count}</span>
         )}
