@@ -20,7 +20,7 @@ interface DashboardPinnedSectionProps {
 const VISIBLE_CAP = 8
 
 const SKELETON_GRID_CLASS =
-  'dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'
+  'dashboard-tool-grid dashboard-curated-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'
 
 /**
  * Pinned tools section.
@@ -74,7 +74,7 @@ export function DashboardPinnedSection({
     <section className="space-y-3">
       <DashboardSectionHeader icon={Pin} title={t('sections.pinned')} count={pinnedItems.length} />
       {/* Mobile: horizontal scroll */}
-      <div className="md:hidden -mx-4 px-4">
+      <div className="dashboard-card-carousel md:hidden -mx-4 px-4">
         <HScrollFade>
           <div className="flex gap-3 overflow-x-auto scroll-snap-x pb-2 mobile-scrollbar-hide">
             {pinnedItems.map((item, index) => (
@@ -91,7 +91,7 @@ export function DashboardPinnedSection({
       {/* Desktop: grid */}
       <motion.div
         layout
-        className="dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
+        className={SKELETON_GRID_CLASS}
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((item, index) => (
@@ -110,7 +110,7 @@ export function DashboardPinnedSection({
         </AnimatePresence>
       </motion.div>
       {overflow > 0 && (
-        <div className="hidden md:flex justify-center">
+        <div className="dashboard-grid-expand hidden md:flex justify-center">
           <Button
             type="button"
             variant="ghost"

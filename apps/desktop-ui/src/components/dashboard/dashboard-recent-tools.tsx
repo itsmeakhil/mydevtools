@@ -52,7 +52,7 @@ export function DashboardRecentTools({
         }
       />
       {/* Mobile: horizontal scroll */}
-      <div className="md:hidden -mx-4 px-4">
+      <div className="dashboard-card-carousel md:hidden -mx-4 px-4">
         <HScrollFade>
           <div className="flex gap-3 overflow-x-auto scroll-snap-x pb-2 mobile-scrollbar-hide">
             {recentItems.map((item, index) => (
@@ -73,7 +73,7 @@ export function DashboardRecentTools({
         </HScrollFade>
       </div>
       {/* Desktop: grid */}
-      <div className="dashboard-tool-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+      <div className="dashboard-tool-grid dashboard-curated-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
         {visible.map((item, index) => (
           <ToolCard
             key={`recent-${item.id}`}
@@ -86,7 +86,7 @@ export function DashboardRecentTools({
         ))}
       </div>
       {overflow > 0 && (
-        <div className="hidden md:flex justify-center">
+        <div className="dashboard-grid-expand hidden md:flex justify-center">
           <Button
             type="button"
             variant="ghost"

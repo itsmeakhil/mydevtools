@@ -74,7 +74,7 @@ export function DashboardHero({
     <>
       {/* ── Mobile Sticky Header ────────────────────────────────────────── */}
       {!desktopOnly && (
-        <div className="sticky top-0 z-40 md:hidden glass-bar border-b border-border">
+        <div className="dashboard-mobile-hero sticky top-0 z-40 md:hidden glass-bar border-b border-border">
           <div className="px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="h-9 w-9 rounded-lg bg-foreground/[0.05] flex items-center justify-center">
@@ -109,10 +109,10 @@ export function DashboardHero({
 
       {/* ── Desktop Header Section ──────────────────────────────────────── */}
       {!mobileOnly && (
-        <div className="hidden md:flex flex-col gap-3">
+        <div className="dashboard-hero hidden md:flex min-w-0 flex-col gap-3">
           <div className="space-y-1">
             <p className="dashboard-greeting text-[13px] text-muted-foreground">{dashboardGreeting(t)}</p>
-            <h1 className="text-2xl font-semibold tracking-[-0.01em] leading-tight text-foreground">
+            <h1 className="break-words text-2xl font-semibold tracking-[-0.01em] leading-tight text-foreground">
               {firstName ? t('welcomeBackNamed', { name: firstName }) : t('welcomeBack')}
             </h1>
             <p className="text-sm text-muted-foreground">{t('tagline')}</p>

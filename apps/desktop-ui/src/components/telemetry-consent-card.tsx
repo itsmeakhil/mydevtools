@@ -46,14 +46,14 @@ export function TelemetryConsentCard() {
       role="dialog"
       aria-label={t('consent.title')}
       className={cn(
-        'fixed z-[60] pointer-events-none',
+        'telemetry-consent fixed z-[60] pointer-events-none',
         'left-3 right-3',
         'bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:bottom-6 md:right-6 md:left-auto md:max-w-sm'
       )}
     >
       <div
         className={cn(
-          'glass pointer-events-auto flex flex-col gap-3 rounded-2xl p-4',
+          'glass pointer-events-auto flex max-h-[calc(100dvh-7rem)] flex-col gap-3 overflow-y-auto rounded-2xl p-4',
           'animate-in slide-in-from-bottom-2 fade-in duration-200'
         )}
       >

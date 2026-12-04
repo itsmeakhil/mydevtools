@@ -29,6 +29,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { ModeToggle } from '@/components/modeToggle'
 import { useAppUser } from '@/hooks/use-app-user'
+import { useMediaQuery } from '@/hooks/use-media-query'
 import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { usePinnedToolsForActiveWorkspace, usePinnedToolsStore, usePinWorkspaceId } from '@/store/pinned-tools-store'
 import { normalizePinnedToolPath } from '@/lib/pinned-tools-path'
@@ -321,7 +322,8 @@ export function AppSidebar() {
     )
   }
 
-  const rail = collapsed
+  const narrow = useMediaQuery('(width < 768px)')
+  const rail = collapsed || (narrow && document.documentElement.hasAttribute('data-linux-desktop'))
 
   return (
     <RailContext.Provider value={rail}>

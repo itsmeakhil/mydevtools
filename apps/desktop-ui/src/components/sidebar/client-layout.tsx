@@ -116,10 +116,10 @@ function Layout({ children }: { children: React.ReactNode }) {
           lives in a frosted content pane. */}
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         <TopBar />
-        <main className="content-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 md:rounded-[20px] md:pb-0">
+        <main className="desktop-content content-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 md:rounded-[20px] md:pb-0">
           <div className="z-20 shrink-0">
             {!inTabMode && <NavBar />}
-            <MobileDesktopHint />
+            {!isDesktop() && <MobileDesktopHint />}
           </div>
 
           {inTabMode ? (

@@ -224,7 +224,12 @@ pub fn run() {
             // scripts included, carries the CSP (see csp.rs).
             let main = app.config().app.windows.iter().find(|w| w.label == "main")
                 .ok_or("main window config missing")?;
-            tauri::WebviewWindowBuilder::from_config(app.handle(), main)?
+            let builder = tauri::WebviewWindowBuilder::from_config(app.handle(), main)?;
+            // A large minimum makes Wayland tilers scale the window buffer
+            // when a tile is smaller, distorting text instead of reflowing it.
+            #[cfg(target_os = "linux")]
+            let builder = builder.min_inner_size(420.0, 360.0);
+            builder
                 .on_web_resource_request(|_req, res| csp::apply(res))
                 .build()?;
 

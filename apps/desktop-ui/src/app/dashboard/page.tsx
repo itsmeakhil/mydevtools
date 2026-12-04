@@ -231,7 +231,7 @@ const DashboardPage: React.FC = () => {
 
   return (
     <TooltipProvider delayDuration={300} disableHoverableContent>
-    <div className="relative min-h-screen mobile-nav-offset">
+    <div className="dashboard-page relative mobile-nav-offset">
       {/* ── Mobile Sticky Header (outside padded container for full-bleed) ── */}
       <DashboardHero
         totalTools={totalTools}
@@ -240,7 +240,7 @@ const DashboardPage: React.FC = () => {
         mobileOnly
       />
 
-      <div className="px-3 pt-4 md:px-8 md:pt-8 pb-24 md:pb-12">
+      <div className="dashboard-inner px-3 pt-4 md:px-8 md:pt-8 pb-24 md:pb-12">
         <div className="max-w-6xl mx-auto space-y-5 md:space-y-6">
           {/* ── Desktop Hero (inside padded container for alignment) ── */}
           <div className="dashboard-intro">
@@ -266,7 +266,6 @@ const DashboardPage: React.FC = () => {
                 onFilterGroupChange={setFilterGroup}
                 showFilters={showFilters}
                 onShowFiltersChange={setShowFilters}
-                totalTools={totalTools}
               />
               {/* ── Curated home (launchpad) ── */}
               {showCurated && (

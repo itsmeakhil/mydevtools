@@ -104,7 +104,7 @@ export function MobileNav() {
                 "flex items-center justify-around gap-1",
                 "h-[64px] px-2 w-[calc(100%-2rem)] max-w-sm",
                 "glass-prominent chrome rounded-full",
-                "md:hidden"
+                "compact-mobile-nav md:hidden"
             )}
             role="navigation"
             aria-label="Mobile navigation"
