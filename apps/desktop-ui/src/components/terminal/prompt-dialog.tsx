@@ -12,6 +12,8 @@ import { useTerminalStore } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { submitToPane } from "@/lib/terminal/pane-input"
 import { cancelPrompt, queuePrompt, queuedFor, onQueueChange, sendable } from "@/lib/terminal/prompt-queue"
+import { activeMention, replaceMention } from "@/lib/terminal/mentions"
+import { MentionList, useMentionSuggestions, type Suggestion } from "./prompt-mentions"
 import { terminalLabel } from "./terminal-sidebar"
 
 /**
@@ -42,7 +44,15 @@ export function PromptDialog({
         p.tabs.flatMap((tab) =>
           tabLeafIds(tab)
             .filter((id) => agents[id])
-            .map((id) => ({ id, agent: agents[id], label: `${p.name} · ${terminalLabel(tab, id, titles)}` })),
+            .map((id) => ({
+              id,
+              agent: agents[id],
+              label: `${p.name} · ${terminalLabel(tab, id, titles)}`,
+              projectId: p.id,
+              // A task tab works in its own worktree; its files are the ones to offer.
+              path: tab.worktree?.path ?? p.path,
+              connections: p.agentTools?.data ?? [],
+            })),
         ),
       ),
     [projects, agents, titles],
@@ -68,6 +78,32 @@ export function PromptDialog({
   const chosen = targets.find((x) => x.id === target)
   const ready = chosen ? sendable(statuses[chosen.id]) : false
   const waiting = chosen ? queuedFor(chosen.id) : undefined
+
+  // The `@…` the caret is in, if any. Caret state rather than a ref read, so the list
+  // follows the arrow keys as well as typing.
+  const [caret, setCaret] = React.useState(0)
+  const box = React.useRef<HTMLTextAreaElement>(null)
+  const mention = activeMention(text, caret)
+  const suggestions = useMentionSuggestions({
+    query: mention?.query ?? "",
+    projectId: chosen?.projectId ?? "",
+    projectPath: chosen?.path ?? "",
+    paneId: chosen?.id ?? "",
+    connections: chosen?.connections ?? [],
+  })
+
+  const pick = async (s: Suggestion) => {
+    if (!mention) return
+    const insert = await s.insert()
+    const next = replaceMention(text, mention, insert)
+    setText(next.text)
+    setCaret(next.caret)
+    // A folder leaves the mention open so the next segment can be typed.
+    box.current?.focus()
+    requestAnimationFrame(() => box.current?.setSelectionRange(next.caret, next.caret))
+  }
+
+  const track = (e: React.SyntheticEvent<HTMLTextAreaElement>) => setCaret(e.currentTarget.selectionStart ?? 0)
 
   const send = () => {
     if (!chosen || !text.trim()) return
@@ -112,8 +148,14 @@ export function PromptDialog({
             </div>
             <Textarea
               autoFocus
+              ref={box}
               value={text}
-              onChange={(e) => setText(e.target.value)}
+              onChange={(e) => {
+                setText(e.target.value)
+                setCaret(e.target.selectionStart ?? 0)
+              }}
+              onSelect={track}
+              onClick={track}
               aria-label={t("promptTitle")}
               placeholder={t("promptPlaceholder")}
               rows={6}
@@ -121,10 +163,21 @@ export function PromptDialog({
                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                   e.preventDefault()
                   send()
+                  return
+                }
+                // Tab takes the first match, the way a shell completes a path.
+                if (e.key === "Tab" && mention && suggestions.length > 0) {
+                  e.preventDefault()
+                  void pick(suggestions[0])
                 }
               }}
               className="text-[13px]"
             />
+            {mention ? (
+              <MentionList items={suggestions} onPick={(s) => void pick(s)} />
+            ) : (
+              <p className="text-[12px] text-muted-foreground">{t("mentionHint")}</p>
+            )}
             {waiting !== undefined && (
               <p className="flex items-center justify-between gap-2 text-[12px] text-muted-foreground">
                 {t("promptWaiting")}

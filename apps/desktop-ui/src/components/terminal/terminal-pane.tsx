@@ -10,6 +10,7 @@ import { blobToBase64, imageToPaste, imageTooLarge } from "@/lib/terminal/paste-
 import "@xterm/xterm/css/xterm.css"
 import type { IMarker, Terminal as XTerm } from "@xterm/xterm"
 import { blockAt, commandText, failedTarget, onMark, outputText, type Block, type Mark } from "@/lib/terminal/blocks"
+import { rememberFailedBlock } from "@/lib/terminal/failed-block"
 import { findFileRefs } from "@/lib/terminal/file-links"
 import type { SearchAddon } from "@xterm/addon-search"
 import { terminalExists, useTerminalStore, withHelpers } from "@/store/terminal-store"
@@ -275,6 +276,10 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
         // Just finished with a failure: tick the scrollbar at its prompt.
         if (mark.kind === "D" && after !== before && after?.exit) {
           term.registerDecoration({ marker: after.prompt as IMarker, overviewRulerOptions: { color: failColor, position: "full" } })
+          // Read it now: later the buffer has scrolled and these markers are disposed.
+          const buf = term.buffer.active
+          const command = commandText(buf, after)
+          if (command) rememberFailedBlock(id, { command, exit: after.exit, output: outputText(buf, after) ?? "" })
         }
         return false
       })
