@@ -178,6 +178,21 @@ async fn tools(st: &Arc<TerminalState>, r: Req, call: bool) -> Value {
     // An unknown tool and a tool whose group is off read the same: a project's
     // enabled groups are all an agent gets to learn.
     let Some(spec) = super::mcp::tool(name).filter(|s| gate.allows(s.group)) else {
+        // A refusal at the gate never reaches the webview, so it is logged here:
+        // every call an agent makes is in the log, including the ones we say no to.
+        if let Some(app) = st.app.get() {
+            use tauri::Manager;
+            let _ = crate::router::agent_activity::log(
+                &app.state::<crate::state::AppState>(),
+                &json!({
+                    "projectId": project,
+                    "paneId": r.caller,
+                    "tool": name,
+                    "outcome": "refused",
+                    "summary": "this project does not allow that tool",
+                }),
+            );
+        }
         return err("no such tool for this project");
     };
     let Some(app) = st.app.get() else { return err("the app window is not ready") };
@@ -685,6 +700,37 @@ mod tests {
         // Another pane's token is no way in, same as every other op.
         let stolen = json!({"token": st.ctl_token("loose"), "caller": "a", "op": "tools"});
         assert_eq!(handle(&st, &stolen.to_string()).await, err("bad token"));
+        st.kill_all();
+    }
+
+    /// A pane's tools are its own project's. The project is read from the pane the
+    /// token authenticates, never from the request, so a token for a pane in one
+    /// project cannot reach a tool another project enabled.
+    #[tokio::test]
+    async fn a_panes_tools_come_from_its_own_project() {
+        let st = state();
+        pane(&st, "a", Some("p-data"));
+        pane(&st, "b", Some("p-tasks"));
+        {
+            let mut gates = st.tool_projects.lock().unwrap();
+            gates.insert("p-data".into(), ToolGate { data: vec!["conn-1".into()], ..Default::default() });
+            gates.insert("p-tasks".into(), ToolGate { tasks: true, ..Default::default() });
+        }
+
+        let names = |v: &Value| {
+            v["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+        };
+        let a = call(&st, "a", "tools", json!({})).await;
+        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        let b = call(&st, "b", "tools", json!({})).await;
+        assert_eq!(names(&b), ["tasks_list"]);
+
+        // Each pane is refused the other project's tool, and the same way an
+        // unknown tool is refused: which groups a project has on stays private.
+        assert_eq!(call(&st, "a", "tool", json!({"tool": "tasks_list"})).await, err("no such tool for this project"));
+        assert_eq!(call(&st, "b", "tool", json!({"tool": "db_query"})).await, err("no such tool for this project"));
+        // b's own tool reaches the webview hop, so the gate is what differs.
+        assert_eq!(call(&st, "b", "tool", json!({"tool": "tasks_list"})).await, err("the app window is not ready"));
         st.kill_all();
     }
 

@@ -7,6 +7,7 @@ import { agentHandlers, dispatch, registerAgentHandler } from "@/lib/agent-tools
 import { AGENT_TOOLS } from "@/lib/agent-tools/registry"
 import { runTool } from "@/lib/agent-tools/tools"
 import { runLogged } from "@/lib/agent-tools/activity"
+import { useMasterKeyStore } from "@/store/master-key-store"
 import { useTerminalStore } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 
@@ -18,7 +19,10 @@ function callSite(pane: string) {
 }
 
 const runAndLog = (body: unknown) =>
-  runLogged(body, { run: (req) => runTool(AGENT_TOOLS, req), site: callSite })
+  runLogged(body, {
+    run: (req) => runTool(AGENT_TOOLS, req, () => !useMasterKeyStore.getState().encryptionKey),
+    site: callSite,
+  })
 
 /**
  * Answers Rust's questions for as long as the app is open. Renders nothing, and is

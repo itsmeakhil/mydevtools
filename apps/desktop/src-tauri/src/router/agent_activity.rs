@@ -44,9 +44,7 @@ pub fn handle(
             )?)
         }
         ("POST", "") => {
-            let doc = event(&parse_body(body)?);
-            insert_doc(&db, KIND, &ws, doc["id"].as_str().unwrap(), &doc)?;
-            prune(&db, &ws)?;
+            let doc = write(&db, &ws, &parse_body(body)?)?;
             ApiResponse::ok(&doc)
         }
         ("DELETE", "/clear") => {
@@ -55,6 +53,23 @@ pub fn handle(
         }
         _ => Ok(ApiResponse::detail(404, "Not found")),
     }
+}
+
+fn write(db: &Connection, ws: &str, req: &Value) -> Result<Value> {
+    let doc = event(req);
+    insert_doc(db, KIND, ws, doc["id"].as_str().unwrap(), &doc)?;
+    prune(db, ws)?;
+    Ok(doc)
+}
+
+/// Record a call Rust refused before the webview ever saw it, so a refusal at the
+/// gate is in the log too. It carries no `tabId`: the pane's tab is the webview's
+/// to know, so these rows show in the audit log rather than in one task's tab.
+pub fn log(state: &AppState, req: &Value) -> Result<()> {
+    let db = state.db.lock().unwrap();
+    let ws = active_workspace(&db);
+    write(&db, &ws, req)?;
+    Ok(())
 }
 
 /// Fill in what the webview left out and cap what it sent.
