@@ -952,6 +952,27 @@ describe("terminal store", () => {
       expect(mockPrefs).toHaveBeenCalledWith("p2", false, undefined)
     })
   })
+  describe("task pinning", () => {
+    it("pins and unpins a task tab, and leaves a plain tab alone", async () => {
+      S().addProject("/x/a")
+      const id = S().projects[0].id
+      S().newTab(id, "task", { task: { managed: true } })
+      S().newTab(id, "plain")
+      const [task, plain] = S().projects[0].tabs.slice(-2)
+
+      S().setTaskPinned(id, task.id, true)
+      expect(S().projects[0].tabs.find((t) => t.id === task.id)!.task).toEqual({ managed: true, pinned: true })
+      S().setTaskPinned(id, task.id, false)
+      // Unpinning drops the key rather than storing false.
+      expect(S().projects[0].tabs.find((t) => t.id === task.id)!.task).toEqual({ managed: true })
+
+      // A tab that is not a task has nothing to pin.
+      S().setTaskPinned(id, plain.id, true)
+      expect(S().projects[0].tabs.find((t) => t.id === plain.id)!.task).toBeUndefined()
+      await jest.advanceTimersByTimeAsync(500)
+    })
+  })
+
   describe("checks", () => {
     const withCheck = serializeProjectConfig({
       version: 1,

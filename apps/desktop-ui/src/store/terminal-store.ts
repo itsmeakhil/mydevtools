@@ -253,6 +253,8 @@ interface TerminalState extends TerminalPersisted {
   ) => void
   /** Mark a task tab reviewed, or clear the mark; `undefined` drops `review` entirely. */
   setTaskReview: (projectId: string, tabId: string, review?: TabTask["review"]) => void
+  /** Pin a task tab, so it sorts first inside its project wherever its tabs are listed. */
+  setTaskPinned: (projectId: string, tabId: string, pinned: boolean) => void
   takeEnvOnStart: (terminalId: string) => Record<string, string> | undefined
   /** The pane's mask, removed as it's read; its labels stay in `masked`. Build it with `maskFor`. */
   takeMaskOnStart: (terminalId: string) => Record<string, string> | undefined
@@ -927,6 +929,18 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         focusedTerminalId: terminalId,
       }))
     },
+
+    setTaskPinned: (projectId, tabId, pinned) =>
+      mutate(
+        mapProject(projectId, (p) => ({
+          ...p,
+          tabs: p.tabs.map((t) => {
+            if (t.id !== tabId || !t.task || t.task.pinned === pinned) return t
+            const { pinned: _was, ...rest } = t.task
+            return { ...t, task: pinned ? { ...rest, pinned } : rest }
+          }),
+        })),
+      ),
 
     setTaskReview: (projectId, tabId, review) =>
       mutate(

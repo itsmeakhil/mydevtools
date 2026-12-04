@@ -6,7 +6,8 @@ import { toast } from "sonner"
 import {
   IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsMinimize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
   IconChevronDown, IconCode, IconDots, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
-  IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
+  IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPin, IconPinnedOff, IconPlus, IconKeyboard,
+  IconRefresh, IconSettings,
   IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
@@ -24,7 +25,7 @@ import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
-import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
+import { needsAttention, needsYou, pinnedFirst, tabStatus } from "@/lib/terminal/status"
 import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
 import { ChecksMenu } from "./checks-menu"
 import { useFileRunGuard } from "./use-file-run-guard"
@@ -234,11 +235,14 @@ const MERGE_METHODS = [["merge", "mergeCommit"], ["squash", "squashMerge"], ["re
  * each item types its command into the pane, so a merge or a push is still the user's keystroke.
  * PR items need `gh`; plain git ones do not, so the menu stays even without it.
  */
-function GitMenu({ gh, paneId, worktree, onArchive }: {
+function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
   gh: { available: boolean; pr: PullRequest | null } | null
   paneId: string | undefined
   /** The active tab is a worktree task, so it can be archived (closed, checkout offered up). */
   worktree: boolean
+  /** Task tabs only: whether this one is pinned, and the toggle. */
+  pinned?: boolean
+  onPin?: (on: boolean) => void
   onArchive: () => void
 }) {
   const t = useTranslations("Workspaces")
@@ -316,6 +320,12 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
           {worktree && (
             <>
               <DropdownMenuSeparator />
+              {onPin && (
+                <DropdownMenuItem onSelect={() => onPin(!pinned)}>
+                  {pinned ? <IconPinnedOff className="h-4 w-4" aria-hidden /> : <IconPin className="h-4 w-4" aria-hidden />}
+                  {pinned ? t("unpinTask") : t("pinTask")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onSelect={onArchive}>
                 <IconArchive className="h-4 w-4" aria-hidden />
                 {t("archiveWorkspace")}
@@ -492,6 +502,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
     setEditing(null)
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
+  // Pinned tasks lead here and in the sidebar, so ←/→ walk the order on screen.
+  const shownTabs = pinnedFirst(project.tabs)
   // Finder opens the folder this tab's panes run in — a worktree task's checkout
   // rather than the project folder when the tab has one. It goes through a pane
   // because that is the command that owns the system opener; any pane of the tab
@@ -525,6 +537,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
             gh={gh}
             paneId={anyPane}
             worktree={!!activeTab?.worktree}
+            pinned={activeTab?.task?.pinned === true}
+            onPin={activeTab?.task ? (on) => S().setTaskPinned(project.id, activeTab.id, on) : undefined}
             onArchive={() =>
               activeTab
               && guardClose(withHelpers(tabLeafIds(activeTab)), () => {
@@ -549,7 +563,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
       </div>
       <div className="flex h-8 items-center gap-1 px-2">
         <div role="tablist" aria-label={project.name} className="flex min-w-0 shrink items-center gap-1 overflow-x-auto">
-          {project.tabs.map((tab, i) => {
+          {shownTabs.map((tab, i) => {
             const active = tab.id === project.activeTabId
             // Blocked outranks finished when a tab has both; running needs no chip here.
             const roll = tabStatus(tab, statuses)
@@ -606,7 +620,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
                     }}
                     onKeyDown={(e) => {
                       // Roving tabindex: ←/→ (Home/End) select the neighbouring tab; F2 renames.
-                      const n = project.tabs.length
+                      const n = shownTabs.length
                       const to =
                         e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n
                           : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null
@@ -617,7 +631,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
                       }
                       if (to === null) return
                       e.preventDefault()
-                      const next = project.tabs[to]
+                      const next = shownTabs[to]
                       showTab(project.id, next)
                       tabRefs.current.get(next.id)?.focus()
                     }}

@@ -16,7 +16,10 @@ import {
   type AgentUsage, type PromptInfo, type PullRequest, type ToolFact,
 } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
-import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
+import {
+  needsYou, pinnedFirst, projectWaitingCount, readyToReview, tabStatus,
+  type NeedsYouItem, type ReadyTask, type TermStatus,
+} from "@/lib/terminal/status"
 import type { Overlap } from "@/lib/terminal/conflicts"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
@@ -109,6 +112,61 @@ function useClock() {
     return () => clearInterval(h)
   }, [])
   return now
+}
+
+/**
+ * Tasks whose agent has finished and that nobody has looked at yet, across every
+ * project. The counterpart of Needs-you: that box is work that is stuck, this one
+ * is work that is done. Neither replaces the project list below — they are a view
+ * of state over the same tabs, not a second way to organise them.
+ */
+function ReadyBox({ git }: { git: Record<string, GitInfo> }) {
+  const t = useTranslations("Workspaces")
+  const projects = useTerminalStore((s) => s.projects)
+  const prs = useTerminalStore((s) => s.prs)
+  const items = React.useMemo(() => readyToReview(projects), [projects])
+  if (!items.length) return null
+  return (
+    <div className="mx-2 mt-2 rounded-xl border border-success/40 bg-success/[0.08] p-1.5">
+      <p className="px-1.5 pb-1 pt-0.5 text-[11px] font-semibold text-foreground">
+        {t("readyToReview", { count: items.length })}
+      </p>
+      {items.map((it) => (
+        <ReadyRow key={it.tabId} item={it} git={git[it.folder]} pr={prs[it.folder]} t={t} />
+      ))}
+    </div>
+  )
+}
+
+function ReadyRow({ item, git, pr, t }: {
+  item: ReadyTask
+  git?: GitInfo
+  pr?: PullRequest | null
+  t: ReturnType<typeof useTranslations<"Workspaces">>
+}) {
+  const open = () => {
+    const s = useTerminalStore.getState()
+    s.selectTab(item.projectId, item.tabId)
+    // Focus a pane as well, so the tab opens where the work happened.
+    if (item.paneId) s.focusTerminal(item.paneId)
+  }
+  return (
+    <div className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-foreground/[0.05]">
+      <button type="button" onClick={open} className="flex min-w-0 flex-1 items-baseline gap-2 text-left text-[13px] text-foreground/90">
+        <span className="min-w-0 truncate">{`${item.projectName} / ${item.tabName}`}</span>
+        {pr?.number !== undefined && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">#{pr.number}</span>}
+        {git && <Lines added={git.added ?? 0} deleted={git.deleted ?? 0} />}
+      </button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-6 shrink-0 px-2 text-[11px]"
+        onClick={() => useTerminalStore.getState().setTaskReview(item.projectId, item.tabId, "reviewed")}
+      >
+        {t("markReviewed")}
+      </Button>
+    </div>
+  )
 }
 
 function NeedsYouBox() {
@@ -398,7 +456,7 @@ const ProjectRow = React.memo(function ProjectRow({
   const [newWorkspace, setNewWorkspace] = React.useState(false)
   // One workspace row per tab. A tab with a single pane is that row — same as before, so its
   // live shell title and rename still work; only split tabs and file tabs get a header of their own.
-  const blocks = project.tabs.map((tab) => ({ tab, panes: tabPanes(tab, children) }))
+  const blocks = pinnedFirst(project.tabs).map((tab) => ({ tab, panes: tabPanes(tab, children) }))
 
   return (
     <div>
@@ -637,6 +695,7 @@ export function TerminalSidebar({
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-2">
         <NeedsYouBox />
+        <ReadyBox git={git} />
         {projects.length > 0 && (
           <p className="px-4 pb-1 pt-3 text-[11px] font-semibold text-muted-foreground/70">{t("projects")}</p>
         )}
