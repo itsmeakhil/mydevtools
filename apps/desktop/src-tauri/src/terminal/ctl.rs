@@ -144,7 +144,7 @@ fn run(st: &TerminalState, r: Req) -> Value {
         return err(&format!("helper limit reached ({MAX_CHILDREN})"));
     }
     let cwd = match &r.worktree {
-        Some(task) => match super::git::worktree_add(Path::new(&caller.cwd()), task) {
+        Some(task) => match super::git::worktree_add(Path::new(&caller.cwd()), task, Default::default()) {
             Ok(w) => w.path,
             Err(e) => return err(&e),
         },

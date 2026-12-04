@@ -50,8 +50,16 @@ export const terminalOpenPath = (
 /** The real icon of an "open in" target's app as a PNG data URL (macOS). Rejects when the app
  *  isn't installed or the platform has no icon to read: the caller draws its glyph instead. */
 export const terminalAppIcon = (id: string) => invoke<string>("terminal_app_icon", { id })
-/** New branch + checkout for a task, beside the repo (`<repo>.worktrees/<slug>`). */
-export const terminalWorktreeAdd = (path: string, name: string) => invoke<Worktree>("terminal_worktree_add", { path, name })
+/** What a task's worktree checks out; the default is a new branch off the current HEAD. */
+export type WorktreeMode =
+  | { kind: "newBranch"; base?: string | null }
+  | { kind: "existing"; branch: string }
+  | { kind: "pr"; number: number }
+/** Worktree for a task, beside the repo (`<repo>.worktrees/<slug>`), whatever folder of it you ask from. */
+export const terminalWorktreeAdd = (path: string, name: string, mode?: WorktreeMode) =>
+  invoke<Worktree>("terminal_worktree_add", { path, name, mode: mode ?? null })
+/** Every worktree of this repo, main checkout first; `branch` is empty when detached. */
+export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
 export const terminalWorktreeRemove = (path: string) => invoke<void>("terminal_worktree_remove", { path })
 export const terminalWrite = (id: string, b64: string) => invoke<void>("terminal_write", { id, b64 })

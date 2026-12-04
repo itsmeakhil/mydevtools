@@ -152,6 +152,24 @@ pub fn pr(dir: &Path) -> GhPr {
     }
 }
 
+/// Check PR `number` out in `dir` (a detached worktree): gh resolves the branch, a
+/// fork's included, and adds the remote it needs.
+pub fn pr_checkout(dir: &Path, number: u64) -> Result<(), String> {
+    let mut cmd = std::process::Command::new("gh");
+    cmd.args(["pr", "checkout", &number.to_string()])
+        .current_dir(dir)
+        .env("GH_NO_UPDATE_NOTIFIER", "1")
+        .env("GH_PAGER", "cat")
+        .env("CLICOLOR", "0")
+        .stdin(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null());
+    match capped(cmd) {
+        Err(()) => Err("gh is not installed".into()),
+        Ok(None) => Err(format!("gh could not check out #{number}")),
+        Ok(Some(_)) => Ok(()),
+    }
+}
+
 #[tauri::command]
 pub async fn terminal_gh_pr(path: String) -> GhPr {
     tauri::async_runtime::spawn_blocking(move || pr(&std::path::PathBuf::from(path)))
