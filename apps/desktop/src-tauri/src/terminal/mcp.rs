@@ -81,14 +81,20 @@ pub const TOOLS: &[ToolSpec] = &[
     ToolSpec {
         name: "db_schema",
         group: "data",
-        description: "Tables of a connection, with columns when one table is named.",
-        schema: r#"{"type":"object","properties":{"connection":{"type":"string","description":"Connection id or name from db_list_connections"},"table":{"type":"string"}},"required":["connection"],"additionalProperties":false}"#,
+        description: "Tables of a SQL connection, with columns when one table is named. On a MongoDB connection: the databases, or the collections of one database, or a collection's fields sampled from its documents.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string","description":"Connection id or name from db_list_connections"},"table":{"type":"string"},"database":{"type":"string","description":"MongoDB only"},"collection":{"type":"string","description":"MongoDB only"}},"required":["connection"],"additionalProperties":false}"#,
     },
     ToolSpec {
         name: "db_query",
         group: "data",
         description: "Run one read-only SQL statement. The session is opened read-only, so a write cannot execute. At most 500 rows.",
         schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"sql":{"type":"string","description":"One statement"},"limit":{"type":"integer","minimum":1,"maximum":500}},"required":["connection","sql"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_find",
+        group: "data",
+        description: "Read documents from one MongoDB collection. The filter may be a query document or an aggregation pipeline; the connection is opened read-only, so nothing can write, and $out, $merge, $where, $function and $accumulator are refused. At most 500 documents.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"database":{"type":"string"},"collection":{"type":"string"},"query":{"description":"A filter document, or an array of aggregation stages"},"limit":{"type":"integer","minimum":1,"maximum":500},"skip":{"type":"integer","minimum":0},"sort":{"type":"string","description":"Field to sort by"},"direction":{"type":"string","enum":["asc","desc"]}},"required":["connection","database","collection"],"additionalProperties":false}"#,
     },
     ToolSpec {
         name: "db_explain",
@@ -404,7 +410,15 @@ mod tests {
         }
         let data = listing(|g| g == "data");
         let names: Vec<_> = data.iter().map(|t| t["name"].as_str().unwrap()).collect();
-        assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_find", "db_explain"]);
+        // Mongo is read-only through the same gate: no tool writes, drops or indexes.
+        for t in TOOLS {
+            assert!(
+                !["db_insert", "db_update", "db_delete", "db_drop", "db_create_index", "db_exec"].contains(&t.name),
+                "{} must not exist",
+                t.name
+            );
+        }
         let api = listing(|g| g == "api");
         let api_names: Vec<_> = api.iter().map(|t| t["name"].as_str().unwrap()).collect();
         assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request", "env_list"]);

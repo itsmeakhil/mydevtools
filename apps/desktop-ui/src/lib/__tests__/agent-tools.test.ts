@@ -72,6 +72,7 @@ describe("runTool", () => {
       "db_list_connections",
       "db_schema",
       "db_query",
+      "db_find",
       "db_explain",
       "api_list",
       "api_run",

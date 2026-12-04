@@ -722,7 +722,7 @@ mod tests {
             v["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect::<Vec<_>>()
         };
         let a = call(&st, "a", "tools", json!({})).await;
-        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_find", "db_explain"]);
         let b = call(&st, "b", "tools", json!({})).await;
         assert_eq!(names(&b), ["tasks_list", "todo_list", "todo_add", "todo_update"]);
 
