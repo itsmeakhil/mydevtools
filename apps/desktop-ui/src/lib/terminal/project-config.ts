@@ -17,7 +17,7 @@ export interface Workspace {
 export interface ProjectConfigV1 {
   $schema?: string
   version: 1
-  commands?: { name: string; command: string }[]
+  commands?: { name: string; command: string; check?: boolean }[]
   workspaces?: Workspace[]
 }
 
@@ -78,6 +78,8 @@ export function parseProjectConfig(text: string): Parsed {
   for (const c of commands)
     if (!isObj(c) || !str(c.name, 200) || !str(c.command) || !c.command.trim())
       return { ok: false, error: "each command needs a name and a command (plain text, no control characters)" }
+    else if (c.check !== undefined && typeof c.check !== "boolean")
+      return { ok: false, error: `command "${c.name}": check must be true or false` }
   if (!Array.isArray(workspaces) || workspaces.length > LIMITS.workspaces) return { ok: false, error: "workspaces must be a list" }
   const cleanWorkspaces: Workspace[] = []
   for (const w of workspaces) {
@@ -105,7 +107,11 @@ export function parseProjectConfig(text: string): Parsed {
     ok: true,
     config: {
       version: 1,
-      commands: (commands as { name: string; command: string }[]).map(({ name, command }) => ({ name, command })),
+      commands: (commands as { name: string; command: string; check?: boolean }[]).map(({ name, command, check }) => ({
+        name,
+        command,
+        ...(check === true && { check: true as const }),
+      })),
       workspaces: cleanWorkspaces,
     },
   }
@@ -123,7 +129,9 @@ export function serializeProjectConfig(c: ProjectConfigV1): string {
   const out = {
     $schema: SCHEMA_URL,
     version: 1,
-    ...(c.commands?.length && { commands: c.commands.map(({ name, command }) => ({ name, command })) }),
+    ...(c.commands?.length && {
+      commands: c.commands.map(({ name, command, check }) => ({ name, command, ...(check && { check: true }) })),
+    }),
     ...(c.workspaces?.length && {
       workspaces: c.workspaces.map((w) => ({
         name: w.name,

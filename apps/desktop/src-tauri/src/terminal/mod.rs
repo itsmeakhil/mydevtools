@@ -1,6 +1,7 @@
 pub mod answers;
 pub mod broker;
 pub mod checkpoint;
+pub mod checks;
 pub mod ctl;
 pub mod detect;
 pub mod env;

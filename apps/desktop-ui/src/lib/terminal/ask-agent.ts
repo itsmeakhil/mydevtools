@@ -48,6 +48,14 @@ export function askAboutResponse(r: {
   return `${parts.join("\n")}\n\n`
 }
 
+/** A check that failed, with the tail of what it printed. */
+export function askAboutCheck(c: { name: string; command?: string; code: number; timedOut?: boolean; tail: string }): string {
+  const how = c.timedOut ? "timed out" : `exited ${c.code}`
+  const parts = [`The check "${c.name}" ${how}${c.command ? ` (\`${c.command}\`)` : ""}:`]
+  if (c.tail.trim()) parts.push(fence("", clip(c.tail)))
+  return `${parts.join("\n")}\n\n`
+}
+
 /** A file, or one hunk of it, for the user to write a comment under. */
 export function askAboutDiff(d: { path: string; hunk?: string }): string {
   const parts = [`In ${d.path}:`]

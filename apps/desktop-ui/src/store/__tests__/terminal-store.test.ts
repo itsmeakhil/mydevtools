@@ -4,6 +4,7 @@ const mockKill = jest.fn()
 const mockFileRead = jest.fn()
 const mockFileWrite = jest.fn()
 const mockPrefs = jest.fn()
+const mockCheck = jest.fn()
 jest.mock("@/lib/desktop/terminal-bridge", () => ({
   terminalProjectFileRead: (...a: unknown[]) => mockFileRead(...a),
   terminalProjectFileWrite: (...a: unknown[]) => mockFileWrite(...a),
@@ -11,6 +12,7 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
   loadTerminalState: (...a: unknown[]) => mockLoad(...a),
   terminalKill: (...a: unknown[]) => mockKill(...a),
   terminalSetProjectPrefs: (...a: unknown[]) => mockPrefs(...a),
+  terminalRunCheck: (...a: unknown[]) => mockCheck(...a),
 }))
 jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 
@@ -27,13 +29,14 @@ beforeEach(() => {
   mockSave.mockReset().mockResolvedValue(undefined)
   mockKill.mockReset().mockResolvedValue(undefined)
   mockPrefs.mockReset().mockResolvedValue(undefined)
+  mockCheck.mockReset().mockResolvedValue({ code: 0, ms: 5, tail: "ok", timedOut: false })
   mockFileRead.mockReset().mockResolvedValue(null)
   mockFileWrite.mockReset().mockResolvedValue(undefined)
   resetTerminalSaveState()
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [], attention: {}, closed: [] })
+  useTerminalStore.setState({ checks: {}, checksRunning: {}, projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [], attention: {}, closed: [] })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -947,6 +950,67 @@ describe("terminal store", () => {
       await S().load()
       expect(mockPrefs).toHaveBeenCalledWith("p1", true, undefined)
       expect(mockPrefs).toHaveBeenCalledWith("p2", false, undefined)
+    })
+  })
+  describe("checks", () => {
+    const withCheck = serializeProjectConfig({
+      version: 1,
+      commands: [{ name: "Tests", command: "npm test", check: true }, { name: "Dev", command: "npm run dev" }],
+    })
+
+    /** A project with one worktree task tab, and a repo file holding one check. */
+    const setup = async () => {
+      S().addProject("/x/a")
+      const id = S().projects[0].id
+      S().newTab(id, "task", { worktree: { path: "/x/a.worktrees/task", branch: "task" }, task: { managed: true } })
+      mockFileRead.mockResolvedValue(withCheck)
+      await S().loadProjectFile(id)
+      return { id, tabId: S().projects[0].tabs.at(-1)!.id }
+    }
+
+    it("runs nothing from a file the user has not trusted", async () => {
+      const { id, tabId } = await setup()
+      await S().runChecks(id, tabId)
+      expect(mockCheck).not.toHaveBeenCalled()
+      expect(S().checks[tabId]).toBeUndefined()
+    })
+
+    it("runs only the commands marked as checks, in the task's own folder", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      mockCheck.mockResolvedValue({ code: 1, ms: 90, tail: "1 failing", timedOut: false })
+      await S().runChecks(id, tabId)
+      expect(mockCheck).toHaveBeenCalledTimes(1)
+      expect(mockCheck).toHaveBeenCalledWith("/x/a.worktrees/task", "npm test")
+      expect(S().checks[tabId]).toEqual([
+        { name: "Tests", code: 1, ms: 90, tail: "1 failing", timedOut: undefined, at: expect.any(Number) },
+      ])
+      // The flag is cleared even though a check failed.
+      expect(S().checksRunning[tabId]).toBeUndefined()
+    })
+
+    it("keeps a check that could not start as a failure, not a thrown call", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      mockCheck.mockRejectedValue(new Error("that folder is gone"))
+      await expect(S().runChecks(id, tabId)).resolves.toBeUndefined()
+      expect(S().checks[tabId][0]).toMatchObject({ code: -1, tail: "that folder is gone" })
+    })
+
+    it("a pane finishing runs them only for a project that asked", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      const pane = tabLeafIds(S().projects[0].tabs.at(-1)!)[0]
+      S().setStatus(pane, "done")
+      await jest.advanceTimersByTimeAsync(0)
+      expect(mockCheck).not.toHaveBeenCalled()
+
+      S().setRunChecksOnDone(id, true)
+      S().setStatus(pane, "running")
+      S().setStatus(pane, "done")
+      await jest.advanceTimersByTimeAsync(0)
+      expect(mockCheck).toHaveBeenCalledWith("/x/a.worktrees/task", "npm test")
+      expect(S().checks[tabId]).toHaveLength(1)
     })
   })
 })

@@ -38,6 +38,17 @@ export async function terminalAttach(id: string, onMessage: (m: TerminalChunk) =
 
 export interface Worktree { path: string; branch: string }
 
+/** One check's outcome: its exit code, how long it took, and the last 40 lines it printed. */
+export interface CheckResult {
+  code: number
+  ms: number
+  tail: string
+  timedOut: boolean
+}
+/** Runs `command` in `cwd` through the user's login shell, outside any pane. 10 minute cap. */
+export const terminalRunCheck = (cwd: string, command: string) =>
+  invoke<CheckResult>("terminal_run_check", { cwd, command })
+
 /** Files this checkout has touched since it parted from `base` (its own branch's work). */
 export const terminalGitTouched = (path: string, base?: string) =>
   invoke<string[]>("terminal_git_touched", { path, base: base ?? null })

@@ -183,6 +183,13 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
         {project && (
           <section className="grid gap-3 border-t border-border pt-3">
             <h3 className="text-[11px] font-semibold text-muted-foreground">{project.name}</h3>
+            <Row label={t("runChecksOnDone")} htmlFor="term-checks-done" hint={t("runChecksOnDoneHint")}>
+              <Switch
+                id="term-checks-done"
+                checked={project.runChecksOnDone === true}
+                onCheckedChange={(v) => st().setRunChecksOnDone(project.id, v)}
+              />
+            </Row>
             <Row label={t("agentsCanSpawn")} htmlFor="term-spawn" hint={t("agentsCanSpawnHint")}>
               <Switch
                 id="term-spawn"

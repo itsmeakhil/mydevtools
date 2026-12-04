@@ -249,7 +249,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap, checksBad,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -268,6 +268,8 @@ const TerminalRow = React.memo(function TerminalRow({
   runningFor?: string
   /** "also changed in <task>" plus the files, when another task shares them. */
   overlap?: string
+  /** Failing checks of this tab's last run; 0 means they all passed, undefined means none ran. */
+  checksBad?: number
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -334,6 +336,14 @@ const TerminalRow = React.memo(function TerminalRow({
         </span>
       )}
       {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
+      {checksBad !== undefined && (
+        <span
+          className={cn("shrink-0 text-[11px] tabular-nums", checksBad > 0 ? "text-destructive" : "text-success")}
+          title={checksBad > 0 ? t("checksFailedCount", { count: checksBad }) : t("checksPassed")}
+        >
+          {checksBad > 0 ? `✕${checksBad}` : "✓"}
+        </span>
+      )}
       {overlap && (
         <span className="flex shrink-0 items-center text-warning" title={overlap} aria-label={overlap}>
           <IconAlertTriangle className="size-3.5" aria-hidden />
@@ -372,6 +382,7 @@ const ProjectRow = React.memo(function ProjectRow({
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
   const runningSince = useTerminalStore((s) => s.runningSince)
+  const checks = useTerminalStore((s) => s.checks)
   const branch = git[project.path]?.branch
   /** The tooltip for a task that shares files with another: who, then up to five files. */
   const overlapTitle = (tabId: string) => {
@@ -477,6 +488,7 @@ const ProjectRow = React.memo(function ProjectRow({
                     git={tab.file ? undefined : git[folder]}
                     runningFor={running && since !== undefined ? duration(now - since, locale) : undefined}
                     overlap={overlapTitle(tab.id)}
+                    checksBad={checks[tab.id] ? checks[tab.id].filter((r) => r.code !== 0).length : undefined}
                   />
                   {!lone
                     && panes.map((r) => (

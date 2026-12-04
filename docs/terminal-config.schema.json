@@ -18,7 +18,11 @@
         "additionalProperties": false,
         "properties": {
           "name": { "type": "string", "maxLength": 200 },
-          "command": { "type": "string", "minLength": 1, "maxLength": 4096 }
+          "command": { "type": "string", "minLength": 1, "maxLength": 4096 },
+          "check": {
+            "type": "boolean",
+            "description": "Also offer this command as a check: it runs outside a pane in the task's folder, keeps its exit code and the last 40 lines it printed, and is given no environment set. A command that needs secrets should not be a check."
+          }
         }
       }
     },

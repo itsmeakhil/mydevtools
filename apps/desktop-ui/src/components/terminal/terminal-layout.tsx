@@ -26,6 +26,8 @@ import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, typ
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
 import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
+import { ChecksMenu } from "./checks-menu"
+import { useFileRunGuard } from "./use-file-run-guard"
 import {
   EDITORS, editorLabel, gitPaths, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor,
   tildify,
@@ -480,6 +482,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   const [draft, setDraft] = React.useState("")
   const dnd = useTabReorder()
   const guardClose = useCloseGuard()
+  // A check command may come out of the repo file, which runs nothing untrusted.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
   const tabRefs = React.useRef(new Map<string, HTMLButtonElement>())
 
   const commit = (tabId: string) => {
@@ -515,6 +519,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           </span>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-1">
+          <ChecksMenu project={project} tabId={activeTab?.id} guarded={guarded} />
           <OpenInButton folder={tabFolder} paneId={anyPane} />
           <GitMenu
             gh={gh}
@@ -651,6 +656,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <PaneActions tab={activeTab} />
         </div>
       </div>
+      {trustDialog}
     </div>
   )
 }
