@@ -1,4 +1,5 @@
 pub mod answers;
+pub mod checkpoint;
 pub mod ctl;
 pub mod detect;
 pub mod env;

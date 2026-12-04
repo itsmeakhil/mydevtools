@@ -196,6 +196,20 @@ export const terminalPrompt = (id: string) => invoke<PromptInfo | null>("termina
  */
 export const terminalAnswer = (id: string, rule: string, answer: string) =>
   invoke<void>("terminal_answer", { id, rule, answer })
+/** A worktree snapshot taken when an agent pane started a turn. */
+export interface Checkpoint { name: string; commit: string; at: number }
+/** What restoring a checkpoint would write back (`changed`) and remove (`deleted`). */
+export interface CheckpointPreview { changed: string[]; deleted: string[] }
+/** A pane's checkpoints, newest first. */
+export const terminalCheckpoints = (path: string, pane: string) =>
+  invoke<Checkpoint[]>("terminal_checkpoints", { path, pane })
+export const terminalCheckpointPreview = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_preview", { path, pane, name })
+/** Put the worktree back to `name`; a checkpoint of the current state is taken first. */
+export const terminalCheckpointRestore = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_restore", { path, pane, name })
+export const terminalCheckpointsClear = (path: string, pane: string) =>
+  invoke<void>("terminal_checkpoints_clear", { path, pane })
 /** Of `names`, the agent CLIs a new pane could run (looked up in the user's login shell). */
 export const terminalAgentsInstalled = (names: string[]) => invoke<string[]>("terminal_agents_installed", { names })
 /** A tool an agent pane started, from its hooks. */

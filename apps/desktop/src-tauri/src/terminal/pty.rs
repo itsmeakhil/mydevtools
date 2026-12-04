@@ -815,8 +815,16 @@ pub async fn terminal_kill(
     state: tauri::State<'_, Arc<TerminalState>>,
     id: String,
 ) -> Result<(), String> {
+    // The pane's turn checkpoints go with it: nothing left can undo its turns.
+    let cwd = state.get(&id).ok().map(|s| s.cwd());
     state.close(&id);
     super::notify::forget(&app, &id);
+    if let Some(cwd) = cwd {
+        let pane = id.clone();
+        std::thread::spawn(move || {
+            let _ = super::checkpoint::clear(std::path::Path::new(&cwd), &pane);
+        });
+    }
     Ok(())
 }
 

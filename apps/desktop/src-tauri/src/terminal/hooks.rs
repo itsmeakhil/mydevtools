@@ -285,6 +285,14 @@ pub fn apply_status_if_live(
     }
     let t = statuses.apply_from(id, source, s)?;
     state.status_changed(id, t.status);
+    // An agent's turn is starting: snapshot the worktree so the turn can be undone.
+    if t.status == TermStatus::Running {
+        if let Ok(sess) = state.get(id) {
+            if sess.agent().is_some() {
+                super::checkpoint::take_async(sess.cwd(), id.to_string());
+            }
+        }
+    }
     Some(t)
 }
 
