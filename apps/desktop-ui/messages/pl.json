@@ -3426,6 +3426,7 @@
     "scPromptJump": "Poprzednie / następne polecenie",
     "scFontSize": "Większy / mniejszy / domyślny tekst",
     "runningFor": "działa {duration}",
+    "alsoChangedIn": "zmienione też w {task}",
     "changedFiles": "{count, plural, one {# zmieniony} few {# zmienione} many {# zmienionych} other {# zmienionego}}",
     "folderMissing": "Nie znaleziono folderu: {path}. Zamiast niego otwarto Twój folder domowy.",
     "processExited": "Proces zakończył działanie",

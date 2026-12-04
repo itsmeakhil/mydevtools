@@ -3426,6 +3426,7 @@
     "scPromptJump": "Previous / next command",
     "scFontSize": "Bigger / smaller / reset text",
     "runningFor": "running {duration}",
+    "alsoChangedIn": "also changed in {task}",
     "changedFiles": "{count, plural, one {# changed} other {# changed}}",
     "folderMissing": "Folder not found: {path}. Opened your home folder instead.",
     "processExited": "Process exited",

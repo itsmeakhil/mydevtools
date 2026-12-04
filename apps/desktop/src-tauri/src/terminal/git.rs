@@ -364,6 +364,43 @@ fn untracked_added(root: &Path, rel: &str) -> u32 {
     (if bytes.last() == Some(&b'\n') || bytes.is_empty() { nl } else { nl + 1 }) as u32
 }
 
+/// Every file this checkout has touched since it parted from `base`: committed,
+/// staged, edited and untracked alike. Two tasks that name the same file here are
+/// heading for a conflict, which is the only use this has.
+///
+/// `base` is the task's own base ref; with none, the branch the main checkout has
+/// out. A merge base, not a plain diff: work that landed on the base afterwards is
+/// not this task's doing.
+pub fn touched(dir: &Path, base: Option<&str>) -> Result<Vec<String>, String> {
+    let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
+    let main = main_root(dir)?;
+    let base = match base {
+        Some(b) => b.to_string(),
+        None => read_branch(&main).ok_or("no base branch")?,
+    };
+    checked_ref(&main, &base)?;
+    let mut out: Vec<String> = Vec::new();
+    // No merge base (unrelated histories, or a base that never met HEAD): the
+    // diff would be the whole tree, which says nothing about a conflict.
+    if let Ok(mb) = git(&root, &["merge-base", "HEAD", &base]) {
+        out.extend(git_out(&root, &["diff", "--name-only", "-z", &mb])?.split('\0').map(str::to_string));
+    }
+    out.extend(
+        git_out(&root, &["ls-files", "--others", "--exclude-standard", "-z"])?.split('\0').map(str::to_string),
+    );
+    out.retain(|p| !p.is_empty());
+    out.sort();
+    out.dedup();
+    Ok(out)
+}
+
+#[tauri::command]
+pub async fn terminal_git_touched(path: String, base: Option<String>) -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || touched(&PathBuf::from(path), base.as_deref()))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
 /// Changed files of the repo at `dir`, with per-file line counts.
 pub fn changes(dir: &Path) -> Result<GitChanges, String> {
     let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
@@ -787,6 +824,36 @@ mod tests {
         assert_eq!(full.changed, Some(2));
         assert_eq!(full.added, Some(3));
         assert_eq!(full.deleted, Some(0));
+    }
+
+    #[test]
+    fn touched_lists_this_branchs_work_and_not_the_bases() {
+        let Some(d) = repo("touched") else { return };
+        // A task branch: one committed file, one edited, one untracked.
+        git_in(&d, &["checkout", "-q", "-b", "task"]);
+        fs::write(d.join("done.txt"), "a\n").unwrap();
+        git_in(&d, &["add", "done.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "done"]);
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("fresh.txt"), "x\n").unwrap();
+
+        let files = touched(&d, Some("main")).unwrap();
+        assert_eq!(files, ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // Work that landed on the base afterwards is not this task's: a merge
+        // base, not a diff against the base's tip.
+        git_in(&d, &["add", "-A"]);
+        git_in(&d, &["commit", "-q", "-m", "wip"]);
+        git_in(&d, &["checkout", "-q", "main"]);
+        fs::write(d.join("theirs.txt"), "b\n").unwrap();
+        git_in(&d, &["add", "theirs.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "theirs"]);
+        git_in(&d, &["checkout", "-q", "task"]);
+        assert_eq!(touched(&d, Some("main")).unwrap(), ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // A ref that does not resolve is refused, not guessed at.
+        assert!(touched(&d, Some("--upload-pack=sh")).is_err());
+        assert!(touched(&d, Some("nope")).is_err());
     }
 
     fn git_in(dir: &Path, args: &[&str]) {

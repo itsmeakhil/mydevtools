@@ -3426,6 +3426,7 @@
     "scPromptJump": "فرمان قبلی / بعدی",
     "scFontSize": "متن بزرگ‌تر / کوچک‌تر / بازنشانی",
     "runningFor": "در حال اجرا {duration}",
+    "alsoChangedIn": "در {task} نیز تغییر کرده",
     "changedFiles": "{count, plural, one {# تغییر کرده} other {# تغییر کرده}}",
     "folderMissing": "پوشه پیدا نشد: {path}. به‌جای آن پوشه خانگی شما باز شد.",
     "processExited": "فرایند پایان یافت",

@@ -3426,6 +3426,7 @@
     "scPromptJump": "Önceki / sonraki komut",
     "scFontSize": "Metni büyüt / küçült / sıfırla",
     "runningFor": "{duration} çalışıyor",
+    "alsoChangedIn": "{task} içinde de değişti",
     "changedFiles": "{count, plural, one {# değişti} other {# değişti}}",
     "folderMissing": "Klasör bulunamadı: {path}. Bunun yerine ana klasörünüz açıldı.",
     "processExited": "İşlem sonlandı",

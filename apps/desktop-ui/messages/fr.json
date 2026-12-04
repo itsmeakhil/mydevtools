@@ -3426,6 +3426,7 @@
     "scPromptJump": "Commande précédente / suivante",
     "scFontSize": "Texte plus grand / plus petit / réinitialiser",
     "runningFor": "en cours depuis {duration}",
+    "alsoChangedIn": "modifié aussi dans {task}",
     "changedFiles": "{count, plural, one {# modifié} many {# de modifiés} other {# modifiés}}",
     "folderMissing": "Dossier introuvable : {path}. Votre dossier personnel a été ouvert à la place.",
     "processExited": "Le processus s'est terminé",

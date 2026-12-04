@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
-import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconMessage, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
+import { IconAlertTriangle, IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconMessage, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { TaskDialog } from "@/components/terminal/task-dialog"
@@ -17,6 +17,7 @@ import {
 } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
+import type { Overlap } from "@/lib/terminal/conflicts"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
 import { promptView } from "@/lib/terminal/agent-facts"
@@ -248,7 +249,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -265,6 +266,8 @@ const TerminalRow = React.memo(function TerminalRow({
   git?: GitInfo
   /** How long this pane has been running ("3m"), while it is. */
   runningFor?: string
+  /** "also changed in <task>" plus the files, when another task shares them. */
+  overlap?: string
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -331,6 +334,11 @@ const TerminalRow = React.memo(function TerminalRow({
         </span>
       )}
       {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
+      {overlap && (
+        <span className="flex shrink-0 items-center text-warning" title={overlap} aria-label={overlap}>
+          <IconAlertTriangle className="size-3.5" aria-hidden />
+        </span>
+      )}
       {git && <Lines added={git.added ?? 0} deleted={git.deleted ?? 0} />}
       {runningFor
         ? <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{t("runningFor", { duration: runningFor })}</span>
@@ -340,12 +348,14 @@ const TerminalRow = React.memo(function TerminalRow({
 })
 
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, git, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
+  project, active, git, conflicts, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
   /** Branch and line counts per folder, keyed by path: the project's and each worktree task's. */
   git: Record<string, GitInfo>
+  /** Overlapping files per tab id, from the conflict poll. */
+  conflicts: Record<string, Overlap[]>
   waiting: number
   statuses: Record<string, TermStatus>
   agents: Record<string, string>
@@ -363,6 +373,15 @@ const ProjectRow = React.memo(function ProjectRow({
   const selectProject = useTerminalStore((s) => s.selectProject)
   const runningSince = useTerminalStore((s) => s.runningSince)
   const branch = git[project.path]?.branch
+  /** The tooltip for a task that shares files with another: who, then up to five files. */
+  const overlapTitle = (tabId: string) => {
+    const list = conflicts[tabId]
+    if (!list?.length) return undefined
+    const names = list.map((o) => project.tabs.find((x) => x.id === o.with)?.name).filter(Boolean).join(", ")
+    if (!names) return undefined
+    const files = [...new Set(list.flatMap((o) => o.files))].slice(0, 5)
+    return [t("alsoChangedIn", { task: names }), ...files].join("\n")
+  }
   const open = !project.collapsed
   const children = useTerminalStore((s) => s.children)
   const [newWorkspace, setNewWorkspace] = React.useState(false)
@@ -457,6 +476,7 @@ const ProjectRow = React.memo(function ProjectRow({
                     prState={pr?.state}
                     git={tab.file ? undefined : git[folder]}
                     runningFor={running && since !== undefined ? duration(now - since, locale) : undefined}
+                    overlap={overlapTitle(tab.id)}
                   />
                   {!lone
                     && panes.map((r) => (
@@ -556,9 +576,11 @@ function ActionButton({ icon: Icon, label, shortcut, onClick }: {
 }
 
 export function TerminalSidebar({
-  git, onAddProject, onRemoveProject, onSearch, onPrompt, onSchedules,
+  git, conflicts, onAddProject, onRemoveProject, onSearch, onPrompt, onSchedules,
 }: {
   git: Record<string, GitInfo>
+  /** Tasks working on the same files, by tab id; a hint, never a verdict. */
+  conflicts: Record<string, Overlap[]>
   onAddProject: () => void
   onRemoveProject: (p: TerminalProject) => void
   /** Opens the search + History dialog (⌘⇧F). */
@@ -612,6 +634,7 @@ export function TerminalSidebar({
             project={p}
             active={p.id === activeId}
             git={git}
+            conflicts={conflicts}
             waiting={projectWaitingCount(p, statuses)}
             statuses={statuses}
             agents={agents}

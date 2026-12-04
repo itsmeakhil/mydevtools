@@ -38,6 +38,10 @@ export async function terminalAttach(id: string, onMessage: (m: TerminalChunk) =
 
 export interface Worktree { path: string; branch: string }
 
+/** Files this checkout has touched since it parted from `base` (its own branch's work). */
+export const terminalGitTouched = (path: string, base?: string) =>
+  invoke<string[]>("terminal_git_touched", { path, base: base ?? null })
+
 /** A path printed in a pane that exists (resolved against the pane's current directory). */
 export interface ResolvedPath { abs: string; isDir: boolean }
 export const terminalResolvePaths = (id: string, paths: string[]) =>

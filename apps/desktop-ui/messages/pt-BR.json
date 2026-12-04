@@ -3426,6 +3426,7 @@
     "scPromptJump": "Comando anterior / próximo",
     "scFontSize": "Texto maior / menor / redefinir",
     "runningFor": "rodando há {duration}",
+    "alsoChangedIn": "também alterado em {task}",
     "changedFiles": "{count, plural, one {# alterado} many {# de alterados} other {# alterados}}",
     "folderMissing": "Pasta não encontrada: {path}. Sua pasta pessoal foi aberta no lugar.",
     "processExited": "O processo foi encerrado",

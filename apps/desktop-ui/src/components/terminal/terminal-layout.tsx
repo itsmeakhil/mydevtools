@@ -25,6 +25,7 @@ import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
+import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
 import {
   EDITORS, editorLabel, gitPaths, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor,
   tildify,
@@ -34,7 +35,8 @@ import { typeInPane } from "@/lib/terminal/pane-input"
 import { startPromptQueue } from "@/lib/terminal/prompt-queue"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import {
-  onClosePane, terminalGhPr, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove,
+  onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
+  terminalWorktreeRemove,
   type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
@@ -57,6 +59,8 @@ const TOOL_PATH = "/app/workspaces"
 const showTab = (projectId: string, tab: TerminalTab) =>
   tab.file ? S().selectTab(projectId, tab.id) : S().focusTerminal(tabLeafIds(tab)[0])
 const GIT_POLL_MS = 5000
+/** Two tasks touching one file is slow news; 30 s is soon enough to hear it. */
+const CONFLICT_POLL_MS = 30_000
 /** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
 const PR_POLL_MS = 60_000
 /** Close enough to the minute a schedule names, without a timer that wakes every second. */
@@ -146,6 +150,51 @@ function useGitInfo(visible: boolean) {
     return () => clearInterval(h)
   }, [visible, pathsKey, run])
   return git
+}
+
+/**
+ * Which tasks of a project are working on the same files, every 30 s while the
+ * window is visible. Only projects with two worktree tasks are asked at all, so
+ * this costs nothing in the common case of one task at a time.
+ *
+ * A shared file is a hint and the row says only that; git merges disjoint edits
+ * in one file without complaint, so calling it a conflict would cry wolf.
+ */
+function useConflicts(visible: boolean) {
+  const [conflicts, setConflicts] = React.useState<Record<string, Overlap[]>>({})
+  const run = React.useMemo(() => singleFlight<string>(), [])
+  const groupsKey = useTerminalStore((s) =>
+    conflictGroups(s.projects)
+      .map((g) => g.map((t) => `${t.tabId}@${t.path}:${t.base ?? ""}`).join(","))
+      .join("\n"),
+  )
+  React.useEffect(() => {
+    if (!visible) return
+    let live = true
+    const tick = () =>
+      run("all", async () => {
+        const next: Record<string, Overlap[]> = {}
+        for (const group of conflictGroups(S().projects)) {
+          const touched: Record<string, string[]> = {}
+          await Promise.all(
+            // A folder git cannot answer for (removed, mid-rebase) counts as
+            // having touched nothing rather than dropping the whole group.
+            group.map(async (t) => {
+              touched[t.tabId] = await terminalGitTouched(t.path, t.base).catch(() => [])
+            }),
+          )
+          Object.assign(next, overlaps(touched))
+        }
+        if (live) setConflicts(next)
+      }).catch(() => {})
+    tick()
+    const h = setInterval(tick, CONFLICT_POLL_MS)
+    return () => {
+      live = false
+      clearInterval(h)
+    }
+  }, [visible, groupsKey, run])
+  return conflicts
 }
 
 /**
@@ -657,6 +706,7 @@ export function TerminalLayout() {
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
   const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
   const git = useGitInfo(toolActive && windowFocused)
+  const conflicts = useConflicts(toolActive && windowFocused)
   // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
   const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
 
@@ -914,6 +964,7 @@ export function TerminalLayout() {
       sidebar={
         <TerminalSidebar
           git={git}
+          conflicts={conflicts}
           onAddProject={addProject}
           onRemoveProject={removeProject}
           onSearch={() => setSearchOpen(true)}

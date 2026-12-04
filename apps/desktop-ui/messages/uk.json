@@ -3426,6 +3426,7 @@
     "scPromptJump": "Попередня / наступна команда",
     "scFontSize": "Більший / менший / типовий текст",
     "runningFor": "виконується {duration}",
+    "alsoChangedIn": "також змінено в {task}",
     "changedFiles": "{count, plural, one {# змінений} few {# змінені} many {# змінених} other {# змінених}}",
     "folderMissing": "Теку не знайдено: {path}. Замість неї відкрито вашу домашню теку.",
     "processExited": "Процес завершено",

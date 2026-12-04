@@ -3426,6 +3426,7 @@
     "scPromptJump": "Vorige / volgende opdracht",
     "scFontSize": "Tekst groter / kleiner / herstellen",
     "runningFor": "draait {duration}",
+    "alsoChangedIn": "ook gewijzigd in {task}",
     "changedFiles": "{count, plural, one {# gewijzigd} other {# gewijzigd}}",
     "folderMissing": "Map niet gevonden: {path}. In plaats daarvan is je thuismap geopend.",
     "processExited": "Proces beëindigd",

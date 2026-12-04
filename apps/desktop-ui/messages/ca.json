@@ -3426,6 +3426,7 @@
     "scPromptJump": "Ordre anterior / següent",
     "scFontSize": "Text més gran / més petit / restableix",
     "runningFor": "en marxa des de fa {duration}",
+    "alsoChangedIn": "també canviat a {task}",
     "changedFiles": "{count, plural, one {# canviat} other {# canviats}}",
     "folderMissing": "No s'ha trobat la carpeta: {path}. S'ha obert la teva carpeta d'inici.",
     "processExited": "El procés ha finalitzat",

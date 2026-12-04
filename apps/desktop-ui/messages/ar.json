@@ -3426,6 +3426,7 @@
     "scPromptJump": "الأمر السابق / التالي",
     "scFontSize": "تكبير / تصغير / إعادة ضبط النص",
     "runningFor": "قيد التشغيل منذ {duration}",
+    "alsoChangedIn": "تم تغييره أيضًا في {task}",
     "changedFiles": "{count, plural, zero {لا تغييرات} one {تغيير واحد} two {تغييران} few {# تغييرات} many {# تغييرًا} other {# تغيير}}",
     "folderMissing": "المجلد غير موجود: {path}. تم فتح مجلدك الرئيسي بدلًا منه.",
     "processExited": "انتهت العملية",

@@ -3426,6 +3426,7 @@
     "scPromptJump": "Lệnh trước / tiếp",
     "scFontSize": "Chữ lớn hơn / nhỏ hơn / đặt lại",
     "runningFor": "đang chạy {duration}",
+    "alsoChangedIn": "cũng thay đổi trong {task}",
     "changedFiles": "{count, plural, other {# đã thay đổi}}",
     "folderMissing": "Không tìm thấy thư mục: {path}. Đã mở thư mục chính của bạn thay thế.",
     "processExited": "Tiến trình đã thoát",

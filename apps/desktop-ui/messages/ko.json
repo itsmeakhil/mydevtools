@@ -3426,6 +3426,7 @@
     "scPromptJump": "이전 / 다음 명령",
     "scFontSize": "글자 크게 / 작게 / 초기화",
     "runningFor": "{duration} 실행 중",
+    "alsoChangedIn": "{task}에서도 변경됨",
     "changedFiles": "{count, plural, other {#개 변경됨}}",
     "folderMissing": "폴더를 찾을 수 없음: {path}. 대신 홈 폴더를 열었습니다.",
     "processExited": "프로세스 종료됨",

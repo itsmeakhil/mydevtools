@@ -3426,6 +3426,7 @@
     "scPromptJump": "Forrige / neste kommando",
     "scFontSize": "Større / mindre / tilbakestill tekst",
     "runningFor": "kjører i {duration}",
+    "alsoChangedIn": "også endret i {task}",
     "changedFiles": "{count, plural, one {# endret} other {# endret}}",
     "folderMissing": "Fant ikke mappen: {path}. Hjemmemappen din ble åpnet i stedet.",
     "processExited": "Prosessen avsluttet",

@@ -3426,6 +3426,7 @@
     "scPromptJump": "Comando anterior / siguiente",
     "scFontSize": "Texto más grande / más pequeño / restablecer",
     "runningFor": "en ejecución {duration}",
+    "alsoChangedIn": "también cambiado en {task}",
     "changedFiles": "{count, plural, one {# modificado} other {# modificados}}",
     "folderMissing": "Carpeta no encontrada: {path}. Se abrió tu carpeta personal en su lugar.",
     "processExited": "El proceso finalizó",

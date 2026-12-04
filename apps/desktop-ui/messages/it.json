@@ -3426,6 +3426,7 @@
     "scPromptJump": "Comando precedente / successivo",
     "scFontSize": "Testo più grande / più piccolo / ripristina",
     "runningFor": "in esecuzione da {duration}",
+    "alsoChangedIn": "modificato anche in {task}",
     "changedFiles": "{count, plural, one {# modificato} many {# di modificati} other {# modificati}}",
     "folderMissing": "Cartella non trovata: {path}. È stata aperta la tua cartella home.",
     "processExited": "Processo terminato",

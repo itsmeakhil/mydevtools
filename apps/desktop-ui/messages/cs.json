@@ -3426,6 +3426,7 @@
     "scPromptJump": "Předchozí / další příkaz",
     "scFontSize": "Větší / menší / výchozí text",
     "runningFor": "běží {duration}",
+    "alsoChangedIn": "změněno také v {task}",
     "changedFiles": "{count, plural, one {# změněný} few {# změněné} many {# změněného} other {# změněných}}",
     "folderMissing": "Složka nenalezena: {path}. Místo ní byla otevřena vaše domovská složka.",
     "processExited": "Proces skončil",

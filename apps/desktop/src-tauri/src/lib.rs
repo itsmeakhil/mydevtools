@@ -303,6 +303,7 @@ pub fn run() {
             terminal::checkpoint::terminal_checkpoints_clear,
             terminal::git::terminal_git_info,
             terminal::git::terminal_git_changes,
+            terminal::git::terminal_git_touched,
             terminal::git::terminal_git_commits,
             terminal::git::terminal_git_branches,
             terminal::git::terminal_git_committed_text,

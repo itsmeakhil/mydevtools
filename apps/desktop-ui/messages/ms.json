@@ -3426,6 +3426,7 @@
     "scPromptJump": "Perintah sebelumnya / seterusnya",
     "scFontSize": "Teks lebih besar / kecil / tetap semula",
     "runningFor": "berjalan {duration}",
+    "alsoChangedIn": "turut diubah dalam {task}",
     "changedFiles": "{count, plural, other {# berubah}}",
     "folderMissing": "Folder tidak ditemui: {path}. Folder utama anda dibuka sebagai ganti.",
     "processExited": "Proses tamat",
