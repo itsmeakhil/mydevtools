@@ -173,6 +173,7 @@ pub fn run() {
             let term = std::sync::Arc::new(terminal::pty::TerminalState::default());
             app.manage(term.clone());
             app.manage(terminal::notify::Ui::default());
+            app.manage(terminal::broker::Broker::default());
             terminal::notify::init(app.handle());
             let handle = app.handle().clone();
             let _ = term.on_exit.set(std::sync::Arc::new(move |id: &str| {
@@ -317,6 +318,7 @@ pub fn run() {
             terminal::git::terminal_worktree_remove,
             terminal::git::terminal_worktree_list,
             terminal::ports::terminal_free_port,
+            terminal::broker::agent_reply,
             terminal::notify::terminal_set_viewing,
             terminal::notify::terminal_set_strings,
             terminal::notify::app_quit_confirmed,
