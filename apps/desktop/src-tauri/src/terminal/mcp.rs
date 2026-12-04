@@ -28,13 +28,39 @@ pub struct ToolSpec {
     pub schema: &'static str,
 }
 
-/// Every tool this server can offer. One for now: the end-to-end proof.
-pub const TOOLS: &[ToolSpec] = &[ToolSpec {
-    name: "tasks_list",
-    group: "tasks",
-    description: "List this project's tasks in MyDevTools: name, branch, status and review state.",
-    schema: r#"{"type":"object","additionalProperties":false}"#,
-}];
+/// Every tool this server can offer, with the group that gates it.
+pub const TOOLS: &[ToolSpec] = &[
+    ToolSpec {
+        name: "tasks_list",
+        group: "tasks",
+        description: "List this project's tasks in MyDevTools: name, branch, status and review state.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_list_connections",
+        group: "data",
+        description: "List the database connections this project may read. Returns id, name and engine; never a host, user or password.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_schema",
+        group: "data",
+        description: "Tables of a connection, with columns when one table is named.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string","description":"Connection id or name from db_list_connections"},"table":{"type":"string"}},"required":["connection"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_query",
+        group: "data",
+        description: "Run one read-only SQL statement. The session is opened read-only, so a write cannot execute. At most 500 rows.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"sql":{"type":"string","description":"One statement"},"limit":{"type":"integer","minimum":1,"maximum":500}},"required":["connection","sql"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_explain",
+        group: "data",
+        description: "Query plan for one statement (EXPLAIN, never ANALYZE, so nothing runs).",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"sql":{"type":"string"}},"required":["connection","sql"],"additionalProperties":false}"#,
+    },
+];
 
 pub fn tool(name: &str) -> Option<&'static ToolSpec> {
     TOOLS.iter().find(|t| t.name == name)
@@ -295,5 +321,13 @@ mod tests {
             assert_eq!(TOOLS.iter().filter(|o| o.name == t.name).count(), 1, "{} is listed once", t.name);
         }
         assert!(tool("tasks_list").is_some() && tool("nope").is_none());
+        // A project with only the data group on gets exactly the data tools.
+        let data = listing(|g| g == "data");
+        let names: Vec<_> = data.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        // Read-only is the webview's to set, so no tool offers it as an argument.
+        for t in TOOLS {
+            assert!(!t.schema.contains("readOnly"), "{} must not take readOnly", t.name);
+        }
     }
 }

@@ -9,6 +9,8 @@ import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { terminalMcpConfig } from "@/lib/desktop/terminal-bridge"
+import { apiRequestRaw } from "@/lib/backend-api"
+import { SQL_SOURCES } from "@/lib/agent-tools/data"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTerminalStore } from "@/store/terminal-store"
 import { editorLabel, FILE_EDITORS, FONT_SIZE, LINE_HEIGHTS, SCROLLBACK_SIZES, type CursorStyle, type Editor, type TerminalPrefs } from "@/lib/terminal/util"
@@ -31,6 +33,58 @@ function Toggle({ id, label, hint, k }: { id: string; label: string; hint?: stri
     <Row label={label} htmlFor={id} hint={hint}>
       <Switch id={id} checked={on} onCheckedChange={(v) => useTerminalStore.getState().setPrefs({ [k]: v })} />
     </Row>
+  )
+}
+
+/**
+ * Which of the user's SQL connections this project's agents may read. One switch
+ * per connection, because "the agent can read a database" is not a decision that
+ * generalises: rows from a connection turned on here leave the device.
+ *
+ * Names and engines are stored unencrypted, so the list needs no vault; the config
+ * is only decrypted when a tool actually runs.
+ */
+function DataConnections({ projectId, allowed }: { projectId: string; allowed: string[] }) {
+  const t = useTranslations("Workspaces")
+  const [rows, setRows] = React.useState<{ id: string; name: string; sourceId: string }[] | null>(null)
+
+  React.useEffect(() => {
+    apiRequestRaw<{ id: string; name: string; sourceId: string }[]>("GET", "/api/v1/data-explorer/connections").then(
+      ({ data }) =>
+        setRows(
+          (data ?? []).filter(
+            (c) => c && typeof c.id === "string" && (SQL_SOURCES as readonly string[]).includes(c.sourceId),
+          ),
+        ),
+      () => setRows([]),
+    )
+  }, [])
+
+  const toggle = (id: string, on: boolean) => {
+    const next = on ? [...new Set([...allowed, id])] : allowed.filter((c) => c !== id)
+    const project = useTerminalStore.getState().projects.find((p) => p.id === projectId)
+    useTerminalStore.getState().setAgentTools(projectId, { ...project?.agentTools, data: next })
+  }
+
+  if (!rows) return null
+  return (
+    <>
+      <h4 className="pt-1 text-[11px] font-semibold text-muted-foreground">{t("agentToolData")}</h4>
+      <p className="text-[12px] text-muted-foreground">{t("agentToolDataHint")}</p>
+      {rows.length === 0 ? (
+        <p className="text-[12px] text-muted-foreground">{t("agentToolDataNone")}</p>
+      ) : (
+        rows.map((c) => (
+          <Row key={c.id} label={c.name} htmlFor={`term-tool-db-${c.id}`} hint={c.sourceId}>
+            <Switch
+              id={`term-tool-db-${c.id}`}
+              checked={allowed.includes(c.id)}
+              onCheckedChange={(v) => toggle(c.id, v)}
+            />
+          </Row>
+        ))
+      )}
+    </>
   )
 }
 
@@ -143,6 +197,7 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
                 onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, tasks: v })}
               />
             </Row>
+            <DataConnections projectId={project.id} allowed={project.agentTools?.data ?? []} />
             <Button
               variant="outline"
               size="sm"

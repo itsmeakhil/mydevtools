@@ -43,8 +43,15 @@ describe("runTool", () => {
 
   it("names only tools Rust also offers", () => {
     // Rust's list (terminal/mcp.rs) is the other half of this contract.
-    expect(Object.keys(AGENT_TOOLS)).toEqual(["tasks_list"])
+    expect(Object.keys(AGENT_TOOLS)).toEqual([
+      "tasks_list",
+      "db_list_connections",
+      "db_schema",
+      "db_query",
+      "db_explain",
+    ])
     expect(AGENT_TOOLS.tasks_list.group).toBe("tasks")
+    expect(AGENT_TOOLS.db_query.group).toBe("data")
   })
 })
 
