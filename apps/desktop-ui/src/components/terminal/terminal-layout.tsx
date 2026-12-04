@@ -36,7 +36,8 @@ import {
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
-import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
+import { agentName } from "@/lib/terminal/agents"
+import { useInstalledAgents } from "./use-installed-agents"
 import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
@@ -624,6 +625,7 @@ export function TerminalLayout() {
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const activeProjectId = useTerminalStore((s) => s.activeProjectId)
   const toolActive = useTabStore((s) => s.activeTabPath === TOOL_PATH)
+  const agents = useInstalledAgents()
   const windowFocused = useWindowFocused()
   const home = useHomeDir()
   const cwds = useTerminalStore((s) => s.cwds)
@@ -822,9 +824,9 @@ export function TerminalLayout() {
       actions: [
         { id: "terminal-new-tab", title: t("newTab"), hint: "⌘T", Icon: IconPlus,
           run: withProject((p) => S().newTab(p.id, t("untitledTab", { n: nextTabNumber(p) }))) },
-        ...LAUNCH_AGENTS.map((a) => ({
-          id: `terminal-start-${a}`, title: t("startAgent", { agent: agentName(a) }), Icon: IconTerminal2,
-          run: withProject((p) => S().newTab(p.id, agentName(a), { run: a })),
+        ...agents.map(({ cmd, id }) => ({
+          id: `terminal-start-${cmd}`, title: t("startAgent", { agent: agentName(id) }), Icon: IconTerminal2,
+          run: withProject((p) => S().newTab(p.id, agentName(id), { run: cmd })),
         })),
         { id: "terminal-split-right", title: t("splitRight"), hint: "⌘D", Icon: IconLayoutColumns,
           run: () => { const f = visibleFocus(); if (f) S().split(f, "row") } },
@@ -845,7 +847,7 @@ export function TerminalLayout() {
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
       ],
     }
-  }, [toolActive, t, addProject])
+  }, [toolActive, t, addProject, agents])
   usePaletteActions(paletteGroup)
 
   const removeProject = React.useCallback(

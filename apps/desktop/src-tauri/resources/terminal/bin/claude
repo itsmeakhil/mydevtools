@@ -34,5 +34,17 @@ for a in "$@"; do
   case $a in --settings | --settings=*) inject= ;; esac
 done
 
+# MDT_MCP_CONFIG is exported only for a project that enabled agent tools, so its
+# presence is the opt-in. The user's own --mcp-config wins.
+mcp=1
+[ -n "$MDT_MCP_CONFIG" ] && [ -f "$MDT_MCP_CONFIG" ] || mcp=
+for a in "$@"; do
+  case $a in --mcp-config | --mcp-config=* | --strict-mcp-config) mcp= ;; esac
+done
+
+if [ -n "$inject" ] && [ -n "$mcp" ]; then
+  exec "$real" --settings "$MDT_CLAUDE_SETTINGS" --mcp-config "$MDT_MCP_CONFIG" "$@"
+fi
 [ -n "$inject" ] && exec "$real" --settings "$MDT_CLAUDE_SETTINGS" "$@"
+[ -n "$mcp" ] && exec "$real" --mcp-config "$MDT_MCP_CONFIG" "$@"
 exec "$real" "$@"

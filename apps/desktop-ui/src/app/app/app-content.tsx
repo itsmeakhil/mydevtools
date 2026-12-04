@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { ClientLayout } from '../../components/sidebar/client-layout';
 import { MasterPasswordGate } from '@/components/master-password-gate';
+import { AgentRequestHost } from '@/components/agent/agent-request-host';
 import { useMasterKeyStore } from '@/store/master-key-store';
 import { clearMasterKey } from '@/lib/key-storage';
 import { getMasterVaultOrNull } from '@/lib/global-vault-api';
@@ -64,6 +65,7 @@ export function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <>
       <MasterPasswordGate />
+      <AgentRequestHost />
       <VaultKeyRestorer />
       <IdleLock />
       <ClientLayout>{children}</ClientLayout>

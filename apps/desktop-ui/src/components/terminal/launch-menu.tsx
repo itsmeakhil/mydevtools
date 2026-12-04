@@ -19,11 +19,13 @@ import {
   DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
+import { agentName } from "@/lib/terminal/agents"
+import { useInstalledAgents } from "./use-installed-agents"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { LAYOUT_PRESETS, type SplitNode } from "@/lib/terminal/layout"
 import { useMasterKeyStore } from "@/store/master-key-store"
 import { nextTabNumber, projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
+import { TaskDialog } from "./task-dialog"
 import { TrustDialog } from "./trust-dialog"
 
 const S = () => useTerminalStore.getState()
@@ -99,6 +101,7 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
     if (S().fileRunAllowed(project.id)) return run()
     setPending({ text: f.text, config: f.config, run })
   }
+  const agents = useInstalledAgents()
   const runAgent = (name: string, command: string) => S().newTab(project.id, name, { run: command })
   const runCommand = (name: string, command: string) => guarded(() => S().newTab(project.id, name, { run: command }))
   const runWorkspace = (ws: Workspace) => guarded(() => void openWorkspace(project, ws, key, t), needsTrust(ws))
@@ -140,12 +143,17 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>{t("agents")}</DropdownMenuLabel>
-          {LAUNCH_AGENTS.map((a) => (
-            <DropdownMenuItem key={a} onSelect={() => runAgent(agentName(a), a)}>
-              {agentName(a)}
-              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{a}</span>
+          {agents.map(({ cmd, id }) => (
+            <DropdownMenuItem key={cmd} onSelect={() => runAgent(agentName(id), cmd)}>
+              {agentName(id)}
+              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{cmd}</span>
             </DropdownMenuItem>
           ))}
+          {agents.length === 0 && (
+            <DropdownMenuItem disabled className="text-muted-foreground">
+              {t("noAgentCli")}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuLabel>
             {t("projectCommands")}
@@ -181,7 +189,7 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
         </DropdownMenuContent>
       </DropdownMenu>
       <CommandsDialog project={project} open={editing} onOpenChange={setEditing} />
-      <WorktreeDialog project={project} open={worktree} onOpenChange={setWorktree} />
+      <TaskDialog project={project} open={worktree} onOpenChange={setWorktree} isRepo={isRepo} />
       {envOpen && <EnvDialog project={project} onOpenChange={setEnvOpen} />}
       {secretsOpen && <SecretsDialog project={project} onOpenChange={setSecretsOpen} />}
       {pending && files[project.id]?.text === pending.text && (
@@ -287,47 +295,6 @@ function CommandsDialog({ project, open, onOpenChange }: { project: TerminalProj
             <Input id="cmd-line" value={command} onChange={(e) => setCommand(e.target.value)} placeholder="npm run dev" className="font-mono" />
           </div>
           <Button type="submit" size="sm" disabled={!command.trim()} className="justify-self-end">{t("addCommand")}</Button>
-        </form>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-/** New task = new branch + its own checkout, so parallel agents never edit the same files. */
-/** New task in its own git worktree. Also opened straight from the sidebar's project row. */
-export function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Workspaces")
-  const [name, setName] = React.useState("")
-  const [busy, setBusy] = React.useState(false)
-  const create = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!name.trim() || busy) return
-    setBusy(true)
-    try {
-      const wt = await terminalWorktreeAdd(project.path, name)
-      useTerminalStore.getState().newTab(project.id, name.trim(), { worktree: wt })
-      setName("")
-      onOpenChange(false)
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("worktreeTitle")}</DialogTitle>
-          <DialogDescription>{t("worktreeBody")}</DialogDescription>
-        </DialogHeader>
-        <form onSubmit={create} className="grid gap-3">
-          <div className="grid gap-1.5">
-            <Label htmlFor="wt-name">{t("taskName")}</Label>
-            <Input id="wt-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={t("taskNamePlaceholder")} />
-          </div>
-          <Button type="submit" size="sm" disabled={!name.trim() || busy} className="justify-self-end">{t("createTask")}</Button>
         </form>
       </DialogContent>
     </Dialog>

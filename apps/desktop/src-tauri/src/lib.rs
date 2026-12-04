@@ -144,6 +144,11 @@ pub fn term_cli(args: &[String]) -> i32 {
     terminal::ctl::cli(args)
 }
 
+/// `mdt-mcp` (the MCP server for an agent in a pane): same, stdio only.
+pub fn mcp_cli() -> i32 {
+    terminal::mcp::cli()
+}
+
 pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
@@ -173,6 +178,8 @@ pub fn run() {
             let term = std::sync::Arc::new(terminal::pty::TerminalState::default());
             app.manage(term.clone());
             app.manage(terminal::notify::Ui::default());
+            app.manage(terminal::broker::Broker::default());
+            let _ = term.app.set(app.handle().clone());
             terminal::notify::init(app.handle());
             let handle = app.handle().clone();
             let _ = term.on_exit.set(std::sync::Arc::new(move |id: &str| {
@@ -219,7 +226,13 @@ pub fn run() {
                             eprintln!("terminal: claude hooks settings not written: {e}");
                             dir.join("terminal/claude-hooks.json")
                         });
-                    let _ = term.launch.set(terminal::env::Launch { res_dir, socket, ctl_socket, settings });
+                    let mcp_bin = res_dir.join("terminal/bin/mdt-mcp");
+                    // Unwritten only makes the claude shim skip --mcp-config.
+                    let mcp_config = terminal::env::write_mcp_config(&dir, &mcp_bin).unwrap_or_else(|e| {
+                        eprintln!("terminal: mcp config not written: {e}");
+                        dir.join("terminal/mcp.json")
+                    });
+                    let _ = term.launch.set(terminal::env::Launch { res_dir, socket, ctl_socket, settings, mcp_config });
                 }
                 r => eprintln!("terminal: shell integration disabled, resources unusable: {r:?}"),
             }
@@ -280,6 +293,14 @@ pub fn run() {
             terminal::pty::terminal_clear_scrollback,
             terminal::hooks::terminal_statuses,
             terminal::hooks::terminal_clear_waiting,
+            terminal::hooks::terminal_agent_facts,
+            terminal::detect::terminal_agents_installed,
+            terminal::answers::terminal_prompt,
+            terminal::answers::terminal_answer,
+            terminal::checkpoint::terminal_checkpoints,
+            terminal::checkpoint::terminal_checkpoint_preview,
+            terminal::checkpoint::terminal_checkpoint_restore,
+            terminal::checkpoint::terminal_checkpoints_clear,
             terminal::git::terminal_git_info,
             terminal::git::terminal_git_changes,
             terminal::git::terminal_git_commits,
@@ -307,6 +328,10 @@ pub fn run() {
             terminal::notify::terminal_set_notify,
             terminal::git::terminal_worktree_add,
             terminal::git::terminal_worktree_remove,
+            terminal::git::terminal_worktree_list,
+            terminal::ports::terminal_free_port,
+            terminal::broker::agent_reply,
+            terminal::mcp::terminal_mcp_config,
             terminal::notify::terminal_set_viewing,
             terminal::notify::terminal_set_strings,
             terminal::notify::app_quit_confirmed,

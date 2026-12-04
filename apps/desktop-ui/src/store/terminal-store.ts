@@ -4,18 +4,39 @@ import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLe
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
-  type CommandEnd, type LocalPort, type PullRequest, type Worktree,
+  type AgentFact, type AgentTools, type CommandEnd, type LocalPort, type PullRequest, type ToolFact, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
+import { promptTitle } from "@/lib/terminal/agent-facts"
 import { resumeCommand } from "@/lib/terminal/agents"
 import { isDue, type Schedule } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
 
+/** What a tab opened from the new-task sheet knows about itself, beyond its panes. */
+export interface TabTask {
+  /** We made the worktree, so archiving the tab may remove it. */
+  managed?: boolean
+  /** Ref the branch was cut from, for the header. */
+  base?: string
+  /** Opened from this pull request. */
+  pr?: number
+  /** Environment Manager set its panes were given, so History can reopen with it. */
+  envName?: string
+  /** Port handed to the panes as `TASK_PORT`. */
+  port?: number
+  /** "ready": a pane finished since the last one started. "reviewed": the user said so. */
+  review?: "ready" | "reviewed"
+  /** Sorts first inside its project. */
+  pinned?: boolean
+}
+
 export interface TerminalTab {
   id: string; name: string; layout: SplitNode; terminalNames: Record<string, string>
   /** Tab opened as a task in its own git worktree: its panes start there instead of the project folder. */
   worktree?: Worktree
+  /** Set when the tab was opened as a task; unlike `statuses`, it is persisted. */
+  task?: TabTask
   /**
    * File tab: shows this absolute path in the editor instead of panes. Its `layout` is a
    * placeholder that never mounts, so `tabLeafIds` reports no panes for it.
@@ -38,6 +59,8 @@ export interface TerminalProject {
   layouts?: SavedLayout[]
   /** Agents in this project's panes may start helper panes (`mdt-term run`). Off by default. */
   agentsCanSpawn?: boolean
+  /** Agent tool groups this project allows (`lib/agent-tools`). Everything is off when absent. */
+  agentTools?: AgentTools
 }
 
 export interface SavedLayout { name: string; layout: SplitNode }
@@ -48,6 +71,8 @@ export interface ClosedTab {
   projectId: string
   /** Set when it was a worktree task: reopening checks the same worktree out again. */
   worktree?: Worktree
+  /** Task fields it carried, so History reopens it with its env set and base. */
+  task?: TabTask
   /** Set when it was a file tab: reopening reopens the file. */
   file?: string
   /** Agent that was running in it (manifest id): reopening offers its conversation back. */
@@ -121,6 +146,10 @@ interface TerminalState extends TerminalPersisted {
   attention: Record<string, Attention>
   /** Live window titles set by the shell/program (OSC 0/2); not persisted. */
   titles: Record<string, string>
+  /** Last prompt each agent pane was given, from its hooks; not persisted. */
+  prompts: Record<string, string>
+  /** Tool each agent pane last started, from its hooks; not persisted. */
+  tools: Record<string, ToolFact>
   /**
    * PR of each workspace folder we have already asked `gh` about — the top bar polls the folder on
    * screen, and the sidebar reads its answers. Nothing here starts a call of its own, so a row
@@ -147,6 +176,7 @@ interface TerminalState extends TerminalPersisted {
   /** Rust says the helper was closed: drop its pane without asking. An exited one keeps its pane. Unknown ids are ignored. */
   helperClosed: (id: string, reason: "closed" | "exited") => void
   setAgentsCanSpawn: (projectId: string, on: boolean) => void
+  setAgentTools: (projectId: string, tools: AgentTools) => void
   /** New pane id → the pane whose current directory it opens in (read once at spawn); not persisted. */
   cwdFrom: Record<string, string>
   /** New pane id → command to run once its shell starts (read once at spawn); not persisted. */
@@ -185,8 +215,11 @@ interface TerminalState extends TerminalPersisted {
     opts?: {
       run?: string; env?: Record<string, string>; mask?: Record<string, string>; worktree?: Worktree; layout?: SplitNode
       panes?: { run?: string; env?: Record<string, string>; mask?: Record<string, string> }[]
+      task?: TabTask
     },
   ) => void
+  /** Mark a task tab reviewed, or clear the mark; `undefined` drops `review` entirely. */
+  setTaskReview: (projectId: string, tabId: string, review?: TabTask["review"]) => void
   takeEnvOnStart: (terminalId: string) => Record<string, string> | undefined
   /** The pane's mask, removed as it's read; its labels stay in `masked`. Build it with `maskFor`. */
   takeMaskOnStart: (terminalId: string) => Record<string, string> | undefined
@@ -233,6 +266,8 @@ interface TerminalState extends TerminalPersisted {
   focusTerminal: (terminalId: string) => void
   setStatus: (id: string, s: TermStatus, message?: string, command?: CommandEnd, source?: StatusSource) => void
   setAgent: (id: string, agent: string | null) => void
+  /** A fact an agent pane's hooks reported; the first prompt also names an unnamed pane. */
+  setAgentFact: (id: string, fact: AgentFact) => void
   setTitle: (id: string, title: string) => void
   setFontSize: (size: number) => void
   setOptionAsMeta: (on: boolean) => void
@@ -433,7 +468,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       get().projects.forEach((p) => {
         void get().loadProjectFile(p.id)
         // Rust only lets `run` through for projects it was told about.
-        terminalSetProjectPrefs(p.id, p.agentsCanSpawn === true).catch(() => {})
+        terminalSetProjectPrefs(p.id, p.agentsCanSpawn === true, p.agentTools).catch(() => {})
       })
     } catch (e) {
       // Fail closed: stay unloaded so nothing is ever saved over real data.
@@ -443,7 +478,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
@@ -490,13 +525,14 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     },
 
     // Opens where the focused pane is, when that pane belongs to this project.
-    newTab: (projectId, name, { run, env, mask, worktree, layout, panes } = {}) => {
+    newTab: (projectId, name, { run, env, mask, worktree, layout, panes, task } = {}) => {
       const p = get().projects.find((x) => x.id === projectId)
       if (!p) return
       const n = nextTabNumber(p)
       const tab: TerminalTab = {
         ...makeTab(n, name),
         ...(worktree && { worktree }),
+        ...(task && { task }),
         ...(layout && { layout: cloneLayout(layout, uid) }),
       }
       const ids = tabLeafIds(tab)
@@ -647,7 +683,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       mutate((s) => ({
         // Newest first, capped: History is a way back to this morning's task, not an archive.
         closed: t
-          ? [{ name: t.name, projectId, worktree: t.worktree, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
+          ? [{ name: t.name, projectId, worktree: t.worktree, task: t.task, file: t.file, agent, closedAt: Date.now() }, ...s.closed].slice(0, CLOSED_CAP)
           : s.closed,
         ...mapProject(projectId, (p) => {
           const tabs = p.tabs.filter((x) => x.id !== tabId)
@@ -664,7 +700,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           // An agent workspace comes back with its own resume command typed into the new pane —
           // the agent picks the conversation, since the session id never leaves Rust.
           const run = entry.agent ? (resumeCommand({ agent: entry.agent }) ?? undefined) : undefined
-          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, run })
+          get().newTab(entry.projectId, entry.name, { worktree: entry.worktree, task: entry.task, run })
         }
       }
       mutate((s) => ({ closed: s.closed.filter((c) => c !== entry) }))
@@ -781,8 +817,16 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     helperClosed: (id, reason) => void (reason === "closed" && get().closeTerminal(id)),
 
     setAgentsCanSpawn: (projectId, on) => {
+      const tools = get().projects.find((p) => p.id === projectId)?.agentTools
       mutate(mapProject(projectId, (p) => ({ ...p, agentsCanSpawn: on })))
-      terminalSetProjectPrefs(projectId, on).catch((e) => toast.error(errMsg(e)))
+      terminalSetProjectPrefs(projectId, on, tools).catch((e) => toast.error(errMsg(e)))
+    },
+
+    setAgentTools: (projectId, tools) => {
+      const spawn = get().projects.find((p) => p.id === projectId)?.agentsCanSpawn === true
+      mutate(mapProject(projectId, (p) => ({ ...p, agentTools: tools })))
+      // Rust refuses a group it was not told about, so the mirror is the gate.
+      terminalSetProjectPrefs(projectId, spawn, tools).catch((e) => toast.error(errMsg(e)))
     },
 
     // A parent takes its helpers with it.
@@ -851,7 +895,25 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       }))
     },
 
-    setStatus: (id, s, message, command, source) =>
+    setTaskReview: (projectId, tabId, review) =>
+      mutate(
+        mapProject(projectId, (p) => ({
+          ...p,
+          tabs: p.tabs.map((t) => {
+            if (t.id !== tabId || !t.task || t.task.review === review) return t
+            const { review: _old, ...rest } = t.task
+            return { ...t, task: review ? { ...rest, review } : rest }
+          }),
+        })),
+      ),
+
+    setStatus: (id, s, message, command, source) => {
+      // A task tab is "ready to review" once a pane of it finishes, and stops being
+      // ready as soon as one starts working again.
+      if (s === "done" || s === "running") {
+        const hit = find(get().projects, id)
+        if (hit?.t.task) get().setTaskReview(hit.p.id, hit.t.id, s === "done" ? "ready" : undefined)
+      }
       set((st) => {
         if (!find(st.projects, id)) return st
         const { [id]: was, ...attention } = st.attention
@@ -866,13 +928,29 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           return { statuses: rest, attention, runningSince, sources }
         }
         return { statuses: { ...st.statuses, [id]: s }, attention, runningSince, sources }
-      }),
+      })
+    },
 
     setAgent: (id, agent) =>
       set((st) => {
         if (!find(st.projects, id) || (st.agents[id] ?? null) === agent) return st
         const { [id]: _gone, ...agents } = st.agents
         return { agents: agent ? { ...agents, [id]: agent } : agents }
+      }),
+
+    setAgentFact: (id, fact) =>
+      set((st) => {
+        const hit = find(st.projects, id)
+        if (!hit) return st
+        if (fact.kind === "tool") return { tools: { ...st.tools, [id]: { name: fact.name, detail: fact.detail } } }
+        // The first prompt names the pane, so a sidebar row says what the agent is doing.
+        // A pane the user named keeps that name (`terminalLabel` precedence), and later
+        // prompts never rename: the title is what this pane was started for.
+        const title = !st.prompts[id] && !hit.t.terminalNames[id] ? promptTitle(fact.text) : null
+        return {
+          prompts: { ...st.prompts, [id]: fact.text },
+          ...(title ? { titles: { ...st.titles, [id]: title } } : {}),
+        }
       }),
 
     // ponytail: titles of closed panes are never pruned (a few bytes per uuid per session).

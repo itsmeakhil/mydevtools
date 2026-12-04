@@ -50,8 +50,18 @@ export const terminalOpenPath = (
 /** The real icon of an "open in" target's app as a PNG data URL (macOS). Rejects when the app
  *  isn't installed or the platform has no icon to read: the caller draws its glyph instead. */
 export const terminalAppIcon = (id: string) => invoke<string>("terminal_app_icon", { id })
-/** New branch + checkout for a task, beside the repo (`<repo>.worktrees/<slug>`). */
-export const terminalWorktreeAdd = (path: string, name: string) => invoke<Worktree>("terminal_worktree_add", { path, name })
+/** What a task's worktree checks out; the default is a new branch off the current HEAD. */
+export type WorktreeMode =
+  | { kind: "newBranch"; base?: string | null }
+  | { kind: "existing"; branch: string }
+  | { kind: "pr"; number: number }
+/** Worktree for a task, beside the repo (`<repo>.worktrees/<slug>`), whatever folder of it you ask from. */
+export const terminalWorktreeAdd = (path: string, name: string, mode?: WorktreeMode) =>
+  invoke<Worktree>("terminal_worktree_add", { path, name, mode: mode ?? null })
+/** A loopback port nothing is listening on. Free when handed out, not reserved. */
+export const terminalFreePort = () => invoke<number>("terminal_free_port", {})
+/** Every worktree of this repo, main checkout first; `branch` is empty when detached. */
+export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
 export const terminalWorktreeRemove = (path: string) => invoke<void>("terminal_worktree_remove", { path })
 export const terminalWrite = (id: string, b64: string) => invoke<void>("terminal_write", { id, b64 })
@@ -173,8 +183,12 @@ export const terminalSetStrings = (waitingBody: string, doneBody: string, failed
 export const terminalSetNotify = (blocked: boolean, done: boolean, sound: boolean) =>
   invoke<void>("terminal_set_notify", { blocked, done, sound })
 /** Whether agents in this project may start helper panes; Rust refuses `run` for projects it wasn't told about. */
-export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean) =>
-  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn })
+/** Which groups of agent tools a project allows; `data` is an allow-list of connection ids. */
+export interface AgentTools { data?: string[]; api?: boolean; notes?: boolean; tasks?: boolean }
+export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean, agentTools?: AgentTools) =>
+  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn, agentTools: agentTools ?? null })
+/** The MCP server entry as JSON, for pasting into an agent this app can't configure itself. */
+export const terminalMcpConfig = () => invoke<string>("terminal_mcp_config", {})
 export const appQuitConfirmed = () => invoke<void>("app_quit_confirmed")
 export const appQuitCancelled = () => invoke<void>("app_quit_cancelled")
 
@@ -186,6 +200,40 @@ async function on<T>(event: string, cb: (p: T) => void): Promise<() => void> {
 export interface CommandEnd { code: number | null; ms: number }
 export const onTerminalStatus = (cb: (p: { id: string; status: TermStatus; message?: string | null; command?: CommandEnd | null; source?: StatusSource }) => void) =>
   on("terminal://status", cb)
+/** What a blocked pane is waiting on: the rule its agent's screen matches, and the answers it allows. */
+export interface PromptInfo { agent: string; rule: string; answers: string[]; tail: string }
+/** `null` when the pane is not blocked on a prompt we can read. */
+export const terminalPrompt = (id: string) => invoke<PromptInfo | null>("terminal_prompt", { id })
+/**
+ * Send one key for the prompt on screen. Rust re-checks that the pane is still blocked on
+ * `rule` and rejects with "prompt changed" otherwise, so an answer never lands on the next prompt.
+ */
+export const terminalAnswer = (id: string, rule: string, answer: string) =>
+  invoke<void>("terminal_answer", { id, rule, answer })
+/** A worktree snapshot taken when an agent pane started a turn. */
+export interface Checkpoint { name: string; commit: string; at: number }
+/** What restoring a checkpoint would write back (`changed`) and remove (`deleted`). */
+export interface CheckpointPreview { changed: string[]; deleted: string[] }
+/** A pane's checkpoints, newest first. */
+export const terminalCheckpoints = (path: string, pane: string) =>
+  invoke<Checkpoint[]>("terminal_checkpoints", { path, pane })
+export const terminalCheckpointPreview = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_preview", { path, pane, name })
+/** Put the worktree back to `name`; a checkpoint of the current state is taken first. */
+export const terminalCheckpointRestore = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_restore", { path, pane, name })
+export const terminalCheckpointsClear = (path: string, pane: string) =>
+  invoke<void>("terminal_checkpoints_clear", { path, pane })
+/** Of `names`, the agent CLIs a new pane could run (looked up in the user's login shell). */
+export const terminalAgentsInstalled = (names: string[]) => invoke<string[]>("terminal_agents_installed", { names })
+/** A tool an agent pane started, from its hooks. */
+export interface ToolFact { name: string; detail?: string | null }
+/** What an agent pane's hooks reported about its turn: the prompt it was given, or a tool it ran. */
+export type AgentFact = { kind: "prompt"; text: string } | ({ kind: "tool" } & ToolFact)
+export const onTerminalAgentFact = (cb: (p: { id: string } & AgentFact) => void) => on("terminal://agent-fact", cb)
+/** Last facts per live pane, replayed after a webview reload. */
+export const terminalAgentFacts = () =>
+  invoke<Record<string, { prompt?: string | null; tool?: ToolFact | null }>>("terminal_agent_facts")
 /** Pane's foreground agent changed: manifest id (`codex`, `claude`…) or null. */
 export const onTerminalAgent = (cb: (p: { id: string; agent: string | null }) => void) => on("terminal://agent", cb)
 /** A local server a pane printed that is listening (`url` keeps the scheme and path it printed). */

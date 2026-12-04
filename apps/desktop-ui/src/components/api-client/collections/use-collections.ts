@@ -625,9 +625,14 @@ export function useCollections() {
         await patchItem(folderId, patch, { ok: "Folder defaults saved", fail: "Failed to save folder defaults" })
     }
 
-    /** ⌘S on a tab opened from a collection: overwrite that request in place. */
+    /**
+     * ⌘S on a tab opened from a collection: overwrite that request in place.
+     * This is also the approval of a request an agent saved — a person has read
+     * it and kept it — so it clears `createdBy` and the request may use secrets
+     * from here on (see `lib/agent-tools/api.ts`).
+     */
     const updateRequest = (requestId: string, patch: Partial<CollectionRequest>) =>
-        patchItem(requestId, patch, { ok: "Request saved", fail: "Failed to save request" })
+        patchItem(requestId, { ...patch, createdBy: null }, { ok: "Request saved", fail: "Failed to save request" })
 
     const renameFolder = async (folderId: string, name: string) => {
         const targetCollection = allCollections.find(c => findItemInCollection(c.items, folderId))

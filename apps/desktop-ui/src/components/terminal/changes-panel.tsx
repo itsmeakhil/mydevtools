@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArrowBackUp, IconChevronRight, IconExternalLink, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch,
-  IconGitCommit, IconGitPullRequest, IconMinus, IconPlus, IconRefresh, IconX,
+  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -20,12 +20,14 @@ import { ago, singleFlight } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
 import { openExternal } from "@/lib/desktop/external-links"
 import {
+  terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints,
   terminalGitBranches, terminalGitChanges, terminalGitCommit, terminalGitCommits, terminalGitDiscard,
   terminalGitStage, terminalGitUnstage, terminalOpenPath,
   type GitChanges, type GitCommit, type GitFile, type PullRequest,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { FilesPanel } from "./files-panel"
+import { ActivityPanel } from "./activity-panel"
 
 const POLL_MS = 5000
 const COMMIT_COUNT = 50
@@ -33,6 +35,7 @@ const TABS = [
   { key: "files", label: "filesTab", Icon: IconFiles },
   { key: "changes", label: "changesTab", Icon: IconFileDiff },
   { key: "commits", label: "commitsTab", Icon: IconGitCommit },
+  { key: "activity", label: "activityTab", Icon: IconRobot },
   // Last, and only while the workspace has a PR: its label is the number, like the reference app.
   { key: "pr", label: "prTab", Icon: IconGitPullRequest },
 ] as const
@@ -421,6 +424,37 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   // The file tree follows the tab: a worktree task browses its own checkout.
   const filesRoot = (project.tabs.find((x) => x.id === project.activeTabId) ?? project.tabs[0])?.worktree?.path ?? project.path
 
+  // Undo of an agent's last turn: the checkpoints are per pane, so the panel undoes
+  // the turn of the pane it is showing. Read on click — a poll would snapshot the
+  // worktree every five seconds for a button nobody pressed.
+  const [undoing, setUndoing] = React.useState(false)
+  const undoTurn = React.useCallback(async () => {
+    if (!paneId) return
+    setUndoing(true)
+    try {
+      const [last] = await terminalCheckpoints(project.path, paneId)
+      if (!last) {
+        toast.error(t("noCheckpoint"))
+        return
+      }
+      const p = await terminalCheckpointPreview(project.path, paneId, last.name)
+      const ok = await confirm({
+        title: t("undoTurn"),
+        description: t("undoTurnBody", { changed: p.changed.length, deleted: p.deleted.length }),
+        confirmLabel: t("undoTurn"),
+        cancelLabel: t("cancel"),
+        destructive: true,
+      })
+      if (!ok) return
+      await terminalCheckpointRestore(project.path, paneId, last.name)
+      await refresh()
+    } catch (e) {
+      toast.error(errMsg(e))
+    } finally {
+      setUndoing(false)
+    }
+  }, [paneId, project.path, confirm, t, refresh])
+
   /** Types `git switch <branch>` into the focused pane, without running it. */
   const typeSwitch = (branch: string) => {
     if (paneId) void typeInPane(paneId, `git switch ${branch}`)
@@ -458,6 +492,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
       {tab === "files" ? (
         <FilesPanel key={filesRoot} root={filesRoot} visible={visible} activeFile={activeFile} onOpen={openAbs} />
+      ) : tab === "activity" ? (
+        <ActivityPanel projectId={project.id} tabId={project.activeTabId ?? undefined} visible={visible} />
       ) : tab === "pr" && pr ? (
         <PrPanel pr={pr} />
       ) : (
@@ -480,6 +516,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
           </DropdownMenuContent>
         </DropdownMenu>
         <span className="ml-auto flex shrink-0 items-center">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            disabled={!paneId || undoing}
+            onClick={() => void undoTurn()}
+            aria-label={t("undoTurn")}
+            title={t("undoTurn")}
+          >
+            <IconHistory className="h-4 w-4" />
+          </Button>
           <Button
             variant="ghost"
             size="icon"

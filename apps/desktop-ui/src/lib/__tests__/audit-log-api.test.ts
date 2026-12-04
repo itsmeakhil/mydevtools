@@ -61,6 +61,7 @@ describe('fetchAuditLog (local)', () => {
   })
 
   it('exposes tool groups as modules', () => {
-    expect(auditModules()).toEqual(['Formatters', 'Security'])
+    // The agent log is a second source, so its module is offered beside the tool groups.
+    expect(auditModules()).toEqual(['Formatters', 'Security', 'Agents'])
   })
 })

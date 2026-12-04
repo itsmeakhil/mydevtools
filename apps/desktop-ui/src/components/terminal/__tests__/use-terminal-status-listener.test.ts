@@ -5,6 +5,7 @@ const mockListen = (name: string) => (cb: (p: never) => void) => {
   return Promise.resolve(mockOff)
 }
 const mockStatuses = jest.fn()
+const mockFacts = jest.fn()
 const mockLoad = jest.fn()
 const mockConfirmed = jest.fn()
 const mockCancelled = jest.fn()
@@ -12,6 +13,8 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
   onTerminalStatus: (cb: never) => mockListen("status")(cb),
   onTerminalFocus: (cb: never) => mockListen("focus")(cb),
   onTerminalAgent: (cb: never) => mockListen("agent")(cb),
+  onTerminalAgentFact: (cb: never) => mockListen("fact")(cb),
+  terminalAgentFacts: () => mockFacts(),
   onTerminalPorts: (cb: never) => mockListen("ports")(cb),
   onTerminalSpawnChild: (cb: never) => mockListen("spawn")(cb),
   onTerminalChildClosed: (cb: never) => mockListen("childClosed")(cb),
@@ -44,17 +47,51 @@ beforeEach(() => {
   resetTerminalSaveState()
   mockOff.mockReset()
   mockStatuses.mockReset().mockResolvedValue({ a: "waiting" })
+  mockFacts.mockReset().mockResolvedValue({})
   mockLoad.mockReset().mockResolvedValue({ projects: [project], activeProjectId: "p" })
   mockConfirmed.mockReset().mockResolvedValue(undefined)
   mockCancelled.mockReset().mockResolvedValue(undefined)
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projects: [], activeProjectId: null, statuses: {}, titles: {}, focusedTerminalId: null, dirty: false, loaded: false })
+  useTerminalStore.setState({ projects: [], activeProjectId: null, statuses: {}, titles: {}, prompts: {}, tools: {}, focusedTerminalId: null, dirty: false, loaded: false })
 })
 afterEach(() => jest.useRealTimers())
 
 const settle = () => new Promise((r) => setTimeout(r, 0))
 
 describe("subscribeTerminalAttention", () => {
+  it("names an unnamed pane from its first prompt and keeps its last tool", async () => {
+    mockFacts.mockResolvedValue({ a: { prompt: "fix the login bug", tool: { name: "Bash", detail: "npm test" } } })
+    const off = subscribeTerminalAttention(jest.fn(), jest.fn())
+    await S().load()
+    await settle()
+    expect(S().titles.a).toBe("fix the login bug")
+    expect(S().tools.a).toEqual({ name: "Bash", detail: "npm test" })
+    // A later prompt is recorded but never renames the pane.
+    mockHandlers.fact({ id: "a", kind: "prompt", text: "now add a test" } as never)
+    expect(S().prompts.a).toBe("now add a test")
+    expect(S().titles.a).toBe("fix the login bug")
+    off()
+  })
+
+  it("leaves a pane the user named alone", async () => {
+    const off = subscribeTerminalAttention(jest.fn(), jest.fn())
+    await S().load()
+    await settle()
+    S().renameTerminal("a", "db")
+    mockHandlers.fact({ id: "a", kind: "prompt", text: "fix the login bug" } as never)
+    expect(S().titles.a).toBeUndefined()
+    off()
+  })
+
+  it("drops facts for unknown panes", async () => {
+    const off = subscribeTerminalAttention(jest.fn(), jest.fn())
+    await S().load()
+    await settle()
+    mockHandlers.fact({ id: "gone", kind: "tool", name: "Bash" } as never)
+    expect(S().tools.gone).toBeUndefined()
+    off()
+  })
+
   it("puts a pane's listening ports in the store", async () => {
     const off = subscribeTerminalAttention(jest.fn(), jest.fn())
     mockHandlers.ports({ id: "a", ports: [{ port: 3000, url: "http://localhost:3000" }] } as never)
@@ -72,7 +109,7 @@ describe("subscribeTerminalAttention", () => {
     mockHandlers.status({ id: "a", status: "idle" } as never)
     expect(S().statuses).toEqual({})
     off()
-    expect(mockOff).toHaveBeenCalledTimes(7) // status, agent, ports, spawn-child, child-closed, focus, quit
+    expect(mockOff).toHaveBeenCalledTimes(8) // status, agent, agent-fact, ports, spawn-child, child-closed, focus, quit
   })
 
   it("replays when a later load (e.g. retry) succeeds", async () => {
