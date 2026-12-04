@@ -17,20 +17,23 @@ const body = (over: Record<string, unknown> = {}) => ({
 
 const reg = (run: ToolFn, group = "tasks") => ({ tasks_list: { group, run } })
 
+/** Most tests care about dispatch, not the vault: unlocked. */
+const unlocked = () => false
+
 describe("runTool", () => {
   it("answers with the tool's value", async () => {
-    await expect(runTool(reg(() => ({ tasks: [] })), body())).resolves.toEqual({ tasks: [] })
+    await expect(runTool(reg(() => ({ tasks: [] })), body(), unlocked)).resolves.toEqual({ tasks: [] })
   })
 
   it("refuses an unknown tool and a group that does not match it", async () => {
-    await expect(runTool(reg(() => 1), body({ tool: "drop_table" }))).rejects.toThrow("no such tool: drop_table")
-    await expect(runTool(reg(() => 1, "notes"), body())).rejects.toThrow("no such tool")
+    await expect(runTool(reg(() => 1), body({ tool: "drop_table" }), unlocked)).rejects.toThrow("no such tool: drop_table")
+    await expect(runTool(reg(() => 1, "notes"), body(), unlocked)).rejects.toThrow("no such tool")
   })
 
   it("refuses an answer too big for an agent's context", async () => {
     const big = { rows: "x".repeat(2000) }
-    await expect(runTool(reg(() => big), body())).rejects.toThrow("result too large")
-    await expect(runTool(reg(() => big), body({ maxBytes: 4000 }))).resolves.toEqual(big)
+    await expect(runTool(reg(() => big), body(), unlocked)).rejects.toThrow("result too large")
+    await expect(runTool(reg(() => big), body({ maxBytes: 4000 }), unlocked)).resolves.toEqual(big)
   })
 
   it("will not take a cap bigger than its own", () => {
@@ -39,6 +42,21 @@ describe("runTool", () => {
     expect(parseToolRequest(body({ connections: ["a", 7, "b"] })).connections).toEqual(["a", "b"])
     expect(() => parseToolRequest(body({ tool: "" }))).toThrow("no tool named")
     expect(() => parseToolRequest(body({ projectId: undefined }))).toThrow("no project")
+  })
+
+  it("fails closed when the vault is locked, including a lock mid-call", async () => {
+    const dataReg = { tasks_list: { group: "data", run: () => ({ rows: [] }) } }
+    const call = (locked: () => boolean) => runTool(dataReg, body({ group: "data" }), locked)
+    await expect(call(() => true)).rejects.toThrow("the vault is locked")
+
+    // Locked while the query was running: the rows were read with a key the user
+    // has since taken away, so they do not reach the agent.
+    let locked = false
+    const slow = { tasks_list: { group: "data", run: async () => { locked = true; return { rows: [[1]] } } } }
+    await expect(runTool(slow, body({ group: "data" }), () => locked)).rejects.toThrow("the vault is locked")
+
+    // A group that holds nothing the key covers is unaffected.
+    await expect(runTool(reg(() => ({ tasks: [] })), body(), () => true)).resolves.toEqual({ tasks: [] })
   })
 
   it("names only tools Rust also offers", () => {

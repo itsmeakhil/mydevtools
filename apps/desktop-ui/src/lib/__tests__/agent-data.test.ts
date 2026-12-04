@@ -116,7 +116,7 @@ describe("db_list_connections", () => {
   })
 
   it("is refused through the registry when the group does not match", async () => {
-    await expect(runTool(DATA_TOOLS, { ...req({ group: "tasks" }), tool: "db_list_connections" })).rejects.toThrow(
+    await expect(runTool(DATA_TOOLS, { ...req({ group: "tasks" }), tool: "db_list_connections" }, () => false)).rejects.toThrow(
       "no such tool",
     )
   })

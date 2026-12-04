@@ -27,6 +27,16 @@ export class Refused extends Error {}
 /** Fallback cap, for a request that arrives without one. */
 export const MAX_BYTES = 256 * 1024
 
+/**
+ * Groups whose tools read something the master key protects: a connection's
+ * config, a vault variable. A locked vault refuses them, and refuses them again
+ * when the lock happened while the call was in flight — a lock (manual or idle)
+ * is the user taking the key away, so an answer computed with it does not go on
+ * to the agent. Other groups (tasks) hold nothing the key covers.
+ */
+const VAULT_GROUPS = new Set(["data", "api"])
+const LOCKED = "the vault is locked"
+
 export function parseToolRequest(body: unknown): ToolRequest {
   const b = (body ?? {}) as Partial<ToolRequest>
   if (typeof b.tool !== "string" || !b.tool) throw new Error("no tool named")
@@ -44,16 +54,26 @@ export function parseToolRequest(body: unknown): ToolRequest {
 
 /**
  * Run one tool call. Throws for the dispatcher to turn into `{ok: false, error}`:
- * an unknown tool, a group that does not match the tool, or an answer too big to
- * put in an agent's context.
+ * an unknown tool, a group that does not match the tool, a locked vault, or an
+ * answer too big to put in an agent's context.
+ *
+ * `vaultLocked` is read twice, not passed as a boolean, so the second read sees a
+ * lock that happened during the call.
  */
-export async function runTool(registry: Record<string, { group: string; run: ToolFn }>, body: unknown): Promise<unknown> {
+export async function runTool(
+  registry: Record<string, { group: string; run: ToolFn }>,
+  body: unknown,
+  vaultLocked: () => boolean,
+): Promise<unknown> {
   const req = parseToolRequest(body)
   const entry = registry[req.tool]
   // Rust decides what a project allows; this is the same check on the other side of
   // the socket, so a mismatched request is refused rather than trusted.
   if (!entry || (req.group && entry.group !== req.group)) throw new Refused(`no such tool: ${req.tool}`)
+  const needsVault = VAULT_GROUPS.has(entry.group)
+  if (needsVault && vaultLocked()) throw new Refused(LOCKED)
   const value = await entry.run(req)
+  if (needsVault && vaultLocked()) throw new Refused(LOCKED)
   if (JSON.stringify(value ?? null).length > req.maxBytes) throw new Refused("result too large")
   return value
 }
