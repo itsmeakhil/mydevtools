@@ -4,8 +4,9 @@ import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLe
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
-  type CommandEnd, type LocalPort, type PullRequest, type Worktree,
+  type AgentFact, type CommandEnd, type LocalPort, type PullRequest, type ToolFact, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
+import { promptTitle } from "@/lib/terminal/agent-facts"
 import { resumeCommand } from "@/lib/terminal/agents"
 import { isDue, type Schedule } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
@@ -121,6 +122,10 @@ interface TerminalState extends TerminalPersisted {
   attention: Record<string, Attention>
   /** Live window titles set by the shell/program (OSC 0/2); not persisted. */
   titles: Record<string, string>
+  /** Last prompt each agent pane was given, from its hooks; not persisted. */
+  prompts: Record<string, string>
+  /** Tool each agent pane last started, from its hooks; not persisted. */
+  tools: Record<string, ToolFact>
   /**
    * PR of each workspace folder we have already asked `gh` about — the top bar polls the folder on
    * screen, and the sidebar reads its answers. Nothing here starts a call of its own, so a row
@@ -233,6 +238,8 @@ interface TerminalState extends TerminalPersisted {
   focusTerminal: (terminalId: string) => void
   setStatus: (id: string, s: TermStatus, message?: string, command?: CommandEnd, source?: StatusSource) => void
   setAgent: (id: string, agent: string | null) => void
+  /** A fact an agent pane's hooks reported; the first prompt also names an unnamed pane. */
+  setAgentFact: (id: string, fact: AgentFact) => void
   setTitle: (id: string, title: string) => void
   setFontSize: (size: number) => void
   setOptionAsMeta: (on: boolean) => void
@@ -443,7 +450,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
@@ -873,6 +880,21 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         if (!find(st.projects, id) || (st.agents[id] ?? null) === agent) return st
         const { [id]: _gone, ...agents } = st.agents
         return { agents: agent ? { ...agents, [id]: agent } : agents }
+      }),
+
+    setAgentFact: (id, fact) =>
+      set((st) => {
+        const hit = find(st.projects, id)
+        if (!hit) return st
+        if (fact.kind === "tool") return { tools: { ...st.tools, [id]: { name: fact.name, detail: fact.detail } } }
+        // The first prompt names the pane, so a sidebar row says what the agent is doing.
+        // A pane the user named keeps that name (`terminalLabel` precedence), and later
+        // prompts never rename: the title is what this pane was started for.
+        const title = !st.prompts[id] && !hit.t.terminalNames[id] ? promptTitle(fact.text) : null
+        return {
+          prompts: { ...st.prompts, [id]: fact.text },
+          ...(title ? { titles: { ...st.titles, [id]: title } } : {}),
+        }
       }),
 
     // ponytail: titles of closed panes are never pruned (a few bytes per uuid per session).

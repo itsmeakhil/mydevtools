@@ -13,6 +13,8 @@ import {
   onTerminalChildClosed,
   onTerminalSpawnChild,
   onTerminalAgent,
+  onTerminalAgentFact,
+  terminalAgentFacts,
   onTerminalPorts,
   onTerminalFocus,
   onTerminalStatus,
@@ -43,6 +45,7 @@ export function subscribeTerminalAttention(onFocus: (id: string) => void, onQuit
       S().setStatus(id, status, message ?? undefined, command ?? undefined, source),
     ))
   keep(onTerminalAgent(({ id, agent }) => S().setAgent(id, agent)))
+  keep(onTerminalAgentFact(({ id, ...fact }) => S().setAgentFact(id, fact)))
   keep(onTerminalPorts(({ id, ports }) => S().setPorts(id, ports)))
   keep(onTerminalSpawnChild(({ parent, id, name }) => S().addHelper(parent, id, name)))
   keep(onTerminalChildClosed(({ id, reason }) => S().helperClosed(id, reason)))
@@ -54,13 +57,25 @@ export function subscribeTerminalAttention(onFocus: (id: string) => void, onQuit
   }))
 
   // ponytail: an event landing between Rust's snapshot and its replay can be overwritten; the next event corrects it.
-  const replay = () =>
+  const replay = () => {
     terminalStatuses().then(
       (st) => {
         if (!disposed) for (const [id, s] of Object.entries(st)) S().setStatus(id, s)
       },
       () => {},
     )
+    // Hook facts outlive a webview reload the same way, so a restored pane keeps its title.
+    return terminalAgentFacts().then(
+      (facts) => {
+        if (disposed) return
+        for (const [id, f] of Object.entries(facts)) {
+          if (f.prompt) S().setAgentFact(id, { kind: "prompt", text: f.prompt })
+          if (f.tool) S().setAgentFact(id, { kind: "tool", ...f.tool })
+        }
+      },
+      () => {},
+    )
+  }
   offs.push(useTerminalStore.subscribe((s, prev) => void (s.loaded && !prev.loaded && replay())))
   if (S().loaded) void replay()
   else void S().load()

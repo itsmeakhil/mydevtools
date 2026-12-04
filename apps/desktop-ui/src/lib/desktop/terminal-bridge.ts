@@ -186,6 +186,14 @@ async function on<T>(event: string, cb: (p: T) => void): Promise<() => void> {
 export interface CommandEnd { code: number | null; ms: number }
 export const onTerminalStatus = (cb: (p: { id: string; status: TermStatus; message?: string | null; command?: CommandEnd | null; source?: StatusSource }) => void) =>
   on("terminal://status", cb)
+/** A tool an agent pane started, from its hooks. */
+export interface ToolFact { name: string; detail?: string | null }
+/** What an agent pane's hooks reported about its turn: the prompt it was given, or a tool it ran. */
+export type AgentFact = { kind: "prompt"; text: string } | ({ kind: "tool" } & ToolFact)
+export const onTerminalAgentFact = (cb: (p: { id: string } & AgentFact) => void) => on("terminal://agent-fact", cb)
+/** Last facts per live pane, replayed after a webview reload. */
+export const terminalAgentFacts = () =>
+  invoke<Record<string, { prompt?: string | null; tool?: ToolFact | null }>>("terminal_agent_facts")
 /** Pane's foreground agent changed: manifest id (`codex`, `claude`…) or null. */
 export const onTerminalAgent = (cb: (p: { id: string; agent: string | null }) => void) => on("terminal://agent", cb)
 /** A local server a pane printed that is listening (`url` keeps the scheme and path it printed). */

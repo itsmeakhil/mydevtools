@@ -13,6 +13,7 @@ import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
+import { toolLabel } from "@/lib/terminal/agent-facts"
 import { cn } from "@/lib/utils"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
@@ -111,6 +112,7 @@ function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
   const focusTerminal = useTerminalStore((s) => s.focusTerminal)
   const attention = useTerminalStore((s) => s.attention)
   const agents = useTerminalStore((s) => s.agents)
+  const tools = useTerminalStore((s) => s.tools)
   const locale = useLocale()
   const now = useClock()
   // Same precedence as the sidebar rows: custom name, then the live shell title, then the tab name.
@@ -126,12 +128,21 @@ function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
       </p>
       {items.map((it) => {
         const a = attention[it.terminalId]
+        // What it is blocked on, in order of how much it tells you: the program's own
+        // reason, how a long shell command ended, else the tool its hooks last reported.
+        const detail =
+          a?.message ??
+          (a?.command
+            ? a.command.code
+              ? t("commandFailed", { code: a.command.code, duration: duration(a.command.ms, locale) })
+              : t("commandFinished", { duration: duration(a.command.ms, locale) })
+            : toolLabel(tools[it.terminalId]))
         return (
           <button
             key={it.terminalId}
             type="button"
             onClick={() => focusTerminal(it.terminalId)}
-            title={a?.message}
+            title={detail}
             className="flex w-full items-start gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] text-foreground/90 transition-colors hover:bg-foreground/[0.05]"
           >
             <span className="flex h-5 items-center"><StatusDot status={it.status} /></span>
@@ -143,14 +154,7 @@ function NeedsYouList({ items }: { items: NeedsYouItem[] }) {
                 <AgentTag agent={agents[it.terminalId]} />
                 {a && <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{ago(a.since, now, locale)}</span>}
               </span>
-              {(a?.message || a?.command) && (
-                <span className="block truncate text-[12px] text-muted-foreground">
-                  {a.message ??
-                    (a.command?.code
-                      ? t("commandFailed", { code: a.command.code, duration: duration(a.command.ms, locale) })
-                      : t("commandFinished", { duration: duration(a.command?.ms ?? 0, locale) }))}
-                </span>
-              )}
+              {detail && <span className="block truncate text-[12px] text-muted-foreground">{detail}</span>}
             </span>
           </button>
         )

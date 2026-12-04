@@ -280,6 +280,7 @@ pub fn run() {
             terminal::pty::terminal_clear_scrollback,
             terminal::hooks::terminal_statuses,
             terminal::hooks::terminal_clear_waiting,
+            terminal::hooks::terminal_agent_facts,
             terminal::git::terminal_git_info,
             terminal::git::terminal_git_changes,
             terminal::git::terminal_git_commits,

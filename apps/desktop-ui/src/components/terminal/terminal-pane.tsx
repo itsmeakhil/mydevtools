@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { IconArrowsMinimize, IconChevronDown, IconChevronUp, IconLock, IconPlayerPlay, IconRefresh, IconX } from "@tabler/icons-react"
 import { agentName, resumeCommand } from "@/lib/terminal/agents"
+import { toolLabel } from "@/lib/terminal/agent-facts"
 import { blobToBase64, imageToPaste, imageTooLarge } from "@/lib/terminal/paste-image"
 import "@xterm/xterm/css/xterm.css"
 import type { IMarker, Terminal as XTerm } from "@xterm/xterm"
@@ -138,6 +139,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
   const prefs = useTerminalStore((s) => s.prefs)
   const agent = useTerminalStore((s) => s.agents[id])
   const source = useTerminalStore((s) => s.sources[id])
+  const tool = useTerminalStore((s) => s.tools[id])
   const optionAsMeta = useTerminalStore((s) => s.optionAsMeta)
   const zoomed = useTerminalStore((s) => s.zoomedId === id && s.focusedTerminalId === id)
   const masked = useTerminalStore((s) => s.masked[id])
@@ -666,7 +668,9 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
             <AgentTag agent={agent} />
             <span
               className={cn("min-w-0 truncate", focused && "text-foreground")}
-              title={statusLabel && source ? `${label} · ${t("statusVia", { source })}` : label}
+              title={[label, toolLabel(tool), statusLabel && source ? t("statusVia", { source }) : null]
+                .filter(Boolean)
+                .join(" · ")}
               onDoubleClick={() => setRenaming(label)}
             >
               {label}

@@ -102,6 +102,13 @@ struct Inner {
     exit: Option<Option<i32>>,
 }
 
+/// A pane's last agent facts, as the webview reads them back after a reload.
+#[derive(Serialize, Clone, Default, Debug, PartialEq, Eq)]
+pub struct AgentFacts {
+    pub prompt: Option<String>,
+    pub tool: Option<super::hooks::ToolFact>,
+}
+
 pub struct Session {
     pub project_name: String,
     pub project_id: Option<String>,
@@ -131,6 +138,9 @@ pub struct Session {
     closed_reported: std::sync::atomic::AtomicBool,
     /// Local servers this pane printed, kept while they listen (`ports.rs`).
     ports: Mutex<super::ports::Ports>,
+    /// What this pane's agent was last asked and last ran (from its hooks, masked). A reloaded
+    /// webview reads them back with `terminal_agent_facts`, like the status snapshot.
+    facts: Mutex<AgentFacts>,
     /// This pane's secrets: stored and derived copies are masked whole on the way out, so a
     /// secret printed in pieces too far apart for the live masker is still masked there.
     masks: Option<Arc<super::mask::Patterns>>,
@@ -205,6 +215,39 @@ impl Session {
 
     pub fn scrollback(&self) -> Vec<u8> {
         self.masked(self.inner.lock().unwrap().scrollback.snapshot())
+    }
+
+    /// Store a hook fact, masked and clipped; returns it as stored, for the event.
+    pub fn record_fact(&self, f: super::hooks::AgentFact) -> super::hooks::AgentFact {
+        use super::hooks::{clip, AgentFact, DETAIL_MAX, PROMPT_MAX};
+        let clean = |s: &str, max: usize| clip(&self.mask_text(s), max);
+        let mut facts = self.facts.lock().unwrap();
+        match f {
+            AgentFact::Prompt(text) => {
+                let text = clean(&text, PROMPT_MAX);
+                facts.prompt = Some(text.clone());
+                AgentFact::Prompt(text)
+            }
+            AgentFact::Tool(t) => {
+                let t = super::hooks::ToolFact {
+                    name: clean(&t.name, 64),
+                    detail: t.detail.as_deref().map(|d| clean(d, DETAIL_MAX)),
+                };
+                facts.tool = Some(t.clone());
+                AgentFact::Tool(t)
+            }
+        }
+    }
+
+    pub fn facts(&self) -> AgentFacts {
+        self.facts.lock().unwrap().clone()
+    }
+
+    fn mask_text(&self, s: &str) -> String {
+        match &self.masks {
+            Some(m) => m.mask_str(s),
+            None => s.to_string(),
+        }
     }
 
     /// `text` holds one of this pane's secrets whole.
@@ -428,6 +471,7 @@ impl TerminalState {
             worked: true.into(),
             closed_reported: false.into(),
             ports: Mutex::new(super::ports::Ports::default()),
+            facts: Mutex::new(AgentFacts::default()),
             masks: masker.as_ref().map(|m| m.patterns()),
         });
 
