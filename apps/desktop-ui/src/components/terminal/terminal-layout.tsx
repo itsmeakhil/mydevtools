@@ -579,18 +579,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
             )
           })}
         </div>
-        {/* Outside the scrolling tablist, so "new tab" stays put however many tabs are open —
-            and so the list holds tabs alone, which is all a tablist may contain. */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-7 w-7 shrink-0"
-          onClick={() => S().newTab(project.id, t("untitledTab", { n: nextTabNumber(project) }))}
-          aria-label={t("newTab")}
-          title={`${t("newTab")} (⌘T)`}
-        >
-          <IconPlus className="h-4 w-4" />
-        </Button>
+        {/* Outside the scrolling tablist, so "+" stays put however many tabs are open — and so
+            the list holds tabs alone, which is all a tablist may contain. */}
         <LaunchMenu project={project} isRepo={isRepo} />
         {/* Pane actions keep the far end; everything that makes a tab stays beside the tabs. */}
         <div className="ml-auto flex shrink-0 items-center gap-1">
