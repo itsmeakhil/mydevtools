@@ -1,7 +1,8 @@
 import type { SplitNode } from "./layout"
 
 /**
- * `.mydevtools/terminal.json`: a project's shared launch commands and workspaces, committed
+ * `.mydevtools/terminal.json`: a project's shared launch commands and saved layouts (the
+ * `workspaces` key, kept so files written before the rename still parse), committed
  * with the repo. Environments are referenced by Environment Manager set **name**; values never
  * live in the file. Nothing in it runs before the user trusts its exact content (see trust.ts).
  */
