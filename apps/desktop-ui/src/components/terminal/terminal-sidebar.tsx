@@ -415,7 +415,7 @@ function UsageMeters() {
   if (got.rows.length === 0) return null
   const pct = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100)
   return (
-    <div className="flex flex-wrap items-center gap-1 px-2.5 pb-1.5" aria-label={t("usageTitle")}>
+    <div className="flex shrink-0 flex-wrap items-center gap-1 border-t border-border px-2.5 py-2" aria-label={t("usageTitle")}>
       {got.rows.map((r) => {
         const window = duration(r.windowMinutes * 60_000, locale)
         return (
@@ -437,7 +437,8 @@ function UsageMeters() {
   )
 }
 
-function FooterButton({ icon: Icon, label, shortcut, onClick }: {
+/** A sidebar action row: Search, Schedules, Add project. */
+function ActionButton({ icon: Icon, label, shortcut, onClick }: {
   icon: React.ElementType
   label: string
   shortcut?: string
@@ -492,6 +493,13 @@ export function TerminalSidebar({
 
   return (
     <>
+      {/* Actions first: what the user came to the sidebar to do, above a project list that grows
+          long enough to push anything under it out of sight. */}
+      <div className="shrink-0 border-b border-border p-2">
+        <ActionButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
+        {onSchedules && <ActionButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
+        <ActionButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
+      </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-2">
         <NeedsYouBox />
         {projects.length > 0 && (
@@ -514,12 +522,7 @@ export function TerminalSidebar({
           />
         ))}
       </div>
-      <div className="shrink-0 border-t border-border p-2">
-        <UsageMeters />
-        <FooterButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
-        {onSchedules && <FooterButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
-        <FooterButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
-      </div>
+      <UsageMeters />
     </>
   )
 }
