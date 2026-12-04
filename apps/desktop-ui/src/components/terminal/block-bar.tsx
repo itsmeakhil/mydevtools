@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
-import { IconCheck, IconCopy, IconPlayerPlay, IconTerminal2, IconX } from "@tabler/icons-react"
+import { IconCheck, IconCopy, IconPlayerPlay, IconSparkles, IconTerminal2, IconX } from "@tabler/icons-react"
 import { duration } from "@/lib/terminal/util"
 import { cn } from "@/lib/utils"
 
@@ -18,10 +18,12 @@ export interface BlockBarProps {
   onCopyCommand: () => void
   onCopyOutput: () => void
   onRerun: () => void
+  /** Absent when nothing can take a prompt: no agent pane, or no failure to hand over. */
+  onAskAgent?: () => void
 }
 
 /** Hover toolbar for one command block: how it ended, and what you can do with it. */
-export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBlocked, onCopyCommand, onCopyOutput, onRerun }: BlockBarProps) {
+export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBlocked, onCopyCommand, onCopyOutput, onRerun, onAskAgent }: BlockBarProps) {
   const t = useTranslations("Workspaces")
   const locale = useLocale()
   const failed = exit !== undefined && exit !== 0
@@ -41,6 +43,11 @@ export function BlockBar({ top, exit, ms, canCopyCommand, canCopyOutput, rerunBl
           {failed ? t("blockExit", { code: exit }) : t("blockOk")}
           {ms !== undefined && ms >= 1000 && <span className="text-muted-foreground">· {duration(ms, locale)}</span>}
         </span>
+      )}
+      {failed && onAskAgent && (
+        <button type="button" className={btn} onClick={onAskAgent} aria-label={t("blockFixWithAgent")} title={t("blockFixWithAgent")}>
+          <IconSparkles className="h-3.5 w-3.5" aria-hidden />
+        </button>
       )}
       <button type="button" className={btn} disabled={!canCopyCommand} onClick={onCopyCommand} aria-label={t("blockCopyCommand")} title={t("blockCopyCommand")}>
         <IconTerminal2 className="h-3.5 w-3.5" aria-hidden />

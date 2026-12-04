@@ -11,6 +11,8 @@ import "@xterm/xterm/css/xterm.css"
 import type { IMarker, Terminal as XTerm } from "@xterm/xterm"
 import { blockAt, commandText, failedTarget, onMark, outputText, type Block, type Mark } from "@/lib/terminal/blocks"
 import { rememberFailedBlock } from "@/lib/terminal/failed-block"
+import { blockMention } from "@/lib/terminal/mentions"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { findFileRefs } from "@/lib/terminal/file-links"
 import type { SearchAddon } from "@xterm/addon-search"
 import { terminalExists, useTerminalStore, withHelpers } from "@/store/terminal-store"
@@ -756,6 +758,18 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
               rerunBlocked={rerunBlocked(cmd)}
               onCopyCommand={() => cmd && void copyText(cmd, t("commandCopied"))}
               onCopyOutput={() => out && void copyText(out, t("outputCopied"))}
+              onAskAgent={
+                cmd
+                  ? () => {
+                      // The prompt box picks the agent; this pane is a shell, so it is
+                      // the failure that travels, not the pane.
+                      openPromptBox({
+                        text: `${t("blockFixWithAgent")}:\n${blockMention({ command: cmd, exit: hover.block.exit, output: out ?? "" })}`,
+                      })
+                      setHover(null)
+                    }
+                  : undefined
+              }
               onRerun={() => {
                 if (!cmd) return
                 void terminalWrite(id, encodeInput(`${cmd}\r`)).catch((e) => toast.error(errMsg(e)))

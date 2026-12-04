@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArrowBackUp, IconChevronRight, IconExternalLink, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch,
-  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconX,
+  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconSparkles, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
@@ -18,6 +18,8 @@ import { tabLeafIds } from "@/lib/terminal/layout"
 import { allDirPaths, buildChangesTree, statusKind, statusLetter, type TreeNode } from "@/lib/terminal/changes-tree"
 import { ago, singleFlight } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
+import { askAboutDiff } from "@/lib/terminal/ask-agent"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { openExternal } from "@/lib/desktop/external-links"
 import {
   terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints,
@@ -145,6 +147,13 @@ const Row = React.memo(function Row({ node, depth, open, onToggle, onOpen, onAct
       {node.kind === "file" ? <Lines added={node.file.added} deleted={node.file.deleted} /> : !open && <Lines added={node.added} deleted={node.deleted} />}
       {node.kind === "file" && (
         <span className="flex shrink-0 items-center">
+          <RowAction
+            label={t("commentToAgent")}
+            icon={IconSparkles}
+            // The file, not its diff: nothing here produces a unified diff, and the
+            // agent can read the working tree itself.
+            onClick={() => openPromptBox({ text: askAboutDiff({ path: node.path }) })}
+          />
           <RowAction label={t("discardFile")} icon={IconArrowBackUp} onClick={() => onAct(node.file, "discard")} />
           <RowAction
             label={node.file.staged ? t("unstage") : t("stage")}
