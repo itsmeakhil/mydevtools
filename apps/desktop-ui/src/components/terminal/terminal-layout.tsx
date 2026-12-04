@@ -882,11 +882,12 @@ export function TerminalLayout() {
 
   return (
     <CloseGuardContext.Provider value={guardClose}>
+    {/* No primaryAction: "Add project" lives in the sidebar footer, beside Search and Schedules,
+        and in ⌘K. A second copy in the header said the same thing twice. */}
     <ToolSidebarLayout
       toolId="workspaces"
       icon={IconTerminal2}
       title={t("title")}
-      primaryAction={{ icon: IconFolderPlus, label: t("addProject"), onClick: addProject }}
       sidebar={
         <TerminalSidebar
           git={git}
