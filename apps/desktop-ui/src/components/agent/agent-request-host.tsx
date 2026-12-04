@@ -3,7 +3,9 @@
 import * as React from "react"
 import { isDesktop } from "@/lib/desktop/is-desktop"
 import { agentReply, onAgentRequest } from "@/lib/desktop/agent-bridge"
-import { agentHandlers, dispatch } from "@/lib/agent-tools/dispatch"
+import { agentHandlers, dispatch, registerAgentHandler } from "@/lib/agent-tools/dispatch"
+import { AGENT_TOOLS } from "@/lib/agent-tools/registry"
+import { runTool } from "@/lib/agent-tools/tools"
 
 /**
  * Answers Rust's questions for as long as the app is open. Renders nothing, and is
@@ -11,6 +13,9 @@ import { agentHandlers, dispatch } from "@/lib/agent-tools/dispatch"
  * is still answered while that tool is closed.
  */
 export function AgentRequestHost() {
+  // Agent tool calls all arrive as one kind; the tool name is inside the request.
+  React.useEffect(() => registerAgentHandler("tool", (body) => runTool(AGENT_TOOLS, body)), [])
+
   React.useEffect(() => {
     if (!isDesktop()) return
     let disposed = false

@@ -1,0 +1,299 @@
+//! `mdt-mcp`: the MCP server an agent in a pane talks to.
+//!
+//! The shim runs in the pane, so it inherits the pane's control socket and token:
+//! the pane identifies itself the same way `mdt-term` does, which is what ties a
+//! tool call to a project. Every call becomes one control request; the app answers
+//! it by asking the webview (`broker.rs`), which is the only side that can decrypt
+//! anything.
+//!
+//! stdio rules the spec is strict about: one JSON message per line, nothing but MCP
+//! messages on stdout, logs to stderr only.
+
+use serde_json::{json, Value};
+
+/// Protocol version we answer with when the client's own is unusable. Version
+/// negotiation is "echo what the client asked for if we can speak it", and since
+/// this server only does `initialize`, `tools/list`, `tools/call` and `ping` —
+/// unchanged across these revisions — we echo any version string the client sends.
+pub const PROTOCOL: &str = "2025-06-18";
+pub const SERVER_NAME: &str = "mydevtools";
+
+/// What a tool is and which gate it sits behind. The group is what the user turns
+/// on per project; a tool whose group is off is neither listed nor callable.
+pub struct ToolSpec {
+    pub name: &'static str,
+    pub group: &'static str,
+    pub description: &'static str,
+    /// JSON Schema for the arguments, as written in `tools/list`.
+    pub schema: &'static str,
+}
+
+/// Every tool this server can offer. One for now: the end-to-end proof.
+pub const TOOLS: &[ToolSpec] = &[ToolSpec {
+    name: "tasks_list",
+    group: "tasks",
+    description: "List this project's tasks in MyDevTools: name, branch, status and review state.",
+    schema: r#"{"type":"object","additionalProperties":false}"#,
+}];
+
+pub fn tool(name: &str) -> Option<&'static ToolSpec> {
+    TOOLS.iter().find(|t| t.name == name)
+}
+
+/// `tools/list` entries for the groups this project has enabled.
+pub fn listing(allowed: impl Fn(&str) -> bool) -> Vec<Value> {
+    TOOLS
+        .iter()
+        .filter(|t| allowed(t.group))
+        .map(|t| {
+            json!({
+                "name": t.name,
+                "description": t.description,
+                "inputSchema": serde_json::from_str::<Value>(t.schema).unwrap_or_else(|_| json!({"type": "object"})),
+            })
+        })
+        .collect()
+}
+
+/// The server entry as JSON, for the user to paste into an agent that this app does
+/// not configure itself. Holds no token: the shim reads the pane's own environment.
+#[tauri::command]
+pub fn terminal_mcp_config(state: tauri::State<'_, std::sync::Arc<super::pty::TerminalState>>) -> Result<String, String> {
+    let launch = state.launch.get().ok_or("shell integration is off")?;
+    let bin = launch.res_dir.join("terminal/bin/mdt-mcp");
+    serde_json::to_string_pretty(&super::env::mcp_config(&bin)).map_err(|e| e.to_string())
+}
+
+// ---- the shim: std + serde_json only, never touches Tauri ----
+
+/// What one incoming line asks of us.
+#[derive(Debug, PartialEq)]
+pub enum Step {
+    /// Answer this JSON-RPC message.
+    Reply(Value),
+    /// A notification or an unparseable line: say nothing (a response without an id
+    /// is not a thing in JSON-RPC, and the spec allows ignoring what we don't know).
+    Silent,
+    /// `tools/list` or `tools/call` for the app: ask it, then answer with the result.
+    Ask { id: Value, request: Value, call: bool },
+}
+
+fn rpc_err(id: Value, code: i64, message: &str) -> Value {
+    json!({"jsonrpc": "2.0", "id": id, "error": {"code": code, "message": message}})
+}
+
+fn rpc_ok(id: Value, result: Value) -> Value {
+    json!({"jsonrpc": "2.0", "id": id, "result": result})
+}
+
+/// Decide what to do with one stdin line. `caller`/`token` go into the control
+/// requests this returns, so the app can tell which pane is asking.
+pub fn step(line: &str, caller: &str, token: &str) -> Step {
+    let Ok(msg) = serde_json::from_str::<Value>(line) else {
+        // A malformed line has no id to answer with, so there is no one to tell.
+        return Step::Silent;
+    };
+    let method = msg.get("method").and_then(Value::as_str).unwrap_or_default();
+    let Some(id) = msg.get("id").cloned().filter(|v| !v.is_null()) else {
+        return Step::Silent; // notification
+    };
+    match method {
+        "initialize" => {
+            let asked = msg["params"]["protocolVersion"].as_str().unwrap_or(PROTOCOL);
+            Step::Reply(rpc_ok(
+                id,
+                json!({
+                    "protocolVersion": asked,
+                    "capabilities": {"tools": {}},
+                    "serverInfo": {"name": SERVER_NAME, "version": env!("CARGO_PKG_VERSION")},
+                    "instructions": "Tools for the MyDevTools workstation this pane runs in. Only the groups the user enabled for this project are offered.",
+                }),
+            ))
+        }
+        "ping" => Step::Reply(rpc_ok(id, json!({}))),
+        "tools/list" => Step::Ask {
+            id,
+            request: json!({"token": token, "caller": caller, "op": "tools"}),
+            call: false,
+        },
+        "tools/call" => {
+            let name = msg["params"]["name"].as_str().unwrap_or_default().to_string();
+            if name.is_empty() {
+                return Step::Reply(rpc_err(id, -32602, "params.name is required"));
+            }
+            let args = msg["params"].get("arguments").cloned().unwrap_or_else(|| json!({}));
+            Step::Ask {
+                id,
+                request: json!({"token": token, "caller": caller, "op": "tool", "tool": name, "args": args}),
+                call: true,
+            }
+        }
+        "" => Step::Silent,
+        other => Step::Reply(rpc_err(id, -32601, &format!("unknown method: {other}"))),
+    }
+}
+
+/// Turn the app's answer into the JSON-RPC response for `id`.
+///
+/// A refused or failed tool is an `isError` result, not a protocol error: the agent
+/// is meant to read why and carry on. A `tools/list` that fails is a protocol error,
+/// since there is no list to show.
+pub fn answer(id: Value, reply: Result<Value, String>, call: bool) -> Value {
+    match (reply, call) {
+        (Err(e), false) => rpc_err(id, -32603, &e),
+        (Err(e), true) => rpc_ok(id, text_result(&e, true)),
+        (Ok(v), false) => match v.get("error").and_then(Value::as_str) {
+            Some(e) => rpc_err(id, -32603, e),
+            None => rpc_ok(id, json!({"tools": v.get("tools").cloned().unwrap_or_else(|| json!([]))})),
+        },
+        (Ok(v), true) => match v.get("error").and_then(Value::as_str) {
+            Some(e) => rpc_ok(id, text_result(e, true)),
+            // The app answers with the tool's own value; agents read text, so it is
+            // serialized into one text item.
+            None => {
+                let body = v.get("result").cloned().unwrap_or(Value::Null);
+                let text = body.as_str().map(str::to_string).unwrap_or_else(|| body.to_string());
+                rpc_ok(id, text_result(&text, false))
+            }
+        },
+    }
+}
+
+fn text_result(text: &str, is_error: bool) -> Value {
+    json!({"content": [{"type": "text", "text": text}], "isError": is_error})
+}
+
+/// `mdt-mcp` entry point: the stdio loop. Returns the process exit code.
+pub fn cli() -> i32 {
+    use std::io::{BufRead, Write};
+    let env = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
+    let (Some(socket), Some(caller), Some(token)) = (env("MDT_CTL_SOCKET"), env("MDT_TERMINAL_ID"), env("MDT_CTL_TOKEN"))
+    else {
+        eprintln!("mdt-mcp: run it inside a MyDevTools terminal pane");
+        return 3;
+    };
+    let stdin = std::io::stdin();
+    let mut out = std::io::stdout();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let reply = match step(&line, &caller, &token) {
+            Step::Silent => continue,
+            Step::Reply(v) => v,
+            Step::Ask { id, request, call } => {
+                let r = super::ctl::send_request(&socket, &request, TOOL_WAIT);
+                answer(id, r, call)
+            }
+        };
+        // One line, compact: the spec forbids embedded newlines in a message.
+        if writeln!(out, "{reply}").and_then(|_| out.flush()).is_err() {
+            break;
+        }
+    }
+    0
+}
+
+/// Longer than the control socket's usual bound: a tool may run a query, and the
+/// app's own cap on that work is 40 s.
+pub const TOOL_WAIT: std::time::Duration = std::time::Duration::from_secs(50);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn s(line: &str) -> Step {
+        step(line, "pane-1", "tok")
+    }
+
+    #[test]
+    fn the_handshake_echoes_the_clients_protocol_version() {
+        let Step::Reply(v) = s(r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"c","version":"1"}}}"#)
+        else {
+            panic!("initialize is answered here, not by the app")
+        };
+        assert_eq!(v["id"], 1);
+        assert_eq!(v["result"]["protocolVersion"], "2025-11-25");
+        assert_eq!(v["result"]["capabilities"]["tools"], json!({}));
+        assert_eq!(v["result"]["serverInfo"]["name"], SERVER_NAME);
+        // No version from the client: ours.
+        let Step::Reply(v) = s(r#"{"jsonrpc":"2.0","id":2,"method":"initialize","params":{}}"#) else { panic!() };
+        assert_eq!(v["result"]["protocolVersion"], PROTOCOL);
+    }
+
+    #[test]
+    fn notifications_and_junk_get_no_answer() {
+        assert_eq!(s(r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#), Step::Silent);
+        assert_eq!(s("not json at all"), Step::Silent);
+        assert_eq!(s(r#"{"jsonrpc":"2.0","id":null,"method":"ping"}"#), Step::Silent);
+        assert_eq!(s(r#"{"jsonrpc":"2.0","id":7}"#), Step::Silent, "no method");
+    }
+
+    #[test]
+    fn ping_and_unknown_methods_answer_with_the_same_id() {
+        let Step::Reply(v) = s(r#"{"jsonrpc":"2.0","id":"abc","method":"ping"}"#) else { panic!() };
+        assert_eq!((v["id"].as_str(), &v["result"]), (Some("abc"), &json!({})));
+        let Step::Reply(v) = s(r#"{"jsonrpc":"2.0","id":9,"method":"resources/list"}"#) else { panic!() };
+        assert_eq!(v["id"], 9);
+        assert_eq!(v["error"]["code"], -32601);
+    }
+
+    #[test]
+    fn list_and_call_become_control_requests_for_this_pane() {
+        let Step::Ask { id, request, call } = s(r#"{"jsonrpc":"2.0","id":3,"method":"tools/list"}"#) else { panic!() };
+        assert_eq!((id, call), (json!(3), false));
+        assert_eq!(request, json!({"token": "tok", "caller": "pane-1", "op": "tools"}));
+
+        let line = r#"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"tasks_list","arguments":{"a":1}}}"#;
+        let Step::Ask { id, request, call } = s(line) else { panic!() };
+        assert_eq!((id, call), (json!(4), true));
+        assert_eq!(request["op"], "tool");
+        assert_eq!(request["tool"], "tasks_list");
+        assert_eq!(request["args"], json!({"a": 1}));
+
+        // A call with no tool name never reaches the app.
+        let Step::Reply(v) = s(r#"{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{}}"#) else { panic!() };
+        assert_eq!(v["error"]["code"], -32602);
+    }
+
+    #[test]
+    fn a_refused_tool_is_a_result_the_agent_can_read_not_a_protocol_error() {
+        let refused = answer(json!(1), Ok(json!({"error": "tools are off for this project"})), true);
+        assert_eq!(refused["result"]["isError"], true);
+        assert_eq!(refused["result"]["content"][0]["text"], "tools are off for this project");
+        assert!(refused.get("error").is_none());
+
+        let gone = answer(json!(1), Err("timed out".into()), true);
+        assert_eq!(gone["result"]["isError"], true);
+
+        let ok = answer(json!(2), Ok(json!({"result": {"tasks": []}})), true);
+        assert_eq!(ok["result"]["isError"], false);
+        assert_eq!(ok["result"]["content"][0]["text"], r#"{"tasks":[]}"#);
+
+        // Text comes through as itself, not as a quoted JSON string.
+        let text = answer(json!(3), Ok(json!({"result": "two tasks"})), true);
+        assert_eq!(text["result"]["content"][0]["text"], "two tasks");
+
+        // A failed listing has nothing to show, so it is a protocol error.
+        let no_list = answer(json!(4), Ok(json!({"error": "bad token"})), false);
+        assert_eq!(no_list["error"]["message"], "bad token");
+        let list = answer(json!(5), Ok(json!({"tools": [{"name": "tasks_list"}]})), false);
+        assert_eq!(list["result"]["tools"][0]["name"], "tasks_list");
+    }
+
+    #[test]
+    fn only_enabled_groups_are_listed() {
+        assert!(listing(|_| false).is_empty());
+        let all = listing(|_| true);
+        assert_eq!(all.len(), TOOLS.len());
+        assert_eq!(all[0]["name"], "tasks_list");
+        assert_eq!(all[0]["inputSchema"]["type"], "object");
+        // Every tool's schema is valid JSON and every name is unique.
+        for t in TOOLS {
+            serde_json::from_str::<Value>(t.schema).unwrap_or_else(|e| panic!("{}: {e}", t.name));
+            assert_eq!(TOOLS.iter().filter(|o| o.name == t.name).count(), 1, "{} is listed once", t.name);
+        }
+        assert!(tool("tasks_list").is_some() && tool("nope").is_none());
+    }
+}

@@ -6,6 +6,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
+import { terminalMcpConfig } from "@/lib/desktop/terminal-bridge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTerminalStore } from "@/store/terminal-store"
 import { editorLabel, FILE_EDITORS, FONT_SIZE, LINE_HEIGHTS, SCROLLBACK_SIZES, type CursorStyle, type Editor, type TerminalPrefs } from "@/lib/terminal/util"
@@ -133,6 +136,26 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
                 onCheckedChange={(v) => st().setAgentsCanSpawn(project.id, v)}
               />
             </Row>
+            <Row label={t("agentToolTasks")} htmlFor="term-tool-tasks" hint={t("agentToolsHint")}>
+              <Switch
+                id="term-tool-tasks"
+                checked={project.agentTools?.tasks === true}
+                onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, tasks: v })}
+              />
+            </Row>
+            <Button
+              variant="outline"
+              size="sm"
+              className="justify-self-start"
+              onClick={() =>
+                terminalMcpConfig().then(
+                  (json) => navigator.clipboard.writeText(json).then(() => toast.success(t("copiedMcpConfig"))),
+                  (e) => toast.error(e instanceof Error ? e.message : String(e)),
+                )
+              }
+            >
+              {t("copyMcpConfig")}
+            </Button>
           </section>
         )}
       </DialogContent>

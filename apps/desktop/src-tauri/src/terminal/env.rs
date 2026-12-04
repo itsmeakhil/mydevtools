@@ -101,13 +101,18 @@ pub struct Launch {
     /// Control socket (`ctl.rs`) for `mdt-term`.
     pub ctl_socket: PathBuf,
     pub settings: PathBuf,
+    /// MCP server config for agents that take one (`--mcp-config`); exported only to
+    /// panes of a project that has at least one tool group enabled.
+    pub mcp_config: PathBuf,
 }
 
 impl Launch {
     /// The per-pane `MDT_*` env for `shell_launch`.
-    pub fn pane_env(&self, id: &str, token: &str, ctl_token: &str) -> Vec<(String, String)> {
+    /// `tools`: this pane's project allows at least one agent tool group. Only then is
+    /// the MCP config exported, so a project with nothing enabled starts no server.
+    pub fn pane_env(&self, id: &str, token: &str, ctl_token: &str, tools: bool) -> Vec<(String, String)> {
         let app_bin = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
-        vec![
+        let mut env = vec![
             ("MDT_TERMINAL_ID".into(), id.into()),
             ("MDT_HOOK_SOCKET".into(), self.socket.display().to_string()),
             ("MDT_HOOK_TOKEN".into(), token.into()),
@@ -118,8 +123,36 @@ impl Launch {
                 "MDT_CLAUDE_SETTINGS".into(),
                 self.settings.display().to_string(),
             ),
-        ]
+        ];
+        if tools {
+            env.push(("MDT_MCP_CONFIG".into(), self.mcp_config.display().to_string()));
+        }
+        env
     }
+}
+
+/// Write `<data_dir>/terminal/mcp.json`: the MCP server entry agents are pointed at.
+/// The shim reads the pane's own `MDT_*` from its environment, so the file holds no
+/// token and is the same for every pane.
+pub fn write_mcp_config(data_dir: &Path, mcp_bin: &Path) -> std::io::Result<PathBuf> {
+    let dir = data_dir.join("terminal");
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join("mcp.json");
+    std::fs::write(&path, serde_json::to_vec_pretty(&mcp_config(mcp_bin))?)?;
+    Ok(path)
+}
+
+/// `{"mcpServers": {...}}`, the shape Claude Code's `--mcp-config` reads.
+pub fn mcp_config(mcp_bin: &Path) -> serde_json::Value {
+    serde_json::json!({
+        "mcpServers": {
+            super::mcp::SERVER_NAME: {
+                "type": "stdio",
+                "command": mcp_bin.display().to_string(),
+                "args": [],
+            }
+        }
+    })
 }
 
 /// Write `<data_dir>/terminal/claude-hooks.json`; returns its path.
@@ -211,6 +244,72 @@ mod tests {
                 "foo".into()
             ]
         );
+    }
+
+    #[test]
+    fn shim_adds_the_mcp_config_only_when_the_project_enabled_tools() {
+        let fake = fake_claude("mcp");
+        let settings = fake.join("hooks.json");
+        std::fs::write(&settings, "{}").unwrap();
+        let mcp = fake.join("mcp.json");
+        std::fs::write(&mcp, "{}").unwrap();
+
+        // No MDT_MCP_CONFIG (a project with nothing enabled): settings only.
+        assert_eq!(lines(&run_bash("claude", &terminal_env(&fake, &settings))), vec!["--settings".to_string(), settings.display().to_string()]);
+
+        let with_mcp = |extra: &str| {
+            let mut env = terminal_env(&fake, &settings);
+            env.push(("MDT_MCP_CONFIG", mcp.display().to_string()));
+            run_bash(&format!("claude {extra}"), &env)
+        };
+        assert_eq!(
+            lines(&with_mcp("go")),
+            vec![
+                "--settings".to_string(),
+                settings.display().to_string(),
+                "--mcp-config".into(),
+                mcp.display().to_string(),
+                "go".into(),
+            ]
+        );
+        // The user's own MCP flags win, and so does --strict-mcp-config.
+        for own in ["--mcp-config /tmp/mine.json", "--mcp-config=/tmp/mine.json", "--strict-mcp-config"] {
+            let got = lines(&with_mcp(own));
+            assert!(!got.contains(&mcp.display().to_string()), "{own}: {got:?}");
+            assert!(got.contains(&"--settings".to_string()), "{own} keeps the hooks: {got:?}");
+        }
+        // A path that isn't there is not passed on.
+        let mut env = terminal_env(&fake, &settings);
+        env.push(("MDT_MCP_CONFIG", fake.join("gone.json").display().to_string()));
+        assert_eq!(lines(&run_bash("claude", &env)), vec!["--settings".to_string(), settings.display().to_string()]);
+    }
+
+    #[test]
+    fn the_mcp_config_points_at_the_shim_and_nothing_secret() {
+        let dir = tmp("mcpcfg");
+        let path = write_mcp_config(&dir, Path::new("/apps/res/terminal/bin/mdt-mcp")).unwrap();
+        let v: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        let server = &v["mcpServers"][super::super::mcp::SERVER_NAME];
+        assert_eq!(server["type"], "stdio");
+        assert_eq!(server["command"], "/apps/res/terminal/bin/mdt-mcp");
+        assert_eq!(server["args"], serde_json::json!([]));
+        // The pane's token reaches the shim through its environment, never this file.
+        let text = String::from_utf8(std::fs::read(&path).unwrap()).unwrap();
+        assert!(!text.contains("TOKEN") && !text.contains("token"), "{text}");
+    }
+
+    #[test]
+    fn the_pane_gets_the_mcp_config_only_with_tools_on() {
+        let l = Launch {
+            res_dir: "/r".into(),
+            socket: "/h".into(),
+            ctl_socket: "/c".into(),
+            settings: "/s.json".into(),
+            mcp_config: "/m.json".into(),
+        };
+        let has = |tools: bool| l.pane_env("p1", "tok", "ctl", tools).into_iter().any(|(k, v)| k == "MDT_MCP_CONFIG" && v == "/m.json");
+        assert!(!has(false));
+        assert!(has(true));
     }
 
     #[test]

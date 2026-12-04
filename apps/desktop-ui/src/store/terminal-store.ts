@@ -4,7 +4,7 @@ import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLe
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
   loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
-  type AgentFact, type CommandEnd, type LocalPort, type PullRequest, type ToolFact, type Worktree,
+  type AgentFact, type AgentTools, type CommandEnd, type LocalPort, type PullRequest, type ToolFact, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { promptTitle } from "@/lib/terminal/agent-facts"
 import { resumeCommand } from "@/lib/terminal/agents"
@@ -59,6 +59,8 @@ export interface TerminalProject {
   layouts?: SavedLayout[]
   /** Agents in this project's panes may start helper panes (`mdt-term run`). Off by default. */
   agentsCanSpawn?: boolean
+  /** Agent tool groups this project allows (`lib/agent-tools`). Everything is off when absent. */
+  agentTools?: AgentTools
 }
 
 export interface SavedLayout { name: string; layout: SplitNode }
@@ -174,6 +176,7 @@ interface TerminalState extends TerminalPersisted {
   /** Rust says the helper was closed: drop its pane without asking. An exited one keeps its pane. Unknown ids are ignored. */
   helperClosed: (id: string, reason: "closed" | "exited") => void
   setAgentsCanSpawn: (projectId: string, on: boolean) => void
+  setAgentTools: (projectId: string, tools: AgentTools) => void
   /** New pane id → the pane whose current directory it opens in (read once at spawn); not persisted. */
   cwdFrom: Record<string, string>
   /** New pane id → command to run once its shell starts (read once at spawn); not persisted. */
@@ -465,7 +468,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       get().projects.forEach((p) => {
         void get().loadProjectFile(p.id)
         // Rust only lets `run` through for projects it was told about.
-        terminalSetProjectPrefs(p.id, p.agentsCanSpawn === true).catch(() => {})
+        terminalSetProjectPrefs(p.id, p.agentsCanSpawn === true, p.agentTools).catch(() => {})
       })
     } catch (e) {
       // Fail closed: stay unloaded so nothing is ever saved over real data.
@@ -814,8 +817,16 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     helperClosed: (id, reason) => void (reason === "closed" && get().closeTerminal(id)),
 
     setAgentsCanSpawn: (projectId, on) => {
+      const tools = get().projects.find((p) => p.id === projectId)?.agentTools
       mutate(mapProject(projectId, (p) => ({ ...p, agentsCanSpawn: on })))
-      terminalSetProjectPrefs(projectId, on).catch((e) => toast.error(errMsg(e)))
+      terminalSetProjectPrefs(projectId, on, tools).catch((e) => toast.error(errMsg(e)))
+    },
+
+    setAgentTools: (projectId, tools) => {
+      const spawn = get().projects.find((p) => p.id === projectId)?.agentsCanSpawn === true
+      mutate(mapProject(projectId, (p) => ({ ...p, agentTools: tools })))
+      // Rust refuses a group it was not told about, so the mirror is the gate.
+      terminalSetProjectPrefs(projectId, spawn, tools).catch((e) => toast.error(errMsg(e)))
     },
 
     // A parent takes its helpers with it.

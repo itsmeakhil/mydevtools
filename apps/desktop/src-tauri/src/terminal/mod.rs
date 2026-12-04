@@ -9,6 +9,7 @@ pub mod gh;
 pub mod git;
 pub mod hooks;
 pub mod mask;
+pub mod mcp;
 pub mod notify;
 pub mod osc;
 pub mod paste;

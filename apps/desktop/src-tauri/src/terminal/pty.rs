@@ -358,6 +358,10 @@ pub struct TerminalState {
     pub on_child_closed: std::sync::OnceLock<JsonFn>,
     /// Projects whose agents may start helper panes (UI pref, `terminal_set_project_prefs`).
     pub spawn_projects: Mutex<std::collections::HashSet<String>>,
+    /// Which agent tool groups each project allows (UI pref, off everywhere by default).
+    pub tool_projects: Mutex<std::collections::HashMap<String, super::ctl::ToolGate>>,
+    /// Set once in `setup`; lets the control socket ask the webview (`broker.rs`).
+    pub app: std::sync::OnceLock<tauri::AppHandle>,
     /// Login shell for new panes (`$SHELL`).
     pub shell: String,
     /// Every status transition (`Some`) and exit/close (`None`) per pane, for ctl `wait`.
@@ -397,6 +401,8 @@ impl Default for TerminalState {
             on_spawn_child: std::sync::OnceLock::new(),
             on_child_closed: std::sync::OnceLock::new(),
             spawn_projects: Mutex::default(),
+            tool_projects: Mutex::default(),
+            app: std::sync::OnceLock::new(),
             shell: std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".into()),
             bus: tokio::sync::broadcast::channel(256).0,
         }
@@ -601,7 +607,19 @@ impl TerminalState {
             return Err(format!("environment variable not allowed: {k}"));
         }
         let (argv, env) = match self.launch.get() {
-            Some(l) => super::env::shell_launch(&self.shell, &l.res_dir, l.pane_env(&req.id, &self.token, &self.ctl_token(&req.id))),
+            Some(l) => {
+                // A project with no tool group enabled gets no MCP config, so its agents
+                // start no server at all.
+                let tools = req
+                    .project_id
+                    .as_ref()
+                    .is_some_and(|p| self.tool_projects.lock().unwrap().get(p).is_some_and(super::ctl::ToolGate::any));
+                super::env::shell_launch(
+                    &self.shell,
+                    &l.res_dir,
+                    l.pane_env(&req.id, &self.token, &self.ctl_token(&req.id), tools),
+                )
+            }
             None => (vec![self.shell.clone(), "-l".into()], vec![]),
         };
         self.spawn(req, env.into_iter().chain(extra).collect(), argv)

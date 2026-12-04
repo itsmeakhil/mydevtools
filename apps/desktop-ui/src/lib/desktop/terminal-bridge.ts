@@ -183,8 +183,12 @@ export const terminalSetStrings = (waitingBody: string, doneBody: string, failed
 export const terminalSetNotify = (blocked: boolean, done: boolean, sound: boolean) =>
   invoke<void>("terminal_set_notify", { blocked, done, sound })
 /** Whether agents in this project may start helper panes; Rust refuses `run` for projects it wasn't told about. */
-export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean) =>
-  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn })
+/** Which groups of agent tools a project allows; `data` is an allow-list of connection ids. */
+export interface AgentTools { data?: string[]; api?: boolean; notes?: boolean; tasks?: boolean }
+export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean, agentTools?: AgentTools) =>
+  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn, agentTools: agentTools ?? null })
+/** The MCP server entry as JSON, for pasting into an agent this app can't configure itself. */
+export const terminalMcpConfig = () => invoke<string>("terminal_mcp_config", {})
 export const appQuitConfirmed = () => invoke<void>("app_quit_confirmed")
 export const appQuitCancelled = () => invoke<void>("app_quit_cancelled")
 
