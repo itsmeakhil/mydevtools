@@ -9,3 +9,30 @@ import { encodeInput } from "./util"
  */
 export const typeInPane = (paneId: string, command: string) =>
   terminalWrite(paneId, encodeInput(command)).catch((e) => toast.error(e instanceof Error ? e.message : String(e)))
+
+/**
+ * Everything a terminal reads as a command rather than as text: C0 and C1 controls,
+ * minus the tab and newline a prompt legitimately contains. An ESC would let the
+ * text move the cursor, close bracketed paste early or drive the program's own key
+ * bindings, so what the user typed into the box would not be what the pane receives.
+ */
+const CONTROLS = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/
+
+/** Wrapped in bracketed paste so a newline is text to the program, not a submit. */
+const bracketed = (text: string) => `\u001b[200~${text}\u001b[201~`
+
+/**
+ * Sends `text` to a pane and presses Enter, which `typeInPane` deliberately does not:
+ * this is the user's own prompt, written in a box and sent on purpose, not a command a
+ * panel composed for them to read first.
+ *
+ * Throws rather than toasts, so a caller holding queued text can keep it.
+ */
+export function submitToPane(paneId: string, text: string): Promise<void> {
+  const body = text.replace(/\r\n?/g, "\n").replace(/\n+$/, "")
+  if (!body.trim()) throw new Error("nothing to send")
+  if (CONTROLS.test(body)) throw new Error("the prompt contains control characters")
+  // One line needs no bracketing, and some programs read a bracketed single line as a
+  // paste to confirm rather than a prompt to answer.
+  return terminalWrite(paneId, encodeInput(`${body.includes("\n") ? bracketed(body) : body}\r`))
+}

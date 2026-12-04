@@ -30,6 +30,7 @@ import {
   type Editor, type PaneRect,
 } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
+import { startPromptQueue } from "@/lib/terminal/prompt-queue"
 import {
   onClosePane, terminalGhPr, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove,
   type PullRequest, type Worktree,
@@ -42,6 +43,7 @@ import { LaunchMenu } from "./launch-menu"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
 import { SearchDialog } from "./search-dialog"
+import { PromptDialog } from "./prompt-dialog"
 import { SchedulesDialog } from "./schedules-dialog"
 import { ChangesPanel } from "./changes-panel"
 import { FileTab } from "./file-tab"
@@ -637,6 +639,7 @@ export function TerminalLayout() {
   const [settingsOpen, setSettingsOpen] = React.useState(false)
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
+  const [promptOpen, setPromptOpen] = React.useState(false)
   const [schedulesOpen, setSchedulesOpen] = React.useState(false)
 
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
@@ -722,6 +725,9 @@ export function TerminalLayout() {
     }
   }, [])
 
+  // One watcher for held prompts, for as long as the workstation is open.
+  React.useEffect(() => startPromptQueue(), [])
+
   // Capture phase so the shortcut never reaches xterm's textarea.
   React.useEffect(() => {
     if (!toolActive) return
@@ -756,6 +762,9 @@ export function TerminalLayout() {
           break
         case "search":
           setSearchOpen(true)
+          break
+        case "prompt":
+          setPromptOpen(true)
           break
         case "zoomPane":
           if (focused && visibleLeaves().includes(focused)) st.toggleZoom(focused)
@@ -896,6 +905,7 @@ export function TerminalLayout() {
           onAddProject={addProject}
           onRemoveProject={removeProject}
           onSearch={() => setSearchOpen(true)}
+          onPrompt={() => setPromptOpen(true)}
           onSchedules={project ? () => setSchedulesOpen(true) : undefined}
         />
       }
@@ -992,6 +1002,7 @@ export function TerminalLayout() {
       {dialog}
       {settingsOpen && <TerminalSettings open onOpenChange={setSettingsOpen} />}
       <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+      <PromptDialog open={promptOpen} onOpenChange={setPromptOpen} />
       {/* Mounted only while open, so its clock and its query start fresh each time. */}
       {searchOpen && (
         <SearchDialog

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
-import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
+import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconMessage, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { TaskDialog } from "@/components/terminal/task-dialog"
@@ -532,13 +532,15 @@ function ActionButton({ icon: Icon, label, shortcut, onClick }: {
 }
 
 export function TerminalSidebar({
-  git, onAddProject, onRemoveProject, onSearch, onSchedules,
+  git, onAddProject, onRemoveProject, onSearch, onPrompt, onSchedules,
 }: {
   git: Record<string, GitInfo>
   onAddProject: () => void
   onRemoveProject: (p: TerminalProject) => void
   /** Opens the search + History dialog (⌘⇧F). */
   onSearch: () => void
+  /** Opens the prompt box (⌘⇧P). */
+  onPrompt: () => void
   /** Opens the active project's Schedules; absent while there is no project to schedule for. */
   onSchedules?: () => void
 }) {
@@ -571,6 +573,7 @@ export function TerminalSidebar({
           long enough to push anything under it out of sight. */}
       <div className="shrink-0 border-b border-border p-2">
         <ActionButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
+        <ActionButton icon={IconMessage} label={t("promptTitle")} shortcut="⌘⇧P" onClick={onPrompt} />
         {onSchedules && <ActionButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
         <ActionButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
       </div>
