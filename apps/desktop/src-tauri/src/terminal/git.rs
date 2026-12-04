@@ -347,6 +347,40 @@ pub fn branches(dir: &Path) -> Result<Branches, String> {
     })
 }
 
+/// The browsable `https://` page for a remote URL as git stores it: `git@host:owner/repo.git`,
+/// `ssh://git@host/owner/repo.git` or `https://host/owner/repo.git` all end up at
+/// `https://host/owner/repo`. Any host, so an Enterprise or self-hosted remote opens its own page.
+/// None for a remote with no host to visit (a local path, a file:// clone).
+pub fn remote_page(remote: &str) -> Option<String> {
+    let r = remote.trim().trim_end_matches('/');
+    let rest = match r.split_once("://") {
+        // scp-like, the form `git clone git@github.com:owner/repo.git` leaves behind.
+        None => r.split_once(':').map(|(host, path)| format!("{host}/{path}"))?,
+        Some((scheme, rest)) if scheme == "ssh" || scheme == "git" || scheme == "https" || scheme == "http" => rest.to_string(),
+        Some(_) => return None,
+    };
+    // Credentials in the remote (`git@`, `user:token@`) are no part of a page to open.
+    let rest = rest.rsplit_once('@').map_or(rest.as_str(), |(_, after)| after);
+    let (host, path) = rest.split_once('/')?;
+    let path = path.trim_start_matches('/').trim_end_matches('/');
+    if host.is_empty() || path.is_empty() {
+        return None;
+    }
+    Some(format!("https://{host}/{}", path.strip_suffix(".git").unwrap_or(path)))
+}
+
+/// The page for the repo `dir` belongs to — its `origin`, else whichever remote it has one of.
+/// None when the folder is no repo, has no remote, or the remote is local-only.
+pub fn remote_url(dir: &Path) -> Option<String> {
+    let origin = git(dir, &["remote", "get-url", "origin"]).ok().filter(|s| !s.is_empty());
+    let any = || {
+        let names = git(dir, &["remote"]).ok()?;
+        let first = names.lines().map(str::trim).find(|l| !l.is_empty())?;
+        git(dir, &["remote", "get-url", first]).ok().filter(|s| !s.is_empty())
+    };
+    remote_page(&origin.or_else(any)?)
+}
+
 /// Paths accepted by one stage/unstage call.
 const MAX_STAGE_PATHS: usize = 500;
 
@@ -499,6 +533,26 @@ mod tests {
     fn with_head(root: &Path, head: &str) {
         fs::create_dir_all(root.join(".git")).unwrap();
         fs::write(root.join(".git/HEAD"), head).unwrap();
+    }
+
+    #[test]
+    fn remote_page_handles_the_forms_git_writes() {
+        let want = Some("https://github.com/owner/repo".to_string());
+        assert_eq!(remote_page("git@github.com:owner/repo.git"), want);
+        assert_eq!(remote_page("https://github.com/owner/repo.git"), want);
+        assert_eq!(remote_page("ssh://git@github.com/owner/repo.git"), want);
+        assert_eq!(remote_page("https://user:token@github.com/owner/repo"), want);
+        assert_eq!(remote_page("git@github.com:owner/repo.git/\n"), want);
+        // Any host, and nested groups keep their path.
+        assert_eq!(
+            remote_page("git@git.example.com:team/sub/repo.git"),
+            Some("https://git.example.com/team/sub/repo".to_string()),
+        );
+        // Nothing to visit.
+        assert_eq!(remote_page("/srv/git/repo.git"), None);
+        assert_eq!(remote_page("file:///srv/git/repo.git"), None);
+        assert_eq!(remote_page("git@github.com:"), None);
+        assert_eq!(remote_page(""), None);
     }
 
     #[test]

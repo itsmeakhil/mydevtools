@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useTranslations } from "use-intl"
-import { IconChevronDown, IconGitBranch, IconKey, IconLock, IconTrash } from "@tabler/icons-react"
+import { IconGitBranch, IconKey, IconLock, IconPlus, IconTerminal2, IconTrash } from "@tabler/icons-react"
 import { useCipherKey } from "@/lib/use-cipher-key"
 import { envSetName, loadEnvSets, type EnvSet } from "@/lib/terminal/env-sets"
 import { needsTrust, needsUnlock, planWorkspace } from "@/lib/terminal/workspace"
@@ -15,13 +15,15 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { LAYOUT_PRESETS, type SplitNode } from "@/lib/terminal/layout"
-import { projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
+import { useMasterKeyStore } from "@/store/master-key-store"
+import { nextTabNumber, projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { TrustDialog } from "./trust-dialog"
 
 const S = () => useTerminalStore.getState()
@@ -41,7 +43,11 @@ async function openWorkspace(project: TerminalProject, ws: Workspace, key: Crypt
   try {
     const plan = planWorkspace(ws)
     // Running those panes' commands without their environment could hit the wrong target.
-    if (needsUnlock(plan, !!key)) return void toast.error(t("envLocked"))
+    if (needsUnlock(plan, !!key)) {
+      return void toast.error(t("envLocked"), {
+        action: { label: t("unlockVault"), onClick: () => useMasterKeyStore.getState().openVaultGate() },
+      })
+    }
     const sets: EnvSet[] = key && plan.some((p) => p.envName) ? await loadEnvSets(key) : []
     const panes = plan.map((p) => {
       if (!p.envName) return { run: p.run }
@@ -68,7 +74,9 @@ const PRESETS = [
   ["layoutGrid", LAYOUT_PRESETS.grid],
 ] as const
 
-/** "New tab with…": a coding agent, one of the project's saved commands, or a split layout. */
+/** Everything that opens a tab, behind the "+": a plain terminal, a coding agent, one of the
+ *  project's saved commands, or a split layout. The plain terminal leads, since it is what "+"
+ *  meant when it was a button of its own. */
 export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRepo: boolean }) {
   const t = useTranslations("Workspaces")
   const [editing, setEditing] = React.useState(false)
@@ -102,11 +110,17 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
       {/* Opening the menu re-reads the repo file, so edits made on disk show up. */}
       <DropdownMenu onOpenChange={(o) => o && void S().loadProjectFile(project.id)}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-7 w-5 shrink-0" aria-label={t("launch")} title={t("launch")}>
-            <IconChevronDown className="h-3.5 w-3.5" />
+          <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" aria-label={t("launch")} title={t("launch")}>
+            <IconPlus className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="min-w-48">
+          <DropdownMenuItem onSelect={() => S().newTab(project.id, t("untitledTab", { n: nextTabNumber(project) }))}>
+            <IconTerminal2 className="h-4 w-4" aria-hidden />
+            {t("newTab")}
+            <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           {isRepo && (
             <>
               <DropdownMenuItem onSelect={() => setWorktree(true)}>
@@ -354,7 +368,10 @@ function EnvDialog({ project, onOpenChange }: { project: TerminalProject; onOpen
           <DialogDescription>{t("envBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : sets === null ? null : sets.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noEnvSets")}</p>
         ) : (
@@ -441,7 +458,10 @@ function SecretsDialog({ project, onOpenChange }: { project: TerminalProject; on
           <DialogDescription>{t("secretsBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : secrets === null ? null : rows.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noSecrets")}</p>
         ) : (

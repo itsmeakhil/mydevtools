@@ -47,6 +47,9 @@ export const terminalResolvePaths = (id: string, paths: string[]) =>
 export const terminalOpenPath = (
   id: string, path: string, line: number | undefined, col: number | undefined, editor: string, editorDir?: boolean,
 ) => invoke<void>("terminal_open_path", { id, path, line: line ?? null, col: col ?? null, editor, editorDir: editorDir ?? null })
+/** The real icon of an "open in" target's app as a PNG data URL (macOS). Rejects when the app
+ *  isn't installed or the platform has no icon to read: the caller draws its glyph instead. */
+export const terminalAppIcon = (id: string) => invoke<string>("terminal_app_icon", { id })
 /** New branch + checkout for a task, beside the repo (`<repo>.worktrees/<slug>`). */
 export const terminalWorktreeAdd = (path: string, name: string) => invoke<Worktree>("terminal_worktree_add", { path, name })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
