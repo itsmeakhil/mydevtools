@@ -22,6 +22,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { LAYOUT_PRESETS, type SplitNode } from "@/lib/terminal/layout"
+import { useMasterKeyStore } from "@/store/master-key-store"
 import { nextTabNumber, projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { TrustDialog } from "./trust-dialog"
 
@@ -42,7 +43,11 @@ async function openWorkspace(project: TerminalProject, ws: Workspace, key: Crypt
   try {
     const plan = planWorkspace(ws)
     // Running those panes' commands without their environment could hit the wrong target.
-    if (needsUnlock(plan, !!key)) return void toast.error(t("envLocked"))
+    if (needsUnlock(plan, !!key)) {
+      return void toast.error(t("envLocked"), {
+        action: { label: t("unlockVault"), onClick: () => useMasterKeyStore.getState().openVaultGate() },
+      })
+    }
     const sets: EnvSet[] = key && plan.some((p) => p.envName) ? await loadEnvSets(key) : []
     const panes = plan.map((p) => {
       if (!p.envName) return { run: p.run }
@@ -363,7 +368,10 @@ function EnvDialog({ project, onOpenChange }: { project: TerminalProject; onOpen
           <DialogDescription>{t("envBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : sets === null ? null : sets.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noEnvSets")}</p>
         ) : (
@@ -450,7 +458,10 @@ function SecretsDialog({ project, onOpenChange }: { project: TerminalProject; on
           <DialogDescription>{t("secretsBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : secrets === null ? null : rows.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noSecrets")}</p>
         ) : (
