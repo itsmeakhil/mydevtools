@@ -26,6 +26,25 @@
         }
       }
     },
+    "worktree": {
+      "description": "What a task in its own worktree runs around the work. MyDevTools runs neither until you trust this file.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "setup": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "Typed as the first line into the task's first pane, before the agent starts, e.g. \"pnpm install\". It runs in the pane, so its output is yours to read."
+        },
+        "teardown": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "description": "Run in the worktree when you remove it, e.g. \"docker compose down\", with no environment set and a 60-second cap. If it fails, the worktree is kept so you can look."
+        }
+      }
+    },
     "workspaces": {
       "description": "Saved layouts: a pane arrangement with a command per pane, offered in the \"+\" menu. The key keeps its old name so existing files still parse.",
       "type": "array",

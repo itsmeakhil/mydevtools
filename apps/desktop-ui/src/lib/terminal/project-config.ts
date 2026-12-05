@@ -15,11 +15,17 @@ export interface Workspace {
   /** One per pane, in the layout's pane order. */
   panes?: WorkspacePane[]
 }
+/**
+ * What a task in its own worktree runs around the work: `setup` as the first line typed
+ * into the task's first pane, `teardown` from the app when the worktree is removed.
+ */
+export interface WorktreeHooks { setup?: string; teardown?: string }
 export interface ProjectConfigV1 {
   $schema?: string
   version: 1
   commands?: { name: string; command: string; check?: boolean }[]
   workspaces?: Workspace[]
+  worktree?: WorktreeHooks
 }
 
 export const SCHEMA_URL = "https://raw.githubusercontent.com/itsmeakhil/mydevtools/main/docs/terminal-config.schema.json"
@@ -74,7 +80,9 @@ export function parseProjectConfig(text: string): Parsed {
     return { ok: false, error: e instanceof Error ? e.message : String(e) }
   }
   if (!isObj(raw) || raw.version !== 1) return { ok: false, error: "unsupported version (expected 1)" }
-  const { commands = [], workspaces = [] } = raw
+  const { commands = [], workspaces = [], worktree } = raw
+  if (worktree !== undefined && (!isObj(worktree) || !optStr(worktree.setup) || !optStr(worktree.teardown)))
+    return { ok: false, error: "worktree setup and teardown must be plain text, no control characters" }
   if (!Array.isArray(commands) || commands.length > LIMITS.commands) return { ok: false, error: "commands must be a list" }
   for (const c of commands)
     if (!isObj(c) || !str(c.name, 200) || !str(c.command) || !c.command.trim())
@@ -114,6 +122,14 @@ export function parseProjectConfig(text: string): Parsed {
         ...(check === true && { check: true as const }),
       })),
       workspaces: cleanWorkspaces,
+      ...(isObj(worktree) && (typeof worktree.setup === "string" || typeof worktree.teardown === "string")
+        ? {
+            worktree: {
+              ...(typeof worktree.setup === "string" && { setup: worktree.setup }),
+              ...(typeof worktree.teardown === "string" && { teardown: worktree.teardown }),
+            },
+          }
+        : {}),
     },
   }
 }
@@ -132,6 +148,12 @@ export function serializeProjectConfig(c: ProjectConfigV1): string {
     version: 1,
     ...(c.commands?.length && {
       commands: c.commands.map(({ name, command, check }) => ({ name, command, ...(check && { check: true }) })),
+    }),
+    ...((c.worktree?.setup || c.worktree?.teardown) && {
+      worktree: {
+        ...(c.worktree.setup && { setup: c.worktree.setup }),
+        ...(c.worktree.teardown && { teardown: c.worktree.teardown }),
+      },
     }),
     ...(c.workspaces?.length && {
       workspaces: c.workspaces.map((w) => ({

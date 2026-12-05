@@ -74,4 +74,19 @@ describe("project terminal config", () => {
     expect(off.ok && off.config.commands).toEqual([{ name: "a", command: "b" }])
     expect(parseProjectConfig(JSON.stringify({ version: 1, commands: [{ name: "a", command: "b", check: "yes" }] })).ok).toBe(false)
   })
+
+  it("round-trips the worktree setup and teardown, and rejects hidden characters in them", () => {
+    const text = serializeProjectConfig({ version: 1, worktree: { setup: "pnpm install", teardown: "docker compose down" } })
+    const back = parseProjectConfig(text)
+    expect(back.ok && back.config.worktree).toEqual({ setup: "pnpm install", teardown: "docker compose down" })
+    expect(back.ok && serializeProjectConfig(back.config)).toBe(text)
+    // One of the two is enough; an empty block is dropped rather than written back.
+    const only = parseProjectConfig(JSON.stringify({ version: 1, worktree: { teardown: "make clean" } }))
+    expect(only.ok && only.config.worktree).toEqual({ teardown: "make clean" })
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: {} })).ok).toBe(true)
+    expect(serializeProjectConfig({ version: 1, worktree: {} })).not.toContain("worktree")
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: { setup: "a​b" } })).ok).toBe(false)
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: { setup: ["a"] } })).ok).toBe(false)
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: "pnpm i" })).ok).toBe(false)
+  })
 })

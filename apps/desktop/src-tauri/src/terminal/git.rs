@@ -269,6 +269,18 @@ pub async fn terminal_worktree_list(path: String) -> Result<Vec<Worktree>, Strin
         .map_err(|e| e.to_string())?
 }
 
+/// A worktree's own teardown (`docker compose down`), run before it is removed: in the
+/// worktree, through the user's login shell, with no environment set and a minute's grace.
+/// The caller decides what a non-zero code means — this only reports it.
+#[tauri::command]
+pub async fn terminal_worktree_teardown(path: String, command: String) -> Result<super::checks::CheckResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        super::checks::run_with(Path::new(&path), &command, std::time::Duration::from_secs(60))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 pub async fn terminal_worktree_remove(path: String) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || worktree_remove(Path::new(&path)))

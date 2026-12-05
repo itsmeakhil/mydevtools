@@ -101,6 +101,8 @@ export function projectView(p: TerminalProject, files: Record<string, ProjectFil
     fromFile: !!f,
     commands: f ? (f.config.commands ?? []) : (p.commands ?? []),
     workspaces: (f ? (f.config.workspaces ?? []) : (p.layouts ?? [])) as Workspace[],
+    // Only a repo file can ask for setup/teardown; there is no UI to type them locally.
+    worktree: f?.config.worktree,
   }
 }
 

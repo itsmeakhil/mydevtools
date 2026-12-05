@@ -22,6 +22,8 @@ export interface TaskForm {
   port?: number
   /** First prompt for the agent. */
   prompt?: string
+  /** The project file's `worktree.setup`, for a task that gets a worktree of its own. */
+  setup?: string
   /** Panes the chosen layout has; every one gets the task's environment. */
   paneCount?: number
 }
@@ -50,7 +52,11 @@ export function planTask(form: TaskForm): TaskPlan {
     ...(prompt ? { TASK_PROMPT: prompt } : {}),
     ...(form.port ? { TASK_PORT: String(form.port) } : {}),
   }
-  const run = form.agent ? agentRun(form.agent, !!prompt) : undefined
+  const agent = form.agent ? agentRun(form.agent, !!prompt) : undefined
+  // Setup is its own line, not `setup && agent`: joined with &&, a setup failure would
+  // look to the user like the agent refusing to start. Only a worktree task gets it.
+  const setup = worktreeMode(form) ? form.setup?.trim() : undefined
+  const run = [setup, agent].filter(Boolean).join("\n") || undefined
   const count = Math.max(1, form.paneCount ?? 1)
   // Only the first pane runs the agent; the rest are the user's own shells in the same place.
   const panes = Array.from({ length: count }, (_, i) => ({ ...(i === 0 && run ? { run } : {}), env }))

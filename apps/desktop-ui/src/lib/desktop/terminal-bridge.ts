@@ -79,6 +79,9 @@ export const terminalFreePort = () => invoke<number>("terminal_free_port", {})
 export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
 export const terminalWorktreeRemove = (path: string) => invoke<void>("terminal_worktree_remove", { path })
+/** The project file's `worktree.teardown`, run in the worktree before it goes (60 s cap). */
+export const terminalWorktreeTeardown = (path: string, command: string) =>
+  invoke<CheckResult>("terminal_worktree_teardown", { path, command })
 export const terminalWrite = (id: string, b64: string) => invoke<void>("terminal_write", { id, b64 })
 export const terminalResize = (id: string, cols: number, rows: number) =>
   invoke<void>("terminal_resize", { id, cols, rows })

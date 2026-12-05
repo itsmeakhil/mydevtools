@@ -38,7 +38,7 @@ pub fn run(cwd: &Path, command: &str) -> Result<CheckResult, String> {
     run_with(cwd, command, TIMEOUT)
 }
 
-fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckResult, String> {
+pub fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckResult, String> {
     if command.trim().is_empty() {
         return Err("nothing to run".into());
     }
@@ -150,6 +150,20 @@ mod tests {
         assert_eq!(r.code, -1);
         assert!(r.tail.contains("starting"));
         assert!(r.ms < 10_000, "killed, not waited out: {}", r.ms);
+    }
+
+    /// A worktree teardown is this with a 60 s cap: it has to run in the folder it was
+    /// given, because that is the only thing the command knows about.
+    #[test]
+    fn a_command_runs_in_the_folder_it_was_given() {
+        let dir = std::env::temp_dir().join(format!("mdt-checks-cwd-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let r = run_with(&dir, "pwd", Duration::from_secs(10)).unwrap();
+        assert_eq!(r.code, 0);
+        // macOS reports /private/var for /var, so compare what the shell itself resolves.
+        let want = std::fs::canonicalize(&dir).unwrap();
+        assert_eq!(std::fs::canonicalize(r.tail.trim()).unwrap(), want, "{}", r.tail);
+        std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]

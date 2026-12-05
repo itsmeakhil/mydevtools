@@ -42,7 +42,7 @@ import { needsTrust } from "@/lib/terminal/workspace"
 import { useCipherKey } from "@/lib/use-cipher-key"
 import {
   onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
-  terminalWorktreeRemove,
+  terminalWorktreeRemove, terminalWorktreeTeardown,
   type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
@@ -908,7 +908,7 @@ export function TerminalLayout() {
   const projectIsRepo = !!git[project?.path ?? ""]?.branch
   // This project's commands and saved layouts, whether its own or the repo file's.
   const view = React.useMemo(
-    () => (project ? projectView(project, files) : { commands: [], workspaces: [] }),
+    () => (project ? projectView(project, files) : { commands: [], workspaces: [], worktree: undefined }),
     [project, files],
   )
 
@@ -990,16 +990,33 @@ export function TerminalLayout() {
   // Closing a worktree tab: offer to delete its checkout (the branch always stays).
   const offerRemoveWorktree = React.useCallback(
     async (wt: Worktree) => {
+      const teardown = view.worktree?.teardown
       const ok = await confirm({
         title: t("removeWorktreeTitle", { branch: wt.branch }),
-        description: t("removeWorktreeBody"),
+        description: teardown ? `${t("removeWorktreeBody")} ${t("removeWorktreeTeardown", { command: teardown })}` : t("removeWorktreeBody"),
         confirmLabel: t("removeWorktree"),
         cancelLabel: t("keepWorktree"),
         destructive: true,
       })
-      if (ok) terminalWorktreeRemove(wt.path).catch((e) => toast.error(errMsg(e)))
+      if (!ok) return
+      const remove = () => terminalWorktreeRemove(wt.path).catch((e) => toast.error(errMsg(e)))
+      if (!teardown) return void remove()
+      // The project file's command, so it waits on trust; a teardown that fails keeps
+      // the worktree, because its leftovers are the reason it was asked for.
+      guarded(() => {
+        void (async () => {
+          try {
+            const r = await terminalWorktreeTeardown(wt.path, teardown)
+            if (r.timedOut) return toast.error(t("teardownTimedOut"), { description: r.tail || undefined })
+            if (r.code !== 0) return toast.error(t("teardownFailed", { code: r.code }), { description: r.tail || undefined })
+          } catch (e) {
+            return toast.error(errMsg(e))
+          }
+          await remove()
+        })()
+      })
     },
-    [confirm, t],
+    [confirm, t, view, guarded],
   )
   // Status bar follows the focused pane's directory (OSC 7); the project folder until the shell reports one.
   const shownPath = (focusedId && activeLeaves.includes(focusedId) && cwds[focusedId]) || project?.path || ""

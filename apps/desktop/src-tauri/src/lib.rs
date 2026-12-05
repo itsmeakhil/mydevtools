@@ -330,6 +330,7 @@ pub fn run() {
             terminal::notify::terminal_set_notify,
             terminal::git::terminal_worktree_add,
             terminal::git::terminal_worktree_remove,
+            terminal::git::terminal_worktree_teardown,
             terminal::git::terminal_worktree_list,
             terminal::ports::terminal_free_port,
             terminal::broker::agent_reply,
