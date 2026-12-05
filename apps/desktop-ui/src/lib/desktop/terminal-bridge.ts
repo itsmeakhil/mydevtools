@@ -38,6 +38,21 @@ export async function terminalAttach(id: string, onMessage: (m: TerminalChunk) =
 
 export interface Worktree { path: string; branch: string }
 
+/** One check's outcome: its exit code, how long it took, and the last 40 lines it printed. */
+export interface CheckResult {
+  code: number
+  ms: number
+  tail: string
+  timedOut: boolean
+}
+/** Runs `command` in `cwd` through the user's login shell, outside any pane. 10 minute cap. */
+export const terminalRunCheck = (cwd: string, command: string) =>
+  invoke<CheckResult>("terminal_run_check", { cwd, command })
+
+/** Files this checkout has touched since it parted from `base` (its own branch's work). */
+export const terminalGitTouched = (path: string, base?: string) =>
+  invoke<string[]>("terminal_git_touched", { path, base: base ?? null })
+
 /** A path printed in a pane that exists (resolved against the pane's current directory). */
 export interface ResolvedPath { abs: string; isDir: boolean }
 export const terminalResolvePaths = (id: string, paths: string[]) =>
@@ -50,10 +65,25 @@ export const terminalOpenPath = (
 /** The real icon of an "open in" target's app as a PNG data URL (macOS). Rejects when the app
  *  isn't installed or the platform has no icon to read: the caller draws its glyph instead. */
 export const terminalAppIcon = (id: string) => invoke<string>("terminal_app_icon", { id })
-/** New branch + checkout for a task, beside the repo (`<repo>.worktrees/<slug>`). */
-export const terminalWorktreeAdd = (path: string, name: string) => invoke<Worktree>("terminal_worktree_add", { path, name })
+/** What a task's worktree checks out; the default is a new branch off the current HEAD. */
+export type WorktreeMode =
+  | { kind: "newBranch"; base?: string | null }
+  | { kind: "existing"; branch: string }
+  | { kind: "pr"; number: number }
+/** Worktree for a task, beside the repo (`<repo>.worktrees/<slug>`), whatever folder of it you ask from. */
+export const terminalWorktreeAdd = (path: string, name: string, mode?: WorktreeMode) =>
+  invoke<Worktree>("terminal_worktree_add", { path, name, mode: mode ?? null })
+/** A loopback port nothing is listening on. Free when handed out, not reserved. */
+export const terminalFreePort = () => invoke<number>("terminal_free_port", {})
+/** Every worktree of this repo, main checkout first; `branch` is empty when detached. */
+export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
 export const terminalWorktreeRemove = (path: string) => invoke<void>("terminal_worktree_remove", { path })
+/** The project file's `worktree.teardown`, run in the worktree before it goes (60 s cap). */
+/** Write the shipped mdt-* skills into this project; returns the paths written. */
+export const terminalInstallSkills = (path: string) => invoke<string[]>("terminal_install_skills", { path })
+export const terminalWorktreeTeardown = (path: string, command: string) =>
+  invoke<CheckResult>("terminal_worktree_teardown", { path, command })
 export const terminalWrite = (id: string, b64: string) => invoke<void>("terminal_write", { id, b64 })
 export const terminalResize = (id: string, cols: number, rows: number) =>
   invoke<void>("terminal_resize", { id, cols, rows })
@@ -61,7 +91,10 @@ export const terminalKill = (id: string) => invoke<void>("terminal_kill", { id }
 /** Drop the saved scrollback (⌘K), so a remount doesn't replay what was cleared. */
 export const terminalClearScrollback = (id: string) => invoke<void>("terminal_clear_scrollback", { id })
 export const terminalGitInfo = (path: string, withChanged: boolean) =>
-  invoke<{ branch: string | null; changed: number | null }>("terminal_git_info", { path, withChanged })
+  invoke<{ branch: string | null; changed: number | null; added: number | null; deleted: number | null }>(
+    "terminal_git_info",
+    { path, withChanged },
+  )
 
 /** One changed file: `status` is git's porcelain XY code (`??` = untracked). */
 export interface GitFile {
@@ -134,6 +167,13 @@ export interface SearchOpts { ignoreCase: boolean; regex: boolean }
 export const terminalSearch = (path: string, query: string, opts?: SearchOpts) =>
   invoke<SearchHit[]>("terminal_search", { path, query, opts })
 
+/** One prompt the user typed to an agent in this folder, from that agent's own session log. */
+export interface TranscriptHit { agent: string; session?: string; ts: string; text: string }
+/** Prompts matching `query` in the agents' session logs for this folder, newest session first.
+ *  Read-only and bounded; a log that is missing or in a format we cannot read is no hits. */
+export const terminalTranscripts = (path: string, query: string) =>
+  invoke<TranscriptHit[]>("terminal_transcripts", { path, query })
+
 /** One agent rate-limit window still open; `resetsAt` is in seconds since the epoch. */
 export interface AgentUsage { agent: string; percent: number; windowMinutes: number; resetsAt: number }
 /** Limit windows the agent CLIs recorded on this machine (Codex only today). Empty for an agent
@@ -173,8 +213,12 @@ export const terminalSetStrings = (waitingBody: string, doneBody: string, failed
 export const terminalSetNotify = (blocked: boolean, done: boolean, sound: boolean) =>
   invoke<void>("terminal_set_notify", { blocked, done, sound })
 /** Whether agents in this project may start helper panes; Rust refuses `run` for projects it wasn't told about. */
-export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean) =>
-  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn })
+/** Which groups of agent tools a project allows; `data` is an allow-list of connection ids. */
+export interface AgentTools { data?: string[]; api?: boolean; notes?: boolean; tasks?: boolean }
+export const terminalSetProjectPrefs = (projectId: string, agentsCanSpawn: boolean, agentTools?: AgentTools) =>
+  invoke<void>("terminal_set_project_prefs", { projectId, agentsCanSpawn, agentTools: agentTools ?? null })
+/** The MCP server entry as JSON, for pasting into an agent this app can't configure itself. */
+export const terminalMcpConfig = () => invoke<string>("terminal_mcp_config", {})
 export const appQuitConfirmed = () => invoke<void>("app_quit_confirmed")
 export const appQuitCancelled = () => invoke<void>("app_quit_cancelled")
 
@@ -186,6 +230,42 @@ async function on<T>(event: string, cb: (p: T) => void): Promise<() => void> {
 export interface CommandEnd { code: number | null; ms: number }
 export const onTerminalStatus = (cb: (p: { id: string; status: TermStatus; message?: string | null; command?: CommandEnd | null; source?: StatusSource }) => void) =>
   on("terminal://status", cb)
+/** What a blocked pane is waiting on: the rule its agent's screen matches, and the answers it allows. */
+export interface PromptInfo { agent: string; rule: string; answers: string[]; tail: string }
+/** `null` when the pane is not blocked on a prompt we can read. */
+export const terminalPrompt = (id: string) => invoke<PromptInfo | null>("terminal_prompt", { id })
+/**
+ * Send one key for the prompt on screen. Rust re-checks that the pane is still blocked on
+ * `rule` and rejects with "prompt changed" otherwise, so an answer never lands on the next prompt.
+ */
+export const terminalAnswer = (id: string, rule: string, answer: string) =>
+  invoke<void>("terminal_answer", { id, rule, answer })
+/** A worktree snapshot taken when an agent pane started a turn. */
+export interface Checkpoint { name: string; commit: string; at: number }
+/** What restoring a checkpoint would write back (`changed`) and remove (`deleted`). */
+export interface CheckpointPreview { changed: string[]; deleted: string[] }
+/** A pane's checkpoints, newest first. */
+export const terminalCheckpoints = (path: string, pane: string) =>
+  invoke<Checkpoint[]>("terminal_checkpoints", { path, pane })
+/** True when this pane has no checkpoints because its worktree is too big to index in time. */
+export const terminalCheckpointTooBig = (pane: string) => invoke<boolean>("terminal_checkpoint_too_big", { pane })
+export const terminalCheckpointPreview = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_preview", { path, pane, name })
+/** Put the worktree back to `name`; a checkpoint of the current state is taken first. */
+export const terminalCheckpointRestore = (path: string, pane: string, name: string) =>
+  invoke<CheckpointPreview>("terminal_checkpoint_restore", { path, pane, name })
+export const terminalCheckpointsClear = (path: string, pane: string) =>
+  invoke<void>("terminal_checkpoints_clear", { path, pane })
+/** Of `names`, the agent CLIs a new pane could run (looked up in the user's login shell). */
+export const terminalAgentsInstalled = (names: string[]) => invoke<string[]>("terminal_agents_installed", { names })
+/** A tool an agent pane started, from its hooks. */
+export interface ToolFact { name: string; detail?: string | null }
+/** What an agent pane's hooks reported about its turn: the prompt it was given, or a tool it ran. */
+export type AgentFact = { kind: "prompt"; text: string } | ({ kind: "tool" } & ToolFact)
+export const onTerminalAgentFact = (cb: (p: { id: string } & AgentFact) => void) => on("terminal://agent-fact", cb)
+/** Last facts per live pane, replayed after a webview reload. */
+export const terminalAgentFacts = () =>
+  invoke<Record<string, { prompt?: string | null; tool?: ToolFact | null }>>("terminal_agent_facts")
 /** Pane's foreground agent changed: manifest id (`codex`, `claude`…) or null. */
 export const onTerminalAgent = (cb: (p: { id: string; agent: string | null }) => void) => on("terminal://agent", cb)
 /** A local server a pane printed that is listening (`url` keeps the scheme and path it printed). */

@@ -32,7 +32,7 @@ const TAIL_BYTES: u64 = 1 << 20;
 /// `sessions/<year>/<month>/<day>/<file>` plus room for a layout change.
 const MAX_DEPTH: usize = 5;
 
-fn codex_home() -> Option<PathBuf> {
+pub(super) fn codex_home() -> Option<PathBuf> {
     if let Some(dir) = std::env::var_os("CODEX_HOME") {
         return Some(PathBuf::from(dir));
     }

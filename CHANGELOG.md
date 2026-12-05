@@ -2,6 +2,77 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.3] — 2026-12-05
+
+Workspaces learn to work *with* the agents running in them. A project can let its agents read its tasks, a database you allowed, the API client, your notes and to-dos, and the names of your environments — over a local MCP server, each behind its own switch, every call logged, and nothing the vault protects reaching an agent while the vault is locked. The other direction gets shorter too: write a prompt to an agent without clicking into its pane, point it at a file, a failure, a request or a table with `@`, answer its approval prompt from the sidebar, and undo its last turn from the Changes panel. Tasks get a proper start sheet, setup and teardown commands, checks, and a "Ready to review" list; schedules fire app-wide and keep their results.
+
+### Changed — read before upgrading
+
+- **Schedules fire whenever the app is open**, not only while the Workspaces tool is on screen. A schedule asked for at 09:00 now opens its tab at 09:00 even if you were in the API client.
+- **"+" is the launch menu.** The chevron beside it is gone; the menu leads with a plain terminal tab (⌘T), then tasks, env and secrets tabs, agents, saved commands and layouts.
+- **The workspace header is two rows**: the task and its actions ("Open in", git, files) on top, the tab strip below. Splitting, maximize and close pane moved to a "…" menu at the end of the tab row, each item naming its shortcut.
+- **Labels say task, tab and project** where they used to call a tab a "workspace", in all 27 locales.
+
+### Added — Agents and the app (MCP)
+
+- An MCP server inside the app binary (`mydevtools mcp`) and an `mdt-mcp` shim in every pane's PATH. A pane's agent gets the config only when its project has a tool group switched on; Claude Code is registered automatically, and Settings copies the config for any other agent.
+- **Tasks**: `tasks_list` — the project's task tabs with branch, base, PR, port, review state and status.
+- **Databases**: `db_list_connections`, `db_schema`, `db_query`, `db_explain` for PostgreSQL, MySQL, MariaDB and SQLite, and `db_schema`/`db_find` for MongoDB. Read-only is set by the app on every call, never taken from the agent or the saved connection, and the server opens a read-only session. Per-connection switches in Settings; caps of 500 rows, 2 000 characters a cell, 30 s and one statement per call.
+- **API client**: `api_list`, `api_run`, `api_last_response`, `api_save_request`. A run uses the same collection runner as the UI. Every resolved secret is masked out of the status, headers and body. A request an agent saved is marked "from agent" and cannot resolve `{{vault.*}}` or `{{env.*}}` until you save it yourself; agents cannot save scripts.
+- **Notes and to-dos**: list and read notes, append below a note (never overwrite or delete), list and add to-dos (tagged `agent`). Notes have their own switch.
+- **Environments**: `env_list` gives environment and variable *names* only. No tool reads a value, and a test holds that.
+- **Activity log**: every agent tool call — the request, never the result — with outcome and duration, in an Activity tab of the Changes panel and on the dashboard Activity page. Kept to the newest 5 000.
+
+### Added — Talking to agents
+
+- **Prompt box** (⌘⇧P, or "Send a prompt" in the sidebar): write to any pane running an agent and send with ⌘↵. A pane mid-turn gets it when it is idle; shell panes are never offered.
+- **`@` mentions** in the prompt box insert a file from the pane's checkout, the command that just failed, a saved API request or an allowed database table — as plain text you can read before sending.
+- **Ask an agent** from where the app already has the context: a failed or finished SQL statement, an API response (secrets masked), a changed file, or a failed command block. Each fills the prompt box and stops; nothing is sent on a click.
+- **Answer a blocked agent** from the Needs-you box: Allow or Deny for Claude Code's approval prompts. The app re-reads the pane's screen before sending the key and refuses if the prompt changed.
+- **Undo an agent's last turn** from the Changes panel. A checkpoint of the worktree is taken when each turn starts (private refs, never in your log or a push); restoring previews what changes and is itself undoable. The panel says when a folder is too big to checkpoint.
+- Agent panes are named after their first prompt and show the tool they are about to run, read from Claude Code's hooks with secrets masked.
+- Search finds prompts you typed to Claude Code or Codex in this folder and opens a tab resuming that conversation.
+- A button in terminal settings installs three `mdt-*` skills into the project's own `.claude/skills/`, after showing the exact paths.
+
+### Added — Tasks
+
+- **One sheet for starting a task**: name, where it runs (project folder, a new branch off any base, an existing branch, or a pull request), which installed agent, an environment set, a layout and a first prompt. Each pane gets `TASK_PROMPT` and a free `TASK_PORT`.
+- Worktrees from a new branch, an existing branch or a PR (`gh pr checkout`, forks included).
+- A project file can name a worktree `setup` and `teardown` command; both wait on trust for that file's exact text, like everything else it can run.
+- **Checks**: run a project command marked `check` against a task without opening a pane. The tab bar and sidebar show pass/fail, and a failing check can be handed to an agent with its output quoted. Optionally run whenever a task's pane finishes.
+- A **Ready to review** box lists every finished, unread task across projects with its PR and diff size. Tasks can be pinned.
+- Sidebar rows show the task's diff size (+12/−3) and how long a running pane has been running, and warn when another task of the same project is changing the same files.
+- ⌘K reaches the new-task sheet, schedules, the prompt box, each project command and each saved layout, from anywhere in the app.
+- Schedules can run every N minutes, in their own worktree, with an environment set, and keep the exit code and duration of their last 20 runs. "Run now" in the dialog.
+- **Repeat a prompt** into an agent pane every few minutes, for up to a day — a nudge, dropped rather than queued if it would land mid-turn.
+- "Open in" shows each app's real icon and adds Antigravity and GitHub (the repo's own page, Enterprise hosts included). Only installed editors are listed.
+- The agent list in "+" and ⌘K shows only the agent CLIs installed on this machine (nine candidates).
+
+### Improved
+
+- **Large SQL results**: PostgreSQL and MySQL/MariaDB results are streamed, so rows past the limit are counted and dropped instead of held in memory — a `SELECT *` on a huge table no longer risks exhausting it. The results table renders only the rows on screen, so scrolling 5 000 rows stays smooth.
+- Wherever a locked vault blocks you — env and secrets dialogs, a refused saved layout, the status bar — there is now an Unlock vault button.
+- Search, Schedules and Add project moved to the top of the workspace sidebar.
+
+### Fixed
+
+- Opt-in usage telemetry was a silent no-op in builds whose key came from a `.env` file: Vite never copied it into the build. It is read now (a real environment variable still wins).
+- A task started from inside a worktree was created nested under that worktree's folder instead of beside the main checkout.
+- Tab numbering restarts once every tab is closed.
+
+### Security
+
+- A tool that reads anything the master key protects checks the lock before it runs **and** before its answer goes back, so locking the vault mid-query drops the rows rather than handing them over.
+- Calls refused at the project gate are now logged too.
+- A pane's token cannot reach another project's tools — the project is read from the authenticated pane, never the request — now pinned by a test.
+- The prompt box refuses control characters and wraps multi-line text in bracketed paste, so what a pane receives is exactly what the box showed.
+
+### Known limitations
+
+- Schedules and repeated prompts still need the app to be open.
+- Allow/Deny from the sidebar covers Claude Code's approval prompts only; Codex prompts stay unanswerable until each is verified.
+- Agents cannot use Redis, Firestore or Elasticsearch connections — only engines with a read-only session the server can guarantee.
+
 ## [0.2.2] — 2026-12-03
 
 The Terminal grows up into **Workspaces**: one tab per piece of work, with the project's git changes, its files, its pull request and its agents in the same window. Panes learn where a command started and ended, so a finished command carries its exit code and duration, printed file paths and local server URLs become clickable, and vault secrets can be handed to a pane without ever showing in its output. Underneath, the desktop UI drops Next.js for Vite — which is also why the language picker finally works in a packaged build and why the code editor and fonts no longer reach for a CDN.

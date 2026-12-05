@@ -31,6 +31,19 @@ export function TrustDialog({ path, config, onTrust, onCancel }: {
               ))}
             </ul>
           )}
+          {(config.worktree?.setup || config.worktree?.teardown) && (
+            <div className="rounded-md border border-border px-2 py-1.5">
+              <span className="block font-medium">{t("trustWorktreeHooks")}</span>
+              {(["setup", "teardown"] as const).map((k) =>
+                config.worktree?.[k] ? (
+                  <span key={k} className="block text-[12px]">
+                    <span className="text-muted-foreground">{t(k === "setup" ? "trustSetup" : "trustTeardown")} </span>
+                    <code className="whitespace-pre-wrap break-all font-mono">{config.worktree[k]}</code>
+                  </span>
+                ) : null,
+              )}
+            </div>
+          )}
           {(config.workspaces ?? []).map((w, i) => (
             <div key={i} className="rounded-md border border-border px-2 py-1.5">
               <span className="block font-medium">{w.name}</span>

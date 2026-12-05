@@ -4,6 +4,7 @@ const mockKill = jest.fn()
 const mockFileRead = jest.fn()
 const mockFileWrite = jest.fn()
 const mockPrefs = jest.fn()
+const mockCheck = jest.fn()
 jest.mock("@/lib/desktop/terminal-bridge", () => ({
   terminalProjectFileRead: (...a: unknown[]) => mockFileRead(...a),
   terminalProjectFileWrite: (...a: unknown[]) => mockFileWrite(...a),
@@ -11,11 +12,14 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
   loadTerminalState: (...a: unknown[]) => mockLoad(...a),
   terminalKill: (...a: unknown[]) => mockKill(...a),
   terminalSetProjectPrefs: (...a: unknown[]) => mockPrefs(...a),
+  terminalRunCheck: (...a: unknown[]) => mockCheck(...a),
 }))
 jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 
 import { toast } from "sonner"
-import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, withHelpers, setTerminalSay } from "../terminal-store"
+import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, watchSchedulePane, withHelpers, setTerminalSay } from "../terminal-store"
+import { runDueSchedules } from "@/lib/terminal/schedule-run"
+import { LOG_KEEP } from "@/lib/terminal/schedules"
 import { serializeProjectConfig } from "@/lib/terminal/project-config"
 import { DEFAULT_PREFS } from "@/lib/terminal/util"
 import { leafIds, tabLeafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
@@ -27,13 +31,14 @@ beforeEach(() => {
   mockSave.mockReset().mockResolvedValue(undefined)
   mockKill.mockReset().mockResolvedValue(undefined)
   mockPrefs.mockReset().mockResolvedValue(undefined)
+  mockCheck.mockReset().mockResolvedValue({ code: 0, ms: 5, tail: "ok", timedOut: false })
   mockFileRead.mockReset().mockResolvedValue(null)
   mockFileWrite.mockReset().mockResolvedValue(undefined)
   resetTerminalSaveState()
   setTerminalSay((key, v) => [key, ...Object.values(v)].join("|"))
   mockLoad.mockReset()
   ;(toast.error as jest.Mock).mockClear()
-  useTerminalStore.setState({ projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [] })
+  useTerminalStore.setState({ checks: {}, checksRunning: {}, projectFiles: {}, trusted: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {}, runningSince: {}, projects: [], activeProjectId: null, statuses: {}, titles: {}, fontSize: 13, cwdFrom: {}, children: {}, optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, zoomedId: null, focusedTerminalId: null, dirty: false, dirtyFiles: {}, loaded: true, schedules: [], attention: {}, closed: [] })
 })
 afterEach(() => jest.useRealTimers())
 
@@ -266,6 +271,53 @@ describe("terminal store", () => {
     const tab = S().projects[0].tabs.at(-1)!
     expect(tab.worktree).toEqual({ path: "/x/a.worktrees/fix-login", branch: "fix-login" })
     expect(S().cwdFrom[tabLeafIds(tab)[0]]).toBeUndefined()
+  })
+
+  describe("task tabs", () => {
+    const task = { managed: true as const, base: "main", port: 4321 }
+    const open = () => {
+      S().addProject("/x/a")
+      const pid = S().projects[0].id
+      S().newTab(pid, "Fix login", { worktree: { path: "/x/a.worktrees/fix-login", branch: "fix-login" }, task })
+      const tab = S().projects[0].tabs.at(-1)!
+      return { pid, tab, pane: tabLeafIds(tab)[0] }
+    }
+
+    it("is ready to review when a pane finishes and not while one works", () => {
+      const { pid, tab, pane } = open()
+      const review = () => S().projects[0].tabs.find((x) => x.id === tab.id)!.task?.review
+      expect(review()).toBeUndefined()
+      S().setStatus(pane, "done")
+      expect(review()).toBe("ready")
+      S().setStatus(pane, "running")
+      expect(review()).toBeUndefined()
+      S().setStatus(pane, "done")
+      S().setTaskReview(pid, tab.id, "reviewed")
+      expect(review()).toBe("reviewed")
+      // The rest of the task is untouched by the mark.
+      expect(S().projects[0].tabs.find((x) => x.id === tab.id)!.task).toEqual({ ...task, review: "reviewed" })
+    })
+
+    it("leaves a plain tab alone and survives a save round-trip", () => {
+      const { pid, tab, pane } = open()
+      S().newTab(pid, "plain")
+      const plain = S().projects[0].tabs.at(-1)!
+      S().setStatus(tabLeafIds(plain)[0], "done")
+      expect(S().projects[0].tabs.find((x) => x.id === plain.id)!.task).toBeUndefined()
+      S().setStatus(pane, "done")
+      // What is persisted is what comes back: review is part of the tab, not of `statuses`.
+      const saved = JSON.parse(JSON.stringify(S().projects))
+      expect(saved[0].tabs.find((x: { id: string }) => x.id === tab.id).task).toEqual({ ...task, review: "ready" })
+    })
+
+    it("History reopens a task with its fields", () => {
+      const { pid, tab } = open()
+      S().closeTab(pid, tab.id)
+      const entry = S().closed[0]
+      expect(entry.task).toEqual(task)
+      S().reopenClosed(entry)
+      expect(S().projects[0].tabs.at(-1)!.task).toEqual(task)
+    })
   })
 
   it("layouts: a tab from a template gets fresh panes; saveLayout keeps splits only", () => {
@@ -813,7 +865,7 @@ describe("terminal store", () => {
       S().addProject("/x/app")
       const id = S().projects[0].id
       S().setAgentsCanSpawn(id, true)
-      expect(mockPrefs).toHaveBeenCalledWith(id, true)
+      expect(mockPrefs).toHaveBeenCalledWith(id, true, undefined)
       await S().flushNow()
       expect(mockSave.mock.calls.at(-1)[0].projects[0].agentsCanSpawn).toBe(true)
     })
@@ -863,7 +915,7 @@ describe("terminal store", () => {
       S().addSchedule({ projectId: pid, name: "Morning", command: "claude", at: "09:00" })
       S().addSchedule({ projectId: pid, name: "Evening", command: "npm test", at: "18:00" })
 
-      S().runDueSchedules()
+      await runDueSchedules(null, () => {})
       const tabs = S().projects[0].tabs
       expect(tabs.map((t) => t.name)).toEqual(["Terminal 1", "Morning"])
       expect(S().runOnStart[tabLeafIds(tabs[1])[0]]).toBe("claude")
@@ -871,7 +923,7 @@ describe("terminal store", () => {
 
       // A tick a minute later must not open it again.
       jest.setSystemTime(new Date(2026, 11, 1, 9, 1, 0))
-      S().runDueSchedules()
+      await runDueSchedules(null, () => {})
       expect(S().projects[0].tabs).toHaveLength(2)
 
       // Saved with the layout and restored on load.
@@ -887,19 +939,143 @@ describe("terminal store", () => {
       expect(S().schedules.map((s) => s.command)).toEqual(["claude"])
     })
 
-    it("a schedule whose project was removed is marked run, not thrown on", () => {
+    it("a schedule whose project was removed is marked run, not thrown on", async () => {
       jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
       S().addSchedule({ projectId: "gone", name: "x", command: "claude", at: "09:00" })
-      expect(() => S().runDueSchedules()).not.toThrow()
+      await expect(runDueSchedules(null, () => {})).resolves.toBeUndefined()
       expect(S().schedules[0].lastRun).toBe(Date.now())
+    })
+
+    it("an interval schedule fires once per interval, however long the app was away", async () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Poll", command: "git fetch", at: "", every: 30 })
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(2) // the project's own tab, then this one
+
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 10, 0))
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(2) // not due yet
+
+      // Asleep for three hours: one run is owed, not six.
+      jest.setSystemTime(new Date(2026, 11, 1, 12, 0, 0))
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(3)
+    })
+
+    it("keeps the last runs of a schedule, newest last", () => {
+      S().addSchedule({ projectId: "p", name: "x", command: "npm test", at: "09:00" })
+      const id = S().schedules[0].id
+      for (let i = 0; i < LOG_KEEP + 5; i++) S().appendScheduleRun(id, { at: i, code: i })
+      const log = S().schedules[0].log!
+      expect(log).toHaveLength(LOG_KEEP)
+      expect(log[0].at).toBe(5)
+      expect(log[log.length - 1].at).toBe(LOG_KEEP + 4)
+    })
+
+    it("a scheduled pane's first finished command becomes that run's result", () => {
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Tests", command: "npm test", at: "09:00" })
+      const id = S().schedules[0].id
+      const pane = S().newTab(pid, "Tests", { run: "npm test" })!
+      watchSchedulePane(pane, id)
+      S().setStatus(pane, "idle", undefined, { code: 2, ms: 1234 })
+      expect(S().schedules[0].log).toEqual([{ at: Date.now(), code: 2, ms: 1234 }])
+      // Only the first: the user's own commands in that tab are not the schedule's result.
+      S().setStatus(pane, "idle", undefined, { code: 0, ms: 5 })
+      expect(S().schedules[0].log).toHaveLength(1)
     })
 
     it("load pushes every project's preference to Rust", async () => {
       useTerminalStore.setState({ loaded: false })
       mockLoad.mockResolvedValue({ projects: [{ id: "p1", path: "/a", name: "a", collapsed: false, tabs: [], activeTabId: null, agentsCanSpawn: true }, { id: "p2", path: "/b", name: "b", collapsed: false, tabs: [], activeTabId: null }], activeProjectId: "p1" })
       await S().load()
-      expect(mockPrefs).toHaveBeenCalledWith("p1", true)
-      expect(mockPrefs).toHaveBeenCalledWith("p2", false)
+      expect(mockPrefs).toHaveBeenCalledWith("p1", true, undefined)
+      expect(mockPrefs).toHaveBeenCalledWith("p2", false, undefined)
+    })
+  })
+  describe("task pinning", () => {
+    it("pins and unpins a task tab, and leaves a plain tab alone", async () => {
+      S().addProject("/x/a")
+      const id = S().projects[0].id
+      S().newTab(id, "task", { task: { managed: true } })
+      S().newTab(id, "plain")
+      const [task, plain] = S().projects[0].tabs.slice(-2)
+
+      S().setTaskPinned(id, task.id, true)
+      expect(S().projects[0].tabs.find((t) => t.id === task.id)!.task).toEqual({ managed: true, pinned: true })
+      S().setTaskPinned(id, task.id, false)
+      // Unpinning drops the key rather than storing false.
+      expect(S().projects[0].tabs.find((t) => t.id === task.id)!.task).toEqual({ managed: true })
+
+      // A tab that is not a task has nothing to pin.
+      S().setTaskPinned(id, plain.id, true)
+      expect(S().projects[0].tabs.find((t) => t.id === plain.id)!.task).toBeUndefined()
+      await jest.advanceTimersByTimeAsync(500)
+    })
+  })
+
+  describe("checks", () => {
+    const withCheck = serializeProjectConfig({
+      version: 1,
+      commands: [{ name: "Tests", command: "npm test", check: true }, { name: "Dev", command: "npm run dev" }],
+    })
+
+    /** A project with one worktree task tab, and a repo file holding one check. */
+    const setup = async () => {
+      S().addProject("/x/a")
+      const id = S().projects[0].id
+      S().newTab(id, "task", { worktree: { path: "/x/a.worktrees/task", branch: "task" }, task: { managed: true } })
+      mockFileRead.mockResolvedValue(withCheck)
+      await S().loadProjectFile(id)
+      return { id, tabId: S().projects[0].tabs.at(-1)!.id }
+    }
+
+    it("runs nothing from a file the user has not trusted", async () => {
+      const { id, tabId } = await setup()
+      await S().runChecks(id, tabId)
+      expect(mockCheck).not.toHaveBeenCalled()
+      expect(S().checks[tabId]).toBeUndefined()
+    })
+
+    it("runs only the commands marked as checks, in the task's own folder", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      mockCheck.mockResolvedValue({ code: 1, ms: 90, tail: "1 failing", timedOut: false })
+      await S().runChecks(id, tabId)
+      expect(mockCheck).toHaveBeenCalledTimes(1)
+      expect(mockCheck).toHaveBeenCalledWith("/x/a.worktrees/task", "npm test")
+      expect(S().checks[tabId]).toEqual([
+        { name: "Tests", code: 1, ms: 90, tail: "1 failing", timedOut: undefined, at: expect.any(Number) },
+      ])
+      // The flag is cleared even though a check failed.
+      expect(S().checksRunning[tabId]).toBeUndefined()
+    })
+
+    it("keeps a check that could not start as a failure, not a thrown call", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      mockCheck.mockRejectedValue(new Error("that folder is gone"))
+      await expect(S().runChecks(id, tabId)).resolves.toBeUndefined()
+      expect(S().checks[tabId][0]).toMatchObject({ code: -1, tail: "that folder is gone" })
+    })
+
+    it("a pane finishing runs them only for a project that asked", async () => {
+      const { id, tabId } = await setup()
+      await S().trustProjectFile(id, S().projectFiles[id].text)
+      const pane = tabLeafIds(S().projects[0].tabs.at(-1)!)[0]
+      S().setStatus(pane, "done")
+      await jest.advanceTimersByTimeAsync(0)
+      expect(mockCheck).not.toHaveBeenCalled()
+
+      S().setRunChecksOnDone(id, true)
+      S().setStatus(pane, "running")
+      S().setStatus(pane, "done")
+      await jest.advanceTimersByTimeAsync(0)
+      expect(mockCheck).toHaveBeenCalledWith("/x/a.worktrees/task", "npm test")
+      expect(S().checks[tabId]).toHaveLength(1)
     })
   })
 })

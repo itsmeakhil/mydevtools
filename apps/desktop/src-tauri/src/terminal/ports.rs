@@ -65,6 +65,20 @@ pub fn listening(port: u16) -> bool {
         .any(|ip| std::net::TcpStream::connect_timeout(&std::net::SocketAddr::new(*ip, port), t).is_ok())
 }
 
+/// A loopback port nothing is listening on, from the OS's ephemeral range.
+///
+/// Free when it is handed out, not reserved: the listener is dropped before the task's
+/// dev server can bind it, so a port taken in between is the caller's problem to notice.
+pub fn free_port() -> Result<u16, String> {
+    let l = std::net::TcpListener::bind("127.0.0.1:0").map_err(|e| e.to_string())?;
+    l.local_addr().map(|a| a.port()).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+pub async fn terminal_free_port() -> Result<u16, String> {
+    free_port()
+}
+
 /// Most ports shown per pane (oldest dropped).
 pub const MAX_PORTS: usize = 8;
 /// Probes for a printed port before giving up on it (the poller ticks every 400 ms).

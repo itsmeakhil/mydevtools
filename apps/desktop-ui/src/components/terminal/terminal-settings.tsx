@@ -6,6 +6,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
+import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
+import { terminalInstallSkills, terminalMcpConfig } from "@/lib/desktop/terminal-bridge"
+import { useConfirm } from "@/components/confirm-dialog"
+import { SKILL_DIRS } from "@/lib/terminal/skills"
+import { apiRequestRaw } from "@/lib/backend-api"
+import { SQL_SOURCES } from "@/lib/agent-tools/data"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTerminalStore } from "@/store/terminal-store"
 import { editorLabel, FILE_EDITORS, FONT_SIZE, LINE_HEIGHTS, SCROLLBACK_SIZES, type CursorStyle, type Editor, type TerminalPrefs } from "@/lib/terminal/util"
@@ -31,6 +38,58 @@ function Toggle({ id, label, hint, k }: { id: string; label: string; hint?: stri
   )
 }
 
+/**
+ * Which of the user's SQL connections this project's agents may read. One switch
+ * per connection, because "the agent can read a database" is not a decision that
+ * generalises: rows from a connection turned on here leave the device.
+ *
+ * Names and engines are stored unencrypted, so the list needs no vault; the config
+ * is only decrypted when a tool actually runs.
+ */
+function DataConnections({ projectId, allowed }: { projectId: string; allowed: string[] }) {
+  const t = useTranslations("Workspaces")
+  const [rows, setRows] = React.useState<{ id: string; name: string; sourceId: string }[] | null>(null)
+
+  React.useEffect(() => {
+    apiRequestRaw<{ id: string; name: string; sourceId: string }[]>("GET", "/api/v1/data-explorer/connections").then(
+      ({ data }) =>
+        setRows(
+          (data ?? []).filter(
+            (c) => c && typeof c.id === "string" && (SQL_SOURCES as readonly string[]).includes(c.sourceId),
+          ),
+        ),
+      () => setRows([]),
+    )
+  }, [])
+
+  const toggle = (id: string, on: boolean) => {
+    const next = on ? [...new Set([...allowed, id])] : allowed.filter((c) => c !== id)
+    const project = useTerminalStore.getState().projects.find((p) => p.id === projectId)
+    useTerminalStore.getState().setAgentTools(projectId, { ...project?.agentTools, data: next })
+  }
+
+  if (!rows) return null
+  return (
+    <>
+      <h4 className="pt-1 text-[11px] font-semibold text-muted-foreground">{t("agentToolData")}</h4>
+      <p className="text-[12px] text-muted-foreground">{t("agentToolDataHint")}</p>
+      {rows.length === 0 ? (
+        <p className="text-[12px] text-muted-foreground">{t("agentToolDataNone")}</p>
+      ) : (
+        rows.map((c) => (
+          <Row key={c.id} label={c.name} htmlFor={`term-tool-db-${c.id}`} hint={c.sourceId}>
+            <Switch
+              id={`term-tool-db-${c.id}`}
+              checked={allowed.includes(c.id)}
+              onCheckedChange={(v) => toggle(c.id, v)}
+            />
+          </Row>
+        ))
+      )}
+    </>
+  )
+}
+
 /** Appearance and notification settings shared by every pane. */
 export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const t = useTranslations("Workspaces")
@@ -44,6 +103,25 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
   // Font name commits on blur/Enter so every keystroke doesn't re-render all panes.
   const [font, setFont] = React.useState(prefs.fontFamily)
   const commitFont = () => st().setPrefs({ fontFamily: font })
+  const { confirm, dialog: confirmDialog } = useConfirm()
+
+  // Writing into someone's repo, so the exact paths are on screen before anything is written.
+  const installSkills = async (path: string) => {
+    const where = `${path}/.claude/skills/{${SKILL_DIRS.join(", ")}}/SKILL.md`
+    const ok = await confirm({
+      title: t("installSkills"),
+      description: `${t("installSkillsBody")} ${where}`,
+      confirmLabel: t("installSkills"),
+      cancelLabel: t("cancel"),
+    })
+    if (!ok) return
+    try {
+      const written = await terminalInstallSkills(path)
+      toast.success(t("installedSkills", { count: written.length }))
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e))
+    }
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -126,6 +204,13 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
         {project && (
           <section className="grid gap-3 border-t border-border pt-3">
             <h3 className="text-[11px] font-semibold text-muted-foreground">{project.name}</h3>
+            <Row label={t("runChecksOnDone")} htmlFor="term-checks-done" hint={t("runChecksOnDoneHint")}>
+              <Switch
+                id="term-checks-done"
+                checked={project.runChecksOnDone === true}
+                onCheckedChange={(v) => st().setRunChecksOnDone(project.id, v)}
+              />
+            </Row>
             <Row label={t("agentsCanSpawn")} htmlFor="term-spawn" hint={t("agentsCanSpawnHint")}>
               <Switch
                 id="term-spawn"
@@ -133,9 +218,55 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
                 onCheckedChange={(v) => st().setAgentsCanSpawn(project.id, v)}
               />
             </Row>
+            <Row label={t("agentToolTasks")} htmlFor="term-tool-tasks" hint={t("agentToolsHint")}>
+              <Switch
+                id="term-tool-tasks"
+                checked={project.agentTools?.tasks === true}
+                onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, tasks: v })}
+              />
+            </Row>
+            <Row label={t("agentToolNotes")} htmlFor="term-tool-notes" hint={t("agentToolNotesHint")}>
+              <Switch
+                id="term-tool-notes"
+                checked={project.agentTools?.notes === true}
+                onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, notes: v })}
+              />
+            </Row>
+            <Row label={t("agentToolApi")} htmlFor="term-tool-api" hint={t("agentToolApiHint")}>
+              <Switch
+                id="term-tool-api"
+                checked={project.agentTools?.api === true}
+                onCheckedChange={(v) => st().setAgentTools(project.id, { ...project.agentTools, api: v })}
+              />
+            </Row>
+            <DataConnections projectId={project.id} allowed={project.agentTools?.data ?? []} />
+            <Button
+              variant="outline"
+              size="sm"
+              className="justify-self-start"
+              onClick={() =>
+                terminalMcpConfig().then(
+                  (json) => navigator.clipboard.writeText(json).then(() => toast.success(t("copiedMcpConfig"))),
+                  (e) => toast.error(e instanceof Error ? e.message : String(e)),
+                )
+              }
+            >
+              {t("copyMcpConfig")}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="justify-self-start"
+              title={`${project.path}/.claude/skills/mdt-*/SKILL.md`}
+              onClick={() => void installSkills(project.path)}
+            >
+              {t("installSkills")}
+            </Button>
+            <p className="text-[11px] text-muted-foreground">{t("installSkillsHint")}</p>
           </section>
         )}
       </DialogContent>
+      {confirmDialog}
     </Dialog>
   )
 }

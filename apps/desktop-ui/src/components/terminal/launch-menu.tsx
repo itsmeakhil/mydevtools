@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { useTranslations } from "use-intl"
-import { IconChevronDown, IconGitBranch, IconKey, IconLock, IconTrash } from "@tabler/icons-react"
+import { IconGitBranch, IconKey, IconLock, IconPlus, IconTerminal2, IconTrash } from "@tabler/icons-react"
 import { useCipherKey } from "@/lib/use-cipher-key"
 import { envSetName, loadEnvSets, type EnvSet } from "@/lib/terminal/env-sets"
 import { needsTrust, needsUnlock, planWorkspace } from "@/lib/terminal/workspace"
-import type { ProjectConfigV1, Workspace } from "@/lib/terminal/project-config"
+import type { Workspace } from "@/lib/terminal/project-config"
 import { envVarOk, toPaneEnv } from "@/lib/terminal/env-vars"
 import { defaultVarName, loadVaultSecrets, maskEntries, type SecretChoice, type VaultSecret } from "@/lib/terminal/secrets"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -15,14 +15,18 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import {
-  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+  DropdownMenuShortcut, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { agentName, LAUNCH_AGENTS } from "@/lib/terminal/agents"
+import { agentName } from "@/lib/terminal/agents"
+import { useInstalledAgents } from "./use-installed-agents"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { LAYOUT_PRESETS, type SplitNode } from "@/lib/terminal/layout"
-import { projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
-import { TrustDialog } from "./trust-dialog"
+import { useMasterKeyStore } from "@/store/master-key-store"
+import { nextTabNumber, projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
+import { TaskDialog } from "./task-dialog"
+import { useFileRunGuard } from "./use-file-run-guard"
 
 const S = () => useTerminalStore.getState()
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
@@ -37,11 +41,15 @@ function maskOrWarn(env: Record<string, string>, all: boolean, t: T) {
 }
 
 /** A workspace tab: its layout, each pane's command and environment (by set name), optionally in a worktree. */
-async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
+export async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
   try {
     const plan = planWorkspace(ws)
     // Running those panes' commands without their environment could hit the wrong target.
-    if (needsUnlock(plan, !!key)) return void toast.error(t("envLocked"))
+    if (needsUnlock(plan, !!key)) {
+      return void toast.error(t("envLocked"), {
+        action: { label: t("unlockVault"), onClick: () => useMasterKeyStore.getState().openVaultGate() },
+      })
+    }
     const sets: EnvSet[] = key && plan.some((p) => p.envName) ? await loadEnvSets(key) : []
     const panes = plan.map((p) => {
       if (!p.envName) return { run: p.run }
@@ -68,29 +76,21 @@ const PRESETS = [
   ["layoutGrid", LAYOUT_PRESETS.grid],
 ] as const
 
-/** "New tab with…": a coding agent, one of the project's saved commands, or a split layout. */
+/** Everything that opens a tab, behind the "+": a plain terminal, a coding agent, one of the
+ *  project's saved commands, or a split layout. The plain terminal leads, since it is what "+"
+ *  meant when it was a button of its own. */
 export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRepo: boolean }) {
   const t = useTranslations("Workspaces")
   const [editing, setEditing] = React.useState(false)
   const [worktree, setWorktree] = React.useState(false)
   const [envOpen, setEnvOpen] = React.useState(false)
   const [secretsOpen, setSecretsOpen] = React.useState(false)
-  // Something from the repo file the user asked to run, waiting on trust, with the exact file
-  // text it came from: the dialog shows that text's config and trust applies to that text only.
-  const [pending, setPending] = React.useState<{ text: string; config: ProjectConfigV1; run: () => void } | null>(null)
   const files = useTerminalStore((s) => s.projectFiles)
   const view = projectView(project, files)
-  const renderedText = files[project.id]?.text
   const key = useCipherKey()
-  /** Run now, unless it comes from an untrusted repo file: then ask first. */
-  const guarded = (run: () => void, needed = true) => {
-    if (!view.fromFile || !needed) return run()
-    const f = S().projectFiles[project.id]
-    // The file changed or went away since this menu rendered: run nothing from the old one.
-    if (!f || f.text !== renderedText) return
-    if (S().fileRunAllowed(project.id)) return run()
-    setPending({ text: f.text, config: f.config, run })
-  }
+  // Anything out of the repo file waits on trust for that file's exact text.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
+  const agents = useInstalledAgents()
   const runAgent = (name: string, command: string) => S().newTab(project.id, name, { run: command })
   const runCommand = (name: string, command: string) => guarded(() => S().newTab(project.id, name, { run: command }))
   const runWorkspace = (ws: Workspace) => guarded(() => void openWorkspace(project, ws, key, t), needsTrust(ws))
@@ -102,11 +102,17 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
       {/* Opening the menu re-reads the repo file, so edits made on disk show up. */}
       <DropdownMenu onOpenChange={(o) => o && void S().loadProjectFile(project.id)}>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="h-7 w-5 shrink-0" aria-label={t("launch")} title={t("launch")}>
-            <IconChevronDown className="h-3.5 w-3.5" />
+          <Button variant="ghost" size="icon" className="h-7 w-7 shrink-0" aria-label={t("launch")} title={t("launch")}>
+            <IconPlus className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="min-w-48">
+          <DropdownMenuItem onSelect={() => S().newTab(project.id, t("untitledTab", { n: nextTabNumber(project) }))}>
+            <IconTerminal2 className="h-4 w-4" aria-hidden />
+            {t("newTab")}
+            <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           {isRepo && (
             <>
               <DropdownMenuItem onSelect={() => setWorktree(true)}>
@@ -126,12 +132,17 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuLabel>{t("agents")}</DropdownMenuLabel>
-          {LAUNCH_AGENTS.map((a) => (
-            <DropdownMenuItem key={a} onSelect={() => runAgent(agentName(a), a)}>
-              {agentName(a)}
-              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{a}</span>
+          {agents.map(({ cmd, id }) => (
+            <DropdownMenuItem key={cmd} onSelect={() => runAgent(agentName(id), cmd)}>
+              {agentName(id)}
+              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{cmd}</span>
             </DropdownMenuItem>
           ))}
+          {agents.length === 0 && (
+            <DropdownMenuItem disabled className="text-muted-foreground">
+              {t("noAgentCli")}
+            </DropdownMenuItem>
+          )}
           <DropdownMenuSeparator />
           <DropdownMenuLabel>
             {t("projectCommands")}
@@ -167,22 +178,10 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
         </DropdownMenuContent>
       </DropdownMenu>
       <CommandsDialog project={project} open={editing} onOpenChange={setEditing} />
-      <WorktreeDialog project={project} open={worktree} onOpenChange={setWorktree} />
+      <TaskDialog project={project} open={worktree} onOpenChange={setWorktree} isRepo={isRepo} />
       {envOpen && <EnvDialog project={project} onOpenChange={setEnvOpen} />}
       {secretsOpen && <SecretsDialog project={project} onOpenChange={setSecretsOpen} />}
-      {pending && files[project.id]?.text === pending.text && (
-        <TrustDialog
-          path={`${project.path}/.mydevtools/terminal.json`}
-          config={pending.config}
-          onCancel={() => setPending(null)}
-          onTrust={async () => {
-            const { text, run } = pending
-            setPending(null)
-            const trusted = await S().trustProjectFile(project.id, text)
-            if (trusted && S().projectFiles[project.id]?.text === text && S().fileRunAllowed(project.id)) run()
-          }}
-        />
-      )}
+      {trustDialog}
     </>
   )
 }
@@ -279,47 +278,6 @@ function CommandsDialog({ project, open, onOpenChange }: { project: TerminalProj
   )
 }
 
-/** New task = new branch + its own checkout, so parallel agents never edit the same files. */
-/** New task in its own git worktree. Also opened straight from the sidebar's project row. */
-export function WorktreeDialog({ project, open, onOpenChange }: { project: TerminalProject; open: boolean; onOpenChange: (o: boolean) => void }) {
-  const t = useTranslations("Workspaces")
-  const [name, setName] = React.useState("")
-  const [busy, setBusy] = React.useState(false)
-  const create = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!name.trim() || busy) return
-    setBusy(true)
-    try {
-      const wt = await terminalWorktreeAdd(project.path, name)
-      useTerminalStore.getState().newTab(project.id, name.trim(), { worktree: wt })
-      setName("")
-      onOpenChange(false)
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : String(err))
-    } finally {
-      setBusy(false)
-    }
-  }
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{t("worktreeTitle")}</DialogTitle>
-          <DialogDescription>{t("worktreeBody")}</DialogDescription>
-        </DialogHeader>
-        <form onSubmit={create} className="grid gap-3">
-          <div className="grid gap-1.5">
-            <Label htmlFor="wt-name">{t("taskName")}</Label>
-            <Input id="wt-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder={t("taskNamePlaceholder")} />
-          </div>
-          <Button type="submit" size="sm" disabled={!name.trim() || busy} className="justify-self-end">{t("createTask")}</Button>
-        </form>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
 /**
  * New tab whose shell gets an Environment Manager set as env vars. Decrypted here, held in memory
  * until the pane spawns, never saved with the terminal and never typed into it.
@@ -354,7 +312,10 @@ function EnvDialog({ project, onOpenChange }: { project: TerminalProject; onOpen
           <DialogDescription>{t("envBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("envLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : sets === null ? null : sets.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noEnvSets")}</p>
         ) : (
@@ -441,7 +402,10 @@ function SecretsDialog({ project, onOpenChange }: { project: TerminalProject; on
           <DialogDescription>{t("secretsBody")}</DialogDescription>
         </DialogHeader>
         {!key ? (
-          <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+          <div className="grid justify-items-start gap-3">
+            <p className="text-[13px] text-muted-foreground">{t("secretsLocked")}</p>
+            <Button size="sm" onClick={() => useMasterKeyStore.getState().openVaultGate()}>{t("unlockVault")}</Button>
+          </div>
         ) : secrets === null ? null : rows.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">{t("noSecrets")}</p>
         ) : (

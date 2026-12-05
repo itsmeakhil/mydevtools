@@ -102,6 +102,13 @@ struct Inner {
     exit: Option<Option<i32>>,
 }
 
+/// A pane's last agent facts, as the webview reads them back after a reload.
+#[derive(Serialize, Clone, Default, Debug, PartialEq, Eq)]
+pub struct AgentFacts {
+    pub prompt: Option<String>,
+    pub tool: Option<super::hooks::ToolFact>,
+}
+
 pub struct Session {
     pub project_name: String,
     pub project_id: Option<String>,
@@ -131,6 +138,9 @@ pub struct Session {
     closed_reported: std::sync::atomic::AtomicBool,
     /// Local servers this pane printed, kept while they listen (`ports.rs`).
     ports: Mutex<super::ports::Ports>,
+    /// What this pane's agent was last asked and last ran (from its hooks, masked). A reloaded
+    /// webview reads them back with `terminal_agent_facts`, like the status snapshot.
+    facts: Mutex<AgentFacts>,
     /// This pane's secrets: stored and derived copies are masked whole on the way out, so a
     /// secret printed in pieces too far apart for the live masker is still masked there.
     masks: Option<Arc<super::mask::Patterns>>,
@@ -203,8 +213,52 @@ impl Session {
         self.det.lock().unwrap().agent_id()
     }
 
+    /// Agent, rule and state matching the screen right now (see `detect::Pane::detect_now`).
+    pub fn detect_now(&self) -> Option<(&'static str, &'static str, super::detect::State)> {
+        self.det.lock().unwrap().detect_now()
+    }
+
+    /// One key for a prompt the user answered from the sidebar: the same bytes typing it
+    /// would send. Checked against the screen first (see `answers.rs`).
+    pub fn write_key(&self, bytes: &[u8]) -> Result<(), String> {
+        self.write(bytes)
+    }
+
     pub fn scrollback(&self) -> Vec<u8> {
         self.masked(self.inner.lock().unwrap().scrollback.snapshot())
+    }
+
+    /// Store a hook fact, masked and clipped; returns it as stored, for the event.
+    pub fn record_fact(&self, f: super::hooks::AgentFact) -> super::hooks::AgentFact {
+        use super::hooks::{clip, AgentFact, DETAIL_MAX, PROMPT_MAX};
+        let clean = |s: &str, max: usize| clip(&self.mask_text(s), max);
+        let mut facts = self.facts.lock().unwrap();
+        match f {
+            AgentFact::Prompt(text) => {
+                let text = clean(&text, PROMPT_MAX);
+                facts.prompt = Some(text.clone());
+                AgentFact::Prompt(text)
+            }
+            AgentFact::Tool(t) => {
+                let t = super::hooks::ToolFact {
+                    name: clean(&t.name, 64),
+                    detail: t.detail.as_deref().map(|d| clean(d, DETAIL_MAX)),
+                };
+                facts.tool = Some(t.clone());
+                AgentFact::Tool(t)
+            }
+        }
+    }
+
+    pub fn facts(&self) -> AgentFacts {
+        self.facts.lock().unwrap().clone()
+    }
+
+    fn mask_text(&self, s: &str) -> String {
+        match &self.masks {
+            Some(m) => m.mask_str(s),
+            None => s.to_string(),
+        }
     }
 
     /// `text` holds one of this pane's secrets whole.
@@ -304,6 +358,10 @@ pub struct TerminalState {
     pub on_child_closed: std::sync::OnceLock<JsonFn>,
     /// Projects whose agents may start helper panes (UI pref, `terminal_set_project_prefs`).
     pub spawn_projects: Mutex<std::collections::HashSet<String>>,
+    /// Which agent tool groups each project allows (UI pref, off everywhere by default).
+    pub tool_projects: Mutex<std::collections::HashMap<String, super::ctl::ToolGate>>,
+    /// Set once in `setup`; lets the control socket ask the webview (`broker.rs`).
+    pub app: std::sync::OnceLock<tauri::AppHandle>,
     /// Login shell for new panes (`$SHELL`).
     pub shell: String,
     /// Every status transition (`Some`) and exit/close (`None`) per pane, for ctl `wait`.
@@ -343,6 +401,8 @@ impl Default for TerminalState {
             on_spawn_child: std::sync::OnceLock::new(),
             on_child_closed: std::sync::OnceLock::new(),
             spawn_projects: Mutex::default(),
+            tool_projects: Mutex::default(),
+            app: std::sync::OnceLock::new(),
             shell: std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".into()),
             bus: tokio::sync::broadcast::channel(256).0,
         }
@@ -428,6 +488,7 @@ impl TerminalState {
             worked: true.into(),
             closed_reported: false.into(),
             ports: Mutex::new(super::ports::Ports::default()),
+            facts: Mutex::new(AgentFacts::default()),
             masks: masker.as_ref().map(|m| m.patterns()),
         });
 
@@ -546,7 +607,19 @@ impl TerminalState {
             return Err(format!("environment variable not allowed: {k}"));
         }
         let (argv, env) = match self.launch.get() {
-            Some(l) => super::env::shell_launch(&self.shell, &l.res_dir, l.pane_env(&req.id, &self.token, &self.ctl_token(&req.id))),
+            Some(l) => {
+                // A project with no tool group enabled gets no MCP config, so its agents
+                // start no server at all.
+                let tools = req
+                    .project_id
+                    .as_ref()
+                    .is_some_and(|p| self.tool_projects.lock().unwrap().get(p).is_some_and(super::ctl::ToolGate::any));
+                super::env::shell_launch(
+                    &self.shell,
+                    &l.res_dir,
+                    l.pane_env(&req.id, &self.token, &self.ctl_token(&req.id), tools),
+                )
+            }
             None => (vec![self.shell.clone(), "-l".into()], vec![]),
         };
         self.spawn(req, env.into_iter().chain(extra).collect(), argv)
@@ -760,8 +833,16 @@ pub async fn terminal_kill(
     state: tauri::State<'_, Arc<TerminalState>>,
     id: String,
 ) -> Result<(), String> {
+    // The pane's turn checkpoints go with it: nothing left can undo its turns.
+    let cwd = state.get(&id).ok().map(|s| s.cwd());
     state.close(&id);
     super::notify::forget(&app, &id);
+    if let Some(cwd) = cwd {
+        let pane = id.clone();
+        std::thread::spawn(move || {
+            let _ = super::checkpoint::clear(std::path::Path::new(&cwd), &pane);
+        });
+    }
     Ok(())
 }
 

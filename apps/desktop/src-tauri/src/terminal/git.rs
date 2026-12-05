@@ -7,6 +7,11 @@ use serde::Serialize;
 pub struct GitInfo {
     pub branch: Option<String>,
     pub changed: Option<u32>,
+    /// Lines added/deleted over the changed files, as the changes panel counts
+    /// them (staged plus unstaged, untracked files included). Only with
+    /// `with_changed`, and `None` when git could not answer.
+    pub added: Option<u32>,
+    pub deleted: Option<u32>,
 }
 
 /// Walk up from `dir` to the first `.git` (dir, or file with `gitdir:` for worktrees/submodules)
@@ -60,14 +65,33 @@ pub fn changed_count(dir: &Path) -> Option<u32> {
 #[tauri::command]
 pub async fn terminal_git_info(path: String, with_changed: bool) -> GitInfo {
     tauri::async_runtime::spawn_blocking(move || {
-        let dir = PathBuf::from(path);
-        GitInfo {
-            branch: read_branch(&dir),
-            changed: if with_changed { changed_count(&dir) } else { None },
-        }
+        info(&PathBuf::from(path), with_changed)
     })
     .await
     .unwrap_or_default()
+}
+
+/// What a sidebar row shows for one folder: branch, changed files, and the lines
+/// behind them when the caller asked for counts.
+pub fn info(dir: &Path, with_changed: bool) -> GitInfo {
+    let branch = read_branch(dir);
+    // One `changes` call instead of a second status plus two numstats: the row
+    // then shows the same figures as the changes panel, by construction. Falls
+    // back to the file count alone when the diff read fails.
+    match if with_changed { changes(dir).ok() } else { None } {
+        Some(c) => GitInfo {
+            branch,
+            changed: Some(c.files.len() as u32 + c.truncated),
+            added: Some(c.added),
+            deleted: Some(c.deleted),
+        },
+        None => GitInfo {
+            branch,
+            changed: if with_changed { changed_count(dir) } else { None },
+            added: None,
+            deleted: None,
+        },
+    }
 }
 
 /// Run git in `dir` without prompts and with the repo's fsmonitor off; stdout
@@ -113,36 +137,148 @@ pub fn slug(name: &str) -> String {
     }
 }
 
-#[derive(Serialize, Debug)]
+#[derive(Serialize, Debug, PartialEq, Eq)]
 pub struct Worktree {
     pub path: String,
+    /// Checked-out branch, or empty when the worktree is detached.
     pub branch: String,
 }
 
-/// New branch `slug(name)` checked out at `<parent>/<repo>.worktrees/<slug>`: beside the
+/// What the new worktree checks out.
+#[derive(serde::Deserialize, Debug, Clone, PartialEq, Eq)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum WorktreeMode {
+    /// A branch named after the task, from `base` (the current HEAD when None).
+    NewBranch { base: Option<String> },
+    /// A branch that already exists; git refuses one checked out in another worktree.
+    Existing { branch: String },
+    /// Detached, then `gh pr checkout` — gh picks the branch, fork PRs included.
+    Pr { number: u64 },
+}
+
+impl Default for WorktreeMode {
+    fn default() -> Self {
+        Self::NewBranch { base: None }
+    }
+}
+
+/// The main checkout, found through the common git dir: a task started from inside
+/// a worktree belongs beside the repo, not nested under its sibling.
+fn main_root(dir: &Path) -> Result<PathBuf, String> {
+    let common = PathBuf::from(git(dir, &["rev-parse", "--path-format=absolute", "--git-common-dir"])?);
+    Ok(common.parent().ok_or("no main worktree")?.to_path_buf())
+}
+
+/// Refs reach a git command line and name a place on disk: refuse the shapes git
+/// would read as an option or a path, then require it to resolve to a commit.
+fn checked_ref(root: &Path, r: &str) -> Result<(), String> {
+    let bad = r.is_empty()
+        || r.len() > 200
+        || r.starts_with('-')
+        || r.chars().any(|c| c.is_control() || c.is_whitespace() || "~^:?*[\\".contains(c));
+    if bad {
+        return Err(format!("bad ref: {r}"));
+    }
+    git(root, &["rev-parse", "--verify", "--quiet", &format!("{r}^{{commit}}")])
+        .map_err(|_| format!("no such ref: {r}"))
+        .map(|_| ())
+}
+
+/// Worktree `slug(name)` checked out at `<parent>/<repo>.worktrees/<slug>`: beside the
 /// repo, so it never shows up as untracked files in the repo itself.
-pub fn worktree_add(dir: &Path, name: &str) -> Result<Worktree, String> {
-    let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
+pub fn worktree_add(dir: &Path, name: &str, mode: WorktreeMode) -> Result<Worktree, String> {
+    let root = main_root(dir)?;
     let repo = root.file_name().and_then(|n| n.to_str()).ok_or("repository folder has no name")?;
-    let branch = slug(name);
-    let path = root.with_file_name(format!("{repo}.worktrees")).join(&branch);
-    let p = path.to_str().ok_or("worktree path is not valid UTF-8")?;
-    git(&root, &["worktree", "add", "-b", &branch, p])?;
-    Ok(Worktree { path: p.to_string(), branch })
+    let slug = slug(name);
+    let path = root.with_file_name(format!("{repo}.worktrees")).join(&slug);
+    let p = path.to_str().ok_or("worktree path is not valid UTF-8")?.to_string();
+    match &mode {
+        WorktreeMode::NewBranch { base } => {
+            let mut args = vec!["worktree", "add", "-b", &slug, &p];
+            if let Some(b) = base {
+                checked_ref(&root, b)?;
+                args.push(b);
+            }
+            git(&root, &args)?;
+            Ok(Worktree { path: p, branch: slug })
+        }
+        WorktreeMode::Existing { branch } => {
+            checked_ref(&root, branch)?;
+            git(&root, &["worktree", "add", &p, branch])?;
+            Ok(Worktree { path: p, branch: branch.clone() })
+        }
+        WorktreeMode::Pr { number } => {
+            git(&root, &["worktree", "add", "--detach", &p])?;
+            if let Err(e) = super::gh::pr_checkout(&path, *number) {
+                // A half-made worktree is worse than none: the next try would hit its path.
+                let _ = worktree_remove_force(&path);
+                return Err(e);
+            }
+            let branch = git(&path, &["rev-parse", "--abbrev-ref", "HEAD"]).unwrap_or_default();
+            Ok(Worktree { path: p, branch: if branch == "HEAD" { String::new() } else { branch } })
+        }
+    }
+}
+
+/// Every worktree of this repo, main checkout first (git's own order).
+pub fn worktree_list(dir: &Path) -> Result<Vec<Worktree>, String> {
+    let root = main_root(dir)?;
+    Ok(parse_worktrees(&git_out(&root, &["worktree", "list", "--porcelain"])?))
+}
+
+/// `git worktree list --porcelain`: blank-line-separated records, `worktree <path>`
+/// first, then `branch refs/heads/<name>` unless the worktree is detached.
+fn parse_worktrees(out: &str) -> Vec<Worktree> {
+    let mut all = vec![];
+    let mut cur: Option<Worktree> = None;
+    for line in out.lines() {
+        if let Some(p) = line.strip_prefix("worktree ") {
+            all.extend(cur.take());
+            cur = Some(Worktree { path: p.to_string(), branch: String::new() });
+        } else if let (Some(b), Some(w)) = (line.strip_prefix("branch "), cur.as_mut()) {
+            w.branch = b.strip_prefix("refs/heads/").unwrap_or(b).to_string();
+        }
+    }
+    all.extend(cur);
+    all
 }
 
 /// `git worktree remove` (no --force: uncommitted or untracked changes keep it). The branch stays.
 pub fn worktree_remove(path: &Path) -> Result<(), String> {
-    let common = PathBuf::from(git(path, &["rev-parse", "--path-format=absolute", "--git-common-dir"])?);
-    let main = common.parent().ok_or("no main worktree")?;
-    git(main, &["worktree", "remove", path.to_str().ok_or("path is not valid UTF-8")?]).map(|_| ())
+    let main = main_root(path)?;
+    git(&main, &["worktree", "remove", path.to_str().ok_or("path is not valid UTF-8")?]).map(|_| ())
+}
+
+/// Only for cleaning up a worktree this code just created and could not finish.
+fn worktree_remove_force(path: &Path) -> Result<(), String> {
+    let main = main_root(path)?;
+    git(&main, &["worktree", "remove", "--force", path.to_str().ok_or("path is not valid UTF-8")?]).map(|_| ())
 }
 
 #[tauri::command]
-pub async fn terminal_worktree_add(path: String, name: String) -> Result<Worktree, String> {
-    tauri::async_runtime::spawn_blocking(move || worktree_add(Path::new(&path), &name))
+pub async fn terminal_worktree_add(path: String, name: String, mode: Option<WorktreeMode>) -> Result<Worktree, String> {
+    tauri::async_runtime::spawn_blocking(move || worktree_add(Path::new(&path), &name, mode.unwrap_or_default()))
         .await
         .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn terminal_worktree_list(path: String) -> Result<Vec<Worktree>, String> {
+    tauri::async_runtime::spawn_blocking(move || worktree_list(Path::new(&path)))
+        .await
+        .map_err(|e| e.to_string())?
+}
+
+/// A worktree's own teardown (`docker compose down`), run before it is removed: in the
+/// worktree, through the user's login shell, with no environment set and a minute's grace.
+/// The caller decides what a non-zero code means — this only reports it.
+#[tauri::command]
+pub async fn terminal_worktree_teardown(path: String, command: String) -> Result<super::checks::CheckResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        super::checks::run_with(Path::new(&path), &command, std::time::Duration::from_secs(60))
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -238,6 +374,43 @@ fn untracked_added(root: &Path, rel: &str) -> u32 {
     let nl = bytes.iter().filter(|&&b| b == b'\n').count();
     // A last line without a trailing newline still counts.
     (if bytes.last() == Some(&b'\n') || bytes.is_empty() { nl } else { nl + 1 }) as u32
+}
+
+/// Every file this checkout has touched since it parted from `base`: committed,
+/// staged, edited and untracked alike. Two tasks that name the same file here are
+/// heading for a conflict, which is the only use this has.
+///
+/// `base` is the task's own base ref; with none, the branch the main checkout has
+/// out. A merge base, not a plain diff: work that landed on the base afterwards is
+/// not this task's doing.
+pub fn touched(dir: &Path, base: Option<&str>) -> Result<Vec<String>, String> {
+    let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
+    let main = main_root(dir)?;
+    let base = match base {
+        Some(b) => b.to_string(),
+        None => read_branch(&main).ok_or("no base branch")?,
+    };
+    checked_ref(&main, &base)?;
+    let mut out: Vec<String> = Vec::new();
+    // No merge base (unrelated histories, or a base that never met HEAD): the
+    // diff would be the whole tree, which says nothing about a conflict.
+    if let Ok(mb) = git(&root, &["merge-base", "HEAD", &base]) {
+        out.extend(git_out(&root, &["diff", "--name-only", "-z", &mb])?.split('\0').map(str::to_string));
+    }
+    out.extend(
+        git_out(&root, &["ls-files", "--others", "--exclude-standard", "-z"])?.split('\0').map(str::to_string),
+    );
+    out.retain(|p| !p.is_empty());
+    out.sort();
+    out.dedup();
+    Ok(out)
+}
+
+#[tauri::command]
+pub async fn terminal_git_touched(path: String, base: Option<String>) -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || touched(&PathBuf::from(path), base.as_deref()))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 /// Changed files of the repo at `dir`, with per-file line counts.
@@ -646,6 +819,55 @@ mod tests {
         Some(d)
     }
 
+    #[test]
+    fn info_counts_lines_only_when_asked() {
+        let Some(d) = repo("info") else { return };
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("new.txt"), "a\nb\n").unwrap();
+
+        // Branch only: no diff is read, so no counts are offered.
+        let plain = info(&d, false);
+        assert_eq!(plain.branch.as_deref(), Some("main"));
+        assert_eq!((plain.changed, plain.added, plain.deleted), (None, None, None));
+
+        // The same figures the changes panel shows: the untracked file's two
+        // lines count, which a plain `git diff` would miss.
+        let full = info(&d, true);
+        assert_eq!(full.changed, Some(2));
+        assert_eq!(full.added, Some(3));
+        assert_eq!(full.deleted, Some(0));
+    }
+
+    #[test]
+    fn touched_lists_this_branchs_work_and_not_the_bases() {
+        let Some(d) = repo("touched") else { return };
+        // A task branch: one committed file, one edited, one untracked.
+        git_in(&d, &["checkout", "-q", "-b", "task"]);
+        fs::write(d.join("done.txt"), "a\n").unwrap();
+        git_in(&d, &["add", "done.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "done"]);
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("fresh.txt"), "x\n").unwrap();
+
+        let files = touched(&d, Some("main")).unwrap();
+        assert_eq!(files, ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // Work that landed on the base afterwards is not this task's: a merge
+        // base, not a diff against the base's tip.
+        git_in(&d, &["add", "-A"]);
+        git_in(&d, &["commit", "-q", "-m", "wip"]);
+        git_in(&d, &["checkout", "-q", "main"]);
+        fs::write(d.join("theirs.txt"), "b\n").unwrap();
+        git_in(&d, &["add", "theirs.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "theirs"]);
+        git_in(&d, &["checkout", "-q", "task"]);
+        assert_eq!(touched(&d, Some("main")).unwrap(), ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // A ref that does not resolve is refused, not guessed at.
+        assert!(touched(&d, Some("--upload-pack=sh")).is_err());
+        assert!(touched(&d, Some("nope")).is_err());
+    }
+
     fn git_in(dir: &Path, args: &[&str]) {
         let ok = std::process::Command::new("git")
             .arg("-C").arg(dir)
@@ -838,12 +1060,19 @@ mod tests {
         };
         run(&["init", "-q", "-b", "main"]);
         run(&["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "init"]);
-        let wt = worktree_add(&repo.join("."), "Fix login").unwrap();
+        let wt = worktree_add(&repo.join("."), "Fix login", WorktreeMode::default()).unwrap();
         assert_eq!(wt.branch, "fix-login");
         let p = PathBuf::from(&wt.path);
         assert!(p.ends_with("app.worktrees/fix-login") && p.is_dir(), "{}", wt.path);
         assert_eq!(read_branch(&p).as_deref(), Some("fix-login"));
-        assert!(worktree_add(&repo, "fix login").unwrap_err().contains("fix-login"), "same branch twice fails");
+        assert!(
+            worktree_add(&repo, "fix login", WorktreeMode::default()).unwrap_err().contains("fix-login"),
+            "same branch twice fails"
+        );
+        // A task started from inside the worktree lands beside the repo, not under it.
+        let nested = worktree_add(&p, "Second task", WorktreeMode::default()).unwrap();
+        assert!(PathBuf::from(&nested.path).ends_with("app.worktrees/second-task"), "{}", nested.path);
+        worktree_remove(Path::new(&nested.path)).unwrap();
         // Untracked work blocks removal; a clean worktree goes.
         fs::write(p.join("wip.txt"), "x").unwrap();
         assert!(worktree_remove(&p).is_err());
@@ -851,5 +1080,56 @@ mod tests {
         worktree_remove(&p).unwrap();
         assert!(!p.exists());
         let _ = fs::remove_dir_all(repo.parent().unwrap());
+    }
+
+    #[test]
+    fn worktree_modes_and_the_refs_they_accept() {
+        let repo = tmp("wtmodes").join("app");
+        fs::create_dir_all(&repo).unwrap();
+        let run = |args: &[&str]| {
+            let ok = std::process::Command::new("git").arg("-C").arg(&repo).args(args).output().unwrap().status.success();
+            assert!(ok, "git {args:?}");
+        };
+        run(&["init", "-q", "-b", "main"]);
+        run(&["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "init"]);
+        run(&["branch", "release"]);
+
+        // A new branch off a base that is not HEAD.
+        let from_base = worktree_add(&repo, "Hotfix", WorktreeMode::NewBranch { base: Some("release".into()) }).unwrap();
+        assert_eq!(from_base.branch, "hotfix");
+        assert_eq!(git(Path::new(&from_base.path), &["rev-parse", "--abbrev-ref", "HEAD"]).unwrap(), "hotfix");
+
+        // An existing branch, and git's own refusal to check it out twice.
+        let existing = worktree_add(&repo, "Release work", WorktreeMode::Existing { branch: "release".into() }).unwrap();
+        assert_eq!(existing.branch, "release");
+        let twice = worktree_add(&repo, "Release again", WorktreeMode::Existing { branch: "release".into() });
+        assert!(twice.as_ref().unwrap_err().contains("release"), "{twice:?}");
+
+        for bad in ["-rf", "--force", "no-such-branch", "", "main; rm -rf /", "main^{tree}"] {
+            let m = WorktreeMode::Existing { branch: bad.into() };
+            assert!(worktree_add(&repo, "bad", m).is_err(), "{bad} refused");
+            let m = WorktreeMode::NewBranch { base: Some(bad.into()) };
+            assert!(worktree_add(&repo, "bad", m).is_err(), "{bad} refused as a base");
+        }
+
+        let list = worktree_list(&repo).unwrap();
+        assert_eq!(list[0].branch, "main", "main checkout first");
+        let branches: Vec<&str> = list.iter().map(|w| w.branch.as_str()).collect();
+        assert!(branches.contains(&"hotfix") && branches.contains(&"release"), "{branches:?}");
+        let _ = fs::remove_dir_all(repo.parent().unwrap());
+    }
+
+    #[test]
+    fn worktree_list_reads_detached_and_bare_records() {
+        let out = "worktree /r/app\nHEAD abc\nbranch refs/heads/main\n\nworktree /r/app.worktrees/t\nHEAD def\ndetached\n\nworktree /r/bare\nbare\n";
+        assert_eq!(
+            parse_worktrees(out),
+            vec![
+                Worktree { path: "/r/app".into(), branch: "main".into() },
+                Worktree { path: "/r/app.worktrees/t".into(), branch: String::new() },
+                Worktree { path: "/r/bare".into(), branch: String::new() },
+            ]
+        );
+        assert!(parse_worktrees("").is_empty());
     }
 }

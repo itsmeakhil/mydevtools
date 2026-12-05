@@ -6,16 +6,17 @@ import { IconLock, IconLockOpen, IconStack2 } from '@tabler/icons-react'
 import { useMasterKeyStore } from '@/store/master-key-store'
 import { useActiveWorkspace } from '@/store/workspace-store'
 import { isDesktop } from '@/lib/desktop/is-desktop'
-import { cn } from '@/lib/utils'
 
 /**
  * 28px Liquid Glass status bar under the content pane: vault lock state,
- * active workspace, app version. Display-only — locking/unlocking stays in the
- * tools and the master-password gate.
+ * active workspace, app version. The lock state is the one control here: while
+ * the vault is locked it opens the master-password gate, which is otherwise
+ * reachable only from inside a tool that needs it. Unlocked, it is text.
  */
 export function StatusBar() {
   const t = useTranslations('Shell')
   const unlocked = useMasterKeyStore((s) => s.isUnlocked)
+  const openVaultGate = useMasterKeyStore((s) => s.openVaultGate)
   const workspace = useActiveWorkspace()
   const [version, setVersion] = useState('')
 
@@ -34,14 +35,22 @@ export function StatusBar() {
       aria-label={t('status')}
       className="liquid chrome mt-3 hidden h-7 shrink-0 items-center gap-4 rounded-full px-3.5 text-xs font-medium text-muted-foreground md:flex"
     >
-      <span className="flex items-center gap-1.5">
-        <Lock
-          className={cn('h-3.5 w-3.5', unlocked ? 'text-success' : 'text-muted-foreground')}
-          stroke={1.8}
-          aria-hidden
-        />
-        {unlocked ? t('vaultUnlocked') : t('vaultLocked')}
-      </span>
+      {unlocked ? (
+        <span className="flex items-center gap-1.5">
+          <Lock className="h-3.5 w-3.5 text-success" stroke={1.8} aria-hidden />
+          {t('vaultUnlocked')}
+        </span>
+      ) : (
+        <button
+          type="button"
+          onClick={openVaultGate}
+          title={t('unlockVault')}
+          className="flex items-center gap-1.5 rounded-full transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        >
+          <Lock className="h-3.5 w-3.5" stroke={1.8} aria-hidden />
+          {t('vaultLocked')}
+        </button>
+      )}
       {workspace?.name ? (
         <span className="flex min-w-0 items-center gap-1.5">
           <IconStack2 className="h-3.5 w-3.5 shrink-0" stroke={1.8} aria-hidden />

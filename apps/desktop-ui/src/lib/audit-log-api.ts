@@ -1,4 +1,5 @@
 import { getAllToolsMetadata } from '@/lib/tools-registry'
+import { listActivity, type AgentActivity } from '@/lib/agent-tools/activity'
 
 export type AuditChange = { field: string; before: unknown; after: unknown }
 export type AuditDevice = { browser: string; os: string; device_type: string }
@@ -116,9 +117,47 @@ function toEvent(u: Usage): AuditEvent {
   }
 }
 
+/** Module of the second source: what a workspace's agents asked the app to do. */
+export const AGENT_MODULE = 'Agents'
+
 /** Top-level tool groups — used to populate the activity module filter. */
 export function auditModules(): string[] {
-  return Array.from(new Set(getAllToolsMetadata().map((t) => t.category.split(' > ')[0])))
+  return [
+    ...new Set(getAllToolsMetadata().map((t) => t.category.split(' > ')[0])),
+    AGENT_MODULE,
+  ]
+}
+
+/**
+ * Agent tool calls as activity events. A second source beside the synthesized
+ * tool launches: real rows from the local log, which only the desktop app has.
+ */
+async function agentEvents(): Promise<AuditEvent[]> {
+  let rows: AgentActivity[]
+  try {
+    rows = await listActivity({ limit: 500 })
+  } catch {
+    return []
+  }
+  return rows.map((r) => ({
+    id: r.id ?? `agent-${r.ts}-${r.tool}`,
+    uid: null,
+    action: `agent.${r.tool}`,
+    module: AGENT_MODULE,
+    entity_type: 'agent_tool',
+    entity_id: r.tool,
+    method: 'POST',
+    path: `/api/v1/agent-activity/${r.tool}`,
+    status: r.outcome === 'ok' ? 200 : r.outcome === 'refused' ? 403 : 500,
+    outcome: r.outcome === 'ok' ? 'success' : 'failure',
+    changes: null,
+    summary: [r.agent, r.tool, r.target, r.summary].filter(Boolean).join(' · '),
+    ip: null,
+    ua_raw: null,
+    device: null,
+    latency_ms: r.ms ?? 0,
+    ts: r.ts ?? 0,
+  }))
 }
 
 /**
@@ -129,9 +168,7 @@ export function auditModules(): string[] {
 export async function fetchAuditLog(query: AuditQuery = {}): Promise<AuditListResponse> {
   const { skip = 0, limit = 50, module, outcome, from, to, search } = query
 
-  let events = readUsage()
-    .map(toEvent)
-    .sort((a, b) => b.ts - a.ts)
+  let events = [...readUsage().map(toEvent), ...(await agentEvents())].sort((a, b) => b.ts - a.ts)
 
   if (module) events = events.filter((e) => e.module === module)
   if (outcome) events = events.filter((e) => e.outcome === outcome)

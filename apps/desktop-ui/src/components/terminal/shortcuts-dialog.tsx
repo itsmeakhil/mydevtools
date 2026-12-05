@@ -17,6 +17,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     ["⌘1 – ⌘9", t("scGoToTab")],
     ["⌘J", t("nextWaitingHint")],
     ["⌘⇧G", t("changesPanel")],
+    ["⌘⇧P", t("promptTitle")],
     ["⌘F", t("find")],
     ["⌘K", t("clear")],
     ["⌘↑  ⌘↓", t("scPromptJump")],

@@ -16,7 +16,7 @@
 # Notarization uses a stored keychain profile so no password is needed inline.
 # Create it once:
 #   xcrun notarytool store-credentials "mydevtools-notary" \
-#       --apple-id "you@email.com" --team-id "STTF2NVQK8" --password "app-specific-pw"
+#       --apple-id "you@email.com" --team-id "<YOUR_TEAM_ID>" --password "app-specific-pw"
 #
 # Env:
 #   APPLE_SIGNING_IDENTITY  (optional) override; defaults to the value below
@@ -32,7 +32,9 @@ BUNDLE="$ROOT/src-tauri/target/universal-apple-darwin/release/bundle"
 APP="$BUNDLE/macos/MyDevTools.app"
 DMG="$BUNDLE/dmg/MyDevTools_${VERSION}_universal.dmg"
 
-: "${APPLE_SIGNING_IDENTITY:=Developer ID Application: Nishanth P V (STTF2NVQK8)}"
+# Default: the first Developer ID Application cert in your keychain.
+: "${APPLE_SIGNING_IDENTITY:=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)}"
+[ -n "$APPLE_SIGNING_IDENTITY" ] || { echo "release-dmg: no Developer ID Application cert in keychain" >&2; exit 1; }
 : "${NOTARY_PROFILE:=mydevtools-notary}"
 export APPLE_SIGNING_IDENTITY
 

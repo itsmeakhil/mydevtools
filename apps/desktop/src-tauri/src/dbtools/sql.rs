@@ -224,12 +224,16 @@ async fn pg_statement(
     stmt: &str,
     row_limit: usize,
 ) -> Result<StmtResult, String> {
+    use futures_util::TryStreamExt;
     use tokio_postgres::SimpleQueryMessage;
-    let messages = client.simple_query(stmt).await.map_err(pg_err)?;
+    // Streamed, not collected: past `row_limit` the rows are counted and
+    // dropped, so a `SELECT *` on a huge table cannot exhaust memory.
+    let stream = client.simple_query_raw(stmt).await.map_err(pg_err)?;
+    let mut stream = std::pin::pin!(stream);
     let mut rows: Vec<Value> = Vec::new();
     let mut columns: Vec<String> = Vec::new();
     let mut row_count: u64 = 0;
-    for msg in messages {
+    while let Some(msg) = stream.try_next().await.map_err(pg_err)? {
         match msg {
             SimpleQueryMessage::Row(row) => {
                 if columns.is_empty() {
@@ -347,25 +351,24 @@ async fn mysql_statement(
             .map(|c| c.name_str().to_string())
             .collect();
 
-        // ponytail: buffers the whole set before capping. Memory is bounded by
-        // the server's own result size, not by `row_limit` — streaming with
-        // `next()` is the upgrade path if `SELECT *` on a huge table bites.
-        let fetched: Vec<mysql_async::Row> =
-            query_result.collect().await.map_err(|e| e.to_string())?;
-        let affected = query_result.affected_rows();
-
-        let row_count = if fetched.is_empty() { affected } else { fetched.len() as u64 };
-        let rows: Vec<Value> = fetched
-            .iter()
-            .take(row_limit)
-            .map(|row| {
+        // Streamed, not collected: past `row_limit` the rows are counted and
+        // dropped, so a `SELECT *` on a huge table cannot exhaust memory.
+        // `next()` stops at the set boundary, exactly as `collect` did.
+        let mut rows: Vec<Value> = Vec::new();
+        let mut fetched: u64 = 0;
+        while let Some(row) = query_result.next().await.map_err(|e| e.to_string())? {
+            fetched += 1;
+            if rows.len() < row_limit {
                 let cells: Vec<Value> = (0..columns.len())
                     .map(|i| row.as_ref(i).map(mysql_value_to_json).unwrap_or(Value::Null))
                     .collect();
-                Value::Array(cells)
-            })
-            .collect();
-        let truncated = fetched.len() > rows.len();
+                rows.push(Value::Array(cells));
+            }
+        }
+        let affected = query_result.affected_rows();
+
+        let row_count = if fetched == 0 { affected } else { fetched };
+        let truncated = fetched as usize > rows.len();
         sets.push(StmtResult { rows, columns, row_count, truncated });
 
         if query_result.is_empty() {
