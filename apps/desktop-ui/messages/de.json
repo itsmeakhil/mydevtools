@@ -3337,6 +3337,7 @@
     "promptChanged": "Die Anfrage hat sich geändert. Öffne das Panel und antworte dort.",
     "undoTurn": "Letzten Durchlauf zurücknehmen",
     "noCheckpoint": "Noch kein Snapshot zum Zurücknehmen.",
+    "checkpointTooBig": "Dieser Ordner ist zu groß für eine Momentaufnahme in der Zeit, deshalb gibt es hier kein Zurück.",
     "undoTurnBody": "Setzt die Dateien auf den Stand beim Start des letzten Agenten-Durchlaufs zurück: {changed} wiederhergestellt, {deleted} gelöscht. Nicht abgedeckt: ignorierte Dateien, alles außerhalb des Repos und was der Durchlauf anderswo getan hat (Commits, Pushes, Datenbanken).",
     "taskTitle": "Neue Aufgabe",
     "taskBody": "Eine Aufgabe ist ein eigener Tab: wo sie läuft, welcher Agent darin startet und was zuerst gefragt wird.",

@@ -3337,6 +3337,7 @@
     "promptChanged": "Soalan telah berubah. Buka panel dan jawab di sana.",
     "undoTurn": "Buat asal pusingan terakhir",
     "noCheckpoint": "Belum ada syot untuk dibuat asal.",
+    "checkpointTooBig": "Folder ini terlalu besar untuk dipetik dalam masa yang ada, jadi tiada undo untuknya.",
     "undoTurnBody": "Pulihkan fail seperti ketika pusingan terakhir agen bermula: {changed} dipulihkan, {deleted} dihapus. Tidak termasuk: fail yang diabaikan, apa-apa di luar repo, dan apa yang pusingan itu lakukan di tempat lain (commit, push, pangkalan data).",
     "taskTitle": "Tugas baharu",
     "taskBody": "Tugas ialah tabnya sendiri: tempat ia berjalan, ejen yang bermula di dalamnya, dan apa yang diminta dahulu.",

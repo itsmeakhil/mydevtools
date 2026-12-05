@@ -3337,6 +3337,7 @@
     "promptChanged": "De vraag is veranderd. Open het paneel en antwoord daar.",
     "undoTurn": "Laatste ronde ongedaan maken",
     "noCheckpoint": "Nog geen momentopname om ongedaan te maken.",
+    "checkpointTooBig": "Deze map is te groot om op tijd vast te leggen, dus er is geen ongedaan maken.",
     "undoTurnBody": "Zet de bestanden terug zoals ze waren toen de laatste ronde van de agent begon: {changed} teruggezet, {deleted} verwijderd. Niet gedekt: genegeerde bestanden, alles buiten de repo en wat de ronde elders deed (commits, pushes, databases).",
     "taskTitle": "Nieuwe taak",
     "taskBody": "Een taak is een eigen tabblad: waar die loopt, welke agent erin start en wat je als eerste vraagt.",

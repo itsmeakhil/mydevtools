@@ -3337,6 +3337,7 @@
     "promptChanged": "Dotaz se změnil. Otevřete panel a odpovězte tam.",
     "undoTurn": "Vrátit poslední kolo",
     "noCheckpoint": "Zatím není žádný snímek k vrácení.",
+    "checkpointTooBig": "Tahle složka je příliš velká, aby se stihl snímek, takže pro ni není krok zpět.",
     "undoTurnBody": "Vrátí soubory do stavu na začátku posledního kola agenta: {changed} obnoveno, {deleted} smazáno. Nezahrnuje: ignorované soubory, cokoli mimo repozitář a co kolo udělalo jinde (commity, pushe, databáze).",
     "taskTitle": "Nový úkol",
     "taskBody": "Úkol je vlastní karta: kde běží, který agent se v něm spustí a na co se zeptá první.",

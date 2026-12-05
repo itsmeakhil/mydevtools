@@ -3337,6 +3337,7 @@
     "promptChanged": "Die versoek het verander. Maak die paneel oop en antwoord daar.",
     "undoTurn": "Herstel laaste beurt",
     "noCheckpoint": "Nog geen kiekie om te herstel nie.",
+    "checkpointTooBig": "Hierdie vouer is te groot om betyds te kieks, so daar is geen ontdoen nie.",
     "undoTurnBody": "Sit lêers terug soos hulle was toe die agent se laaste beurt begin het: {changed} herstel, {deleted} verwyder. Nie gedek nie: geïgnoreerde lêers, enigiets buite die repo, en wat die beurt elders gedoen het (commits, pushes, databasisse).",
     "taskTitle": "Nuwe taak",
     "taskBody": "’n Taak is sy eie oortjie: waar dit loop, watter agent daarin begin, en wat eerste gevra word.",

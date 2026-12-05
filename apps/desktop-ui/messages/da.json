@@ -3337,6 +3337,7 @@
     "promptChanged": "Forespørgslen er ændret. Åbn panelet og svar der.",
     "undoTurn": "Fortryd sidste tur",
     "noCheckpoint": "Intet snapshot at fortryde endnu.",
+    "checkpointTooBig": "Denne mappe er for stor til at tage et snapshot af i tide, så den har ingen fortryd.",
     "undoTurnBody": "Sætter filerne tilbage, som de var, da agentens sidste tur begyndte: {changed} gendannet, {deleted} slettet. Ikke dækket: ignorerede filer, alt uden for repoet og hvad turen gjorde andre steder (commits, pushes, databaser).",
     "taskTitle": "Ny opgave",
     "taskBody": "En opgave er sit eget faneblad: hvor den kører, hvilken agent der starter i den, og hvad der spørges om først.",

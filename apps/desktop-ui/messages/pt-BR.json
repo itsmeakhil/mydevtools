@@ -3337,6 +3337,7 @@
     "promptChanged": "A pergunta mudou. Abra o painel e responda lá.",
     "undoTurn": "Desfazer o último turno",
     "noCheckpoint": "Ainda não há instantâneo para desfazer.",
+    "checkpointTooBig": "Esta pasta é grande demais para capturar em tempo, então não tem desfazer.",
     "undoTurnBody": "Devolve os arquivos ao estado do início do último turno do agente: {changed} restaurados, {deleted} excluídos. Não cobre: arquivos ignorados, nada fora do repositório e o que o turno fez em outro lugar (commits, pushes, bancos de dados).",
     "taskTitle": "Nova tarefa",
     "taskBody": "Uma tarefa é uma aba própria: onde roda, qual agente começa nela e o que é pedido primeiro.",

@@ -301,6 +301,7 @@ pub fn run() {
             terminal::checkpoint::terminal_checkpoint_preview,
             terminal::checkpoint::terminal_checkpoint_restore,
             terminal::checkpoint::terminal_checkpoints_clear,
+            terminal::checkpoint::terminal_checkpoint_too_big,
             terminal::git::terminal_git_info,
             terminal::git::terminal_git_changes,
             terminal::git::terminal_git_touched,

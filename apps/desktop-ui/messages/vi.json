@@ -3337,6 +3337,7 @@
     "promptChanged": "Câu hỏi đã thay đổi. Mở khung và trả lời ở đó.",
     "undoTurn": "Hoàn tác lượt cuối",
     "noCheckpoint": "Chưa có bản chụp nào để hoàn tác.",
+    "checkpointTooBig": "Thư mục này quá lớn để chụp lại kịp, nên không có hoàn tác cho nó.",
     "undoTurnBody": "Đưa các tệp về như lúc lượt cuối của agent bắt đầu: {changed} được phục hồi, {deleted} bị xoá. Không bao gồm: tệp bị bỏ qua, mọi thứ ngoài repo, và những gì lượt đó đã làm ở nơi khác (commit, push, cơ sở dữ liệu).",
     "taskTitle": "Tác vụ mới",
     "taskBody": "Mỗi tác vụ là một thẻ riêng: chạy ở đâu, agent nào khởi động trong đó, và yêu cầu gì trước tiên.",

@@ -3337,6 +3337,7 @@
     "promptChanged": "Pertanyaannya berubah. Buka panel dan jawab di sana.",
     "undoTurn": "Batalkan putaran terakhir",
     "noCheckpoint": "Belum ada snapshot untuk dibatalkan.",
+    "checkpointTooBig": "Folder ini terlalu besar untuk dipotret tepat waktu, jadi tidak ada undo untuknya.",
     "undoTurnBody": "Mengembalikan berkas seperti saat putaran terakhir agen dimulai: {changed} dipulihkan, {deleted} dihapus. Tidak tercakup: berkas yang diabaikan, apa pun di luar repo, dan apa yang dilakukan putaran itu di tempat lain (commit, push, basis data).",
     "taskTitle": "Tugas baru",
     "taskBody": "Tugas adalah tabnya sendiri: tempat ia berjalan, agen yang memulainya, dan apa yang diminta lebih dulu.",

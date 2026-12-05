@@ -238,6 +238,8 @@ export interface CheckpointPreview { changed: string[]; deleted: string[] }
 /** A pane's checkpoints, newest first. */
 export const terminalCheckpoints = (path: string, pane: string) =>
   invoke<Checkpoint[]>("terminal_checkpoints", { path, pane })
+/** True when this pane has no checkpoints because its worktree is too big to index in time. */
+export const terminalCheckpointTooBig = (pane: string) => invoke<boolean>("terminal_checkpoint_too_big", { pane })
 export const terminalCheckpointPreview = (path: string, pane: string, name: string) =>
   invoke<CheckpointPreview>("terminal_checkpoint_preview", { path, pane, name })
 /** Put the worktree back to `name`; a checkpoint of the current state is taken first. */

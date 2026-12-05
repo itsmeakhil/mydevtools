@@ -3337,6 +3337,7 @@
     "promptChanged": "Forespørselen er endret. Åpne panelet og svar der.",
     "undoTurn": "Angre siste runde",
     "noCheckpoint": "Ingen snapshot å angre ennå.",
+    "checkpointTooBig": "Denne mappa er for stor til å ta et øyeblikksbilde av i tid, så den har ingen angre.",
     "undoTurnBody": "Setter filene tilbake slik de var da agentens siste runde startet: {changed} gjenopprettet, {deleted} slettet. Dekker ikke: ignorerte filer, alt utenfor repoet og det runden gjorde andre steder (commits, pusher, databaser).",
     "taskTitle": "Ny oppgave",
     "taskBody": "En oppgave er sin egen fane: hvor den kjører, hvilken agent som starter i den, og hva som spørres om først.",

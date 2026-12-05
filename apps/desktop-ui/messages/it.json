@@ -3337,6 +3337,7 @@
     "promptChanged": "La richiesta è cambiata. Apri il pannello e rispondi lì.",
     "undoTurn": "Annulla l'ultimo turno",
     "noCheckpoint": "Nessuno snapshot da annullare per ora.",
+    "checkpointTooBig": "Questa cartella è troppo grande per essere copiata in tempo, quindi non ha un annulla.",
     "undoTurnBody": "Riporta i file come erano all'inizio dell'ultimo turno dell'agente: {changed} ripristinati, {deleted} eliminati. Non copre: file ignorati, tutto ciò che è fuori dal repo e quanto il turno ha fatto altrove (commit, push, database).",
     "taskTitle": "Nuova attività",
     "taskBody": "Un'attività è una scheda a sé: dove gira, quale agente ci parte e cosa gli si chiede per primo.",

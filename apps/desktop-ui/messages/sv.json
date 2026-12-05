@@ -3337,6 +3337,7 @@
     "promptChanged": "Frågan har ändrats. Öppna panelen och svara där.",
     "undoTurn": "Ångra senaste omgången",
     "noCheckpoint": "Ingen snapshot att ångra än.",
+    "checkpointTooBig": "Den här mappen är för stor för att hinna ögonblicksbilda, så den har ingen ångra.",
     "undoTurnBody": "Sätter tillbaka filerna som de var när agentens senaste omgång började: {changed} återställda, {deleted} borttagna. Täcker inte: ignorerade filer, allt utanför repot och vad omgången gjorde på andra håll (commits, pushar, databaser).",
     "taskTitle": "Ny uppgift",
     "taskBody": "En uppgift är en egen flik: var den körs, vilken agent som startar i den och vad du frågar först.",

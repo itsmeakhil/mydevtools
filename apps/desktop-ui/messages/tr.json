@@ -3337,6 +3337,7 @@
     "promptChanged": "İstem değişti. Bölmeyi açın ve orada yanıtlayın.",
     "undoTurn": "Son turu geri al",
     "noCheckpoint": "Geri alınacak anlık görüntü yok.",
+    "checkpointTooBig": "Bu klasör zamanında anlık görüntü alınamayacak kadar büyük, bu yüzden geri alma yok.",
     "undoTurnBody": "Dosyaları aracının son turu başladığındaki hâline döndürür: {changed} geri yüklendi, {deleted} silindi. Kapsam dışı: yoksayılan dosyalar, depo dışındaki her şey ve turun başka yerde yaptıkları (commit, push, veritabanları).",
     "taskTitle": "Yeni görev",
     "taskBody": "Görev kendi sekmesidir: nerede çalışacağı, içinde hangi aracının başlayacağı ve ilk ne isteneceği.",

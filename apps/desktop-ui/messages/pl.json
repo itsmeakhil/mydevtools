@@ -3337,6 +3337,7 @@
     "promptChanged": "Pytanie się zmieniło. Otwórz panel i odpowiedz tam.",
     "undoTurn": "Cofnij ostatnią turę",
     "noCheckpoint": "Brak jeszcze migawki do cofnięcia.",
+    "checkpointTooBig": "Ten folder jest za duży, by zrobić migawkę na czas, więc nie ma dla niego cofnięcia.",
     "undoTurnBody": "Przywraca pliki do stanu z początku ostatniej tury agenta: {changed} przywrócone, {deleted} usunięte. Nie obejmuje: plików ignorowanych, niczego poza repozytorium oraz tego, co tura zrobiła gdzie indziej (commity, pushe, bazy danych).",
     "taskTitle": "Nowe zadanie",
     "taskBody": "Zadanie to osobna karta: gdzie działa, który agent w nim startuje i o co pytasz najpierw.",

@@ -23,7 +23,7 @@ import { askAboutDiff } from "@/lib/terminal/ask-agent"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { openExternal } from "@/lib/desktop/external-links"
 import {
-  terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints,
+  terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints, terminalCheckpointTooBig,
   terminalGitBranches, terminalGitChanges, terminalGitCommit, terminalGitCommits, terminalGitDiscard,
   terminalGitStage, terminalGitUnstage, terminalOpenPath,
   type GitChanges, type GitCommit, type GitFile, type PullRequest,
@@ -432,7 +432,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
     try {
       const [last] = await terminalCheckpoints(project.path, paneId)
       if (!last) {
-        toast.error(t("noCheckpoint"))
+        // No undo for two very different reasons; saying which is the difference
+        // between "nothing happened yet" and "this folder never gets one".
+        toast.error((await terminalCheckpointTooBig(paneId).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
         return
       }
       const p = await terminalCheckpointPreview(project.path, paneId, last.name)
