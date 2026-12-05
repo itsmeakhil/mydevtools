@@ -17,7 +17,9 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
 jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 
 import { toast } from "sonner"
-import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, withHelpers, setTerminalSay } from "../terminal-store"
+import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, watchSchedulePane, withHelpers, setTerminalSay } from "../terminal-store"
+import { runDueSchedules } from "@/lib/terminal/schedule-run"
+import { LOG_KEEP } from "@/lib/terminal/schedules"
 import { serializeProjectConfig } from "@/lib/terminal/project-config"
 import { DEFAULT_PREFS } from "@/lib/terminal/util"
 import { leafIds, tabLeafIds, LAYOUT_PRESETS } from "@/lib/terminal/layout"
@@ -913,7 +915,7 @@ describe("terminal store", () => {
       S().addSchedule({ projectId: pid, name: "Morning", command: "claude", at: "09:00" })
       S().addSchedule({ projectId: pid, name: "Evening", command: "npm test", at: "18:00" })
 
-      S().runDueSchedules()
+      await runDueSchedules(null, () => {})
       const tabs = S().projects[0].tabs
       expect(tabs.map((t) => t.name)).toEqual(["Terminal 1", "Morning"])
       expect(S().runOnStart[tabLeafIds(tabs[1])[0]]).toBe("claude")
@@ -921,7 +923,7 @@ describe("terminal store", () => {
 
       // A tick a minute later must not open it again.
       jest.setSystemTime(new Date(2026, 11, 1, 9, 1, 0))
-      S().runDueSchedules()
+      await runDueSchedules(null, () => {})
       expect(S().projects[0].tabs).toHaveLength(2)
 
       // Saved with the layout and restored on load.
@@ -937,11 +939,53 @@ describe("terminal store", () => {
       expect(S().schedules.map((s) => s.command)).toEqual(["claude"])
     })
 
-    it("a schedule whose project was removed is marked run, not thrown on", () => {
+    it("a schedule whose project was removed is marked run, not thrown on", async () => {
       jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
       S().addSchedule({ projectId: "gone", name: "x", command: "claude", at: "09:00" })
-      expect(() => S().runDueSchedules()).not.toThrow()
+      await expect(runDueSchedules(null, () => {})).resolves.toBeUndefined()
       expect(S().schedules[0].lastRun).toBe(Date.now())
+    })
+
+    it("an interval schedule fires once per interval, however long the app was away", async () => {
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Poll", command: "git fetch", at: "", every: 30 })
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(2) // the project's own tab, then this one
+
+      jest.setSystemTime(new Date(2026, 11, 1, 9, 10, 0))
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(2) // not due yet
+
+      // Asleep for three hours: one run is owed, not six.
+      jest.setSystemTime(new Date(2026, 11, 1, 12, 0, 0))
+      await runDueSchedules(null, () => {})
+      expect(S().projects[0].tabs).toHaveLength(3)
+    })
+
+    it("keeps the last runs of a schedule, newest last", () => {
+      S().addSchedule({ projectId: "p", name: "x", command: "npm test", at: "09:00" })
+      const id = S().schedules[0].id
+      for (let i = 0; i < LOG_KEEP + 5; i++) S().appendScheduleRun(id, { at: i, code: i })
+      const log = S().schedules[0].log!
+      expect(log).toHaveLength(LOG_KEEP)
+      expect(log[0].at).toBe(5)
+      expect(log[log.length - 1].at).toBe(LOG_KEEP + 4)
+    })
+
+    it("a scheduled pane's first finished command becomes that run's result", () => {
+      S().addProject("/x/app")
+      const pid = S().projects[0].id
+      S().addSchedule({ projectId: pid, name: "Tests", command: "npm test", at: "09:00" })
+      const id = S().schedules[0].id
+      const pane = S().newTab(pid, "Tests", { run: "npm test" })!
+      watchSchedulePane(pane, id)
+      S().setStatus(pane, "idle", undefined, { code: 2, ms: 1234 })
+      expect(S().schedules[0].log).toEqual([{ at: Date.now(), code: 2, ms: 1234 }])
+      // Only the first: the user's own commands in that tab are not the schedule's result.
+      S().setStatus(pane, "idle", undefined, { code: 0, ms: 5 })
+      expect(S().schedules[0].log).toHaveLength(1)
     })
 
     it("load pushes every project's preference to Rust", async () => {

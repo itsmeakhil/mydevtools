@@ -9,7 +9,7 @@ import {
 } from "@/lib/desktop/terminal-bridge"
 import { promptTitle } from "@/lib/terminal/agent-facts"
 import { resumeCommand } from "@/lib/terminal/agents"
-import { isDue, type Schedule } from "@/lib/terminal/schedules"
+import { isDue, LOG_KEEP, type Schedule, type ScheduleRun } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
@@ -252,7 +252,8 @@ interface TerminalState extends TerminalPersisted {
       panes?: { run?: string; env?: Record<string, string>; mask?: Record<string, string> }[]
       task?: TabTask
     },
-  ) => void
+    /** The id of the tab's first pane, so a caller can follow what it does. */
+  ) => string | undefined
   /** Mark a task tab reviewed, or clear the mark; `undefined` drops `review` entirely. */
   setTaskReview: (projectId: string, tabId: string, review?: TabTask["review"]) => void
   /** Pin a task tab, so it sorts first inside its project wherever its tabs are listed. */
@@ -283,10 +284,13 @@ interface TerminalState extends TerminalPersisted {
   updateSchedule: (id: string, patch: Partial<Omit<Schedule, "id">>) => void
   removeSchedule: (id: string) => void
   /**
-   * Open a tab for every schedule that is due now, and mark them run. Called on a timer by the
-   * Workspaces tool — there is no daemon, so a schedule fires only while that tool is open.
+   * The schedules owed a run right now, marked as run before they are returned: a schedule
+   * whose tab fails to open has still had its turn, and the next tick must not fire it again.
+   * Opening the tabs is `runDueSchedules` (lib/terminal/schedule-run.ts), which can decrypt.
    */
-  runDueSchedules: () => void
+  takeDueSchedules: (now?: number) => Schedule[]
+  /** Record how one run of a schedule ended; keeps the last [`LOG_KEEP`]. */
+  appendScheduleRun: (id: string, run: ScheduleRun) => void
   /** Unsaved edits in a file tab, so the tab strip can mark it and closing can warn. */
   setTabDirty: (tabId: string, dirty: boolean) => void
   renameTab: (projectId: string, tabId: string, name: string) => void
@@ -325,6 +329,16 @@ export const withHelpers = (ids: string[]) => {
   const { children } = useTerminalStore.getState()
   return ids.flatMap((id) => [id, ...(children[id] ?? []).filter((c) => !ids.includes(c))])
 }
+
+/**
+ * Panes a schedule opened, by pane id, until their command ends. Not saved: a run
+ * whose result the app never saw (it was quit) has no result, and inventing one later
+ * would be worse than the gap.
+ */
+const scheduleWatch = new Map<string, string>()
+
+/** Follow this pane's first finished command as the result of schedule `scheduleId`. */
+export const watchSchedulePane = (paneId: string, scheduleId: string) => scheduleWatch.set(paneId, scheduleId)
 
 /** Whether any project's layout still holds this terminal (false once its pane was closed). */
 export const terminalExists = (terminalId: string) => find(useTerminalStore.getState().projects, terminalId) !== null
@@ -564,7 +578,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     // Opens where the focused pane is, when that pane belongs to this project.
     newTab: (projectId, name, { run, env, mask, worktree, layout, panes, task } = {}) => {
       const p = get().projects.find((x) => x.id === projectId)
-      if (!p) return
+      if (!p) return undefined
       const n = nextTabNumber(p)
       const tab: TerminalTab = {
         ...makeTab(n, name),
@@ -586,6 +600,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         if (p?.mask && Object.keys(p.mask).length) set((s) => ({ maskOnStart: { ...s.maskOnStart, [id]: p.mask! } }))
       })
       mutate(mapProject(projectId, (x) => ({ ...x, tabs: [...x.tabs, tab], activeTabId: tab.id, tabSeq: n })))
+      return ids[0]
     },
 
     takeRunOnStart: (terminalId) => {
@@ -751,19 +766,19 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       mutate((st) => ({ schedules: st.schedules.map((s) => (s.id === id ? { ...s, ...patch } : s)) })),
     removeSchedule: (id) => mutate((st) => ({ schedules: st.schedules.filter((s) => s.id !== id) })),
 
-    runDueSchedules: () => {
-      const now = Date.now()
+    takeDueSchedules: (now = Date.now()) => {
       const due = get().schedules.filter((s) => isDue(s, now))
-      if (!due.length) return
-      // Marked before anything opens: a schedule whose tab fails to open has still had its turn,
-      // and the next tick a second later must not fire it again.
+      if (!due.length) return []
       const ids = new Set(due.map((s) => s.id))
       mutate((st) => ({ schedules: st.schedules.map((s) => (ids.has(s.id) ? { ...s, lastRun: now } : s)) }))
-      due.forEach((s) => {
-        if (!get().projects.some((p) => p.id === s.projectId)) return // its project was removed
-        get().newTab(s.projectId, s.name || undefined, { run: s.command })
-      })
+      // A schedule whose project was removed has had its turn too; there is just nothing to open.
+      return due.filter((s) => get().projects.some((p) => p.id === s.projectId)).map((s) => ({ ...s, lastRun: now }))
     },
+
+    appendScheduleRun: (id, run) =>
+      mutate((st) => ({
+        schedules: st.schedules.map((s) => (s.id === id ? { ...s, log: [...(s.log ?? []), run].slice(-LOG_KEEP) } : s)),
+      })),
 
     selectTab: (projectId, tabId) =>
       mutate(({ projects }) => ({
@@ -957,6 +972,12 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       ),
 
     setStatus: (id, s, message, command, source) => {
+      // A pane a schedule opened: its first finished command is that run's result.
+      const watched = command && scheduleWatch.get(id)
+      if (watched) {
+        scheduleWatch.delete(id)
+        get().appendScheduleRun(watched, { at: Date.now(), ...(command.code !== null && { code: command.code }), ms: command.ms })
+      }
       // A task tab is "ready to review" once a pane of it finishes, and stops being
       // ready as soon as one starts working again.
       if (s === "done" || s === "running") {
