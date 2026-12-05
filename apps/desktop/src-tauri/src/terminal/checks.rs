@@ -145,7 +145,10 @@ mod tests {
 
     #[test]
     fn a_hung_check_is_killed_and_says_so() {
-        let r = run_with(&std::env::temp_dir(), "echo starting; sleep 30", Duration::from_millis(300)).unwrap();
+        // The timeout has to outlast a login shell's startup, or the kill lands
+        // before `echo` runs: on a loaded CI runner `bash -l` alone can take
+        // longer than a few hundred ms.
+        let r = run_with(&std::env::temp_dir(), "echo starting; sleep 30", Duration::from_secs(3)).unwrap();
         assert!(r.timed_out);
         assert_eq!(r.code, -1);
         assert!(r.tail.contains("starting"));
