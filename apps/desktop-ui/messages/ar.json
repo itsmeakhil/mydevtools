@@ -3293,6 +3293,7 @@
     "goToDashboard": "الانتقال إلى لوحة التحكم"
   },
   "Workspaces": {
+    "searchTranscripts": "متابعة محادثة",
     "installSkills": "تثبيت المهارات في هذا المشروع",
     "installSkillsHint": "مستندات قصيرة تعلّم الوكيل استخدام mdt-term، تُكتب في المشروع نفسه.",
     "installSkillsBody": "ستُكتب هنا ثلاثة ملفات SKILL.md، لتحل محل ملفاتنا الموجودة:",

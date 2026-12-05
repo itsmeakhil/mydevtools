@@ -3293,6 +3293,7 @@
     "goToDashboard": "Vai alla dashboard"
   },
   "Workspaces": {
+    "searchTranscripts": "Riprendi una conversazione",
     "installSkills": "Installa le skill in questo progetto",
     "installSkillsHint": "Brevi documenti che insegnano a un agente a usare mdt-term, scritti nel progetto stesso.",
     "installSkillsBody": "Qui verranno scritti tre file SKILL.md, sostituendo i nostri già presenti:",

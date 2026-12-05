@@ -3293,6 +3293,7 @@
     "goToDashboard": "Panoya git"
   },
   "Workspaces": {
+    "searchTranscripts": "Bir sohbete devam et",
     "installSkills": "Bu projeye skill yükle",
     "installSkillsHint": "Bir ajana mdt-term kullanmayı öğreten kısa belgeler, projenin kendisine yazılır.",
     "installSkillsBody": "Buraya üç SKILL.md dosyası yazılacak, bizim mevcut dosyalarımızın üzerine:",

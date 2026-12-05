@@ -3293,6 +3293,7 @@
     "goToDashboard": "Přejít na nástěnku"
   },
   "Workspaces": {
+    "searchTranscripts": "Pokračovat v konverzaci",
     "installSkills": "Nainstalovat skilly do tohoto projektu",
     "installSkillsHint": "Krátké dokumenty, které naučí agenta používat mdt-term, zapsané do samotného projektu.",
     "installSkillsBody": "Sem se zapíší tři soubory SKILL.md a nahradí ty naše, které tam už jsou:",

@@ -3293,6 +3293,7 @@
     "goToDashboard": "Naar dashboard"
   },
   "Workspaces": {
+    "searchTranscripts": "Een gesprek hervatten",
     "installSkills": "Skills in dit project installeren",
     "installSkillsHint": "Korte documenten die een agent leren mdt-term te gebruiken, in het project zelf geschreven.",
     "installSkillsBody": "Hier worden drie SKILL.md-bestanden geschreven, bestaande van ons worden vervangen:",

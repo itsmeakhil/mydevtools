@@ -3293,6 +3293,7 @@
     "goToDashboard": "Przejdź do pulpitu"
   },
   "Workspaces": {
+    "searchTranscripts": "Wznów rozmowę",
     "installSkills": "Zainstaluj skille w tym projekcie",
     "installSkillsHint": "Krótkie dokumenty, które uczą agenta korzystania z mdt-term, zapisywane w samym projekcie.",
     "installSkillsBody": "Zostaną tu zapisane trzy pliki SKILL.md, zastępując nasze już istniejące:",

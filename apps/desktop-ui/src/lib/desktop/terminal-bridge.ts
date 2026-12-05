@@ -167,6 +167,13 @@ export interface SearchOpts { ignoreCase: boolean; regex: boolean }
 export const terminalSearch = (path: string, query: string, opts?: SearchOpts) =>
   invoke<SearchHit[]>("terminal_search", { path, query, opts })
 
+/** One prompt the user typed to an agent in this folder, from that agent's own session log. */
+export interface TranscriptHit { agent: string; session?: string; ts: string; text: string }
+/** Prompts matching `query` in the agents' session logs for this folder, newest session first.
+ *  Read-only and bounded; a log that is missing or in a format we cannot read is no hits. */
+export const terminalTranscripts = (path: string, query: string) =>
+  invoke<TranscriptHit[]>("terminal_transcripts", { path, query })
+
 /** One agent rate-limit window still open; `resetsAt` is in seconds since the epoch. */
 export interface AgentUsage { agent: string; percent: number; windowMinutes: number; resetsAt: number }
 /** Limit windows the agent CLIs recorded on this machine (Codex only today). Empty for an agent

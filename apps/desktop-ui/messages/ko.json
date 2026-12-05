@@ -3293,6 +3293,7 @@
     "goToDashboard": "대시보드로 이동"
   },
   "Workspaces": {
+    "searchTranscripts": "대화 이어가기",
     "installSkills": "이 프로젝트에 스킬 설치",
     "installSkillsHint": "에이전트에게 mdt-term 사용법을 알려주는 짧은 문서를 프로젝트 안에 작성합니다.",
     "installSkillsBody": "여기에 SKILL.md 세 개를 쓰고, 이미 있는 당사 파일을 덮어씁니다:",

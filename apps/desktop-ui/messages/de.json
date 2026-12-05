@@ -3293,6 +3293,7 @@
     "goToDashboard": "Zum Dashboard"
   },
   "Workspaces": {
+    "searchTranscripts": "Unterhaltung fortsetzen",
     "installSkills": "Skills in dieses Projekt installieren",
     "installSkillsHint": "Kurze Dokumente, die einem Agenten mdt-term beibringen, in das Projekt selbst geschrieben.",
     "installSkillsBody": "Hier werden drei SKILL.md-Dateien geschrieben und bereits vorhandene von uns ersetzt:",

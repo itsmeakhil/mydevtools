@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
-import { IconFile, IconGitBranch, IconHistory, IconTerminal2 } from "@tabler/icons-react"
+import { IconFile, IconGitBranch, IconHistory, IconMessage, IconTerminal2 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -10,7 +10,8 @@ import { useTerminalStore, type ClosedTab } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { matchTabs } from "@/lib/terminal/search-match"
 import { ago } from "@/lib/terminal/util"
-import { terminalSearch, type SearchHit } from "@/lib/desktop/terminal-bridge"
+import { terminalSearch, terminalTranscripts, type SearchHit, type TranscriptHit } from "@/lib/desktop/terminal-bridge"
+import { agentName, resumeCommand } from "@/lib/terminal/agents"
 import { cn } from "@/lib/utils"
 
 const S = () => useTerminalStore.getState()
@@ -94,7 +95,7 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
   const [regex, setRegex] = React.useState(false)
   // The answer is kept with the question it answers, so a slow `rg` finishing after the query
   // moved on is simply ignored — and clearing the box needs no state change at all.
-  const [got, setGot] = React.useState<{ key: string; hits: SearchHit[]; error: string | null } | null>(null)
+  const [got, setGot] = React.useState<{ key: string; hits: SearchHit[]; said: TranscriptHit[]; error: string | null } | null>(null)
   // Fixed for one visit: the layout mounts this only while it is open, so each open is fresh.
   const [now] = React.useState(() => Date.now())
 
@@ -113,10 +114,12 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
     if (!searching) return
     let live = true
     const h = setTimeout(() => {
-      terminalSearch(folder, q, { ignoreCase, regex }).then(
-        (r) => live && setGot({ key, hits: r, error: null }),
-        (e: unknown) => live && setGot({ key, hits: [], error: errMsg(e) }),
-      )
+      // Transcripts never fail the whole answer: an unreadable session log is no hits, so a
+      // missing `rg` is the only thing that puts an error on screen.
+      Promise.all([
+        terminalSearch(folder, q, { ignoreCase, regex }).then((r) => ({ hits: r, error: null as string | null }), (e: unknown) => ({ hits: [] as SearchHit[], error: errMsg(e) })),
+        terminalTranscripts(folder, q).catch(() => [] as TranscriptHit[]),
+      ]).then(([files, said]) => live && setGot({ key, hits: files.hits, said, error: files.error }))
     }, DEBOUNCE_MS)
     return () => {
       live = false
@@ -126,6 +129,8 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
 
   const answer = searching && got?.key === key ? got : null
   const hits = answer?.hits ?? []
+  // Only prompts we can actually act on: an agent with no resume command would be a dead row.
+  const said = (answer?.said ?? []).filter((h) => resumeCommand(h))
   const error = answer?.error ?? null
   const busy = searching && !answer
 
@@ -148,7 +153,14 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
     close()
   }
 
-  const empty = !tabs.length && !history.length && !hits.length && !busy && !error
+  const resume = (hit: TranscriptHit) => {
+    const cmd = resumeCommand(hit)
+    if (!projectId || !cmd) return
+    S().newTab(projectId, agentName(hit.agent), { run: cmd })
+    close()
+  }
+
+  const empty = !tabs.length && !history.length && !hits.length && !said.length && !busy && !error
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -192,6 +204,20 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
                   subtitle={projects.find((p) => p.id === c.projectId)?.name}
                   trailing={ago(c.closedAt, now, locale)}
                   onSelect={() => reopen(c)}
+                />
+              ))}
+            </Section>
+          )}
+          {said.length > 0 && (
+            <Section label={t("searchTranscripts")}>
+              {said.map((h, i) => (
+                <Row
+                  key={`${h.agent}-${h.session ?? i}-${h.ts}-${i}`}
+                  icon={IconMessage}
+                  title={h.text}
+                  subtitle={agentName(h.agent)}
+                  trailing={Number.isNaN(Date.parse(h.ts)) ? undefined : ago(Date.parse(h.ts), now, locale)}
+                  onSelect={() => resume(h)}
                 />
               ))}
             </Section>

@@ -3293,6 +3293,7 @@
     "goToDashboard": "Перейти до панелі"
   },
   "Workspaces": {
+    "searchTranscripts": "Продовжити розмову",
     "installSkills": "Встановити навички в цей проєкт",
     "installSkillsHint": "Короткі документи, що вчать агента працювати з mdt-term, записуються в сам проєкт.",
     "installSkillsBody": "Тут буде записано три файли SKILL.md, замінивши вже наявні наші:",

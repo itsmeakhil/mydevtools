@@ -3293,6 +3293,7 @@
     "goToDashboard": "Μετάβαση στον πίνακα ελέγχου"
   },
   "Workspaces": {
+    "searchTranscripts": "Συνέχιση συνομιλίας",
     "installSkills": "Εγκατάσταση skills σε αυτό το έργο",
     "installSkillsHint": "Σύντομα έγγραφα που διδάσκουν σε έναν agent να χρησιμοποιεί το mdt-term, γραμμένα στο ίδιο το έργο.",
     "installSkillsBody": "Θα γραφτούν εδώ τρία αρχεία SKILL.md, αντικαθιστώντας τα δικά μας που υπάρχουν ήδη:",

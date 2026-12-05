@@ -3293,6 +3293,7 @@
     "goToDashboard": "前往仪表板"
   },
   "Workspaces": {
+    "searchTranscripts": "继续一段对话",
     "installSkills": "将技能安装到此项目",
     "installSkillsHint": "一些简短文档，教智能体使用 mdt-term，写入项目本身。",
     "installSkillsBody": "将在此写入三个 SKILL.md 文件，替换已有的我方文件：",

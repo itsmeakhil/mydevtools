@@ -3293,6 +3293,7 @@
     "goToDashboard": "Gå til oversigten"
   },
   "Workspaces": {
+    "searchTranscripts": "Genoptag en samtale",
     "installSkills": "Installer skills i dette projekt",
     "installSkillsHint": "Korte dokumenter, der lærer en agent at bruge mdt-term, skrevet i projektet selv.",
     "installSkillsBody": "Tre SKILL.md-filer skrives hertil og erstatter vores, der allerede findes:",
