@@ -6,6 +6,7 @@ import { toast } from "sonner"
 import { IconArrowsMinimize, IconChevronDown, IconChevronUp, IconLock, IconPlayerPlay, IconRefresh, IconX } from "@tabler/icons-react"
 import { agentName, resumeCommand } from "@/lib/terminal/agents"
 import { toolLabel } from "@/lib/terminal/agent-facts"
+import { HeartbeatDialog } from "./heartbeat-dialog"
 import { blobToBase64, imageToPaste, imageTooLarge } from "@/lib/terminal/paste-image"
 import "@xterm/xterm/css/xterm.css"
 import type { IMarker, Terminal as XTerm } from "@xterm/xterm"
@@ -152,6 +153,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
   const [resume, setResume] = React.useState<{ agent: string; cmd: string } | null>(null)
   const exitedRef = React.useRef(false)
   const [renaming, setRenaming] = React.useState<string | null>(null)
+  const [beating, setBeating] = React.useState(false)
   const [hasSelection, setHasSelection] = React.useState(false)
   const [findOpen, setFindOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
@@ -933,6 +935,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
             {t("clear")}<ContextMenuShortcut>⌘K</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => setRenaming(label)}>{t("renameTerminal")}</ContextMenuItem>
+          <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuCheckboxItem checked={optionAsMeta} onCheckedChange={(on) => store().setOptionAsMeta(on === true)}>
             {t("optionAsMeta")}
@@ -943,6 +946,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
+      {beating && <HeartbeatDialog paneId={id} open onOpenChange={setBeating} />}
     </div>
   )
 }

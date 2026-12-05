@@ -10,6 +10,8 @@ import { toast } from "sonner"
 import { envSetName, loadEnvSets } from "./env-sets"
 import { toPaneEnv } from "./env-vars"
 import { maskEntries } from "./secrets"
+import { livePanes, sendable } from "./prompt-queue"
+import { submitToPane } from "./pane-input"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { useTerminalStore, watchSchedulePane } from "@/store/terminal-store"
 import type { Schedule } from "./schedules"
@@ -28,6 +30,7 @@ export type Say = (key: string, values?: Record<string, string>) => void
 async function open(s: Schedule, key: CryptoKey | null, say: Say): Promise<void> {
   const project = S().projects.find((p) => p.id === s.projectId)
   if (!project) return
+  if (s.pane) return beat(s)
   let env: Record<string, string> = {}
   if (s.envName) {
     // Its command expects that environment; running without it could hit the wrong target.
@@ -47,11 +50,33 @@ async function open(s: Schedule, key: CryptoKey | null, say: Say): Promise<void>
 }
 
 /**
+ * A heartbeat's beat: the prompt goes to its pane when the pane is between turns. A pane
+ * mid-turn skips this beat rather than queueing it — a nudge that lands an hour late is
+ * not the nudge the user asked for. A pane that is gone takes its heartbeat with it.
+ */
+function beat(s: Schedule): void {
+  if (!s.pane || !s.prompt) return
+  if (!livePanes(S().projects).has(s.pane)) return S().removeSchedule(s.id)
+  if (!sendable(S().statuses[s.pane])) return
+  void submitToPane(s.pane, s.prompt)
+  S().appendScheduleRun(s.id, { at: Date.now() })
+}
+
+/** Heartbeats whose time is up, and those whose pane is gone, are dropped, not kept off. */
+function prune(now: number): void {
+  for (const s of S().schedules) {
+    if (!s.until) continue
+    if (now > s.until || (s.pane && !livePanes(S().projects).has(s.pane))) S().removeSchedule(s.id)
+  }
+}
+
+/**
  * Open a tab for every schedule that is owed a run. The store marks them run first, so a
  * schedule that cannot open (locked vault, missing set, git refusing a branch) loses that
  * turn rather than retrying every tick.
  */
 export async function runDueSchedules(key: CryptoKey | null, say: Say, now = Date.now()): Promise<void> {
+  prune(now)
   for (const s of S().takeDueSchedules(now)) {
     try {
       await open(s, key, say)

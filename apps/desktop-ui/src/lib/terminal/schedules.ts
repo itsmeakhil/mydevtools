@@ -30,6 +30,14 @@ export interface Schedule {
   envName?: string
   /** What the last runs did, oldest first, at most [`LOG_KEEP`]. */
   log?: ScheduleRun[]
+  /**
+   * Heartbeat: send `prompt` to this pane every `every` minutes instead of opening a tab.
+   * A beat where the pane is mid-turn is skipped, not queued — the point is a nudge now.
+   */
+  pane?: string
+  prompt?: string
+  /** Heartbeats stop at this time (ms) and are then deleted. Required for one. */
+  until?: number
   /** Weekdays it runs on, 0 = Sunday. Missing or empty means every day. */
   days?: number[]
   /** Kept in the list but never fired. */
@@ -59,6 +67,8 @@ export function dueAt(at: string, now: number): number | null {
 /** Whether `s` is owed a run right now. */
 export function isDue(s: Schedule, now: number): boolean {
   if (s.off) return false
+  // A heartbeat past its end beats no more; the runner deletes it on the next tick.
+  if (s.until && now > s.until) return false
   // An interval counts from the last run, so a machine that slept wakes up owing one run,
   // not one per interval it was asleep for. A schedule that has never run fires on the next tick.
   if (s.every && s.every > 0) return now - (s.lastRun ?? 0) >= s.every * 60_000
