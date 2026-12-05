@@ -26,6 +26,25 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.3',
+    date: '2026-12-05',
+    title: 'Workspaces that work with your agents',
+    summary:
+      'Coding agents in a workspace can now read what you allow — tasks, databases, the API client, notes — over a local MCP server, each behind its own switch and every call logged. Prompting, approving and undoing an agent\'s turn no longer means clicking into its pane.',
+    changes: [
+      { type: 'added', text: 'A local MCP server for agents in your panes: read tasks, query a database you allowed (always read-only), run API requests with secrets masked, read and append to notes, and list environment names — never a value.' },
+      { type: 'added', text: 'An activity log of every agent tool call, in the Changes panel and on the dashboard. A locked vault stops any tool that reads protected data, mid-call too.' },
+      { type: 'added', text: 'A prompt box (⌘⇧P) to write to any agent pane, with @ to insert a file, a failed command, a saved request or a table. "Ask an agent" buttons on SQL results, API responses, changed files and failed commands fill it for you.' },
+      { type: 'added', text: 'Answer Claude Code\'s approval prompts from the Needs-you box, and undo an agent\'s last turn from the Changes panel.' },
+      { type: 'added', text: 'A sheet for starting a task from a new branch, an existing branch or a pull request, with an agent, environment, layout and first prompt — plus per-project setup and teardown commands.' },
+      { type: 'added', text: 'Run a project\'s checks on a task without opening a pane, a Ready to review list, pinned tasks, diff size on every row and a warning when two tasks change the same files.' },
+      { type: 'improved', text: 'Schedules fire whenever the app is open, can repeat every N minutes, and keep their last results. Repeat a prompt into an agent pane every few minutes.' },
+      { type: 'improved', text: 'Large SQL results stream from PostgreSQL and MySQL, and the results table renders only visible rows, so huge tables stay fast and light on memory.' },
+      { type: 'improved', text: '"Open in" shows real app icons and adds Antigravity and GitHub; the agent menu lists only CLIs you have installed. An Unlock vault button appears wherever the vault blocks you.' },
+      { type: 'fixed', text: 'Opt-in usage telemetry was silently off in some builds, and a task started inside a worktree was created in the wrong folder.' },
+    ],
+  },
+  {
     version: '0.2.2',
     date: '2026-12-03',
     title: 'Workspaces: one tab per piece of work',
