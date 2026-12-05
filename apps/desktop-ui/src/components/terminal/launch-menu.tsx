@@ -6,7 +6,7 @@ import { IconGitBranch, IconKey, IconLock, IconPlus, IconTerminal2, IconTrash } 
 import { useCipherKey } from "@/lib/use-cipher-key"
 import { envSetName, loadEnvSets, type EnvSet } from "@/lib/terminal/env-sets"
 import { needsTrust, needsUnlock, planWorkspace } from "@/lib/terminal/workspace"
-import type { ProjectConfigV1, Workspace } from "@/lib/terminal/project-config"
+import type { Workspace } from "@/lib/terminal/project-config"
 import { envVarOk, toPaneEnv } from "@/lib/terminal/env-vars"
 import { defaultVarName, loadVaultSecrets, maskEntries, type SecretChoice, type VaultSecret } from "@/lib/terminal/secrets"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -26,7 +26,7 @@ import { LAYOUT_PRESETS, type SplitNode } from "@/lib/terminal/layout"
 import { useMasterKeyStore } from "@/store/master-key-store"
 import { nextTabNumber, projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { TaskDialog } from "./task-dialog"
-import { TrustDialog } from "./trust-dialog"
+import { useFileRunGuard } from "./use-file-run-guard"
 
 const S = () => useTerminalStore.getState()
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
@@ -41,7 +41,7 @@ function maskOrWarn(env: Record<string, string>, all: boolean, t: T) {
 }
 
 /** A workspace tab: its layout, each pane's command and environment (by set name), optionally in a worktree. */
-async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
+export async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
   try {
     const plan = planWorkspace(ws)
     // Running those panes' commands without their environment could hit the wrong target.
@@ -85,22 +85,11 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
   const [worktree, setWorktree] = React.useState(false)
   const [envOpen, setEnvOpen] = React.useState(false)
   const [secretsOpen, setSecretsOpen] = React.useState(false)
-  // Something from the repo file the user asked to run, waiting on trust, with the exact file
-  // text it came from: the dialog shows that text's config and trust applies to that text only.
-  const [pending, setPending] = React.useState<{ text: string; config: ProjectConfigV1; run: () => void } | null>(null)
   const files = useTerminalStore((s) => s.projectFiles)
   const view = projectView(project, files)
-  const renderedText = files[project.id]?.text
   const key = useCipherKey()
-  /** Run now, unless it comes from an untrusted repo file: then ask first. */
-  const guarded = (run: () => void, needed = true) => {
-    if (!view.fromFile || !needed) return run()
-    const f = S().projectFiles[project.id]
-    // The file changed or went away since this menu rendered: run nothing from the old one.
-    if (!f || f.text !== renderedText) return
-    if (S().fileRunAllowed(project.id)) return run()
-    setPending({ text: f.text, config: f.config, run })
-  }
+  // Anything out of the repo file waits on trust for that file's exact text.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
   const agents = useInstalledAgents()
   const runAgent = (name: string, command: string) => S().newTab(project.id, name, { run: command })
   const runCommand = (name: string, command: string) => guarded(() => S().newTab(project.id, name, { run: command }))
@@ -192,19 +181,7 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
       <TaskDialog project={project} open={worktree} onOpenChange={setWorktree} isRepo={isRepo} />
       {envOpen && <EnvDialog project={project} onOpenChange={setEnvOpen} />}
       {secretsOpen && <SecretsDialog project={project} onOpenChange={setSecretsOpen} />}
-      {pending && files[project.id]?.text === pending.text && (
-        <TrustDialog
-          path={`${project.path}/.mydevtools/terminal.json`}
-          config={pending.config}
-          onCancel={() => setPending(null)}
-          onTrust={async () => {
-            const { text, run } = pending
-            setPending(null)
-            const trusted = await S().trustProjectFile(project.id, text)
-            if (trusted && S().projectFiles[project.id]?.text === text && S().fileRunAllowed(project.id)) run()
-          }}
-        />
-      )}
+      {trustDialog}
     </>
   )
 }

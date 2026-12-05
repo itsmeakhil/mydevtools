@@ -6,10 +6,14 @@ import { toast } from "sonner"
 import { IconArrowsMinimize, IconChevronDown, IconChevronUp, IconLock, IconPlayerPlay, IconRefresh, IconX } from "@tabler/icons-react"
 import { agentName, resumeCommand } from "@/lib/terminal/agents"
 import { toolLabel } from "@/lib/terminal/agent-facts"
+import { HeartbeatDialog } from "./heartbeat-dialog"
 import { blobToBase64, imageToPaste, imageTooLarge } from "@/lib/terminal/paste-image"
 import "@xterm/xterm/css/xterm.css"
 import type { IMarker, Terminal as XTerm } from "@xterm/xterm"
 import { blockAt, commandText, failedTarget, onMark, outputText, type Block, type Mark } from "@/lib/terminal/blocks"
+import { rememberFailedBlock } from "@/lib/terminal/failed-block"
+import { blockMention } from "@/lib/terminal/mentions"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { findFileRefs } from "@/lib/terminal/file-links"
 import type { SearchAddon } from "@xterm/addon-search"
 import { terminalExists, useTerminalStore, withHelpers } from "@/store/terminal-store"
@@ -149,6 +153,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
   const [resume, setResume] = React.useState<{ agent: string; cmd: string } | null>(null)
   const exitedRef = React.useRef(false)
   const [renaming, setRenaming] = React.useState<string | null>(null)
+  const [beating, setBeating] = React.useState(false)
   const [hasSelection, setHasSelection] = React.useState(false)
   const [findOpen, setFindOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
@@ -275,6 +280,10 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
         // Just finished with a failure: tick the scrollbar at its prompt.
         if (mark.kind === "D" && after !== before && after?.exit) {
           term.registerDecoration({ marker: after.prompt as IMarker, overviewRulerOptions: { color: failColor, position: "full" } })
+          // Read it now: later the buffer has scrolled and these markers are disposed.
+          const buf = term.buffer.active
+          const command = commandText(buf, after)
+          if (command) rememberFailedBlock(id, { command, exit: after.exit, output: outputText(buf, after) ?? "" })
         }
         return false
       })
@@ -751,6 +760,18 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
               rerunBlocked={rerunBlocked(cmd)}
               onCopyCommand={() => cmd && void copyText(cmd, t("commandCopied"))}
               onCopyOutput={() => out && void copyText(out, t("outputCopied"))}
+              onAskAgent={
+                cmd
+                  ? () => {
+                      // The prompt box picks the agent; this pane is a shell, so it is
+                      // the failure that travels, not the pane.
+                      openPromptBox({
+                        text: `${t("blockFixWithAgent")}:\n${blockMention({ command: cmd, exit: hover.block.exit, output: out ?? "" })}`,
+                      })
+                      setHover(null)
+                    }
+                  : undefined
+              }
               onRerun={() => {
                 if (!cmd) return
                 void terminalWrite(id, encodeInput(`${cmd}\r`)).catch((e) => toast.error(errMsg(e)))
@@ -914,6 +935,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
             {t("clear")}<ContextMenuShortcut>⌘K</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => setRenaming(label)}>{t("renameTerminal")}</ContextMenuItem>
+          <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuCheckboxItem checked={optionAsMeta} onCheckedChange={(on) => store().setOptionAsMeta(on === true)}>
             {t("optionAsMeta")}
@@ -924,6 +946,7 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
+      {beating && <HeartbeatDialog paneId={id} open onOpenChange={setBeating} />}
     </div>
   )
 }

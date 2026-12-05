@@ -37,6 +37,42 @@ pub const TOOLS: &[ToolSpec] = &[
         schema: r#"{"type":"object","additionalProperties":false}"#,
     },
     ToolSpec {
+        name: "todo_list",
+        group: "tasks",
+        description: "The user's to-do list: text, status and tags. Not the terminal's task tabs (tasks_list).",
+        schema: r#"{"type":"object","properties":{"status":{"type":"string","enum":["not-started","ongoing","completed"]}},"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "todo_add",
+        group: "tasks",
+        description: "Add one to-do. It is tagged `agent`, so the user can find and remove what you added.",
+        schema: r#"{"type":"object","properties":{"text":{"type":"string"},"status":{"type":"string","enum":["not-started","ongoing","completed"]},"tags":{"type":"array","items":{"type":"string"}},"dueDate":{"type":"string"}},"required":["text"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "todo_update",
+        group: "tasks",
+        description: "Change one to-do's status or text. There is no tool that deletes or archives one.",
+        schema: r#"{"type":"object","properties":{"task":{"type":"string","description":"Task id from todo_list"},"status":{"type":"string","enum":["not-started","ongoing","completed"]},"text":{"type":"string"}},"required":["task"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_list",
+        group: "notes",
+        description: "The user's notes: id, title and when each changed. No bodies.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_read",
+        group: "notes",
+        description: "One note's text, by id or title.",
+        schema: r#"{"type":"object","properties":{"note":{"type":"string","description":"Note id or title from notes_list"}},"required":["note"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "notes_append",
+        group: "notes",
+        description: "Add text to the end of a note. Nothing already written is changed, and there is no tool that overwrites or deletes a note.",
+        schema: r#"{"type":"object","properties":{"note":{"type":"string"},"text":{"type":"string"}},"required":["note","text"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
         name: "db_list_connections",
         group: "data",
         description: "List the database connections this project may read. Returns id, name and engine; never a host, user or password.",
@@ -45,14 +81,20 @@ pub const TOOLS: &[ToolSpec] = &[
     ToolSpec {
         name: "db_schema",
         group: "data",
-        description: "Tables of a connection, with columns when one table is named.",
-        schema: r#"{"type":"object","properties":{"connection":{"type":"string","description":"Connection id or name from db_list_connections"},"table":{"type":"string"}},"required":["connection"],"additionalProperties":false}"#,
+        description: "Tables of a SQL connection, with columns when one table is named. On a MongoDB connection: the databases, or the collections of one database, or a collection's fields sampled from its documents.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string","description":"Connection id or name from db_list_connections"},"table":{"type":"string"},"database":{"type":"string","description":"MongoDB only"},"collection":{"type":"string","description":"MongoDB only"}},"required":["connection"],"additionalProperties":false}"#,
     },
     ToolSpec {
         name: "db_query",
         group: "data",
         description: "Run one read-only SQL statement. The session is opened read-only, so a write cannot execute. At most 500 rows.",
         schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"sql":{"type":"string","description":"One statement"},"limit":{"type":"integer","minimum":1,"maximum":500}},"required":["connection","sql"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "db_find",
+        group: "data",
+        description: "Read documents from one MongoDB collection. The filter may be a query document or an aggregation pipeline; the connection is opened read-only, so nothing can write, and $out, $merge, $where, $function and $accumulator are refused. At most 500 documents.",
+        schema: r#"{"type":"object","properties":{"connection":{"type":"string"},"database":{"type":"string"},"collection":{"type":"string"},"query":{"description":"A filter document, or an array of aggregation stages"},"limit":{"type":"integer","minimum":1,"maximum":500},"skip":{"type":"integer","minimum":0},"sort":{"type":"string","description":"Field to sort by"},"direction":{"type":"string","enum":["asc","desc"]}},"required":["connection","database","collection"],"additionalProperties":false}"#,
     },
     ToolSpec {
         name: "db_explain",
@@ -83,6 +125,12 @@ pub const TOOLS: &[ToolSpec] = &[
         group: "api",
         description: "Save a new request into a collection. It is marked as yours until a person opens and saves it, and cannot carry scripts.",
         schema: r#"{"type":"object","properties":{"collection":{"type":"string"},"name":{"type":"string"},"method":{"type":"string"},"url":{"type":"string"},"headers":{"type":"object"},"body":{"type":"string"}},"required":["collection","name","url"],"additionalProperties":false}"#,
+    },
+    ToolSpec {
+        name: "env_list",
+        group: "api",
+        description: "Names of the user's environments and of the variables in them. Never a value: no tool reads one, and running a process with a set applied is the user's own action in New task → Environment.",
+        schema: r#"{"type":"object","additionalProperties":false}"#,
     },
 ];
 
@@ -346,12 +394,39 @@ mod tests {
         }
         assert!(tool("tasks_list").is_some() && tool("nope").is_none());
         // A project with only the data group on gets exactly the data tools.
+        let tasks = listing(|g| g == "tasks");
+        let task_names: Vec<_> = tasks.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(task_names, ["tasks_list", "todo_list", "todo_add", "todo_update"]);
+        let notes = listing(|g| g == "notes");
+        let note_names: Vec<_> = notes.iter().map(|t| t["name"].as_str().unwrap()).collect();
+        assert_eq!(note_names, ["notes_list", "notes_read", "notes_append"]);
+        // Writing is append-only on the user's own content: nothing overwrites or removes.
+        for t in TOOLS {
+            assert!(
+                !["notes_write", "notes_delete", "todo_delete", "todo_archive"].contains(&t.name),
+                "{} must not exist",
+                t.name
+            );
+        }
         let data = listing(|g| g == "data");
         let names: Vec<_> = data.iter().map(|t| t["name"].as_str().unwrap()).collect();
-        assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        assert_eq!(names, ["db_list_connections", "db_schema", "db_query", "db_find", "db_explain"]);
+        // Mongo is read-only through the same gate: no tool writes, drops or indexes.
+        for t in TOOLS {
+            assert!(
+                !["db_insert", "db_update", "db_delete", "db_drop", "db_create_index", "db_exec"].contains(&t.name),
+                "{} must not exist",
+                t.name
+            );
+        }
         let api = listing(|g| g == "api");
         let api_names: Vec<_> = api.iter().map(|t| t["name"].as_str().unwrap()).collect();
-        assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request"]);
+        assert_eq!(api_names, ["api_list", "api_run", "api_last_response", "api_save_request", "env_list"]);
+        // No tool offers to read a secret's value or to run with a set applied.
+        for t in TOOLS {
+            assert!(!t.schema.contains("variable"), "{} must not take a variable name", t.name);
+            assert!(!["env_read", "env_get", "vault_read", "run_with_env"].contains(&t.name), "{} must not exist", t.name);
+        }
         // A script runs with the user's own sandbox and auth: not an agent's to write.
         for t in TOOLS {
             assert!(!t.schema.contains("Script"), "{} must not take a script", t.name);

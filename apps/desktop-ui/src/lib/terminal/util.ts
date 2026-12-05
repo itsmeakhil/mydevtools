@@ -9,6 +9,16 @@ export function encodeInput(s: string): string {
   return btoa(bin)
 }
 
+/**
+ * Every folder the sidebar shows git for, once each: a project's own checkout
+ * and each worktree task's. A task without a worktree works in the project's
+ * folder, so it shares that row's figures.
+ */
+export const gitPaths = (
+  projects: readonly { path: string; tabs: readonly { worktree?: { path: string } | null }[] }[],
+): string[] =>
+  [...new Set(projects.flatMap((p) => [p.path, ...p.tabs.map((t) => t.worktree?.path ?? p.path)]))].filter(Boolean)
+
 /** PTY output base64 → raw bytes for `term.write` (xterm reassembles UTF-8 split across chunks). */
 export function decodeOutput(b64: string): Uint8Array {
   const bin = atob(b64)
@@ -94,11 +104,12 @@ export type PaneDir = "left" | "right" | "up" | "down"
 export type TerminalShortcut =
   | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "changes"
   | "search"
+  | "prompt"
   | { focus: PaneDir } | { tab: number }
 
 /**
  * ⌘D, ⌘⇧D, ⌘T, ⌘⇧], ⌘⇧[, ⌘J, ⌘⇧↵ (maximize pane), ⌘⌥ arrows (focus pane), ⌘1–⌘9 (tab; ⌘9 = last),
- * ⌘/ (shortcut list), ⌘⇧G (repo changes panel).
+ * ⌘/ (shortcut list), ⌘⇧G (repo changes panel), ⌘⇧P (prompt box).
  * ⌘B is deliberately unbound: it opened the triage board, and a shortcut that
  * swallows the key with nothing behind it would stop ⌘B reaching whatever is
  * running in the pane.
@@ -121,6 +132,7 @@ export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: b
     case "Slash": return e.shiftKey ? null : "shortcuts"
     case "KeyG": return e.shiftKey ? "changes" : null
     case "KeyF": return e.shiftKey ? "search" : null
+    case "KeyP": return e.shiftKey ? "prompt" : null
     case "BracketRight": return e.shiftKey ? "nextTab" : null
     case "BracketLeft": return e.shiftKey ? "prevTab" : null
     default: return null

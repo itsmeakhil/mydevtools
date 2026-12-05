@@ -459,7 +459,7 @@ pub fn terminal_set_project_prefs(
 
 // ---- `mdt-term`: the client side. std + serde_json only; never touches Tauri. ----
 
-const SKILL: &str = "\
+pub const SKILL: &str = "\
 mdt-term: run helper terminal panes from this pane
 
 Use helpers for independent subtasks that can run in parallel: a long test run,
@@ -690,7 +690,8 @@ mod tests {
         st.tool_projects.lock().unwrap().insert("p".into(), gate);
         let listed = call(&st, "a", "tools", json!({})).await;
         assert_eq!(listed["tools"][0]["name"], "tasks_list");
-        assert_eq!(listed["tools"].as_array().unwrap().len(), 1);
+        // The whole tasks group, and nothing from any other.
+        assert_eq!(listed["tools"].as_array().unwrap().len(), 4);
         // Enabled, but still refused for a tool that does not exist.
         assert_eq!(call(&st, "a", "tool", json!({"tool": "drop_table"})).await, err("no such tool for this project"));
         assert_eq!(call(&st, "a", "tool", json!({})).await, err("tool required"));
@@ -721,9 +722,9 @@ mod tests {
             v["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect::<Vec<_>>()
         };
         let a = call(&st, "a", "tools", json!({})).await;
-        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_explain"]);
+        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_find", "db_explain"]);
         let b = call(&st, "b", "tools", json!({})).await;
-        assert_eq!(names(&b), ["tasks_list"]);
+        assert_eq!(names(&b), ["tasks_list", "todo_list", "todo_add", "todo_update"]);
 
         // Each pane is refused the other project's tool, and the same way an
         // unknown tool is refused: which groups a project has on stays private.

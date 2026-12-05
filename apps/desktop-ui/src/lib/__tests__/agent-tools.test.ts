@@ -63,18 +63,31 @@ describe("runTool", () => {
     // Rust's list (terminal/mcp.rs) is the other half of this contract.
     expect(Object.keys(AGENT_TOOLS)).toEqual([
       "tasks_list",
+      "todo_list",
+      "todo_add",
+      "todo_update",
+      "notes_list",
+      "notes_read",
+      "notes_append",
       "db_list_connections",
       "db_schema",
       "db_query",
+      "db_find",
       "db_explain",
       "api_list",
       "api_run",
       "api_last_response",
       "api_save_request",
+      "env_list",
     ])
     expect(AGENT_TOOLS.tasks_list.group).toBe("tasks")
     expect(AGENT_TOOLS.db_query.group).toBe("data")
     expect(AGENT_TOOLS.api_run.group).toBe("api")
+    expect(AGENT_TOOLS.notes_append.group).toBe("notes")
+    // The to-do tools sit behind the same gate as the terminal's task tabs.
+    expect(AGENT_TOOLS.todo_add.group).toBe("tasks")
+    // Names of environments say nothing an agent with the API tools cannot already use.
+    expect(AGENT_TOOLS.env_list.group).toBe("api")
   })
 })
 

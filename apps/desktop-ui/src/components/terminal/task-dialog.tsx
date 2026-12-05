@@ -22,6 +22,7 @@ import {
 import { useMasterKeyStore } from "@/store/master-key-store"
 import { projectView, useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { useInstalledAgents } from "./use-installed-agents"
+import { useFileRunGuard } from "./use-file-run-guard"
 
 const S = () => useTerminalStore.getState()
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
@@ -57,7 +58,9 @@ export function TaskDialog({ project, open, onOpenChange, isRepo }: {
   const key = useCipherKey()
   const agents = useInstalledAgents()
   const files = useTerminalStore((s) => s.projectFiles)
-  const saved = projectView(project, files).workspaces
+  const { workspaces: saved, worktree: hooks } = projectView(project, files)
+  // Setup comes out of the repo file, so it waits on trust for that file's exact text.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
 
   const [name, setName] = React.useState("")
   const [where, setWhere] = React.useState<TaskForm["where"]>(isRepo ? "newBranch" : "folder")
@@ -112,12 +115,18 @@ export function TaskDialog({ project, open, onOpenChange, isRepo }: {
     agent: agent || undefined,
     envName: envName || undefined,
     prompt,
+    setup: hooks?.setup,
   }
   const ready = taskReady(form) && !busy
+  const setupRuns = where !== "folder" && !!hooks?.setup
 
-  const create = async (e: React.FormEvent) => {
+  const create = (e: React.FormEvent) => {
     e.preventDefault()
     if (!ready) return
+    guarded(() => void launch(), setupRuns)
+  }
+
+  const launch = async () => {
     setBusy(true)
     try {
       const set = envName ? sets.find((s) => envSetName(s) === envName) : undefined
@@ -280,9 +289,16 @@ export function TaskDialog({ project, open, onOpenChange, isRepo }: {
             <p className="text-[11px] text-muted-foreground">{t("taskEnvHint")}</p>
           </div>
 
+          {setupRuns && (
+            <p className="text-[11px] text-muted-foreground">
+              {t("taskSetupHint")} <code className="font-mono break-all">{hooks!.setup}</code>
+            </p>
+          )}
+
           <Button type="submit" size="sm" disabled={!ready} className="justify-self-end">{t("createTask")}</Button>
         </form>
       </DialogContent>
+      {trustDialog}
     </Dialog>
   )
 }

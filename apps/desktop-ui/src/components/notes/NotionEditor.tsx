@@ -41,6 +41,7 @@ import {
 } from "@/app/app/notes/utils/noteContentUtils";
 import type { Note } from "@/app/app/notes/types/Note";
 import { downloadFile } from "@/lib/desktop/save-file";
+import { setNoteUnsaved } from "@/lib/notes/unsaved";
 import {
     mergePendingUpdate,
     requeuePendingUpdates,
@@ -119,6 +120,9 @@ export default function NotionEditor() {
         try {
             for (const [id, updates] of batch) await updateNote(id, updates);
             isDirtyRef.current = false;
+            // By the batch's own ids, not the open note: a batch can carry an edit
+            // to the note the user just navigated away from.
+            for (const [id] of batch) setNoteUnsaved(id, false);
             setLastSavedAt(new Date());
             setSaveState("saved");
         } catch (err) {
@@ -126,6 +130,7 @@ export default function NotionEditor() {
             // next edit retries instead of silently dropping.
             requeuePendingUpdates(pendingUpdatesRef.current, batch);
             isDirtyRef.current = true;
+            for (const [id] of batch) setNoteUnsaved(id, true);
             setSaveState("idle");
             toast.error(err instanceof Error ? err.message : String(err));
         }
@@ -153,6 +158,9 @@ export default function NotionEditor() {
         pushWordCount(markdown);
         if (activeNoteId) {
             isDirtyRef.current = true;
+            // An agent's notes_append refuses while this is set, rather than having
+            // the next autosave overwrite what it appended.
+            setNoteUnsaved(activeNoteId, true);
             queueUpdate(activeNoteId, { content: markdown });
         }
     };

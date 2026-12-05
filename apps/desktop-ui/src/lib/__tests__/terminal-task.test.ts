@@ -40,6 +40,19 @@ describe("planTask", () => {
   })
 })
 
+describe("planTask setup", () => {
+  it("types setup as its own line before the agent, so a failed setup is visible", () => {
+    const p = planTask(form({ agent: "claude", prompt: "go", setup: "  pnpm install  " }))
+    expect(p.panes[0].run).toBe('pnpm install\nclaude "$TASK_PROMPT"')
+  })
+
+  it("runs setup with no agent, and not at all for a task in the project folder", () => {
+    expect(planTask(form({ setup: "pnpm install" })).panes[0].run).toBe("pnpm install")
+    expect(planTask(form({ where: "folder", agent: "claude", setup: "pnpm install" })).panes[0].run).toBe("claude")
+    expect(planTask(form({ where: "folder", setup: "pnpm install" })).panes[0].run).toBeUndefined()
+  })
+})
+
 describe("slug", () => {
   // Same cases as Rust's `slug_makes_safe_branch_names`: the preview must not lie.
   it("matches Rust's branch names", () => {

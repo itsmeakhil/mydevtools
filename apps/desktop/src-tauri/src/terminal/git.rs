@@ -7,6 +7,11 @@ use serde::Serialize;
 pub struct GitInfo {
     pub branch: Option<String>,
     pub changed: Option<u32>,
+    /// Lines added/deleted over the changed files, as the changes panel counts
+    /// them (staged plus unstaged, untracked files included). Only with
+    /// `with_changed`, and `None` when git could not answer.
+    pub added: Option<u32>,
+    pub deleted: Option<u32>,
 }
 
 /// Walk up from `dir` to the first `.git` (dir, or file with `gitdir:` for worktrees/submodules)
@@ -60,14 +65,33 @@ pub fn changed_count(dir: &Path) -> Option<u32> {
 #[tauri::command]
 pub async fn terminal_git_info(path: String, with_changed: bool) -> GitInfo {
     tauri::async_runtime::spawn_blocking(move || {
-        let dir = PathBuf::from(path);
-        GitInfo {
-            branch: read_branch(&dir),
-            changed: if with_changed { changed_count(&dir) } else { None },
-        }
+        info(&PathBuf::from(path), with_changed)
     })
     .await
     .unwrap_or_default()
+}
+
+/// What a sidebar row shows for one folder: branch, changed files, and the lines
+/// behind them when the caller asked for counts.
+pub fn info(dir: &Path, with_changed: bool) -> GitInfo {
+    let branch = read_branch(dir);
+    // One `changes` call instead of a second status plus two numstats: the row
+    // then shows the same figures as the changes panel, by construction. Falls
+    // back to the file count alone when the diff read fails.
+    match if with_changed { changes(dir).ok() } else { None } {
+        Some(c) => GitInfo {
+            branch,
+            changed: Some(c.files.len() as u32 + c.truncated),
+            added: Some(c.added),
+            deleted: Some(c.deleted),
+        },
+        None => GitInfo {
+            branch,
+            changed: if with_changed { changed_count(dir) } else { None },
+            added: None,
+            deleted: None,
+        },
+    }
 }
 
 /// Run git in `dir` without prompts and with the repo's fsmonitor off; stdout
@@ -245,6 +269,18 @@ pub async fn terminal_worktree_list(path: String) -> Result<Vec<Worktree>, Strin
         .map_err(|e| e.to_string())?
 }
 
+/// A worktree's own teardown (`docker compose down`), run before it is removed: in the
+/// worktree, through the user's login shell, with no environment set and a minute's grace.
+/// The caller decides what a non-zero code means — this only reports it.
+#[tauri::command]
+pub async fn terminal_worktree_teardown(path: String, command: String) -> Result<super::checks::CheckResult, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        super::checks::run_with(Path::new(&path), &command, std::time::Duration::from_secs(60))
+    })
+    .await
+    .map_err(|e| e.to_string())?
+}
+
 #[tauri::command]
 pub async fn terminal_worktree_remove(path: String) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || worktree_remove(Path::new(&path)))
@@ -338,6 +374,43 @@ fn untracked_added(root: &Path, rel: &str) -> u32 {
     let nl = bytes.iter().filter(|&&b| b == b'\n').count();
     // A last line without a trailing newline still counts.
     (if bytes.last() == Some(&b'\n') || bytes.is_empty() { nl } else { nl + 1 }) as u32
+}
+
+/// Every file this checkout has touched since it parted from `base`: committed,
+/// staged, edited and untracked alike. Two tasks that name the same file here are
+/// heading for a conflict, which is the only use this has.
+///
+/// `base` is the task's own base ref; with none, the branch the main checkout has
+/// out. A merge base, not a plain diff: work that landed on the base afterwards is
+/// not this task's doing.
+pub fn touched(dir: &Path, base: Option<&str>) -> Result<Vec<String>, String> {
+    let root = PathBuf::from(git(dir, &["rev-parse", "--show-toplevel"])?);
+    let main = main_root(dir)?;
+    let base = match base {
+        Some(b) => b.to_string(),
+        None => read_branch(&main).ok_or("no base branch")?,
+    };
+    checked_ref(&main, &base)?;
+    let mut out: Vec<String> = Vec::new();
+    // No merge base (unrelated histories, or a base that never met HEAD): the
+    // diff would be the whole tree, which says nothing about a conflict.
+    if let Ok(mb) = git(&root, &["merge-base", "HEAD", &base]) {
+        out.extend(git_out(&root, &["diff", "--name-only", "-z", &mb])?.split('\0').map(str::to_string));
+    }
+    out.extend(
+        git_out(&root, &["ls-files", "--others", "--exclude-standard", "-z"])?.split('\0').map(str::to_string),
+    );
+    out.retain(|p| !p.is_empty());
+    out.sort();
+    out.dedup();
+    Ok(out)
+}
+
+#[tauri::command]
+pub async fn terminal_git_touched(path: String, base: Option<String>) -> Result<Vec<String>, String> {
+    tauri::async_runtime::spawn_blocking(move || touched(&PathBuf::from(path), base.as_deref()))
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 /// Changed files of the repo at `dir`, with per-file line counts.
@@ -744,6 +817,55 @@ mod tests {
         assert!(run(&["add", "."]));
         assert!(run(&["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init"]));
         Some(d)
+    }
+
+    #[test]
+    fn info_counts_lines_only_when_asked() {
+        let Some(d) = repo("info") else { return };
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("new.txt"), "a\nb\n").unwrap();
+
+        // Branch only: no diff is read, so no counts are offered.
+        let plain = info(&d, false);
+        assert_eq!(plain.branch.as_deref(), Some("main"));
+        assert_eq!((plain.changed, plain.added, plain.deleted), (None, None, None));
+
+        // The same figures the changes panel shows: the untracked file's two
+        // lines count, which a plain `git diff` would miss.
+        let full = info(&d, true);
+        assert_eq!(full.changed, Some(2));
+        assert_eq!(full.added, Some(3));
+        assert_eq!(full.deleted, Some(0));
+    }
+
+    #[test]
+    fn touched_lists_this_branchs_work_and_not_the_bases() {
+        let Some(d) = repo("touched") else { return };
+        // A task branch: one committed file, one edited, one untracked.
+        git_in(&d, &["checkout", "-q", "-b", "task"]);
+        fs::write(d.join("done.txt"), "a\n").unwrap();
+        git_in(&d, &["add", "done.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "done"]);
+        fs::write(d.join("kept.txt"), "one\ntwo\nthree\nfour\n").unwrap();
+        fs::write(d.join("fresh.txt"), "x\n").unwrap();
+
+        let files = touched(&d, Some("main")).unwrap();
+        assert_eq!(files, ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // Work that landed on the base afterwards is not this task's: a merge
+        // base, not a diff against the base's tip.
+        git_in(&d, &["add", "-A"]);
+        git_in(&d, &["commit", "-q", "-m", "wip"]);
+        git_in(&d, &["checkout", "-q", "main"]);
+        fs::write(d.join("theirs.txt"), "b\n").unwrap();
+        git_in(&d, &["add", "theirs.txt"]);
+        git_in(&d, &["commit", "-q", "-m", "theirs"]);
+        git_in(&d, &["checkout", "-q", "task"]);
+        assert_eq!(touched(&d, Some("main")).unwrap(), ["done.txt", "fresh.txt", "kept.txt"]);
+
+        // A ref that does not resolve is refused, not guessed at.
+        assert!(touched(&d, Some("--upload-pack=sh")).is_err());
+        assert!(touched(&d, Some("nope")).is_err());
     }
 
     fn git_in(dir: &Path, args: &[&str]) {

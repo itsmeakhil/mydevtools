@@ -35,6 +35,18 @@ describe("isDue", () => {
     expect(isDue({ ...base, days: [] }, TUE_9)).toBe(true)
   })
 
+  it("counts an interval from the last run, so a sleeping machine owes one run, not many", () => {
+    const every = { ...base, at: "", every: 30 }
+    expect(isDue(every, TUE_9)).toBe(true) // never run: the next tick fires it
+    expect(isDue({ ...every, lastRun: TUE_9 }, TUE_9 + 29 * 60_000)).toBe(false)
+    expect(isDue({ ...every, lastRun: TUE_9 }, TUE_9 + 30 * 60_000)).toBe(true)
+    // Three hours asleep is still one run owed; the grace window is for times of day only.
+    expect(isDue({ ...every, lastRun: TUE_9 }, TUE_9 + 3 * 3_600_000)).toBe(true)
+    expect(isDue({ ...every, off: true, lastRun: TUE_9 }, TUE_9 + 3 * 3_600_000)).toBe(false)
+    // An interval ignores the time of day and the weekdays.
+    expect(isDue({ ...every, at: "nonsense", days: [1], lastRun: TUE_9 }, TUE_9 + 31 * 60_000)).toBe(true)
+  })
+
   it("never fires when switched off or set to a time that makes no sense", () => {
     expect(isDue({ ...base, off: true }, TUE_9)).toBe(false)
     expect(isDue({ ...base, at: "later" }, TUE_9)).toBe(false)

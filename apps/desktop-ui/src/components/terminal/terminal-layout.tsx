@@ -6,7 +6,8 @@ import { toast } from "sonner"
 import {
   IconArchive, IconArrowDown, IconArrowsMaximize, IconArrowsMinimize, IconArrowsUpDown, IconArrowUp, IconBell, IconBrandGithub,
   IconChevronDown, IconCode, IconDots, IconFile, IconFolderCode, IconFolderOpen, IconFolderPlus, IconGitBranch, IconGitMerge,
-  IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPlus, IconKeyboard, IconRefresh, IconSettings,
+  IconGitPullRequest, IconHome, IconLayoutColumns, IconLayoutRows, IconPin, IconPinnedOff, IconPlus, IconKeyboard,
+  IconRefresh, IconSettings,
   IconTerminal2, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
@@ -22,23 +23,34 @@ import { useIsMobile } from "@/components/hooks/use-mobile"
 import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
-import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
+import { nextTabNumber, projectView, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
-import { needsAttention, needsYou, tabStatus } from "@/lib/terminal/status"
+import { needsAttention, needsYou, pinnedFirst, tabStatus } from "@/lib/terminal/status"
+import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
+import { ChecksMenu } from "./checks-menu"
+import { useFileRunGuard } from "./use-file-run-guard"
 import {
-  EDITORS, editorLabel, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor, tildify,
+  EDITORS, editorLabel, gitPaths, isForeignEditable, matchShortcut, neighborPane, nextWaiting, singleFlight, tabIndexFor,
+  tildify,
   type Editor, type PaneRect,
 } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
+import { startPromptQueue } from "@/lib/terminal/prompt-queue"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
+import { onOpenTaskSheet } from "@/lib/terminal/task-open"
+import { needsTrust } from "@/lib/terminal/workspace"
+import { useCipherKey } from "@/lib/use-cipher-key"
 import {
-  onClosePane, terminalGhPr, terminalGitInfo, terminalOpenPath, terminalSetViewing, terminalWorktreeRemove,
+  onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
+  terminalWorktreeRemove, terminalWorktreeTeardown,
   type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName } from "@/lib/terminal/agents"
 import { useInstalledAgents } from "./use-installed-agents"
-import { LaunchMenu } from "./launch-menu"
+import { LaunchMenu, openWorkspace } from "./launch-menu"
+import { TaskDialog } from "./task-dialog"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
 import { SearchDialog } from "./search-dialog"
@@ -54,10 +66,11 @@ const TOOL_PATH = "/app/workspaces"
 const showTab = (projectId: string, tab: TerminalTab) =>
   tab.file ? S().selectTab(projectId, tab.id) : S().focusTerminal(tabLeafIds(tab)[0])
 const GIT_POLL_MS = 5000
+/** Two tasks touching one file is slow news; 30 s is soon enough to hear it. */
+const CONFLICT_POLL_MS = 30_000
 /** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
 const PR_POLL_MS = 60_000
 /** Close enough to the minute a schedule names, without a timer that wakes every second. */
-const SCHEDULE_TICK_MS = 30_000
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
 /** Panes of the tab on screen (active project's active tab), read fresh from the store. */
@@ -110,19 +123,30 @@ function useWindowFocused() {
   return focused
 }
 
-/** Branch for every project + changed count for the active one; on show/focus and every 5 s while visible. */
-function useGitInfo(visible: boolean, activeProjectId: string | null) {
+const sameGit = (a: GitInfo | undefined, b: GitInfo) =>
+  a?.branch === b.branch && a?.changed === b.changed && a?.added === b.added && a?.deleted === b.deleted
+
+/**
+ * Branch and change counts per folder, keyed by path: a project's checkout and
+ * each worktree task's own. On show/focus and every 5 s while visible.
+ *
+ * A worktree task has its own branch and its own diff, so one poll per project
+ * could only ever show the project folder's. `singleFlight` per path is the
+ * backpressure: while a folder's read is slow, its next ticks are skipped
+ * rather than queued.
+ */
+function useGitInfo(visible: boolean) {
   const [git, setGit] = React.useState<Record<string, GitInfo>>({})
   const run = React.useMemo(() => singleFlight<string>(), [])
-  const projectsKey = useTerminalStore((s) => s.projects.map((p) => `${p.id}=${p.path}`).join("\n"))
+  const pathsKey = useTerminalStore((s) => gitPaths(s.projects).join("\n"))
   React.useEffect(() => {
     if (!visible) return
     const tick = () => {
-      for (const p of S().projects) {
-        run(p.id, () => terminalGitInfo(p.path, p.id === activeProjectId))
+      for (const path of gitPaths(S().projects)) {
+        run(path, () => terminalGitInfo(path, true))
           .then((info) => {
-            if (!info) return // previous call for this project still in flight
-            setGit((g) => (g[p.id]?.branch === info.branch && g[p.id]?.changed === info.changed ? g : { ...g, [p.id]: info }))
+            if (!info) return // previous call for this folder still in flight
+            setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
           })
           .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
       }
@@ -130,8 +154,53 @@ function useGitInfo(visible: boolean, activeProjectId: string | null) {
     tick()
     const h = setInterval(tick, GIT_POLL_MS)
     return () => clearInterval(h)
-  }, [visible, activeProjectId, projectsKey, run])
+  }, [visible, pathsKey, run])
   return git
+}
+
+/**
+ * Which tasks of a project are working on the same files, every 30 s while the
+ * window is visible. Only projects with two worktree tasks are asked at all, so
+ * this costs nothing in the common case of one task at a time.
+ *
+ * A shared file is a hint and the row says only that; git merges disjoint edits
+ * in one file without complaint, so calling it a conflict would cry wolf.
+ */
+function useConflicts(visible: boolean) {
+  const [conflicts, setConflicts] = React.useState<Record<string, Overlap[]>>({})
+  const run = React.useMemo(() => singleFlight<string>(), [])
+  const groupsKey = useTerminalStore((s) =>
+    conflictGroups(s.projects)
+      .map((g) => g.map((t) => `${t.tabId}@${t.path}:${t.base ?? ""}`).join(","))
+      .join("\n"),
+  )
+  React.useEffect(() => {
+    if (!visible) return
+    let live = true
+    const tick = () =>
+      run("all", async () => {
+        const next: Record<string, Overlap[]> = {}
+        for (const group of conflictGroups(S().projects)) {
+          const touched: Record<string, string[]> = {}
+          await Promise.all(
+            // A folder git cannot answer for (removed, mid-rebase) counts as
+            // having touched nothing rather than dropping the whole group.
+            group.map(async (t) => {
+              touched[t.tabId] = await terminalGitTouched(t.path, t.base).catch(() => [])
+            }),
+          )
+          Object.assign(next, overlaps(touched))
+        }
+        if (live) setConflicts(next)
+      }).catch(() => {})
+    tick()
+    const h = setInterval(tick, CONFLICT_POLL_MS)
+    return () => {
+      live = false
+      clearInterval(h)
+    }
+  }, [visible, groupsKey, run])
+  return conflicts
 }
 
 /**
@@ -169,11 +238,14 @@ const MERGE_METHODS = [["merge", "mergeCommit"], ["squash", "squashMerge"], ["re
  * each item types its command into the pane, so a merge or a push is still the user's keystroke.
  * PR items need `gh`; plain git ones do not, so the menu stays even without it.
  */
-function GitMenu({ gh, paneId, worktree, onArchive }: {
+function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
   gh: { available: boolean; pr: PullRequest | null } | null
   paneId: string | undefined
   /** The active tab is a worktree task, so it can be archived (closed, checkout offered up). */
   worktree: boolean
+  /** Task tabs only: whether this one is pinned, and the toggle. */
+  pinned?: boolean
+  onPin?: (on: boolean) => void
   onArchive: () => void
 }) {
   const t = useTranslations("Workspaces")
@@ -251,6 +323,12 @@ function GitMenu({ gh, paneId, worktree, onArchive }: {
           {worktree && (
             <>
               <DropdownMenuSeparator />
+              {onPin && (
+                <DropdownMenuItem onSelect={() => onPin(!pinned)}>
+                  {pinned ? <IconPinnedOff className="h-4 w-4" aria-hidden /> : <IconPin className="h-4 w-4" aria-hidden />}
+                  {pinned ? t("unpinTask") : t("pinTask")}
+                </DropdownMenuItem>
+              )}
               <DropdownMenuItem onSelect={onArchive}>
                 <IconArchive className="h-4 w-4" aria-hidden />
                 {t("archiveWorkspace")}
@@ -417,6 +495,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
   const [draft, setDraft] = React.useState("")
   const dnd = useTabReorder()
   const guardClose = useCloseGuard()
+  // A check command may come out of the repo file, which runs nothing untrusted.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
   const tabRefs = React.useRef(new Map<string, HTMLButtonElement>())
 
   const commit = (tabId: string) => {
@@ -425,6 +505,8 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
     setEditing(null)
   }
   const activeTab = project.tabs.find((tab) => tab.id === project.activeTabId)
+  // Pinned tasks lead here and in the sidebar, so ←/→ walk the order on screen.
+  const shownTabs = pinnedFirst(project.tabs)
   // Finder opens the folder this tab's panes run in — a worktree task's checkout
   // rather than the project folder when the tab has one. It goes through a pane
   // because that is the command that owns the system opener; any pane of the tab
@@ -452,11 +534,14 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           </span>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-1">
+          <ChecksMenu project={project} tabId={activeTab?.id} guarded={guarded} />
           <OpenInButton folder={tabFolder} paneId={anyPane} />
           <GitMenu
             gh={gh}
             paneId={anyPane}
             worktree={!!activeTab?.worktree}
+            pinned={activeTab?.task?.pinned === true}
+            onPin={activeTab?.task ? (on) => S().setTaskPinned(project.id, activeTab.id, on) : undefined}
             onArchive={() =>
               activeTab
               && guardClose(withHelpers(tabLeafIds(activeTab)), () => {
@@ -481,7 +566,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
       </div>
       <div className="flex h-8 items-center gap-1 px-2">
         <div role="tablist" aria-label={project.name} className="flex min-w-0 shrink items-center gap-1 overflow-x-auto">
-          {project.tabs.map((tab, i) => {
+          {shownTabs.map((tab, i) => {
             const active = tab.id === project.activeTabId
             // Blocked outranks finished when a tab has both; running needs no chip here.
             const roll = tabStatus(tab, statuses)
@@ -538,7 +623,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
                     }}
                     onKeyDown={(e) => {
                       // Roving tabindex: ←/→ (Home/End) select the neighbouring tab; F2 renames.
-                      const n = project.tabs.length
+                      const n = shownTabs.length
                       const to =
                         e.key === "ArrowRight" ? (i + 1) % n : e.key === "ArrowLeft" ? (i - 1 + n) % n
                           : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null
@@ -549,7 +634,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
                       }
                       if (to === null) return
                       e.preventDefault()
-                      const next = project.tabs[to]
+                      const next = shownTabs[to]
                       showTab(project.id, next)
                       tabRefs.current.get(next.id)?.focus()
                     }}
@@ -588,6 +673,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <PaneActions tab={activeTab} />
         </div>
       </div>
+      {trustDialog}
     </div>
   )
 }
@@ -638,26 +724,20 @@ export function TerminalLayout() {
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [schedulesOpen, setSchedulesOpen] = React.useState(false)
+  const [taskOpen, setTaskOpen] = React.useState(false)
+  // The palette's "New task" can come from outside this tool, before this mounted.
+  React.useEffect(() => onOpenTaskSheet(() => setTaskOpen(true)), [])
 
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
   const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
-  const git = useGitInfo(toolActive && windowFocused, project?.id ?? null)
+  const git = useGitInfo(toolActive && windowFocused)
+  const conflicts = useConflicts(toolActive && windowFocused)
   // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
   const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
 
   // Load once on mount (idempotent; a later app-wide listener may have done it already).
   React.useEffect(() => void S().load(), [])
-
-  // Schedules fire while this tool is open — there is no daemon in an offline app. Mounted is
-  // enough: looking at another tool shouldn't hold back a tab you asked for at 09:00. A tick only
-  // reads the store, and a missed one is caught by the next within the grace window.
-  React.useEffect(() => {
-    const tick = () => S().runDueSchedules()
-    tick()
-    const h = setInterval(tick, SCHEDULE_TICK_MS)
-    return () => clearInterval(h)
-  }, [])
 
   // Keep visited tabs mounted (hidden) so switching back doesn't reattach; unvisited tabs never spawn.
   const [mounted, setMounted] = React.useState<Set<string>>(() => new Set())
@@ -722,6 +802,9 @@ export function TerminalLayout() {
     }
   }, [])
 
+  // One watcher for held prompts, for as long as the workstation is open.
+  React.useEffect(() => startPromptQueue(), [])
+
   // Capture phase so the shortcut never reaches xterm's textarea.
   React.useEffect(() => {
     if (!toolActive) return
@@ -756,6 +839,9 @@ export function TerminalLayout() {
           break
         case "search":
           setSearchOpen(true)
+          break
+        case "prompt":
+          openPromptBox()
           break
         case "zoomPane":
           if (focused && visibleLeaves().includes(focused)) st.toggleZoom(focused)
@@ -804,6 +890,17 @@ export function TerminalLayout() {
     [home, t],
   )
 
+  const files = useTerminalStore((s) => s.projectFiles)
+  const key = useCipherKey()
+  // Commands and layouts can come out of the repo file, so the palette runs them through trust too.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
+  const projectIsRepo = !!git[project?.path ?? ""]?.branch
+  // This project's commands and saved layouts, whether its own or the repo file's.
+  const view = React.useMemo(
+    () => (project ? projectView(project, files) : { commands: [], workspaces: [], worktree: undefined }),
+    [project, files],
+  )
+
   // ⌘K actions while the Terminal is the open tool.
   const paletteGroup = React.useMemo((): PaletteActionGroup | null => {
     if (!toolActive) return null
@@ -824,6 +921,9 @@ export function TerminalLayout() {
       actions: [
         { id: "terminal-new-tab", title: t("newTab"), hint: "⌘T", Icon: IconPlus,
           run: withProject((p) => S().newTab(p.id, t("untitledTab", { n: nextTabNumber(p) }))) },
+        ...(projectIsRepo
+          ? [{ id: "terminal-new-task", title: t("newWorktreeTask"), Icon: IconGitBranch, run: () => setTaskOpen(true) }]
+          : []),
         ...agents.map(({ cmd, id }) => ({
           id: `terminal-start-${cmd}`, title: t("startAgent", { agent: agentName(id) }), Icon: IconTerminal2,
           run: withProject((p) => S().newTab(p.id, agentName(id), { run: cmd })),
@@ -845,10 +945,20 @@ export function TerminalLayout() {
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
         { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconFolderCode,
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
+        { id: "terminal-prompt", title: t("promptTitle"), hint: "⌘⇧P", Icon: IconTerminal2, run: () => openPromptBox() },
+        { id: "terminal-schedules", title: t("schedules"), Icon: IconRefresh, run: () => setSchedulesOpen(true) },
+        ...view.commands.map((c, i) => ({
+          id: `terminal-command-${i}`, title: c.name, keywords: [t("projectCommands"), c.command], Icon: IconTerminal2,
+          run: withProject((p) => guarded(() => S().newTab(p.id, c.name, { run: c.command }))),
+        })),
+        ...view.workspaces.map((w, i) => ({
+          id: `terminal-layout-${i}`, title: w.name, keywords: [t("savedLayouts")], Icon: IconLayoutColumns,
+          run: withProject((p) => guarded(() => void openWorkspace(p, w, key, t), needsTrust(w))),
+        })),
       ],
     }
-  }, [toolActive, t, addProject, agents])
-  usePaletteActions(paletteGroup)
+  }, [toolActive, t, addProject, agents, projectIsRepo, view, guarded, key])
+  usePaletteActions("terminal", paletteGroup)
 
   const removeProject = React.useCallback(
     async (p: TerminalProject) => {
@@ -864,20 +974,38 @@ export function TerminalLayout() {
     [confirm, t],
   )
 
-  const info = project ? git[project.id] : undefined
+  // The status bar follows the tab on screen: a worktree task's branch and diff are its own.
+  const info = git[activeTab?.worktree?.path ?? project?.path ?? ""]
   // Closing a worktree tab: offer to delete its checkout (the branch always stays).
   const offerRemoveWorktree = React.useCallback(
     async (wt: Worktree) => {
+      const teardown = view.worktree?.teardown
       const ok = await confirm({
         title: t("removeWorktreeTitle", { branch: wt.branch }),
-        description: t("removeWorktreeBody"),
+        description: teardown ? `${t("removeWorktreeBody")} ${t("removeWorktreeTeardown", { command: teardown })}` : t("removeWorktreeBody"),
         confirmLabel: t("removeWorktree"),
         cancelLabel: t("keepWorktree"),
         destructive: true,
       })
-      if (ok) terminalWorktreeRemove(wt.path).catch((e) => toast.error(errMsg(e)))
+      if (!ok) return
+      const remove = () => terminalWorktreeRemove(wt.path).catch((e) => toast.error(errMsg(e)))
+      if (!teardown) return void remove()
+      // The project file's command, so it waits on trust; a teardown that fails keeps
+      // the worktree, because its leftovers are the reason it was asked for.
+      guarded(() => {
+        void (async () => {
+          try {
+            const r = await terminalWorktreeTeardown(wt.path, teardown)
+            if (r.timedOut) return toast.error(t("teardownTimedOut"), { description: r.tail || undefined })
+            if (r.code !== 0) return toast.error(t("teardownFailed", { code: r.code }), { description: r.tail || undefined })
+          } catch (e) {
+            return toast.error(errMsg(e))
+          }
+          await remove()
+        })()
+      })
     },
-    [confirm, t],
+    [confirm, t, view, guarded],
   )
   // Status bar follows the focused pane's directory (OSC 7); the project folder until the shell reports one.
   const shownPath = (focusedId && activeLeaves.includes(focusedId) && cwds[focusedId]) || project?.path || ""
@@ -893,9 +1021,11 @@ export function TerminalLayout() {
       sidebar={
         <TerminalSidebar
           git={git}
+          conflicts={conflicts}
           onAddProject={addProject}
           onRemoveProject={removeProject}
           onSearch={() => setSearchOpen(true)}
+          onPrompt={() => openPromptBox()}
           onSchedules={project ? () => setSchedulesOpen(true) : undefined}
         />
       }
@@ -1002,6 +1132,8 @@ export function TerminalLayout() {
         />
       )}
       {schedulesOpen && project && <SchedulesDialog project={project} open onOpenChange={setSchedulesOpen} />}
+      {project && <TaskDialog project={project} open={taskOpen} onOpenChange={setTaskOpen} isRepo={projectIsRepo} />}
+      {trustDialog}
     </ToolSidebarLayout>
     </CloseGuardContext.Provider>
   )

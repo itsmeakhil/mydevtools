@@ -38,6 +38,21 @@ export async function terminalAttach(id: string, onMessage: (m: TerminalChunk) =
 
 export interface Worktree { path: string; branch: string }
 
+/** One check's outcome: its exit code, how long it took, and the last 40 lines it printed. */
+export interface CheckResult {
+  code: number
+  ms: number
+  tail: string
+  timedOut: boolean
+}
+/** Runs `command` in `cwd` through the user's login shell, outside any pane. 10 minute cap. */
+export const terminalRunCheck = (cwd: string, command: string) =>
+  invoke<CheckResult>("terminal_run_check", { cwd, command })
+
+/** Files this checkout has touched since it parted from `base` (its own branch's work). */
+export const terminalGitTouched = (path: string, base?: string) =>
+  invoke<string[]>("terminal_git_touched", { path, base: base ?? null })
+
 /** A path printed in a pane that exists (resolved against the pane's current directory). */
 export interface ResolvedPath { abs: string; isDir: boolean }
 export const terminalResolvePaths = (id: string, paths: string[]) =>
@@ -64,6 +79,11 @@ export const terminalFreePort = () => invoke<number>("terminal_free_port", {})
 export const terminalWorktreeList = (path: string) => invoke<Worktree[]>("terminal_worktree_list", { path })
 /** `git worktree remove` without --force; rejects with git's message when there are changes. */
 export const terminalWorktreeRemove = (path: string) => invoke<void>("terminal_worktree_remove", { path })
+/** The project file's `worktree.teardown`, run in the worktree before it goes (60 s cap). */
+/** Write the shipped mdt-* skills into this project; returns the paths written. */
+export const terminalInstallSkills = (path: string) => invoke<string[]>("terminal_install_skills", { path })
+export const terminalWorktreeTeardown = (path: string, command: string) =>
+  invoke<CheckResult>("terminal_worktree_teardown", { path, command })
 export const terminalWrite = (id: string, b64: string) => invoke<void>("terminal_write", { id, b64 })
 export const terminalResize = (id: string, cols: number, rows: number) =>
   invoke<void>("terminal_resize", { id, cols, rows })
@@ -71,7 +91,10 @@ export const terminalKill = (id: string) => invoke<void>("terminal_kill", { id }
 /** Drop the saved scrollback (⌘K), so a remount doesn't replay what was cleared. */
 export const terminalClearScrollback = (id: string) => invoke<void>("terminal_clear_scrollback", { id })
 export const terminalGitInfo = (path: string, withChanged: boolean) =>
-  invoke<{ branch: string | null; changed: number | null }>("terminal_git_info", { path, withChanged })
+  invoke<{ branch: string | null; changed: number | null; added: number | null; deleted: number | null }>(
+    "terminal_git_info",
+    { path, withChanged },
+  )
 
 /** One changed file: `status` is git's porcelain XY code (`??` = untracked). */
 export interface GitFile {
@@ -143,6 +166,13 @@ export interface SearchOpts { ignoreCase: boolean; regex: boolean }
  *  after `-e`, never a shell word. Rejects only when neither tool could run. 200 hits max. */
 export const terminalSearch = (path: string, query: string, opts?: SearchOpts) =>
   invoke<SearchHit[]>("terminal_search", { path, query, opts })
+
+/** One prompt the user typed to an agent in this folder, from that agent's own session log. */
+export interface TranscriptHit { agent: string; session?: string; ts: string; text: string }
+/** Prompts matching `query` in the agents' session logs for this folder, newest session first.
+ *  Read-only and bounded; a log that is missing or in a format we cannot read is no hits. */
+export const terminalTranscripts = (path: string, query: string) =>
+  invoke<TranscriptHit[]>("terminal_transcripts", { path, query })
 
 /** One agent rate-limit window still open; `resetsAt` is in seconds since the epoch. */
 export interface AgentUsage { agent: string; percent: number; windowMinutes: number; resetsAt: number }
@@ -217,6 +247,8 @@ export interface CheckpointPreview { changed: string[]; deleted: string[] }
 /** A pane's checkpoints, newest first. */
 export const terminalCheckpoints = (path: string, pane: string) =>
   invoke<Checkpoint[]>("terminal_checkpoints", { path, pane })
+/** True when this pane has no checkpoints because its worktree is too big to index in time. */
+export const terminalCheckpointTooBig = (pane: string) => invoke<boolean>("terminal_checkpoint_too_big", { pane })
 export const terminalCheckpointPreview = (path: string, pane: string, name: string) =>
   invoke<CheckpointPreview>("terminal_checkpoint_preview", { path, pane, name })
 /** Put the worktree back to `name`; a checkpoint of the current state is taken first. */

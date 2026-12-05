@@ -144,6 +144,119 @@ describe("db_schema", () => {
   })
 })
 
+describe("mongo tools", () => {
+  const mongo = conn({
+    id: "m1",
+    name: "docs",
+    sourceId: "mongodb",
+    readOnly: false,
+    config: { connectionString: "mongodb://u:hunter2@host:27017", dbType: "mongodb" },
+  })
+  const mreq = (args: Record<string, unknown>, tool = "db_find") =>
+    req({ tool, args, connections: ["c1", "m1"] })
+
+  beforeEach(() => mockList.mockResolvedValue([conn(), mongo]))
+
+  it("forces readOnly on every mongo call, whatever the arguments say", async () => {
+    ok({ documents: [{ _id: "1" }], total: 1 })
+    await DATA_TOOLS.db_find.run(
+      mreq({ connection: "m1", database: "app", collection: "users", readOnly: false }),
+    )
+    expect(mockFetch.mock.calls.at(-1)![0]).toBe("/api/nosql/documents/query")
+    expect(sentBody().readOnly).toBe(true)
+    expect(sentBody()).toMatchObject({ dbName: "app", collectionName: "users", limit: 100, skip: 0 })
+  })
+
+  it("caps the documents it asks for and the ones it returns", async () => {
+    ok({ documents: Array.from({ length: 600 }, (_, i) => ({ _id: i })), total: 9_000 })
+    const out = (await DATA_TOOLS.db_find.run(
+      mreq({ connection: "m1", database: "app", collection: "users", limit: 5_000 }),
+    )) as { documents: unknown[]; total: number; truncated?: true }
+    expect(sentBody().limit).toBe(ROW_LIMIT)
+    expect(out.documents).toHaveLength(ROW_LIMIT)
+    expect(out.truncated).toBe(true)
+    expect(out.total).toBe(9_000)
+  })
+
+  it("keeps a long document inside the cell cap", async () => {
+    ok({ documents: [{ blob: "x".repeat(CELL_MAX * 2) }], total: 1 })
+    const out = (await DATA_TOOLS.db_find.run(mreq({ connection: "m1", database: "a", collection: "b" }))) as {
+      documents: string[]
+    }
+    expect(out.documents[0]).toHaveLength(CELL_MAX + 1)
+  })
+
+  it("passes a pipeline through for the handler to validate", async () => {
+    ok({ documents: [], total: 0 })
+    await DATA_TOOLS.db_find.run(
+      mreq({ connection: "m1", database: "a", collection: "b", query: [{ $match: { x: 1 } }] }),
+    )
+    expect(sentBody().query).toEqual([{ $match: { x: 1 } }])
+  })
+
+  it("will not cross the engines, and needs both names", async () => {
+    await expect(DATA_TOOLS.db_find.run(mreq({ connection: "c1", database: "a", collection: "b" }))).rejects.toThrow(
+      "use db_query",
+    )
+    await expect(
+      DATA_TOOLS.db_query.run(mreq({ connection: "m1", sql: "select 1" }, "db_query")),
+    ).rejects.toThrow("use db_schema or db_find")
+    await expect(DATA_TOOLS.db_find.run(mreq({ connection: "m1", database: "a" }))).rejects.toThrow(
+      "needs a database and a collection",
+    )
+  })
+
+  it("never lets a mongo error carry the connection string back", async () => {
+    mockFetch.mockResolvedValue({
+      ok: false,
+      status: 500,
+      json: async () => ({ error: "failed to connect to mongodb://u:hunter2@host:27017" }),
+    })
+    await expect(
+      DATA_TOOLS.db_find.run(mreq({ connection: "m1", database: "a", collection: "b" })),
+    ).rejects.toThrow(/SANITIZED/)
+    await expect(
+      DATA_TOOLS.db_find.run(mreq({ connection: "m1", database: "a", collection: "b" })),
+    ).rejects.not.toThrow(/hunter2/)
+  })
+
+  it("walks databases, then collections, then one collection's fields", async () => {
+    ok({ databases: [{ name: "app" }, { name: "admin" }] })
+    const dbs = (await DATA_TOOLS.db_schema.run(mreq({ connection: "m1" }, "db_schema"))) as {
+      databases: string[]
+    }
+    expect(mockFetch.mock.calls.at(-1)![0]).toBe("/api/nosql/connect")
+    expect(dbs.databases).toEqual(["app", "admin"])
+
+    ok({ collections: [{ name: "users", type: "collection", documentCount: 12 }] })
+    const colls = (await DATA_TOOLS.db_schema.run(
+      mreq({ connection: "m1", database: "app" }, "db_schema"),
+    )) as { collections: { name: string }[] }
+    expect(mockFetch.mock.calls.at(-1)![0]).toBe("/api/nosql/collections")
+    expect(colls.collections.map((c) => c.name)).toEqual(["users"])
+
+    ok({ fields: [{ name: "_id", types: ["objectId"] }], sampleSize: 12 })
+    const fields = (await DATA_TOOLS.db_schema.run(
+      mreq({ connection: "m1", database: "app", collection: "users" }, "db_schema"),
+    )) as { fields: { name: string }[]; sampleSize: number }
+    expect(mockFetch.mock.calls.at(-1)![0]).toBe("/api/nosql/schema")
+    // A sample, not the whole collection.
+    expect(sentBody()).toMatchObject({ sampleMode: "first", sampleSize: 200 })
+    expect(fields.fields.map((f) => f.name)).toEqual(["_id"])
+    expect(fields.sampleSize).toBe(12)
+  })
+
+  it("stays invisible when the project did not grant it, and with the vault locked", async () => {
+    await expect(
+      DATA_TOOLS.db_find.run(req({ tool: "db_find", args: { connection: "m1", database: "a", collection: "b" } })),
+    ).rejects.toThrow("no connection: m1")
+    mockKey = null
+    await expect(DATA_TOOLS.db_find.run(mreq({ connection: "m1", database: "a", collection: "b" }))).rejects.toThrow(
+      "the vault is locked",
+    )
+  })
+})
+
 describe("oneStatement", () => {
   it("counts a boundary the way Rust's splitter does", () => {
     expect(oneStatement("select 1")).toBe(true)

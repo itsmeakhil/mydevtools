@@ -16,6 +16,17 @@ const KEEP: usize = 20;
 const ADD_TIMEOUT: Duration = Duration::from_secs(5);
 const REFS: &str = "refs/mdt/checkpoints";
 
+/// Panes whose worktree `add -A` ran past [`ADD_TIMEOUT`]. They have no undo, and the
+/// reason is worth saying: a panel showing "nothing to undo" would be a lie by omission.
+/// Remembered until the app quits — a worktree that big stays big.
+static TOO_BIG: std::sync::LazyLock<std::sync::Mutex<std::collections::HashSet<String>>> =
+    std::sync::LazyLock::new(Default::default);
+
+/// Did this pane's last checkpoint attempt give up on indexing the worktree?
+pub fn too_big(pane: &str) -> bool {
+    TOO_BIG.lock().unwrap().contains(pane)
+}
+
 #[derive(Serialize, Clone, Debug, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Checkpoint {
@@ -260,11 +271,23 @@ pub async fn terminal_checkpoints_clear(path: String, pane: String) -> Result<()
 /// A turn is starting in `dir`: snapshot it off the caller's thread. Best effort —
 /// a pane outside a repo, or a worktree too big to index in time, simply gets none.
 pub fn take_async(dir: String, pane: String) {
-    std::thread::spawn(move || {
-        if let Err(e) = take(Path::new(&dir), &pane) {
+    std::thread::spawn(move || match take(Path::new(&dir), &pane) {
+        Ok(_) => {
+            TOO_BIG.lock().unwrap().remove(&pane);
+        }
+        Err(e) => {
+            if e == "too large" {
+                TOO_BIG.lock().unwrap().insert(pane.clone());
+            }
             eprintln!("checkpoint {pane}: {e}");
         }
     });
+}
+
+/// Whether this pane has no undo because its worktree could not be indexed in time.
+#[tauri::command]
+pub async fn terminal_checkpoint_too_big(pane: String) -> bool {
+    too_big(&pane)
 }
 
 #[cfg(test)]
@@ -361,6 +384,23 @@ mod tests {
         assert!(left.windows(2).all(|w| w[0].name < w[1].name));
         clear(&r, "p").unwrap();
         assert!(list(&r, "p").unwrap().is_empty());
+    }
+
+    /// The "no undo, and here is why" flag: set when indexing gave up, cleared by the
+    /// next checkpoint that works, so a pane that shrank stops claiming it has none.
+    #[test]
+    fn a_pane_that_could_not_be_indexed_is_remembered_until_one_works() {
+        let r = repo("toobig");
+        assert!(!too_big("tb-pane"));
+        TOO_BIG.lock().unwrap().insert("tb-pane".into());
+        assert!(too_big("tb-pane"));
+        take_async(r.to_str().unwrap().to_string(), "tb-pane".into());
+        let start = std::time::Instant::now();
+        while too_big("tb-pane") && start.elapsed() < Duration::from_secs(5) {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert!(!too_big("tb-pane"), "a checkpoint that worked clears the flag");
+        assert_eq!(list(&r, "tb-pane").unwrap().len(), 1);
     }
 
     #[test]

@@ -5,11 +5,12 @@ import { useLocale, useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
   IconArrowBackUp, IconChevronRight, IconExternalLink, IconFileDiff, IconFiles, IconFold, IconFoldDown, IconGitBranch,
-  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconX,
+  IconGitCommit, IconGitPullRequest, IconHistory, IconMinus, IconPlus, IconRefresh, IconRobot, IconSparkles, IconX,
 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { useConfirm } from "@/components/confirm-dialog"
+import { Lines } from "./lines"
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -18,9 +19,11 @@ import { tabLeafIds } from "@/lib/terminal/layout"
 import { allDirPaths, buildChangesTree, statusKind, statusLetter, type TreeNode } from "@/lib/terminal/changes-tree"
 import { ago, singleFlight } from "@/lib/terminal/util"
 import { typeInPane } from "@/lib/terminal/pane-input"
+import { askAboutDiff } from "@/lib/terminal/ask-agent"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { openExternal } from "@/lib/desktop/external-links"
 import {
-  terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints,
+  terminalCheckpointPreview, terminalCheckpointRestore, terminalCheckpoints, terminalCheckpointTooBig,
   terminalGitBranches, terminalGitChanges, terminalGitCommit, terminalGitCommits, terminalGitDiscard,
   terminalGitStage, terminalGitUnstage, terminalOpenPath,
   type GitChanges, type GitCommit, type GitFile, type PullRequest,
@@ -41,18 +44,6 @@ const TABS = [
 ] as const
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const S = () => useTerminalStore.getState()
-
-/** `+12` / `−3`, hidden when zero so a rename or a binary file stays quiet. */
-function Lines({ added, deleted }: { added: number; deleted: number }) {
-  const t = useTranslations("Workspaces")
-  if (!added && !deleted) return null
-  return (
-    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
-      {added > 0 && <span className="text-success" aria-label={t("linesAdded", { count: added })}>+{added}</span>}
-      {deleted > 0 && <span className="text-destructive" aria-label={t("linesDeleted", { count: deleted })}>−{deleted}</span>}
-    </span>
-  )
-}
 
 const LETTER_CLASS: Record<ReturnType<typeof statusKind>, string> = {
   added: "text-success",
@@ -145,6 +136,13 @@ const Row = React.memo(function Row({ node, depth, open, onToggle, onOpen, onAct
       {node.kind === "file" ? <Lines added={node.file.added} deleted={node.file.deleted} /> : !open && <Lines added={node.added} deleted={node.deleted} />}
       {node.kind === "file" && (
         <span className="flex shrink-0 items-center">
+          <RowAction
+            label={t("commentToAgent")}
+            icon={IconSparkles}
+            // The file, not its diff: nothing here produces a unified diff, and the
+            // agent can read the working tree itself.
+            onClick={() => openPromptBox({ text: askAboutDiff({ path: node.path }) })}
+          />
           <RowAction label={t("discardFile")} icon={IconArrowBackUp} onClick={() => onAct(node.file, "discard")} />
           <RowAction
             label={node.file.staged ? t("unstage") : t("stage")}
@@ -434,7 +432,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
     try {
       const [last] = await terminalCheckpoints(project.path, paneId)
       if (!last) {
-        toast.error(t("noCheckpoint"))
+        // No undo for two very different reasons; saying which is the difference
+        // between "nothing happened yet" and "this folder never gets one".
+        toast.error((await terminalCheckpointTooBig(paneId).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
         return
       }
       const p = await terminalCheckpointPreview(project.path, paneId, last.name)

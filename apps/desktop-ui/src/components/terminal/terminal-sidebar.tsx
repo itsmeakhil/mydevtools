@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
-import { IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
+import { IconAlertTriangle, IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconMessage, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
 import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { TaskDialog } from "@/components/terminal/task-dialog"
@@ -16,11 +16,16 @@ import {
   type AgentUsage, type PromptInfo, type PullRequest, type ToolFact,
 } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
-import { needsYou, projectWaitingCount, tabStatus, type NeedsYouItem, type TermStatus } from "@/lib/terminal/status"
+import {
+  needsYou, pinnedFirst, projectWaitingCount, readyToReview, tabStatus,
+  type NeedsYouItem, type ReadyTask, type TermStatus,
+} from "@/lib/terminal/status"
+import type { Overlap } from "@/lib/terminal/conflicts"
 import { ago, duration } from "@/lib/terminal/util"
 import { agentName } from "@/lib/terminal/agents"
 import { promptView } from "@/lib/terminal/agent-facts"
 import { cn } from "@/lib/utils"
+import { Lines } from "./lines"
 
 export function StatusDot({ status }: { status: TermStatus | undefined }) {
   const t = useTranslations("Workspaces")
@@ -53,7 +58,13 @@ export function terminalLabel(tab: TerminalTab, id: string, titles: Record<strin
   return tab.terminalNames[id] ?? titles[id] ?? (ids.length > 1 ? `${tab.name} · ${ids.indexOf(id) + 1}` : tab.name)
 }
 
-export interface GitInfo { branch: string | null; changed: number | null }
+export interface GitInfo {
+  branch: string | null
+  changed: number | null
+  /** Lines behind the changed files; null until a poll has read the diff. */
+  added: number | null
+  deleted: number | null
+}
 
 // Tab being dragged (tab bar chip or sidebar row); module-level so both surfaces share it.
 let dragging: { projectId: string; tabId: string } | null = null
@@ -101,6 +112,61 @@ function useClock() {
     return () => clearInterval(h)
   }, [])
   return now
+}
+
+/**
+ * Tasks whose agent has finished and that nobody has looked at yet, across every
+ * project. The counterpart of Needs-you: that box is work that is stuck, this one
+ * is work that is done. Neither replaces the project list below — they are a view
+ * of state over the same tabs, not a second way to organise them.
+ */
+function ReadyBox({ git }: { git: Record<string, GitInfo> }) {
+  const t = useTranslations("Workspaces")
+  const projects = useTerminalStore((s) => s.projects)
+  const prs = useTerminalStore((s) => s.prs)
+  const items = React.useMemo(() => readyToReview(projects), [projects])
+  if (!items.length) return null
+  return (
+    <div className="mx-2 mt-2 rounded-xl border border-success/40 bg-success/[0.08] p-1.5">
+      <p className="px-1.5 pb-1 pt-0.5 text-[11px] font-semibold text-foreground">
+        {t("readyToReview", { count: items.length })}
+      </p>
+      {items.map((it) => (
+        <ReadyRow key={it.tabId} item={it} git={git[it.folder]} pr={prs[it.folder]} t={t} />
+      ))}
+    </div>
+  )
+}
+
+function ReadyRow({ item, git, pr, t }: {
+  item: ReadyTask
+  git?: GitInfo
+  pr?: PullRequest | null
+  t: ReturnType<typeof useTranslations<"Workspaces">>
+}) {
+  const open = () => {
+    const s = useTerminalStore.getState()
+    s.selectTab(item.projectId, item.tabId)
+    // Focus a pane as well, so the tab opens where the work happened.
+    if (item.paneId) s.focusTerminal(item.paneId)
+  }
+  return (
+    <div className="flex items-center gap-1.5 rounded-lg px-1.5 py-1 transition-colors hover:bg-foreground/[0.05]">
+      <button type="button" onClick={open} className="flex min-w-0 flex-1 items-baseline gap-2 text-left text-[13px] text-foreground/90">
+        <span className="min-w-0 truncate">{`${item.projectName} / ${item.tabName}`}</span>
+        {pr?.number !== undefined && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">#{pr.number}</span>}
+        {git && <Lines added={git.added ?? 0} deleted={git.deleted ?? 0} />}
+      </button>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="h-6 shrink-0 px-2 text-[11px]"
+        onClick={() => useTerminalStore.getState().setTaskReview(item.projectId, item.tabId, "reviewed")}
+      >
+        {t("markReviewed")}
+      </Button>
+    </div>
+  )
 }
 
 function NeedsYouBox() {
@@ -241,7 +307,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap, checksBad,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -254,6 +320,14 @@ const TerminalRow = React.memo(function TerminalRow({
   /** PR number of this workspace's folder, when the top bar has already asked `gh` about it. */
   pr?: number
   prState?: string
+  /** Lines changed in this workspace's folder, from the sidebar's own git poll. */
+  git?: GitInfo
+  /** How long this pane has been running ("3m"), while it is. */
+  runningFor?: string
+  /** "also changed in <task>" plus the files, when another task shares them. */
+  overlap?: string
+  /** Failing checks of this tab's last run; 0 means they all passed, undefined means none ran. */
+  checksBad?: number
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -320,17 +394,36 @@ const TerminalRow = React.memo(function TerminalRow({
         </span>
       )}
       {branch && <span className="min-w-0 max-w-[40%] shrink truncate font-mono text-[11px] text-muted-foreground">{branch}</span>}
-      {age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
+      {checksBad !== undefined && (
+        <span
+          className={cn("shrink-0 text-[11px] tabular-nums", checksBad > 0 ? "text-destructive" : "text-success")}
+          title={checksBad > 0 ? t("checksFailedCount", { count: checksBad }) : t("checksPassed")}
+        >
+          {checksBad > 0 ? `✕${checksBad}` : "✓"}
+        </span>
+      )}
+      {overlap && (
+        <span className="flex shrink-0 items-center text-warning" title={overlap} aria-label={overlap}>
+          <IconAlertTriangle className="size-3.5" aria-hidden />
+        </span>
+      )}
+      {git && <Lines added={git.added ?? 0} deleted={git.deleted ?? 0} />}
+      {runningFor
+        ? <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{t("runningFor", { duration: runningFor })}</span>
+        : age && <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{age}</span>}
     </button>
   )
 })
 
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, branch, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
+  project, active, git, conflicts, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
-  branch: string | null | undefined
+  /** Branch and line counts per folder, keyed by path: the project's and each worktree task's. */
+  git: Record<string, GitInfo>
+  /** Overlapping files per tab id, from the conflict poll. */
+  conflicts: Record<string, Overlap[]>
   waiting: number
   statuses: Record<string, TermStatus>
   agents: Record<string, string>
@@ -346,12 +439,24 @@ const ProjectRow = React.memo(function ProjectRow({
   const locale = useLocale()
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
+  const runningSince = useTerminalStore((s) => s.runningSince)
+  const checks = useTerminalStore((s) => s.checks)
+  const branch = git[project.path]?.branch
+  /** The tooltip for a task that shares files with another: who, then up to five files. */
+  const overlapTitle = (tabId: string) => {
+    const list = conflicts[tabId]
+    if (!list?.length) return undefined
+    const names = list.map((o) => project.tabs.find((x) => x.id === o.with)?.name).filter(Boolean).join(", ")
+    if (!names) return undefined
+    const files = [...new Set(list.flatMap((o) => o.files))].slice(0, 5)
+    return [t("alsoChangedIn", { task: names }), ...files].join("\n")
+  }
   const open = !project.collapsed
   const children = useTerminalStore((s) => s.children)
   const [newWorkspace, setNewWorkspace] = React.useState(false)
   // One workspace row per tab. A tab with a single pane is that row — same as before, so its
   // live shell title and rename still work; only split tabs and file tabs get a header of their own.
-  const blocks = project.tabs.map((tab) => ({ tab, panes: tabPanes(tab, children) }))
+  const blocks = pinnedFirst(project.tabs).map((tab) => ({ tab, panes: tabPanes(tab, children) }))
 
   return (
     <div>
@@ -416,7 +521,12 @@ const ProjectRow = React.memo(function ProjectRow({
           >
             {blocks.map(({ tab, panes }) => {
               const lone = panes.length === 1 && !tab.file
-              const pr = tab.file ? null : prs[tab.worktree?.path ?? project.path]
+              const folder = tab.worktree?.path ?? project.path
+              const pr = tab.file ? null : prs[folder]
+              // A pane that has been running a while says so instead of its age:
+              // "how long has this been going" is the live question of the two.
+              const since = lone ? runningSince[panes[0].id] : undefined
+              const running = since !== undefined && now - since >= 10_000
               return (
                 <React.Fragment key={tab.id}>
                   <TerminalRow
@@ -433,6 +543,10 @@ const ProjectRow = React.memo(function ProjectRow({
                     file={!!tab.file}
                     pr={pr?.number}
                     prState={pr?.state}
+                    git={tab.file ? undefined : git[folder]}
+                    runningFor={running && since !== undefined ? duration(now - since, locale) : undefined}
+                    overlap={overlapTitle(tab.id)}
+                    checksBad={checks[tab.id] ? checks[tab.id].filter((r) => r.code !== 0).length : undefined}
                   />
                   {!lone
                     && panes.map((r) => (
@@ -532,13 +646,17 @@ function ActionButton({ icon: Icon, label, shortcut, onClick }: {
 }
 
 export function TerminalSidebar({
-  git, onAddProject, onRemoveProject, onSearch, onSchedules,
+  git, conflicts, onAddProject, onRemoveProject, onSearch, onPrompt, onSchedules,
 }: {
   git: Record<string, GitInfo>
+  /** Tasks working on the same files, by tab id; a hint, never a verdict. */
+  conflicts: Record<string, Overlap[]>
   onAddProject: () => void
   onRemoveProject: (p: TerminalProject) => void
   /** Opens the search + History dialog (⌘⇧F). */
   onSearch: () => void
+  /** Opens the prompt box (⌘⇧P). */
+  onPrompt: () => void
   /** Opens the active project's Schedules; absent while there is no project to schedule for. */
   onSchedules?: () => void
 }) {
@@ -571,11 +689,13 @@ export function TerminalSidebar({
           long enough to push anything under it out of sight. */}
       <div className="shrink-0 border-b border-border p-2">
         <ActionButton icon={IconSearch} label={t("searchTitle")} shortcut="⌘⇧F" onClick={onSearch} />
+        <ActionButton icon={IconMessage} label={t("promptTitle")} shortcut="⌘⇧P" onClick={onPrompt} />
         {onSchedules && <ActionButton icon={IconClock} label={t("schedules")} onClick={onSchedules} />}
         <ActionButton icon={IconFolderPlus} label={t("addProject")} onClick={onAddProject} />
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-2">
         <NeedsYouBox />
+        <ReadyBox git={git} />
         {projects.length > 0 && (
           <p className="px-4 pb-1 pt-3 text-[11px] font-semibold text-muted-foreground/70">{t("projects")}</p>
         )}
@@ -584,7 +704,8 @@ export function TerminalSidebar({
             key={p.id}
             project={p}
             active={p.id === activeId}
-            branch={git[p.id]?.branch}
+            git={git}
+            conflicts={conflicts}
             waiting={projectWaitingCount(p, statuses)}
             statuses={statuses}
             agents={agents}

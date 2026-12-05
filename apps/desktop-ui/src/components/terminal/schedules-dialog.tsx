@@ -2,17 +2,23 @@
 
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
-import { IconTrash } from "@tabler/icons-react"
+import { IconPlayerPlay, IconTrash } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
-import { dueAt } from "@/lib/terminal/schedules"
+import { dueAt, type Schedule } from "@/lib/terminal/schedules"
+import { runScheduleNow } from "@/lib/terminal/schedule-run"
+import { envSetName, loadEnvSets, type EnvSet } from "@/lib/terminal/env-sets"
+import { useCipherKey } from "@/lib/use-cipher-key"
+import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
 const S = () => useTerminalStore.getState()
+const NONE = "__none__"
 
 /** Each weekday once, with the locale's own name for it. Sunday first, matching `Date.getDay()`. */
 function useWeekdays(locale: string) {
@@ -57,6 +63,24 @@ function Days({ days, onToggle, hint }: { days: number[]; onToggle: (day: number
   )
 }
 
+/** How the last run ended, when the app was open to see it end. */
+function LastRun({ s }: { s: Schedule }) {
+  const t = useTranslations("Workspaces")
+  const locale = useLocale()
+  const last = s.log?.[s.log.length - 1]
+  if (!last) return null
+  const when = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(last.at)
+  return (
+    <span className={cn("block truncate text-[11px]", last.code ? "text-destructive" : "text-muted-foreground")}>
+      {last.code === undefined
+        ? t("scheduleRanAt", { when })
+        : last.code === 0
+          ? t("scheduleRanOk", { when })
+          : t("scheduleRanFailed", { when, code: last.code })}
+    </span>
+  )
+}
+
 /**
  * The project's timed tabs. A schedule opens a tab and types its command, at a time of day, on the
  * days you pick — while this tool is open. There is no daemon and no backend: an app that is quit
@@ -76,6 +100,27 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
   const [command, setCommand] = React.useState("")
   const [at, setAt] = React.useState("09:00")
   const [days, setDays] = React.useState<number[]>([])
+  const [every, setEvery] = React.useState("")
+  const [worktree, setWorktree] = React.useState(false)
+  const [envName, setEnvName] = React.useState("")
+  const key = useCipherKey()
+  const [sets, setSets] = React.useState<EnvSet[]>([])
+  const say = React.useCallback(
+    (k: string, values?: Record<string, string>) => void toast.error(t(k, values)),
+    [t],
+  )
+
+  React.useEffect(() => {
+    if (!open || !key) return
+    let live = true
+    loadEnvSets(key).then((x) => live && setSets(x), () => {})
+    return () => {
+      live = false
+    }
+  }, [open, key])
+
+  // Minutes, as typed: a blank or 0 means "at a time of day" instead.
+  const interval = Math.max(0, Math.floor(Number(every) || 0))
 
   const toggleDay = (list: number[], day: number) => (list.includes(day) ? list.filter((d) => d !== day) : [...list, day])
   // The row reads the clock the way the input writes it — 10:46 PM where the machine says so.
@@ -88,11 +133,23 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
   const add = (e: React.FormEvent) => {
     e.preventDefault()
     const cmd = command.trim()
-    if (!cmd || !at) return
-    S().addSchedule({ projectId: project.id, name: name.trim(), command: cmd, at, days })
+    if (!cmd || (!at && !interval)) return
+    S().addSchedule({
+      projectId: project.id,
+      name: name.trim(),
+      command: cmd,
+      at,
+      days,
+      ...(interval && { every: interval }),
+      ...(worktree && { worktree: true }),
+      ...(envName && { envName }),
+    })
     setName("")
     setCommand("")
     setDays([])
+    setEvery("")
+    setWorktree(false)
+    setEnvName("")
   }
 
   return (
@@ -109,11 +166,22 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
             {mine.map((s) => (
               <li key={s.id} className="grid gap-1 rounded-md border border-border px-2 py-1.5 text-[13px]">
                 <span className="flex items-center gap-2">
-                  <span className="shrink-0 tabular-nums">{clock(s.at)}</span>
+                  <span className="shrink-0 tabular-nums">{s.every ? t("scheduleEveryMins", { minutes: s.every }) : clock(s.at)}</span>
                   <span className="min-w-0 flex-1">
                     {s.name && <span className="block truncate">{s.name}</span>}
                     <span className="block truncate font-mono text-[12px] text-muted-foreground">{s.command}</span>
+                    <LastRun s={s} />
                   </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 shrink-0"
+                    aria-label={t("scheduleRunNow")}
+                    title={t("scheduleRunNow")}
+                    onClick={() => void runScheduleNow(s.id, key, say)}
+                  >
+                    <IconPlayerPlay className="h-3.5 w-3.5" />
+                  </Button>
                   <Switch
                     checked={!s.off}
                     aria-label={t("scheduleToggle", { name: s.name || s.command })}
@@ -130,11 +198,13 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
                     <IconTrash className="h-3.5 w-3.5" />
                   </Button>
                 </span>
-                <Days
-                  days={s.days ?? []}
-                  hint={t("scheduleEveryDay")}
-                  onToggle={(day) => S().updateSchedule(s.id, { days: toggleDay(s.days ?? [], day) })}
-                />
+                {!s.every && (
+                  <Days
+                    days={s.days ?? []}
+                    hint={t("scheduleEveryDay")}
+                    onToggle={(day) => S().updateSchedule(s.id, { days: toggleDay(s.days ?? [], day) })}
+                  />
+                )}
               </li>
             ))}
           </ul>
@@ -147,15 +217,53 @@ export function SchedulesDialog({ project, open, onOpenChange }: {
             </div>
             <div className="grid gap-1.5">
               <Label htmlFor="sched-at">{t("scheduleTime")}</Label>
-              <Input id="sched-at" type="time" value={at} onChange={(e) => setAt(e.target.value)} className="w-28 tabular-nums" />
+              <Input
+                id="sched-at"
+                type="time"
+                value={at}
+                disabled={!!interval}
+                onChange={(e) => setAt(e.target.value)}
+                className="w-28 tabular-nums"
+              />
             </div>
           </div>
+          <div className="grid grid-cols-[1fr_auto] items-end gap-2">
+            <div className="grid gap-1.5">
+              <Label htmlFor="sched-every">{t("scheduleEvery")}</Label>
+              <Input
+                id="sched-every"
+                inputMode="numeric"
+                value={every}
+                onChange={(e) => setEvery(e.target.value.replace(/\D/g, ""))}
+                placeholder={t("scheduleEveryPlaceholder")}
+                className="w-28 tabular-nums"
+              />
+            </div>
+            <label className="flex items-center gap-2 pb-2 text-[13px]">
+              <Switch checked={worktree} onCheckedChange={setWorktree} aria-label={t("scheduleWorktree")} />
+              {t("scheduleWorktree")}
+            </label>
+          </div>
+          {key && sets.length > 0 && (
+            <div className="grid gap-1.5">
+              <Label htmlFor="sched-env">{t("taskEnv")}</Label>
+              <Select value={envName || NONE} onValueChange={(v) => setEnvName(v === NONE ? "" : v)}>
+                <SelectTrigger id="sched-env"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={NONE}>{t("taskNone")}</SelectItem>
+                  {sets.map((x, i) => (
+                    <SelectItem key={i} value={envSetName(x)}>{envSetName(x)}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           <div className="grid gap-1.5">
             <Label htmlFor="sched-cmd">{t("commandLine")}</Label>
             <Input id="sched-cmd" value={command} onChange={(e) => setCommand(e.target.value)} placeholder="claude" className="font-mono" />
           </div>
-          <Days days={days} hint={t("scheduleEveryDay")} onToggle={(day) => setDays((d) => toggleDay(d, day))} />
-          <Button type="submit" size="sm" disabled={!command.trim() || !at} className="justify-self-end">{t("addCommand")}</Button>
+          {!interval && <Days days={days} hint={t("scheduleEveryDay")} onToggle={(day) => setDays((d) => toggleDay(d, day))} />}
+          <Button type="submit" size="sm" disabled={!command.trim() || (!at && !interval)} className="justify-self-end">{t("addCommand")}</Button>
         </form>
       </DialogContent>
     </Dialog>

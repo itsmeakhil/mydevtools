@@ -76,6 +76,9 @@ import { useEnvironmentsState, useEnvironmentsActions } from "./context/environm
 import { useHistoryState, useHistoryActions } from "./context/history-context"
 import { isMacPlatform, matchShortcut, shortcutHint, type ShortcutId } from "@/lib/api-client/shortcuts"
 import { usePaletteActions, type PaletteAction } from "@/lib/palette-actions"
+import { responsePrompt } from "@/lib/api-client/ask-agent-response"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
+import { useMasterKeyStore } from "@/store/master-key-store"
 
 const EnvironmentManager = dynamic(
     () => import("./environment-manager").then(m => ({ default: m.EnvironmentManager })),
@@ -307,6 +310,22 @@ function ApiClientInner() {
         return vars
     }, [globalVariables, activeCollection, activeEnvironmentVariables, secretVariables])
     const openSaveExample = React.useCallback(() => setSaveExampleOpen(true), [])
+
+    /** Hands this response to the prompt box, with the request's own secrets masked out. */
+    const askAgentAboutResponse = () => {
+        const res = activeTab.response
+        if (!res) return
+        void responsePrompt(
+            {
+                name: activeTab.name,
+                method: activeTab.method,
+                url: activeTab.url,
+                texts: [activeTab.url, JSON.stringify({ headers: activeTab.headers, body: activeTab.body, auth: activeTab.auth })],
+            },
+            { status: res.status, statusText: res.statusText, body: res.body },
+            useMasterKeyStore.getState().encryptionKey,
+        ).then((text) => openPromptBox({ text }))
+    }
 
     // Scroll position memory for mobile panel toggle
     const scrollMemory = React.useRef<{ request: number; response: number }>({ request: 0, response: 0 })
@@ -1390,7 +1409,7 @@ function ApiClientInner() {
             ],
         }
     }, [t, tNav, tNet, tPlugins, isMac, runShortcut, addTab, duplicateTab, environments, setActiveEnvId, handleRunInTerminal])
-    usePaletteActions(paletteGroup)
+    usePaletteActions("api-client", paletteGroup)
 
     // Desktop request column — reused whether it sits full-width (no response yet)
     // or inside the resizable split (once a response exists / is loading).
@@ -1790,7 +1809,7 @@ function ApiClientInner() {
                                     onScroll={(e) => { scrollMemory.current.response = (e.target as HTMLDivElement).scrollTop }}
                                 >
                                     <div className="p-4">
-                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} />
+                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
                                     </div>
                                 </div>
                             </>
@@ -1807,7 +1826,7 @@ function ApiClientInner() {
                                         <ResizableHandle className="hover:bg-primary/40 transition-colors" />
                                         <ResizablePanel id="response" order={2} defaultSize={50} minSize={30} className="flex flex-col h-full">
                                             <div className="p-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
-                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} />
+                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
                                             </div>
                                         </ResizablePanel>
                                     </>

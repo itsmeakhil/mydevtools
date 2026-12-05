@@ -4,6 +4,9 @@ import React, { useEffect, useRef } from 'react';
 import { ClientLayout } from '../../components/sidebar/client-layout';
 import { MasterPasswordGate } from '@/components/master-password-gate';
 import { AgentRequestHost } from '@/components/agent/agent-request-host';
+import { PromptBoxHost } from '@/components/terminal/prompt-box-host';
+import { NewTaskAction } from '@/components/terminal/new-task-action';
+import { ScheduleHost } from '@/components/terminal/schedule-host';
 import { useMasterKeyStore } from '@/store/master-key-store';
 import { clearMasterKey } from '@/lib/key-storage';
 import { getMasterVaultOrNull } from '@/lib/global-vault-api';
@@ -66,6 +69,9 @@ export function AppContent({ children }: { children: React.ReactNode }) {
     <>
       <MasterPasswordGate />
       <AgentRequestHost />
+      <PromptBoxHost />
+      <NewTaskAction />
+      <ScheduleHost />
       <VaultKeyRestorer />
       <IdleLock />
       <ClientLayout>{children}</ClientLayout>

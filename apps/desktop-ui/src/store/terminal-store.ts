@@ -3,12 +3,13 @@ import { toast } from "sonner"
 import { cloneLayout, leaf, splitAt, removeLeaf, tabLeafIds, setSizes, replaceLeaf, type SplitNode } from "@/lib/terminal/layout"
 import { needsAttention, type StatusSource, type TermStatus } from "@/lib/terminal/status"
 import {
-  loadTerminalState, saveTerminalState, terminalKill, terminalSetProjectPrefs, terminalProjectFileRead, terminalProjectFileWrite,
+  loadTerminalState, saveTerminalState, terminalKill, terminalRunCheck, terminalSetProjectPrefs, terminalProjectFileRead,
+  terminalProjectFileWrite,
   type AgentFact, type AgentTools, type CommandEnd, type LocalPort, type PullRequest, type ToolFact, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { promptTitle } from "@/lib/terminal/agent-facts"
 import { resumeCommand } from "@/lib/terminal/agents"
-import { isDue, type Schedule } from "@/lib/terminal/schedules"
+import { isDue, LOG_KEEP, type Schedule, type ScheduleRun } from "@/lib/terminal/schedules"
 import { parseProjectConfig, serializeProjectConfig, type ProjectConfigV1, type Workspace } from "@/lib/terminal/project-config"
 import { configHash } from "@/lib/terminal/trust"
 import { clampFontSize, DEFAULT_PREFS, FONT_SIZE, normalizePrefs, type TerminalPrefs } from "@/lib/terminal/util"
@@ -61,6 +62,8 @@ export interface TerminalProject {
   agentsCanSpawn?: boolean
   /** Agent tool groups this project allows (`lib/agent-tools`). Everything is off when absent. */
   agentTools?: AgentTools
+  /** Run the project's checks whenever a task's pane finishes. Off by default. */
+  runChecksOnDone?: boolean
 }
 
 export interface SavedLayout { name: string; layout: SplitNode }
@@ -98,10 +101,28 @@ export function projectView(p: TerminalProject, files: Record<string, ProjectFil
     fromFile: !!f,
     commands: f ? (f.config.commands ?? []) : (p.commands ?? []),
     workspaces: (f ? (f.config.workspaces ?? []) : (p.layouts ?? [])) as Workspace[],
+    // Only a repo file can ask for setup/teardown; there is no UI to type them locally.
+    worktree: f?.config.worktree,
   }
 }
 
-export interface SavedCommand { name: string; command: string }
+/** One finished check, kept for the row and the output dialog. */
+export interface CheckRun {
+  name: string
+  code: number
+  ms: number
+  tail: string
+  timedOut?: boolean
+  /** When it finished (ms). */
+  at: number
+}
+
+export interface SavedCommand {
+  name: string
+  command: string
+  /** Also a check: run outside a pane in the task's folder, for its exit code and output tail. */
+  check?: boolean
+}
 
 /**
  * Number for the project's next untitled tab. Older saves lack `tabSeq`: use the highest trailing
@@ -158,6 +179,20 @@ interface TerminalState extends TerminalPersisted {
    */
   prs: Record<string, PullRequest | null>
   setPr: (folder: string, pr: PullRequest | null) => void
+  /**
+   * Last run of each check, per tab id. Not persisted: a check's answer is only
+   * true of the tree it ran against, and that has moved on by the next session.
+   */
+  checks: Record<string, CheckRun[]>
+  /** Tabs whose checks are running now, so a row can say so and a second click does nothing. */
+  checksRunning: Record<string, true>
+  /**
+   * Run every command the project marks `check` in this tab's folder, in order.
+   * Does nothing when the commands come from a repo file the user has not
+   * trusted — the caller asks for trust first, as the launch menu does.
+   */
+  runChecks: (projectId: string, tabId: string) => Promise<void>
+  setRunChecksOnDone: (projectId: string, on: boolean) => void
   fontSize: number
   optionAsMeta: boolean
   prefs: TerminalPrefs
@@ -217,9 +252,12 @@ interface TerminalState extends TerminalPersisted {
       panes?: { run?: string; env?: Record<string, string>; mask?: Record<string, string> }[]
       task?: TabTask
     },
-  ) => void
+    /** The id of the tab's first pane, so a caller can follow what it does. */
+  ) => string | undefined
   /** Mark a task tab reviewed, or clear the mark; `undefined` drops `review` entirely. */
   setTaskReview: (projectId: string, tabId: string, review?: TabTask["review"]) => void
+  /** Pin a task tab, so it sorts first inside its project wherever its tabs are listed. */
+  setTaskPinned: (projectId: string, tabId: string, pinned: boolean) => void
   takeEnvOnStart: (terminalId: string) => Record<string, string> | undefined
   /** The pane's mask, removed as it's read; its labels stay in `masked`. Build it with `maskFor`. */
   takeMaskOnStart: (terminalId: string) => Record<string, string> | undefined
@@ -246,10 +284,13 @@ interface TerminalState extends TerminalPersisted {
   updateSchedule: (id: string, patch: Partial<Omit<Schedule, "id">>) => void
   removeSchedule: (id: string) => void
   /**
-   * Open a tab for every schedule that is due now, and mark them run. Called on a timer by the
-   * Workspaces tool — there is no daemon, so a schedule fires only while that tool is open.
+   * The schedules owed a run right now, marked as run before they are returned: a schedule
+   * whose tab fails to open has still had its turn, and the next tick must not fire it again.
+   * Opening the tabs is `runDueSchedules` (lib/terminal/schedule-run.ts), which can decrypt.
    */
-  runDueSchedules: () => void
+  takeDueSchedules: (now?: number) => Schedule[]
+  /** Record how one run of a schedule ended; keeps the last [`LOG_KEEP`]. */
+  appendScheduleRun: (id: string, run: ScheduleRun) => void
   /** Unsaved edits in a file tab, so the tab strip can mark it and closing can warn. */
   setTabDirty: (tabId: string, dirty: boolean) => void
   renameTab: (projectId: string, tabId: string, name: string) => void
@@ -288,6 +329,16 @@ export const withHelpers = (ids: string[]) => {
   const { children } = useTerminalStore.getState()
   return ids.flatMap((id) => [id, ...(children[id] ?? []).filter((c) => !ids.includes(c))])
 }
+
+/**
+ * Panes a schedule opened, by pane id, until their command ends. Not saved: a run
+ * whose result the app never saw (it was quit) has no result, and inventing one later
+ * would be worse than the gap.
+ */
+const scheduleWatch = new Map<string, string>()
+
+/** Follow this pane's first finished command as the result of schedule `scheduleId`. */
+export const watchSchedulePane = (paneId: string, scheduleId: string) => scheduleWatch.set(paneId, scheduleId)
 
 /** Whether any project's layout still holds this terminal (false once its pane was closed). */
 export const terminalExists = (terminalId: string) => find(useTerminalStore.getState().projects, terminalId) !== null
@@ -478,7 +529,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, checks: {}, checksRunning: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false,
 
@@ -527,7 +578,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     // Opens where the focused pane is, when that pane belongs to this project.
     newTab: (projectId, name, { run, env, mask, worktree, layout, panes, task } = {}) => {
       const p = get().projects.find((x) => x.id === projectId)
-      if (!p) return
+      if (!p) return undefined
       const n = nextTabNumber(p)
       const tab: TerminalTab = {
         ...makeTab(n, name),
@@ -549,6 +600,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         if (p?.mask && Object.keys(p.mask).length) set((s) => ({ maskOnStart: { ...s.maskOnStart, [id]: p.mask! } }))
       })
       mutate(mapProject(projectId, (x) => ({ ...x, tabs: [...x.tabs, tab], activeTabId: tab.id, tabSeq: n })))
+      return ids[0]
     },
 
     takeRunOnStart: (terminalId) => {
@@ -714,19 +766,19 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       mutate((st) => ({ schedules: st.schedules.map((s) => (s.id === id ? { ...s, ...patch } : s)) })),
     removeSchedule: (id) => mutate((st) => ({ schedules: st.schedules.filter((s) => s.id !== id) })),
 
-    runDueSchedules: () => {
-      const now = Date.now()
+    takeDueSchedules: (now = Date.now()) => {
       const due = get().schedules.filter((s) => isDue(s, now))
-      if (!due.length) return
-      // Marked before anything opens: a schedule whose tab fails to open has still had its turn,
-      // and the next tick a second later must not fire it again.
+      if (!due.length) return []
       const ids = new Set(due.map((s) => s.id))
       mutate((st) => ({ schedules: st.schedules.map((s) => (ids.has(s.id) ? { ...s, lastRun: now } : s)) }))
-      due.forEach((s) => {
-        if (!get().projects.some((p) => p.id === s.projectId)) return // its project was removed
-        get().newTab(s.projectId, s.name || undefined, { run: s.command })
-      })
+      // A schedule whose project was removed has had its turn too; there is just nothing to open.
+      return due.filter((s) => get().projects.some((p) => p.id === s.projectId)).map((s) => ({ ...s, lastRun: now }))
     },
+
+    appendScheduleRun: (id, run) =>
+      mutate((st) => ({
+        schedules: st.schedules.map((s) => (s.id === id ? { ...s, log: [...(s.log ?? []), run].slice(-LOG_KEEP) } : s)),
+      })),
 
     selectTab: (projectId, tabId) =>
       mutate(({ projects }) => ({
@@ -895,6 +947,18 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       }))
     },
 
+    setTaskPinned: (projectId, tabId, pinned) =>
+      mutate(
+        mapProject(projectId, (p) => ({
+          ...p,
+          tabs: p.tabs.map((t) => {
+            if (t.id !== tabId || !t.task || t.task.pinned === pinned) return t
+            const { pinned: _was, ...rest } = t.task
+            return { ...t, task: pinned ? { ...rest, pinned } : rest }
+          }),
+        })),
+      ),
+
     setTaskReview: (projectId, tabId, review) =>
       mutate(
         mapProject(projectId, (p) => ({
@@ -908,11 +972,22 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       ),
 
     setStatus: (id, s, message, command, source) => {
+      // A pane a schedule opened: its first finished command is that run's result.
+      const watched = command && scheduleWatch.get(id)
+      if (watched) {
+        scheduleWatch.delete(id)
+        get().appendScheduleRun(watched, { at: Date.now(), ...(command.code !== null && { code: command.code }), ms: command.ms })
+      }
       // A task tab is "ready to review" once a pane of it finishes, and stops being
       // ready as soon as one starts working again.
       if (s === "done" || s === "running") {
         const hit = find(get().projects, id)
-        if (hit?.t.task) get().setTaskReview(hit.p.id, hit.t.id, s === "done" ? "ready" : undefined)
+        if (hit?.t.task) {
+          get().setTaskReview(hit.p.id, hit.t.id, s === "done" ? "ready" : undefined)
+          // Checks on finish, for a project that asked for it: the answer is
+          // usually what the user would go and look for next anyway.
+          if (s === "done" && hit.p.runChecksOnDone) void get().runChecks(hit.p.id, hit.t.id)
+        }
       }
       set((st) => {
         if (!find(st.projects, id)) return st
@@ -975,6 +1050,43 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         const { [id]: _gone, ...rest } = st.ports
         return { ports: ports.length ? { ...rest, [id]: ports } : rest }
       }),
+
+    setRunChecksOnDone: (projectId, on) => mutate(mapProject(projectId, (p) => ({ ...p, runChecksOnDone: on }))),
+
+    runChecks: async (projectId, tabId) => {
+      const s = get()
+      const p = s.projects.find((x) => x.id === projectId)
+      const tab = p?.tabs.find((t) => t.id === tabId)
+      if (!p || !tab || s.checksRunning[tabId]) return
+      const { commands, fromFile } = projectView(p, s.projectFiles)
+      // A command out of the repo file runs only once the user has trusted that
+      // file's exact text; asking is the caller's job, so this just declines.
+      if (fromFile && !s.fileRunAllowed(projectId)) return
+      const list = commands.filter((c) => c.check)
+      if (!list.length) return
+      const cwd = tab.worktree?.path ?? p.path
+      set((st) => ({ checksRunning: { ...st.checksRunning, [tabId]: true } }))
+      const runs: CheckRun[] = []
+      try {
+        for (const c of list) {
+          // One at a time: two test runners in one folder fight over the same
+          // build output, and the tab shows them in the file's order anyway.
+          try {
+            const r = await terminalRunCheck(cwd, c.command)
+            runs.push({ name: c.name, code: r.code, ms: r.ms, tail: r.tail, timedOut: r.timedOut || undefined, at: Date.now() })
+          } catch (e) {
+            runs.push({ name: c.name, code: -1, ms: 0, tail: errMsg(e), at: Date.now() })
+          }
+          // Each result lands as it comes, so a long run is visible while the rest go.
+          set((st) => ({ checks: { ...st.checks, [tabId]: [...runs] } }))
+        }
+      } finally {
+        set((st) => {
+          const { [tabId]: _gone, ...rest } = st.checksRunning
+          return { checksRunning: rest }
+        })
+      }
+    },
 
     setPr: (folder, pr) =>
       set((st) => {
