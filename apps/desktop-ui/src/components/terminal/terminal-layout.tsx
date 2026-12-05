@@ -23,7 +23,7 @@ import { useIsMobile } from "@/components/hooks/use-mobile"
 import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
-import { nextTabNumber, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
+import { nextTabNumber, projectView, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, pinnedFirst, tabStatus } from "@/lib/terminal/status"
 import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
@@ -37,6 +37,9 @@ import {
 import { typeInPane } from "@/lib/terminal/pane-input"
 import { startPromptQueue } from "@/lib/terminal/prompt-queue"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
+import { onOpenTaskSheet } from "@/lib/terminal/task-open"
+import { needsTrust } from "@/lib/terminal/workspace"
+import { useCipherKey } from "@/lib/use-cipher-key"
 import {
   onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
   terminalWorktreeRemove,
@@ -46,7 +49,8 @@ import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName } from "@/lib/terminal/agents"
 import { useInstalledAgents } from "./use-installed-agents"
-import { LaunchMenu } from "./launch-menu"
+import { LaunchMenu, openWorkspace } from "./launch-menu"
+import { TaskDialog } from "./task-dialog"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
 import { SearchDialog } from "./search-dialog"
@@ -721,6 +725,9 @@ export function TerminalLayout() {
   const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [schedulesOpen, setSchedulesOpen] = React.useState(false)
+  const [taskOpen, setTaskOpen] = React.useState(false)
+  // The palette's "New task" can come from outside this tool, before this mounted.
+  React.useEffect(() => onOpenTaskSheet(() => setTaskOpen(true)), [])
 
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
@@ -894,6 +901,17 @@ export function TerminalLayout() {
     [home, t],
   )
 
+  const files = useTerminalStore((s) => s.projectFiles)
+  const key = useCipherKey()
+  // Commands and layouts can come out of the repo file, so the palette runs them through trust too.
+  const { guarded, dialog: trustDialog } = useFileRunGuard(project)
+  const projectIsRepo = !!git[project?.path ?? ""]?.branch
+  // This project's commands and saved layouts, whether its own or the repo file's.
+  const view = React.useMemo(
+    () => (project ? projectView(project, files) : { commands: [], workspaces: [] }),
+    [project, files],
+  )
+
   // ⌘K actions while the Terminal is the open tool.
   const paletteGroup = React.useMemo((): PaletteActionGroup | null => {
     if (!toolActive) return null
@@ -914,6 +932,9 @@ export function TerminalLayout() {
       actions: [
         { id: "terminal-new-tab", title: t("newTab"), hint: "⌘T", Icon: IconPlus,
           run: withProject((p) => S().newTab(p.id, t("untitledTab", { n: nextTabNumber(p) }))) },
+        ...(projectIsRepo
+          ? [{ id: "terminal-new-task", title: t("newWorktreeTask"), Icon: IconGitBranch, run: () => setTaskOpen(true) }]
+          : []),
         ...agents.map(({ cmd, id }) => ({
           id: `terminal-start-${cmd}`, title: t("startAgent", { agent: agentName(id) }), Icon: IconTerminal2,
           run: withProject((p) => S().newTab(p.id, agentName(id), { run: cmd })),
@@ -935,10 +956,20 @@ export function TerminalLayout() {
         { id: "terminal-shortcuts", title: t("shortcutsTitle"), hint: "⌘/", Icon: IconKeyboard, run: () => setShortcutsOpen(true) },
         { id: "terminal-changes", title: t("changesPanel"), hint: "⌘⇧G", Icon: IconFolderCode,
           run: () => S().setPrefs({ changesPanel: !S().prefs.changesPanel }) },
+        { id: "terminal-prompt", title: t("promptTitle"), hint: "⌘⇧P", Icon: IconTerminal2, run: () => openPromptBox() },
+        { id: "terminal-schedules", title: t("schedules"), Icon: IconRefresh, run: () => setSchedulesOpen(true) },
+        ...view.commands.map((c, i) => ({
+          id: `terminal-command-${i}`, title: c.name, keywords: [t("projectCommands"), c.command], Icon: IconTerminal2,
+          run: withProject((p) => guarded(() => S().newTab(p.id, c.name, { run: c.command }))),
+        })),
+        ...view.workspaces.map((w, i) => ({
+          id: `terminal-layout-${i}`, title: w.name, keywords: [t("savedLayouts")], Icon: IconLayoutColumns,
+          run: withProject((p) => guarded(() => void openWorkspace(p, w, key, t), needsTrust(w))),
+        })),
       ],
     }
-  }, [toolActive, t, addProject, agents])
-  usePaletteActions(paletteGroup)
+  }, [toolActive, t, addProject, agents, projectIsRepo, view, guarded, key])
+  usePaletteActions("terminal", paletteGroup)
 
   const removeProject = React.useCallback(
     async (p: TerminalProject) => {
@@ -1095,6 +1126,8 @@ export function TerminalLayout() {
         />
       )}
       {schedulesOpen && project && <SchedulesDialog project={project} open onOpenChange={setSchedulesOpen} />}
+      {project && <TaskDialog project={project} open={taskOpen} onOpenChange={setTaskOpen} isRepo={projectIsRepo} />}
+      {trustDialog}
     </ToolSidebarLayout>
     </CloseGuardContext.Provider>
   )

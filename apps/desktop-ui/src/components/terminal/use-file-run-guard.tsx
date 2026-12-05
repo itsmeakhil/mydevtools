@@ -16,22 +16,27 @@ const S = () => useTerminalStore.getState()
  * and runs only after they agree, and only if the file has not changed since.
  * Render `dialog` somewhere in the component that uses this.
  */
-export function useFileRunGuard(project: TerminalProject) {
+export function useFileRunGuard(project: TerminalProject | undefined) {
   const [pending, setPending] = React.useState<{ text: string; config: ProjectConfigV1; run: () => void } | null>(null)
   const files = useTerminalStore((s) => s.projectFiles)
-  const fromFile = projectView(project, files).fromFile
-  const renderedText = files[project.id]?.text
+  const fromFile = !!project && projectView(project, files).fromFile
+  const renderedText = project && files[project.id]?.text
+  const projectId = project?.id
 
-  const guarded = (run: () => void, needed = true) => {
-    if (!fromFile || !needed) return run()
-    const f = S().projectFiles[project.id]
-    // The file changed or went away since this rendered: run nothing from the old one.
-    if (!f || f.text !== renderedText) return
-    if (S().fileRunAllowed(project.id)) return run()
-    setPending({ text: f.text, config: f.config, run })
-  }
+  const guarded = React.useCallback(
+    (run: () => void, needed = true) => {
+      if (!projectId) return
+      if (!fromFile || !needed) return run()
+      const f = S().projectFiles[projectId]
+      // The file changed or went away since this rendered: run nothing from the old one.
+      if (!f || f.text !== renderedText) return
+      if (S().fileRunAllowed(projectId)) return run()
+      setPending({ text: f.text, config: f.config, run })
+    },
+    [projectId, fromFile, renderedText],
+  )
 
-  const dialog = pending && files[project.id]?.text === pending.text && (
+  const dialog = project && pending && files[project.id]?.text === pending.text && (
     <TrustDialog
       path={`${project.path}/.mydevtools/terminal.json`}
       config={pending.config}

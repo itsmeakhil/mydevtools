@@ -1409,7 +1409,7 @@ function ApiClientInner() {
             ],
         }
     }, [t, tNav, tNet, tPlugins, isMac, runShortcut, addTab, duplicateTab, environments, setActiveEnvId, handleRunInTerminal])
-    usePaletteActions(paletteGroup)
+    usePaletteActions("api-client", paletteGroup)
 
     // Desktop request column — reused whether it sits full-width (no response yet)
     // or inside the resizable split (once a response exists / is loading).

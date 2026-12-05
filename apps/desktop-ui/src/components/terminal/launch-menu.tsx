@@ -41,7 +41,7 @@ function maskOrWarn(env: Record<string, string>, all: boolean, t: T) {
 }
 
 /** A workspace tab: its layout, each pane's command and environment (by set name), optionally in a worktree. */
-async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
+export async function openWorkspace(project: TerminalProject, ws: Workspace, key: CryptoKey | null, t: T) {
   try {
     const plan = planWorkspace(ws)
     // Running those panes' commands without their environment could hit the wrong target.
