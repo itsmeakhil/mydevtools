@@ -3293,6 +3293,10 @@
     "goToDashboard": "ダッシュボードへ"
   },
   "Workspaces": {
+    "installSkills": "このプロジェクトにスキルをインストール",
+    "installSkillsHint": "エージェントに mdt-term の使い方を教える短い文書を、プロジェクト自体に書き込みます。",
+    "installSkillsBody": "ここに SKILL.md を 3 つ書き込み、既にある当方のファイルを置き換えます:",
+    "installedSkills": "スキルをプロジェクトに書き込みました",
     "title": "ワークスペース",
     "desktopOnly": "ターミナルはデスクトップアプリで利用できます。",
     "needsYou": "対応が必要 · {count}",

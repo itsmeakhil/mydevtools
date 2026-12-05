@@ -459,7 +459,7 @@ pub fn terminal_set_project_prefs(
 
 // ---- `mdt-term`: the client side. std + serde_json only; never touches Tauri. ----
 
-const SKILL: &str = "\
+pub const SKILL: &str = "\
 mdt-term: run helper terminal panes from this pane
 
 Use helpers for independent subtasks that can run in parallel: a long test run,

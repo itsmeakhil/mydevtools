@@ -3293,6 +3293,10 @@
     "goToDashboard": "Pergi ke papan pemuka"
   },
   "Workspaces": {
+    "installSkills": "Install skills into this project",
+    "installSkillsHint": "Short documents that teach an agent to use mdt-term, written into the project itself.",
+    "installSkillsBody": "Three SKILL.md files will be written here, replacing ours already there:",
+    "installedSkills": "Skills written into the project",
     "title": "Ruang kerja",
     "desktopOnly": "Terminal tersedia dalam aplikasi desktop.",
     "needsYou": "Perlukan anda · {count}",

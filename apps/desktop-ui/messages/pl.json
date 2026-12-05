@@ -3293,6 +3293,10 @@
     "goToDashboard": "Przejdź do pulpitu"
   },
   "Workspaces": {
+    "installSkills": "Zainstaluj skille w tym projekcie",
+    "installSkillsHint": "Krótkie dokumenty, które uczą agenta korzystania z mdt-term, zapisywane w samym projekcie.",
+    "installSkillsBody": "Zostaną tu zapisane trzy pliki SKILL.md, zastępując nasze już istniejące:",
+    "installedSkills": "Skille zapisane w projekcie",
     "title": "Obszary robocze",
     "desktopOnly": "Terminal jest dostępny w aplikacji komputerowej.",
     "needsYou": "Czeka na Ciebie · {count}",

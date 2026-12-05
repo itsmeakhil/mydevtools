@@ -332,6 +332,7 @@ pub fn run() {
             terminal::git::terminal_worktree_add,
             terminal::git::terminal_worktree_remove,
             terminal::git::terminal_worktree_teardown,
+            terminal::skills::terminal_install_skills,
             terminal::git::terminal_worktree_list,
             terminal::ports::terminal_free_port,
             terminal::broker::agent_reply,

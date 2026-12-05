@@ -8,7 +8,9 @@ import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
-import { terminalMcpConfig } from "@/lib/desktop/terminal-bridge"
+import { terminalInstallSkills, terminalMcpConfig } from "@/lib/desktop/terminal-bridge"
+import { useConfirm } from "@/components/confirm-dialog"
+import { SKILL_DIRS } from "@/lib/terminal/skills"
 import { apiRequestRaw } from "@/lib/backend-api"
 import { SQL_SOURCES } from "@/lib/agent-tools/data"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -101,6 +103,25 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
   // Font name commits on blur/Enter so every keystroke doesn't re-render all panes.
   const [font, setFont] = React.useState(prefs.fontFamily)
   const commitFont = () => st().setPrefs({ fontFamily: font })
+  const { confirm, dialog: confirmDialog } = useConfirm()
+
+  // Writing into someone's repo, so the exact paths are on screen before anything is written.
+  const installSkills = async (path: string) => {
+    const where = `${path}/.claude/skills/{${SKILL_DIRS.join(", ")}}/SKILL.md`
+    const ok = await confirm({
+      title: t("installSkills"),
+      description: `${t("installSkillsBody")} ${where}`,
+      confirmLabel: t("installSkills"),
+      cancelLabel: t("cancel"),
+    })
+    if (!ok) return
+    try {
+      const written = await terminalInstallSkills(path)
+      toast.success(t("installedSkills", { count: written.length }))
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : String(e))
+    }
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -232,9 +253,20 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
             >
               {t("copyMcpConfig")}
             </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="justify-self-start"
+              title={`${project.path}/.claude/skills/mdt-*/SKILL.md`}
+              onClick={() => void installSkills(project.path)}
+            >
+              {t("installSkills")}
+            </Button>
+            <p className="text-[11px] text-muted-foreground">{t("installSkillsHint")}</p>
           </section>
         )}
       </DialogContent>
+      {confirmDialog}
     </Dialog>
   )
 }

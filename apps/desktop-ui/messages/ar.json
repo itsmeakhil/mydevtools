@@ -3293,6 +3293,10 @@
     "goToDashboard": "الانتقال إلى لوحة التحكم"
   },
   "Workspaces": {
+    "installSkills": "تثبيت المهارات في هذا المشروع",
+    "installSkillsHint": "مستندات قصيرة تعلّم الوكيل استخدام mdt-term، تُكتب في المشروع نفسه.",
+    "installSkillsBody": "ستُكتب هنا ثلاثة ملفات SKILL.md، لتحل محل ملفاتنا الموجودة:",
+    "installedSkills": "تمت كتابة المهارات في المشروع",
     "title": "مساحات العمل",
     "desktopOnly": "الطرفية متاحة في تطبيق سطح المكتب.",
     "needsYou": "بحاجة إليك · {count}",

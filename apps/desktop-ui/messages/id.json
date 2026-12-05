@@ -3293,6 +3293,10 @@
     "goToDashboard": "Buka dasbor"
   },
   "Workspaces": {
+    "installSkills": "Pasang skill ke proyek ini",
+    "installSkillsHint": "Dokumen singkat yang mengajari agen memakai mdt-term, ditulis ke dalam proyek itu sendiri.",
+    "installSkillsBody": "Tiga berkas SKILL.md akan ditulis di sini, menggantikan milik kami yang sudah ada:",
+    "installedSkills": "Skill ditulis ke proyek",
     "title": "Ruang kerja",
     "desktopOnly": "Terminal tersedia di aplikasi desktop.",
     "needsYou": "Butuh Anda · {count}",

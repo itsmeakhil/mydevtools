@@ -3293,6 +3293,10 @@
     "goToDashboard": "Naar dashboard"
   },
   "Workspaces": {
+    "installSkills": "Skills in dit project installeren",
+    "installSkillsHint": "Korte documenten die een agent leren mdt-term te gebruiken, in het project zelf geschreven.",
+    "installSkillsBody": "Hier worden drie SKILL.md-bestanden geschreven, bestaande van ons worden vervangen:",
+    "installedSkills": "Skills in het project geschreven",
     "title": "Werkruimten",
     "desktopOnly": "De terminal is beschikbaar in de desktop-app.",
     "needsYou": "Heeft jou nodig · {count}",

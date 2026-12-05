@@ -3293,6 +3293,10 @@
     "goToDashboard": "Ir para o painel"
   },
   "Workspaces": {
+    "installSkills": "Instalar skills neste projeto",
+    "installSkillsHint": "Documentos curtos que ensinam um agente a usar o mdt-term, escritos no próprio projeto.",
+    "installSkillsBody": "Serão escritos aqui três arquivos SKILL.md, substituindo os nossos já existentes:",
+    "installedSkills": "Skills escritas no projeto",
     "title": "Espaços de trabalho",
     "desktopOnly": "O terminal está disponível no app para desktop.",
     "needsYou": "Precisam de você · {count}",

@@ -19,4 +19,5 @@ pub mod ports;
 pub mod pty;
 pub mod restore;
 pub mod search;
+pub mod skills;
 pub mod usage;

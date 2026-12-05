@@ -3293,6 +3293,10 @@
     "goToDashboard": "Přejít na nástěnku"
   },
   "Workspaces": {
+    "installSkills": "Nainstalovat skilly do tohoto projektu",
+    "installSkillsHint": "Krátké dokumenty, které naučí agenta používat mdt-term, zapsané do samotného projektu.",
+    "installSkillsBody": "Sem se zapíší tři soubory SKILL.md a nahradí ty naše, které tam už jsou:",
+    "installedSkills": "Skilly zapsány do projektu",
     "title": "Pracovní prostory",
     "desktopOnly": "Terminál je dostupný v desktopové aplikaci.",
     "needsYou": "Čeká na vás · {count}",

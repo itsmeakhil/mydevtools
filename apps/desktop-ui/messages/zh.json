@@ -3293,6 +3293,10 @@
     "goToDashboard": "前往仪表板"
   },
   "Workspaces": {
+    "installSkills": "将技能安装到此项目",
+    "installSkillsHint": "一些简短文档，教智能体使用 mdt-term，写入项目本身。",
+    "installSkillsBody": "将在此写入三个 SKILL.md 文件，替换已有的我方文件：",
+    "installedSkills": "技能已写入项目",
     "title": "工作区",
     "desktopOnly": "终端在桌面应用中可用。",
     "needsYou": "需要你 · {count}",

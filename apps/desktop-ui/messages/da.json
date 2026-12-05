@@ -3293,6 +3293,10 @@
     "goToDashboard": "Gå til oversigten"
   },
   "Workspaces": {
+    "installSkills": "Installer skills i dette projekt",
+    "installSkillsHint": "Korte dokumenter, der lærer en agent at bruge mdt-term, skrevet i projektet selv.",
+    "installSkillsBody": "Tre SKILL.md-filer skrives hertil og erstatter vores, der allerede findes:",
+    "installedSkills": "Skills skrevet i projektet",
     "title": "Arbejdsområder",
     "desktopOnly": "Terminalen er tilgængelig i desktop-appen.",
     "needsYou": "Har brug for dig · {count}",

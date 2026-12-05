@@ -3293,6 +3293,10 @@
     "goToDashboard": "Về bảng điều khiển"
   },
   "Workspaces": {
+    "installSkills": "Cài đặt skill vào dự án này",
+    "installSkillsHint": "Các tài liệu ngắn hướng dẫn agent dùng mdt-term, được ghi vào chính dự án.",
+    "installSkillsBody": "Ba tệp SKILL.md sẽ được ghi vào đây, thay thế các tệp của chúng tôi đã có:",
+    "installedSkills": "Đã ghi skill vào dự án",
     "title": "Không gian làm việc",
     "desktopOnly": "Terminal có trong ứng dụng máy tính.",
     "needsYou": "Cần bạn · {count}",
