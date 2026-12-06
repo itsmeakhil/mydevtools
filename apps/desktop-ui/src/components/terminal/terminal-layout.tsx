@@ -739,10 +739,16 @@ export function TerminalLayout() {
   // Load once on mount (idempotent; a later app-wide listener may have done it already).
   React.useEffect(() => void S().load(), [])
 
-  // Keep visited tabs mounted (hidden) so switching back doesn't reattach; unvisited tabs never spawn.
+  // Keep visited tabs mounted (hidden) so switching back doesn't reattach; unvisited tabs
+  // never spawn — except one with a command waiting to run (a schedule fired), whose shell
+  // has to start now, on screen or not.
   const [mounted, setMounted] = React.useState<Set<string>>(() => new Set())
+  const owed = useTerminalStore((s) => s.runOnStart)
+  const due = projects
+    .flatMap((p) => p.tabs)
+    .filter((tab) => !mounted.has(tab.id) && (tab.id === activeTab?.id || tabLeafIds(tab).some((id) => id in owed)))
   // (State adjusted during render — React's documented alternative to a sync effect.)
-  if (activeTab && !mounted.has(activeTab.id)) setMounted(new Set(mounted).add(activeTab.id))
+  if (due.length > 0) setMounted(new Set([...mounted, ...due.map((tab) => tab.id)]))
 
   // Focus always lives in the visible tab: pick its first pane when it's elsewhere (or closed).
   React.useEffect(() => {

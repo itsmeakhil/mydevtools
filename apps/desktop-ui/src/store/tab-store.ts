@@ -30,6 +30,8 @@ interface TabStore {
   tabs: AppTab[]
   activeTabPath: string | null
   openTab: (path: string) => void
+  /** Open `path` behind the current tool, without switching to it. */
+  ensureTab: (path: string) => void
   closeTab: (path: string) => void
   setActiveTab: (path: string) => void
   closeAllTabs: () => void
@@ -50,6 +52,11 @@ export const useTabStore = create<TabStore>()(
         } else {
           set({ activeTabPath: path })
         }
+      },
+
+      ensureTab: (path: string) => {
+        const { tabs } = get()
+        if (!tabs.some(t => t.path === path)) set({ tabs: [...tabs, { path }] })
       },
 
       closeTab: (path: string) => {
