@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { X } from 'lucide-react'
+import { LayoutDashboard, MoreHorizontal, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   Tooltip,
@@ -11,6 +11,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { useTabStore } from '@/store/tab-store'
 import { getRouteConfig } from '@/lib/route-config'
 import { getSidebarToolMeta } from '@/components/sidebar/app-sidebar.helpers'
@@ -27,11 +29,15 @@ export function NavIcon({
   icon: Icon,
   active,
   onClick,
+  text,
+  shortcut,
 }: {
   label: string
   icon: React.ElementType
   active?: boolean
   onClick: () => void
+  text?: string
+  shortcut?: string
 }) {
   return (
     <Tooltip>
@@ -42,11 +48,13 @@ export function NavIcon({
           aria-label={label}
           aria-current={active ? 'page' : undefined}
           className={cn(
-            'desktop-toolbar-control liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[color,transform] duration-150 active:scale-95',
-            active ? 'text-primary' : 'text-foreground/70 hover:text-foreground',
+            'foundation-focus flex h-8 min-w-8 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-control)] px-2 text-[length:var(--type-body)] transition-colors motion-reduce:transition-none',
+            active ? 'foundation-selected' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
           )}
         >
-          <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} aria-hidden />
+          <Icon className="h-[17px] w-[17px]" strokeWidth={1.65} aria-hidden />
+          {text && <span className="hidden sm:inline">{text}</span>}
+          {shortcut && <kbd className="hidden rounded border border-border px-1 text-[length:var(--type-metadata)] lg:inline">{shortcut}</kbd>}
         </button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8}>
@@ -108,77 +116,57 @@ export function TopNavStrip() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [router, closeTabAndNavigate])
 
-  // Edge-fade affordance: show a fade only on the side that has more to scroll.
   const scrollRef = useRef<HTMLDivElement>(null)
+  const tabListRef = useRef<HTMLDivElement>(null)
   const activeTabRef = useRef<HTMLDivElement>(null)
-  const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(false)
-  const updateScroll = useCallback(() => {
-    const el = scrollRef.current
-    if (!el) return
-    setCanScrollLeft(el.scrollLeft > 2)
-    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
-  }, [])
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-    updateScroll()
-    el.addEventListener('scroll', updateScroll, { passive: true })
-    const ro = new ResizeObserver(updateScroll)
-    ro.observe(el)
-    return () => {
-      el.removeEventListener('scroll', updateScroll)
-      ro.disconnect()
-    }
-  }, [updateScroll, tabs.length])
+  const [overflow, setOverflow] = useState(false)
 
-  // Keep the active tab chip in view when it changes.
   useEffect(() => {
-    const btn = activeTabRef.current
-    const container = scrollRef.current
-    if (!btn || !container) return
-    const { offsetLeft, offsetWidth } = btn
-    const { scrollLeft, clientWidth } = container
-    if (offsetLeft < scrollLeft) {
-      container.scrollTo({ left: offsetLeft - 8, behavior: 'smooth' })
-    } else if (offsetLeft + offsetWidth > scrollLeft + clientWidth) {
-      container.scrollTo({ left: offsetLeft + offsetWidth - clientWidth + 8, behavior: 'smooth' })
+    const scroll = scrollRef.current
+    const list = tabListRef.current
+    if (!scroll || !list) return
+    const fit = () => {
+      const viewport = scroll.getBoundingClientRect()
+      const active = activeTabRef.current?.getBoundingClientRect()
+      if (active && active.left < viewport.left) scroll.scrollLeft += active.left - viewport.left - 2
+      else if (active && active.right > viewport.right) scroll.scrollLeft += active.right - viewport.right + 2
+      setOverflow(list.offsetWidth > scroll.clientWidth + 1)
     }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(scroll)
+    observer.observe(list)
+    return () => observer.disconnect()
   }, [pathname])
+
+  const tabLabel = (path: string) => {
+    const key = getToolMessageKey(path)
+    return (key ? tNav(key as never) : getRouteConfig(path)?.title) ?? path.split('/').pop() ?? path
+  }
 
   return (
     <TooltipProvider delayDuration={300}>
-      {tabs.length === 0 ? null : (
-      <nav aria-label="Tools" className="desktop-tabs liquid flex h-10 min-w-0 items-center rounded-full px-1">
-        {/* overflow-hidden wrapper physically clips the horizontal scrollbar
-            (which the scroll child pushes below its own box via pb+/-mb). */}
-        <div className="relative flex min-w-0 items-center overflow-hidden">
-          <div
-            ref={scrollRef}
-            className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto overflow-y-hidden"
-            style={{
-              paddingBottom: 24,
-              marginBottom: -24,
-              maskImage: `linear-gradient(90deg, ${canScrollLeft ? 'transparent' : '#000'}, #000 28px, #000 calc(100% - 28px), ${canScrollRight ? 'transparent' : '#000'})`,
-              WebkitMaskImage: `linear-gradient(90deg, ${canScrollLeft ? 'transparent' : '#000'}, #000 28px, #000 calc(100% - 28px), ${canScrollRight ? 'transparent' : '#000'})`,
-            }}
-          >
-            {/* Open tool tabs — pill chips inside the glass capsule. */}
-            <div className="flex shrink-0 items-center gap-0.5">
+      <nav aria-label={tShell('openTool')} className="desktop-tabs flex h-10 min-w-0 items-center gap-1">
+        <NavIcon
+          label={tNav('dashboard')}
+          text={tNav('dashboard')}
+          icon={LayoutDashboard}
+          active={pathname === '/dashboard'}
+          onClick={() => router.push('/dashboard')}
+        />
+        <div ref={scrollRef} className="no-scrollbar relative min-w-0 overflow-x-auto px-0.5 py-1">
+          <div ref={tabListRef} className="flex w-max items-center gap-1">
             {tabs.map((tab, i) => {
-              const config = getRouteConfig(tab.path)
-              const key = getToolMessageKey(tab.path)
-              const title =
-                (key ? tNav(key as never) : config?.title) ??
-                tab.path.split('/').pop() ??
-                tab.path
-              // Per-tool @tabler sidebar icon (same as Pinned/sidebar); the
-              // generic route-config lucide icon only when the catalog has none.
-              const meta = getSidebarToolMeta(tab.path)
-              const Icon = meta?.icon ?? config?.icon
+              const title = tabLabel(tab.path)
+              const Icon = getFoundationToolIcon(tab.path) ?? getSidebarToolMeta(tab.path)?.icon ?? getRouteConfig(tab.path)?.icon
               const isActive = pathname === tab.path
               return (
-                <React.Fragment key={tab.path}>
+                <div key={tab.path} className={cn(
+                  'group relative flex min-w-0 items-center rounded-[var(--radius-control)]',
+                  isActive ? 'foundation-selected' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
+                  draggedPath === tab.path && 'opacity-40',
+                  dragOverPath === tab.path && draggedPath !== tab.path && 'outline outline-1 outline-ring',
+                )}>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       {/* div, not <button>: WebKit/Firefox refuse to start a
@@ -220,44 +208,20 @@ export function TopNavStrip() {
                           e.preventDefault()
                           if (tab.path !== pathname) router.push(tab.path)
                         }}
-                        className={cn(
-                          'desktop-tab group relative flex h-8 min-w-[128px] max-w-[210px] shrink-0 select-none items-center gap-2 rounded-full px-3 text-[13px] leading-none outline-none transition-[background-color,color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-ring',
-                          isActive
-                            ? 'bg-[hsl(var(--segment-active))] font-medium text-foreground shadow-[0_1px_3px_rgb(0_0_0/0.12),inset_0_1px_0_rgb(255_255_255/0.5)]'
-                            : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground',
-                          draggedPath === tab.path && 'opacity-40',
-                          dragOverPath === tab.path &&
-                            draggedPath !== tab.path &&
-                            'ring-2 ring-inset ring-primary/50',
-                        )}
+                        className="foundation-focus flex h-8 min-w-0 max-w-[11rem] shrink-0 select-none items-center gap-1.5 rounded-[var(--radius-control)] ps-2 pe-0.5 text-[length:var(--type-body)] font-[560]"
                       >
                         {Icon ? (
                           <Icon
                             className={cn(
-                              'h-4 w-4 shrink-0 transition-colors',
-                              isActive ? 'text-primary' : 'text-muted-foreground/80 group-hover:text-foreground/80',
+                              'h-4 w-4 shrink-0',
+                              isActive ? 'text-primary' : 'text-current',
                             )}
-                            strokeWidth={1.75}
+                            strokeWidth={1.65}
                             aria-hidden
                           />
                         ) : null}
                         <span className="min-w-0 flex-1 truncate text-left">{title}</span>
-                        <span
-                          role="button"
-                          aria-label={tShell('closeTab', { title })}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            closeTabAndNavigate(tab.path)
-                          }}
-                          className={cn(
-                            'flex h-4 w-4 shrink-0 items-center justify-center rounded transition-all duration-100 hover:bg-foreground/[0.1] hover:text-foreground',
-                            isActive
-                              ? 'text-muted-foreground opacity-100'
-                              : 'text-muted-foreground/40 opacity-0 group-hover:opacity-100',
-                          )}
-                        >
-                          <X className="h-3 w-3" strokeWidth={2.5} aria-hidden />
-                        </span>
+
                       </div>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" sideOffset={8} className="flex items-center gap-1.5 text-xs">
@@ -269,15 +233,40 @@ export function TopNavStrip() {
                       ) : null}
                     </TooltipContent>
                   </Tooltip>
-                </React.Fragment>
+                  <button
+                    type="button"
+                    aria-label={tShell('closeTab', { title })}
+                    title={tShell('closeTab', { title })}
+                    onClick={() => closeTabAndNavigate(tab.path)}
+                    className={cn(
+                      'foundation-focus mx-0.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] hover:bg-accent hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100',
+                      !isActive && 'opacity-0',
+                    )}
+                  >
+                    <X className="size-3.5" strokeWidth={1.65} aria-hidden />
+                  </button>
+                </div>
               )
             })}
-            </div>
           </div>
         </div>
-
+        {overflow && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button type="button" className="foundation-focus flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-accent hover:text-foreground" aria-label={tShell('openTabs')} title={tShell('openTabs')}>
+                <MoreHorizontal className="size-4" aria-hidden />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {tabs.map(({ path }) => (
+                <DropdownMenuItem key={path} onSelect={() => router.push(path)} aria-current={pathname === path ? 'page' : undefined}>
+                  {tabLabel(path)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
       </nav>
-      )}
     </TooltipProvider>
   )
 }

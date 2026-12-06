@@ -46,6 +46,16 @@ const STATIC_ENTRIES: Omit<PaletteEntry, 'searchValue'>[] = [
   },
 ]
 
+if (process.env.NODE_ENV === 'development') {
+  STATIC_ENTRIES.push({
+    title: 'Component showcase',
+    url: '/design-preview',
+    description: 'Preview shared controls and visual states',
+    category: 'Site',
+    Icon: Settings,
+  })
+}
+
 function buildSidebarIconMap(): Map<string, React.ElementType> {
   const map = new Map<string, React.ElementType>()
   for (const group of sidebarData.navGroups) {

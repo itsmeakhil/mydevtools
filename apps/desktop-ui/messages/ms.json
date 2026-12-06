@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Pustaka alat",
+    "browseTools": "Layari alat",
+    "filterTools": "Tapis alat",
+    "clearFilter": "Kosongkan penapis",
+    "showMore": "Tunjukkan lagi",
+    "showLess": "Tunjukkan sedikit",
+    "moreTools": "Alat lain",
+    "results": "Hasil: {count, number}",
     "noResults": "Tiada alat yang sepadan dengan carian anda",
     "noResultsHint": "Cuba kata kunci lain atau kosongkan penapis.",
     "filterAll": "Semua",
@@ -311,6 +319,12 @@
       "pinned": "Disematkan"
     },
     "groups": {
+      "developer": "Pembangunan",
+      "productivity": "Produktiviti",
+      "security": "Keselamatan",
+      "formatters": "Pemformatan",
+      "network": "Rangkaian dan API",
+      "database": "Pangkalan data",
       "apps": "Aplikasi"
     },
     "toolCard": {
@@ -343,6 +357,7 @@
         "description": "Terokai pangkalan data MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Terokai dan buat pertanyaan pada pangkalan data setempat atau jauh.",
         "title": "Data Explorer",
         "description": "Satu ruang kerja untuk MongoDB dan Redis. Semak imbas, buat pertanyaan dan edit dengan storan kelayakan yang disulitkan."
       },
@@ -3266,6 +3281,7 @@
     "save": "Simpan"
   },
   "Shell": {
+    "openTabs": "Tab terbuka",
     "sidebar": "Bar sisi",
     "toggleSidebar": "Tunjuk/sembunyi bar sisi",
     "searchTools": "Cari alat",

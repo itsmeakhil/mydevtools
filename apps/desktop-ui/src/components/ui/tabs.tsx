@@ -14,7 +14,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-9 select-none items-center justify-center rounded-[10px] bg-foreground/[0.06] p-[3px] text-muted-foreground",
+      "inline-flex h-8 select-none items-center justify-center rounded-[var(--radius-group)] bg-muted p-0.5 text-muted-foreground",
       className
     )}
     {...props}
@@ -29,7 +29,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-[7px] px-3 py-1 text-[13px] font-medium ring-offset-background transition-all duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[hsl(var(--segment-active))] data-[state=active]:text-foreground data-[state=active]:shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_0.5px_rgb(0_0_0/0.06)]",
+      "foundation-focus foundation-focus-inset inline-flex min-h-7 items-center justify-center whitespace-nowrap rounded-[var(--radius-control)] px-3 text-[length:var(--type-body)] font-[560] transition-colors [transition-duration:var(--dur-hover)] motion-reduce:transition-none hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-[hsl(var(--text-disabled))] data-[state=active]:bg-[hsl(var(--state-selected))] data-[state=active]:text-[hsl(var(--text-selected))]",
       className
     )}
     {...props}
@@ -44,7 +44,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      "mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "foundation-focus mt-2",
       className
     )}
     {...props}

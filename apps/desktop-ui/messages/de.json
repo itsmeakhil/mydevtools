@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Werkzeugbibliothek",
+    "browseTools": "Werkzeuge durchsuchen",
+    "filterTools": "Werkzeuge filtern",
+    "clearFilter": "Filter zurücksetzen",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "moreTools": "Weitere Werkzeuge",
+    "results": "Ergebnisse: {count, number}",
     "greeting": {
       "morning": "Guten Morgen",
       "afternoon": "Guten Tag",
@@ -308,6 +316,12 @@
       "pinned": "Angeheftet"
     },
     "groups": {
+      "developer": "Entwicklung",
+      "productivity": "Produktivität",
+      "security": "Sicherheit",
+      "formatters": "Formatierung",
+      "network": "Netzwerk und API",
+      "database": "Datenbanken",
       "apps": "Apps"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "MongoDB-Datenbanken erkunden."
       },
       "dataExplorer": {
+        "catalogDescription": "Lokale oder entfernte Datenbanken durchsuchen und abfragen.",
         "title": "Data Explorer",
         "description": "Ein Arbeitsbereich für MongoDB und Redis. Durchsuchen, abfragen und bearbeiten mit einem verschlüsselten Anmeldedatenspeicher."
       },
@@ -3266,6 +3281,7 @@
     "save": "Speichern"
   },
   "Shell": {
+    "openTabs": "Geöffnete Tabs",
     "sidebar": "Seitenleiste",
     "toggleSidebar": "Seitenleiste ein-/ausblenden",
     "searchTools": "Tools durchsuchen",

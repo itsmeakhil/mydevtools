@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Бібліотека інструментів",
+    "browseTools": "Огляд інструментів",
+    "filterTools": "Фільтрувати інструменти",
+    "clearFilter": "Очистити фільтри",
+    "showMore": "Показати більше",
+    "showLess": "Показати менше",
+    "moreTools": "Інші інструменти",
+    "results": "Результати: {count, number}",
     "greeting": {
       "morning": "Доброго ранку",
       "afternoon": "Доброго дня",
@@ -308,6 +316,12 @@
       "pinned": "Закріплені"
     },
     "groups": {
+      "developer": "Розробка",
+      "productivity": "Продуктивність",
+      "security": "Безпека",
+      "formatters": "Форматування",
+      "network": "Мережа й API",
+      "database": "Бази даних",
       "apps": "Програми"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Досліджуйте бази даних MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Переглядайте локальні чи віддалені бази даних і виконуйте запити.",
         "title": "Data Explorer",
         "description": "Єдиний робочий простір для MongoDB і Redis. Переглядайте, виконуйте запити та редагуйте із зашифрованим сховищем облікових даних."
       },
@@ -3266,6 +3281,7 @@
     "save": "Зберегти"
   },
   "Shell": {
+    "openTabs": "Відкриті вкладки",
     "sidebar": "Бічна панель",
     "toggleSidebar": "Показати/сховати бічну панель",
     "searchTools": "Пошук інструментів",

@@ -1,35 +1,19 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
-import { useGlassSheen } from "@/hooks/use-glass-sheen"
 
-/**
- * `solid` (default) — content cards: readable, opaque, glass-style top edge.
- * `glass` — launcher-style cards (icon + name + one line): frosted fill over
- * the content pane with a pointer-following specular sheen.
- */
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement> & { variant?: "solid" | "glass" }
->(({ className, variant = "solid", onPointerMove, ...props }, ref) => {
-  const sheen = useGlassSheen<HTMLDivElement>()
-  const glass = variant === "glass"
+>(({ className, variant = "solid", ...props }, ref) => {
   return (
     <div
       ref={ref}
       className={cn(
-        glass ? "glass-card glass-sheen" : "surface",
-        "relative rounded-xl text-card-foreground",
+        variant === "glass" ? "glass-card" : "surface",
+        "relative rounded-[var(--radius-tile)] text-card-foreground",
         className
       )}
-      onPointerMove={
-        glass
-          ? (e) => {
-              sheen.onPointerMove(e)
-              onPointerMove?.(e)
-            }
-          : onPointerMove
-      }
       {...props}
     />
   )

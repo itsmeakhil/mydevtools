@@ -42,10 +42,10 @@ export function NavBar() {
 
   return (
     <header className="glass-bar chrome sticky top-0 z-20 hidden w-full border-b border-border md:block">
-      <div className="flex h-12 w-full items-center gap-4 px-6">
+      <div className="flex min-h-11 w-full items-center gap-4 px-4">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <div className="flex min-w-0 items-baseline gap-2">
-            <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">
+            <h1 className="foundation-title truncate">
               {title}
             </h1>
             {subtitle && (

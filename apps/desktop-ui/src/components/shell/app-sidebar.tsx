@@ -3,9 +3,11 @@
 import React, { useCallback, useState } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
+  IconBooks,
   IconChevronRight,
+  IconStack2,
   IconHelpCircle,
   IconLayoutDashboard,
   IconLayoutSidebarLeftCollapse,
@@ -19,6 +21,8 @@ import {
   IconStarFilled,
 } from '@tabler/icons-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { Logo } from '@/components/logo'
 import {
   DropdownMenu,
@@ -44,7 +48,7 @@ import { useMacChrome, useSidebarState } from './use-mac-chrome'
 
 const CATEGORIES = buildCategoryGroups()
 
-/** True when the sidebar is collapsed to the 72px icon rail. */
+/** True when the sidebar is collapsed to the compact icon rail. */
 const RailContext = React.createContext(false)
 
 const isActivePath = (pathname: string, url: string) =>
@@ -63,7 +67,7 @@ export function SidebarToggle() {
       onClick={toggle}
       aria-label={t('toggleSidebar')}
       title={shortcut ? `${t('toggleSidebar')} (${shortcut})` : t('toggleSidebar')}
-      className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-foreground/[0.07] hover:text-foreground md:flex"
+      className="foundation-focus hidden h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-muted-foreground hover:bg-accent hover:text-foreground md:flex"
     >
       <Icon className="h-[18px] w-[18px]" stroke={1.6} aria-hidden />
     </button>
@@ -98,6 +102,8 @@ const SidebarRow = React.memo(function SidebarRow({
   const showBadge = badge > 0
   return (
     <div className="group/row relative">
+      <Tooltip>
+      <TooltipTrigger asChild>
       <button
         type="button"
         onClick={onClick}
@@ -105,22 +111,22 @@ const SidebarRow = React.memo(function SidebarRow({
         aria-label={rail ? (showBadge && badgeLabel ? `${label}, ${badgeLabel}` : label) : undefined}
         title={rail ? label : undefined}
         className={cn(
-          'group flex h-8 w-full items-center gap-2.5 rounded-lg text-left text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+          'foundation-focus foundation-focus-inset group flex min-h-[34px] w-full items-center gap-2.5 rounded-[var(--radius-control)] text-start text-[length:var(--type-body)] font-[560] transition-colors [transition-duration:var(--dur-hover)] motion-reduce:transition-none',
           rail ? 'h-9 justify-center px-0' : 'px-2.5',
           onTogglePin && 'pr-8',
           active
-            ? 'bg-primary/[0.14] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] dark:bg-primary/[0.2]'
-            : 'text-sidebar-foreground hover:bg-foreground/[0.05] hover:text-foreground',
+            ? 'foundation-selected'
+            : 'text-sidebar-foreground hover:bg-accent hover:text-foreground',
         )}
       >
         {Icon ? (
           <span className="relative flex shrink-0">
             <Icon
               className={cn(
-                'h-[17px] w-[17px] shrink-0 transition-colors',
+                'h-4 w-4 shrink-0',
                 active ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground/80',
               )}
-              stroke={1.7}
+              stroke={1.65}
               aria-hidden
             />
             {rail && showBadge ? (
@@ -144,6 +150,9 @@ const SidebarRow = React.memo(function SidebarRow({
           </>
         ) : null}
       </button>
+      </TooltipTrigger>
+      {rail && <TooltipContent side="right" sideOffset={8}>{label}</TooltipContent>}
+      </Tooltip>
       {onTogglePin ? (
         <button
           type="button"
@@ -151,7 +160,7 @@ const SidebarRow = React.memo(function SidebarRow({
           aria-label={pinLabel}
           aria-pressed={pinned}
           title={pinLabel}
-          className="absolute right-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-foreground/[0.07] hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 group-hover/row:opacity-100"
+          className="absolute end-1 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-foreground/[0.07] hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 group-hover/row:opacity-100"
         >
           {pinned ? (
             <IconPinnedOff className="h-3.5 w-3.5" stroke={1.8} aria-hidden />
@@ -176,6 +185,7 @@ function SidebarSection({
   children: React.ReactNode
 }) {
   const [open, setOpen] = useState(defaultOpen)
+  const reduceMotion = useReducedMotion()
   const rail = React.useContext(RailContext)
   if (rail) return <div className="flex flex-col gap-0.5 pt-3">{children}</div>
   return (
@@ -190,7 +200,7 @@ function SidebarSection({
         <span className="flex-1 truncate text-left">{title}</span>
         <IconChevronRight
           className={cn(
-            'h-3 w-3 opacity-0 transition-[transform,opacity] duration-200 group-hover:opacity-70',
+            'h-3 w-3 opacity-70 transition-transform [transition-duration:var(--dur-menu)] motion-reduce:transition-none',
             open && 'rotate-90',
           )}
           aria-hidden
@@ -202,7 +212,7 @@ function SidebarSection({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
             <div className="flex flex-col gap-px pt-0.5">{children}</div>
@@ -228,7 +238,7 @@ function AccountMenu() {
           type="button"
           aria-label={t('account')}
           className={cn(
-            'flex h-11 w-full items-center gap-2.5 rounded-xl text-left transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 data-[state=open]:bg-foreground/[0.06]',
+            'foundation-focus flex h-10 w-full items-center gap-2.5 rounded-[var(--radius-control)] text-start hover:bg-accent data-[state=open]:bg-accent',
             rail ? 'justify-center px-0' : 'px-2',
           )}
         >
@@ -265,12 +275,7 @@ function AccountMenu() {
   )
 }
 
-/**
- * Source-list sidebar as a floating Liquid Glass pane (.liquid); collapses to a
- * 72px icon rail (⌃⌘S) that still holds the traffic lights. On macOS the
- * window is transparent with native vibrancy (tauri.macos.conf.json), so the
- * pane frosts the real desktop; elsewhere it frosts the accent backdrop.
- */
+/** Workspace navigation and per-workspace pins. */
 export function AppSidebar() {
   const { openPalette: paletteShortcut } = useShellShortcuts()
   const t = useTranslations('Shell')
@@ -297,6 +302,15 @@ export function AppSidebar() {
   })).filter((g) => g.tools.length > 0)
 
   const go = useCallback((url: string) => router.push(url), [router])
+  const browseTools = () => {
+    const heading = pathname === '/dashboard' && document.getElementById('browse-tools-title')
+    if (heading) {
+      document.getElementById('browse-tools')?.scrollIntoView({ block: 'start' })
+      heading.focus({ preventScroll: true })
+    } else {
+      go('/dashboard#browse-tools')
+    }
+  }
   const label = (tool: NavLink) => {
     const key = getToolMessageKey(String(tool.url))
     return key ? tNav(key as never) : tool.title
@@ -310,7 +324,7 @@ export function AppSidebar() {
       <SidebarRow
         key={url}
         label={name}
-        icon={tool.icon}
+        icon={getFoundationToolIcon(url) ?? tool.icon}
         active={isActivePath(pathname, url)}
         onClick={() => go(url)}
         pinned={on}
@@ -322,16 +336,17 @@ export function AppSidebar() {
     )
   }
 
-  const narrow = useMediaQuery('(width < 768px)')
-  const rail = collapsed || (narrow && document.documentElement.hasAttribute('data-linux-desktop'))
+  const narrow = useMediaQuery('(width <= 820px)')
+  const rail = collapsed || narrow
 
   return (
     <RailContext.Provider value={rail}>
+    <TooltipProvider delayDuration={300}>
     <aside
       aria-label={t('sidebar')}
       className={cn(
-        'desktop-sidebar liquid chrome hidden shrink-0 flex-col overflow-hidden rounded-[22px] transition-[width] duration-300 ease-[cubic-bezier(0.32,1.2,0.56,1)] md:flex',
-        rail ? 'w-[72px]' : 'w-[var(--sidebar-width)]',
+        'desktop-sidebar chrome hidden shrink-0 flex-col overflow-hidden transition-[width] [transition-duration:var(--dur-modal)] motion-reduce:transition-none md:flex',
+        rail ? (trafficLightInset ? 'w-[88px]' : 'w-[var(--sidebar-rail)]') : 'w-[var(--sidebar-width)]',
       )}
     >
       <div className="flex min-h-0 w-full flex-1 flex-col">
@@ -352,7 +367,7 @@ export function AppSidebar() {
             aria-label={t('goToDashboard')}
             title={rail ? 'MyDevTools' : undefined}
             className={cn(
-              'flex items-center rounded-xl transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              'foundation-focus flex items-center rounded-[var(--radius-control)] hover:bg-accent',
               rail ? 'h-10 w-10 justify-center' : 'h-10 w-full gap-2.5 px-2',
             )}
           >
@@ -368,34 +383,55 @@ export function AppSidebar() {
           </button>
         </div>
 
-        <div className="px-3 pb-1">
+
+        {activeWorkspace && (
+          <div className={cn('pb-2', rail ? 'px-2' : 'px-3')}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={() => go('/settings/workspaces')}
+                  aria-label={activeWorkspace.name}
+                  className={cn('foundation-focus flex h-[34px] w-full items-center gap-2 rounded-[var(--radius-control)] border border-border bg-muted text-[length:var(--type-body)] font-[560] hover:bg-accent', rail ? 'justify-center' : 'px-2.5')}
+                >
+                  <IconStack2 className="size-4 shrink-0 text-muted-foreground" stroke={1.65} aria-hidden />
+                  {!rail && <span className="truncate">{activeWorkspace.name}</span>}
+                </button>
+              </TooltipTrigger>
+              {rail && <TooltipContent side="right">{activeWorkspace.name}</TooltipContent>}
+            </Tooltip>
+          </div>
+        )}
+
+        <div className={cn('pb-1', rail ? 'px-2' : 'px-3')}>
           <button
             type="button"
             onClick={() => document.dispatchEvent(new CustomEvent('open-command-palette'))}
-            aria-label={rail ? t('searchTools') : undefined}
-            title={rail ? `${t('searchTools')} (${paletteShortcut})` : undefined}
+            aria-label={t('openTool')}
+            title={rail ? `${t('openTool')} (${paletteShortcut})` : undefined}
             className={cn(
-              'flex h-8 w-full items-center gap-2 rounded-full bg-foreground/[0.06] text-[13px] text-muted-foreground shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] transition-colors duration-150 hover:bg-foreground/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              'foundation-focus flex h-8 w-full items-center gap-2 rounded-[var(--radius-control)] text-[length:var(--type-body)] text-muted-foreground hover:bg-accent hover:text-foreground',
               rail ? 'justify-center px-0' : 'px-3',
             )}
           >
             <IconSearch className="h-[15px] w-[15px]" stroke={1.8} aria-hidden />
             {rail ? null : (
               <>
-                <span className="flex-1 text-left">{t('searchTools')}</span>
+                <span className="flex-1 text-left">{t('openTool')}</span>
                 <kbd className="font-sans text-[11px] text-muted-foreground/80">{paletteShortcut}</kbd>
               </>
             )}
           </button>
         </div>
 
-        <nav className="sidebar-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-2">
+        <nav className="sidebar-scrollbar min-h-0 flex-1 overflow-y-auto px-2 pb-3 pt-2">
           <SidebarRow
             label={tNav('dashboard')}
             icon={IconLayoutDashboard}
             active={pathname === '/dashboard'}
             onClick={() => go('/dashboard')}
           />
+          <SidebarRow label={tDash('browseTools')} icon={IconBooks} active={false} onClick={browseTools} />
           {pinned.length > 0 ? (
             <SidebarSection title={tDash('sections.pinned')} icon={IconStarFilled}>
               {pinned.map(row)}
@@ -408,11 +444,12 @@ export function AppSidebar() {
           ))}
         </nav>
 
-        <div className="shrink-0 border-t border-foreground/[0.07] p-2">
+        <div className="shrink-0 border-t border-border p-2">
           <AccountMenu />
         </div>
       </div>
     </aside>
+    </TooltipProvider>
     </RailContext.Provider>
   )
 }

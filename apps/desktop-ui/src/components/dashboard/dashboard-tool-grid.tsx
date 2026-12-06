@@ -1,121 +1,52 @@
 'use client'
 
-import React from 'react'
-import { motion } from 'framer-motion'
-import { Sparkles, SearchX } from 'lucide-react'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import {
-  type RenderGroup,
-  type RenderToolItem,
-  type ToolItem,
-  type ToolCardProps,
-  createItemId,
-  groupDisplayTitle,
-} from './types'
-import { ToolCard } from './dashboard-tool-card'
-import { DashboardSectionHeader } from './dashboard-section-header'
+import { cn } from '@/lib/utils'
+import { searchGridId, searchRowId } from './dashboard-search-bar'
+import { ToolCard, ToolGlyph, ToolPin } from './dashboard-tool-card'
+import type { CatalogTool } from './catalog'
 
-interface DashboardToolGridProps {
-  filteredGroups: RenderGroup[]
-  popularItems: RenderToolItem[]
-  toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
+type GridProps = {
+  items: CatalogTool[]
+  isPinned: (path: string) => boolean
+  onTogglePin: (path: string) => void
 }
 
-/**
- * Main tool grid — renders all tool groups and individual cards.
- * Also handles the no-results state with popular tool suggestions.
- */
-export function DashboardToolGrid({
-  filteredGroups,
-  popularItems,
-  toolCardProps,
-  searchQuery,
-  filterGroup,
-}: DashboardToolGridProps) {
-  const t = useTranslations('Dashboard')
-
+export function DashboardToolGrid({ items, isPinned, onTogglePin }: GridProps) {
   return (
-    <div className="space-y-6">
-      {filteredGroups.map((group, groupIndex) => {
-        return (
-        <section key={`${group.title}-${group.originalGroupIndex}`} className="space-y-3">
-          <DashboardSectionHeader
-            icon={group.icon ?? Sparkles}
-            title={groupDisplayTitle(group.title, t)}
-            count={group.items.reduce(
-              (acc, item) => acc + (item.items ? item.items.length : 1),
-              0,
-            )}
-          />
-          <div className="dashboard-tool-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-            {group.items.map((item: any, itemIndex: number) => (
-              <React.Fragment key={`${groupIndex}-${itemIndex}`}>
-                {/* Render search result items (flattened) */}
-                {item.originalId && (
-                  <motion.div layout="position" className="h-full">
-                    <ToolCard
-                      item={item}
-                      id={item.originalId}
-                      index={itemIndex}
-                                {...toolCardProps}
-                    />
-                  </motion.div>
-                )}
+    <ul className="library-grid">
+      {items.map(tool => (
+        <ToolCard key={tool.path} tool={tool} pinned={isPinned(tool.path)} onTogglePin={() => onTogglePin(tool.path)} />
+      ))}
+    </ul>
+  )
+}
 
-                {/* Render nested items directly in the grid (only when not searching) */}
-                {item.items &&
-                  item.items.map((subItem: ToolItem, subIndex: number) => (
-                    <motion.div
-                      key={`${groupIndex}-${itemIndex}-${subIndex}`}
-                      layout="position"
-                      className="h-full"
-                    >
-                      <ToolCard
-                        item={{ ...subItem, icon: subItem.icon ?? item.icon }}
-                        id={createItemId(group.originalGroupIndex, itemIndex, subIndex)}
-                        index={subIndex}
-                                    {...toolCardProps}
-                      />
-                    </motion.div>
-                  ))}
-              </React.Fragment>
-            ))}
+export function DashboardSearchResults({ items, isPinned, onTogglePin, activePath }: GridProps & {
+  activePath: string
+}) {
+  const t = useTranslations('Dashboard')
+  return (
+    <div role="grid" id={searchGridId} className="library-results" aria-label={t('results', { count: items.length })}>
+      {items.map(tool => (
+        <div role="row" key={tool.path} id={searchRowId(tool.path)} aria-selected={activePath === tool.path}
+          className={cn('library-result library-pinnable', activePath === tool.path && 'foundation-selected')}>
+          <div role="gridcell" className="min-w-0">
+            <Link href={tool.path} className="library-result-link foundation-focus">
+              <ToolGlyph tool={tool} />
+              <span className="library-result-copy">
+                <span className="library-tool-name">{tool.title}</span>
+                {tool.description && <span className="library-description">{tool.description}</span>}
+              </span>
+              <span className="library-result-category">{tool.category}</span>
+            </Link>
           </div>
-        </section>
-        )
-      })}
-      {/* No results state */}
-      {(searchQuery || filterGroup) && filteredGroups.length === 0 && (
-        <div className="space-y-5">
-          <div className="flex flex-col items-center gap-3 glass-card rounded-xl p-10 text-center">
-            <SearchX className="h-8 w-8 text-muted-foreground/60" strokeWidth={1.5} />
-            <div>
-              <p className="text-sm font-medium text-foreground">{t('noResults')}</p>
-              <p className="mt-1 text-[13px] text-muted-foreground">{t('noResultsHint')}</p>
-            </div>
+          <div role="gridcell" className="library-result-pin">
+            <ToolPin tool={tool} pinned={isPinned(tool.path)} onTogglePin={() => onTogglePin(tool.path)} />
           </div>
-          {popularItems.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-[13px] font-semibold text-foreground">
-                {t('popularTools')}
-              </p>
-              <div className="dashboard-tool-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                {popularItems.map((item, index) => (
-                  <ToolCard
-                    key={`popular-${item.originalId}`}
-                    item={item}
-                    id={item.originalId!}
-                    index={index}
-                    {...toolCardProps}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
         </div>
-      )}
+      ))}
     </div>
   )
 }

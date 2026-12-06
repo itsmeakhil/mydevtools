@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "工具库",
+    "browseTools": "浏览工具",
+    "filterTools": "筛选工具",
+    "clearFilter": "清除筛选",
+    "showMore": "显示更多",
+    "showLess": "收起",
+    "moreTools": "更多工具",
+    "results": "结果：{count, number}",
     "greeting": {
       "morning": "早上好",
       "afternoon": "下午好",
@@ -308,6 +316,12 @@
       "pinned": "已固定"
     },
     "groups": {
+      "developer": "开发",
+      "productivity": "效率",
+      "security": "安全",
+      "formatters": "格式化",
+      "network": "网络与 API",
+      "database": "数据库",
       "apps": "应用"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "浏览 MongoDB 数据库。"
       },
       "dataExplorer": {
+        "catalogDescription": "浏览并查询本地或远程数据库。",
         "title": "Data Explorer",
         "description": "MongoDB 与 Redis 的统一工作区。通过加密的凭据存储浏览、查询和编辑数据。"
       },
@@ -3266,6 +3281,7 @@
     "save": "保存"
   },
   "Shell": {
+    "openTabs": "已打开的标签页",
     "sidebar": "侧边栏",
     "toggleSidebar": "显示/隐藏侧边栏",
     "searchTools": "搜索工具",

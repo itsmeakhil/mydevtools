@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Biblioteca d’eines",
+    "browseTools": "Explora les eines",
+    "filterTools": "Filtra les eines",
+    "clearFilter": "Esborra els filtres",
+    "showMore": "Mostra’n més",
+    "showLess": "Mostra’n menys",
+    "moreTools": "Més eines",
+    "results": "Resultats: {count, number}",
     "greeting": {
       "morning": "Bon dia",
       "afternoon": "Bona tarda",
@@ -308,6 +316,12 @@
       "pinned": "Fixat"
     },
     "groups": {
+      "developer": "Desenvolupament",
+      "productivity": "Productivitat",
+      "security": "Seguretat",
+      "formatters": "Formatadors",
+      "network": "Xarxa i API",
+      "database": "Bases de dades",
       "apps": "Aplicacions"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Explora bases de dades MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Explora i consulta bases de dades locals o remotes.",
         "title": "Data Explorer",
         "description": "Un espai de treball per a MongoDB i Redis. Explora, consulta i edita amb un magatzem de credencials xifrat."
       },
@@ -3266,6 +3281,7 @@
     "save": "Desa"
   },
   "Shell": {
+    "openTabs": "Pestanyes obertes",
     "sidebar": "Barra lateral",
     "toggleSidebar": "Mostra/amaga la barra lateral",
     "searchTools": "Cerca eines",

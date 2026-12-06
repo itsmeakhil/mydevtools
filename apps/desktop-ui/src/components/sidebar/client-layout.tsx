@@ -104,19 +104,15 @@ function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      data-tauri-drag-region
-      className="desktop-shell relative isolate flex h-screen w-full overflow-hidden md:gap-3 md:p-3"
+      className="desktop-shell relative isolate flex h-screen w-full overflow-hidden"
     >
-      <div className="app-backdrop" aria-hidden />
       <TabSyncer />
       <ToolUsageTracker />
       <TerminalAttention />
       <AppSidebar />
-      {/* Content column — toolbar capsules float over the backdrop; the tool
-          lives in a frosted content pane. */}
       <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
         <TopBar />
-        <main className="desktop-content content-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 md:rounded-[20px] md:pb-0">
+        <main tabIndex={-1} className="desktop-content flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 outline-none md:pb-0">
           <div className="z-20 shrink-0">
             {!inTabMode && <NavBar />}
             {!isDesktop() && <MobileDesktopHint />}

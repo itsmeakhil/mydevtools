@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Tool library",
+    "browseTools": "Browse tools",
+    "filterTools": "Filter tools",
+    "clearFilter": "Clear filters",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "moreTools": "More tools",
+    "results": "Results: {count, number}",
     "noResults": "No tools match your search",
     "noResultsHint": "Try a different keyword or clear the filter.",
     "popularTools": "Popular tools",
@@ -308,12 +316,18 @@
       "recent": "Recently Used"
     },
     "sections": {
-      "recentlyUsed": "Recently Used",
+      "recentlyUsed": "Recently used",
       "favorites": "Favorites",
       "whatsNew": "What's New",
       "pinned": "Pinned"
     },
     "groups": {
+      "developer": "Developer",
+      "productivity": "Productivity",
+      "security": "Security",
+      "formatters": "Formatters",
+      "network": "Network & API",
+      "database": "Database",
       "apps": "Apps"
     },
     "tabs": {
@@ -411,6 +425,7 @@
         "description": "Explore MongoDB and SQL databases."
       },
       "dataExplorer": {
+        "catalogDescription": "Browse and query local or remote databases.",
         "title": "Data Explorer",
         "description": "One workspace for MongoDB and Redis. Browse, query, and edit with an encrypted credential store."
       },
@@ -3266,6 +3281,7 @@
     }
   },
   "Shell": {
+    "openTabs": "Open tabs",
     "sidebar": "Sidebar",
     "toggleSidebar": "Toggle sidebar",
     "searchTools": "Search tools",

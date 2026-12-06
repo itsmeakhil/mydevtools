@@ -35,6 +35,7 @@ Per-tool files (`page.tsx`, `layout.tsx` with `generateToolMetadata`, `component
 
 ## Design patterns (follow these)
 
+- Before making visual changes to MyDevTools desktop, read and follow the root [DESIGN.md](DESIGN.md). It governs new visual work.
 - Every user-visible string through `useTranslations("<Namespace>")` — no hardcoded UI text.
 - Async mutations (notes/bookmarks/vault) can throw user-facing reasons (vault locked, no workspace). Wrap in try/catch and `toast.error(message)` (sonner) — never let them bubble as uncaught rejections.
 - Failed autosave: set dirty flag back to true and reset save state so the next edit retries — never silently drop edits.

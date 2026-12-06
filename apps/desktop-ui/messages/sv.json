@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Verktygsbibliotek",
+    "browseTools": "Bläddra bland verktyg",
+    "filterTools": "Filtrera verktyg",
+    "clearFilter": "Rensa filter",
+    "showMore": "Visa fler",
+    "showLess": "Visa färre",
+    "moreTools": "Fler verktyg",
+    "results": "Resultat: {count, number}",
     "greeting": {
       "morning": "God morgon",
       "afternoon": "God eftermiddag",
@@ -308,6 +316,12 @@
       "pinned": "Fästa"
     },
     "groups": {
+      "developer": "Utveckling",
+      "productivity": "Produktivitet",
+      "security": "Säkerhet",
+      "formatters": "Formatering",
+      "network": "Nätverk och API",
+      "database": "Databaser",
       "apps": "Appar"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Utforska MongoDB-databaser."
       },
       "dataExplorer": {
+        "catalogDescription": "Bläddra bland och kör frågor mot lokala eller fjärranslutna databaser.",
         "title": "Data Explorer",
         "description": "En arbetsyta för MongoDB och Redis. Bläddra, sök och redigera med krypterad lagring av inloggningsuppgifter."
       },
@@ -3266,6 +3281,7 @@
     "save": "Spara"
   },
   "Shell": {
+    "openTabs": "Öppna flikar",
     "sidebar": "Sidofält",
     "toggleSidebar": "Visa/dölj sidofält",
     "searchTools": "Sök verktyg",

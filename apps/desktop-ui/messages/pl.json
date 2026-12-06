@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Biblioteka narzędzi",
+    "browseTools": "Przeglądaj narzędzia",
+    "filterTools": "Filtruj narzędzia",
+    "clearFilter": "Wyczyść filtry",
+    "showMore": "Pokaż więcej",
+    "showLess": "Pokaż mniej",
+    "moreTools": "Więcej narzędzi",
+    "results": "Wyniki: {count, number}",
     "greeting": {
       "morning": "Good morning",
       "afternoon": "Good afternoon",
@@ -308,6 +316,12 @@
       "pinned": "Pinned"
     },
     "groups": {
+      "developer": "Programowanie",
+      "productivity": "Produktywność",
+      "security": "Bezpieczeństwo",
+      "formatters": "Formatowanie",
+      "network": "Sieć i API",
+      "database": "Bazy danych",
       "apps": "Apps"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Explore MongoDB and SQL databases."
       },
       "dataExplorer": {
+        "catalogDescription": "Przeglądaj lokalne i zdalne bazy danych oraz wykonuj zapytania.",
         "title": "Data Explorer",
         "description": "Jedna przestrzeń robocza dla MongoDB i Redis. Przeglądaj, odpytuj i edytuj dane dzięki szyfrowanemu magazynowi poświadczeń."
       },
@@ -3266,6 +3281,7 @@
     "save": "Zapisz"
   },
   "Shell": {
+    "openTabs": "Otwarte karty",
     "sidebar": "Pasek boczny",
     "toggleSidebar": "Pokaż/ukryj pasek boczny",
     "searchTools": "Szukaj narzędzi",

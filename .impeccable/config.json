@@ -1,0 +1,27 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "docs/design/prototypes/index.html",
+          "docs/design/prototypes/prototype.css"
+        ],
+        "createdAt": "2026-12-06T04:54:31.958Z",
+        "reason": "Design engineer: Inter is the existing offline UI font. All three dashboard prototypes deliberately hold typography constant to compare layout, density, and tool iconography."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "apps/desktop-ui/src/app/globals.css"
+        ],
+        "createdAt": "2026-12-06T06:11:04.498Z",
+        "reason": "Approved DESIGN.md section 4 specifies bundled Inter Variable for the offline desktop UI."
+      }
+    ]
+  }
+}

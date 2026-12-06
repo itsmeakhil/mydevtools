@@ -105,7 +105,7 @@ const PREPAINT = `(() => {
     }
   }
   try {
-    var colors = JSON.parse(localStorage.getItem('app-color-theme-vars') || '{}');
+    var colors = JSON.parse(localStorage.getItem('app-color-theme-vars-v2') || '{}');
     for (var key in colors) root.style.setProperty(key, colors[key]);
     if (localStorage.getItem('app-reduce-transparency') === '1') {
       root.setAttribute('data-reduce-transparency', '');

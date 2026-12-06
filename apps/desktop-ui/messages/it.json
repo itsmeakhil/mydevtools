@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Raccolta di strumenti",
+    "browseTools": "Esplora gli strumenti",
+    "filterTools": "Filtra gli strumenti",
+    "clearFilter": "Azzera i filtri",
+    "showMore": "Mostra di più",
+    "showLess": "Mostra di meno",
+    "moreTools": "Altri strumenti",
+    "results": "Risultati: {count, number}",
     "greeting": {
       "morning": "Buongiorno",
       "afternoon": "Buon pomeriggio",
@@ -308,6 +316,12 @@
       "pinned": "In evidenza"
     },
     "groups": {
+      "developer": "Sviluppo",
+      "productivity": "Produttività",
+      "security": "Sicurezza",
+      "formatters": "Formattazione",
+      "network": "Rete e API",
+      "database": "Database",
       "apps": "App"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Esplora i database MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Esplora e interroga database locali o remoti.",
         "title": "Data Explorer",
         "description": "Un'unica area di lavoro per MongoDB e Redis. Sfoglia, interroga e modifica i dati con un archivio di credenziali crittografato."
       },
@@ -3266,6 +3281,7 @@
     "save": "Salva"
   },
   "Shell": {
+    "openTabs": "Schede aperte",
     "sidebar": "Barra laterale",
     "toggleSidebar": "Mostra/nascondi barra laterale",
     "searchTools": "Cerca strumenti",

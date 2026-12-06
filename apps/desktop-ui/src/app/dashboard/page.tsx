@@ -1,368 +1,215 @@
 'use client'
 
-import React, { useState, useEffect, useMemo } from 'react'
-import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react'
-import { sidebarData } from '@/components/sidebar/data/sidebar-data'
-import { usePinnedToolsStore, usePinnedToolsForActiveWorkspace, usePinWorkspaceId } from '@/store/pinned-tools-store'
-import { useToolUsage } from '@/hooks/use-tool-usage'
-import useAuth from '@/utils/useAuth'
-import { TooltipProvider } from '@/components/ui/tooltip'
-import {
-  type FavoriteItem,
-  type RenderToolItem,
-  type RenderGroup,
-  createItemId,
-  findItemByUrl,
-  getTotalToolCount,
-  POPULAR_TOOL_URLS,
-} from '@/components/dashboard/types'
-import { DashboardHero } from '@/components/dashboard/dashboard-hero'
-import { DashboardSearchBar } from '@/components/dashboard/dashboard-search-bar'
-import { DashboardPinnedSection } from '@/components/dashboard/dashboard-pinned-section'
-import { DashboardWhatsNew } from '@/components/dashboard/dashboard-whats-new'
-import { DashboardRecentTools } from '@/components/dashboard/dashboard-recent-tools'
-import { ActivityLogDrawer } from '@/components/dashboard/activity/activity-log-drawer'
-import { DashboardToolGrid } from '@/components/dashboard/dashboard-tool-grid'
-import { DashboardFeatured } from '@/components/dashboard/dashboard-featured'
-import { RevealItem } from '@/components/dashboard/dashboard-reveal'
+import { useMemo, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { AppLoadingScreen } from '@/components/app-loading-screen'
+import { ActivityLogDrawer } from '@/components/dashboard/activity/activity-log-drawer'
+import { catalog, searchCatalog } from '@/components/dashboard/catalog'
+import { DashboardPinnedSection } from '@/components/dashboard/dashboard-pinned-section'
+import { DashboardRecentTools, type RecentTool } from '@/components/dashboard/dashboard-recent-tools'
+import { DashboardSearchBar, filterInputId, searchRowId } from '@/components/dashboard/dashboard-search-bar'
+import { DashboardSearchResults, DashboardToolGrid } from '@/components/dashboard/dashboard-tool-grid'
+import { POPULAR_TOOL_URLS } from '@/components/dashboard/types'
+import { Button } from '@/components/ui/button'
+import { TooltipProvider } from '@/components/ui/tooltip'
+import { useToolUsage } from '@/hooks/use-tool-usage'
+import { normalizePinnedToolPath } from '@/lib/pinned-tools-path'
+import { TOOL_PATH_TO_MESSAGE_KEY } from '@/lib/tool-i18n'
+import { usePinnedToolsForActiveWorkspace, usePinnedToolsStore, usePinWorkspaceId } from '@/store/pinned-tools-store'
+import useAuth from '@/utils/useAuth'
+import './dashboard.css'
 
+const subscribe = () => () => {}
+const isClient = () => true
+const isServer = () => false
 
-// ─── Dashboard Page ─────────────────────────────────────────────────────────
+const categoryKeys: Record<string, string> = {
+  Developer: 'developer',
+  Productivity: 'productivity',
+  Security: 'security',
+  Formatters: 'formatters',
+  'Network & API': 'network',
+  Database: 'database',
+}
+const categories = Array.from(new Set(catalog.map(tool => tool.category)))
+const popularPaths = new Set(POPULAR_TOOL_URLS)
 
-const DashboardPage: React.FC = () => {
-  const { user, loading } = useAuth(false)
-  const pinnedToolUrls = usePinnedToolsForActiveWorkspace()
-  const togglePinKeyed = usePinnedToolsStore((s) => s.togglePin)
-  const pinWorkspaceId = usePinWorkspaceId()
-  const togglePin = (url: string) => togglePinKeyed(pinWorkspaceId, url)
-  const isPinned = (url: string) => pinnedToolUrls.includes(url)
+export default function DashboardPage() {
+  const { loading } = useAuth(false)
+  const t = useTranslations('Dashboard')
+  const tTools = useTranslations('Dashboard.tools')
+  const locale = useLocale()
+  const router = useRouter()
+  const pinnedPaths = usePinnedToolsForActiveWorkspace()
+  const workspaceId = usePinWorkspaceId()
+  const togglePin = usePinnedToolsStore(state => state.togglePin)
   const { getRecentlyUsedTools } = useToolUsage()
-  const [recentlyUsedItems, setRecentlyUsedItems] = useState<FavoriteItem[]>([])
-  const [searchQuery, setSearchQuery] = useState('')
-  const [filterGroup, setFilterGroup] = useState<string | null>(null)
-  const [showFilters, setShowFilters] = useState(false)
-  // Home-screen model: 'home' shows a curated launchpad; 'all' opens the full catalog.
-  const [view, setView] = useState<'home' | 'all'>('home')
+  const ready = useSyncExternalStore(subscribe, isClient, isServer)
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState<string | null>(null)
+  const [cursor, setCursor] = useState<string | null>(null)
 
-  const totalTools = useMemo(() => getTotalToolCount(), [])
-
-  // Get recently used tools. Usage is keyed by route path; `usage.url` is the
-  // fallback for entries written before that (their toolId was a bare slug).
-  useEffect(() => {
-    const recent = getRecentlyUsedTools(8)
-    const items = recent
-      .map((usage) => {
-        const item = findItemByUrl(usage.toolId) ?? findItemByUrl(usage.url)
-        return item ? { id: usage.toolId, timestamp: usage.timestamp, ...item } : null
-      })
-      .filter((item): item is FavoriteItem => !!item)
-    setRecentlyUsedItems(items)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // Tools with a badge — shown in the "What's New" section
-  const whatsNewItems = useMemo<RenderToolItem[]>(() => {
-    const items: RenderToolItem[] = []
-    sidebarData.navGroups.forEach((group, groupIndex) => {
-      group.items.forEach((item, itemIndex) => {
-        if (item.badge) {
-          items.push({ ...item, originalId: createItemId(groupIndex, itemIndex) })
-        }
-        item.items?.forEach((subItem, subIndex) => {
-          if (subItem.badge) {
-            items.push({
-              ...subItem,
-              icon: subItem.icon || item.icon,
-              originalId: createItemId(groupIndex, itemIndex, subIndex),
-            })
-          }
-        })
-      })
+  const categoryNames = useMemo(() => new Map(categories.map(name => [
+    name, categoryKeys[name] ? t(`groups.${categoryKeys[name]}`) : name,
+  ])), [t])
+  const tools = useMemo(() => catalog.map(tool => {
+    const key = TOOL_PATH_TO_MESSAGE_KEY[tool.path]
+    return {
+      ...tool,
+      categoryId: tool.category,
+      category: categoryNames.get(tool.category) ?? tool.category,
+      title: key && tTools.has(`${key}.title`) ? tTools(`${key}.title`) : tool.title,
+      description: key && tTools.has(`${key}.catalogDescription`)
+        ? tTools(`${key}.catalogDescription`)
+        : key && tTools.has(`${key}.description`) ? tTools(`${key}.description`) : tool.description,
+    }
+  }), [categoryNames, tTools])
+  const byPath = useMemo(() => new Map(tools.map(tool => [tool.path, tool])), [tools])
+  const recent = useMemo<RecentTool[]>(() => {
+    if (!ready) return []
+    const seen = new Set<string>()
+    return getRecentlyUsedTools(8).flatMap(visit => {
+      const tool = byPath.get(normalizePinnedToolPath(visit.toolId)) ?? byPath.get(normalizePinnedToolPath(visit.url))
+      if (!tool || seen.has(tool.path)) return []
+      seen.add(tool.path)
+      return [{ ...tool, timestamp: visit.timestamp }]
     })
-    return items
-  }, [])
+  }, [byPath, getRecentlyUsedTools, ready])
+  const pinned = pinnedPaths.flatMap(path => byPath.get(path) ?? [])
+  const popular = POPULAR_TOOL_URLS.flatMap(path => byPath.get(path) ?? [])
+  const newTools = tools.filter(tool => tool.badge)
+  const categoryTools = category ? tools.filter(tool => tool.categoryId === category) : tools
+  const matches = searchCatalog(categoryTools, query, locale)
+  const searching = query.trim().length > 0
+  const filtered = searching || category !== null
+  const activePath = searching
+    ? matches.find(tool => tool.path === cursor)?.path ?? matches[0]?.path
+    : undefined
 
-  // Pinned tools — derived from URL-keyed store, preserving pin order
-  const pinnedItems = useMemo<RenderToolItem[]>(() => {
-    if (pinnedToolUrls.length === 0) return []
-    const found: RenderToolItem[] = []
-    sidebarData.navGroups.forEach((group, groupIndex) => {
-      group.items.forEach((item, itemIndex) => {
-        const url = item.url?.toString() ?? ''
-        if (pinnedToolUrls.includes(url)) {
-          found.push({ ...item, originalId: createItemId(groupIndex, itemIndex) })
-        }
-        item.items?.forEach((subItem, subIndex) => {
-          const subUrl = subItem.url?.toString() ?? ''
-          if (pinnedToolUrls.includes(subUrl)) {
-            found.push({
-              ...subItem,
-              icon: subItem.icon || item.icon,
-              originalId: createItemId(groupIndex, itemIndex, subIndex),
-            })
-          }
-        })
-      })
-    })
-    return pinnedToolUrls
-      .map((url) => found.find((i) => i.url?.toString() === url))
-      .filter((i): i is RenderToolItem => !!i)
-  }, [pinnedToolUrls])
-
-  // Filter tools based on search query and active group filter
-  const filteredGroups = useMemo<RenderGroup[]>(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase()
-    const mobileFilteredGroups = sidebarData.navGroups
-      .map((group, groupIndex) => {
-        if (filterGroup && group.title !== filterGroup) return null
-
-        const visibleItems = group.items.map((item, itemIndex) => ({ item, itemIndex }))
-
-        const searchableItems = visibleItems.flatMap<RenderToolItem>(({ item, itemIndex }) => {
-          if (item.items?.length) {
-            return item.items
-              .map((subItem, subIndex) => ({
-                ...subItem,
-                icon: subItem.icon || item.icon,
-                originalId: createItemId(groupIndex, itemIndex, subIndex),
-              }))
-              .filter((subItem) => {
-                if (!normalizedQuery) return true
-                const title = (subItem.title || '').toLowerCase()
-                const description = (subItem.description || '').toLowerCase()
-                return title.includes(normalizedQuery) || description.includes(normalizedQuery)
-              })
-          }
-
-          const normalizedTitle = (item.title || '').toLowerCase()
-          const normalizedDescription = (item.description || '').toLowerCase()
-          if (
-            normalizedQuery &&
-            !normalizedTitle.includes(normalizedQuery) &&
-            !normalizedDescription.includes(normalizedQuery)
-          ) {
-            return []
-          }
-          return [{ ...item, originalId: createItemId(groupIndex, itemIndex) }]
-        })
-
-        const groupMatches =
-          normalizedQuery && group.title.toLowerCase().includes(normalizedQuery)
-        const finalItems =
-          groupMatches && searchableItems.length === 0
-            ? visibleItems
-                .filter(({ item }) => !item.items)
-                .map(({ item, itemIndex }) => ({
-                  ...item,
-                  originalId: createItemId(groupIndex, itemIndex),
-                }))
-            : searchableItems
-
-        const dedupedItems = Array.from(
-          new Map(finalItems.map((item) => [item.originalId || item.title, item])).values(),
-        )
-
-        const itemsToRender: RenderToolItem[] = normalizedQuery
-          ? dedupedItems
-          : visibleItems.map(({ item, itemIndex }) => {
-              if (item.items?.length) {
-                return {
-                  ...item,
-                  items: item.items.map((subItem, subIndex) => ({
-                    ...subItem,
-                    icon: subItem.icon || item.icon,
-                    originalId: createItemId(groupIndex, itemIndex, subIndex),
-                  })),
-                  originalId: createItemId(groupIndex, itemIndex),
-                }
-              }
-              return { ...item, originalId: createItemId(groupIndex, itemIndex) }
-            })
-        if (itemsToRender.length === 0) return null
-
-        return {
-          ...group,
-          items: itemsToRender,
-          originalGroupIndex: groupIndex,
-        }
-      })
-      .filter((group): group is RenderGroup => group !== null)
-
-    return mobileFilteredGroups
-  }, [searchQuery, filterGroup])
-
-  // Popular tools shown in the no-results state
-  const popularItems = useMemo<RenderToolItem[]>(() => {
-    const found: RenderToolItem[] = []
-    sidebarData.navGroups.forEach((group, gi) => {
-      group.items.forEach((item, ii) => {
-        const url = item.url?.toString() ?? ''
-        if (POPULAR_TOOL_URLS.includes(url)) {
-          found.push({ ...item, originalId: createItemId(gi, ii) })
-        }
-        item.items?.forEach((sub, si) => {
-          const subUrl = sub.url?.toString() ?? ''
-          if (POPULAR_TOOL_URLS.includes(subUrl)) {
-            found.push({
-              ...sub,
-              icon: sub.icon || item.icon,
-              originalId: createItemId(gi, ii, si),
-            })
-          }
-        })
-      })
-    })
-    return POPULAR_TOOL_URLS.map((url) => found.find((i) => i.url?.toString() === url)).filter(
-      (i): i is RenderToolItem => !!i,
-    )
-  }, [])
-
-  if (loading) {
-    return <AppLoadingScreen />
+  const catalogActions = {
+    isPinned: (path: string) => pinnedPaths.includes(normalizePinnedToolPath(path)),
+    onTogglePin: (path: string) => togglePin(workspaceId, path),
   }
 
-  const toolCardProps = { user, isPinned, togglePin }
+  function changeQuery(value: string) {
+    setCursor(null)
+    setQuery(value)
+  }
 
-  // Home-screen model: curated launchpad by default; the full catalog only shows
-  // when the user searches, filters, or explicitly opens "Browse all".
-  const showCurated = view === 'home' && !searchQuery && !filterGroup
-  const isBrowsing = !!searchQuery || !!filterGroup || view === 'all'
+  function changeCategory(value: string | null) {
+    setCursor(null)
+    setCategory(value)
+  }
+
+  function clearFilters() {
+    changeQuery('')
+    changeCategory(null)
+    document.getElementById(filterInputId)?.focus()
+  }
+
+  function handleSearchKeys(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return
+    if (event.key === 'Escape' && query) {
+      event.preventDefault()
+      changeQuery('')
+      return
+    }
+    if (!activePath || event.metaKey || event.ctrlKey || event.altKey) return
+
+    if (event.key === 'Enter') {
+      event.preventDefault()
+      router.push(activePath)
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const current = matches.findIndex(tool => tool.path === activePath)
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      const next = matches[(current + step + matches.length) % matches.length]
+      setCursor(next.path)
+      document.getElementById(searchRowId(next.path))?.scrollIntoView({ block: 'nearest' })
+    }
+  }
+
+  if (loading) return <AppLoadingScreen />
 
   return (
     <TooltipProvider delayDuration={300} disableHoverableContent>
-    <div className="dashboard-page relative mobile-nav-offset">
-      {/* ── Mobile Sticky Header (outside padded container for full-bleed) ── */}
-      <DashboardHero
-        totalTools={totalTools}
-        pinnedCount={pinnedItems.length}
-        recentCount={recentlyUsedItems.length}
-        mobileOnly
-      />
+      <div className="library">
+        <header className="library-header">
+          <h1 className="foundation-page-title">{t('toolLibrary')}</h1>
+          <ActivityLogDrawer />
+        </header>
 
-      <div className="dashboard-inner px-3 pt-4 md:px-8 md:pt-8 pb-24 md:pb-12">
-        <div className="max-w-6xl mx-auto space-y-5 md:space-y-6">
-          {/* ── Desktop Hero (inside padded container for alignment) ── */}
-          <div className="dashboard-intro">
-            <RevealItem index={0}>
-              <DashboardHero
-                totalTools={totalTools}
-                pinnedCount={pinnedItems.length}
-                recentCount={recentlyUsedItems.length}
-                desktopOnly
-              />
-            </RevealItem>
-            <div className="dashboard-activity mt-3 flex items-center justify-end gap-3">
-              <ActivityLogDrawer />
-            </div>
-          </div>
-          <div className="w-full">
-            <div className="space-y-6 md:space-y-8">
-              {/* ── Search ── */}
-              <DashboardSearchBar
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                filterGroup={filterGroup}
-                onFilterGroupChange={setFilterGroup}
-                showFilters={showFilters}
-                onShowFiltersChange={setShowFilters}
-              />
-              {/* ── Curated home (launchpad) ── */}
-              {showCurated && (
-                <>
-                  {/* Pinned — your go-to tools */}
-                  <RevealItem index={1}>
-                    <DashboardPinnedSection
-                      pinnedItems={pinnedItems}
-                      toolCardProps={toolCardProps}
-                      searchQuery={searchQuery}
-                      filterGroup={filterGroup}
-                    />
-                  </RevealItem>
-
-                  {/* Recently used — jump back in */}
-                  <RevealItem index={2}>
-                    <DashboardRecentTools
-                      recentItems={recentlyUsedItems}
-                      toolCardProps={toolCardProps}
-                      user={user}
-                      searchQuery={searchQuery}
-                    />
-                  </RevealItem>
-
-                  {/* Suggested / popular — discovery */}
-                  <RevealItem index={3}>
-                    <DashboardFeatured
-                      items={popularItems}
-                      toolCardProps={toolCardProps}
-                      searchQuery={searchQuery}
-                      filterGroup={filterGroup}
-                    />
-                  </RevealItem>
-
-                  {/* What's new */}
-                  <RevealItem index={4}>
-                    <DashboardWhatsNew
-                      whatsNewItems={whatsNewItems}
-                      toolCardProps={toolCardProps}
-                      searchQuery={searchQuery}
-                      filterGroup={filterGroup}
-                    />
-                  </RevealItem>
-
-                  {/* Browse-all entry — the door to the full catalog */}
-                  <RevealItem index={6}>
-                    <button
-                      type="button"
-                      onClick={() => setView('all')}
-                      className="group flex w-full items-center gap-3 rounded-xl border border-border bg-card p-4 text-left shadow-elev-1 transition-colors duration-150 hover:border-foreground/[0.12] hover:bg-foreground/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.05] text-primary">
-                        <LayoutGrid className="h-[18px] w-[18px]" strokeWidth={1.75} />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[13px] font-medium text-foreground">
-                          Browse all {totalTools} tools
-                        </p>
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          Explore the full toolkit by category
-                        </p>
-                      </div>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-                    </button>
-                  </RevealItem>
-                </>
-              )}
-
-              {/* ── Full catalog (searching, filtering, or "Browse all") ── */}
-              {isBrowsing && (
-                <RevealItem index={1}>
-                  {view === 'all' && !searchQuery && !filterGroup && (
-                    <button
-                      type="button"
-                      onClick={() => setView('home')}
-                      className="mb-3 inline-flex h-7 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
-                    >
-                      <ArrowLeft className="h-4 w-4" />
-                      Back to home
-                    </button>
-                  )}
-                  <DashboardToolGrid
-                    filteredGroups={filteredGroups}
-                    popularItems={popularItems}
-                    toolCardProps={toolCardProps}
-                    searchQuery={searchQuery}
-                    filterGroup={filterGroup}
-                  />
-                </RevealItem>
-              )}
-            </div>
-          </div>
+        <div className="library-personal" data-has-recents={recent.length > 0}>
+          <DashboardPinnedSection items={pinned} onTogglePin={catalogActions.onTogglePin} />
+          <DashboardRecentTools items={recent} {...catalogActions} />
         </div>
+
+        <section id="browse-tools" aria-labelledby="browse-tools-title" className="library-browse">
+          <div className="library-browse-header">
+            <h2 id="browse-tools-title" tabIndex={-1} className="foundation-title">{t('browseTools')}</h2>
+            <DashboardSearchBar query={query} onQueryChange={changeQuery} onKeyDown={handleSearchKeys} activePath={activePath} />
+          </div>
+
+          <div className="library-categories" role="group" aria-label={t('filterTools')}>
+            <button type="button" className="library-category foundation-focus"
+              aria-pressed={category === null} onClick={() => changeCategory(null)}>{t('filterAll')}</button>
+            {categories.map(name => (
+              <button key={name} type="button" className="library-category foundation-focus"
+                aria-pressed={category === name} onClick={() => changeCategory(category === name ? null : name)}>
+                {categoryNames.get(name)}
+              </button>
+            ))}
+          </div>
+
+          <div role="status" aria-atomic="true" className={filtered && matches.length ? 'library-result-count' : 'sr-only'}>
+            {filtered ? t('results', { count: matches.length }) : ''}
+          </div>
+
+          {filtered ? (
+            matches.length === 0 ? (
+              <div className="library-collections">
+                <div className="library-no-results">
+                  <p className="library-tool-name">{t('noResults')}</p>
+                  <p>{t('noResultsHint')}</p>
+                  <Button variant="outline" size="sm" onClick={clearFilters}>
+                    {t('clearFilter')}
+                  </Button>
+                </div>
+                {popular.length > 0 && (
+                  <section aria-labelledby="library-popular-title">
+                    <h3 id="library-popular-title" className="library-collection-title">{t('popularTools')}</h3>
+                    <DashboardToolGrid items={popular} {...catalogActions} />
+                  </section>
+                )}
+              </div>
+            ) : activePath ? (
+              <DashboardSearchResults items={matches} activePath={activePath} {...catalogActions} />
+            ) : (
+              <DashboardToolGrid items={matches} {...catalogActions} />
+            )
+          ) : (
+            <div className="library-collections">
+              {popular.length > 0 && (
+                <section aria-labelledby="library-popular-title">
+                  <h3 id="library-popular-title" className="library-collection-title">{t('popularTools')}</h3>
+                  <DashboardToolGrid items={popular} {...catalogActions} />
+                </section>
+              )}
+              {newTools.length > 0 && (
+                <section aria-labelledby="library-new-title">
+                  <h3 id="library-new-title" className="library-collection-title">{t('sections.whatsNew')}</h3>
+                  <DashboardToolGrid items={newTools} {...catalogActions} />
+                </section>
+              )}
+              <section aria-labelledby="library-more-title">
+                <h3 id="library-more-title" className="library-collection-title">{t('moreTools')}</h3>
+                <DashboardToolGrid items={tools.filter(tool => !popularPaths.has(tool.path))} {...catalogActions} />
+              </section>
+            </div>
+          )}
+        </section>
       </div>
-    </div>
     </TooltipProvider>
   )
 }
-
-export default DashboardPage

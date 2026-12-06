@@ -1,107 +1,60 @@
 'use client'
 
-import React, { useState } from 'react'
 import Link from 'next/link'
-import { Clock, ChevronDown, History } from 'lucide-react'
-import { useTranslations } from 'next-intl'
-import { type FavoriteItem, type ToolCardProps } from './types'
-import { ToolCard, HScrollFade } from './dashboard-tool-card'
-import { DashboardSectionHeader } from './dashboard-section-header'
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { useFormatter, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
+import { ToolContext, ToolGlyph } from './dashboard-tool-card'
+import type { CatalogTool } from './catalog'
 
-interface DashboardRecentToolsProps {
-  recentItems: FavoriteItem[]
-  toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  user: { displayName?: string | null } | null
-  searchQuery: string
-}
+const initiallyVisible = 3
 
-const VISIBLE_CAP = 8
+export type RecentTool = CatalogTool & { timestamp: number }
 
-/**
- * Recently Used tools section.
- * Only shown when the user is logged in and not searching.
- */
-export function DashboardRecentTools({
-  recentItems,
-  toolCardProps,
-  user,
-  searchQuery,
-}: DashboardRecentToolsProps) {
+export function DashboardRecentTools({ items, isPinned, onTogglePin }: {
+  items: RecentTool[]
+  isPinned: (path: string) => boolean
+  onTogglePin: (path: string) => void
+}) {
   const t = useTranslations('Dashboard')
+  const format = useFormatter()
   const [expanded, setExpanded] = useState(false)
+  if (items.length === 0) return null
 
-  if (!user || recentItems.length === 0 || searchQuery) return null
-
-  const overflow = recentItems.length - VISIBLE_CAP
-  const visible = expanded ? recentItems : recentItems.slice(0, VISIBLE_CAP)
+  const visible = expanded ? items : items.slice(0, initiallyVisible)
+  const now = new Date()
 
   return (
-    <section className="space-y-3">
-      <DashboardSectionHeader
-        icon={Clock}
-        title={t('sections.recentlyUsed')}
-        count={recentItems.length}
-        action={
-          <Button variant="ghost" size="sm" asChild className="h-7 gap-1.5 px-2 text-[13px] text-muted-foreground hover:text-foreground">
-            <Link href="/dashboard/activity">
-              <History />
-              {t('viewActivity')}
-            </Link>
+    <section className="library-personal-section" aria-labelledby="library-recent-title">
+      <div className="library-section-heading">
+        <h2 id="library-recent-title" className="foundation-title">{t('sections.recentlyUsed')}</h2>
+        {items.length > initiallyVisible && (
+          <Button variant="ghost" size="sm" aria-expanded={expanded} aria-controls="library-recent"
+            className="library-expander" onClick={() => setExpanded(!expanded)}>
+            {t(expanded ? 'showLess' : 'showMore')}
+            <ChevronDown className={expanded ? 'rotate-180' : undefined} aria-hidden="true" />
           </Button>
-        }
-      />
-      {/* Mobile: horizontal scroll */}
-      <div className="dashboard-card-carousel md:hidden -mx-4 px-4">
-        <HScrollFade>
-          <div className="flex gap-3 overflow-x-auto scroll-snap-x pb-2 mobile-scrollbar-hide">
-            {recentItems.map((item, index) => (
-              <div
-                key={`recent-mobile-${item.id}`}
-                className="scroll-snap-item w-[260px] flex-shrink-0 snap-start"
-              >
-                <ToolCard
-                  item={item}
-                  id={item.id}
-                  index={index}
-                  timestamp={item.timestamp}
-                  {...toolCardProps}
-                />
-              </div>
-            ))}
-          </div>
-        </HScrollFade>
+        )}
       </div>
-      {/* Desktop: grid */}
-      <div className="dashboard-tool-grid dashboard-curated-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-        {visible.map((item, index) => (
-          <ToolCard
-            key={`recent-${item.id}`}
-            item={item}
-            id={item.id}
-            index={index}
-            timestamp={item.timestamp}
-            {...toolCardProps}
-          />
-        ))}
-      </div>
-      {overflow > 0 && (
-        <div className="dashboard-grid-expand hidden md:flex justify-center">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setExpanded((v) => !v)}
-            className="gap-1.5 text-xs text-muted-foreground"
-          >
-            {expanded ? 'Show less' : `Show ${overflow} more`}
-            <ChevronDown
-              size={14}
-              className={`transition-transform ${expanded ? 'rotate-180' : ''}`}
-            />
-          </Button>
-        </div>
-      )}
+      <ul id="library-recent" className="library-recent">
+        {visible.map(tool => {
+          const opened = new Date(tool.timestamp)
+          return (
+            <ToolContext key={tool.path} tool={tool} pinned={isPinned(tool.path)} onTogglePin={() => onTogglePin(tool.path)}>
+              <li>
+                <Link href={tool.path} className="library-recent-link foundation-focus">
+                  <ToolGlyph tool={tool} />
+                  <span className="library-tool-name">{tool.title}</span>
+                  <time dateTime={opened.toISOString()} title={format.dateTime(opened, { dateStyle: 'medium', timeStyle: 'short' })}>
+                    {format.relativeTime(opened, { now, style: 'short' })}
+                  </time>
+                </Link>
+              </li>
+            </ToolContext>
+          )
+        })}
+      </ul>
     </section>
   )
 }

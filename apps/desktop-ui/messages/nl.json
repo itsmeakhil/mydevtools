@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Gereedschapsbibliotheek",
+    "browseTools": "Blader door tools",
+    "filterTools": "Filter tools",
+    "clearFilter": "Wis filters",
+    "showMore": "Meer tonen",
+    "showLess": "Minder tonen",
+    "moreTools": "Meer tools",
+    "results": "Resultaten: {count, number}",
     "greeting": {
       "morning": "Goedemorgen",
       "afternoon": "Goedemiddag",
@@ -308,6 +316,12 @@
       "pinned": "Vastgemaakt"
     },
     "groups": {
+      "developer": "Ontwikkeling",
+      "productivity": "Productiviteit",
+      "security": "Beveiliging",
+      "formatters": "Formatteerders",
+      "network": "Netwerk en API",
+      "database": "Databases",
       "apps": "Apps"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Verken MongoDB-databases."
       },
       "dataExplorer": {
+        "catalogDescription": "Bekijk en bevraag lokale of externe databases.",
         "title": "Data Explorer",
         "description": "Eén werkruimte voor MongoDB en Redis. Blader, doorzoek en bewerk gegevens met een versleutelde inloggegevensopslag."
       },
@@ -3266,6 +3281,7 @@
     "save": "Opslaan"
   },
   "Shell": {
+    "openTabs": "Geopende tabbladen",
     "sidebar": "Zijbalk",
     "toggleSidebar": "Zijbalk tonen/verbergen",
     "searchTools": "Tools zoeken",

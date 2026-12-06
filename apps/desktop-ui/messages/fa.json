@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "کتابخانه ابزارها",
+    "browseTools": "مرور ابزارها",
+    "filterTools": "فیلتر کردن ابزارها",
+    "clearFilter": "پاک کردن فیلترها",
+    "showMore": "نمایش بیشتر",
+    "showLess": "نمایش کمتر",
+    "moreTools": "ابزارهای بیشتر",
+    "results": "نتایج: {count, number}",
     "greeting": {
       "morning": "صبح بخیر",
       "afternoon": "ظهر بخیر",
@@ -308,6 +316,12 @@
       "pinned": "سنجاق‌شده"
     },
     "groups": {
+      "developer": "توسعه",
+      "productivity": "بهره‌وری",
+      "security": "امنیت",
+      "formatters": "قالب‌بندی",
+      "network": "شبکه و API",
+      "database": "پایگاه داده",
       "apps": "برنامه ها"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "پایگاه داده های MongoDB را کاوش کنید."
       },
       "dataExplorer": {
+        "catalogDescription": "پایگاه‌های داده محلی یا راه دور را مرور و جست‌وجو کنید.",
         "title": "Data Explorer",
         "description": "یک فضای کاری برای MongoDB و Redis. با یک مخزن اطلاعات ورود رمزگذاری‌شده مرور، پرس‌وجو و ویرایش کنید."
       },
@@ -3266,6 +3281,7 @@
     "save": "ذخیره"
   },
   "Shell": {
+    "openTabs": "زبانه‌های باز",
     "sidebar": "نوار کناری",
     "toggleSidebar": "نمایش/پنهان کردن نوار کناری",
     "searchTools": "جستجوی ابزارها",

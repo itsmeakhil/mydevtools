@@ -1,138 +1,56 @@
 'use client'
 
-import React, { useEffect, useRef, useMemo } from 'react'
-import { Search, X, SlidersHorizontal } from 'lucide-react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
+import { Search, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { sidebarData } from '@/components/sidebar/data/sidebar-data'
-import { cn } from '@/lib/utils'
-import { groupDisplayTitle } from './types'
-import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
+import { Input } from '@/components/ui/input'
 
-interface DashboardSearchBarProps {
-  searchQuery: string
-  onSearchChange: (query: string) => void
-  filterGroup: string | null
-  onFilterGroupChange: (group: string | null) => void
-  showFilters: boolean
-  onShowFiltersChange: (show: boolean) => void
+export const searchGridId = 'library-search-results'
+export const filterInputId = 'library-tool-filter'
+
+export function searchRowId(path: string) {
+  return `${searchGridId}-${encodeURIComponent(path)}`
 }
 
-/**
- * Sticky search bar with category filter chips.
- * Supports Cmd/Ctrl+K to focus from anywhere on the page.
- */
-export function DashboardSearchBar({
-  searchQuery,
-  onSearchChange,
-  filterGroup,
-  onFilterGroupChange,
-  showFilters,
-  onShowFiltersChange,
-}: DashboardSearchBarProps) {
+export function DashboardSearchBar({ query, onQueryChange, onKeyDown, activePath }: {
+  query: string
+  onQueryChange: (query: string) => void
+  onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void
+  activePath?: string
+}) {
   const t = useTranslations('Dashboard')
-  const tShell = useTranslations('Shell')
-  const { openPalette } = useShellShortcuts()
-  const searchInputRef = useRef<HTMLInputElement>(null)
+  const input = useRef<HTMLInputElement>(null)
 
-  // Cmd/Ctrl + K focuses search
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
-      if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        if (document.querySelector('[data-onboarding]')) return
-        event.preventDefault()
-        searchInputRef.current?.focus()
-      }
+    function focusFilter(event: globalThis.KeyboardEvent) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.defaultPrevented) return
+      if (!input.current?.offsetParent || document.querySelector('[data-onboarding], [role="dialog"][data-state="open"], [role="menu"][data-state="open"]')) return
+      const target = event.target
+      if (target instanceof HTMLElement && (target.isContentEditable || target.matches('input, textarea, select'))) return
+      event.preventDefault()
+      input.current.focus()
     }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+
+    document.addEventListener('keydown', focusFilter)
+    return () => document.removeEventListener('keydown', focusFilter)
   }, [])
 
-  // Groups for category filter chips
-  const filterGroups = useMemo(
-    () => sidebarData.navGroups.map((g) => ({ title: g.title, icon: g.icon })),
-    [],
-  )
-
   return (
-    <div className="dashboard-search sticky top-[56px] md:top-0 z-30 space-y-2 rounded-xl border border-input bg-card px-2 py-1.5 focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/25">
-      <div className="flex items-center gap-1 px-2">
-        <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-        <Input
-          ref={searchInputRef}
-          value={searchQuery}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder={tShell('searchTools')}
-          aria-label={tShell('searchTools')}
-          className="h-10 min-w-0 flex-1 border-0 bg-transparent px-2 text-sm shadow-none placeholder:text-muted-foreground focus-visible:ring-0"
-        />
-        <div className="flex shrink-0 items-center gap-1">
-          {searchQuery && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={() => onSearchChange('')}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          )}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className={cn(
-              'h-7 w-7',
-              (showFilters || filterGroup) && 'text-primary bg-primary/[0.12]',
-            )}
-            onClick={() => onShowFiltersChange(!showFilters)}
-            aria-label="Toggle category filters"
-            aria-expanded={showFilters || filterGroup !== null}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-          </Button>
-          <kbd className="hidden md:inline-flex items-center rounded-md border border-border px-1.5 py-0.5 font-sans text-[11px] text-muted-foreground">
-            {openPalette}
-          </kbd>
-        </div>
-      </div>
-      {/* Category filter chips — hidden until toggled */}
-      {(showFilters || filterGroup !== null) && (
-        <div className="flex gap-1.5 overflow-x-auto px-1 pb-1 mobile-scrollbar-hide">
-          <button
-            type="button"
-            onClick={() => onFilterGroupChange(null)}
-            className={cn(
-              'shrink-0 px-3 py-1 rounded-full text-xs font-medium border transition-colors',
-              filterGroup === null
-                ? 'bg-primary/[0.12] text-primary border-transparent'
-                : 'bg-transparent text-muted-foreground border-border hover:bg-foreground/[0.05] hover:text-foreground',
-            )}
-          >
-            {t('filterAll')}
-          </button>
-          {filterGroups.map(({ title, icon: GroupIcon }) => (
-            <button
-              key={title}
-              type="button"
-              onClick={() => onFilterGroupChange(filterGroup === title ? null : title)}
-              className={cn(
-                'shrink-0 inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border transition-colors',
-                filterGroup === title
-                  ? 'bg-primary/[0.12] text-primary border-transparent'
-                  : 'bg-transparent text-muted-foreground border-border hover:bg-foreground/[0.05] hover:text-foreground',
-              )}
-            >
-              {GroupIcon && <GroupIcon className="w-3 h-3 shrink-0" />}
-              {groupDisplayTitle(title, t)}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="library-filter">
+      <Search size={16} strokeWidth={1.65} aria-hidden="true" />
+      <Input ref={input} id={filterInputId} role="combobox" aria-autocomplete="list" aria-haspopup="grid"
+        aria-label={t('filterTools')} placeholder={t('filterTools')} aria-keyshortcuts="/"
+        aria-expanded={Boolean(activePath)} aria-controls={activePath ? searchGridId : undefined}
+        aria-activedescendant={activePath ? searchRowId(activePath) : undefined}
+        value={query} onChange={event => onQueryChange(event.target.value)} onKeyDown={onKeyDown}
+        className="library-filter-input" />
+      {query ? (
+        <Button variant="ghost" size="icon" className="library-filter-clear" aria-label={t('clearFilter')}
+          onClick={() => { onQueryChange(''); input.current?.focus() }}>
+          <X size={15} strokeWidth={1.65} aria-hidden="true" />
+        </Button>
+      ) : <kbd className="library-filter-key" aria-hidden="true">/</kbd>}
     </div>
   )
 }

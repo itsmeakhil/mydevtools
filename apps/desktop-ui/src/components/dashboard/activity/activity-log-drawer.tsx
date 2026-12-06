@@ -30,7 +30,7 @@ export function ActivityLogDrawer() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button type="button" variant="outline" size="sm" aria-label={tDash('viewActivity')} className="shrink-0 gap-1.5 px-2.5">
+        <Button type="button" variant="ghost" size="sm" aria-label={tDash('viewActivity')} className="shrink-0 gap-1.5 px-2.5">
           <History className="text-muted-foreground" aria-hidden />
           <span className="hidden sm:inline">{tDash('viewActivity')}</span>
         </Button>

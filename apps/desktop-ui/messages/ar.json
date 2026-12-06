@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "مكتبة الأدوات",
+    "browseTools": "تصفّح الأدوات",
+    "filterTools": "تصفية الأدوات",
+    "clearFilter": "مسح عوامل التصفية",
+    "showMore": "عرض المزيد",
+    "showLess": "عرض أقل",
+    "moreTools": "المزيد من الأدوات",
+    "results": "النتائج: {count, number}",
     "greeting": {
       "morning": "صباح الخير",
       "afternoon": "مساء الخير",
@@ -308,6 +316,12 @@
       "pinned": "مثبت"
     },
     "groups": {
+      "developer": "التطوير",
+      "productivity": "الإنتاجية",
+      "security": "الأمان",
+      "formatters": "التنسيق",
+      "network": "الشبكات وواجهات API",
+      "database": "قواعد البيانات",
       "apps": "التطبيقات"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "استكشف قواعد بيانات MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "تصفّح قواعد البيانات المحلية أو البعيدة واستعلم عنها.",
         "title": "Data Explorer",
         "description": "مساحة عمل واحدة لـ MongoDB و Redis. تصفح واستعلم وعدّل باستخدام مخزن بيانات اعتماد مشفّر."
       },
@@ -3266,6 +3281,7 @@
     "save": "حفظ"
   },
   "Shell": {
+    "openTabs": "علامات التبويب المفتوحة",
     "sidebar": "الشريط الجانبي",
     "toggleSidebar": "إظهار/إخفاء الشريط الجانبي",
     "searchTools": "ابحث في الأدوات",

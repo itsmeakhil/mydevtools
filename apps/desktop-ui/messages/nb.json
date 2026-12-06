@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Verktøybibliotek",
+    "browseTools": "Bla gjennom verktøy",
+    "filterTools": "Filtrer verktøy",
+    "clearFilter": "Fjern filtre",
+    "showMore": "Vis flere",
+    "showLess": "Vis færre",
+    "moreTools": "Flere verktøy",
+    "results": "Resultater: {count, number}",
     "greeting": {
       "morning": "God morgen",
       "afternoon": "God ettermiddag",
@@ -308,6 +316,12 @@
       "pinned": "Festet"
     },
     "groups": {
+      "developer": "Utvikling",
+      "productivity": "Produktivitet",
+      "security": "Sikkerhet",
+      "formatters": "Formatering",
+      "network": "Nettverk og API",
+      "database": "Databaser",
       "apps": "Apper"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Utforsk MongoDB-databaser."
       },
       "dataExplorer": {
+        "catalogDescription": "Bla i og kjør spørringer mot lokale eller eksterne databaser.",
         "title": "Data Explorer",
         "description": "Ett arbeidsområde for MongoDB og Redis. Bla gjennom, spør og rediger med kryptert lagring av legitimasjon."
       },
@@ -3266,6 +3281,7 @@
     "save": "Lagre"
   },
   "Shell": {
+    "openTabs": "Åpne faner",
     "sidebar": "Sidefelt",
     "toggleSidebar": "Vis/skjul sidefelt",
     "searchTools": "Søk i verktøy",

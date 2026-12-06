@@ -1,5 +1,7 @@
 # MyDevTools — Adaptive Liquid Glass
 
+> Historical design notes. Follow the [root design system](../../DESIGN.md) for current visual decisions.
+
 The desktop app's design system: Apple-style material, depth and translucency on
 window chrome; solid, quiet, readable surfaces for content. It should feel like a
 native macOS app, not a website in a window.

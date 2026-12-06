@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Knihovna nástrojů",
+    "browseTools": "Procházet nástroje",
+    "filterTools": "Filtrovat nástroje",
+    "clearFilter": "Zrušit filtry",
+    "showMore": "Zobrazit více",
+    "showLess": "Zobrazit méně",
+    "moreTools": "Další nástroje",
+    "results": "Výsledky: {count, number}",
     "greeting": {
       "morning": "Dobré ráno",
       "afternoon": "Dobré odpoledne",
@@ -308,6 +316,12 @@
       "pinned": "Připnuté"
     },
     "groups": {
+      "developer": "Vývoj",
+      "productivity": "Produktivita",
+      "security": "Zabezpečení",
+      "formatters": "Formátování",
+      "network": "Sítě a API",
+      "database": "Databáze",
       "apps": "Aplikace"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Prozkoumejte databáze MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Procházejte místní či vzdálené databáze a spouštějte dotazy.",
         "title": "Data Explorer",
         "description": "Jeden pracovní prostor pro MongoDB a Redis. Prohlížejte, dotazujte se a upravujte pomocí šifrovaného úložiště přihlašovacích údajů."
       },
@@ -3266,6 +3281,7 @@
     "save": "Uložit"
   },
   "Shell": {
+    "openTabs": "Otevřené karty",
     "sidebar": "Postranní panel",
     "toggleSidebar": "Přepnout postranní panel",
     "searchTools": "Hledat nástroje",

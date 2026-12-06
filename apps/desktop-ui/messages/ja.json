@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "ツールライブラリ",
+    "browseTools": "ツールを探す",
+    "filterTools": "ツールを絞り込む",
+    "clearFilter": "絞り込みを解除",
+    "showMore": "さらに表示",
+    "showLess": "表示を減らす",
+    "moreTools": "その他のツール",
+    "results": "検索結果：{count, number}",
     "greeting": {
       "morning": "おはようございます",
       "afternoon": "こんにちは",
@@ -308,6 +316,12 @@
       "pinned": "ピン留め"
     },
     "groups": {
+      "developer": "開発",
+      "productivity": "生産性",
+      "security": "セキュリティ",
+      "formatters": "整形",
+      "network": "ネットワークとAPI",
+      "database": "データベース",
       "apps": "アプリ"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "MongoDBデータベースを探索します。"
       },
       "dataExplorer": {
+        "catalogDescription": "ローカルまたはリモートのデータベースを閲覧し、クエリを実行します。",
         "title": "Data Explorer",
         "description": "MongoDBとRedisを1つのワークスペースで。暗号化された認証情報ストアで閲覧、クエリ、編集を行います。"
       },
@@ -3266,6 +3281,7 @@
     "save": "保存"
   },
   "Shell": {
+    "openTabs": "開いているタブ",
     "sidebar": "サイドバー",
     "toggleSidebar": "サイドバーを切り替え",
     "searchTools": "ツールを検索",

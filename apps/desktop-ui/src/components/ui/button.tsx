@@ -5,27 +5,27 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985] active:duration-75 disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "foundation-focus inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] text-[length:var(--type-body)] font-[560] transition-colors [transition-duration:var(--dur-hover)] motion-reduce:transition-none disabled:pointer-events-none disabled:text-[hsl(var(--text-disabled))] disabled:bg-muted [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-elev-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] hover:bg-primary-hover active:bg-primary-active",
+          "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-elev-1 hover:bg-destructive/90",
+          "bg-[hsl(var(--error-fill))] text-destructive hover:border-destructive border border-transparent active:border-destructive",
         outline:
-          "border border-input bg-card text-foreground shadow-elev-1 hover:bg-accent hover:text-accent-foreground",
+          "border border-border bg-transparent text-foreground hover:bg-accent active:bg-[hsl(var(--state-pressed))]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-accent",
-        ghost: "text-foreground/80 hover:bg-foreground/[0.06] hover:text-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-accent active:bg-[hsl(var(--state-pressed))]",
+        ghost: "text-muted-foreground hover:bg-accent hover:text-foreground active:bg-[hsl(var(--state-pressed))]",
         link: "text-primary underline-offset-4 hover:underline",
-        glass: "liquid rounded-full text-foreground/80 hover:text-foreground",
+        glass: "text-muted-foreground hover:bg-accent hover:text-foreground active:bg-[hsl(var(--state-pressed))]",
       },
       size: {
-        default: "h-9 px-4",
-        sm: "h-8 rounded-[10px] px-3 text-[13px]",
+        default: "h-9 px-3",
+        sm: "h-8 px-3",
         lg: "h-10 px-6",
-        icon: "h-9 w-9 rounded-[10px]",
+        icon: "h-8 w-8",
       },
     },
     defaultVariants: {

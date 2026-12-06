@@ -4,6 +4,7 @@
  * downstream resolves through `accentCssVars`.
  */
 export const ACCENT_PRESETS = [
+  { id: 'juniper', name: 'Juniper', hex: '#276044' },
   { id: 'indigo', name: 'Indigo', hex: '#6366f1' },
   { id: 'blue', name: 'Blue', hex: '#3b82f6' },
   { id: 'sky', name: 'Sky', hex: '#0ea5e9' },
@@ -29,14 +30,10 @@ export type AccentPresetId = (typeof ACCENT_PRESETS)[number]['id']
 /** Preset id, or a custom hex color. */
 export type AccentColor = AccentPresetId | (string & {})
 
-export const DEFAULT_ACCENT: AccentPresetId = 'indigo'
+export const DEFAULT_ACCENT: AccentPresetId = 'juniper'
 
 const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
 const PRESET_HEX = new Map<string, string>(ACCENT_PRESETS.map((p) => [p.id, p.hex]))
-
-/** Foreground pair: the HSL triple written to CSS + its hex, for contrast math. */
-const DARK_FG = { hsl: '222 47% 11%', hex: '#0f1729' }
-const LIGHT_FG = { hsl: '0 0% 100%', hex: '#ffffff' }
 
 export function isAccentColor(value: string | undefined | null): value is AccentColor {
   return !!value && (PRESET_HEX.has(value) || HEX_RE.test(value))
@@ -167,24 +164,34 @@ export function accentScale(value: string): Record<string, string> {
   return out
 }
 
-/**
- * CSS custom properties for an accent. `--primary-foreground` follows whichever
- * of dark/white text contrasts better, so bright accents (yellow, lime) stay
- * readable instead of shipping white-on-yellow. Semantic tokens
- * (--primary-hover/-subtle/…) map onto the scale per theme in globals.css.
- */
+/** Keep the chosen hue while making actions legible on the strongest selection fill. */
 export function accentCssVars(value: string): Record<string, string> {
   const hex = accentHex(value)
-  const triple = hslTriple(hex)
-  const fg = contrast(hex, LIGHT_FG.hex) >= contrast(hex, DARK_FG.hex) ? LIGHT_FG : DARK_FG
+  const vars = accentScale(hex)
+  // The default uses the exact approved colors in CSS for both appearances.
+  if (value === DEFAULT_ACCENT) return vars
 
-  return {
-    '--primary': triple,
-    '--primary-foreground': fg.hsl,
-    '--ring': triple,
-    '--sidebar-primary': triple,
-    '--sidebar-primary-foreground': fg.hsl,
-    '--sidebar-ring': triple,
-    ...accentScale(hex),
+  const [lightness, chroma, hue] = hexToOklch(hex)
+  for (const mode of ['light', 'dark'] as const) {
+    const dark = mode === 'dark'
+    const selectedSurface = dark ? '#34483d' : '#dbeade'
+    const direction = dark ? 1 : -1
+    // Leave headroom for hover/pressed treatments and HSL channel rounding.
+    let light = Math.min(.87, Math.max(.20, lightness))
+    let action = oklchToHex(light, chroma, hue)
+    while (contrast(action, selectedSurface) < 4.7 && light > .01 && light < .99) {
+      light = Math.min(1, Math.max(0, light + direction * .015))
+      action = oklchToHex(light, chroma, hue)
+    }
+
+    const onAction = dark ? '#15291e' : '#ffffff'
+    const pressed = oklchToHex(light - (dark ? .045 : -.025), chroma, hue)
+    const hover = oklchToHex(Math.min(1, Math.max(0, light + direction * .04)), chroma, hue)
+    vars[`--custom-action-${mode}`] = hslTriple(action)
+    vars[`--custom-focus-${mode}`] = hslTriple(action)
+    vars[`--custom-on-action-${mode}`] = hslTriple(onAction)
+    vars[`--custom-hover-${mode}`] = hslTriple(hover)
+    vars[`--custom-pressed-${mode}`] = hslTriple(contrast(pressed, onAction) >= 4.55 ? pressed : action)
   }
+  return vars
 }

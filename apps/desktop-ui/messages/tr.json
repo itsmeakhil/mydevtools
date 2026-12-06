@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Araç kitaplığı",
+    "browseTools": "Araçlara göz at",
+    "filterTools": "Araçları filtrele",
+    "clearFilter": "Filtreleri temizle",
+    "showMore": "Daha fazla göster",
+    "showLess": "Daha az göster",
+    "moreTools": "Diğer araçlar",
+    "results": "Sonuçlar: {count, number}",
     "greeting": {
       "morning": "Günaydın",
       "afternoon": "İyi günler",
@@ -308,6 +316,12 @@
       "pinned": "Sabitlenen"
     },
     "groups": {
+      "developer": "Geliştirme",
+      "productivity": "Üretkenlik",
+      "security": "Güvenlik",
+      "formatters": "Biçimlendirme",
+      "network": "Ağ ve API",
+      "database": "Veritabanı",
       "apps": "Uygulamalar"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "MongoDB veritabanlarını keşfedin."
       },
       "dataExplorer": {
+        "catalogDescription": "Yerel veya uzak veritabanlarına göz atın ve sorgu çalıştırın.",
         "title": "Data Explorer",
         "description": "MongoDB ve Redis için tek çalışma alanı. Şifrelenmiş bir kimlik bilgisi deposuyla gözatın, sorgulayın ve düzenleyin."
       },
@@ -3266,6 +3281,7 @@
     "save": "Kaydet"
   },
   "Shell": {
+    "openTabs": "Açık sekmeler",
     "sidebar": "Kenar çubuğu",
     "toggleSidebar": "Kenar çubuğunu aç/kapat",
     "searchTools": "Araçlarda ara",

@@ -1,8 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { flushSync } from 'react-dom'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   Command,
   CommandEmpty,
@@ -13,7 +12,6 @@ import {
   CommandSeparator,
 } from '@/components/ui/command'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import useAuth from '@/utils/useAuth'
 import { cn } from '@/lib/utils'
 import { Star } from 'lucide-react'
 import { usePinnedToolsForActiveWorkspace } from '@/store/pinned-tools-store'
@@ -22,13 +20,26 @@ import {
   getToolEntries, paletteFilter, type PaletteEntry,
 } from './palette-entries'
 import { useRegisteredPaletteActions, type PaletteAction } from '@/lib/palette-actions'
+import { useTranslations } from 'next-intl'
+import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { TerminalPaletteGroup } from './terminal/terminal-palette'
+
+function readRecentEntries(entries: PaletteEntry[]): PaletteEntry[] {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) ?? '[]')
+    if (!Array.isArray(stored)) return []
+    const routes = new Set(stored)
+    const byRoute = new Map(entries.map(entry => [entry.url, entry]))
+    return Array.from(routes).flatMap(route => byRoute.get(route) ?? [])
+  } catch {
+    return []
+  }
+}
 
 export function GlobalCommandPalette() {
   const [open, setOpen] = React.useState(false)
   const { openPalette: shortcut } = useShellShortcuts()
-  const [recentEntries, setRecentEntries] = React.useState<PaletteEntry[]>([])
   const [query, setQuery] = React.useState('')
   // Every close clears the search, so the next open starts from the default view.
   const closePalette = React.useCallback(() => {
@@ -36,7 +47,30 @@ export function GlobalCommandPalette() {
     setQuery('')
   }, [])
   const router = useRouter()
-  const { user } = useAuth(false)
+  const pathname = usePathname()
+  const t = useTranslations('Shell')
+  const tDashboard = useTranslations('Dashboard')
+  const returnFocus = React.useRef<HTMLElement | null>(null)
+  const routeToOpen = React.useRef<string | null>(null)
+  const pendingPath = React.useRef<string | null>(null)
+
+  React.useEffect(() => {
+    if (pendingPath.current !== pathname) return
+    // The shell registers the active tab after the route commits. Wait for that
+    // render so focus lands on content that will stay mounted.
+    const frame = requestAnimationFrame(() => {
+      pendingPath.current = null
+      const main = document.querySelector<HTMLElement>('.desktop-content')
+      const heading = main && Array.from(main.querySelectorAll('h1')).find(node => node.getClientRects().length)
+      if (heading) {
+        heading.tabIndex = -1
+        heading.focus()
+      } else {
+        main?.focus()
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [pathname])
   const pinnedTools = usePinnedToolsForActiveWorkspace()
   const toolActions = useRegisteredPaletteActions()
   // Run after the dialog hands focus back (onCloseAutoFocus), so an action
@@ -44,8 +78,9 @@ export function GlobalCommandPalette() {
   const pendingActionRef = React.useRef<PaletteAction | null>(null)
 
   const entries = React.useMemo((): PaletteEntry[] => {
-    return [...STATIC_ENTRIES_WITH_SEARCH, ...getToolEntries()]
+    return [...new Map([...STATIC_ENTRIES_WITH_SEARCH, ...getToolEntries()].map(entry => [entry.url, entry])).values()]
   }, [])
+  const [recentEntries, setRecentEntries] = React.useState(() => readRecentEntries(entries))
 
   const pinnedEntries = React.useMemo(() => {
     const urlSet = new Set(pinnedTools)
@@ -54,9 +89,14 @@ export function GlobalCommandPalette() {
       .sort((a, b) => pinnedTools.indexOf(a.url) - pinnedTools.indexOf(b.url))
   }, [entries, pinnedTools])
 
+  const pinnedRoutes = React.useMemo(() => new Set(pinnedEntries.map(entry => entry.url)), [pinnedEntries])
+  const visibleRecent = recentEntries.filter(entry => !pinnedRoutes.has(entry.url))
+
   const grouped = React.useMemo(() => {
+    const recentRoutes = new Set(recentEntries.map(entry => entry.url))
     const map = new Map<string, PaletteEntry[]>()
     for (const e of entries) {
+      if (pinnedRoutes.has(e.url) || recentRoutes.has(e.url)) continue
       const list = map.get(e.category) ?? []
       list.push(e)
       map.set(e.category, list)
@@ -73,20 +113,7 @@ export function GlobalCommandPalette() {
       return a.localeCompare(b)
     })
     return keys.map((k) => ({ category: k, items: map.get(k)! }))
-  }, [entries])
-
-  React.useEffect(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(RECENT_STORAGE_KEY) ?? '[]') as string[]
-      if (!Array.isArray(stored) || stored.length === 0) return
-      const mapped = stored
-        .map((url) => entries.find((e) => e.url === url))
-        .filter(Boolean) as PaletteEntry[]
-      if (mapped.length) setRecentEntries(mapped)
-    } catch {
-      // ignore storage errors
-    }
-  }, [entries])
+  }, [entries, pinnedRoutes, recentEntries])
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -99,6 +126,7 @@ export function GlobalCommandPalette() {
 
       if (open) {
         e.preventDefault()
+        e.stopPropagation()
         closePalette()
         return
       }
@@ -116,10 +144,13 @@ export function GlobalCommandPalette() {
         }
       }
       e.preventDefault()
-      setOpen(true)
+      e.stopPropagation()
+      openPalette()
     }
     const openPalette = () => {
-      if (!document.querySelector('[data-onboarding]')) setOpen(true)
+      if (open || document.querySelector('[data-onboarding]')) return
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      setOpen(true)
     }
     document.addEventListener('keydown', down)
     document.addEventListener('open-command-palette', openPalette)
@@ -145,20 +176,16 @@ export function GlobalCommandPalette() {
         }
         return mapped
       })
+      routeToOpen.current = entry.url === pathname ? null : entry.url
       closePalette()
-      setTimeout(() => {
-        router.push(entry.url)
-      }, 0)
     },
-    [router, user, entries, closePalette]
+    [entries, closePalette, pathname]
   )
 
   const commandSurfaceClass =
-    '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]]:border-border [&_[cmdk-input-wrapper]]:px-4 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-14 [&_[cmdk-input]]:border-0 [&_[cmdk-input]]:bg-transparent [&_[cmdk-input]]:text-[17px]'
-
-  // Shared row treatment — neutral Spotlight-style selection, plain icon.
+    '[&_[cmdk-input-wrapper]]:px-4 [&_[cmdk-input]]:h-[50px] [&_[cmdk-input]]:text-[15px]'
   const itemClass =
-    'group mx-1 flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] transition-colors aria-selected:bg-foreground/[0.08]'
+    'group mx-1 min-h-10 aria-selected:[&_.palette-detail]:text-[hsl(var(--text-selected))]'
   const chipClass =
     'flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground group-aria-selected:text-foreground'
 
@@ -166,20 +193,29 @@ export function GlobalCommandPalette() {
     <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : closePalette())}>
       <DialogContent
         showCloseButton={false}
+        aria-describedby={undefined}
         onCloseAutoFocus={(e) => {
-          const action = pendingActionRef.current
-          if (!action) return
-          pendingActionRef.current = null
           e.preventDefault()
-          action.run()
+          const action = pendingActionRef.current
+          const route = routeToOpen.current
+          pendingActionRef.current = null
+          routeToOpen.current = null
+          if (action) {
+            action.run()
+          } else if (route) {
+            pendingPath.current = route
+            router.push(route)
+          } else if (returnFocus.current?.isConnected) {
+            returnFocus.current.focus()
+          }
         }}
         className={cn(
-          'overflow-hidden p-0 gap-0 max-w-2xl',
+          'overflow-hidden p-0 sm:p-0 gap-0 max-w-[536px]',
           'max-h-[min(85vh,640px)] flex flex-col',
-          'rounded-2xl sm:rounded-2xl'
+          'rounded-[var(--radius-overlay)]'
         )}
       >
-        <DialogTitle className="sr-only">Search tools and pages</DialogTitle>
+        <DialogTitle className="sr-only">{t('openTool')}</DialogTitle>
         <Command
           className={cn(
             'rounded-none border-none bg-transparent shadow-none',
@@ -192,12 +228,12 @@ export function GlobalCommandPalette() {
           <CommandInput
             value={query}
             onValueChange={setQuery}
-            placeholder="Search tools and pages…"
-            aria-label="Search tools and pages"
-            className="focus-visible:outline-none placeholder:text-muted-foreground/60"
+            placeholder={t('searchTools')}
+            aria-label={t('searchTools')}
+            className="focus-visible:outline-none"
           />
           <CommandList className="max-h-[min(60vh,480px)] overflow-y-auto">
-            <CommandEmpty>No results found.</CommandEmpty>
+            <CommandEmpty>{tDashboard('noResults')}</CommandEmpty>
             {toolActions && toolActions.actions.length > 0 && (
               <React.Fragment>
                 <CommandGroup heading={toolActions.heading}>
@@ -239,11 +275,11 @@ export function GlobalCommandPalette() {
                 closePalette()
               }}
             />
-            {recentEntries.length > 0 && (
+            {visibleRecent.length > 0 && (
               <React.Fragment>
-                <CommandGroup heading="Recent">
-                  {recentEntries.map((entry) => {
-                    const ItemIcon = entry.Icon
+                <CommandGroup heading={tDashboard('sections.recentlyUsed')}>
+                  {visibleRecent.map((entry) => {
+                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
                     return (
                       <CommandItem
                         key={`recent-${entry.url}`}
@@ -260,7 +296,7 @@ export function GlobalCommandPalette() {
                             {entry.title}
                           </span>
                           {entry.description ? (
-                            <span className="line-clamp-1 text-xs text-muted-foreground">
+                            <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
                               {entry.description}
                             </span>
                           ) : null}
@@ -274,9 +310,9 @@ export function GlobalCommandPalette() {
             )}
             {pinnedEntries.length > 0 && (
               <React.Fragment>
-                <CommandGroup heading="Pinned">
+                <CommandGroup heading={tDashboard('sections.pinned')}>
                   {pinnedEntries.map((entry) => {
-                    const ItemIcon = entry.Icon
+                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
                     return (
                       <CommandItem
                         key={`pinned-${entry.url}`}
@@ -293,7 +329,7 @@ export function GlobalCommandPalette() {
                             {entry.title}
                           </span>
                           {entry.description ? (
-                            <span className="line-clamp-1 text-xs text-muted-foreground">
+                            <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
                               {entry.description}
                             </span>
                           ) : null}
@@ -314,7 +350,7 @@ export function GlobalCommandPalette() {
                 {i > 0 ? <CommandSeparator /> : null}
                 <CommandGroup heading={category}>
                   {items.map((entry) => {
-                    const ItemIcon = entry.Icon
+                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
                     return (
                     <CommandItem
                       key={entry.url}
@@ -331,7 +367,7 @@ export function GlobalCommandPalette() {
                           {entry.title}
                         </span>
                         {entry.description ? (
-                          <span className="line-clamp-1 text-xs text-muted-foreground">
+                          <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
                             {entry.description}
                           </span>
                         ) : null}

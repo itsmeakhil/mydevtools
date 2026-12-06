@@ -10,181 +10,200 @@
   font-display: swap;
 }
 
-/* ===========================================================================
-   ADAPTIVE LIQUID GLASS — design tokens (single source of truth)
-   Colors are HSL triples so Tailwind alpha modifiers work: hsl(var(--x) / .5).
-   The accent (--primary + its --primary-50…900 OKLCH scale) is written inline
-   on <html> by ColorThemeProvider (lib/accent-color.ts) — never hardcode it.
-   =========================================================================== */
+/* Approved sRGB palette expressed as HSL channels to support existing
+   Tailwind alpha modifiers and editor consumers. */
 @layer base {
   :root {
     color-scheme: light;
+    --surface-chrome: 108 12.195% 91.961%;
+    --surface-work: 90 22.222% 96.471%;
+    --surface-recess: 100 17.647% 93.333%;
+    --surface-tile: 90 33.333% 98.824%;
+    --surface-overlay: 0 0% 100%;
+    --text-primary: 145 15% 15.686%;
+    --text-secondary: 140 8.772% 33.529%;
+    --text-tertiary: 142.5 8.421% 37.255%;
+    --text-disabled: 138.462 5.179% 49.216%;
+    --border-subtle: 126.667 11.688% 84.902%;
+    --border-control: 140 6.073% 51.569%;
+    --state-hover: 127.5 19.048% 91.765%;
+    --state-pressed: 130 20.69% 88.627%;
+    --state-selected: 132 26.316% 88.824%;
+    --text-selected: 149.302 39.45% 21.373%;
+    --action-primary: 150.526 42.222% 26.471%;
+    --action-hover: 150 47.273% 21.569%;
+    --action-pressed: 149.362 50.538% 18.235%;
+    --text-on-action: 0 0% 100%;
+    --focus-ring: 151.475 38.365% 31.176%;
+    --success-ink: 154.167 55.385% 25.49%;
+    --success-fill: 135 34.783% 90.98%;
+    --warning-ink: 34.286 67.407% 26.471%;
+    --warning-fill: 40.645 63.265% 90.392%;
+    --error-ink: 6.122 48.515% 39.608%;
+    --error-fill: 13.636 61.111% 92.941%;
+    --info-ink: 210.411 42.197% 33.922%;
+    --info-fill: 212 45.455% 93.529%;
+    --code-icon: 151.2 40.984% 23.922%;
+    --code-fill: 140 31.034% 88.627%;
+    --request-icon: 216 40.698% 33.725%;
+    --request-fill: 217.143 53.846% 92.353%;
+    --writing-icon: 31.948 56.204% 26.863%;
+    --writing-fill: 37.5 59.259% 89.412%;
+    --system-icon: 254.211 21.111% 35.294%;
+    --system-fill: 263.077 37.143% 93.137%;
+    --data-icon: 88.696 35.938% 25.098%;
+    --data-fill: 79.091 39.286% 89.02%;
+    --vault-icon: 9.231 38.922% 32.745%;
+    --vault-fill: 15 45.455% 91.373%;
+    --primary: var(--custom-action-light, var(--action-primary));
+    --primary-foreground: var(--custom-on-action-light, var(--text-on-action));
+    --primary-hover: var(--custom-hover-light, var(--action-hover));
+    --primary-active: var(--custom-pressed-light, var(--action-pressed));
+    --ring: var(--custom-focus-light, var(--focus-ring));
+    --scrim: rgb(41 53 44 / 38%);
+    --shadow-3: 0 6px 20px rgb(34 51 39 / 12%);
+    --shadow-4: 0 14px 40px rgb(34 51 39 / 18%);
 
-    /* Neutrals — canvas, working surfaces, and controls */
-    --background: 60 9% 96%;
-    --foreground: 75 10% 12%;
-    --card: 0 0% 100%;
+    /* Existing Tailwind and editor aliases. */
+    --background: var(--surface-work);
+    --foreground: var(--text-primary);
+    --card: var(--surface-tile);
     --card-foreground: var(--foreground);
-    --popover: 0 0% 100%;
+    --popover: var(--surface-overlay);
     --popover-foreground: var(--foreground);
-    --secondary: 60 6% 91%;
+    --secondary: var(--surface-recess);
     --secondary-foreground: var(--foreground);
-    --muted: 60 7% 93%;
-    --muted-foreground: 65 5% 39%;
-    --muted-faint: 65 4% 54%;
-    --accent: 60 6% 90%;
+    --muted: var(--surface-recess);
+    --muted-foreground: var(--text-secondary);
+    --muted-faint: var(--text-tertiary);
+    --accent: var(--state-hover);
     --accent-foreground: var(--foreground);
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 152 62% 36%;
-    --warning: 36 92% 44%;
-    --border: 60 5% 87%;
-    --input: 60 5% 81%;
-
-    --font-system: "Suisse Intl", "Suisse Int'l", "Inter Variable",
-      -apple-system, BlinkMacSystemFont, "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
-    --type-dashboard-title: 2.125rem;
-    --type-dashboard-title-compact: 1.75rem;
-    --tracking-display: -0.035em;
-    --dashboard-field-border: 65 4% 51%;
-    --wordmark-accent-ink: color-mix(in srgb, hsl(var(--primary)) 60%, hsl(var(--foreground)));
-
-    /* Accent fallback (indigo) until the provider writes the chosen one */
-    --primary: 239 84% 67%;
-    --primary-foreground: 0 0% 100%;
-    --ring: var(--primary);
-    --primary-hover: var(--primary-600, var(--primary));
-    --primary-active: var(--primary-700, var(--primary));
-    --primary-subtle: var(--primary-50, var(--primary));
-    --primary-border: var(--primary-200, var(--primary));
-
+    --destructive: var(--error-ink);
+    --destructive-foreground: var(--surface-overlay);
+    --success: var(--success-ink);
+    --warning: var(--warning-ink);
+    --border: var(--border-subtle);
+    --input: var(--border-control);
+    --primary-subtle: var(--state-selected);
+    --primary-border: var(--border-control);
+    --surface-1: var(--surface-tile);
+    --surface-2: var(--surface-recess);
+    --surface-3: var(--state-hover);
+    --segment-active: var(--state-selected);
+    --sidebar-background: var(--surface-chrome);
+    --sidebar-foreground: var(--text-secondary);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--state-selected);
+    --sidebar-accent-foreground: var(--text-selected);
+    --sidebar-border: var(--border-subtle);
+    --sidebar-ring: var(--ring);
     --chart-1: var(--primary);
+    --radius: var(--radius-tile);
     --chart-2: 190 80% 42%;
     --chart-3: 160 60% 40%;
     --chart-4: 40 90% 50%;
     --chart-5: 330 75% 55%;
 
-    /* Surfaces (solid — content lives here) */
-    --surface-1: 0 0% 100%;
-    --surface-2: 60 7% 93%;
-    --surface-3: 60 6% 89%;
-    --segment-active: 0 0% 100%;      /* selected segment in segmented controls */
-
-    /* Sidebar (used when native vibrancy is unavailable) */
-    --sidebar-background: 65 7% 92%;
-    --sidebar-foreground: 70 7% 25%;
-    --sidebar-primary: var(--primary);
-    --sidebar-primary-foreground: var(--primary-foreground);
-    --sidebar-accent: 65 5% 86%;
-    --sidebar-accent-foreground: var(--foreground);
-    --sidebar-border: var(--border);
-    --sidebar-ring: var(--primary);
-    --sidebar-width: 236px;
-
-    /* Glass materials (blur / tint / edge) */
-    --glass-tint: 0 0% 100%;
-    --glass-subtle: hsl(var(--glass-tint) / 0.72);
-    --glass-standard: hsl(var(--glass-tint) / 0.62);
-    --glass-prominent: hsl(var(--glass-tint) / 0.55);
-    --glass-overlay: hsl(var(--glass-tint) / 0.72);
-    --glass-border: rgba(255, 255, 255, 0.65);
-    --glass-outline: rgba(15, 20, 40, 0.10);
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
-    --scrim: rgba(18, 22, 35, 0.28);
-
-    /* Elevation (one method per level — no stacked heavy shadows) */
-    --shadow-1: 0 1px 2px rgba(18, 22, 35, 0.05);
-    --shadow-2: 0 1px 2px rgba(18, 22, 35, 0.04), 0 4px 14px -4px rgba(18, 22, 35, 0.08);
-    --shadow-3: 0 10px 32px -8px rgba(18, 22, 35, 0.18), 0 2px 6px rgba(18, 22, 35, 0.06);
-    --shadow-4: 0 24px 64px -12px rgba(18, 22, 35, 0.28), 0 4px 12px rgba(18, 22, 35, 0.08);
-
-    /* Radius scale (Tailwind: sm 8 · md 10 · lg 12 · xl 16 · 2xl 20 · 3xl 24) */
-    --radius: 12px;
-
-    /* Motion */
+    --font-system: "Inter Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+    --type-page: 1.875rem;
+    --leading-page: 2.375rem;
+    --type-heading: 1rem;
+    --leading-heading: 1.375rem;
+    --type-body: 0.8125rem;
+    --leading-body: 1.25rem;
+    --type-compact: 0.75rem;
+    --leading-compact: 1.0625rem;
+    --type-metadata: 0.6875rem;
+    --leading-metadata: 1rem;
+    --weight-heading: 620;
+    --tracking-heading: -0.018em;
+    --tracking-display: -0.035em;
+    --wordmark-accent-ink: hsl(var(--primary));
+    --radius-control: 6px;
+    --radius-group: 8px;
+    --radius-tile: 10px;
+    --radius-overlay: 12px;
+    --sidebar-width: 220px;
+    --sidebar-rail: 60px;
+    --toolbar-height: 48px;
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-press: 100ms;
-    --dur-hover: 150ms;
-    --dur-menu: 180ms;
-    --dur-modal: 220ms;
-
-    /* Mobile safe areas */
+    --dur-hover: 120ms;
+    --dur-menu: 160ms;
+    --dur-modal: 180ms;
+    --shadow-1: 0 0 #0000;
+    --shadow-2: 0 0 #0000;
     --safe-area-top: env(safe-area-inset-top);
     --safe-area-bottom: env(safe-area-inset-bottom);
     --safe-area-left: env(safe-area-inset-left);
     --safe-area-right: env(safe-area-inset-right);
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
   }
 
   .dark {
     color-scheme: dark;
-
-    /* Deep charcoal, layered — not inverted light, not pure black */
-    --background: 80 8% 8%;
-    --foreground: 60 9% 94%;
-    --card: 75 6% 12%;
-    --card-foreground: var(--foreground);
-    --popover: 75 6% 16%;
-    --popover-foreground: var(--foreground);
-    --secondary: 75 5% 18%;
-    --secondary-foreground: var(--foreground);
-    --muted: 75 5% 14%;
-    --muted-foreground: 65 5% 68%;
-    --muted-faint: 65 4% 53%;
-    --accent: 75 5% 20%;
-    --accent-foreground: var(--foreground);
-    --destructive: 0 72% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 152 55% 52%;
-    --warning: 38 92% 58%;
-    --border: 74 5% 21%;
-    --input: 74 5% 25%;
-    --dashboard-field-border: 65 4% 40%;
-
-    --primary-hover: var(--primary-400, var(--primary));
-    --primary-active: var(--primary-300, var(--primary));
-    --primary-subtle: var(--primary-950, var(--primary));
-    --primary-border: var(--primary-800, var(--primary));
-
+    --surface-chrome: 165 7.407% 10.588%;
+    --surface-work: 156 7.246% 13.529%;
+    --surface-recess: 156 8.475% 11.569%;
+    --surface-tile: 150 7.5% 15.686%;
+    --surface-overlay: 150 8.696% 18.039%;
+    --text-primary: 135 12.5% 93.725%;
+    --text-secondary: 143.077 9.353% 72.745%;
+    --text-tertiary: 145.714 7.143% 61.569%;
+    --text-disabled: 140 6.024% 51.176%;
+    --border-subtle: 142.5 6.897% 22.745%;
+    --border-control: 140 6.073% 48.431%;
+    --state-hover: 150 9.434% 20.784%;
+    --state-pressed: 143.077 10.744% 23.725%;
+    --state-selected: 147 16.129% 24.314%;
+    --text-selected: 139.091 47.826% 90.98%;
+    --action-primary: 143.774 43.089% 75.882%;
+    --action-hover: 142.667 46.392% 80.98%;
+    --action-pressed: 144.407 36.646% 68.431%;
+    --text-on-action: 147 32.258% 12.157%;
+    --focus-ring: 144.706 49.515% 79.804%;
+    --success-ink: 139.636 44% 75.49%;
+    --success-fill: 146.087 21.495% 20.98%;
+    --warning-ink: 40 76.991% 77.843%;
+    --warning-fill: 38.824 33.333% 20%;
+    --error-ink: 10.154 69.892% 81.765%;
+    --error-fill: 8.889 22.314% 23.725%;
+    --info-ink: 207.931 69.048% 83.529%;
+    --info-fill: 211.875 25% 25.098%;
+    --code-icon: 146.182 45.455% 76.275%;
+    --code-fill: 153.913 19.328% 23.333%;
+    --request-icon: 219.31 69.048% 83.529%;
+    --request-fill: 220 22.388% 26.275%;
+    --writing-icon: 36.623 70.642% 78.627%;
+    --writing-fill: 36 20.325% 24.118%;
+    --system-icon: 249.231 48.148% 89.412%;
+    --system-fill: 250 13.043% 27.059%;
+    --data-icon: 80.727 44% 75.49%;
+    --data-fill: 90 18.033% 23.922%;
+    --vault-icon: 15.789 60% 81.373%;
+    --vault-fill: 12 19.38% 25.294%;
+    --primary: var(--custom-action-dark, var(--action-primary));
+    --primary-foreground: var(--custom-on-action-dark, var(--text-on-action));
+    --primary-hover: var(--custom-hover-dark, var(--action-hover));
+    --primary-active: var(--custom-pressed-dark, var(--action-pressed));
+    --ring: var(--custom-focus-dark, var(--focus-ring));
+    --scrim: rgb(11 18 14 / 62%);
+    --shadow-3: 0 6px 20px rgb(5 10 7 / 26%);
+    --shadow-4: 0 14px 40px rgb(5 10 7 / 42%);
     --chart-2: 190 80% 55%;
     --chart-3: 160 60% 50%;
     --chart-4: 40 90% 62%;
     --chart-5: 330 75% 62%;
-
-    --surface-1: var(--card);
-    --surface-2: 78 7% 11%;
-    --surface-3: 74 6% 15%;
-    --segment-active: 74 5% 25%;
-
-    --sidebar-background: 78 7% 10%;
-    --sidebar-foreground: 64 5% 74%;
-    --sidebar-accent: var(--accent);
-    --sidebar-accent-foreground: var(--foreground);
-    --sidebar-border: var(--border);
-
-    --glass-tint: 75 6% 15.5%;
-    --glass-subtle: hsl(var(--glass-tint) / 0.74);
-    --glass-standard: hsl(var(--glass-tint) / 0.64);
-    --glass-prominent: hsl(var(--glass-tint) / 0.56);
-    --glass-overlay: hsl(var(--glass-tint) / 0.74);
-    --glass-border: rgba(255, 255, 255, 0.10);
-    --glass-outline: rgba(0, 0, 0, 0.45);
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    --scrim: rgba(0, 0, 0, 0.5);
-
-    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px -4px rgba(0, 0, 0, 0.35);
-    --shadow-3: 0 12px 36px -8px rgba(0, 0, 0, 0.55);
-    --shadow-4: 0 28px 72px -12px rgba(0, 0, 0, 0.7);
-  }
-
-  /* Native macOS window vibrancy (tauri.macos.conf.json `windowEffects`):
-     the window itself is transparent, so only chrome (sidebar) lets the
-     desktop show through; content surfaces stay solid for readability. */
-  html[data-vibrancy] {
-    background: transparent;
-  }
-  html[data-vibrancy] body {
-    background: transparent;
   }
 
   html {
@@ -194,15 +213,16 @@
 
   body {
     font-family: var(--font-system);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
   }
 
   ::selection {
-    background: hsl(var(--primary) / 0.24);
+    background: hsl(var(--state-selected));
+    color: hsl(var(--text-selected));
   }
 
   /* Desktop controls don't use the web "hand" cursor — macOS convention. */
@@ -220,7 +240,8 @@
     outline: none;
   }
   :focus-visible {
-    outline-color: hsl(var(--ring));
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   img,
@@ -236,87 +257,78 @@
   }
 }
 
-/* Glass materials — use on floating chrome only (nav, menus, overlays).
-   Solid fallback where backdrop-filter is unsupported. Components layer so
-   Tailwind utilities on call sites still win. */
+/* Legacy material names resolve to solid foundation surfaces. */
 @layer components {
-  .glass-subtle,
-  .glass,
-  .glass-prominent,
-  .glass-overlay {
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-highlight), 0 0 0 0.5px var(--glass-outline), var(--shadow-3);
+  .glass-subtle, .glass, .glass-prominent, .glass-overlay, .foundation-overlay {
+    border: 1px solid hsl(var(--border));
     background: hsl(var(--popover));
     color: hsl(var(--popover-foreground));
+    box-shadow: var(--shadow-3);
   }
-  .glass-overlay {
-    box-shadow: var(--glass-highlight), 0 0 0 0.5px var(--glass-outline), var(--shadow-4);
-  }
-
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-subtle {
-      background: var(--glass-subtle);
-      -webkit-backdrop-filter: blur(8px) saturate(160%);
-      backdrop-filter: blur(8px) saturate(160%);
-    }
-    .glass {
-      background: var(--glass-standard);
-      -webkit-backdrop-filter: blur(24px) saturate(190%);
-      backdrop-filter: blur(24px) saturate(190%);
-    }
-    .glass-prominent {
-      background: var(--glass-prominent);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-    }
-    .glass-overlay {
-      background: var(--glass-overlay);
-      -webkit-backdrop-filter: blur(36px) saturate(190%);
-      backdrop-filter: blur(36px) saturate(190%);
-    }
-  }
-
-  /* Translucent chrome bar (toolbar, sticky headers) — no outer shadow. */
-  .glass-bar {
-    background: hsl(var(--background) / 0.92);
-  }
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-bar {
-      background: hsl(var(--background) / 0.72);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      backdrop-filter: blur(24px) saturate(180%);
-    }
-  }
-
-  /* Solid content surface (cards, panels, tables). */
-  .surface {
+  .glass-overlay, .foundation-modal { box-shadow: var(--shadow-4); }
+  .glass-bar, .content-surface { background: hsl(var(--background)); }
+  .liquid { background: hsl(var(--sidebar-background)); }
+  .surface, .glass-card {
     background: hsl(var(--card));
     border: 1px solid hsl(var(--border));
-    box-shadow: var(--shadow-1);
   }
+  .scrim { background: var(--scrim); }
+  .chrome { -webkit-user-select: none; user-select: none; }
 
-  /* Modal / sheet scrim — light blur so context stays legible. */
-  .scrim {
-    background: var(--scrim);
-    -webkit-backdrop-filter: blur(2px);
-    backdrop-filter: blur(2px);
+  .foundation-field {
+    border-radius: var(--radius-control);
+    background: hsl(var(--surface-recess));
+    caret-color: hsl(var(--primary));
   }
-
-  /* Window chrome: not selectable, not draggable as text. */
-  .chrome {
-    -webkit-user-select: none;
-    user-select: none;
+  .foundation-field::placeholder,
+  .foundation-field[data-placeholder] { color: hsl(var(--text-tertiary)); }
+  .foundation-field:disabled,
+  .foundation-field[data-disabled] { color: hsl(var(--text-disabled)); }
+  .foundation-field[aria-invalid="true"] { border-color: hsl(var(--error-ink)); }
+  .foundation-focus:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  .foundation-focus-inset:focus-visible { outline-offset: -2px; }
+  .foundation-selected {
+    background: hsl(var(--state-selected));
+    color: hsl(var(--text-selected));
+  }
+  .foundation-menu-row {
+    min-height: 32px;
+    border-radius: var(--radius-control);
+    padding-inline: var(--space-3);
+    font-size: var(--type-body);
+    line-height: var(--leading-body);
+  }
+  .foundation-menu-row:is([data-highlighted], [data-state="open"]) {
+    background: hsl(var(--state-hover));
+  }
+  .foundation-menu-row[data-disabled] { color: hsl(var(--text-disabled)); }
+  .foundation-menu-row:is([data-state="checked"], [data-state="on"]) { color: hsl(var(--text-selected)); }
+  .foundation-title {
+    font-size: var(--type-heading);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
+  }
+  .foundation-page-title {
+    font-size: var(--type-page);
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-page);
+    letter-spacing: var(--tracking-display);
   }
 }
 
-/* Low-power / reduced-transparency: drop blur, keep solid surfaces. */
-@media (prefers-reduced-transparency: reduce) {
-  .glass-subtle, .glass, .glass-prominent, .glass-overlay, .glass-bar {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background: hsl(var(--popover)) !important;
+@keyframes foundation-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes foundation-exit { from { opacity: 1; } to { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .foundation-motion:is([data-state="open"], [data-state="instant-open"], [data-state="delayed-open"]) {
+    animation: foundation-enter var(--dur-menu) var(--ease-out);
   }
-  .glass-bar { background: hsl(var(--background)) !important; }
+  .foundation-motion[data-state="closed"] { animation: foundation-exit var(--dur-press) ease-out; }
+  .foundation-modal[data-state="open"] { animation-duration: var(--dur-modal); }
 }
 
 /* Hidden scrollbar (element still scrolls) — used by the top-nav strip. */
@@ -333,26 +345,17 @@
 /* Custom Scrollbar for Sidebar */
 .sidebar-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: hsl(var(--muted-foreground) / 0.2) transparent;
+  scrollbar-color: hsl(var(--border-control)) transparent;
 }
 
-.sidebar-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sidebar-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 20px;
-}
-
-.sidebar-scrollbar::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--muted-foreground) / 0.2);
-  border-radius: 20px;
-  transition: background-color 0.2s ease;
-}
-
-.sidebar-scrollbar:hover::-webkit-scrollbar-thumb {
-  background-color: hsl(var(--muted-foreground) / 0.4);
+/* Keep native overlay scrollbars on macOS. Older WebKitGTK uses this fallback. */
+@supports not (scrollbar-color: auto) {
+  html[data-linux-desktop] .sidebar-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+  html[data-linux-desktop] .sidebar-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-control));
+    border: 2px solid hsl(var(--surface-chrome));
+    border-radius: var(--radius-control);
+  }
 }
 
 @layer base {
@@ -1156,14 +1159,8 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    background: hsl(var(--background) / 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid hsl(var(--border) / 0.5);
-  }
-
-  .dark .sticky-toolbar {
-    background: hsl(var(--background) / 0.8);
+    background: hsl(var(--surface-work));
+    border-bottom: 1px solid hsl(var(--border));
   }
 
   /* ============================================
@@ -1378,515 +1375,39 @@
   }
 }
 
-/* ─── Liquid Glass shell ─────────────────────────────────────────────────────
-   A colorful, accent-derived backdrop sits behind everything; the sidebar,
-   toolbar capsules and the content pane float above it as frosted glass with
-   a specular rim. On macOS (data-vibrancy) the native window material is the
-   backdrop and the blobs only tint it. */
-:root {
-  --liquid-bg: hsl(0 0% 100% / 0.5);
-  --glass-card-alpha: 0.6;
-  --glass-sheen-color: rgba(255, 255, 255, 0.85);
-  --shell-gap: 12px;
-  --on-glass-muted: 221 12% 34%;
-  --liquid-bg-strong: hsl(0 0% 100% / 0.66);
-  --content-surface: hsl(228 40% 99% / 0.42);
-  --liquid-rim: linear-gradient(140deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 30%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.55) 100%);
-  --liquid-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.25);
-  --liquid-shadow: 0 0 0 0.5px rgba(30, 40, 80, 0.08), 0 10px 36px -10px rgba(30, 40, 90, 0.22), 0 2px 6px rgba(30, 40, 90, 0.06);
-  --backdrop-a: hsl(var(--primary-400, var(--primary)) / 0.7);
-  --backdrop-b: hsl(190 90% 62% / 0.55);
-  --backdrop-c: hsl(var(--primary-300, var(--primary)) / 0.75);
-  --backdrop-d: hsl(330 90% 72% / 0.5);
-  --backdrop-e: hsl(var(--primary-200, var(--primary)) / 0.45);
-}
-.dark {
-  --liquid-bg: hsl(228 20% 16% / 0.42);
-  --glass-card-alpha: 0.55;
-  --glass-sheen-color: rgba(255, 255, 255, 0.1);
-  --on-glass-muted: 225 16% 78%;
-  --liquid-bg-strong: hsl(228 20% 15% / 0.6);
-  --content-surface: hsl(230 18% 11% / 0.46);
-  --liquid-rim: linear-gradient(140deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.16) 100%);
-  --liquid-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(255, 255, 255, 0.04), inset 0 0 20px rgba(255, 255, 255, 0.03);
-  --liquid-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 14px 44px -12px rgba(0, 0, 0, 0.6);
-  --backdrop-a: hsl(var(--primary-600, var(--primary)) / 0.6);
-  --backdrop-b: hsl(195 85% 40% / 0.45);
-  --backdrop-c: hsl(var(--primary-700, var(--primary)) / 0.7);
-  --backdrop-d: hsl(320 75% 42% / 0.38);
-  --backdrop-e: hsl(var(--primary-800, var(--primary)) / 0.55);
-}
-
-.app-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(55% 60% at 0% 0%, var(--backdrop-a), transparent 70%),
-    radial-gradient(45% 55% at 100% 0%, var(--backdrop-b), transparent 70%),
-    radial-gradient(60% 60% at 85% 100%, var(--backdrop-c), transparent 72%),
-    radial-gradient(45% 50% at 5% 100%, var(--backdrop-d), transparent 70%),
-    radial-gradient(40% 45% at 55% 45%, var(--backdrop-e), transparent 70%),
-    hsl(var(--background));
-}
-html[data-vibrancy] .app-backdrop {
-  background:
-    radial-gradient(55% 60% at 0% 0%, var(--backdrop-a), transparent 70%),
-    radial-gradient(45% 55% at 100% 0%, var(--backdrop-b), transparent 70%),
-    radial-gradient(60% 60% at 85% 100%, var(--backdrop-c), transparent 72%),
-    radial-gradient(45% 50% at 5% 100%, var(--backdrop-d), transparent 70%),
-    radial-gradient(40% 45% at 55% 45%, var(--backdrop-e), transparent 70%),
-    hsl(var(--background) / 0.35);
-  opacity: 0.9;
-}
-
-@layer components {
-  /* Liquid glass: frosted fill + specular rim (::before) + inner light. */
-  .liquid,
-  .content-surface {
-    position: relative;
-    isolation: isolate;
-    background: var(--liquid-bg-strong);
-    box-shadow: var(--liquid-inset), var(--liquid-shadow);
-  }
-  .content-surface {
-    background: hsl(var(--background));
-  }
-  .liquid::before,
-  .content-surface::before,
-  .glass::before,
-  .glass-prominent::before,
-  .glass-overlay::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--liquid-rim);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-  .glass,
-  .glass-prominent,
-  .glass-overlay {
-    isolation: isolate;
-  }
-
-  /* Frosted content card — big panels on the glass pane (not per-row cells). */
-  .glass-card {
-    position: relative;
-    isolation: isolate;
-    background: hsl(var(--card));
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--liquid-inset), var(--shadow-2);
-  }
-  /* No backdrop-filter: cards sit inside scroll containers (re-blur every
-     frame); the content pane behind them is already frosted. */
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass-card {
-      background: hsl(var(--card) / var(--glass-card-alpha));
-    }
-  }
-
-  /* Specular sheen — pointer-tracked highlight (--mx/--my via useGlassSheen). */
-  .glass-sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--glass-sheen-color), transparent 60%);
-    opacity: 0;
-    transition: opacity 200ms ease;
-    pointer-events: none;
-  }
-  .glass-sheen:hover::after {
-    opacity: 1;
-  }
-  .glass-sheen > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Solid content surfaces get the glass-style top highlight. */
-  .surface {
-    box-shadow: var(--glass-highlight), var(--shadow-1);
-  }
-  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .liquid {
-      background: var(--liquid-bg);
-      -webkit-backdrop-filter: blur(30px) saturate(200%);
-      backdrop-filter: blur(30px) saturate(200%);
-    }
-    .content-surface {
-      background: var(--content-surface);
-      -webkit-backdrop-filter: blur(32px) saturate(180%);
-      backdrop-filter: blur(32px) saturate(180%);
-    }
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .liquid { background: hsl(var(--sidebar-background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .glass-card { background: hsl(var(--card)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .content-surface { background: hsl(var(--background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-}
-
-/* Rule: max two stacked glass layers — a third falls back to solid. */
-.liquid .liquid .glass,
-.content-surface .liquid .glass,
-.glass .glass .glass {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  background: hsl(var(--popover));
-}
-
-/* Type on glass: muted text one step stronger (shadcn muted is tuned for solid). */
-.liquid,
-.glass,
-.glass-prominent,
-.glass-overlay,
-.glass-subtle {
-  --muted-foreground: var(--on-glass-muted);
-}
-
-/* Keyboard focus sits outside glass edges. */
-:focus-visible {
-  outline-offset: 2px;
-}
-
-/* Liquid motion: surfaces settle on enter (overshoot curve), get out of the
-   way on exit. Only opacity/transform animate — never backdrop-filter. */
-.glass[data-state="open"],
-.glass-overlay[data-state="open"],
-.glass-subtle[data-state="delayed-open"] {
-  animation-duration: 260ms;
-  animation-timing-function: cubic-bezier(0.32, 1.32, 0.56, 1);
-  --tw-enter-scale: 0.96;
-}
-.glass[data-state="closed"],
-.glass-overlay[data-state="closed"] {
-  animation-duration: 120ms;
-  animation-timing-function: ease-out;
-}
-
-/* Linux uses the window manager's decorations and opaque app surfaces. */
-html[data-linux-desktop] .app-backdrop {
-  background: hsl(var(--muted));
-}
-html[data-linux-desktop] :is(.liquid, .content-surface, .glass-bar) {
-  background: hsl(var(--background));
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-html[data-linux-desktop] :is(.liquid, .content-surface) {
-  box-shadow: 0 0 0 1px hsl(var(--border));
-}
-html[data-linux-desktop] .liquid {
-  background: hsl(var(--sidebar-background));
-  --muted-foreground: var(--sidebar-foreground);
-}
-html[data-linux-desktop] :is(.liquid, .content-surface)::before {
-  content: none;
-}
-
-html[data-linux-desktop] :is(.glass-card, .surface) {
-  background: hsl(var(--card));
-  border-color: hsl(var(--border));
-  box-shadow: none;
-}
-
-html[data-linux-desktop] :is(.glass, .glass-subtle, .glass-prominent, .glass-overlay) {
-  --muted-foreground: var(--on-glass-muted);
-  background: hsl(var(--popover));
-  border-color: hsl(var(--border));
-  box-shadow: var(--shadow-3);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-html[data-linux-desktop] .glass-sheen::after,
-html[data-linux-desktop] :is(.glass, .glass-prominent, .glass-overlay)::before {
-  content: none;
-}
-
-html[data-linux-desktop] .scrim {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-html[data-linux-desktop] .desktop-shell :where(button, [role="button"], a):focus-visible {
-  outline: 2px solid hsl(var(--ring));
-  outline-offset: -2px;
-}
-
-.dashboard-search {
-  border-color: hsl(var(--dashboard-field-border));
-}
-
-.dashboard-search:focus-within {
-  border-color: hsl(var(--ring));
-}
-
 .desktop-wordmark-accent {
   color: hsl(var(--foreground));
   color: var(--wordmark-accent-ink);
 }
 
-.dashboard-tool-card.surface {
-  box-shadow: none;
-}
+.desktop-shell, .desktop-toolbar, .desktop-status { background: hsl(var(--surface-chrome)); }
+.desktop-sidebar { border-inline-end: 1px solid hsl(var(--border-subtle)); }
+.desktop-toolbar { border-block-end: 1px solid hsl(var(--border-subtle)); }
+.desktop-status { border-block-start: 1px solid hsl(var(--border-subtle)); }
+.desktop-content { background: hsl(var(--surface-work)); }
+.desktop-content:focus { outline: none; }
 
-.dashboard-tool-card.surface:hover {
-  background: hsl(var(--secondary));
-}
+@media (max-width: 1020px) { :root { --sidebar-width: 192px; } }
 
-.dashboard-title {
-  font-size: var(--type-dashboard-title);
-  font-weight: 400;
-  letter-spacing: var(--tracking-display);
-  line-height: 1.08;
-  text-wrap: balance;
-}
+html[data-linux-desktop] :is(.desktop-sidebar, .desktop-status) { display: flex; }
+html[data-linux-desktop] .desktop-content { padding-bottom: 0; }
 
-@media (width < 768px) {
-  .dashboard-title {
-    font-size: var(--type-dashboard-title-compact);
-  }
-}
-
-@media (width >= 768px) {
-  .dashboard-intro {
-    padding: 1.5rem;
-    border-radius: var(--radius);
-    background: hsl(var(--surface-2));
-  }
-}
-
-html[data-linux-desktop] :is(.dashboard-tool-title, .dashboard-tool-description) {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-html[data-linux-desktop] .dashboard-tool-description {
-  line-height: 1.45;
-}
-
-html[data-linux-desktop] .desktop-shell {
-  gap: 0;
-  padding: 0;
-}
-
-html[data-linux-desktop] .desktop-sidebar {
-  border-inline-end: 1px solid hsl(var(--border));
-  border-radius: 0;
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-sidebar [aria-current="page"] {
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-toolbar {
-  height: 48px;
-  margin-block-end: 0;
-  padding-inline: 8px;
-  background: hsl(var(--sidebar-background));
-  border-block-end: 1px solid hsl(var(--border));
-}
-
-html[data-linux-desktop] :is(.desktop-toolbar-control, .desktop-tabs) {
-  background: transparent;
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-toolbar-control {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-}
-
-html[data-linux-desktop] button.desktop-toolbar-control:hover {
-  background: hsl(var(--accent));
-}
-
-html[data-linux-desktop] .desktop-tab {
-  border: 1px solid transparent;
-  border-radius: 8px;
-}
-
-html[data-linux-desktop] .desktop-tab[aria-current="page"] {
-  background: hsl(var(--card));
-  border-color: hsl(var(--border));
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-content {
-  padding-bottom: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-status {
-  display: flex;
-  margin-block-start: 0;
-  padding-inline: 12px;
-  border-block-start: 1px solid hsl(var(--border));
-  border-radius: 0;
-  box-shadow: none;
-}
-
-html[data-linux-desktop] .desktop-tool-heading {
-  font-size: 0.9375rem;
-}
-
-html[data-linux-desktop] .dashboard-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 1rem;
-  border-radius: var(--radius);
-  background: hsl(var(--surface-2));
-  overflow-wrap: anywhere;
-}
-
-html[data-linux-desktop] :is(.dashboard-greeting, .dashboard-activity:empty) {
-  display: none;
-}
-
-html[data-linux-desktop] .dashboard-activity {
-  margin-block-start: 0;
-}
-
-html[data-linux-desktop] .dashboard-tool-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-}
-
-html[data-linux-desktop] .dashboard-tool-content {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr);
-  align-items: center;
-  gap: 6px 8px;
-  padding-inline: 12px;
-}
-
-html[data-linux-desktop] .dashboard-tool-icon {
-  width: 30px;
-  height: 30px;
-}
-
-html[data-linux-desktop] .dashboard-tool-copy {
-  display: contents;
-}
-
-html[data-linux-desktop] .dashboard-tool-card:has(button) .dashboard-tool-name {
-  padding-inline-end: 24px;
-}
-
-html[data-linux-desktop] :is(.dashboard-tool-description, .dashboard-tool-time) {
-  grid-column: 1 / -1;
-  margin-block-start: 0;
-}
-
-html[data-linux-desktop] :is(.compact-mobile-nav, .dashboard-mobile-hero, .dashboard-card-carousel) {
-  display: none;
-}
-
-html[data-linux-desktop] :is(.desktop-sidebar, .dashboard-hero, .dashboard-grid-expand) {
-  display: flex;
-}
-
-html[data-linux-desktop] .dashboard-curated-grid {
-  display: grid;
-}
-
-html[data-linux-desktop] .dashboard-page {
-  padding-bottom: 0;
-}
-
-html[data-linux-desktop] .dashboard-inner {
-  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 2rem;
-}
-
-html[data-linux-desktop] .dashboard-search {
-  top: 0;
-}
+html[data-linux-desktop] .compact-mobile-nav { display: none; }
 
 html[data-linux-desktop] .telemetry-consent {
   inset: auto 12px 36px auto;
   width: min(24rem, calc(100% - 24px));
 }
 
-html[data-linux-desktop] {
-  --sidebar-width: clamp(200px, 23vw, 236px);
-}
-
 @media (width < 768px) {
-  html[data-linux-desktop] .desktop-sidebar {
-    width: 72px;
-  }
-
-  html[data-linux-desktop] .desktop-toolbar {
-    height: 40px;
-  }
-
   html[data-linux-desktop] .telemetry-consent {
-    width: min(24rem, calc(100% - 72px - 24px));
+    width: min(24rem, calc(100% - var(--sidebar-rail) - 24px));
   }
 }
 
-/* Reduce transparency — OS setting or Settings → Appearance toggle. */
-html[data-reduce-transparency] .liquid,
-html[data-reduce-transparency] .glass,
-html[data-reduce-transparency] .glass-prominent,
-html[data-reduce-transparency] .glass-overlay,
-html[data-reduce-transparency] .glass-subtle,
-html[data-reduce-transparency] .glass-bar {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: hsl(var(--popover)) !important;
-}
-html[data-reduce-transparency] .liquid {
-  background: hsl(var(--sidebar-background)) !important;
-}
-html[data-reduce-transparency] .content-surface {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: hsl(var(--background)) !important;
-}
-html[data-reduce-transparency] .glass-card {
-  background: hsl(var(--card)) !important;
-}
-html[data-reduce-transparency] .app-backdrop {
-  background: hsl(var(--muted)) !important;
-  opacity: 1 !important;
-}
-@media (prefers-reduced-transparency: reduce) {
-  .app-backdrop {
-    background: hsl(var(--muted)) !important;
-    opacity: 1 !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .glass-sheen::after {
-    display: none;
-  }
-}
-
-/* Increased contrast: stronger edges and muted text on glass. */
 @media (prefers-contrast: more) {
-  :root {
-    --glass-border: rgba(0, 0, 0, 0.25);
-    --on-glass-muted: 221 14% 26%;
-  }
-  .dark {
-    --glass-border: rgba(255, 255, 255, 0.4);
-    --on-glass-muted: 225 18% 86%;
+  :root, :root.dark {
+    --border-subtle: var(--border-control);
+    --text-tertiary: var(--text-primary);
   }
 }

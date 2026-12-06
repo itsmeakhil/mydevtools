@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "도구 라이브러리",
+    "browseTools": "도구 둘러보기",
+    "filterTools": "도구 필터링",
+    "clearFilter": "필터 지우기",
+    "showMore": "더 보기",
+    "showLess": "접기",
+    "moreTools": "기타 도구",
+    "results": "결과: {count, number}",
     "greeting": {
       "morning": "좋은 아침이에요",
       "afternoon": "좋은 오후에요",
@@ -308,6 +316,12 @@
       "pinned": "고정"
     },
     "groups": {
+      "developer": "개발",
+      "productivity": "생산성",
+      "security": "보안",
+      "formatters": "포맷터",
+      "network": "네트워크 및 API",
+      "database": "데이터베이스",
       "apps": "앱"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "MongoDB 데이터베이스를 탐색하세요."
       },
       "dataExplorer": {
+        "catalogDescription": "로컬 또는 원격 데이터베이스를 탐색하고 쿼리합니다.",
         "title": "Data Explorer",
         "description": "MongoDB와 Redis를 위한 하나의 작업 공간입니다. 암호화된 자격 증명 저장소로 찾아보고, 쿼리하고, 편집하세요."
       },
@@ -3266,6 +3281,7 @@
     "save": "저장"
   },
   "Shell": {
+    "openTabs": "열린 탭",
     "sidebar": "사이드바",
     "toggleSidebar": "사이드바 전환",
     "searchTools": "도구 검색",

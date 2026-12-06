@@ -21,7 +21,7 @@ interface ToolPageHeaderProps {
  */
 export function ToolPageHeader({ icon: Icon, title, description, className }: ToolPageHeaderProps) {
   return (
-    <div className={cn('desktop-tool-heading flex h-9 shrink-0 items-center gap-2 px-1 text-[13px] font-semibold', className)}>
+    <div className={cn('desktop-tool-heading foundation-title flex min-h-10 shrink-0 items-center gap-2 px-1', className)}>
       {Icon ? <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden /> : null}
       <h1 title={typeof description === 'string' ? description : title} className="truncate">
         {title}

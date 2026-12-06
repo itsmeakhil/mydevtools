@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-concept="b" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyDevTools · Dashboard concepts</title>
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <div class="app">
+    <aside class="sidebar">
+      <button class="brand" data-home title="MyDevTools home">
+        <span class="brand-mark" data-icon="brand"></span><span class="rail-label">MyDevTools</span>
+      </button>
+      <button class="workspace-picker" id="workspace-picker" popovertarget="workspaces" title="Workspace: Personal">
+        <span class="workspace-mark" data-icon="workspace"></span>
+        <span class="rail-label">Personal</span><span class="rail-label assignment" data-icon="chevrons"></span>
+      </button>
+      <nav aria-label="Workspace navigation">
+        <button class="nav-item" data-home data-dashboard title="Dashboard" aria-current="page">
+          <span data-icon="dashboard"></span><span class="rail-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-browse title="Browse tools">
+          <span data-icon="library"></span><span class="rail-label">Browse tools</span>
+        </button>
+        <div class="nav-group"><p class="rail-label">Pinned</p><div id="pinned-tools"></div></div>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" popovertarget="preferences" title="Appearance and concepts">
+          <span data-icon="settings"></span><span class="rail-label">Appearance</span>
+        </button>
+        <div class="local-status" aria-label="Local workspace"><span data-icon="device"></span><span class="rail-label">Local workspace</span></div>
+      </div>
+    </aside>
+    <div class="main-plane">
+      <header class="titlebar">
+        <div class="open-tools" id="open-tools" aria-label="Open tools"></div>
+        <div class="title-actions">
+          <button class="utility-button" id="open-command" title="Open a tool">
+            <span data-icon="search"></span><span class="utility-label">Open tool</span><kbd data-shortcut></kbd>
+          </button>
+          <button class="icon-button" id="switch-theme" title="Switch appearance" aria-label="Switch appearance"><span data-icon="sun"></span></button>
+        </div>
+      </header>
+      <main class="workspace" id="workspace" tabindex="-1">
+        <div class="dashboard" id="dashboard">
+          <div class="page-heading">
+            <h1 id="page-title">Tool library</h1>
+            <button class="utility-button heading-action" data-browse><span data-icon="library"></span> Browse tools</button>
+          </div>
+          <section class="recent" aria-labelledby="recent-title">
+            <h2 id="recent-title">Continue working</h2>
+            <div class="recent-list" id="recent-list"></div>
+          </section>
+          <section id="workflows" class="workflows" aria-labelledby="workflow-title" hidden>
+            <h2 id="workflow-title">Start with a task</h2>
+            <div id="workflow-list" class="workflow-list"></div>
+          </section>
+          <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+              <h2 id="catalog-title">Browse tools</h2>
+              <label class="field">
+                <span data-icon="search"></span>
+                <input id="catalog-search" type="search" placeholder="Filter tools" aria-label="Filter tools">
+              </label>
+            </div>
+            <div id="categories" class="categories" role="group" aria-label="Tool categories"></div>
+            <p id="result-count" class="visually-hidden" role="status"></p>
+            <div id="tool-list" class="tool-list"></div>
+          </section>
+        </div>
+        <section id="tool-view" class="tool-view" hidden aria-labelledby="tool-title"></section>
+      </main>
+    </div>
+  </div>
+  <div class="popover" id="workspaces" popover>
+    <p class="popover-label">Workspace</p>
+    <button class="nav-item" popovertarget="workspaces" popovertargetaction="hide"><span data-icon="check"></span> Personal</button>
+  </div>
+  <div class="popover" id="preferences" popover>
+    <p class="popover-label">Appearance</p>
+    <button class="nav-item" id="preferences-theme"><span data-icon="sun"></span> Switch light / dark</button>
+    <p class="popover-label">Review concepts</p>
+    <a class="nav-item" data-concept-link="a" href="?concept=a">A · Tool index</a>
+    <a class="nav-item" data-concept-link="b" href="?concept=b">B · Tool library</a>
+    <a class="nav-item" data-concept-link="c" href="?concept=c">C · Workflow shelf</a>
+  </div>
+  <div class="popover" id="tab-overflow" popover></div>
+  <dialog id="command" aria-labelledby="command-title">
+    <h2 class="visually-hidden" id="command-title">Open a tool</h2>
+    <label class="command-field">
+      <span data-icon="search"></span>
+      <input type="search" id="command-search" role="combobox" aria-label="Search tools by name or task" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" placeholder="Search tools by name or task" autofocus>
+    </label>
+    <div id="command-results" role="listbox" aria-label="Tools"></div>
+    <footer class="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></footer>
+  </dialog>
+</body>
+</html>

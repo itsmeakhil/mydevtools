@@ -1,130 +1,71 @@
 'use client'
 
-import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Pin, ChevronDown } from 'lucide-react'
+import Link from 'next/link'
+import { useRef, useState } from 'react'
+import { ChevronDown, Pin } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { type RenderToolItem, type ToolCardProps } from './types'
-import { ToolCard, ToolCardSkeleton, HScrollFade } from './dashboard-tool-card'
-import { DashboardSectionHeader } from './dashboard-section-header'
-import { usePinnedToolsHydrated } from '@/store/pinned-tools-store'
 import { Button } from '@/components/ui/button'
+import { usePinnedToolsHydrated } from '@/store/pinned-tools-store'
+import { ToolContext, ToolGlyph, ToolPin } from './dashboard-tool-card'
+import type { CatalogTool } from './catalog'
 
-interface DashboardPinnedSectionProps {
-  pinnedItems: RenderToolItem[]
-  toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
-}
+const initiallyVisible = 6
 
-const VISIBLE_CAP = 8
-
-const SKELETON_GRID_CLASS =
-  'dashboard-tool-grid dashboard-curated-grid hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3'
-
-/**
- * Pinned tools section.
- * Shows a helpful empty-state prompt when nothing is pinned,
- * or a responsive grid/scroll of pinned tool cards.
- */
-export function DashboardPinnedSection({
-  pinnedItems,
-  toolCardProps,
-  searchQuery,
-  filterGroup,
-}: DashboardPinnedSectionProps) {
+export function DashboardPinnedSection({ items, onTogglePin }: {
+  items: CatalogTool[]
+  onTogglePin: (path: string) => void
+}) {
   const t = useTranslations('Dashboard')
-  const hydrated = usePinnedToolsHydrated()
+  const ready = usePinnedToolsHydrated()
   const [expanded, setExpanded] = useState(false)
-
-  // Hide entirely when searching or filtering by category
-  if (searchQuery || filterGroup) return null
-
-  // Show skeleton until persisted state hydrates — avoids empty-state flash
-  if (!hydrated) {
-    return (
-      <section className="space-y-3">
-        <DashboardSectionHeader icon={Pin} title={t('sections.pinned')} />
-        <div className={SKELETON_GRID_CLASS}>
-          {Array.from({ length: 4 }).map((_, i) => (
-            <ToolCardSkeleton key={i} />
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  // Empty state
-  if (pinnedItems.length === 0) {
-    return (
-      <div className="flex items-start gap-3 glass-card rounded-xl px-4 py-3.5">
-        <Pin size={16} strokeWidth={1.75} className="mt-0.5 shrink-0 text-muted-foreground/70" />
-        <div>
-          <p className="text-[13px] font-medium text-foreground">{t('sections.pinned')}</p>
-          <p className="text-[13px] text-muted-foreground mt-0.5">{t('pinnedEmpty')}</p>
-        </div>
-      </div>
-    )
-  }
-
-  const overflow = pinnedItems.length - VISIBLE_CAP
-  const visible = expanded ? pinnedItems : pinnedItems.slice(0, VISIBLE_CAP)
+  const sectionRef = useRef<HTMLElement>(null)
+  const visible = expanded ? items : items.slice(0, initiallyVisible)
 
   return (
-    <section className="space-y-3">
-      <DashboardSectionHeader icon={Pin} title={t('sections.pinned')} count={pinnedItems.length} />
-      {/* Mobile: horizontal scroll */}
-      <div className="dashboard-card-carousel md:hidden -mx-4 px-4">
-        <HScrollFade>
-          <div className="flex gap-3 overflow-x-auto scroll-snap-x pb-2 mobile-scrollbar-hide">
-            {pinnedItems.map((item, index) => (
-              <div
-                key={`pinned-mobile-${item.originalId}`}
-                className="scroll-snap-item w-[260px] flex-shrink-0 snap-start"
-              >
-                <ToolCard item={item} id={item.originalId!} index={index} {...toolCardProps} />
-              </div>
-            ))}
-          </div>
-        </HScrollFade>
-      </div>
-      {/* Desktop: grid */}
-      <motion.div
-        layout
-        className={SKELETON_GRID_CLASS}
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((item, index) => (
-            <motion.div
-              key={`pinned-${item.originalId}`}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full"
-            >
-              <ToolCard item={item} id={item.originalId!} index={index} {...toolCardProps} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-      {overflow > 0 && (
-        <div className="dashboard-grid-expand hidden md:flex justify-center">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => setExpanded((v) => !v)}
-            className="gap-1.5 text-xs text-muted-foreground"
-          >
-            {expanded ? 'Show less' : `Show ${overflow} more`}
-            <ChevronDown
-              size={14}
-              className={`transition-transform ${expanded ? 'rotate-180' : ''}`}
-            />
+    <section ref={sectionRef} className="library-personal-section" aria-labelledby="library-pins-title">
+      <div className="library-section-heading">
+        <h2 id="library-pins-title" tabIndex={-1} className="foundation-title">{t('sections.pinned')}</h2>
+        {ready && items.length > initiallyVisible && (
+          <Button variant="ghost" size="sm" aria-expanded={expanded} aria-controls="library-pins"
+            className="library-expander" onClick={() => setExpanded(!expanded)}>
+            {t(expanded ? 'showLess' : 'showMore')}
+            <ChevronDown className={expanded ? 'rotate-180' : undefined} aria-hidden="true" />
           </Button>
+        )}
+      </div>
+      {!ready ? (
+        <div className="library-pins" aria-busy="true">
+          {[0, 1, 2].map(key => <div key={key} className="library-shortcut library-placeholder" />)}
         </div>
+      ) : visible.length === 0 ? (
+        <p className="library-empty-pins">
+          <Pin size={17} strokeWidth={1.65} aria-hidden="true" />
+          <span>{t('pinnedEmpty')}</span>
+        </p>
+      ) : (
+        <ul id="library-pins" className="library-pins">
+          {visible.map((tool, index) => {
+            const unpin = () => {
+              onTogglePin(tool.path)
+              requestAnimationFrame(() => {
+                const links = sectionRef.current?.querySelectorAll<HTMLAnchorElement>('li a')
+                const next = links?.[index] ?? links?.[index - 1] ?? sectionRef.current?.querySelector('h2')
+                next?.focus()
+              })
+            }
+            return (
+              <ToolContext key={tool.path} tool={tool} pinned onTogglePin={unpin}>
+                <li className="library-shortcut library-pinnable">
+                  <Link href={tool.path} className="library-shortcut-link foundation-focus">
+                    <ToolGlyph tool={tool} />
+                    <span className="library-tool-name">{tool.title}</span>
+                  </Link>
+                  <ToolPin tool={tool} pinned onTogglePin={unpin} />
+                </li>
+              </ToolContext>
+            )
+          })}
+        </ul>
       )}
     </section>
   )

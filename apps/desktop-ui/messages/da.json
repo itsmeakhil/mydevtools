@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Værktøjsbibliotek",
+    "browseTools": "Gennemse værktøjer",
+    "filterTools": "Filtrér værktøjer",
+    "clearFilter": "Ryd filtre",
+    "showMore": "Vis flere",
+    "showLess": "Vis færre",
+    "moreTools": "Flere værktøjer",
+    "results": "Resultater: {count, number}",
     "greeting": {
       "morning": "God morgen",
       "afternoon": "God eftermiddag",
@@ -308,6 +316,12 @@
       "pinned": "Fastgjort"
     },
     "groups": {
+      "developer": "Udvikling",
+      "productivity": "Produktivitet",
+      "security": "Sikkerhed",
+      "formatters": "Formatering",
+      "network": "Netværk og API",
+      "database": "Databaser",
       "apps": "Apps"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Udforsk MongoDB-databaser."
       },
       "dataExplorer": {
+        "catalogDescription": "Gennemse og forespørg lokale eller eksterne databaser.",
         "title": "Data Explorer",
         "description": "Ét arbejdsområde til MongoDB og Redis. Gennemse, forespørg og rediger med et krypteret lager til loginoplysninger."
       },
@@ -3266,6 +3281,7 @@
     "save": "Gem"
   },
   "Shell": {
+    "openTabs": "Åbne faner",
     "sidebar": "Sidepanel",
     "toggleSidebar": "Vis/skjul sidepanel",
     "searchTools": "Søg i værktøjer",

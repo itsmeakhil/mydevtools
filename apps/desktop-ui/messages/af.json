@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Gereedskapbiblioteek",
+    "browseTools": "Blaai deur gereedskap",
+    "filterTools": "Filtreer gereedskap",
+    "clearFilter": "Maak filters skoon",
+    "showMore": "Wys meer",
+    "showLess": "Wys minder",
+    "moreTools": "Meer gereedskap",
+    "results": "Resultate: {count, number}",
     "greeting": {
       "morning": "Goeie more",
       "afternoon": "Goeie middag",
@@ -308,6 +316,12 @@
       "pinned": "Vasgespeld"
     },
     "groups": {
+      "developer": "Ontwikkelaar",
+      "productivity": "Produktiwiteit",
+      "security": "Sekuriteit",
+      "formatters": "Formateerders",
+      "network": "Netwerk en API",
+      "database": "Databasis",
       "apps": "Toeps"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Verken MongoDB-databasisse."
       },
       "dataExplorer": {
+        "catalogDescription": "Blaai deur en bevraagteken plaaslike of afgeleë databasisse.",
         "title": "Data Explorer",
         "description": "Een werkspasie vir MongoDB en Redis. Blaai, doen navrae en wysig met 'n versleutelde geloofsbriewe-winkel."
       },
@@ -3266,6 +3281,7 @@
     "save": "Stoor"
   },
   "Shell": {
+    "openTabs": "Oop oortjies",
     "sidebar": "Kantbalk",
     "toggleSidebar": "Wissel kantbalk",
     "searchTools": "Soek gereedskap",

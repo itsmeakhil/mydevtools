@@ -285,6 +285,14 @@
     }
   },
   "Dashboard": {
+    "toolLibrary": "Thư viện công cụ",
+    "browseTools": "Duyệt công cụ",
+    "filterTools": "Lọc công cụ",
+    "clearFilter": "Xóa bộ lọc",
+    "showMore": "Xem thêm",
+    "showLess": "Thu gọn",
+    "moreTools": "Công cụ khác",
+    "results": "Kết quả: {count, number}",
     "greeting": {
       "morning": "Chào buổi sáng",
       "afternoon": "Chào buổi chiều",
@@ -308,6 +316,12 @@
       "pinned": "Đã ghim"
     },
     "groups": {
+      "developer": "Phát triển",
+      "productivity": "Năng suất",
+      "security": "Bảo mật",
+      "formatters": "Định dạng",
+      "network": "Mạng và API",
+      "database": "Cơ sở dữ liệu",
       "apps": "Ứng dụng"
     },
     "toolCard": {
@@ -340,6 +354,7 @@
         "description": "Khám phá cơ sở dữ liệu MongoDB."
       },
       "dataExplorer": {
+        "catalogDescription": "Duyệt và truy vấn cơ sở dữ liệu cục bộ hoặc từ xa.",
         "title": "Data Explorer",
         "description": "Một không gian làm việc cho MongoDB và Redis. Duyệt, truy vấn và chỉnh sửa với kho lưu trữ thông tin xác thực được mã hóa."
       },
@@ -3266,6 +3281,7 @@
     "save": "Lưu"
   },
   "Shell": {
+    "openTabs": "Thẻ đang mở",
     "sidebar": "Thanh bên",
     "toggleSidebar": "Bật/tắt thanh bên",
     "searchTools": "Tìm công cụ",
