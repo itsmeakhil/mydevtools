@@ -12,6 +12,15 @@ describe("dispatch", () => {
     await expect(dispatch(new Map(), req("nope"))).resolves.toEqual({ ok: false, error: "unknown request: nope" })
   })
 
+  it("does not start a request Rust has already given up on", async () => {
+    const ran = jest.fn((b: unknown) => b)
+    const reg = new Map<string, AgentHandler>([["todo_add", ran]])
+    const late = { ...req("todo_add", 1), deadline: 1_000 }
+    await expect(dispatch(reg, late, () => 1_000)).resolves.toEqual({ ok: false, error: "timed out before it started" })
+    expect(ran).not.toHaveBeenCalled()
+    await expect(dispatch(reg, late, () => 999)).resolves.toEqual({ ok: true, value: 1 })
+  })
+
   it("turns a handler's throw and rejection into a result", async () => {
     const reg = new Map<string, AgentHandler>([
       ["boom", () => { throw new Error("vault locked") }],
