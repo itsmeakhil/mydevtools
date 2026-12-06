@@ -16,6 +16,10 @@ use crate::router::ApiResponse;
 
 type HandlerResult = Result<ApiResponse, String>;
 
+/// Server-side cap on a read, like `STATEMENT_TIMEOUT_MS` for SQL: a collection scan
+/// with no index otherwise runs as long as the server lets it.
+const MAX_TIME: Duration = Duration::from_secs(30);
+
 static CLIENTS: OnceLock<DashMap<String, Client>> = OnceLock::new();
 
 fn clients() -> &'static DashMap<String, Client> {
@@ -655,7 +659,7 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
         // Total via appended $count
         let mut count_stages = stages.clone();
         count_stages.push(doc! { "$count": "total" });
-        let count_cursor = coll.aggregate(count_stages).await.map_err(|e| e.to_string())?;
+        let count_cursor = coll.aggregate(count_stages).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
         let count_docs: Vec<Document> = count_cursor.try_collect().await.map_err(|e| e.to_string())?;
         let total = count_docs
             .first()
@@ -668,7 +672,7 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
         }
         page_stages.push(doc! { "$skip": skip as i64 });
         page_stages.push(doc! { "$limit": limit });
-        let cursor = coll.aggregate(page_stages).await.map_err(|e| e.to_string())?;
+        let cursor = coll.aggregate(page_stages).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
         let docs: Vec<Document> = cursor.try_collect().await.map_err(|e| e.to_string())?;
         let documents: Vec<Value> = docs.iter().map(doc_to_json).collect();
         return Ok(ok(&json!({ "documents": documents, "total": total })));
@@ -680,9 +684,9 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
     let total = if filter.is_empty() {
         coll.estimated_document_count().await.map_err(|e| e.to_string())?
     } else {
-        coll.count_documents(filter.clone()).await.map_err(|e| e.to_string())?
+        coll.count_documents(filter.clone()).max_time(MAX_TIME).await.map_err(|e| e.to_string())?
     };
-    let mut find = coll.find(filter).skip(skip).limit(limit);
+    let mut find = coll.find(filter).skip(skip).limit(limit).max_time(MAX_TIME);
     if !sort_field.is_empty() {
         find = find.sort(doc! { sort_field: sort_dir });
     }
@@ -937,7 +941,7 @@ async fn schema(client: &Client, req: &Value) -> HandlerResult {
         "all" => vec![doc! { "$limit": ALL_CAP }],
         _ => vec![doc! { "$sample": { "size": sample_size } }],
     };
-    let cursor = coll.aggregate(pipeline).await.map_err(|e| e.to_string())?;
+    let cursor = coll.aggregate(pipeline).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
     let docs: Vec<Document> = cursor.try_collect().await.map_err(|e| e.to_string())?;
 
     // Collection JSON-schema validator (if any) — read-only, best effort.

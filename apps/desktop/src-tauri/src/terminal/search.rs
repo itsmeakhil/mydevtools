@@ -193,70 +193,109 @@ fn claude_dir(project: &Path) -> Option<PathBuf> {
     Some(PathBuf::from(home).join(".claude/projects").join(slug))
 }
 
+/// One prompt a person typed, and its text lowercased for matching (the hit's own
+/// text is cut to `MAX_TEXT`; a match may lie past the cut).
+struct Prompt {
+    hit: TranscriptHit,
+    lower: String,
+}
+
+fn prompt(agent: &str, session: Option<String>, ts: &str, said: &str) -> Prompt {
+    Prompt {
+        hit: TranscriptHit {
+            agent: agent.into(),
+            session,
+            ts: ts.into(),
+            text: said.trim().chars().take(MAX_TEXT).collect(),
+        },
+        lower: said.to_lowercase(),
+    }
+}
+
+/// What one session log holds for search: the folder it ran in (Codex only; Claude's
+/// logs are already grouped by folder) and every prompt a person typed, oldest first.
+#[derive(Default)]
+struct Session {
+    cwd: Option<String>,
+    prompts: Vec<Prompt>,
+}
+
 /// Claude Code writes one file per session, already grouped by folder, so every
 /// `{"type":"user"}` line with string content is a prompt of this project's.
-fn claude_hits(text: &str, needle: &str, out: &mut Vec<TranscriptHit>) {
-    let mut kept = 0;
+fn claude_prompts(text: &str) -> Vec<Prompt> {
+    let mut out = Vec::new();
     for line in text.lines() {
-        if kept >= MAX_PER_SESSION {
-            return;
-        }
         let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else { continue };
         if v.get("type").and_then(|t| t.as_str()) != Some("user") {
             continue;
         }
         let Some(t) = v.pointer("/message/content").and_then(|c| c.as_str()) else { continue };
-        if !typed_by_a_person(t) || !t.to_lowercase().contains(needle) {
+        if !typed_by_a_person(t) {
             continue;
         }
-        out.push(TranscriptHit {
-            agent: "claude".into(),
-            session: v.get("sessionId").and_then(|s| s.as_str()).map(str::to_string),
-            ts: v.get("timestamp").and_then(|s| s.as_str()).unwrap_or_default().to_string(),
-            text: t.trim().chars().take(MAX_TEXT).collect(),
-        });
-        kept += 1;
+        let session = v.get("sessionId").and_then(|s| s.as_str()).map(str::to_string);
+        out.push(prompt("claude", session, v.get("timestamp").and_then(|s| s.as_str()).unwrap_or_default(), t));
     }
+    out
 }
 
 /// Codex keeps every session in one tree, so the folder comes from the `session_meta`
 /// line at the head of the file and the prompts from its tail.
-fn codex_hits(path: &Path, project: &Path, needle: &str, out: &mut Vec<TranscriptHit>) {
+fn codex_session(path: &Path) -> Session {
     use std::io::{BufRead, BufReader};
-    let Ok(f) = std::fs::File::open(path) else { return };
+    let Ok(f) = std::fs::File::open(path) else { return Session::default() };
     let mut first = String::new();
     if BufReader::new(f).read_line(&mut first).is_err() {
-        return;
+        return Session::default();
     }
-    let Ok(meta) = serde_json::from_str::<serde_json::Value>(&first) else { return };
-    if meta.pointer("/payload/cwd").and_then(|c| c.as_str()) != project.to_str() {
-        return;
-    }
+    let Ok(meta) = serde_json::from_str::<serde_json::Value>(&first) else { return Session::default() };
+    let Some(cwd) = meta.pointer("/payload/cwd").and_then(|c| c.as_str()) else { return Session::default() };
     let session = meta.pointer("/payload/session_id").and_then(|s| s.as_str()).map(str::to_string);
-    let Some(text) = tail_text(path) else { return };
+    let Some(text) = tail_text(path) else { return Session::default() };
 
-    let mut kept = 0;
+    let mut prompts = Vec::new();
     for line in text.lines() {
-        if kept >= MAX_PER_SESSION {
-            return;
-        }
         let Ok(v) = serde_json::from_str::<serde_json::Value>(line) else { continue };
         if v.pointer("/payload/role").and_then(|r| r.as_str()) != Some("user") {
             continue;
         }
         let Some(parts) = v.pointer("/payload/content").and_then(|c| c.as_array()) else { continue };
         let said: String = parts.iter().filter_map(|p| p.get("text").and_then(|t| t.as_str())).collect();
-        if !typed_by_a_person(&said) || !said.to_lowercase().contains(needle) {
+        if !typed_by_a_person(&said) {
             continue;
         }
-        out.push(TranscriptHit {
-            agent: "codex".into(),
-            session: session.clone(),
-            ts: v.get("timestamp").and_then(|s| s.as_str()).unwrap_or_default().to_string(),
-            text: said.trim().chars().take(MAX_TEXT).collect(),
-        });
-        kept += 1;
+        prompts.push(prompt("codex", session.clone(), v.get("timestamp").and_then(|s| s.as_str()).unwrap_or_default(), &said));
     }
+    Session { cwd: Some(cwd.to_string()), prompts }
+}
+
+/// Up to `MAX_PER_SESSION` of `session`'s prompts that contain `needle`, so one long
+/// conversation cannot fill the list.
+fn pick(session: &Session, needle: &str, out: &mut Vec<TranscriptHit>) {
+    let found = session.prompts.iter().filter(|p| p.lower.contains(needle));
+    out.extend(found.take(MAX_PER_SESSION).map(|p| p.hit.clone()));
+}
+
+/// Parsed sessions by path, with the mtime and size they were read at. Every keystroke
+/// in the search box asks again, and all but the live session are the same files as
+/// last time: up to 200 MB of reading and JSON parsing each, without this.
+type SessionCache = std::collections::HashMap<PathBuf, (std::time::SystemTime, u64, std::sync::Arc<Session>)>;
+static SESSIONS: std::sync::LazyLock<std::sync::Mutex<SessionCache>> = std::sync::LazyLock::new(Default::default);
+
+fn cached(path: &Path, read: impl FnOnce() -> Session) -> std::sync::Arc<Session> {
+    let stamp = std::fs::metadata(path).ok().and_then(|m| Some((m.modified().ok()?, m.len())));
+    if let Some((mtime, len)) = stamp {
+        if let Some((m, l, s)) = SESSIONS.lock().unwrap().get(path) {
+            if *m == mtime && *l == len {
+                return s.clone();
+            }
+        }
+    }
+    let s = std::sync::Arc::new(read());
+    if let Some((mtime, len)) = stamp {
+        SESSIONS.lock().unwrap().insert(path.to_path_buf(), (mtime, len, s.clone()));
+    }
+    s
 }
 
 /// Prompts the user typed to an agent in `project`, newest session first.
@@ -266,25 +305,28 @@ pub fn transcripts(project: &Path, query: &str) -> Vec<TranscriptHit> {
     if needle.is_empty() || needle.len() > MAX_QUERY {
         return Vec::new();
     }
+    let claude = claude_dir(project).map(|d| newest_sessions(&d)).unwrap_or_default();
+    let codex = super::usage::codex_home().map(|d| newest_sessions(&d.join("sessions"))).unwrap_or_default();
+
     let mut hits = Vec::new();
-    if let Some(dir) = claude_dir(project) {
-        for path in newest_sessions(&dir) {
-            if hits.len() >= MAX_TRANSCRIPT_HITS {
-                break;
-            }
-            if let Some(text) = tail_text(&path) {
-                claude_hits(&text, &needle, &mut hits);
-            }
+    for path in &claude {
+        if hits.len() >= MAX_TRANSCRIPT_HITS {
+            break;
+        }
+        let s = cached(path, || Session { cwd: None, prompts: tail_text(path).map(|t| claude_prompts(&t)).unwrap_or_default() });
+        pick(&s, &needle, &mut hits);
+    }
+    for path in &codex {
+        if hits.len() >= MAX_TRANSCRIPT_HITS {
+            break;
+        }
+        let s = cached(path, || codex_session(path));
+        if s.cwd.as_deref() == project.to_str() {
+            pick(&s, &needle, &mut hits);
         }
     }
-    if let Some(dir) = super::usage::codex_home() {
-        for path in newest_sessions(&dir.join("sessions")) {
-            if hits.len() >= MAX_TRANSCRIPT_HITS {
-                break;
-            }
-            codex_hits(&path, project, &needle, &mut hits);
-        }
-    }
+    // Only sessions still among the newest are worth keeping; the rest fell off the list.
+    SESSIONS.lock().unwrap().retain(|p, _| claude.contains(p) || codex.contains(p));
     hits.truncate(MAX_TRANSCRIPT_HITS);
     hits
 }
@@ -336,6 +378,36 @@ mod tests {
         let dir = std::env::temp_dir();
         assert_eq!(search(&dir, "   ", Opts::default()).unwrap(), Vec::new());
         assert!(search(&dir, &"x".repeat(MAX_QUERY + 1), Opts::default()).is_err());
+    }
+
+    fn claude_hits(text: &str, needle: &str, out: &mut Vec<TranscriptHit>) {
+        pick(&Session { cwd: None, prompts: claude_prompts(text) }, needle, out);
+    }
+
+    fn codex_hits(path: &Path, project: &Path, needle: &str, out: &mut Vec<TranscriptHit>) {
+        let s = codex_session(path);
+        if s.cwd.as_deref() == project.to_str() {
+            pick(&s, needle, out);
+        }
+    }
+
+    /// A session read once is not read again until it changes.
+    #[test]
+    fn a_session_is_parsed_once_until_it_changes() {
+        let path = std::env::temp_dir().join(format!("mdt-session-cache-{}.jsonl", std::process::id()));
+        std::fs::write(&path, "one\n").unwrap();
+        let reads = std::cell::Cell::new(0);
+        let read = || {
+            reads.set(reads.get() + 1);
+            Session::default()
+        };
+        cached(&path, read);
+        cached(&path, read);
+        assert_eq!(reads.get(), 1);
+        std::fs::write(&path, "one\ntwo\n").unwrap();
+        cached(&path, read);
+        assert_eq!(reads.get(), 2, "a grown log is read again");
+        std::fs::remove_file(&path).ok();
     }
 
     #[test]
