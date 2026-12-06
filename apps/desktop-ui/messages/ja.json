@@ -3382,6 +3382,7 @@
     "activityError": "失敗",
     "activityRefused": "拒否",
     "clearActivity": "ログを消去",
+    "clearActivityBody": "このプロジェクトだけでなく、すべてのプロジェクトのエージェントのアクティビティが削除されます。元に戻せません。",
     "projectCommands": "プロジェクトのコマンド",
     "editCommands": "コマンドを編集…",
     "commandsTitle": "{name} のコマンド",

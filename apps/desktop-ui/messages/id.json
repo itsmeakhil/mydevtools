@@ -3382,6 +3382,7 @@
     "activityError": "gagal",
     "activityRefused": "ditolak",
     "clearActivity": "Bersihkan log",
+    "clearActivityBody": "Aktivitas agen di semua proyek akan dihapus, bukan hanya proyek ini. Tindakan ini tidak dapat dibatalkan.",
     "projectCommands": "Perintah proyek",
     "editCommands": "Edit perintah…",
     "commandsTitle": "Perintah untuk {name}",

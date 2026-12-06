@@ -3382,6 +3382,7 @@
     "activityError": "απέτυχε",
     "activityRefused": "απορρίφθηκε",
     "clearActivity": "Εκκαθάριση αρχείου",
+    "clearActivityBody": "Θα διαγραφεί η δραστηριότητα πρακτόρων όλων των έργων, όχι μόνο αυτού. Δεν μπορεί να αναιρεθεί.",
     "projectCommands": "Εντολές έργου",
     "editCommands": "Επεξεργασία εντολών…",
     "commandsTitle": "Εντολές για {name}",

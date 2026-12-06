@@ -3382,6 +3382,7 @@
     "activityError": "falló",
     "activityRefused": "rechazada",
     "clearActivity": "Vaciar el registro",
+    "clearActivityBody": "Se borrará la actividad de los agentes de todos los proyectos, no solo de este. No se puede deshacer.",
     "projectCommands": "Comandos del proyecto",
     "editCommands": "Editar comandos…",
     "commandsTitle": "Comandos de {name}",

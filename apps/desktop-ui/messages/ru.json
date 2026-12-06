@@ -3382,6 +3382,7 @@
     "activityError": "не удалось",
     "activityRefused": "отказано",
     "clearActivity": "Очистить журнал",
+    "clearActivityBody": "Будет удалена активность агентов во всех проектах, а не только в этом. Отменить это нельзя.",
     "projectCommands": "Команды проекта",
     "editCommands": "Изменить команды…",
     "commandsTitle": "Команды для {name}",

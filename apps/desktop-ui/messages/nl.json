@@ -3382,6 +3382,7 @@
     "activityError": "mislukt",
     "activityRefused": "geweigerd",
     "clearActivity": "Log wissen",
+    "clearActivityBody": "De agentactiviteit van alle projecten wordt verwijderd, niet alleen van dit project. Dit kan niet ongedaan worden gemaakt.",
     "projectCommands": "Projectopdrachten",
     "editCommands": "Opdrachten bewerken…",
     "commandsTitle": "Opdrachten voor {name}",

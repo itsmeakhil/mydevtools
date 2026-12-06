@@ -3382,6 +3382,7 @@
     "activityError": "başarısız",
     "activityRefused": "reddedildi",
     "clearActivity": "Günlüğü temizle",
+    "clearActivityBody": "Yalnızca bu projenin değil, tüm projelerin ajan etkinliği silinecek. Bu işlem geri alınamaz.",
     "projectCommands": "Proje komutları",
     "editCommands": "Komutları düzenle…",
     "commandsTitle": "{name} komutları",

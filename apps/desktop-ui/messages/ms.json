@@ -3382,6 +3382,7 @@
     "activityError": "gagal",
     "activityRefused": "ditolak",
     "clearActivity": "Kosongkan log",
+    "clearActivityBody": "Aktiviti ejen bagi setiap projek akan dipadam, bukan projek ini sahaja. Tindakan ini tidak boleh dibuat asal.",
     "projectCommands": "Perintah projek",
     "editCommands": "Edit perintah…",
     "commandsTitle": "Perintah untuk {name}",

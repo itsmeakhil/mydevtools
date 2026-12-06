@@ -3382,6 +3382,7 @@
     "activityError": "mislyktes",
     "activityRefused": "avvist",
     "clearActivity": "Tøm loggen",
+    "clearActivityBody": "Agentaktiviteten for alle prosjekter slettes, ikke bare for dette. Dette kan ikke angres.",
     "projectCommands": "Prosjektkommandoer",
     "editCommands": "Rediger kommandoer…",
     "commandsTitle": "Kommandoer for {name}",

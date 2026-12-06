@@ -3382,6 +3382,7 @@
     "activityError": "mislykkedes",
     "activityRefused": "afvist",
     "clearActivity": "Ryd loggen",
+    "clearActivityBody": "Agentaktiviteten for alle projekter slettes, ikke kun for dette. Det kan ikke fortrydes.",
     "projectCommands": "Projektkommandoer",
     "editCommands": "Rediger kommandoer…",
     "commandsTitle": "Kommandoer for {name}",

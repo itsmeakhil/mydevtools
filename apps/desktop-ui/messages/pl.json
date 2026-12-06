@@ -3382,6 +3382,7 @@
     "activityError": "nie udało się",
     "activityRefused": "odrzucone",
     "clearActivity": "Wyczyść dziennik",
+    "clearActivityBody": "Aktywność agentów we wszystkich projektach zostanie usunięta, nie tylko w tym. Tego nie można cofnąć.",
     "projectCommands": "Polecenia projektu",
     "editCommands": "Edytuj polecenia…",
     "commandsTitle": "Polecenia dla {name}",

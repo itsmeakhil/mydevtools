@@ -3382,6 +3382,7 @@
     "activityError": "non riuscita",
     "activityRefused": "rifiutata",
     "clearActivity": "Svuota il registro",
+    "clearActivityBody": "Verrà eliminata l'attività degli agenti di tutti i progetti, non solo di questo. L'operazione non può essere annullata.",
     "projectCommands": "Comandi del progetto",
     "editCommands": "Modifica comandi…",
     "commandsTitle": "Comandi per {name}",
