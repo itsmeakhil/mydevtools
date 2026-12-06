@@ -241,6 +241,11 @@ fn query(cfg: &SqliteConfig, req: &Value) -> Result<ApiResponse, String> {
     if statements.is_empty() {
         return Ok(err(400, "No SQL statement provided"));
     }
+    // An agent's call: one statement, so it cannot ATTACH another file (or flip a
+    // pragma) on this connection and then use it in the next.
+    if req["oneStatement"].as_bool().unwrap_or(false) && statements.len() != 1 {
+        return Ok(err(400, "one statement per call"));
+    }
 
     let conn = open(cfg)?;
     let started = Instant::now();
@@ -406,6 +411,27 @@ mod tests {
     #[test]
     fn identifiers_escape_quotes() {
         assert_eq!(quote_ident(r#"we"ird"#), r#""we""ird""#);
+    }
+
+    #[test]
+    fn an_agent_call_runs_one_statement() {
+        let dir = std::env::temp_dir().join(format!("mdt-sqlite-one-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("a.db");
+        let other = dir.join("b.db");
+        for p in [&db, &other] {
+            Connection::open(p).unwrap().execute_batch("CREATE TABLE IF NOT EXISTS t (x)").unwrap();
+        }
+        let cfg = SqliteConfig { path: db.to_string_lossy().into(), read_only: true };
+        let agent = |sql: &str| query(&cfg, &json!({ "query": sql, "oneStatement": true })).unwrap();
+
+        let two = format!("ATTACH '{}' AS o; SELECT * FROM o.t", other.display());
+        assert_eq!(agent(&two).status, 400);
+        assert_eq!(agent("SELECT * FROM t").status, 200);
+        // Whatever the splitter misses, prepare compiles exactly one statement.
+        let conn = Connection::open(&db).unwrap();
+        assert!(conn.prepare("SELECT 1; SELECT 2").is_err());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
