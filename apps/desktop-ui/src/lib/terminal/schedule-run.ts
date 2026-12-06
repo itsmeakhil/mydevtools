@@ -58,8 +58,11 @@ function beat(s: Schedule): void {
   if (!s.pane || !s.prompt) return
   if (!livePanes(S().projects).has(s.pane)) return S().removeSchedule(s.id)
   if (!sendable(S().statuses[s.pane])) return
-  void submitToPane(s.pane, s.prompt)
-  S().appendScheduleRun(s.id, { at: Date.now() })
+  // Logged as a run only once the pane took it; a refused write says so instead.
+  submitToPane(s.pane, s.prompt).then(
+    () => S().appendScheduleRun(s.id, { at: Date.now() }),
+    (e: unknown) => toast.error(e instanceof Error ? e.message : String(e)),
+  )
 }
 
 /** Heartbeats whose time is up, and those whose pane is gone, are dropped, not kept off. */

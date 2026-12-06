@@ -15,6 +15,7 @@ jest.mock("@/lib/desktop/terminal-bridge", () => ({
 }))
 jest.mock("sonner", () => ({ toast: { error: jest.fn(), warning: jest.fn() } }))
 
+import { toast } from "sonner"
 import { runDueSchedules } from "@/lib/terminal/schedule-run"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { useTerminalStore } from "@/store/terminal-store"
@@ -64,6 +65,20 @@ describe("heartbeats", () => {
     jest.setSystemTime(Date.now() + 16 * 60_000)
     await runDueSchedules(null, say)
     expect(mockSubmit).toHaveBeenCalledWith(paneId, "status?")
+  })
+
+  it("says so when the pane refuses the prompt, and logs no run", async () => {
+    const { projectId, paneId } = pane()
+    S().addSchedule({
+      projectId, name: "Nudge", command: "status?", at: "",
+      every: 15, pane: paneId, prompt: "status?", until: Date.now() + 3_600_000,
+    })
+    mockSubmit.mockRejectedValue(new Error("no such pane"))
+    ;(toast.error as jest.Mock).mockClear()
+    await runDueSchedules(null, say)
+    await Promise.resolve()
+    expect(toast.error).toHaveBeenCalledWith("no such pane")
+    expect(S().schedules[0].log ?? []).toHaveLength(0)
   })
 
   it("is deleted once its time is up, or as soon as its pane is gone", async () => {
