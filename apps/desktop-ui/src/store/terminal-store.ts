@@ -490,6 +490,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
     fileEdits = fileEdits.then(edit, edit)
     return true
   }
+  const taskOf = (projects: TerminalProject[], projectId: string, tabId: string) =>
+    projects.find((p) => p.id === projectId)?.tabs.find((t) => t.id === tabId)?.task
   const mapProject = (id: string, fn: (p: TerminalProject) => TerminalProject) => (s: TerminalState) => ({
     projects: s.projects.map((p) => (p.id === id ? fn(p) : p)),
   })
@@ -947,29 +949,37 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       }))
     },
 
-    setTaskPinned: (projectId, tabId, pinned) =>
+    setTaskPinned: (projectId, tabId, pinned) => {
+      // Unchanged: no new `projects` (every subscriber re-renders) and no save.
+      const task = taskOf(get().projects, projectId, tabId)
+      if (!task || !!task.pinned === pinned) return
       mutate(
         mapProject(projectId, (p) => ({
           ...p,
           tabs: p.tabs.map((t) => {
-            if (t.id !== tabId || !t.task || t.task.pinned === pinned) return t
+            if (t.id !== tabId || !t.task) return t
             const { pinned: _was, ...rest } = t.task
             return { ...t, task: pinned ? { ...rest, pinned } : rest }
           }),
         })),
-      ),
+      )
+    },
 
-    setTaskReview: (projectId, tabId, review) =>
+    setTaskReview: (projectId, tabId, review) => {
+      // Called on every running/done status of an agent turn, which mostly changes nothing.
+      const task = taskOf(get().projects, projectId, tabId)
+      if (!task || task.review === review) return
       mutate(
         mapProject(projectId, (p) => ({
           ...p,
           tabs: p.tabs.map((t) => {
-            if (t.id !== tabId || !t.task || t.task.review === review) return t
+            if (t.id !== tabId || !t.task) return t
             const { review: _old, ...rest } = t.task
             return { ...t, task: review ? { ...rest, review } : rest }
           }),
         })),
-      ),
+      )
+    },
 
     setStatus: (id, s, message, command, source) => {
       // A pane a schedule opened: its first finished command is that run's result.

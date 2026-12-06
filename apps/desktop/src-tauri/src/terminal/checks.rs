@@ -8,6 +8,7 @@
 
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader};
+use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -17,6 +18,10 @@ use serde::Serialize;
 /// A check that has not finished in ten minutes is hung, not slow.
 const TIMEOUT: Duration = Duration::from_secs(600);
 const POLL: Duration = Duration::from_millis(100);
+/// How long the output is still read once the group is gone. Something that left the
+/// group (`setsid`, a daemon) can hold a pipe open forever; its last lines are not worth
+/// a check that never reports.
+const DRAIN: Duration = Duration::from_secs(2);
 /// Lines of output kept. Enough for a test runner's summary and the first failure.
 const LINES: usize = 40;
 /// A single line longer than this is a progress bar or a minified blob.
@@ -55,17 +60,23 @@ pub fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckRes
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
+        // Its own process group, so a kill reaches what the command started too.
+        .process_group(0)
         .spawn()
         .map_err(|e| e.to_string())?;
+    let group = child.id() as i32;
 
     // Both pipes are drained while the command runs. Reading after it exits would
     // deadlock the moment a test runner fills a pipe buffer, which they all do.
     let tail = Arc::new(Mutex::new(VecDeque::<String>::with_capacity(LINES)));
-    let mut readers = Vec::new();
+    let (done, finished) = std::sync::mpsc::channel::<()>();
+    let mut readers = 0;
     for pipe in [child.stdout.take().map(Pipe::Out), child.stderr.take().map(Pipe::Err)] {
         let Some(pipe) = pipe else { continue };
         let tail = Arc::clone(&tail);
-        readers.push(std::thread::spawn(move || {
+        let done = done.clone();
+        readers += 1;
+        std::thread::spawn(move || {
             let reader: Box<dyn BufRead> = match pipe {
                 Pipe::Out(o) => Box::new(BufReader::new(o)),
                 Pipe::Err(e) => Box::new(BufReader::new(e)),
@@ -82,7 +93,8 @@ pub fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckRes
                 }
                 t.push_back(text);
             }
-        }));
+            let _ = done.send(());
+        });
     }
 
     let start = Instant::now();
@@ -93,15 +105,22 @@ pub fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckRes
             Err(e) => return Err(e.to_string()),
         }
         if start.elapsed() >= timeout {
-            let _ = child.kill();
+            kill_group(group);
             let _ = child.wait();
             break (-1, true);
         }
         std::thread::sleep(POLL);
     };
-    // The pipes close with the process, killed or not, so neither thread can hang.
-    for r in readers {
-        let _ = r.join();
+    // Finished or killed, whatever the command left running in its group goes too: it
+    // holds the output pipes, and a check is over when its command is. Then read what is
+    // left, for a moment at most.
+    kill_group(group);
+    let deadline = Instant::now() + DRAIN;
+    for _ in 0..readers {
+        let left = deadline.saturating_duration_since(Instant::now());
+        if finished.recv_timeout(left).is_err() {
+            break;
+        }
     }
     let lines = tail.lock().unwrap();
     Ok(CheckResult {
@@ -110,6 +129,14 @@ pub fn run_with(cwd: &Path, command: &str, timeout: Duration) -> Result<CheckRes
         tail: lines.iter().cloned().collect::<Vec<_>>().join("\n"),
         timed_out,
     })
+}
+
+fn kill_group(group: i32) {
+    // SAFETY: killpg only sends a signal. The group is the child's own (process_group(0)
+    // made it the leader), so this cannot reach the app or anything else of the user's.
+    unsafe {
+        libc::killpg(group, libc::SIGKILL);
+    }
 }
 
 enum Pipe {
@@ -153,6 +180,27 @@ mod tests {
         assert_eq!(r.code, -1);
         assert!(r.tail.contains("starting"));
         assert!(r.ms < 10_000, "killed, not waited out: {}", r.ms);
+    }
+
+    /// `pnpm test` → node workers, `cargo` → rustc: killing the shell alone leaves them
+    /// holding the output pipes, and reading those pipes would then never end.
+    #[test]
+    fn a_hung_check_takes_its_children_with_it() {
+        let r = run_with(&std::env::temp_dir(), "echo starting; (sleep 30; echo late) & sleep 30", Duration::from_secs(3)).unwrap();
+        assert!(r.timed_out);
+        assert!(r.ms < 10_000, "waited on a child: {}", r.ms);
+        assert!(!r.tail.contains("late"));
+    }
+
+    /// A check that finishes but leaves something running in the background is done.
+    #[test]
+    fn a_finished_check_does_not_wait_on_what_it_left_behind() {
+        let start = Instant::now();
+        let r = run_with(&std::env::temp_dir(), "sleep 30 & echo done", Duration::from_secs(60)).unwrap();
+        assert_eq!(r.code, 0);
+        assert!(!r.timed_out);
+        assert!(r.tail.contains("done"));
+        assert!(start.elapsed() < Duration::from_secs(10), "waited on a child: {:?}", start.elapsed());
     }
 
     /// A worktree teardown is this with a 60 s cap: it has to run in the folder it was

@@ -1,6 +1,7 @@
 /**
- * Schedules: "open a tab at 09:00 and run this". No daemon — they fire while the Workspaces tool
- * is open, which is the honest version of a timer in an offline app with no background service.
+ * Schedules: "open a tab at 09:00 and run this". No daemon — they fire while the app is open
+ * (`ScheduleHost`, whichever tool is on screen), which is the honest version of a timer in an
+ * offline app with no background service.
  */
 /** One finished run of a schedule: when it started, and how the command ended if it was seen. */
 export interface ScheduleRun {

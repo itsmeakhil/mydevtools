@@ -43,17 +43,28 @@ const PRESETS = [
   ["layoutGrid", LAYOUT_PRESETS.grid],
 ] as const
 
-/**
- * One place to start a task: where it runs, which agent, with what environment, in what
- * layout, and what to ask first. Replaces the worktree-name prompt.
- */
-export function TaskDialog({ project, open, onOpenChange, isRepo }: {
+type TaskDialogProps = {
   project: TerminalProject
   open: boolean
   onOpenChange: (o: boolean) => void
   /** Only a repo can have branches, so the worktree choices need it. */
   isRepo?: boolean
-}) {
+}
+
+/**
+ * One place to start a task: where it runs, which agent, with what environment, in what
+ * layout, and what to ask first. Replaces the worktree-name prompt.
+ *
+ * The form exists only while open, keyed by project, so each opening starts from that
+ * project as it is now. Mounted for good, its state was set once at app start — before the
+ * first git read said the folder is a repo — so "New worktree task" opened on "Project
+ * folder", and a project switch kept the last project's choices and branches.
+ */
+export function TaskDialog(props: TaskDialogProps) {
+  return props.open ? <TaskSheet key={props.project.id} {...props} /> : null
+}
+
+function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
   const t = useTranslations("Workspaces")
   const key = useCipherKey()
   const agents = useInstalledAgents()

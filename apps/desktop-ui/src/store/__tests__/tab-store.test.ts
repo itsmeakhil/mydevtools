@@ -26,6 +26,15 @@ describe('moveTab', () => {
   })
 })
 
+describe('ensureTab', () => {
+  it('opens a tool behind the current one, once', () => {
+    useTabStore.getState().ensureTab('/app/workspaces')
+    useTabStore.getState().ensureTab('/app/workspaces')
+    expect(order()).toEqual([...paths, '/app/workspaces'])
+    expect(useTabStore.getState().activeTabPath).toBe('/app/a')
+  })
+})
+
 describe('dropDeadTabs', () => {
   it('drops persisted tabs for tools that no longer exist', () => {
     const state = dropDeadTabs({

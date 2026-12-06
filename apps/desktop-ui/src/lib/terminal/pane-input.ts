@@ -26,13 +26,15 @@ const bracketed = (text: string) => `\u001b[200~${text}\u001b[201~`
  * this is the user's own prompt, written in a box and sent on purpose, not a command a
  * panel composed for them to read first.
  *
- * Throws rather than toasts, so a caller holding queued text can keep it.
+ * Rejects rather than toasts, so a caller holding queued text can keep it. Async so that
+ * every failure — bad text or a write the pane refused — is a rejection: a synchronous
+ * throw slips past `.catch`, and a caller's try/catch misses the rejection.
  */
-export function submitToPane(paneId: string, text: string): Promise<void> {
+export async function submitToPane(paneId: string, text: string): Promise<void> {
   const body = text.replace(/\r\n?/g, "\n").replace(/\n+$/, "")
   if (!body.trim()) throw new Error("nothing to send")
   if (CONTROLS.test(body)) throw new Error("the prompt contains control characters")
   // One line needs no bracketing, and some programs read a bracketed single line as a
   // paste to confirm rather than a prompt to answer.
-  return terminalWrite(paneId, encodeInput(`${body.includes("\n") ? bracketed(body) : body}\r`))
+  await terminalWrite(paneId, encodeInput(`${body.includes("\n") ? bracketed(body) : body}\r`))
 }

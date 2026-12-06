@@ -107,12 +107,13 @@ export function PromptDialog({
 
   const track = (e: React.SyntheticEvent<HTMLTextAreaElement>) => setCaret(e.currentTarget.selectionStart ?? 0)
 
-  const send = () => {
+  const send = async () => {
     if (!chosen || !text.trim()) return
     if (ready) {
       try {
-        void submitToPane(chosen.id, text)
+        await submitToPane(chosen.id, text)
       } catch (e) {
+        // The text stays in the box and the box stays open, so nothing typed is lost.
         toast.error(e instanceof Error ? e.message : String(e))
         return
       }
@@ -164,7 +165,7 @@ export function PromptDialog({
               onKeyDown={(e) => {
                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                   e.preventDefault()
-                  send()
+                  void send()
                   return
                 }
                 // Tab takes the first match, the way a shell completes a path.
@@ -191,7 +192,7 @@ export function PromptDialog({
           </div>
         )}
         <DialogFooter>
-          <Button type="button" onClick={send} disabled={!chosen || !text.trim()}>
+          <Button type="button" onClick={() => void send()} disabled={!chosen || !text.trim()}>
             {ready ? t("promptSend") : t("promptSendWhenIdle")}
             <kbd className="ml-2 font-sans text-[11px] opacity-70">⌘↵</kbd>
           </Button>

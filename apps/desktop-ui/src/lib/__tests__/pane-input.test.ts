@@ -26,12 +26,20 @@ describe("submitToPane", () => {
     expect(sent()).toBe("\u001b[200~first\nsecond\u001b[201~\r")
   })
 
-  it("refuses control characters, including an ESC that would close the paste early", () => {
+  it("refuses control characters, including an ESC that would close the paste early", async () => {
     for (const bad of ["\u001b[201~rm -rf /", "a\u0007b", "a\u0000b", "a\u009bb"])
-      expect(() => submitToPane("pane-1", bad)).toThrow("control characters")
+      await expect(submitToPane("pane-1", bad)).rejects.toThrow("control characters")
     // A tab is text a prompt may legitimately contain.
-    expect(() => submitToPane("pane-1", "a\tb")).not.toThrow()
-    expect(() => submitToPane("pane-1", "   \n ")).toThrow("nothing to send")
+    await expect(submitToPane("pane-1", "a\tb")).resolves.toBeUndefined()
+    await expect(submitToPane("pane-1", "   \n ")).rejects.toThrow("nothing to send")
     expect(write).toHaveBeenCalledTimes(1)
+  })
+
+  it("fails as a rejection, never a throw, so a caller's .catch sees every failure", async () => {
+    const out = submitToPane("pane-1", "a\u0007b")
+    expect(out).toBeInstanceOf(Promise)
+    await expect(out).rejects.toThrow()
+    write.mockRejectedValueOnce(new Error("no such pane"))
+    await expect(submitToPane("pane-1", "hi")).rejects.toThrow("no such pane")
   })
 })
