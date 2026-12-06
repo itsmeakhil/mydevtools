@@ -19,6 +19,7 @@ jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 import { toast } from "sonner"
 import { useTerminalStore, resetTerminalSaveState, terminalExists, nextTabNumber, projectView, watchSchedulePane, withHelpers, setTerminalSay } from "../terminal-store"
 import { runDueSchedules } from "@/lib/terminal/schedule-run"
+import { useTabStore } from "@/store/tab-store"
 import { LOG_KEEP } from "@/lib/terminal/schedules"
 import { serializeProjectConfig } from "@/lib/terminal/project-config"
 import { DEFAULT_PREFS } from "@/lib/terminal/util"
@@ -929,10 +930,14 @@ describe("terminal store", () => {
       S().addSchedule({ projectId: pid, name: "Morning", command: "claude", at: "09:00" })
       S().addSchedule({ projectId: pid, name: "Evening", command: "npm test", at: "18:00" })
 
+      useTabStore.setState({ tabs: [{ path: "/app/api-client" }], activeTabPath: "/app/api-client" })
       await runDueSchedules(null, () => {})
       const tabs = S().projects[0].tabs
       expect(tabs.map((t) => t.name)).toEqual(["Terminal 1", "Morning"])
       expect(S().runOnStart[tabLeafIds(tabs[1])[0]]).toBe("claude")
+      // Its shell starts only once Workspaces renders it: opened behind the API client.
+      expect(useTabStore.getState().tabs.map((t) => t.path)).toEqual(["/app/api-client", "/app/workspaces"])
+      expect(useTabStore.getState().activeTabPath).toBe("/app/api-client")
       expect(S().schedules[0].lastRun).toBe(Date.now())
 
       // A tick a minute later must not open it again.

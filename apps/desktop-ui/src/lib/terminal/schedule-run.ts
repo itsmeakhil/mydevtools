@@ -14,6 +14,9 @@ import { livePanes, sendable } from "./prompt-queue"
 import { submitToPane } from "./pane-input"
 import { terminalWorktreeAdd } from "@/lib/desktop/terminal-bridge"
 import { useTerminalStore, watchSchedulePane } from "@/store/terminal-store"
+import { useTabStore } from "@/store/tab-store"
+
+const WORKSPACES = "/app/workspaces"
 import type { Schedule } from "./schedules"
 
 const S = () => useTerminalStore.getState()
@@ -46,7 +49,11 @@ async function open(s: Schedule, key: CryptoKey | null, say: Say): Promise<void>
   if (names.length) say("secretsNotMasked", { names: names.join(", ") })
   const worktree = s.worktree ? await terminalWorktreeAdd(project.path, s.name || s.command) : undefined
   const pane = S().newTab(s.projectId, s.name || undefined, { run: s.command, env, mask, worktree })
-  if (pane) watchSchedulePane(pane, s.id)
+  if (!pane) return
+  watchSchedulePane(pane, s.id)
+  // A pane's shell starts when Workspaces renders it, so Workspaces has to be among the
+  // open tools — behind whatever the user is in, not in their face.
+  useTabStore.getState().ensureTab(WORKSPACES)
 }
 
 /**
