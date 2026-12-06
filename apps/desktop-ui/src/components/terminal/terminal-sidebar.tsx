@@ -279,8 +279,8 @@ function NeedsYouRow({
   const view = promptView(blocked ? prompt : null, tool)
   const detail = reason ?? view.detail
   const answer = (name: string) => {
-    if (!view.rule) return
-    terminalAnswer(item.terminalId, view.rule, name).then(
+    if (!view.rule || !prompt) return
+    terminalAnswer(item.terminalId, prompt, name).then(
       () => setPrompt(null), // the next poll brings the pane's new status
       (e: unknown) => {
         const msg = e instanceof Error ? e.message : String(e)

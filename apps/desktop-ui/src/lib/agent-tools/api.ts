@@ -8,8 +8,11 @@
  * 1. **A request an agent wrote cannot resolve secrets.** Otherwise an agent
  *    could save a request that posts `{{vault.stripe}}` to a host it picked and
  *    then run it. Such a request is tagged `createdBy: "agent"`; while the tag is
- *    set, a run that references `{{vault.*}}` or `{{env.*}}` is refused. The tag
- *    clears the first time a person saves the request in the API client.
+ *    set, a run that references `{{vault.*}}` or `{{env.*}}` or names an
+ *    environment is refused, and the request runs alone — no collection
+ *    variables, no collection or folder headers, auth, scripts or client
+ *    certificates. The tag clears the first time a person saves the request in
+ *    the API client.
  * 2. **The response is masked.** Every secret value resolved for the run is
  *    replaced with `‹NAME›` in the status line, the headers and the body, the way
  *    `mask.rs` does it for a terminal pane. A secret echoed back by a server does
@@ -160,18 +163,27 @@ export const API_TOOLS = {
       if (!hit) throw new Refused(`no request: ${wanted}`)
 
       const texts = requestText(hit.request)
-      // Rule 1: the agent's own request may not reach for a secret.
-      if (hit.request.createdBy === "agent" && collectSecretTokens(texts).length > 0) {
+      // Rule 1: the agent's own request may not reach for a secret — nor for
+      // anything else of the user's. An environment value, a collection variable,
+      // a default header or a folder's auth is a credential as often as not, and
+      // this request goes to a host the agent picked.
+      const own = hit.request.createdBy === "agent"
+      if (own && (collectSecretTokens(texts).length > 0 || str(a.environment))) {
         throw new Refused("this request uses secrets and has not been approved")
       }
       const envVars = await environment(str(a.environment))
       const secrets = await resolveSecretVariables(texts, useMasterKeyStore.getState().encryptionKey)
+      // The request alone, outside its folders: no variables, default headers,
+      // auth, scripts or client certificates to inherit.
+      const collection: Collection = own
+        ? { id: hit.collection.id, name: hit.collection.name, items: [hit.request] }
+        : hit.collection
 
       const scripts = createScriptsRunner()
       let response: ApiResponse | null = null
       try {
         const results = await runCollection({
-          collection: hit.collection,
+          collection,
           iterations: 1,
           // `only` exists for exactly this: one request out of a collection.
           only: new Set([hit.request.id]),
@@ -183,6 +195,7 @@ export const API_TOOLS = {
         })
         const run = results[0]
         if (!run) throw new Error("the request did not run")
+        // reqwest's message carries the full URL, query string and all.
         if (run.networkError) throw new Error(run.networkError)
         return {
           request: view(hit.request, hit.collection),
@@ -191,6 +204,10 @@ export const API_TOOLS = {
           tests: run.tests.map((t) => ({ name: maskSecrets(t.name, secrets), pass: t.pass })),
           errors: run.errors.map((e) => maskSecrets(e, secrets)),
         }
+      } catch (e) {
+        // Whatever fails past this point may quote the request with its secrets
+        // substituted in ("Invalid URL: …", a network error's URL).
+        throw new Error(maskSecrets(e instanceof Error ? e.message : String(e), secrets))
       } finally {
         scripts.dispose()
       }

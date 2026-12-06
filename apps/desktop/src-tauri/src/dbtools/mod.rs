@@ -446,6 +446,63 @@ mod tests {
         assert_eq!(r.status, 200, "{}", r.body);
     }
 
+    // ── An agent's statement against a read-only session ──────────────────
+    //
+    // Read-only is a session setting, so a smuggled second command can switch it
+    // off and a third can write. Each payload must leave the row in place.
+
+    async fn agent_cannot_write(base: Value, payloads: &[&str]) {
+        let agent = json!({ "readOnly": true, "oneStatement": true });
+        for q in ["DROP TABLE IF EXISTS mdt_guard", "CREATE TABLE mdt_guard (id INT)", "INSERT INTO mdt_guard VALUES (1)"] {
+            let r = run(&base, q).await;
+            assert_eq!(r.status, 200, "{}", r.body);
+        }
+        for p in payloads {
+            let mut extra = agent.clone();
+            extra["query"] = json!(p);
+            let refused = sql(&base, "/api/sql-client/query", extra).await;
+            assert_ne!(refused.status, 200, "ran: {p}");
+            let left = run(&base, "SELECT COUNT(*) FROM mdt_guard").await;
+            assert_eq!(body_json(&left)["rows"][0][0].to_string().trim_matches('"'), "1", "wrote through: {p}");
+        }
+        // The guard must not cost a plain read.
+        let mut extra = agent.clone();
+        extra["query"] = json!("SELECT * FROM mdt_guard");
+        let r = sql(&base, "/api/sql-client/query", extra).await;
+        assert_eq!(r.status, 200, "{}", r.body);
+        run(&base, "DROP TABLE mdt_guard").await;
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn sql_postgres_agent_statement_cannot_turn_read_only_off() {
+        agent_cannot_write(
+            pg_base(),
+            &[
+                "SELECT 1; SET default_transaction_read_only = off; DELETE FROM mdt_guard",
+                // E'' honours backslashes, so the splitter sees one statement here.
+                r"SELECT E'x\'' ; COMMIT; SET default_transaction_read_only = off; COMMIT; DELETE FROM mdt_guard; -- '",
+            ],
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn sql_mysql_agent_statement_cannot_turn_read_only_off() {
+        agent_cannot_write(
+            mysql_base(),
+            &[
+                "SELECT 1; SET SESSION TRANSACTION READ WRITE; DELETE FROM mdt_guard",
+                // MySQL runs what is inside /*! */; the splitter reads a comment.
+                "SELECT 1 /*! ; SET SESSION TRANSACTION READ WRITE; DELETE FROM mdt_guard */",
+                // A backslash escapes the quote for MySQL, not for the splitter.
+                r"SELECT 'x\'' ; SET SESSION TRANSACTION READ WRITE; DELETE FROM mdt_guard; -- '",
+            ],
+        )
+        .await;
+    }
+
     // ── SQLite ─────────────────────────────────────────────────────────────
     //
     // Not #[ignore]d: SQLite needs no server, so this runs on every

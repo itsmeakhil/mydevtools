@@ -236,10 +236,11 @@ export interface PromptInfo { agent: string; rule: string; answers: string[]; ta
 export const terminalPrompt = (id: string) => invoke<PromptInfo | null>("terminal_prompt", { id })
 /**
  * Send one key for the prompt on screen. Rust re-checks that the pane is still blocked on
- * `rule` and rejects with "prompt changed" otherwise, so an answer never lands on the next prompt.
+ * `rule` with the same `tail` the row was drawn from (two prompts in a row can share a rule)
+ * and rejects with "prompt changed" otherwise, so an answer never lands on the next prompt.
  */
-export const terminalAnswer = (id: string, rule: string, answer: string) =>
-  invoke<void>("terminal_answer", { id, rule, answer })
+export const terminalAnswer = (id: string, prompt: Pick<PromptInfo, "rule" | "tail">, answer: string) =>
+  invoke<void>("terminal_answer", { id, rule: prompt.rule, tail: prompt.tail, answer })
 /** A worktree snapshot taken when an agent pane started a turn. */
 export interface Checkpoint { name: string; commit: string; at: number }
 /** What restoring a checkpoint would write back (`changed`) and remove (`deleted`). */
