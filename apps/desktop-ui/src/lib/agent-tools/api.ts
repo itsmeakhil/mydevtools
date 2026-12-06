@@ -63,13 +63,43 @@ const view = (request: CollectionRequest, collection: Collection): RequestView =
   ...(request.createdBy === "agent" ? { fromAgent: true as const } : {}),
 })
 
-/** Secret values, longest first so a value containing another is masked whole. */
+/**
+ * The part of `bytes`' base64 that does not depend on what surrounds them, when they
+ * start `lead` bytes into a group of three: an echo service hands a secret back inside
+ * a larger base64 blob (`Basic user:pass`), never on its own.
+ */
+function base64Core(bytes: Uint8Array, lead: number): string {
+  const padded = new Uint8Array(lead + bytes.length)
+  padded.set(bytes, lead)
+  const b64 = btoa(String.fromCharCode(...padded))
+  const total = padded.length
+  // Whole groups are exact; a trailing partial group's last character mixes in the next byte.
+  const exact = Math.floor(total / 3) * 4 + (total % 3)
+  // The lead bytes' characters, and the one that mixes them with the secret, are not its.
+  const head = [0, 2, 3][lead]
+  return b64.slice(head, exact)
+}
+
+/** A secret as it can appear in a response: raw, URL- or form-encoded, JSON-escaped, base64. */
+function secretForms(value: string): string[] {
+  const forms = [value, encodeURIComponent(value), encodeURIComponent(value).replace(/%20/g, "+"), JSON.stringify(value).slice(1, -1)]
+  const bytes = new TextEncoder().encode(value)
+  for (const lead of [0, 1, 2]) {
+    const core = base64Core(bytes, lead)
+    forms.push(core, core.replace(/\+/g, "-").replace(/\//g, "_"))
+  }
+  // A short fragment of base64 is too likely to be part of something else to mask.
+  return [...new Set(forms)].filter((f) => f === value || f.length >= 8)
+}
+
+/** Secret values in every form, longest first so a value containing another is masked whole. */
 export function maskSecrets(text: string, secrets: Record<string, string>): string {
   const pairs = Object.entries(secrets)
     .filter(([, v]) => v && v.length >= 4)
+    .flatMap(([name, v]) => secretForms(v).map((form) => [name, form] as const))
     .sort((a, b) => b[1].length - a[1].length)
   let out = text
-  for (const [name, value] of pairs) out = out.split(value).join(`‹${name}›`)
+  for (const [name, form] of pairs) out = out.split(form).join(`‹${name}›`)
   return out
 }
 
@@ -80,7 +110,8 @@ function maskResponse(res: ApiResponse, secrets: Record<string, string>) {
     status: res.status,
     statusText: mask(res.statusText ?? ""),
     headers: Object.fromEntries(Object.entries(res.headers ?? {}).map(([k, v]) => [k, mask(v)])),
-    body: mask(body.length > BODY_MAX ? body.slice(0, BODY_MAX) : body),
+    // Masked before the cut: a secret straddling it would otherwise keep its first half.
+    body: mask(body).slice(0, BODY_MAX),
     truncated: body.length > BODY_MAX || undefined,
     ms: res.time,
     size: res.size,
