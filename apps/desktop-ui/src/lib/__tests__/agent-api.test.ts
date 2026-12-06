@@ -158,6 +158,14 @@ describe("api_run", () => {
     expect(JSON.stringify(out)).not.toContain("sk_live_abc123")
   })
 
+  it("masks a secret that straddles the cut instead of leaving its first half", async () => {
+    routes({ "/api/v1/api-client/collections": [collection()] })
+    mockSecrets.mockResolvedValue({ "vault.stripe": "sk_live_abc123" })
+    ran({ status: 200, statusText: "OK", headers: {}, body: "x".repeat(BODY_MAX - 7) + "sk_live_abc123", time: 1, size: 1 })
+    const out = (await API_TOOLS.api_run.run(req())) as { response: { body: string } }
+    expect(out.response.body).not.toContain("sk_live")
+  })
+
   it("caps the body it hands back", async () => {
     routes({ "/api/v1/api-client/collections": [collection()] })
     ran({ status: 200, statusText: "OK", headers: {}, body: "x".repeat(BODY_MAX + 500), time: 1, size: 1 })
@@ -218,6 +226,40 @@ describe("api_save_request", () => {
 })
 
 describe("maskSecrets", () => {
+  const pw = 'p@ss w0rd/+é"!x'
+  const leaks = (text: string) => maskSecrets(text, { "vault.pw": pw })
+
+  it("masks a secret URL-encoded, form-encoded and JSON-escaped", () => {
+    for (const text of [
+      `https://echo.example/?q=${encodeURIComponent(pw)}`,
+      `q=${encodeURIComponent(pw).replace(/%20/g, "+")}`,
+      JSON.stringify({ echoed: pw }),
+    ]) {
+      const out = leaks(text)
+      expect(out).toContain("‹vault.pw›")
+      expect(out).not.toContain("w0rd")
+    }
+  })
+
+  it("masks a secret base64-encoded inside a larger value, at any alignment", () => {
+    const b64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)))
+    for (const user of ["", "u:", "us:", "use:"]) {
+      const header = `Authorization: Basic ${b64(user + pw)}`
+      const out = leaks(header)
+      expect(out).toContain("‹vault.pw›")
+      // All that is left is the user's part, one boundary character each side and padding.
+      const rest = out.replace(/^Authorization: Basic /, "").split("‹vault.pw›").join("")
+      expect(rest.length).toBeLessThanOrEqual(Math.ceil((user.length * 4) / 3) + 4)
+    }
+    const url = b64(pw).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")
+    expect(leaks(`token=${url}`)).toContain("‹vault.pw›")
+  })
+
+  it("leaves text that only shares a short base64 fragment alone", () => {
+    expect(maskSecrets("abcd", { short: "abcd" })).toBe("‹short›")
+    expect(maskSecrets("YWJj", { short: "abcd" })).toBe("YWJj")
+  })
+
   it("masks the longest value first and leaves short ones alone", () => {
     expect(maskSecrets("a=1 b=12345", { short: "1", long: "12345" })).toBe("a=1 b=‹long›")
     expect(maskSecrets("sk_abc and sk_abc_extra", { a: "sk_abc", b: "sk_abc_extra" })).toBe("‹a› and ‹b›")

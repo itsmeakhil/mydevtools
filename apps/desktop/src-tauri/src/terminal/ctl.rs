@@ -180,19 +180,7 @@ async fn tools(st: &Arc<TerminalState>, r: Req, call: bool) -> Value {
     let Some(spec) = super::mcp::tool(name).filter(|s| gate.allows(s.group)) else {
         // A refusal at the gate never reaches the webview, so it is logged here:
         // every call an agent makes is in the log, including the ones we say no to.
-        if let Some(app) = st.app.get() {
-            use tauri::Manager;
-            let _ = crate::router::agent_activity::log(
-                &app.state::<crate::state::AppState>(),
-                &json!({
-                    "projectId": project,
-                    "paneId": r.caller,
-                    "tool": name,
-                    "outcome": "refused",
-                    "summary": "this project does not allow that tool",
-                }),
-            );
-        }
+        log_call(st, &project, &r.caller, name, "refused", "this project does not allow that tool");
         return err("no such tool for this project");
     };
     let Some(app) = st.app.get() else { return err("the app window is not ready") };
@@ -213,6 +201,12 @@ async fn tools(st: &Arc<TerminalState>, r: Req, call: bool) -> Value {
         broker.ask_value(app, "tool", body, TOOL_TIMEOUT).await
     };
     match asked {
+        // The webview never answered, so it logged nothing: the log says so here. The call
+        // may still be running there, and a retried write would then land twice.
+        Err(e) if e == "timed out" => {
+            log_call(st, &project, &r.caller, spec.name, "error", "timed out");
+            err("timed out; it may still finish, so check before repeating a change")
+        }
         Err(e) => err(&e),
         Ok(v) => {
             let text = v.to_string();
@@ -221,6 +215,17 @@ async fn tools(st: &Arc<TerminalState>, r: Req, call: bool) -> Value {
             }
             json!({"result": v})
         }
+    }
+}
+
+/// One row in the agent activity log, for a call the webview never logged itself.
+fn log_call(st: &TerminalState, project: &str, pane: &str, tool: &str, outcome: &str, summary: &str) {
+    if let Some(app) = st.app.get() {
+        use tauri::Manager;
+        let _ = crate::router::agent_activity::log(
+            &app.state::<crate::state::AppState>(),
+            &json!({ "projectId": project, "paneId": pane, "tool": tool, "outcome": outcome, "summary": summary }),
+        );
     }
 }
 
