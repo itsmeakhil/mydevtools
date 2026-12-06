@@ -3382,6 +3382,7 @@
     "activityError": "falhou",
     "activityRefused": "recusada",
     "clearActivity": "Limpar o registo",
+    "clearActivityBody": "A atividade dos agentes de todos os projetos será eliminada, não apenas a deste. Não é possível anular.",
     "projectCommands": "Comandos do projeto",
     "editCommands": "Editar comandos…",
     "commandsTitle": "Comandos de {name}",

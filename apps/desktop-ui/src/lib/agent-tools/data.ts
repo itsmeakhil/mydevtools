@@ -26,7 +26,7 @@ import type { AnySqlConfig } from "@/lib/data-explorer/sql-api"
 import type { MongoConfig } from "@/components/data-explorer/adapters/mongodb"
 import type { QueryResult, SchemaInfo, TableInfo } from "@/components/data-explorer/sql/types"
 import type { UnifiedConnection } from "@/components/data-explorer/types"
-import { Refused, type ToolRequest } from "@/lib/agent-tools/tools"
+import { args, Refused, type ToolRequest } from "@/lib/agent-tools/tools"
 import { oneStatement } from "@/lib/agent-tools/sql-one-statement"
 
 /** Engines whose read-only session the server guarantees. */
@@ -140,7 +140,6 @@ const query = (config: AnySqlConfig, sql: string, limit: number) =>
     sqlBody(config, { query: sql, limit, readOnly: true, oneStatement: true }),
   )
 
-const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
 
 /**
  * A Mongo body. `readOnly: true` goes in last so no caller and no argument can

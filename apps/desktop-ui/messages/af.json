@@ -3382,6 +3382,7 @@
     "activityError": "het misluk",
     "activityRefused": "geweier",
     "clearActivity": "Maak die log skoon",
+    "clearActivityBody": "Elke projek se agentaktiwiteit word uitgevee, nie net hierdie een s'n nie. Dit kan nie ontdoen word nie.",
     "projectCommands": "Projekopdragte",
     "editCommands": "Wysig opdragte…",
     "commandsTitle": "Opdragte vir {name}",

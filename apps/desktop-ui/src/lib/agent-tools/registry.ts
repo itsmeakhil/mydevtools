@@ -5,14 +5,14 @@ import { API_TOOLS } from "./api"
 import { TODO_TOOLS } from "./todos"
 import { NOTES_TOOLS } from "./notes"
 import { ENV_TOOLS } from "./env"
-import type { ToolFn } from "./tools"
+import type { ToolEntry } from "./tools"
 
 /**
  * Every tool the webview can answer, by the name Rust offers in `tools/list`
  * (`terminal/mcp.rs`). Keep the two lists in step: a name here with no spec there is
  * never called, and a spec there with nothing here is refused as unknown.
  */
-export const AGENT_TOOLS: Record<string, { group: string; run: ToolFn }> = {
+export const AGENT_TOOLS: Record<string, ToolEntry> = {
   tasks_list: {
     group: "tasks",
     run: ({ projectId }) => {

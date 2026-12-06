@@ -27,7 +27,7 @@ import { createScriptsRunner } from "@/components/api-client/workers/scripts-run
 import { useMasterKeyStore } from "@/store/master-key-store"
 import type { Collection, CollectionRequest, ApiResponse } from "@/components/api-client/types"
 import type { Environment } from "@/components/api-client/use-environments"
-import { Refused, type ToolRequest } from "@/lib/agent-tools/tools"
+import { args, Refused, type ToolRequest } from "@/lib/agent-tools/tools"
 
 /** A response body past this is not something an agent can use anyway. */
 export const BODY_MAX = 64 * 1024
@@ -44,7 +44,6 @@ export interface RequestView {
   fromAgent?: true
 }
 
-const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "")
 
 const collections = () => apiRequest<Collection[]>("GET", COLLECTIONS)

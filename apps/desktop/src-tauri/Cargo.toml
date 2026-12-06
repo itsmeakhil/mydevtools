@@ -1,6 +1,6 @@
 [package]
 name = "mydevtools-desktop"
-version = "0.2.3"
+version = "0.2.4"
 description = "MyDevTools desktop app"
 edition = "2021"
 

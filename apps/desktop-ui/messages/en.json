@@ -3382,6 +3382,7 @@
     "activityError": "failed",
     "activityRefused": "refused",
     "clearActivity": "Clear the log",
+    "clearActivityBody": "Every project's agent activity will be deleted, not just this one's. This can't be undone.",
     "projectCommands": "Project commands",
     "editCommands": "Edit commands…",
     "commandsTitle": "Commands for {name}",

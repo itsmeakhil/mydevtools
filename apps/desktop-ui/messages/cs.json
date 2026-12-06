@@ -3382,6 +3382,7 @@
     "activityError": "selhalo",
     "activityRefused": "odmítnuto",
     "clearActivity": "Vymazat protokol",
+    "clearActivityBody": "Smaže se aktivita agentů ve všech projektech, nejen v tomto. Tuto akci nelze vrátit.",
     "projectCommands": "Příkazy projektu",
     "editCommands": "Upravit příkazy…",
     "commandsTitle": "Příkazy pro {name}",

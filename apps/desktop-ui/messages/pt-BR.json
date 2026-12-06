@@ -3382,6 +3382,7 @@
     "activityError": "falhou",
     "activityRefused": "recusada",
     "clearActivity": "Limpar o log",
+    "clearActivityBody": "A atividade dos agentes de todos os projetos será apagada, não só a deste. Não é possível desfazer.",
     "projectCommands": "Comandos do projeto",
     "editCommands": "Editar comandos…",
     "commandsTitle": "Comandos de {name}",

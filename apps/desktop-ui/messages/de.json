@@ -3382,6 +3382,7 @@
     "activityError": "fehlgeschlagen",
     "activityRefused": "abgelehnt",
     "clearActivity": "Protokoll leeren",
+    "clearActivityBody": "Die Agentenaktivität aller Projekte wird gelöscht, nicht nur die dieses Projekts. Das lässt sich nicht rückgängig machen.",
     "projectCommands": "Projektbefehle",
     "editCommands": "Befehle bearbeiten…",
     "commandsTitle": "Befehle für {name}",

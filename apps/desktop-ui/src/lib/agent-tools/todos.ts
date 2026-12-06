@@ -11,7 +11,7 @@
  */
 
 import { apiRequest } from "@/lib/backend-api"
-import { Refused, type ToolRequest } from "@/lib/agent-tools/tools"
+import { args, Refused, type ToolRequest } from "@/lib/agent-tools/tools"
 
 export const AGENT_TAG = "agent"
 /** A to-do list an agent needs to see, not the user's whole archive. */
@@ -32,7 +32,6 @@ interface TaskDoc {
   createdAt?: string
 }
 
-const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
 
 const text = (v: unknown): string => {
   const s = typeof v === "string" ? v.trim() : ""

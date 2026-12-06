@@ -3382,6 +3382,7 @@
     "activityError": "не вдалося",
     "activityRefused": "відмовлено",
     "clearActivity": "Очистити журнал",
+    "clearActivityBody": "Буде видалено активність агентів у всіх проєктах, а не лише в цьому. Скасувати це неможливо.",
     "projectCommands": "Команди проєкту",
     "editCommands": "Редагувати команди…",
     "commandsTitle": "Команди для {name}",

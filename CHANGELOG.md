@@ -2,6 +2,44 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.4] — 2026-12-06
+
+A hardening release for 0.2.3's agent features. The paths agents use to reach your databases, API client and approval prompts are tighter; several things the 0.2.3 notes promised now actually hold — schedules that fire with the tab off screen, a task sheet that starts on a new branch, a typed prompt that is never lost; and Workspaces does far less work in the background.
+
+### Changed — read before upgrading
+
+- **Agent database queries run exactly one statement per call**, checked by the database server itself, not only by the app. A call with two statements is refused.
+- **Notes tools need the vault unlocked** like the database and API tools, and a lock while a call runs drops its answer. `env_list` now does what it was written to: with the vault locked it still lists the API client's environments and says the rest is locked.
+- **Clearing the agent activity log asks first**, and says it clears every project's log, not just the one on screen.
+
+### Fixed
+
+- **Schedules fire with their tab off screen.** A schedule created its tab on time, but the tab's shell only started once you opened it. Workspaces now starts any tab with a command waiting, and a fired schedule opens Workspaces behind the tool you are in.
+- **The task sheet starts on "New branch" again.** It read whether the project is a git repo before git had answered, so it opened on "Project folder" and created tasks without a worktree.
+- **A prompt the pane refuses stays in the prompt box** instead of being cleared, and a repeated prompt only counts a run that actually landed.
+- **Checks and worktree teardown can no longer hang.** A timeout killed the shell but not what it started (node workers, rustc), which kept the output open forever. A check now runs in its own process group and takes its children with it.
+- **Undoing an agent's turn removes files with non-ASCII names** (`café.txt`); git returned them quoted, so restore left them behind.
+- **An agent tool call that timed out is not started late.** A hidden, throttled window could pick up a call after the agent was told it timed out — and the agent's retry then wrote twice. Timeouts now show in the activity log, and the agent is told the call may still finish.
+- **macOS release builds are no longer stripped.** Xcode 27's `strip` misaligned the binary's string table, which damaged the Intel half of the universal 0.2.3 build.
+- The 0.2.3 Linux release briefly listed the `linuxdeploy` tool as `MyDevTools-aarch64.AppImage`; only MyDevTools packages are published now.
+
+### Improved
+
+- **Search history**: each agent session log is parsed once until it changes, instead of re-reading up to 200 of them on every query (about 200 ms to 3 ms on a large project).
+- **Undo checkpoints** hash only the files that changed instead of the whole worktree on every agent turn (about 10× faster on a mid-sized repo).
+- **Git polling** keeps the line counts of new files until they change, instead of re-reading up to 2 000 of them every 5 seconds.
+- The sidebar's clocks and the agent usage poll pause while Workspaces is hidden; an idle pane no longer re-renders every 5 seconds.
+- The SQL results table no longer reloads the database schema on every keystroke elsewhere in the query pane.
+- MongoDB reads are capped at 30 s on the server, like SQL queries.
+- Call durations in the activity log are formatted for your language.
+
+### Security
+
+- Agent database queries can no longer change data through a read-only connection.
+- An agent's own saved API request runs with nothing from your environments, collection variables or inherited headers, and every error from `api_run` is masked like its response.
+- Secrets echoed back by a server are masked URL-encoded, JSON-escaped and base64-encoded too (a password inside a `Basic` header included), and before the response body is cut, so no partial secret survives the cut.
+- Allow/Deny from the sidebar lands only on the prompt it showed: a second approval prompt from the same tool no longer receives an answer meant for the first.
+
 ## [0.2.3] — 2026-12-05
 
 Workspaces learn to work *with* the agents running in them. A project can let its agents read its tasks, a database you allowed, the API client, your notes and to-dos, and the names of your environments — over a local MCP server, each behind its own switch, every call logged, and nothing the vault protects reaching an agent while the vault is locked. The other direction gets shorter too: write a prompt to an agent without clicking into its pane, point it at a file, a failure, a request or a table with `@`, answer its approval prompt from the sidebar, and undo its last turn from the Changes panel. Tasks get a proper start sheet, setup and teardown commands, checks, and a "Ready to review" list; schedules fire app-wide and keep their results.

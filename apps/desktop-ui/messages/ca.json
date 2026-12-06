@@ -3382,6 +3382,7 @@
     "activityError": "ha fallat",
     "activityRefused": "rebutjada",
     "clearActivity": "Buida el registre",
+    "clearActivityBody": "S'esborrarà l'activitat dels agents de tots els projectes, no només d'aquest. No es pot desfer.",
     "projectCommands": "Ordres del projecte",
     "editCommands": "Edita les ordres…",
     "commandsTitle": "Ordres de {name}",

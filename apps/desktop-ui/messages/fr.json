@@ -3382,6 +3382,7 @@
     "activityError": "a échoué",
     "activityRefused": "refusé",
     "clearActivity": "Vider le journal",
+    "clearActivityBody": "L'activité des agents de tous les projets sera supprimée, pas seulement celle de celui-ci. Action irréversible.",
     "projectCommands": "Commandes du projet",
     "editCommands": "Modifier les commandes…",
     "commandsTitle": "Commandes de {name}",
