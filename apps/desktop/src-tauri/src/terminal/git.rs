@@ -359,6 +359,14 @@ fn numstat(dir: &Path, args: &[&str]) -> Vec<(String, u32, u32)> {
     counts
 }
 
+/// Line counts of untracked files, by path, with the mtime and size they were read at.
+/// The sidebar polls every few seconds and the same new files come back each time;
+/// re-reading up to [`MAX_FILES`] of them per poll is the cost this saves.
+/// ponytail: dropped wholesale past `UNTRACKED_KEEP` entries, an LRU if that ever churns.
+type UntrackedCache = std::collections::HashMap<PathBuf, (std::time::SystemTime, u64, u32)>;
+static UNTRACKED: std::sync::LazyLock<std::sync::Mutex<UntrackedCache>> = std::sync::LazyLock::new(Default::default);
+const UNTRACKED_KEEP: usize = 20_000;
+
 /// Lines in an untracked file: `git diff` never sees it, so the panel would
 /// otherwise show every new file as +0. Binary and oversized files report 0.
 fn untracked_added(root: &Path, rel: &str) -> u32 {
@@ -367,7 +375,23 @@ fn untracked_added(root: &Path, rel: &str) -> u32 {
     if !meta.is_file() || meta.len() > MAX_UNTRACKED_BYTES {
         return 0;
     }
-    let Ok(bytes) = std::fs::read(&full) else { return 0 };
+    let Ok(mtime) = meta.modified() else { return count_lines(&full) };
+    if let Some(&(m, len, n)) = UNTRACKED.lock().unwrap().get(&full) {
+        if m == mtime && len == meta.len() {
+            return n;
+        }
+    }
+    let n = count_lines(&full);
+    let mut cache = UNTRACKED.lock().unwrap();
+    if cache.len() >= UNTRACKED_KEEP {
+        cache.clear();
+    }
+    cache.insert(full, (mtime, meta.len(), n));
+    n
+}
+
+fn count_lines(full: &Path) -> u32 {
+    let Ok(bytes) = std::fs::read(full) else { return 0 };
     if bytes.contains(&0) {
         return 0; // binary
     }
@@ -968,6 +992,17 @@ mod tests {
         assert_eq!(c.added, 2 + 1 + 2 + 1);
         assert_eq!(c.deleted, 0);
         assert_eq!(c.truncated, 0);
+    }
+
+    /// Untracked counts are cached between polls, but an edit must still show.
+    #[test]
+    fn an_untracked_file_is_recounted_when_it_changes() {
+        let Some(d) = repo("untracked-cache") else { return };
+        fs::write(d.join("grow.txt"), "a\n").unwrap();
+        assert_eq!(file(&changes(&d).unwrap(), "grow.txt").added, 1);
+        assert_eq!(file(&changes(&d).unwrap(), "grow.txt").added, 1, "a cached count is the same count");
+        fs::write(d.join("grow.txt"), "a\nb\nc\n").unwrap();
+        assert_eq!(file(&changes(&d).unwrap(), "grow.txt").added, 3);
     }
 
     #[test]

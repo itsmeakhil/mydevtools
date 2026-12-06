@@ -8,6 +8,7 @@ import { useToolSidebarRail } from "@/components/tools/tool-sidebar"
 import { Input } from "@/components/ui/input"
 import { TaskDialog } from "@/components/terminal/task-dialog"
 import { useTerminalStore, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
+import { useTabStore } from "@/store/tab-store"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { isDesktop } from "@/lib/desktop/is-desktop"
@@ -104,13 +105,29 @@ export function useTabReorder() {
   return { over, draggingId, props }
 }
 
-/** Re-renders every 30 s so "5m ago" labels stay current. */
+/**
+ * Whether Workspaces is the tool on screen. The tab stays mounted behind other tools,
+ * and its clocks and polls have nobody to show anything to there.
+ */
+function useShown() {
+  return useTabStore((s) => s.activeTabPath === "/app/workspaces")
+}
+
+/** Re-renders every 30 s so "5m ago" labels stay current; idle while Workspaces is hidden. */
 function useClock() {
+  const shown = useShown()
   const [now, setNow] = React.useState(() => Date.now())
   React.useEffect(() => {
-    const h = setInterval(() => setNow(Date.now()), 30_000)
-    return () => clearInterval(h)
-  }, [])
+    if (!shown) return
+    const tick = () => setNow(Date.now())
+    // Back on screen after a while: catch up at once, not 30 s later.
+    const first = setTimeout(tick, 0)
+    const h = setInterval(tick, 30_000)
+    return () => {
+      clearTimeout(first)
+      clearInterval(h)
+    }
+  }, [shown])
   return now
 }
 
@@ -586,7 +603,9 @@ function UsageMeters() {
   const locale = useLocale()
   // The reading and the moment it was taken, so the countdown is dated by the poll, not by render.
   const [got, setGot] = React.useState<{ rows: AgentUsage[]; at: number }>({ rows: [], at: 0 })
+  const shown = useShown()
   React.useEffect(() => {
+    if (!shown) return
     let live = true
     const tick = () =>
       terminalAgentUsage().then(
@@ -599,7 +618,7 @@ function UsageMeters() {
       live = false
       clearInterval(h)
     }
-  }, [])
+  }, [shown])
   if (got.rows.length === 0) return null
   const pct = (n: number) => new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(n / 100)
   return (

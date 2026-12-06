@@ -143,11 +143,22 @@ pub fn take(dir: &Path, pane: &str) -> Result<Option<Checkpoint>, String> {
     // One index file per call: two checkpoints at once would fight over its lock.
     let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
     let index = std::env::temp_dir().join(format!("mdt-ckpt-{}-{nonce}.index", std::process::id()));
-    // An empty index plus `add -A` gives a tree that is exactly the worktree, with
-    // no bearing on what the user has staged.
-    git_at(&root, &["add", "-A"], Some(&index), Some(ADD_TIMEOUT))?;
-    let tree = git_at(&root, &["write-tree"], Some(&index), None)?;
+    // `add -A` into a copy of the real index gives a tree that is exactly the worktree,
+    // with no bearing on what the user has staged. A copy, not an empty index: its
+    // cached stat data lets git hash only the files that changed, not the whole tree.
+    let seeded = git(&root, &["rev-parse", "--git-path", "index"])
+        .map(|p| root.join(p))
+        .and_then(|real| std::fs::copy(real, &index).map_err(|e| e.to_string()))
+        .is_ok();
+    let mut added = git_at(&root, &["add", "-A"], Some(&index), Some(ADD_TIMEOUT));
+    if seeded && added.as_ref().is_err_and(|e| e != "too large") {
+        // An index this copy cannot stand alone as (a split index): start from nothing.
+        let _ = std::fs::remove_file(&index);
+        added = git_at(&root, &["add", "-A"], Some(&index), Some(ADD_TIMEOUT));
+    }
+    let tree = added.and_then(|_| git_at(&root, &["write-tree"], Some(&index), None));
     let _ = std::fs::remove_file(&index);
+    let tree = tree?;
 
     if let Some(last) = old.last() {
         if git(&root, &["rev-parse", &format!("{}^{{tree}}", last.commit)]).as_deref() == Ok(tree.as_str()) {
@@ -332,6 +343,27 @@ mod tests {
         assert_eq!(git(&r, &["diff", "--cached", "--name-only"]).unwrap(), staged_before);
         // Nothing on a branch, nothing in the log.
         assert_eq!(git(&r, &["log", "--format=%s"]).unwrap(), "base");
+    }
+
+    /// The snapshot starts from a copy of the real index: what is staged must not leak
+    /// into it. The worktree's own content is what counts, and deletions too.
+    #[test]
+    fn a_checkpoint_is_the_disk_not_the_staged_version() {
+        let r = repo("staged");
+        fs::write(r.join("kept.txt"), "staged\n").unwrap();
+        git(&r, &["add", "kept.txt"]).unwrap();
+        fs::write(r.join("kept.txt"), "on disk\n").unwrap();
+        fs::write(r.join("gone.txt"), "x\n").unwrap();
+        git(&r, &["add", "gone.txt"]).unwrap();
+        fs::remove_file(r.join("gone.txt")).unwrap();
+
+        let c = take(&r, "pane-s").unwrap().unwrap();
+        assert_eq!(git(&r, &["show", &format!("{}:kept.txt", c.commit)]).unwrap(), "on disk");
+        let files = git(&r, &["ls-tree", "-r", "--name-only", &c.commit]).unwrap();
+        assert!(!files.lines().any(|f| f == "gone.txt"), "{files}");
+        // And the user's staging is still theirs.
+        assert_eq!(git(&r, &["show", ":kept.txt"]).unwrap(), "staged");
+        fs::remove_dir_all(&r).ok();
     }
 
     #[test]
