@@ -75,8 +75,13 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
     const [saving, setSaving] = useState(false);
     const editInputRef = useRef<HTMLInputElement | null>(null);
 
+    // The caller builds `editable` inline, so the object is new on every render:
+    // key the fetch on what it holds, or each keystroke elsewhere re-reads the schema.
+    const editConfig = editable?.config;
+    const editSchema = editable?.schema;
+    const editTable = editable?.table;
     useEffect(() => {
-        if (!editable) return;
+        if (!editConfig || !editTable) return;
         let cancelled = false;
         (async () => {
             try {
@@ -84,7 +89,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                     method: "POST",
                     credentials: "include",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(sqlBody(editable.config)),
+                    body: JSON.stringify(sqlBody(editConfig)),
                 });
                 if (!res.ok) return;
                 const schema = (await res.json()) as SchemaInfo;
@@ -92,8 +97,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                 const pks = (schema.primaryKeys ?? [])
                     .filter(
                         (pk) =>
-                            pk.table_name === editable.table &&
-                            (!editable.schema || !pk.schema || pk.schema === editable.schema),
+                            pk.table_name === editTable &&
+                            (!editSchema || !pk.schema || pk.schema === editSchema),
                     )
                     .map((pk) => pk.column_name);
                 setPkCols(pks);
@@ -104,7 +109,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
         return () => {
             cancelled = true;
         };
-    }, [editable]);
+    }, [editConfig, editSchema, editTable]);
 
     useEffect(() => {
         if (editing) editInputRef.current?.focus();
