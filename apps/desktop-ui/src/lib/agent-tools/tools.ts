@@ -17,6 +17,9 @@ export interface ToolRequest {
 
 export type ToolFn = (req: ToolRequest) => unknown | Promise<unknown>
 
+/** A call's arguments as an object; anything else an agent sent reads as none. */
+export const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
+
 export interface ToolEntry {
   group: string
   run: ToolFn

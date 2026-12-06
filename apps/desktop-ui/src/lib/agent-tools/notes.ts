@@ -11,7 +11,7 @@ import { apiRequest } from "@/lib/backend-api"
 import { decryptField, encryptField, isEnvelope, type ContentEnvelope } from "@/lib/content-envelope"
 import { noteHasUnsavedEdits } from "@/lib/notes/unsaved"
 import { useMasterKeyStore } from "@/store/master-key-store"
-import { Refused, type ToolRequest } from "@/lib/agent-tools/tools"
+import { args, Refused, type ToolRequest } from "@/lib/agent-tools/tools"
 
 /** Enough notes to find the one meant; not the user's whole notebook. */
 export const PAGE = 200
@@ -27,7 +27,6 @@ interface NoteDoc {
   updatedAt?: string
 }
 
-const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
 
 function key(): CryptoKey {
   const k = useMasterKeyStore.getState().encryptionKey
