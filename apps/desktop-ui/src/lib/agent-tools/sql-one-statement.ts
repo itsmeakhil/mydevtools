@@ -4,7 +4,10 @@
  * being a script whose second statement nobody looked at.
  *
  * Mirrors what Rust's `split_sql_statements` counts as a boundary: a `;` that is
- * not inside a string, an identifier quote, or a comment.
+ * not inside a string, an identifier quote, or a comment. Like the splitter, a
+ * backslash escapes nothing: disagreeing with it once let `'x\'; …` pass here as
+ * one statement and run there as three. The real check is in Rust, where the
+ * agent's `oneStatement` flag makes the server itself parse exactly one.
  */
 export function oneStatement(sql: string): boolean {
   let i = 0
@@ -18,8 +21,7 @@ export function oneStatement(sql: string): boolean {
       const quote = c
       i++
       while (i < n) {
-        if (sql[i] === "\\" && quote !== "`") i += 2
-        else if (sql[i] === quote) {
+        if (sql[i] === quote) {
           // '' and "" are an escaped quote, not the end.
           if (sql[i + 1] === quote) i += 2
           else {

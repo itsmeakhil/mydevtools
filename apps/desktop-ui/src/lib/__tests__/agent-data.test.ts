@@ -58,6 +58,15 @@ describe("db_query", () => {
     expect(sentBody().readOnly).toBe(true)
   })
 
+  it("asks Rust for one statement on every query and plan", async () => {
+    ok({ rows: [[1]], columns: ["n"], rowCount: 1, executionTime: 3 })
+    await DATA_TOOLS.db_query.run(req())
+    expect(sentBody().oneStatement).toBe(true)
+    ok({ rows: [["Seq Scan"]], columns: ["QUERY PLAN"], rowCount: 1, executionTime: 1 })
+    await DATA_TOOLS.db_explain.run(req())
+    expect(sentBody().oneStatement).toBe(true)
+  })
+
   it("refuses a connection the project was not given", async () => {
     await expect(DATA_TOOLS.db_query.run(req({ connections: [] }))).rejects.toThrow("no connection: c1")
     await expect(
@@ -271,5 +280,7 @@ describe("oneStatement", () => {
     // A comment after the semicolon is not a second statement.
     expect(oneStatement("select 1; -- trailing comment")).toBe(true)
     expect(oneStatement("select 1; /* c */ delete from t")).toBe(false)
+    // A backslash escapes nothing, as in the splitter: this is three statements.
+    expect(oneStatement("select 'x\\'; set x = 1; delete from t --'")).toBe(false)
   })
 })

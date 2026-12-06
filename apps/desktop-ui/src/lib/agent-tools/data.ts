@@ -129,9 +129,16 @@ function result(data: QueryResult, limit: number) {
   }
 }
 
-/** `readOnly: true` is set here, not read from the row or the arguments. */
+/**
+ * `readOnly: true` is set here, not read from the row or the arguments.
+ * `oneStatement` makes Rust refuse a second statement and have the server parse
+ * the first: read-only is a session setting a smuggled second command could undo.
+ */
 const query = (config: AnySqlConfig, sql: string, limit: number) =>
-  post<QueryResult>("/api/sql-client/query", sqlBody(config, { query: sql, limit, readOnly: true }))
+  post<QueryResult>(
+    "/api/sql-client/query",
+    sqlBody(config, { query: sql, limit, readOnly: true, oneStatement: true }),
+  )
 
 const args = (req: ToolRequest) => (req.args ?? {}) as Record<string, unknown>
 
