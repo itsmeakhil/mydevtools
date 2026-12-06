@@ -298,6 +298,20 @@ describe("terminal store", () => {
       expect(S().projects[0].tabs.find((x) => x.id === tab.id)!.task).toEqual({ ...task, review: "reviewed" })
     })
 
+    it("does not save or touch projects when the review or pin did not change", () => {
+      const { pid, tab, pane } = open()
+      S().setStatus(pane, "done")
+      S().setTaskPinned(pid, tab.id, true)
+      useTerminalStore.setState({ dirty: false })
+      const before = S().projects
+      // Every status of an agent turn lands here; most change nothing.
+      S().setStatus(pane, "done")
+      S().setTaskReview(pid, tab.id, "ready")
+      S().setTaskPinned(pid, tab.id, true)
+      expect(S().projects).toBe(before)
+      expect(S().dirty).toBe(false)
+    })
+
     it("leaves a plain tab alone and survives a save round-trip", () => {
       const { pid, tab, pane } = open()
       S().newTab(pid, "plain")
