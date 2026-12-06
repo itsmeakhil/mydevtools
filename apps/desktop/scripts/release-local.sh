@@ -190,7 +190,9 @@ else
         tauri build --bundles deb,appimage \
           --config "{\"build\":{\"beforeBuildCommand\":\"\"},\"bundle\":{\"createUpdaterArtifacts\":false}}"
         mkdir -p /work/dist-linux
-        find "$CARGO_TARGET_DIR/release/bundle" \( -name "*.deb" -o -name "*.AppImage" \) \
+        # MyDevTools* only: the bundle dir also caches linuxdeploy-*.AppImage tools,
+        # which the alias step below would otherwise publish as MyDevTools-<arch>.AppImage.
+        find "$CARGO_TARGET_DIR/release/bundle" \( -name "MyDevTools*.deb" -o -name "MyDevTools*.AppImage" \) \
           -exec cp -f {} /work/dist-linux/ \;
       '
   done
