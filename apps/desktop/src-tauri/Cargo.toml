@@ -77,5 +77,9 @@ keyring = { version = "3", features = ["sync-secret-service"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [profile.release]
-strip = true
+# No strip: Xcode 27's strip can leave a Mach-O's string table 8-byte misaligned,
+# and dyld then refuses it ("mis-aligned LINKEDIT string pool") — it broke the
+# build's proc macros and misaligned the shipped x86_64 slice. Re-enable once
+# a stripped universal build checks out (otool -l: LC_SYMTAB stroff % 8 == 0).
+strip = false
 lto = true
