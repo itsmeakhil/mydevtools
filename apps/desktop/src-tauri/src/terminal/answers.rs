@@ -86,28 +86,37 @@ pub fn terminal_prompt(state: TauriState<'_, Arc<TerminalState>>, id: String) ->
 }
 
 /// Answer the prompt on screen with `answer` (a name from `terminal_prompt`). Refuses unless
-/// the pane is still blocked on `rule`, so an answer meant for one prompt can never land on
-/// the next one.
+/// the pane is still blocked on `rule` *and* its screen still reads `tail`, the masked tail
+/// `terminal_prompt` gave the row: two approval prompts in a row share a rule, so the rule
+/// alone would let an Allow drawn for `rm -rf build` land on `rm -rf ~`.
 #[tauri::command]
 pub fn terminal_answer(
     state: TauriState<'_, Arc<TerminalState>>,
     id: String,
     rule: String,
+    tail: String,
     answer: String,
 ) -> Result<(), String> {
     let s = state.get(&id)?;
-    let key = key_for(s.detect_now(), &rule, &answer)?;
+    let key = key_for(s.detect_now(), &s.tail(TAIL_LINES), &rule, &tail, &answer)?;
     state.input(&id);
     s.write_key(key)
 }
 
 /// The key for `answer`, given what the screen matches right now. `current` is
-/// `Session::detect_now`: the agent, the rule and the state it reports.
-fn key_for(current: Option<(&str, &str, State)>, rule: &str, answer: &str) -> Result<&'static [u8], String> {
-    // Anything but "still blocked on that same rule" means the pane moved on since the row
+/// `Session::detect_now`: the agent, the rule and the state it reports; `tail_now` is the
+/// screen's masked tail now, `tail_shown` the one the row was drawn from.
+fn key_for(
+    current: Option<(&str, &str, State)>,
+    tail_now: &str,
+    rule: &str,
+    tail_shown: &str,
+    answer: &str,
+) -> Result<&'static [u8], String> {
+    // Anything but "still blocked on that same prompt" means the pane moved on since the row
     // was drawn, so the key would land on whatever is there now.
     let (agent, now, state) = current.ok_or("prompt changed")?;
-    if now != rule || state != State::Blocked {
+    if now != rule || state != State::Blocked || tail_now != tail_shown {
         return Err("prompt changed".into());
     }
     ANSWERS
@@ -153,6 +162,7 @@ mod tests {
     #[test]
     fn an_answer_lands_only_on_the_prompt_it_was_drawn_for() {
         let blocked = Some(("claude", "bash_permission_prompt", State::Blocked));
+        let key_for = |current, rule, answer| key_for(current, "Bash(rm -rf build)", rule, "Bash(rm -rf build)", answer);
         assert_eq!(key_for(blocked, "bash_permission_prompt", "yes"), Ok(&b"1"[..]));
         assert_eq!(key_for(blocked, "bash_permission_prompt", "no"), Ok(&b"\x1b"[..]));
         // The screen moved to another prompt, to a non-blocked state, or to nothing at all.
@@ -171,6 +181,16 @@ mod tests {
         // A rule with no table entry has no keys at all, even while blocked.
         let other = Some(("codex", "live_strong_blocker", State::Blocked));
         assert_eq!(key_for(other, "live_strong_blocker", "yes"), Err("no such answer".into()));
+    }
+
+    #[test]
+    fn an_answer_does_not_land_on_the_next_prompt_of_the_same_rule() {
+        // Back-to-back Bash approvals: same agent, same rule, same state — different command.
+        let blocked = Some(("claude", "bash_permission_prompt", State::Blocked));
+        assert_eq!(
+            super::key_for(blocked, "Bash(rm -rf ~)", "bash_permission_prompt", "Bash(rm -rf build)", "yes"),
+            Err("prompt changed".into())
+        );
     }
 
     #[test]
