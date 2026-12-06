@@ -204,8 +204,8 @@ pub fn preview(dir: &Path, pane: &str, name: &str) -> Result<Preview, String> {
     let name = checked_ref(name)?;
     let now = current(&root, pane)?;
     Ok(Preview {
-        changed: lines(git(&root, &["diff", "--name-only", name, &now])?),
-        deleted: lines(git(&root, &["diff", "--name-only", "--diff-filter=A", name, &now])?),
+        changed: names(&root, &[name, &now])?,
+        deleted: names(&root, &["--diff-filter=A", name, &now])?,
     })
 }
 
@@ -214,8 +214,8 @@ pub fn restore(dir: &Path, pane: &str, name: &str) -> Result<Preview, String> {
     let root = root(dir)?;
     let name = checked_ref(name)?;
     let now = current(&root, pane)?;
-    let added = lines(git(&root, &["diff", "--name-only", "--diff-filter=A", name, &now])?);
-    let changed = lines(git(&root, &["diff", "--name-only", name, &now])?);
+    let added = names(&root, &["--diff-filter=A", name, &now])?;
+    let changed = names(&root, &[name, &now])?;
     // `restore` writes back everything the checkpoint holds; files born since it are
     // not in it, so they have to go by hand.
     git(&root, &["restore", "--source", name, "--worktree", "--", "."])?;
@@ -243,8 +243,12 @@ fn current(root: &Path, pane: &str) -> Result<String, String> {
     }
 }
 
-fn lines(s: String) -> Vec<String> {
-    s.lines().filter(|l| !l.is_empty()).map(str::to_string).collect()
+/// Paths `git diff --name-only` reports, NUL-separated: without `-z` a name with a
+/// non-ASCII character or a newline comes back quoted and escaped, and is no path at all.
+fn names(root: &Path, args: &[&str]) -> Result<Vec<String>, String> {
+    let mut all = vec!["diff", "--name-only", "-z"];
+    all.extend_from_slice(args);
+    Ok(git(root, &all)?.split('\0').filter(|n| !n.is_empty()).map(str::to_string).collect())
 }
 
 #[tauri::command]
@@ -384,6 +388,19 @@ mod tests {
         assert_eq!(read(&r, "kept.txt").as_deref(), Some("one\n"));
         assert_eq!(read(&r, "before.txt").as_deref(), Some("keep\n"));
         assert_eq!(read(&r, "after.txt"), None);
+    }
+
+    #[test]
+    fn restore_removes_a_file_with_a_non_ascii_name() {
+        let r = repo("unicode");
+        let first = take(&r, "pane-u").unwrap().unwrap();
+        fs::write(r.join("café.txt"), "new\n").unwrap();
+
+        let p = preview(&r, "pane-u", &first.name).unwrap();
+        assert_eq!(p.deleted, vec!["café.txt".to_string()]);
+        restore(&r, "pane-u", &first.name).unwrap();
+        assert!(read(&r, "café.txt").is_none(), "the file born after the checkpoint is gone");
+        fs::remove_dir_all(&r).ok();
     }
 
     #[test]

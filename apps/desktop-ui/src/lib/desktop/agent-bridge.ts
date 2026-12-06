@@ -8,6 +8,8 @@ export interface AgentRequest {
   id: string
   kind: string
   body: unknown
+  /** When Rust stops waiting for the answer, unix ms. */
+  deadline?: number
 }
 
 /** Every answer is one of these: a handler's value, or why it has none. */

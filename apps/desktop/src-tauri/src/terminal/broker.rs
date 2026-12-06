@@ -31,12 +31,18 @@ impl Broker {
         let id = uuid::Uuid::new_v4().to_string();
         let (tx, rx) = oneshot::channel();
         self.pending.insert(id.clone(), tx);
-        let sent = app.emit("agent://request", json!({ "id": id, "kind": kind, "body": body }));
+        let timeout = timeout.min(MAX_WAIT);
+        // When this side stops waiting, as unix ms. A webview that only gets to the request
+        // later (a hidden window is throttled) must not start work nobody is waiting for.
+        let deadline = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| (d + timeout).as_millis() as u64);
+        let sent = app.emit("agent://request", json!({ "id": id, "kind": kind, "body": body, "deadline": deadline }));
         if let Err(e) = sent {
             self.pending.remove(&id);
             return Err(e.to_string());
         }
-        let out = tokio::time::timeout(timeout.min(MAX_WAIT), rx).await;
+        let out = tokio::time::timeout(timeout, rx).await;
         self.pending.remove(&id);
         match out {
             Ok(Ok(v)) => Ok(v),
