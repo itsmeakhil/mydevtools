@@ -53,18 +53,19 @@ async function apiClient(): Promise<EnvSetNames[]> {
 export const ENV_TOOLS = {
   env_list: {
     group: "api",
+    // The group gate would refuse the whole call while locked; the API client's
+    // environments need no key, so this answers with those and says the rest is locked.
+    vault: false,
     run: async () => {
-      // One failure should not hide the other list; the API client's environments
-      // need no key, so they are still worth returning with the vault locked.
+      // One failure should not hide the other list.
       const [sets, envs] = await Promise.allSettled([managed(), apiClient()])
-      if (sets.status === "rejected" && envs.status === "rejected") throw sets.reason
+      // Locked during the call: names read with the key do not go out without it.
+      const keyed = sets.status === "fulfilled" && !!useMasterKeyStore.getState().encryptionKey
+      if (!keyed && envs.status === "rejected") throw sets.status === "rejected" ? sets.reason : new Refused("the vault is locked")
       return {
-        environments: [
-          ...(sets.status === "fulfilled" ? sets.value : []),
-          ...(envs.status === "fulfilled" ? envs.value : []),
-        ],
+        environments: [...(keyed ? sets.value : []), ...(envs.status === "fulfilled" ? envs.value : [])],
         /** Set when a locked vault kept the Environment Manager's sets out of the list. */
-        locked: sets.status === "rejected" || undefined,
+        locked: !keyed || undefined,
       }
     },
   },

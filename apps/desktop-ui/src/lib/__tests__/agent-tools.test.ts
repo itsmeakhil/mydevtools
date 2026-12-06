@@ -59,6 +59,13 @@ describe("runTool", () => {
     await expect(runTool(reg(() => ({ tasks: [] })), body(), () => true)).resolves.toEqual({ tasks: [] })
   })
 
+  it("gates notes on the vault like the other groups, and lets a tool opt out", async () => {
+    await expect(runTool(reg(() => ({ notes: [] }), "notes"), body({ group: "notes" }), () => true)).rejects.toThrow("the vault is locked")
+    // A tool that answers part of its question without the key handles locking itself.
+    const partial = { tasks_list: { group: "api", vault: false, run: () => ({ locked: true }) } }
+    await expect(runTool(partial, body({ group: "api" }), () => true)).resolves.toEqual({ locked: true })
+  })
+
   it("names only tools Rust also offers", () => {
     // Rust's list (terminal/mcp.rs) is the other half of this contract.
     expect(Object.keys(AGENT_TOOLS)).toEqual([
