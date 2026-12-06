@@ -48,10 +48,13 @@ function RunningFor({ id }: { id: string }) {
   const locale = useLocale()
   const since = useTerminalStore((s) => s.runningSince[id])
   const [now, setNow] = React.useState(() => Date.now())
+  // Only a busy pane has a clock to keep; an idle one would re-render every 5 s for nothing.
+  const busy = since !== undefined
   React.useEffect(() => {
+    if (!busy) return
     const h = setInterval(() => setNow(Date.now()), 5_000)
     return () => clearInterval(h)
-  }, [])
+  }, [busy])
   // Under 10 s it's just a command finishing; only longer runs are worth a label.
   if (since === undefined || now - since < 10_000) return null
   return <span className="tabular-nums">{` · ${t("runningFor", { duration: duration(now - since, locale) })}`}</span>
