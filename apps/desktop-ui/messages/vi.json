@@ -3382,6 +3382,7 @@
     "activityError": "thất bại",
     "activityRefused": "bị từ chối",
     "clearActivity": "Xóa nhật ký",
+    "clearActivityBody": "Hoạt động của tác tử trong mọi dự án sẽ bị xóa, không chỉ dự án này. Không thể hoàn tác.",
     "projectCommands": "Lệnh của dự án",
     "editCommands": "Sửa lệnh…",
     "commandsTitle": "Lệnh cho {name}",

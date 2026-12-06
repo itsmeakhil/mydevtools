@@ -3,7 +3,9 @@
 import * as React from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { IconRefresh, IconTrash } from "@tabler/icons-react"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
+import { useConfirm } from "@/components/confirm-dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,6 +39,7 @@ export function ActivityPanel({ projectId, tabId, visible }: {
   const [tool, setTool] = React.useState<string>("")
   const [busy, setBusy] = React.useState(false)
   const [now, setNow] = React.useState(() => Date.now())
+  const { confirm, dialog } = useConfirm()
 
   const load = React.useCallback(
     () =>
@@ -91,11 +94,25 @@ export function ActivityPanel({ projectId, tabId, visible }: {
             size="icon"
             className="h-7 w-7"
             disabled={busy || !(rows ?? []).length}
-            onClick={() => {
+            onClick={async () => {
+              // The log is one table for every project: say so before it goes.
+              const ok = await confirm({
+                title: t("clearActivity"),
+                description: t("clearActivityBody"),
+                confirmLabel: t("clearActivity"),
+                cancelLabel: t("cancel"),
+                destructive: true,
+              })
+              if (!ok) return
               setBusy(true)
-              void clearActivity()
-                .then(load)
-                .finally(() => setBusy(false))
+              try {
+                await clearActivity()
+                await load()
+              } catch (e) {
+                toast.error(e instanceof Error ? e.message : String(e))
+              } finally {
+                setBusy(false)
+              }
             }}
             aria-label={t("clearActivity")}
             title={t("clearActivity")}
@@ -135,13 +152,14 @@ export function ActivityPanel({ projectId, tabId, visible }: {
                   </span>
                 )}
                 <span className="block truncate text-[11px] text-muted-foreground">
-                  {[r.agent, r.ms ? `${r.ms} ms` : null, r.ts ? ago(r.ts, now, locale) : null].filter(Boolean).join(" · ")}
+                  {[r.agent, r.ms ? new Intl.NumberFormat(locale, { style: "unit", unit: "millisecond" }).format(r.ms) : null, r.ts ? ago(r.ts, now, locale) : null].filter(Boolean).join(" · ")}
                 </span>
               </span>
             </li>
           ))
         )}
       </ul>
+      {dialog}
     </>
   )
 }

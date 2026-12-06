@@ -3382,6 +3382,7 @@
     "activityError": "失败",
     "activityRefused": "已拒绝",
     "clearActivity": "清空日志",
+    "clearActivityBody": "将删除所有项目（不只是此项目）的代理活动记录。此操作无法撤销。",
     "projectCommands": "项目命令",
     "editCommands": "编辑命令…",
     "commandsTitle": "{name} 的命令",

@@ -3382,6 +3382,7 @@
     "activityError": "misslyckades",
     "activityRefused": "nekad",
     "clearActivity": "Rensa loggen",
+    "clearActivityBody": "Agentaktiviteten för alla projekt raderas, inte bara för det här. Det går inte att ångra.",
     "projectCommands": "Projektkommandon",
     "editCommands": "Redigera kommandon…",
     "commandsTitle": "Kommandon för {name}",

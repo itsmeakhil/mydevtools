@@ -3382,6 +3382,7 @@
     "activityError": "فشل",
     "activityRefused": "مرفوض",
     "clearActivity": "تفريغ السجل",
+    "clearActivityBody": "سيُحذف نشاط الوكلاء في كل المشاريع، وليس هذا المشروع فقط. لا يمكن التراجع عن ذلك.",
     "projectCommands": "أوامر المشروع",
     "editCommands": "تعديل الأوامر…",
     "commandsTitle": "أوامر {name}",

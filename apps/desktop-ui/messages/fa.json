@@ -3382,6 +3382,7 @@
     "activityError": "ناموفق",
     "activityRefused": "رد شد",
     "clearActivity": "پاک کردن گزارش",
+    "clearActivityBody": "فعالیت عامل‌ها در همهٔ پروژه‌ها حذف می‌شود، نه فقط این پروژه. این کار برگشت‌پذیر نیست.",
     "projectCommands": "فرمان‌های پروژه",
     "editCommands": "ویرایش فرمان‌ها…",
     "commandsTitle": "فرمان‌های {name}",
