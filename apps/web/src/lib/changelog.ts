@@ -26,6 +26,23 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.4',
+    date: '2026-12-06',
+    title: 'Tighter agent access, and Workspaces that keep their promises',
+    summary:
+      'A hardening release for the agent features of 0.2.3: tighter limits on what agents can reach, fixes for schedules, the task sheet and the prompt box, and far less background work in Workspaces.',
+    changes: [
+      { type: 'improved', text: 'Agent database queries run exactly one statement per call, checked by the database server itself, and secrets a server echoes back are masked in their encoded forms too.' },
+      { type: 'improved', text: 'Notes tools follow the same vault lock as databases and the API client, and clearing the agent activity log asks first.' },
+      { type: 'improved', text: 'Search history, undo checkpoints and git polling do a fraction of the work they did: search answers in milliseconds and checkpoints hash only changed files.' },
+      { type: 'fixed', text: 'Schedules fire even when their tab has never been opened, and the task sheet starts on "New branch" again.' },
+      { type: 'fixed', text: 'A prompt the pane refuses stays in the prompt box, and checks or worktree teardown can no longer hang on a process left running.' },
+      { type: 'fixed', text: 'An agent tool call that timed out is never started late, so a retry cannot write twice; timeouts show in the activity log.' },
+      { type: 'fixed', text: 'Undoing an agent\'s turn removes files with non-ASCII names, and Allow/Deny from the sidebar only answers the prompt it showed.' },
+      { type: 'fixed', text: 'The macOS build is no longer stripped, which had damaged its Intel half, and the Linux release ships only MyDevTools packages.' },
+    ],
+  },
+  {
     version: '0.2.3',
     date: '2026-12-05',
     title: 'Workspaces that work with your agents',
