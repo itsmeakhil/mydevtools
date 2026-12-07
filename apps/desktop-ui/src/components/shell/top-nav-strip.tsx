@@ -146,7 +146,7 @@ export function TopNavStrip() {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <nav aria-label={tShell('openTool')} className="desktop-tabs flex h-10 min-w-0 items-center gap-1">
+      <nav aria-label={tShell('openTabs')} className="desktop-tabs flex h-10 min-w-0 items-center gap-1">
         <NavIcon
           label={tNav('dashboard')}
           text={tNav('dashboard')}
@@ -161,7 +161,7 @@ export function TopNavStrip() {
               const Icon = getFoundationToolIcon(tab.path) ?? getSidebarToolMeta(tab.path)?.icon ?? getRouteConfig(tab.path)?.icon
               const isActive = pathname === tab.path
               return (
-                <div key={tab.path} className={cn(
+                <div key={tab.path} ref={isActive ? activeTabRef : undefined} className={cn(
                   'group relative flex min-w-0 items-center rounded-[var(--radius-control)]',
                   isActive ? 'foundation-selected' : 'text-muted-foreground hover:bg-accent hover:text-foreground',
                   draggedPath === tab.path && 'opacity-40',
@@ -175,7 +175,6 @@ export function TopNavStrip() {
                         role="button"
                         tabIndex={0}
                         aria-current={isActive ? 'page' : undefined}
-                        ref={isActive ? activeTabRef : undefined}
                         draggable
                         onDragStart={(e) => {
                           setDraggedPath(tab.path)
@@ -208,7 +207,7 @@ export function TopNavStrip() {
                           e.preventDefault()
                           if (tab.path !== pathname) router.push(tab.path)
                         }}
-                        className="foundation-focus flex h-8 min-w-0 max-w-[11rem] shrink-0 select-none items-center gap-1.5 rounded-[var(--radius-control)] ps-2 pe-0.5 text-[length:var(--type-body)] font-[560]"
+                        className="foundation-focus foundation-focus-inset flex h-8 min-w-0 max-w-[11rem] shrink-0 select-none items-center gap-1.5 rounded-[var(--radius-control)] ps-2 pe-0.5 text-[length:var(--type-body)] font-[560]"
                       >
                         {Icon ? (
                           <Icon
@@ -239,7 +238,7 @@ export function TopNavStrip() {
                     title={tShell('closeTab', { title })}
                     onClick={() => closeTabAndNavigate(tab.path)}
                     className={cn(
-                      'foundation-focus mx-0.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] hover:bg-accent hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100',
+                      'foundation-focus foundation-focus-inset mx-0.5 flex size-6 shrink-0 items-center justify-center rounded-[var(--radius-control)] hover:bg-accent hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100',
                       !isActive && 'opacity-0',
                     )}
                   >

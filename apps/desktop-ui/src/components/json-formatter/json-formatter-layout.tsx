@@ -14,7 +14,6 @@ import {
   IconDots,
   IconFilePlus,
   IconFolderOpen,
-  IconJson,
   IconRefresh,
   IconSitemap,
   IconSortAscendingLetters,
@@ -27,6 +26,7 @@ import type { Mode, Content, OnChangeStatus } from 'vanilla-jsoneditor'
 import { fetchAllPages } from '@/lib/fetch-all-pages'
 import { docTime, formatDocDate } from '@/lib/json-formatter-docs'
 import { ToolShell } from '@/components/tools/tool-shell'
+import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { ToolMobileTabs } from '@/components/tools/tool-mobile-tabs'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -524,7 +524,7 @@ export function JsonFormatterLayout() {
 
   return (
     <TooltipProvider delayDuration={300}>
-    <ToolShell ref={ref} icon={IconJson} title={t('title')} description={t('description')}
+    <ToolShell ref={ref} icon={getFoundationToolIcon('/app/json-formatter')} title={t('title')} description={t('description')}
       toolbar={isMobile && (
         <ToolMobileTabs
           value={activePane}

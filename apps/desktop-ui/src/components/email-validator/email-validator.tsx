@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ToolShell } from "@/components/tools/tool-shell";
+import { getFoundationToolIcon } from "@/components/shell/tool-icons";
 import {
     IconCheck,
     IconX,
@@ -19,7 +20,6 @@ import {
     IconChevronDown,
     IconFileSpreadsheet,
     IconFileTypeCsv,
-    IconMailCheck
 } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -402,7 +402,7 @@ export function EmailValidator() {
 
     return (
         <ToolShell
-            icon={IconMailCheck}
+            icon={getFoundationToolIcon("/app/email-validator")}
             title={t("header.title")}
             description={t("header.description")}
             offline={false}
@@ -431,7 +431,7 @@ export function EmailValidator() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     onKeyDown={(e) => e.key === "Enter" && handleValidate()}
-                                    className="h-9 pe-9"
+                                    className="foundation-focus-inset h-9 pe-9"
                                     autoFocus
                                 />
                                 {email && (

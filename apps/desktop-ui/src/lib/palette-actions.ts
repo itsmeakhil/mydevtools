@@ -1,8 +1,8 @@
 import * as React from "react"
 
 /**
- * Commands the open tool adds to the ⌘K palette (shown above Recent while
- * the tool is mounted). One slot: only one tool page is mounted at a time.
+ * Commands for the visible tool. Background tabs stay mounted, so callers
+ * register a group only while their route is active.
  */
 export interface PaletteAction {
     id: string
@@ -29,7 +29,7 @@ function subscribe(listener: () => void) {
     return () => { listeners.delete(listener) }
 }
 
-/** Register `group` while the calling component is mounted. Memoize `group`. */
+/** Register a memoized group for the active route, or null for a background tab. */
 export function usePaletteActions(group: PaletteActionGroup | null): void {
     React.useEffect(() => {
         if (!group) return

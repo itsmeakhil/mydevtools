@@ -4,6 +4,7 @@ import React, { useState, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Progress } from "@/components/ui/progress"
 import { usePinnedToolsStore } from "@/store/pinned-tools-store"
 import { useWorkspaceStore } from "@/store/workspace-store"
@@ -30,7 +31,7 @@ import {
 import { sidebarData } from "@/components/sidebar/data/sidebar-data"
 import type { NavLink, NavCollapsible } from "@/components/sidebar/types"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { useShellShortcuts } from "@/hooks/use-shell-shortcuts"
+import { useTranslations } from "next-intl"
 
 // ── Tool category icons by title ──────────────────────────────────────────────
 
@@ -92,60 +93,13 @@ function StepDot({ active, done }: { active: boolean; done: boolean }) {
 
 // ── Step 0: Welcome ───────────────────────────────────────────────────────────
 
-const WELCOME_HIGHLIGHTS = [
-  { icon: IconBraces, label: "API client & databases" },
-  { icon: IconCommand, label: "Command palette" },
-  { icon: IconShield, label: "Encrypted vault" },
-  { icon: IconLayout, label: "Offline, on your device" },
-]
-
 function WelcomeStep() {
+  const t = useTranslations("Shell")
+
   return (
-    <div className="relative flex h-full flex-col items-center justify-center px-8 py-10 text-center">
-      <motion.p
-        initial={{ y: 12, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.05 }}
-        className="mb-3 text-[13px] font-medium text-muted-foreground"
-      >
-        Welcome aboard
-      </motion.p>
-
-      <motion.h2
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.12 }}
-        className="max-w-2xl text-balance text-3xl font-semibold leading-tight tracking-[-0.02em]"
-      >
-        Your entire dev toolkit, one tab away.
-      </motion.h2>
-
-      <motion.p
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="mx-auto mt-3 max-w-md text-pretty text-sm text-muted-foreground"
-      >
-        Let&apos;s take 30 seconds to build your workspace and learn the two shortcuts you&apos;ll use
-        every day.
-      </motion.p>
-
-      <motion.div
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="mt-8 grid w-full max-w-lg grid-cols-2 gap-3 sm:grid-cols-4"
-      >
-        {WELCOME_HIGHLIGHTS.map(({ icon: Icon, label }) => (
-          <div
-            key={label}
-            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-3 py-4 shadow-elev-1"
-          >
-            <Icon className="h-5 w-5 text-muted-foreground" />
-            <span className="text-xs font-medium text-foreground/80">{label}</span>
-          </div>
-        ))}
-      </motion.div>
+    <div className="flex h-full flex-col justify-center gap-2 overflow-y-auto p-6">
+      <h2 className="foundation-page-title">{t("setupTitle")}</h2>
+      <p className="max-w-md text-muted-foreground">{t("setupDescription")}</p>
     </div>
   )
 }
@@ -622,11 +576,10 @@ interface OnboardingModalProps {
 }
 
 export function OnboardingModal({ onComplete }: OnboardingModalProps) {
-  const { openPalette: paletteShortcut } = useShellShortcuts()
+  const t = useTranslations("Shell")
   const [step, setStep] = useState(0)
   const [tourSlide, setTourSlide] = useState(0)
   const [completing, setCompleting] = useState(false)
-  const [celebrating, setCelebrating] = useState(false)
 
   // Close a palette opened while the first-run preference check was in flight.
   React.useLayoutEffect(() => {
@@ -681,7 +634,32 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
     })
   }, [])
 
-  const handleNext = async () => {
+  const finish = async (applyChoices: boolean) => {
+    if (completing) return
+    setCompleting(true)
+
+    const prefsPatch: Parameters<typeof patchUserPreferences>[0] = { onboardingCompleted: true }
+    if (applyChoices) {
+      const tools = Array.from(selectedUrls)
+      if (activeWorkspaceId && tools.length) {
+        setPinnedTools(activeWorkspaceId, tools)
+        prefsPatch.pinnedToolsByWorkspace = { [activeWorkspaceId]: tools }
+      }
+      const trimmedName = name.trim()
+      if (trimmedName) prefsPatch.displayName = trimmedName
+      if (role) prefsPatch.persona = role.id
+    }
+
+    try {
+      await patchUserPreferences(prefsPatch)
+    } catch {
+      // A preference write failure should not block entry to the workbench.
+    } finally {
+      onComplete()
+    }
+  }
+
+  const handleNext = () => {
     // Advance tour slides before completing
     if (step === TOUR_STEP && tourSlide < TOUR_SLIDES.length - 1) {
       setTourSlide((s) => s + 1)
@@ -694,30 +672,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
       return
     }
 
-    // Final step complete
-    setCompleting(true)
-    try {
-      // Every tool the user selected becomes a sidebar pin for the active
-      // workspace — pins are now the sole "which tools show" mechanism.
-      const tools = Array.from(selectedUrls)
-      const prefsPatch: Parameters<typeof patchUserPreferences>[0] = {}
-      if (activeWorkspaceId && tools.length) {
-        setPinnedTools(activeWorkspaceId, tools)
-        prefsPatch.pinnedToolsByWorkspace = { [activeWorkspaceId]: tools }
-      }
-      const trimmedName = name.trim()
-      if (trimmedName) prefsPatch.displayName = trimmedName
-      if (role) prefsPatch.persona = role.id
-      prefsPatch.onboardingCompleted = true
-      await patchUserPreferences(prefsPatch)
-    } catch {
-      // non-blocking — user can still proceed
-    }
-    // Payoff reveal, then drop them onto their personalized home.
-    setCompleting(false)
-    setCelebrating(true)
-    await new Promise((r) => setTimeout(r, 1600))
-    onComplete()
+    void finish(true)
   }
 
   const handleBack = () => {
@@ -728,7 +683,8 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
     if (step > 0) setStep((s) => s - 1)
   }
 
-  const progress = ((step + (step === TOUR_STEP ? tourSlide / TOUR_SLIDES.length : 0)) / (STEPS.length - 1)) * 100
+  const tourProgress = step === TOUR_STEP ? tourSlide : 0
+  const progress = ((step + tourProgress) / (STEPS.length + TOUR_SLIDES.length - 2)) * 100
 
   const isLastAction =
     step === STEPS.length - 1 && tourSlide === TOUR_SLIDES.length - 1
@@ -745,20 +701,25 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
     : "Continue"
 
   return (
-    <div data-onboarding className="scrim fixed inset-0 z-[9999] flex items-center justify-center p-4">
-      <motion.div
-        initial={{ scale: 0.97, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-        className="relative isolate flex w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-border bg-background text-foreground shadow-elev-4 sm:max-w-2xl md:max-w-4xl lg:max-w-5xl"
-        style={{ height: "min(90vh, 820px)" }}
+    <Dialog open onOpenChange={(open) => { if (!open) void finish(false) }}>
+      <DialogContent
+        data-onboarding
+        showCloseButton={false}
+        aria-describedby={undefined}
+        onPointerDownOutside={(event) => event.preventDefault()}
+        className={cn(
+          "flex flex-col gap-0 overflow-hidden p-0 sm:p-0",
+          step === 0 ? "h-64 max-w-[480px]" : "h-[90dvh] max-w-[1024px]",
+        )}
       >
+        <DialogTitle className="sr-only">{t("setupTitle")}</DialogTitle>
         {/* Header bar */}
-        <div className="chrome flex items-center justify-between px-6 pt-5 pb-3 border-b border-border">
+        {step > 0 && <div className="chrome flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
           <div className="flex items-center gap-3">
             {STEPS.map((label, i) => (
               <React.Fragment key={label}>
                 <span
+                  aria-current={i === step ? "step" : undefined}
                   className={cn(
                     "text-xs font-medium transition-colors",
                     i === step ? "text-foreground" : i < step ? "text-primary" : "text-muted-foreground/50"
@@ -775,25 +736,18 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
           <span className="text-xs text-muted-foreground">
             {step + 1} / {STEPS.length}
           </span>
-        </div>
+        </div>}
 
         {/* Progress bar */}
-        <Progress value={progress} className="h-0.5 rounded-none" />
+        {step > 0 && <Progress value={progress} className="h-0.5 shrink-0 rounded-none" />}
 
         {/* Step content */}
         <div className="flex-1 min-h-0 overflow-hidden">
           <AnimatePresence mode="wait">
             {step === 0 && (
-              <motion.div
-                key="welcome"
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                transition={{ duration: 0.2 }}
-                className="h-full"
-              >
+              <div key="welcome" className="h-full">
                 <WelcomeStep />
-              </motion.div>
+              </div>
             )}
             {step === 1 && (
               <motion.div
@@ -844,21 +798,19 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
         </div>
 
         {/* Footer actions */}
-        <div className="chrome flex items-center justify-between px-6 py-4 border-t border-border">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleBack}
-            disabled={step === 0 && tourSlide === 0}
-          >
-            Back
+        <div className="chrome flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-4 py-3">
+          {step > 0 && (
+            <Button variant="ghost" size="sm" onClick={handleBack} disabled={completing}>Back</Button>
+          )}
+          <Button variant="ghost" size="sm" onClick={() => void finish(false)} disabled={completing}>
+            {t("skipSetup")}
           </Button>
 
           <Button
             onClick={handleNext}
             disabled={nextDisabled}
             size="sm"
-            className="gap-2 px-4"
+            className="ms-auto gap-2 px-4"
           >
             {nextLabel}
             {!completing && !isLastAction && <IconArrowRight className="w-4 h-4" />}
@@ -866,44 +818,7 @@ export function OnboardingModal({ onComplete }: OnboardingModalProps) {
           </Button>
         </div>
 
-        {/* Payoff reveal */}
-        <AnimatePresence>
-          {celebrating && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 bg-background px-8 text-center"
-            >
-              <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/[0.12]"
-              >
-                <IconCheck className="h-8 w-8 text-primary" />
-              </motion.div>
-              <motion.div
-                initial={{ y: 8, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.1 }}
-                className="space-y-2"
-              >
-                <h2 className="text-2xl font-semibold tracking-[-0.01em]">
-                  Your workspace is ready
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  {selectedUrls.size} tools pinned. Press{" "}
-                  <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans text-xs font-medium">
-                    {paletteShortcut}
-                  </kbd>{" "}
-                  anytime to launch.
-                </p>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }

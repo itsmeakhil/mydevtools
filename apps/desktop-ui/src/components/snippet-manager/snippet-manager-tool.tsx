@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import useAuth from "@/utils/useAuth";
@@ -91,6 +92,7 @@ const FORMAT_SUPPORTED_LANGS = new Set([
 // ── Main component ────────────────────────────────────────────────────────────
 
 export function SnippetManagerTool() {
+  const toolActive = usePathname() === "/app/snippet-manager";
   const t = useTranslations("SnippetManager");
   const { user, loading: authLoading } = useAuth();
   const userRef = useRef(user);
@@ -420,7 +422,9 @@ export function SnippetManagerTool() {
   const handleFormatRef = useRef<() => void>(() => {});
 
   useEffect(() => {
+    if (!toolActive) return;
     function onKeyDown(e: KeyboardEvent) {
+      if (e.defaultPrevented || document.querySelector('[role="dialog"][data-state="open"]')) return;
       const mod = e.metaKey || e.ctrlKey;
       if (!mod) return;
       if (e.key === "n") { e.preventDefault(); handleNewRef.current(); }
@@ -429,7 +433,7 @@ export function SnippetManagerTool() {
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [debouncedSaveCode]);
+  }, [debouncedSaveCode, toolActive]);
 
   const handleNew = async () => {
     debouncedSaveCode.flush();

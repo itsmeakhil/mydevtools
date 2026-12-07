@@ -71,7 +71,7 @@ export default function SettingsPage() {
   return (
     <div className="settings-page flex-1 space-y-6">
       <div className="space-y-1">
-        <h1 className="foundation-page-title">{t('title')}</h1>
+        <h1 className="foundation-page-title w-fit">{t('title')}</h1>
         <p className="text-muted-foreground">{t('subtitle')}</p>
         {activeWorkspace ? (
           <p className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">

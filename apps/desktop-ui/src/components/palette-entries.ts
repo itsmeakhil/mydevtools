@@ -33,7 +33,7 @@ const STATIC_ENTRIES: Omit<PaletteEntry, 'searchValue'>[] = [
   {
     title: 'Settings',
     url: '/settings',
-    description: 'Account, theme, and tool visibility',
+    description: 'Appearance, local profile, and backup',
     category: 'Site',
     Icon: Settings,
   },

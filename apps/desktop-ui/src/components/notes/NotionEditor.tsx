@@ -4,6 +4,7 @@ import { NoteMarkdownEditor } from "@/components/notes/markdown-editor/NoteMarkd
 import { useDebouncedCallback } from "use-debounce";
 import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
@@ -49,6 +50,7 @@ import {
 } from "@/components/notes/notes-helpers";
 
 export default function NotionEditor() {
+    const toolActive = usePathname() === "/app/notes";
     const { openPalette, noteFocusMode } = useShellShortcuts();
     const tEditor = useTranslations("Notes.editor");
     const tCtx = useTranslations("Notes.context");
@@ -260,7 +262,9 @@ export default function NotionEditor() {
     }, [activeNoteId, queueUpdate]);
 
     useEffect(() => {
+        if (!toolActive) return;
         const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.defaultPrevented || document.querySelector('[role="dialog"][data-state="open"]')) return;
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
                 event.preventDefault();
                 void saveNow();
@@ -272,7 +276,7 @@ export default function NotionEditor() {
         };
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [saveNow, setFocusMode, focusMode]);
+    }, [saveNow, setFocusMode, focusMode, toolActive]);
 
     useEffect(() => {
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {

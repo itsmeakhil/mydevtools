@@ -188,6 +188,35 @@ export function GlobalCommandPalette() {
     'group mx-1 min-h-10 aria-selected:[&_.palette-detail]:text-[hsl(var(--text-selected))]'
   const chipClass =
     'flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground group-aria-selected:text-foreground'
+  const searching = query.trim().length > 0
+
+  function renderEntry(entry: PaletteEntry) {
+    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
+    return (
+      <CommandItem
+        key={entry.url}
+        value={entry.url}
+        keywords={[entry.title.toLowerCase(), entry.searchValue]}
+        onSelect={() => run(entry)}
+        className={itemClass}
+      >
+        <span className={chipClass}>
+          <ItemIcon className="size-4" aria-hidden />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate font-medium leading-none">{entry.title}</span>
+          {entry.description && (
+            <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
+              {entry.description}
+            </span>
+          )}
+        </span>
+        {pinnedRoutes.has(entry.url) && (
+          <Star className="size-3.5 shrink-0 fill-primary text-primary" aria-hidden />
+        )}
+      </CommandItem>
+    )
+  }
 
   return (
     <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : closePalette())}>
@@ -234,6 +263,7 @@ export function GlobalCommandPalette() {
           />
           <CommandList className="max-h-[min(60vh,480px)] overflow-y-auto">
             <CommandEmpty>{tDashboard('noResults')}</CommandEmpty>
+            {searching && <CommandGroup>{entries.map(renderEntry)}</CommandGroup>}
             {toolActions && toolActions.actions.length > 0 && (
               <React.Fragment>
                 <CommandGroup heading={toolActions.heading}>
@@ -275,109 +305,25 @@ export function GlobalCommandPalette() {
                 closePalette()
               }}
             />
-            {visibleRecent.length > 0 && (
-              <React.Fragment>
-                <CommandGroup heading={tDashboard('sections.recentlyUsed')}>
-                  {visibleRecent.map((entry) => {
-                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
-                    return (
-                      <CommandItem
-                        key={`recent-${entry.url}`}
-                        value={`recent-${entry.url}`}
-                        keywords={[entry.title.toLowerCase(), entry.searchValue]}
-                        onSelect={() => run(entry)}
-                        className={itemClass}
-                      >
-                        <span className={chipClass}>
-                          <ItemIcon className="h-4 w-4" aria-hidden />
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="truncate font-medium leading-none">
-                            {entry.title}
-                          </span>
-                          {entry.description ? (
-                            <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
-                              {entry.description}
-                            </span>
-                          ) : null}
-                        </span>
-                      </CommandItem>
-                    )
-                  })}
-                </CommandGroup>
-                <CommandSeparator />
-              </React.Fragment>
+            {!searching && (
+              <>
+                {visibleRecent.length > 0 && (
+                  <CommandGroup heading={tDashboard('sections.recentlyUsed')}>
+                    {visibleRecent.map(renderEntry)}
+                  </CommandGroup>
+                )}
+                {pinnedEntries.length > 0 && (
+                  <CommandGroup heading={tDashboard('sections.pinned')}>
+                    {pinnedEntries.map(renderEntry)}
+                  </CommandGroup>
+                )}
+                {grouped.map(({ category, items }) => (
+                  <CommandGroup key={category} heading={category}>
+                    {items.map(renderEntry)}
+                  </CommandGroup>
+                ))}
+              </>
             )}
-            {pinnedEntries.length > 0 && (
-              <React.Fragment>
-                <CommandGroup heading={tDashboard('sections.pinned')}>
-                  {pinnedEntries.map((entry) => {
-                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
-                    return (
-                      <CommandItem
-                        key={`pinned-${entry.url}`}
-                        value={`pinned-${entry.url}`}
-                        keywords={[entry.title.toLowerCase(), entry.searchValue]}
-                        onSelect={() => run(entry)}
-                        className={itemClass}
-                      >
-                        <span className={chipClass}>
-                          <ItemIcon className="h-4 w-4" aria-hidden />
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                          <span className="truncate font-medium leading-none">
-                            {entry.title}
-                          </span>
-                          {entry.description ? (
-                            <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
-                              {entry.description}
-                            </span>
-                          ) : null}
-                        </span>
-                        <Star
-                          className="h-3.5 w-3.5 shrink-0 fill-primary text-primary"
-                          aria-hidden
-                        />
-                      </CommandItem>
-                    )
-                  })}
-                </CommandGroup>
-                <CommandSeparator />
-              </React.Fragment>
-            )}
-            {grouped.map(({ category, items }, i) => (
-              <React.Fragment key={category}>
-                {i > 0 ? <CommandSeparator /> : null}
-                <CommandGroup heading={category}>
-                  {items.map((entry) => {
-                    const ItemIcon = getFoundationToolIcon(entry.url) ?? entry.Icon
-                    return (
-                    <CommandItem
-                      key={entry.url}
-                      value={entry.url}
-                      keywords={[entry.title.toLowerCase(), entry.searchValue]}
-                      onSelect={() => run(entry)}
-                      className={itemClass}
-                    >
-                      <span className={chipClass}>
-                        <ItemIcon className="h-4 w-4" aria-hidden />
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="truncate font-medium leading-none">
-                          {entry.title}
-                        </span>
-                        {entry.description ? (
-                          <span className="palette-detail line-clamp-1 text-xs text-muted-foreground">
-                            {entry.description}
-                          </span>
-                        ) : null}
-                      </span>
-                    </CommandItem>
-                    )
-                  })}
-                </CommandGroup>
-              </React.Fragment>
-            ))}
           </CommandList>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border px-4 py-2.5 text-[11px] text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">

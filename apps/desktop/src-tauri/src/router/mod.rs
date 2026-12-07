@@ -404,7 +404,7 @@ mod tests {
         let r = route(&state, "GET", "/api/v1/user-preferences", None).unwrap();
         let prefs = body_json(&r);
         assert_eq!(prefs["theme"], "dark");
-        assert_eq!(prefs["accentColor"], "blue");
+        assert_eq!(prefs["accentColor"], "juniper");
         assert!(!prefs["enabledTools"].as_array().unwrap().is_empty());
         let r = route(&state, "POST", "/api/v1/user-preferences/tool-usage", Some(r#"{"toolId":"/app/json-formatter"}"#)).unwrap();
         assert_eq!(body_json(&r)["ok"], true);
@@ -412,6 +412,9 @@ mod tests {
         assert_eq!(body_json(&r)["toolStats"]["/app/json-formatter"]["usageCount"], 1);
         let r = route(&state, "PATCH", "/api/v1/user-preferences", Some(r#"{"theme":"dark"}"#)).unwrap();
         assert_eq!(body_json(&r)["theme"], "dark");
+        route(&state, "PATCH", "/api/v1/user-preferences", Some(r#"{"accentColor":"blue"}"#)).unwrap();
+        let r = route(&state, "GET", "/api/v1/user-preferences", None).unwrap();
+        assert_eq!(body_json(&r)["accentColor"], "blue");
     }
 
     #[test]

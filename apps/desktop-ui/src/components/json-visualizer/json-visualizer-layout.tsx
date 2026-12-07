@@ -32,7 +32,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react'
-import { IconChartDots3 } from '@tabler/icons-react'
+import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { ToolShell } from '@/components/tools/tool-shell'
 import { IOPanel, ToolTextArea } from '@/components/tools/io-panel'
 import { GraphCanvas, type GraphCanvasHandle } from '@/components/json-visualizer/graph-canvas'
@@ -389,7 +389,7 @@ export function JsonVisualizerLayout() {
   )
 
   return (
-    <ToolShell ref={ref} icon={IconChartDots3} title={t('title')} description={t('subtitle')}>
+    <ToolShell ref={ref} icon={getFoundationToolIcon('/app/json-visualizer')} title={t('title')} description={t('subtitle')}>
       <div className="min-h-0 flex-1">
         {isDesktop ? (
           <ResizablePanelGroup direction="horizontal" className="workbench-frame h-full min-h-0 overflow-hidden">

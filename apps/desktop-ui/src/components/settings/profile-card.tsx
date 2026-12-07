@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Pencil } from 'lucide-react'
 import { toast } from 'sonner'
@@ -33,6 +33,7 @@ export function ProfileCard() {
   // Draft state so cancelling (or closing the dialog) leaves the saved values alone.
   const [draftName, setDraftName] = useState('')
   const [draftAvatar, setDraftAvatar] = useState('')
+  const editButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     void getUserPreferences()
@@ -83,19 +84,17 @@ export function ProfileCard() {
               {displayName[0]!.toUpperCase()}
             </AvatarFallback>
           </Avatar>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-medium">{displayName}</p>
-            <p className="truncate text-xs text-muted-foreground">
-              {avatar || t('avatarPlaceholder')}
-            </p>
-          </div>
-          <Button variant="outline" size="icon" onClick={openEditor} aria-label={t('edit')} title={t('edit')}>
+          <p className="min-w-0 flex-1 truncate text-[13px] font-medium">{displayName}</p>
+          <Button ref={editButton} variant="outline" size="icon" onClick={openEditor} aria-label={t('edit')} title={t('edit')}>
             <Pencil className="h-4 w-4" />
           </Button>
         </div>
 
       <Dialog open={editing} onOpenChange={setEditing}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md" onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          editButton.current?.focus()
+        }}>
           <DialogHeader>
             <DialogTitle>{t('title')}</DialogTitle>
             <DialogDescription>{t('description')}</DialogDescription>

@@ -32,7 +32,7 @@ const DEFAULT_ENABLED_TOOLS: &[&str] = &[
 fn defaults() -> Value {
     json!({
         "theme": "dark",
-        "accentColor": "blue",
+        "accentColor": "juniper",
         "locale": "en",
         // Local profile: what the app calls you. There is no account behind it.
         "displayName": null,

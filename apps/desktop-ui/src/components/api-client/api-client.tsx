@@ -23,7 +23,7 @@ import { parseCurlCommand } from "@/utils/curl-parser"
 import { generateCode } from "./generate-code"
 import { mapStrings, RUN_REQUEST } from "@/lib/terminal/request-curl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { openInTerminal } from "@/lib/terminal/open-in-terminal"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { CollectionsSidebar } from "./collections/collections-sidebar"
@@ -126,6 +126,7 @@ function ApiClientInner() {
     const tPlugins = useTranslations("ApiClient.plugins")
     const tSave = useTranslations("ApiClient.saveExample")
     const router = useRouter()
+    const toolActive = usePathname() === "/app/api-client"
     const { tabs, activeTabId, activeTab } = useTabs()
     const { addTab, appendTab, closeTab, duplicateTab, renameTab, reorderTabs, setActiveTabId, updateActiveTab, updateTab } = useTabsActions()
 
@@ -1324,6 +1325,7 @@ function ApiClientInner() {
 
     // Keyboard shortcuts — the map lives in lib/api-client/shortcuts.ts.
     React.useEffect(() => {
+        if (!toolActive) return
         const isMac = isMacPlatform()
         const handleKeyDown = (e: KeyboardEvent) => {
             // An open dialog (save, import, palette…) owns the keyboard.
@@ -1335,7 +1337,7 @@ function ApiClientInner() {
         }
         window.addEventListener("keydown", handleKeyDown)
         return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [runShortcut])
+    }, [runShortcut, toolActive])
 
     // Set after mount: the server render can't know the platform.
     const [isMac, setIsMac] = React.useState(false)
@@ -1379,7 +1381,7 @@ function ApiClientInner() {
             ],
         }
     }, [t, tNav, tNet, tPlugins, isMac, runShortcut, addTab, duplicateTab, environments, setActiveEnvId, handleRunInTerminal])
-    usePaletteActions(paletteGroup)
+    usePaletteActions(toolActive ? paletteGroup : null)
 
     // Desktop request column — reused whether it sits full-width (no response yet)
     // or inside the resizable split (once a response exists / is loading).

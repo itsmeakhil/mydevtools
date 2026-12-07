@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { toast } from "sonner"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
@@ -217,6 +218,7 @@ function InfiniteLoadSentinel({ onVisible, loading }: { onVisible: () => void; l
 type Props = { credentials: S3Credentials; connectionName: string }
 
 export function FileBrowser({ credentials, connectionName }: Props) {
+    const toolActive = usePathname() === "/app/s3-drive"
     const {
         currentPrefix, objects, prefixes, isLoading, isTruncated, nextContinuationToken,
         selectedKeys, setCurrentPrefix, setObjects, setLoading,
@@ -309,9 +311,10 @@ export function FileBrowser({ credentials, connectionName }: Props) {
 
     // Keyboard shortcuts
     useEffect(() => {
+        if (!toolActive) return
         function onKeyDown(e: KeyboardEvent) {
-            const tag = (e.target as HTMLElement).tagName
-            if (tag === "INPUT" || tag === "TEXTAREA") return
+            if (e.defaultPrevented || document.querySelector('[role="dialog"][data-state="open"], [role="alertdialog"][data-state="open"], [role="menu"][data-state="open"]')) return
+            if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches("input, textarea, select"))) return
 
             const total = allItems.length
 
@@ -345,7 +348,7 @@ export function FileBrowser({ credentials, connectionName }: Props) {
         window.addEventListener("keydown", onKeyDown)
         return () => window.removeEventListener("keydown", onKeyDown)
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [allItems, focusedIndex, selectedKeys.size, deleteConfirmOpen, currentPrefix])
+    }, [allItems, focusedIndex, selectedKeys.size, deleteConfirmOpen, currentPrefix, toolActive])
 
     // Scroll focused row into view
     useEffect(() => {
