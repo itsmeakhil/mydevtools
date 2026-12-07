@@ -16,20 +16,19 @@ export default function WorkspacesSettingsPage() {
   }, [hydrated, loadFromBackend])
 
   return (
-    <div className="flex-1 space-y-6 p-6 md:p-8 max-w-[720px] mx-auto w-full pt-20 lg:pt-8">
+    <div className="settings-page flex-1 space-y-6">
       {/* Heading */}
       <div className="space-y-1">
-        <p className="text-[13px] text-muted-foreground">Workspace</p>
-        <h2 className="text-2xl font-semibold tracking-[-0.01em]">
+        <h1 className="foundation-page-title">
           Your Workspace
-        </h2>
+        </h1>
         <p className="text-sm text-muted-foreground">
           All your tools and data live in your personal workspace.
         </p>
       </div>
 
       {/* Personal workspace card */}
-      <div className="rounded-xl border border-border bg-card p-4 shadow-elev-1">
+      <div className="workbench-frame p-3">
         {workspace ? (
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.05]">
@@ -55,7 +54,7 @@ export default function WorkspacesSettingsPage() {
       </div>
 
       {/* Encryption note */}
-      <div className="rounded-xl border border-border bg-card p-4 shadow-elev-1">
+      <div className="workbench-frame p-3">
         <div className="flex items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.05]">
             <ShieldCheck className="h-[18px] w-[18px] text-muted-foreground" />

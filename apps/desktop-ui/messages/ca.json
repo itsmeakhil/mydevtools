@@ -1850,7 +1850,7 @@
       "executing": "Executant… {seconds}s",
       "sessionNotice": "Cada execució obre una sessió nova. Envieu BEGIN i COMMIT en la mateixa execució o la transacció es desfarà.",
       "emptyTitle": "Encara no hi ha resultats",
-      "emptyHint": "Premeu Executa o ⌘↩",
+      "emptyHint": "Premeu Executa o {shortcut}",
       "filePath": "Fitxer de base de dades",
       "filePathHint": "Enganxeu una ruta completa. Les cometes i els URL file:// es netegen automàticament.",
       "readOnlyHintSqlite": "Obre el fitxer en només lectura, de manera que és el sistema qui rebutja l'escriptura, no la interfície."

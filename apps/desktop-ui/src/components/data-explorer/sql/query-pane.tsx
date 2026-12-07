@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
+import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
 import { defineMdtThemes, mdtThemeName } from "@/lib/monaco-theme";
 import { toast } from "sonner";
 import {
@@ -69,6 +70,7 @@ export function SqlQueryPane({
     setState,
 }: PaneProps<AnySqlConfig, SqlTabState>) {
     const t = useTranslations("DataExplorer.sql");
+    const { submit: runShortcut } = useShellShortcuts();
     const { resolvedTheme } = useTheme();
     const readOnly = !!connection.readOnly;
 
@@ -243,8 +245,8 @@ export function SqlQueryPane({
     const warnsAboutSession = SESSION_SCOPED.test(state.query);
 
     return (
-        <div className="flex h-full flex-col bg-card">
-            <div className="flex h-11 flex-shrink-0 items-center gap-2 border-b border-border px-3">
+        <div className="workbench-pane flex h-full flex-col">
+            <div className="workbench-bar">
                 <span className="truncate text-[13px] font-semibold">{tab.title}</span>
                 {readOnly && (
                     <span className="flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-[11px] font-medium text-warning">
@@ -253,7 +255,7 @@ export function SqlQueryPane({
                     </span>
                 )}
 
-                <div className="ml-auto flex items-center gap-2">
+                <div className="ms-auto flex min-w-0 flex-wrap items-center justify-end gap-2">
                     <Select
                         value={String(state.limit)}
                         onValueChange={(value) =>
@@ -382,7 +384,7 @@ export function SqlQueryPane({
                             {t("run")}
                         </Button>
                     )}
-                    <span className="hidden text-[11px] text-muted-foreground/70 sm:block">⌘↩</span>
+                    <kbd className="hidden text-[11px] text-muted-foreground sm:block">{runShortcut}</kbd>
                 </div>
             </div>
 
@@ -445,10 +447,10 @@ export function SqlQueryPane({
                     )}
 
                     {!running && !result && !error && (
-                        <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-                            <IconPlayerPlay className="h-8 w-8 text-muted-foreground/60" />
-                            <p className="text-sm font-medium">{t("emptyTitle")}</p>
-                            <p className="text-[13px] text-muted-foreground">{t("emptyHint")}</p>
+                        <div className="workbench-empty h-full">
+                            <IconPlayerPlay aria-hidden className="text-muted-foreground" />
+                            <h2 className="foundation-title text-foreground">{t("emptyTitle")}</h2>
+                            <p>{t("emptyHint", { shortcut: runShortcut })}</p>
                         </div>
                     )}
                 </div>

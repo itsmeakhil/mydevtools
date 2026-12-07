@@ -1850,7 +1850,7 @@
       "executing": "Berjalan… {seconds}d",
       "sessionNotice": "Setiap eksekusi membuka sesi baru. Kirim BEGIN dan COMMIT dalam satu eksekusi, atau transaksi akan dibatalkan.",
       "emptyTitle": "Belum ada hasil",
-      "emptyHint": "Tekan Jalankan atau ⌘↩",
+      "emptyHint": "Tekan Jalankan atau {shortcut}",
       "filePath": "Berkas basis data",
       "filePathHint": "Tempel jalur lengkap. Tanda kutip dan URL file:// dibersihkan otomatis.",
       "readOnlyHintSqlite": "Membuka berkas hanya-baca, sehingga sistem yang menolak penulisan, bukan antarmuka."

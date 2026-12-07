@@ -409,51 +409,52 @@ export function EmailValidator() {
             contentClassName="overflow-y-auto"
         >
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full space-y-4">
-                <div className="flex justify-center">
-                    <TabsList className="grid w-full max-w-md grid-cols-2 p-1">
+                <div className="workbench-bar workbench-bar--flush">
+                    <TabsList>
                         <TabsTrigger value="single">{t("tabs.single")}</TabsTrigger>
                         <TabsTrigger value="bulk">{t("tabs.bulk")}</TabsTrigger>
                     </TabsList>
                 </div>
 
                 <TabsContent value="single" className="space-y-6 focus-visible:outline-none">
-                    <div className={`mx-auto w-full max-w-2xl flex flex-col items-center text-center transition-all ${result ? "pt-2" : "pt-6 md:pt-10"}`}>
-                        {!result && (
-                            <IconMailCheck className="mb-4 h-8 w-8 text-muted-foreground/60" stroke={1.75} />
-                        )}
-                        <h2 className={`font-semibold tracking-[-0.01em] ${result ? "text-[15px]" : "text-xl"}`}>{t("single.cardTitle")}</h2>
-                        <p className="mt-1.5 max-w-md text-[13px] text-muted-foreground">{t("single.cardDescription")}</p>
-                        <div className="mt-6 flex w-full gap-3">
-                            <div className="relative flex-1">
+                    <div className="workbench-form">
+                        <h2 className="foundation-title">{t("single.cardTitle")}</h2>
+                        <p className="mt-1 max-w-prose text-muted-foreground">{t("single.cardDescription")}</p>
+                        <div className="workbench-form-line mt-4">
+                            <div className="relative min-w-0">
                                 <Input
                                     type="email"
+                                    aria-label={t("single.placeholder")}
+                                    aria-invalid={isValidFormat === false}
+                                    aria-describedby={isValidFormat === false ? "email-format-error" : undefined}
                                     placeholder={t("single.placeholder")}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     onKeyDown={(e) => e.key === "Enter" && handleValidate()}
-                                    className={`h-10 pr-10 ${isValidFormat === false ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/20" : isValidFormat === true ? "border-success focus-visible:border-success focus-visible:ring-success/20" : ""}`}
+                                    className="h-9 pe-9"
                                     autoFocus
                                 />
                                 {email && (
                                     <button
                                         onClick={handleClear}
-                                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md hover:bg-foreground/[0.05] transition-colors"
+                                        type="button"
+                                        className="foundation-focus absolute end-1 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md hover:bg-accent"
                                         aria-label={t("single.clearAria")}
                                     >
                                         <IconX className="h-4 w-4 text-muted-foreground" />
                                     </button>
                                 )}
                             </div>
-                            <Button onClick={handleValidate} disabled={loading || !email || isValidFormat === false} className="h-10 px-5">
-                                {loading ? <IconLoader2 className="h-4 w-4 animate-spin mr-2" /> : <IconCheck className="h-4 w-4 mr-2" />}
+                            <Button onClick={handleValidate} disabled={loading || !email || isValidFormat === false} aria-busy={loading}>
+                                {loading ? <IconLoader2 className="size-4 motion-safe:animate-spin" /> : <IconCheck className="size-4" />}
                                 {loading ? t("single.validating") : t("single.validate")}
                             </Button>
                         </div>
                         {isValidFormat === false && (
-                            <p className="mt-2 text-[13px] text-destructive">{t("single.formatError")}</p>
+                            <p id="email-format-error" className="mt-2 text-destructive">{t("single.formatError")}</p>
                         )}
                         {!result && (
-                            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
+                            <ul className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4">
                                 {[
                                     t("validation.syntaxLabel"),
                                     t("validation.domainLabel"),
@@ -462,20 +463,18 @@ export function EmailValidator() {
                                     t("validation.disposableLabel"),
                                     t("validation.roleBasedLabel"),
                                 ].map((label) => (
-                                    <span key={label} className="inline-flex items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-xs text-muted-foreground">
+                                    <li key={label} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                                         <IconCircleCheck className="h-3.5 w-3.5 text-muted-foreground/70" stroke={2} />
                                         {label}
-                                    </span>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         )}
                     </div>
 
                     {result && (
                         <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.3 }}
+                            initial={false}
                             className="space-y-4"
                         >
                             {result.validations.is_disposable && (
@@ -491,7 +490,7 @@ export function EmailValidator() {
                             )}
 
                             <div className="grid gap-4 md:grid-cols-12">
-                                <div className="col-span-12 md:col-span-4 h-full flex flex-col rounded-xl border border-border bg-card shadow-elev-1">
+                                <div className="col-span-12 md:col-span-4 h-full flex flex-col workbench-frame">
                                     <div className="p-6 pb-0">
                                         <h3 className="text-[13px] font-semibold text-center text-muted-foreground">{t("score.reliabilityTitle")}</h3>
                                     </div>
@@ -539,7 +538,7 @@ export function EmailValidator() {
                                     </div>
                                 </div>
 
-                                <div className="col-span-12 md:col-span-8 h-full rounded-xl border border-border bg-card shadow-elev-1">
+                                <div className="col-span-12 md:col-span-8 h-full workbench-frame">
                                     <div className="p-6 pb-0">
                                         <h3 className="text-[13px] font-semibold">{t("details.sectionTitle")}</h3>
                                     </div>
@@ -589,8 +588,8 @@ export function EmailValidator() {
 
                 <TabsContent value="bulk" className="space-y-4 focus-visible:outline-none">
                     {!bulkLoading && bulkResults.length === 0 && (
-                        <div className={`rounded-xl border-2 border-dashed max-w-2xl mx-auto mt-6 md:mt-10 transition-colors ${dragActive ? "border-primary/50 bg-primary/[0.06]" : "border-border bg-muted/40"}`}>
-                            <div className="flex flex-col items-center justify-center py-12 px-4 text-center"
+                        <div className={`workbench-frame max-w-2xl border-dashed transition-colors ${dragActive ? "foundation-selected border-primary" : ""}`}>
+                            <div className="workbench-empty"
                                 onClick={() => fileInputRef.current?.click()}
                                 onDragOver={onDragOver}
                                 onDrop={onDrop}
@@ -623,7 +622,7 @@ export function EmailValidator() {
                     )}
 
                     {bulkLoading && (
-                        <div className="rounded-xl border border-border bg-card shadow-elev-1 max-w-2xl mx-auto p-8 text-center">
+                        <div className="workbench-frame max-w-2xl mx-auto p-8 text-center">
                             <div className="max-w-md mx-auto space-y-6">
                                 <div className="flex flex-col items-center gap-3">
                                     <IconLoader2 className="h-6 w-6 animate-spin text-muted-foreground" />
@@ -638,25 +637,25 @@ export function EmailValidator() {
                     {bulkResults.length > 0 && !bulkLoading && (
                         <div className="space-y-4">
                             <div className="grid gap-3 grid-cols-2 md:grid-cols-4">
-                                <div className="rounded-xl border border-border bg-card shadow-elev-1 p-4 flex flex-col justify-between gap-1">
+                                <div className="workbench-frame p-4 flex flex-col justify-between gap-1">
                                     <span className="text-[13px] font-medium text-muted-foreground">{t("stats.totalProcessed")}</span>
                                     <span className="text-2xl font-semibold tabular-nums">{bulkStats.total}</span>
                                 </div>
-                                <div className="rounded-xl border border-border bg-card shadow-elev-1 p-4 flex flex-col justify-between gap-1">
+                                <div className="workbench-frame p-4 flex flex-col justify-between gap-1">
                                     <span className="text-[13px] font-medium text-muted-foreground">{t("stats.valid")}</span>
                                     <span className="text-2xl font-semibold tabular-nums text-success">{bulkStats.valid}</span>
                                 </div>
-                                <div className="rounded-xl border border-border bg-card shadow-elev-1 p-4 flex flex-col justify-between gap-1">
+                                <div className="workbench-frame p-4 flex flex-col justify-between gap-1">
                                     <span className="text-[13px] font-medium text-muted-foreground">{t("stats.risky")}</span>
                                     <span className="text-2xl font-semibold tabular-nums text-warning">{bulkStats.risky}</span>
                                 </div>
-                                <div className="rounded-xl border border-border bg-card shadow-elev-1 p-4 flex flex-col justify-between gap-1">
+                                <div className="workbench-frame p-4 flex flex-col justify-between gap-1">
                                     <span className="text-[13px] font-medium text-muted-foreground">{t("stats.invalid")}</span>
                                     <span className="text-2xl font-semibold tabular-nums text-destructive">{bulkStats.invalid}</span>
                                 </div>
                             </div>
 
-                            <div className="rounded-xl border border-border bg-card shadow-elev-1 overflow-hidden">
+                            <div className="workbench-frame overflow-hidden">
                                 <div className="px-4 py-3 border-b border-border">
                                     <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
                                         <h3 className="text-[13px] font-semibold">{t("results.detailedTitle")}</h3>

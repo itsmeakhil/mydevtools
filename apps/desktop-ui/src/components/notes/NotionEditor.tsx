@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
 import {
     CheckCircle2,
     Save,
@@ -48,6 +49,7 @@ import {
 } from "@/components/notes/notes-helpers";
 
 export default function NotionEditor() {
+    const { openPalette, noteFocusMode } = useShellShortcuts();
     const tEditor = useTranslations("Notes.editor");
     const tCtx = useTranslations("Notes.context");
     const { noteById } = useNotesData();
@@ -291,10 +293,10 @@ export default function NotionEditor() {
                         {tEditor("emptyState")}
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-muted-foreground">
-                        <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans font-medium">⌘K</kbd>
+                        <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans font-medium">{openPalette}</kbd>
                         <span>{tEditor("searchHint")}</span>
                         <span className="text-muted-foreground/40">·</span>
-                        <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans font-medium">⌘⇧F</kbd>
+                        <kbd className="rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 font-sans font-medium">{noteFocusMode}</kbd>
                         <span>{tEditor("focusHint")}</span>
                     </div>
                 </div>
@@ -338,7 +340,7 @@ export default function NotionEditor() {
                 )}
 
                 {/* Toolbar */}
-                <div className="mb-2 flex items-center gap-3 flex-wrap text-[11px] text-muted-foreground">
+                <div className="workbench-bar workbench-bar--flush mb-3 text-[length:var(--type-metadata)] text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5" aria-live="polite">
                         <span
                             className={cn(
@@ -412,7 +414,7 @@ export default function NotionEditor() {
                             size="sm"
                             className="h-7 text-xs gap-1.5 cursor-pointer"
                             onClick={() => setFocusMode(!focusMode)}
-                            title={`${focusMode ? tEditor("exitFocusMode") : tEditor("focusMode")} (⌘⇧F)`}
+                            title={`${focusMode ? tEditor("exitFocusMode") : tEditor("focusMode")} (${noteFocusMode})`}
                             aria-label={focusMode ? tEditor("exitFocusMode") : tEditor("focusMode")}
                             aria-pressed={focusMode}
                         >
@@ -436,7 +438,7 @@ export default function NotionEditor() {
                 <Input
                     value={title}
                     onChange={handleTitleChange}
-                    className="text-2xl md:text-3xl font-semibold tracking-[-0.01em] border-none shadow-none focus-visible:ring-0 rounded-none px-0 placeholder:text-muted-foreground/50 h-auto bg-transparent"
+                    className="foundation-page-title h-auto border-none bg-transparent px-0 text-[length:var(--type-page)] shadow-none"
                     placeholder={tEditor("titlePlaceholder")}
                     aria-label={tEditor("titlePlaceholder")}
                 />

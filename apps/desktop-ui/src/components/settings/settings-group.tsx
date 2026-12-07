@@ -20,17 +20,17 @@ export function SettingsGroup({
   return (
     <section className="space-y-2">
       {title ? (
-        <h3 className="px-1 text-[13px] font-semibold text-muted-foreground">{title}</h3>
+        <h2 className="foundation-title">{title}</h2>
       ) : null}
       <div
         className={cn(
-          'glass-card divide-y divide-border rounded-xl text-card-foreground',
+          'workbench-frame divide-y divide-border',
           className,
         )}
       >
         {children}
       </div>
-      {footer ? <p className="px-1 text-xs text-muted-foreground">{footer}</p> : null}
+      {footer ? <p className="text-xs text-muted-foreground">{footer}</p> : null}
     </section>
   )
 }
@@ -50,15 +50,15 @@ export function SettingsRow({
   return (
     <div
       className={cn(
-        'flex min-h-12 flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6',
+        'flex min-h-12 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-3 py-2.5',
         className,
       )}
     >
-      <div className="min-w-0 space-y-0.5">
+      <div className="min-w-0 flex-1 basis-48 space-y-0.5">
         <div className="text-[13px] font-medium text-foreground">{label}</div>
         {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
       </div>
-      {children ? <div className="shrink-0">{children}</div> : null}
+      {children ? <div className="min-w-0 max-w-full">{children}</div> : null}
     </div>
   )
 }

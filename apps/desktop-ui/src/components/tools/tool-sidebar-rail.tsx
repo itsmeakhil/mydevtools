@@ -58,10 +58,10 @@ function RailButtonImpl({ entry, onActivate }: RailButtonProps) {
           aria-current={entry.active ? 'true' : undefined}
           onClick={() => onActivate(entry)}
           className={cn(
-            'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors',
+            'foundation-focus foundation-focus-inset relative flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] transition-colors',
             entry.active
-              ? 'bg-primary/[0.12] text-primary'
-              : 'text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground',
+              ? 'foundation-selected'
+              : 'text-muted-foreground hover:bg-accent hover:text-foreground',
           )}
         >
           {Icon ? (
@@ -175,7 +175,7 @@ export function ToolSidebarRail({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex w-12 shrink-0 flex-col items-center gap-1 border-r border-border bg-muted/40 py-2">
+      <div className="workbench-sidebar flex w-12 shrink-0 flex-col items-center gap-1 py-2">
         <Tooltip>
           <TooltipTrigger asChild>
             <button

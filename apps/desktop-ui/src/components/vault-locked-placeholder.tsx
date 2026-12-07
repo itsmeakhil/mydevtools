@@ -1,6 +1,7 @@
 "use client"
 
 import { Lock } from "lucide-react"
+import { useTranslations } from "next-intl"
 import { Button } from "@/components/ui/button"
 import { useMasterKeyStore } from "@/store/master-key-store"
 
@@ -9,22 +10,18 @@ interface VaultLockedPlaceholderProps {
 }
 
 export function VaultLockedPlaceholder({ appName }: VaultLockedPlaceholderProps) {
-    const { openVaultGate } = useMasterKeyStore()
+    const t = useTranslations("Shell")
+    const openVaultGate = useMasterKeyStore(state => state.openVaultGate)
+    const needsSetup = useMasterKeyStore(state => state.vaultStatus === "not-configured")
 
     return (
-        <div className="flex items-center justify-center h-full p-6">
-            <div className="flex w-full max-w-sm flex-col items-center gap-4 glass-overlay rounded-[20px] p-8 text-center">
-                <Lock className="h-8 w-8 text-muted-foreground/60" />
-                <div className="space-y-1.5">
-                    <p className="text-[15px] font-semibold text-foreground">{appName} is locked</p>
-                    <p className="text-[13px] text-muted-foreground max-w-[240px]">
-                        This app stores sensitive data encrypted with your master password.
-                    </p>
-                </div>
-                <Button size="sm" onClick={openVaultGate}>
-                    Unlock vault
-                </Button>
-            </div>
+        <div className="workbench-empty h-full">
+            <Lock strokeWidth={1.65} aria-hidden />
+            <h1 className="foundation-title text-foreground">{appName}</h1>
+            <p className="max-w-xs">{t('vaultProtected')}</p>
+            <Button size="sm" onClick={openVaultGate}>
+                {t(needsSetup ? 'createVault' : 'unlockVault')}
+            </Button>
         </div>
     )
 }

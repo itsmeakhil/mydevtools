@@ -1850,7 +1850,7 @@
       "executing": "Çalışıyor… {seconds}sn",
       "sessionNotice": "Her çalıştırma yeni bir oturum açar. BEGIN ve COMMIT komutlarını aynı çalıştırmada gönderin, aksi hâlde işlem geri alınır.",
       "emptyTitle": "Henüz sonuç yok",
-      "emptyHint": "Çalıştır'a basın veya ⌘↩",
+      "emptyHint": "Çalıştır'a basın veya {shortcut}",
       "filePath": "Veritabanı dosyası",
       "filePathHint": "Tam yolu yapıştırın. Tırnak işaretleri ve file:// adresleri otomatik temizlenir.",
       "readOnlyHintSqlite": "Dosyayı salt okunur açar; yazmayı arayüz değil, sistem reddeder."

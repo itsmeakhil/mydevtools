@@ -2,7 +2,7 @@ import { JsonVisualizerLayout } from '@/components/json-visualizer/json-visualiz
 
 export default function JsonVisualizerPage() {
   return (
-    <div className="h-full w-full min-h-0 p-2 md:p-4">
+    <div className="h-full w-full min-h-0">
       <JsonVisualizerLayout />
     </div>
   )

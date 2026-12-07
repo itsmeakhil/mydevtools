@@ -1850,7 +1850,7 @@
       "executing": "Bezig… {seconds}s",
       "sessionNotice": "Elke uitvoering opent een nieuwe sessie. Stuur BEGIN en COMMIT in dezelfde uitvoering, anders wordt de transactie teruggedraaid.",
       "emptyTitle": "Nog geen resultaten",
-      "emptyHint": "Druk op Uitvoeren of ⌘↩",
+      "emptyHint": "Druk op Uitvoeren of {shortcut}",
       "filePath": "Databasebestand",
       "filePathHint": "Plak een volledig pad. Aanhalingstekens en file://-URL's worden automatisch opgeschoond.",
       "readOnlyHintSqlite": "Opent het bestand alleen-lezen, dus het systeem weigert de schrijfactie, niet de interface."

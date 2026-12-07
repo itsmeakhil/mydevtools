@@ -232,7 +232,7 @@ function RequestTabsImpl({
 
     return (
         <Tabs defaultValue="params" className="w-full h-full flex flex-col min-h-0">
-            <TabsList className="self-start max-w-full justify-start overflow-x-auto no-scrollbar shrink-0 [&>*]:shrink-0">
+            <TabsList className="h-auto max-w-full shrink-0 flex-wrap justify-start self-start [&>*]:shrink-0">
                 <TabsTrigger value="params" className="flex items-center gap-1.5">
                     {t("params")}
                     {activeParamsCount > 0 && (
@@ -311,7 +311,7 @@ function RequestTabsImpl({
                     </TabsTrigger>
                 )}
             </TabsList>
-            <div className="mt-3 rounded-xl border border-border bg-card p-4 flex-1 min-h-0 overflow-hidden">
+            <div className="workbench-frame mt-2 min-h-0 flex-1 overflow-hidden p-3">
                 <TabsContent value="params" className="mt-0 h-full overflow-auto custom-scrollbar">
                     <KeyValueEditor items={params} onChange={setParams} />
                 </TabsContent>

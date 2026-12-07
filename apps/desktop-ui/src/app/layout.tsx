@@ -11,6 +11,7 @@ import { DesktopInit } from "@/components/desktop/desktop-init";
 import { UpdateProgressModal } from "@/components/desktop/update-progress-modal";
 
 import "./globals.css";
+import "./workbench.css";
 
 
 import { siteMetadata } from "@/lib/metadata"

@@ -348,7 +348,7 @@ export function UnifiedSidebar({
 
             <div className="min-h-0 flex-1 overflow-y-auto p-2">
                 {connections.length === 0 ? (
-                    <div className="flex flex-col items-center gap-2 p-6 text-center">
+                    <div className="workbench-empty">
                         <IconDatabase className="h-8 w-8 text-muted-foreground/60" />
                         <p className="text-sm font-medium">{t("emptyTitle")}</p>
                         <p className="text-[13px] text-muted-foreground">{t("emptyBody")}</p>

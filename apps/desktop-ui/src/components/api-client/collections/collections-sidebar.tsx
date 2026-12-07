@@ -375,7 +375,7 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
             <Tabs defaultValue="collections" className="flex-1 flex flex-col h-full min-h-0">
                 <div className="chrome px-3 py-2.5 border-b border-border flex flex-col gap-2 shrink-0">
                     <button
-                        className="w-full flex items-center gap-2 h-8 px-2.5 text-[13px] rounded-lg border border-border bg-card shadow-elev-1 hover:bg-foreground/[0.03] transition-colors"
+                        className="w-full flex items-center gap-2 h-8 px-2.5 text-[13px] rounded-md border border-input hover:bg-accent transition-colors"
                         onClick={() => setWorkspaceDialogOpen(true)}
                     >
                         <Briefcase className="h-3.5 w-3.5 text-muted-foreground" />

@@ -95,9 +95,9 @@ export default function HelpPage() {
   const tTools = useTranslations('Dashboard.tools')
 
   return (
-    <div className="flex-1 space-y-6 p-6 pb-24 md:pb-8 max-w-[820px] mx-auto w-full pt-[calc(theme(spacing.16)+env(safe-area-inset-top))] md:pt-[calc(theme(spacing.8)+env(safe-area-inset-top))]">
+    <div className="settings-page flex-1 space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-[-0.01em] flex items-center gap-2">
+        <h1 className="foundation-page-title flex items-center gap-2">
           <BookOpen className="h-5 w-5 text-muted-foreground shrink-0" aria-hidden />
           {t('title')}
         </h1>

@@ -1850,7 +1850,7 @@
       "executing": "Berjalan… {seconds}s",
       "sessionNotice": "Setiap larian membuka sesi baharu. Hantar BEGIN dan COMMIT dalam larian yang sama, jika tidak transaksi akan digulung semula.",
       "emptyTitle": "Belum ada keputusan",
-      "emptyHint": "Tekan Jalankan atau ⌘↩",
+      "emptyHint": "Tekan Jalankan atau {shortcut}",
       "filePath": "Fail pangkalan data",
       "filePathHint": "Tampal laluan penuh. Tanda petik dan URL file:// dibersihkan secara automatik.",
       "readOnlyHintSqlite": "Membuka fail baca-sahaja, jadi sistem yang menolak tulisan, bukan antara muka."

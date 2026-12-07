@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
+import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
 import { useNotesData, useNotesUI, useNotesActions } from "@/app/app/notes/context/NotesContext";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -271,6 +272,7 @@ const NoteItem = React.memo(({
 NoteItem.displayName = "NoteItem";
 
 export default function NotesSidebar() {
+    const { openPalette } = useShellShortcuts();
     const t = useTranslations("Notes.sidebar");
     const { notes, noteById, isLoading, searchIndexReady } = useNotesData();
     const { activeNoteId, setActiveNoteId } = useNotesUI();
@@ -471,7 +473,7 @@ export default function NotesSidebar() {
                         <Input
                             ref={searchInputRef}
                             placeholder={t("searchPlaceholder")}
-                            className="pl-8 pr-14 h-8 text-[13px]"
+                            className="pl-8 pr-16 h-8 text-[13px]"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -488,7 +490,7 @@ export default function NotesSidebar() {
                             </Button>
                         ) : (
                             <kbd className="hidden sm:flex pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 items-center gap-0.5 rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] text-muted-foreground">
-                                <span className="text-xs">⌘</span>K
+                                {openPalette}
                             </kbd>
                         )}
                     </div>

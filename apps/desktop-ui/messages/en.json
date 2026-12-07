@@ -1535,7 +1535,7 @@
   "DataExplorer": {
     "title": "Data Explorer",
     "emptyTitle": "No connections yet",
-    "emptyBody": "Add a MongoDB or Redis connection to start browsing. Credentials are encrypted on your device.",
+    "emptyBody": "Add a database connection to start browsing. Credentials are encrypted on your device.",
     "addConnection": "New connection",
     "importLegacy": "Import from existing tools",
     "searchConnections": "Search connections",
@@ -1850,7 +1850,7 @@
       "executing": "Running… {seconds}s",
       "sessionNotice": "Every run opens a new session. Send BEGIN and COMMIT in the same run, or the transaction is rolled back.",
       "emptyTitle": "No results yet",
-      "emptyHint": "Press Run or ⌘↩",
+      "emptyHint": "Press Run or {shortcut}",
       "filePath": "Database file",
       "filePathHint": "Paste a full path. Quotes and file:// URLs are cleaned up for you.",
       "readOnlyHintSqlite": "Opens the file read-only, so the write is refused by the system, not the interface."
@@ -3297,6 +3297,9 @@
     "status": "Status",
     "vaultLocked": "Vault locked",
     "vaultUnlocked": "Vault unlocked",
+    "vaultProtected": "A master password protects this tool’s local data.",
+    "createVault": "Create vault",
+    "unlockVault": "Unlock vault",
     "reduceTransparency": "Reduce transparency",
     "reduceTransparencyHint": "Replace glass with solid surfaces.",
     "goToDashboard": "Go to dashboard"

@@ -1850,7 +1850,7 @@
       "executing": "Probíhá… {seconds}s",
       "sessionNotice": "Každé spuštění otevírá novou relaci. Pošlete BEGIN a COMMIT v jednom spuštění, jinak se transakce vrátí zpět.",
       "emptyTitle": "Zatím žádné výsledky",
-      "emptyHint": "Stiskněte Spustit nebo ⌘↩",
+      "emptyHint": "Stiskněte Spustit nebo {shortcut}",
       "filePath": "Soubor databáze",
       "filePathHint": "Vložte úplnou cestu. Uvozovky a adresy file:// se odstraní automaticky.",
       "readOnlyHintSqlite": "Otevře soubor jen pro čtení, takže zápis odmítne systém, nikoli rozhraní."

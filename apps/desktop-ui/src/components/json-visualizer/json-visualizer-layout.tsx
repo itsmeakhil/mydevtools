@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
-import { useMediaQuery } from '@/hooks/use-media-query'
+import { useWorkbenchWidth } from '@/components/tools/use-workbench-width'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -61,7 +61,7 @@ const SAMPLE = `{
 
 export function JsonVisualizerLayout() {
   const t = useTranslations('JsonVisualizer')
-  const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const { ref, wide: isDesktop } = useWorkbenchWidth(680)
   const { copyToClipboard } = useCopyToClipboard()
   const canvasRef = useRef<GraphCanvasHandle>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -239,8 +239,9 @@ export function JsonVisualizerLayout() {
   )
 
   const graphPane = (
-    <div className="relative flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-elev-1">
-      <div className="flex min-h-11 flex-wrap items-center gap-1.5 border-b border-border px-3 py-1.5">
+    <div className="workbench-pane relative flex h-full min-h-0 flex-col overflow-hidden">
+      <div className="workbench-bar">
+        <span className="font-semibold">{t('panels.graph')}</span>
         <div className="relative">
           <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -314,9 +315,10 @@ export function JsonVisualizerLayout() {
         </div>
       )}
 
-      <div className="relative min-h-0 flex-1 bg-muted/40">
+      <div className="workbench-pane relative min-h-0 flex-1">
         {graph ? (
           <GraphCanvas
+            label={t('panels.graph')}
             ref={canvasRef}
             graph={graph}
             collapsedIds={collapsedIds}
@@ -336,7 +338,7 @@ export function JsonVisualizerLayout() {
 
         {selectedNode && (
           <div className="absolute bottom-3 left-3 right-3 z-10 sm:right-auto sm:max-w-[420px]">
-            <Card className="glass flex flex-col gap-2 rounded-xl p-3">
+            <Card className="foundation-overlay flex flex-col gap-2 rounded-[var(--radius-overlay)] p-3">
               <div className="flex items-center gap-2">
                 <Route className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                 <code className="truncate font-mono text-xs" title={selectedNode.path}>
@@ -387,14 +389,14 @@ export function JsonVisualizerLayout() {
   )
 
   return (
-    <ToolShell icon={IconChartDots3} title={t('title')} description={t('subtitle')}>
+    <ToolShell ref={ref} icon={IconChartDots3} title={t('title')} description={t('subtitle')}>
       <div className="min-h-0 flex-1">
         {isDesktop ? (
-          <ResizablePanelGroup direction="horizontal" className="h-full min-h-0 gap-0">
+          <ResizablePanelGroup direction="horizontal" className="workbench-frame h-full min-h-0 overflow-hidden">
             <ResizablePanel defaultSize={34} minSize={20}>
               {editorPane}
             </ResizablePanel>
-            <ResizableHandle withHandle className="mx-1.5 bg-transparent" />
+            <ResizableHandle />
             <ResizablePanel defaultSize={66} minSize={30}>
               {graphPane}
             </ResizablePanel>
@@ -405,10 +407,10 @@ export function JsonVisualizerLayout() {
               <TabsTrigger value="input">{t('panels.input')}</TabsTrigger>
               <TabsTrigger value="graph">{t('panels.graph')}</TabsTrigger>
             </TabsList>
-            <TabsContent value="input" className="min-h-0 flex-1 data-[state=active]:flex data-[state=active]:flex-col">
+            <TabsContent value="input" className="workbench-frame min-h-0 flex-1 overflow-hidden data-[state=active]:flex data-[state=active]:flex-col">
               {editorPane}
             </TabsContent>
-            <TabsContent value="graph" className="min-h-0 flex-1 data-[state=active]:flex data-[state=active]:flex-col">
+            <TabsContent value="graph" className="workbench-frame min-h-0 flex-1 overflow-hidden data-[state=active]:flex data-[state=active]:flex-col">
               {graphPane}
             </TabsContent>
           </Tabs>

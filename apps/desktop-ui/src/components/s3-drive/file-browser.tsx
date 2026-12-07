@@ -632,7 +632,7 @@ export function FileBrowser({ credentials, connectionName }: Props) {
             )}
 
             {/* Toolbar */}
-            <div className="flex items-center gap-1.5 h-11 px-3 border-b border-border shrink-0 relative bg-background">
+            <div className="workbench-bar relative">
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <Button size="icon" variant="ghost" className="size-8 text-muted-foreground shrink-0" onClick={navigateUp} disabled={!currentPrefix || isLoading}>
@@ -711,10 +711,10 @@ export function FileBrowser({ credentials, connectionName }: Props) {
                 <div className="h-5 w-px bg-border mx-1 shrink-0" />
 
                 <div className="flex items-center bg-foreground/[0.05] rounded-lg p-0.5 shrink-0">
-                    <Button size="icon" variant="ghost" className={cn("size-7 rounded-md text-muted-foreground", viewMode === "list" && "bg-card shadow-elev-1 text-foreground hover:bg-card")} onClick={() => setViewMode("list")}>
+                    <Button size="icon" variant="ghost" className={cn("size-7 rounded-md text-muted-foreground", viewMode === "list" && "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle")} onClick={() => setViewMode("list")}>
                         <IconLayoutList className="size-4" />
                     </Button>
-                    <Button size="icon" variant="ghost" className={cn("size-7 rounded-md text-muted-foreground", viewMode === "grid" && "bg-card shadow-elev-1 text-foreground hover:bg-card")} onClick={() => setViewMode("grid")}>
+                    <Button size="icon" variant="ghost" className={cn("size-7 rounded-md text-muted-foreground", viewMode === "grid" && "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle")} onClick={() => setViewMode("grid")}>
                         <IconLayoutGrid className="size-4" />
                     </Button>
                 </div>

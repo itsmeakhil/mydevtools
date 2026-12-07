@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../../components/ui
 import { cn } from "@/lib/utils";
 import { useStatuses } from "./hooks/useStatuses";
 import { useTranslations } from "next-intl";
+import { useWorkbenchWidth } from "@/components/tools/use-workbench-width";
 
 interface KanbanBoardProps {
   tasks: Task[];
@@ -35,6 +36,7 @@ export default function KanbanBoard({
   isLoading,
 }: KanbanBoardProps) {
   const tKanban = useTranslations("Tasks.kanban");
+  const { ref, wide } = useWorkbenchWidth(640);
   const { statuses } = useStatuses();
   const [activeTab, setActiveTab] = useState<string>("not-started");
 
@@ -114,82 +116,67 @@ export default function KanbanBoard({
   }
 
   return (
-    <DndContext
-      sensors={sensors}
-      collisionDetection={rectIntersection}
-      onDragStart={handleDragStart}
-      onDragEnd={handleDragEnd}
-    >
-      {/* Mobile View: Tabs */}
-      <div className="md:hidden h-full flex flex-col">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col">
-          <TabsList
-            className="grid w-full mb-4 h-12 bg-muted/50 p-1 rounded-xl"
-            style={{ gridTemplateColumns: `repeat(${statuses.length}, minmax(0, 1fr))` }}
+    <div ref={ref} className="h-full min-h-0">
+      <DndContext
+        sensors={sensors}
+        collisionDetection={rectIntersection}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+      >
+        {wide ? (
+          <div
+            className="grid h-full gap-2 overflow-x-auto"
+            style={{ gridTemplateColumns: `repeat(${statuses.length}, minmax(200px, 1fr))` }}
+            role="region"
+            aria-label={tKanban("ariaLabel")}
           >
             {statuses.map((status) => (
-              <TabsTrigger
-                key={status.id}
-                value={status.id}
-                className={cn(
-                  "text-xs sm:text-[13px] font-medium rounded-lg transition-colors duration-150",
-                  "data-[state=active]:bg-card data-[state=active]:shadow-elev-1",
-                  activeTab === status.id && status.color
-                )}
-              >
-                <span className="truncate">{status.label}</span>
-                <span className={cn(
-                  "ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full transition-colors",
-                  activeTab === status.id ? "bg-primary/10" : "bg-muted-foreground/10"
-                )}>
-                  {tasksByStatus[status.id].length}
-                </span>
-              </TabsTrigger>
-            ))}
-          </TabsList>
-
-          {statuses.map((status) => (
-            <TabsContent
-              key={status.id}
-              value={status.id}
-              className="flex-1 mt-0 h-full overflow-hidden data-[state=inactive]:hidden"
-            >
               <KanbanColumn
+                key={status.id}
                 status={status}
                 tasks={tasksByStatus[status.id]}
                 onUpdateTask={onUpdateTask}
                 onDeleteTask={onDeleteTask}
               />
-            </TabsContent>
-          ))}
-        </Tabs>
-      </div>
-
-      {/* Desktop View: Grid */}
-      <div
-        className="hidden md:grid gap-4 lg:gap-6 h-full overflow-x-auto"
-        style={{ gridTemplateColumns: `repeat(${statuses.length}, minmax(260px, 1fr))` }}
-        role="main"
-        aria-label={tKanban("ariaLabel")}
-      >
-        {statuses.map((status) => (
-          <KanbanColumn
-            key={status.id}
-            status={status}
-            tasks={tasksByStatus[status.id]}
-            onUpdateTask={onUpdateTask}
-            onDeleteTask={onDeleteTask}
-          />
-        ))}
-      </div>
-
-      <DragOverlay>
-        {activeTask ? (
-          <div className="opacity-95 rounded-lg shadow-elev-3">
-            <KanbanCard task={activeTask} onUpdateTask={onUpdateTask} onDeleteTask={onDeleteTask} />
+            ))}
           </div>
-        ) : null}
-      </DragOverlay>
-    </DndContext>
+        ) : (
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="flex h-full min-h-0 flex-col">
+            <TabsList className="mb-2 flex h-auto w-full shrink-0 flex-wrap justify-start">
+              {statuses.map((status) => (
+                <TabsTrigger key={status.id} value={status.id} className="shrink-0 gap-1.5 font-medium">
+                  <span className="truncate">{status.label}</span>
+                  <span className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[10px] tabular-nums",
+                    activeTab === status.id ? "bg-primary/10" : "bg-muted-foreground/10"
+                  )}>
+                    {tasksByStatus[status.id].length}
+                  </span>
+                </TabsTrigger>
+              ))}
+            </TabsList>
+
+            {statuses.map((status) => (
+              <TabsContent key={status.id} value={status.id} className="mt-0 min-h-0 flex-1 overflow-hidden">
+                <KanbanColumn
+                  status={status}
+                  tasks={tasksByStatus[status.id]}
+                  onUpdateTask={onUpdateTask}
+                  onDeleteTask={onDeleteTask}
+                />
+              </TabsContent>
+            ))}
+          </Tabs>
+        )}
+
+        <DragOverlay>
+          {activeTask ? (
+            <div className="rounded-lg opacity-95 shadow-elev-3">
+              <KanbanCard task={activeTask} onUpdateTask={onUpdateTask} onDeleteTask={onDeleteTask} />
+            </div>
+          ) : null}
+        </DragOverlay>
+      </DndContext>
+    </div>
   );
 }

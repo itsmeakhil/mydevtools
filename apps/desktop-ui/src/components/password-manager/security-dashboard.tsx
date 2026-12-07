@@ -81,7 +81,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
         return (
             <div className="px-4 pt-4">
                 <div
-                    className="bg-card rounded-2xl border border-border shadow-elev-1 overflow-hidden"
+                    className="workbench-frame overflow-hidden"
                     onClick={() => setExpanded(!expanded)}
                 >
                     {/* Main Summary Row */}
@@ -193,7 +193,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
     // Desktop view
     return (
         <div className="grid gap-3 grid-cols-1 md:grid-cols-2 lg:grid-cols-5 mb-6">
-            <Card className="col-span-full lg:col-span-1 rounded-xl shadow-elev-1">
+            <Card className="col-span-full lg:col-span-1 workbench-frame">
                 <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium text-muted-foreground">{t("vaultHealth")}</CardTitle>
                 </CardHeader>
@@ -222,7 +222,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
                 </CardContent>
             </Card>
 
-            <Card className="rounded-xl shadow-elev-1">
+            <Card className="workbench-frame">
                 <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium text-muted-foreground">{t("totalPasswords")}</CardTitle>
                 </CardHeader>
@@ -237,7 +237,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
                 </CardContent>
             </Card>
 
-            <Card className={cn("rounded-xl shadow-elev-1", metrics.weakCount > 0 && "border-destructive/25")}>
+            <Card className={cn("border border-border", metrics.weakCount > 0 && "border-destructive/25")}>
                 <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium text-muted-foreground">{t("weakPasswords")}</CardTitle>
                 </CardHeader>
@@ -256,7 +256,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
                 </CardContent>
             </Card>
 
-            <Card className={cn("rounded-xl shadow-elev-1", metrics.reusedCount > 0 && "border-warning/25")}>
+            <Card className={cn("border border-border", metrics.reusedCount > 0 && "border-warning/25")}>
                 <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium text-muted-foreground">{t("reusedPasswords")}</CardTitle>
                 </CardHeader>
@@ -275,7 +275,7 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
                 </CardContent>
             </Card>
 
-            <Card className={cn("rounded-xl shadow-elev-1", metrics.breachedCount > 0 && "border-destructive/25")}>
+            <Card className={cn("border border-border", metrics.breachedCount > 0 && "border-destructive/25")}>
                 <CardHeader className="pb-2">
                     <CardTitle className="text-sm font-medium text-muted-foreground">Breached</CardTitle>
                 </CardHeader>

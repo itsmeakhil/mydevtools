@@ -1850,7 +1850,7 @@
       "executing": "実行中… {seconds}秒",
       "sessionNotice": "実行ごとに新しいセッションが開きます。BEGIN と COMMIT は同じ実行で送信してください。さもないとトランザクションはロールバックされます。",
       "emptyTitle": "まだ結果はありません",
-      "emptyHint": "実行を押すか ⌘↩",
+      "emptyHint": "実行を押すか {shortcut}",
       "filePath": "データベースファイル",
       "filePathHint": "フルパスを貼り付けてください。引用符と file:// URL は自動で取り除かれます。",
       "readOnlyHintSqlite": "ファイルを読み取り専用で開くため、書き込みを拒否するのは画面ではなくシステムです。"

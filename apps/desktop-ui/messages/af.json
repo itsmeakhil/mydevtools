@@ -1850,7 +1850,7 @@
       "executing": "Loop tans… {seconds}s",
       "sessionNotice": "Elke uitvoering open 'n nuwe sessie. Stuur BEGIN en COMMIT in dieselfde uitvoering, anders word die transaksie teruggerol.",
       "emptyTitle": "Nog geen resultate nie",
-      "emptyHint": "Druk Voer uit of ⌘↩",
+      "emptyHint": "Druk Voer uit of {shortcut}",
       "filePath": "Databasislêer",
       "filePathHint": "Plak 'n volledige pad. Aanhalingstekens en file://-URL's word vir jou opgeruim.",
       "readOnlyHintSqlite": "Open die lêer slegs-lees, sodat die stelsel die skryf weier, nie die koppelvlak nie."

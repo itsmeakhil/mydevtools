@@ -103,7 +103,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
         {...attributes}
         {...listeners}
         className={cn(
-          "group relative p-3 rounded-lg border border-border bg-card shadow-elev-1 transition-shadow duration-150",
+          "group relative p-3 rounded-lg border border-border bg-card",
           "cursor-grab active:cursor-grabbing",
           isDragging && "shadow-elev-3 z-50 opacity-90",
           task.status === "completed" && "opacity-75 bg-muted/30"

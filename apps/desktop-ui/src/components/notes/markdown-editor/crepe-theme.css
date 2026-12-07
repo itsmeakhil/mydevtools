@@ -14,14 +14,14 @@
     --crepe-color-on-surface-variant: hsl(var(--muted-foreground));
     --crepe-color-outline: hsl(var(--muted-foreground));
     --crepe-color-primary: hsl(var(--primary));
-    --crepe-color-secondary: hsl(var(--primary) / 0.12);
-    --crepe-color-on-secondary: hsl(var(--foreground));
+    --crepe-color-secondary: hsl(var(--state-selected));
+    --crepe-color-on-secondary: hsl(var(--text-selected));
     --crepe-color-inverse: hsl(var(--foreground));
     --crepe-color-on-inverse: hsl(var(--background));
-    --crepe-color-inline-code: hsl(var(--destructive));
+    --crepe-color-inline-code: hsl(var(--code-icon));
     --crepe-color-error: hsl(var(--destructive));
-    --crepe-color-hover: hsl(var(--foreground) / 0.05);
-    --crepe-color-selected: hsl(var(--foreground) / 0.08);
+    --crepe-color-hover: hsl(var(--state-hover));
+    --crepe-color-selected: hsl(var(--state-selected));
     --crepe-color-inline-area: hsl(var(--muted));
 
     --crepe-font-title: var(--font-system);

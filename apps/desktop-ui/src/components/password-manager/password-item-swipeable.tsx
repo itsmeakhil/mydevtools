@@ -89,7 +89,7 @@ export function PasswordItemSwipeable({
                 style={{ x }}
                 className={cn(
                     "relative z-20 bg-card transition-all duration-200 border border-transparent",
-                    expanded ? "shadow-elev-2 ring-1 ring-border rounded-xl my-2" : "border-b border-border rounded-none bg-background"
+                    expanded ? "workbench-frame my-2" : "border-b border-border rounded-none bg-background"
                 )}
             >
                 <div

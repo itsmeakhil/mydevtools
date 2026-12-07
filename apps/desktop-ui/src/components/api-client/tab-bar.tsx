@@ -147,7 +147,7 @@ function TabBarImpl({
     }
 
     return (
-        <div className="chrome flex items-center border-b border-border bg-muted/40 h-11">
+        <div className="chrome flex h-10 items-center border-b border-border bg-background">
             <TooltipProvider delayDuration={500}>
             <ScrollArea className="flex-initial min-w-0 h-full">
                 {/* relative container so the sliding indicator is positioned within it */}
@@ -156,7 +156,7 @@ function TabBarImpl({
                     {indicatorStyle && (
                         <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 h-8 -translate-y-1/2 bg-card rounded-lg shadow-elev-1 -z-0 transition-[left,width] duration-200 ease-out-expo"
+                            className="foundation-selected pointer-events-none absolute top-1/2 z-0 h-8 -translate-y-1/2 rounded-[var(--radius-control)]"
                             style={{ left: indicatorStyle.left, width: indicatorStyle.width }}
                         />
                     )}
@@ -171,7 +171,7 @@ function TabBarImpl({
                             onDrop={(e) => handleDrop(e, tab.id)}
                             onDragEnd={handleDragEnd}
                             className={cn(
-                                "group relative flex items-center gap-2 px-2.5 text-[13px] font-medium select-none min-w-[140px] max-w-[220px] h-8 rounded-lg transition-colors m-0.5",
+                                "group relative m-0.5 flex h-8 min-w-[7rem] max-w-[13rem] select-none items-center gap-2 rounded-[var(--radius-control)] px-2.5 font-medium transition-colors",
                                 activeTabId === tab.id
                                     ? "text-foreground"
                                     : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",

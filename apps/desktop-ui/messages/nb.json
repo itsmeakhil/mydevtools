@@ -1850,7 +1850,7 @@
       "executing": "Kjører… {seconds}s",
       "sessionNotice": "Hver kjøring åpner en ny økt. Send BEGIN og COMMIT i samme kjøring, ellers rulles transaksjonen tilbake.",
       "emptyTitle": "Ingen resultater ennå",
-      "emptyHint": "Trykk Kjør eller ⌘↩",
+      "emptyHint": "Trykk Kjør eller {shortcut}",
       "filePath": "Databasefil",
       "filePathHint": "Lim inn en fullstendig sti. Anførselstegn og file://-URL-er ryddes bort automatisk.",
       "readOnlyHintSqlite": "Åpner filen skrivebeskyttet, så det er systemet som avviser skrivingen, ikke grensesnittet."

@@ -13,7 +13,7 @@ import { decryptData } from "@/lib/encryption"
 import { BucketSidebar } from "@/components/s3-drive/bucket-sidebar"
 import { FileBrowser } from "@/components/s3-drive/file-browser"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
-import { IconBucket, IconCloud, IconArrowRight } from "@tabler/icons-react"
+import { IconBucket, IconCloud } from "@tabler/icons-react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { DesktopOnlineGate } from "@/components/desktop/desktop-online-gate"
 
@@ -133,7 +133,7 @@ function S3DriveInner() {
                         connectionName={activeConn.name}
                     />
                 ) : (
-                    <div className="flex flex-col items-center justify-center h-full text-center gap-3 px-6">
+                    <div className="workbench-empty h-full">
                         <IconCloud className="size-8 text-muted-foreground/60" />
                         <div className="space-y-1 max-w-xs">
                             <p className="text-sm font-medium text-foreground">
@@ -145,12 +145,6 @@ function S3DriveInner() {
                                     : "Choose a bucket from the sidebar to browse its contents."}
                             </p>
                         </div>
-                        {connections.length === 0 && (
-                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                                <IconArrowRight className="size-3.5 rotate-180" />
-                                <span>Start by adding a bucket</span>
-                            </div>
-                        )}
                     </div>
                 )}
             </div>

@@ -308,28 +308,19 @@ export function PasswordList() {
     if (passwords.length === 0 && !searchTerm) {
         return (
             <div className={cn(
-                "flex flex-col items-center justify-center text-center gap-3",
-                isMobile ? "min-h-[50vh] px-8" : "h-full py-16"
+                "workbench-empty",
+                isMobile ? "min-h-[50vh]" : "h-full"
             )}>
-                <Lock className="h-8 w-8 text-muted-foreground/60" />
-                <div className="space-y-1">
-                    <h3 className="text-sm font-medium">{t("emptyTitle")}</h3>
-                    <p className="text-muted-foreground text-[13px] max-w-[280px]">
-                        {isMobile
-                            ? t("emptyHintMobile")
-                            : t("emptyHintDesktop")}
-                    </p>
-                </div>
-                <div className={cn("flex flex-col items-center gap-2", isMobile && "mt-4")}>
-                    {isMobile && (
-                        <AddPasswordDialog>
-                            <Button size="lg">
-                                <Plus className="mr-2 h-4 w-4" /> {t("addPassword")}
-                            </Button>
-                        </AddPasswordDialog>
-                    )}
+                <Lock strokeWidth={1.65} aria-hidden />
+                <h1 className="foundation-title text-foreground">{t("emptyTitle")}</h1>
+                <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+                    <AddPasswordDialog>
+                        <Button>
+                            <Plus className="size-4" aria-hidden /> {t("addPassword")}
+                        </Button>
+                    </AddPasswordDialog>
                     <ImportExportDialog>
-                        <Button variant="outline" size={isMobile ? "lg" : "default"}>
+                        <Button variant="outline">
                             <FileJson className="mr-2 h-4 w-4" /> {t("importExport")}
                         </Button>
                     </ImportExportDialog>
@@ -376,7 +367,7 @@ export function PasswordList() {
         )}>
             {/* Mobile Header */}
             {isMobile && (
-                <div className="sticky top-0 z-50 glass-bar border-b border-border pb-4 pt-2 shrink-0">
+                <div className="sticky top-0 z-50 shrink-0 border-b border-border bg-background pb-3 pt-2">
                     <div className="flex items-center gap-2 px-4 py-2">
                         <div className="relative flex-1 h-10">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-muted-foreground" />
@@ -406,7 +397,7 @@ export function PasswordList() {
                                 className={cn(
                                     "h-8 w-8 rounded-md",
                                     viewMode === "grid"
-                                        ? "bg-card text-foreground shadow-elev-1 hover:bg-card"
+                                        ? "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle"
                                         : "text-muted-foreground hover:text-foreground"
                                 )}
                                 onClick={() => setViewMode("grid")}
@@ -420,7 +411,7 @@ export function PasswordList() {
                                 className={cn(
                                     "h-8 w-8 rounded-md",
                                     viewMode === "list"
-                                        ? "bg-card text-foreground shadow-elev-1 hover:bg-card"
+                                        ? "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle"
                                         : "text-muted-foreground hover:text-foreground"
                                 )}
                                 onClick={() => setViewMode("list")}
@@ -498,7 +489,7 @@ export function PasswordList() {
 
             {/* Desktop Search Bar */}
             {!isMobile && (
-                <div className="flex gap-2 items-center z-40 shrink-0 pb-4">
+                <div className="workbench-bar workbench-bar--flush z-40 mb-3">
                     <div className="relative flex-1">
                         <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                         <Input
@@ -525,7 +516,7 @@ export function PasswordList() {
                                 value="grid"
                                 size="sm"
                                 aria-label={t("gridViewAria")}
-                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-elev-1 text-muted-foreground"
+                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-primary-subtle data-[state=on]:text-sidebar-accent-foreground text-muted-foreground"
                             >
                                 <LayoutGrid className="h-4 w-4" />
                             </ToggleGroupItem>
@@ -533,7 +524,7 @@ export function PasswordList() {
                                 value="list"
                                 size="sm"
                                 aria-label={t("listViewAria")}
-                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-elev-1 text-muted-foreground"
+                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-primary-subtle data-[state=on]:text-sidebar-accent-foreground text-muted-foreground"
                             >
                                 <List className="h-4 w-4" />
                             </ToggleGroupItem>
@@ -673,7 +664,7 @@ export function PasswordList() {
                             )}
                         </div>
                     ) : (
-                        <div className="rounded-xl border border-border bg-card shadow-elev-1 overflow-hidden">
+                        <div className="workbench-frame overflow-hidden">
                             <Table>
                                 <TableHeader>
                                     <TableRow className="hover:bg-transparent">

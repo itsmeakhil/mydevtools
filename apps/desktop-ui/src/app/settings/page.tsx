@@ -28,7 +28,7 @@ import { Briefcase } from 'lucide-react'
 
 // Segmented-control item for the theme picker (matches the TabsList look).
 const THEME_ITEM =
-  'h-7 min-w-0 rounded-[7px] px-2.5 text-muted-foreground hover:bg-transparent data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-elev-1'
+  'h-7 min-w-0 px-2.5'
 
 export default function SettingsPage() {
   const t = useTranslations('SettingsPage')
@@ -69,22 +69,20 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="flex-1 w-full max-w-[720px] mx-auto space-y-6 p-6 md:p-8 pt-20 lg:pt-8">
+    <div className="settings-page flex-1 space-y-6">
       <div className="space-y-1">
+        <h1 className="foundation-page-title">{t('title')}</h1>
+        <p className="text-muted-foreground">{t('subtitle')}</p>
         {activeWorkspace ? (
           <p className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
             <Briefcase className="h-3.5 w-3.5" />
             <span className="truncate max-w-[160px] sm:max-w-none">{activeWorkspace.name}</span>
           </p>
-        ) : (
-          <p className="text-[13px] text-muted-foreground">Workspace</p>
-        )}
-        <h2 className="text-2xl font-semibold tracking-[-0.01em]">{t('title')}</h2>
-        <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
+        ) : null}
       </div>
 
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="mb-6 h-auto flex-wrap justify-start">
+        <TabsList className="mb-5 h-auto max-w-full flex-wrap justify-start">
           <TabsTrigger value="profile" className="gap-1.5">
             <User className="h-3.5 w-3.5" />
             {t('userProfile.title')}
@@ -116,7 +114,7 @@ export default function SettingsPage() {
                 type="single"
                 value={theme}
                 onValueChange={(value) => value && setTheme(value)}
-                className="justify-start gap-0 rounded-[10px] bg-foreground/[0.06] p-[3px]"
+                className="justify-start gap-0 rounded-[var(--radius-group)] bg-muted p-0.5"
               >
                 <ToggleGroupItem value="light" className={THEME_ITEM} aria-label={t('appearance.themes.light')} title={t('appearance.themes.light')}>
                   <Sun className="h-4 w-4" />

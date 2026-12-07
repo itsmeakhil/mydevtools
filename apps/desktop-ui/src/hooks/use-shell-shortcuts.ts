@@ -10,6 +10,8 @@ export function useShellShortcuts() {
   const isApple = useSyncExternalStore(subscribe, getIsApple, getServerIsApple)
   return {
     openPalette: isApple ? '⌘K' : 'Ctrl+K',
+    noteFocusMode: isApple ? '⌘⇧F' : 'Ctrl+Shift+F',
+    submit: isApple ? '⌘↩' : 'Ctrl+Enter',
     toggleSidebar: isApple ? '⌃⌘S' : undefined,
   }
 }

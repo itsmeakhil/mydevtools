@@ -262,12 +262,6 @@ interface ToolSidebarLayoutProps {
   sidebar: React.ReactNode
   children: React.ReactNode
   className?: string
-  /**
-   * Let the frosted content pane show through the main column. For tools whose
-   * content already sits on its own `.glass-card` panels; editors and grids keep
-   * the default solid background.
-   */
-  glass?: boolean
 }
 
 export function ToolSidebarLayout({
@@ -280,7 +274,6 @@ export function ToolSidebarLayout({
   sidebar,
   children,
   className,
-  glass = false,
 }: ToolSidebarLayoutProps) {
   const t = useTranslations('ToolSidebar')
   const isMobile = useIsMobile()
@@ -383,25 +376,27 @@ export function ToolSidebarLayout({
     (e: React.PointerEvent<HTMLDivElement>) => {
       const origin = dragOriginRef.current
       if (!origin) return
-      setWidth(toolId, origin.width + (e.clientX - origin.x))
+      const direction = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1
+      setWidth(toolId, origin.width + direction * (e.clientX - origin.x))
     },
     [setWidth, toolId],
   )
 
   const onHandlePointerUp = React.useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     dragOriginRef.current = null
-    e.currentTarget.releasePointerCapture(e.pointerId)
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
     document.body.style.userSelect = ''
   }, [])
 
   const onHandleKeyDown = React.useCallback(
     (e: React.KeyboardEvent) => {
+      const direction = getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1
       if (e.key === 'ArrowLeft') {
         e.preventDefault()
-        setWidth(toolId, width - 16)
+        setWidth(toolId, width - 16 * direction)
       } else if (e.key === 'ArrowRight') {
         e.preventDefault()
-        setWidth(toolId, width + 16)
+        setWidth(toolId, width + 16 * direction)
       } else if (e.key === 'Home') {
         e.preventDefault()
         resetWidth(toolId)
@@ -416,9 +411,9 @@ export function ToolSidebarLayout({
       ref={panelRef}
       tabIndex={-1}
       aria-label={title}
-      className="flex h-full min-h-0 flex-col border-r border-border bg-muted/40 outline-none"
+      className="workbench-sidebar flex h-full min-h-0 flex-col outline-none"
     >
-      <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
+      <div className="workbench-bar flex-nowrap justify-between">
         <div className="flex min-w-0 items-center gap-2 text-[13px] font-semibold">
           <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
           <span className="truncate">{title}</span>
@@ -467,7 +462,7 @@ export function ToolSidebarLayout({
   return (
     <ToolSidebarContext.Provider value={ctx}>
       <RailRegistrationContext.Provider value={railRegistration}>
-        <div className={cn('flex h-full min-h-0 w-full overflow-hidden', className)}>
+        <div className={cn('flex h-full min-h-0 w-full overflow-hidden bg-background', className)}>
           {/* Mounted even while collapsed. Two reasons: rail entries are published
               by hooks inside the body and an unmounted body cannot publish, and
               unmounting threw away the body's search text, expanded tree groups
@@ -490,9 +485,10 @@ export function ToolSidebarLayout({
                 onPointerDown={onHandlePointerDown}
                 onPointerMove={onHandlePointerMove}
                 onPointerUp={onHandlePointerUp}
+                onPointerCancel={onHandlePointerUp}
                 onDoubleClick={() => resetWidth(toolId)}
                 onKeyDown={onHandleKeyDown}
-                className="absolute inset-y-0 -right-0.5 z-10 w-1 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-primary/40 focus-visible:bg-primary/60 focus-visible:outline-none"
+                className="foundation-focus absolute inset-y-0 -end-1 z-10 w-2 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-accent/75 focus-visible:bg-accent"
               />
             </div>
           )}
@@ -526,7 +522,7 @@ export function ToolSidebarLayout({
             />
           )}
 
-          <div className={cn('relative flex min-w-0 flex-1 flex-col overflow-hidden', !glass && 'bg-background')}>
+          <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
             {children}
           </div>
         </div>

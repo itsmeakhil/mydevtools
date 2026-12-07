@@ -194,7 +194,7 @@ export function SnippetManagerTool() {
       if (list.length === 0) {
         const id = add({
           title: t("defaultSnippetTitle"),
-          code: t("defaultSnippetCode"),
+          code: t.raw("defaultSnippetCode"),
           language: SNIPPET_LANGUAGE_AUTO,
         });
         setSelectedId(id);
@@ -245,7 +245,7 @@ export function SnippetManagerTool() {
           const created = await createCodeSnippetApi({
             title: t("defaultSnippetTitle"),
             language: SNIPPET_LANGUAGE_AUTO,
-            code: t("defaultSnippetCode"),
+            code: t.raw("defaultSnippetCode"),
           }, key);
           if (cancelled) return;
           importSnippets([created]);
@@ -899,7 +899,7 @@ export function SnippetManagerTool() {
           </div>
 
           {/* Editor card */}
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card">
+          <div className="workbench-frame flex min-h-0 flex-1 flex-col overflow-hidden">
             {editorPanel}
           </div>
         </div>
@@ -985,7 +985,7 @@ export function SnippetManagerTool() {
       sidebar={snippetPanel}
     >
       <div className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 overflow-hidden bg-card">
+        <div className="workbench-pane min-h-0 flex-1 overflow-hidden">
           {editorPanel}
         </div>
       </div>

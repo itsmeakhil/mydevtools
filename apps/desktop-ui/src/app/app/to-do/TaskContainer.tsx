@@ -251,7 +251,6 @@ export const TaskContainer = () => {
       toolId="to-do"
       icon={Folder}
       title={tPage("myTasksTitle")}
-      glass
       sidebar={
         <div className="flex min-h-0 flex-1 flex-col">
           <ToolSidebarFilterList
@@ -272,14 +271,14 @@ export const TaskContainer = () => {
     >
     {/* `todo-app` scopes the Tasks CSS (status dots, tokens). The tab registry
         mounts page.tsx without layout.tsx, so the wrapper there never applies. */}
-    <div className="todo-app h-full min-h-0 w-full flex flex-col overflow-hidden relative mobile-nav-offset paper-grain">
+    <div className="todo-app h-full min-h-0 w-full flex flex-col overflow-hidden relative mobile-nav-offset">
       <div role="status" aria-live="polite" className="sr-only">
         {liveStatsMessage}
       </div>
       {/* Mobile-specific Header */}
       {isMobile && (
         <div
-          className="glass-bar sticky top-0 z-50 border-b border-border pb-2"
+          className="sticky top-0 z-50 border-b border-border bg-background pb-2"
           style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 0.5rem)" }}
         >
           <div className="flex items-center gap-2 px-4 py-2">
@@ -385,9 +384,9 @@ export const TaskContainer = () => {
       )}>
         {/* Desktop Header */}
         {!isMobile && (
-          <div className="glass-card rounded-xl text-card-foreground">
-            <CardHeader className="p-3 md:pb-3">
-              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2 border-b border-border px-1 pb-3">
+          <div className="shrink-0 border-b border-border">
+            <CardHeader className="px-0 pb-3 pt-0">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
                 <p className="text-[13px] font-medium tabular-nums text-foreground">
                   {tPage("statsLineDesktop", { total: allTaskStats.total, percent: completionRate })}
                 </p>
@@ -414,9 +413,9 @@ export const TaskContainer = () => {
               </div>
 
               {/* Enhanced Toolbar */}
-              <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+              <div className="flex flex-wrap items-center gap-2">
                 {/* Enhanced Search */}
-                <div className="relative flex-1">
+                <div className="relative min-w-32 flex-1">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     ref={searchInputRef}
@@ -525,7 +524,7 @@ export const TaskContainer = () => {
                       value="kanban"
                       aria-label={tFilters("kanban")}
                       size="sm"
-                      className="h-8 px-3 data-[state=on]:bg-card data-[state=on]:shadow-elev-1 transition-colors"
+                      className="h-8 px-3 data-[state=on]:bg-primary-subtle transition-colors"
                     >
                       <LayoutGrid className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline ml-1.5 text-xs font-medium">{tFilters("kanban")}</span>
@@ -534,7 +533,7 @@ export const TaskContainer = () => {
                       value="list"
                       aria-label={tFilters("list")}
                       size="sm"
-                      className="h-8 px-3 data-[state=on]:bg-card data-[state=on]:shadow-elev-1 transition-colors"
+                      className="h-8 px-3 data-[state=on]:bg-primary-subtle transition-colors"
                     >
                       <List className="h-3.5 w-3.5" />
                       <span className="hidden sm:inline ml-1.5 text-xs font-medium">{tFilters("list")}</span>
@@ -681,8 +680,8 @@ export const TaskContainer = () => {
                 </div>
               ) : (
                 /* Desktop List View - With Card Wrapper */
-                <div className="glass-card rounded-xl text-card-foreground flex-1 overflow-hidden flex flex-col">
-                  <CardContent className="p-2 md:p-4 flex-1 overflow-y-auto">
+                <div className="workbench-frame flex flex-1 flex-col overflow-hidden">
+                  <CardContent className="flex-1 overflow-y-auto p-2">
                     <TaskList
                       tasks={sortedTasks}
                       isLoading={isLoading}

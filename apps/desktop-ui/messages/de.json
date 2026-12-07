@@ -1850,7 +1850,7 @@
       "executing": "Läuft… {seconds}s",
       "sessionNotice": "Jede Ausführung öffnet eine neue Sitzung. Senden Sie BEGIN und COMMIT in derselben Ausführung, sonst wird die Transaktion zurückgerollt.",
       "emptyTitle": "Noch keine Ergebnisse",
-      "emptyHint": "Ausführen drücken oder ⌘↩",
+      "emptyHint": "Ausführen drücken oder {shortcut}",
       "filePath": "Datenbankdatei",
       "filePathHint": "Fügen Sie einen vollständigen Pfad ein. Anführungszeichen und file://-URLs werden bereinigt.",
       "readOnlyHintSqlite": "Öffnet die Datei schreibgeschützt, sodass das System den Schreibvorgang ablehnt, nicht die Oberfläche."

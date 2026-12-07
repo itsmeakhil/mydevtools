@@ -217,13 +217,13 @@ export function EnvironmentSetList() {
                 {isLoading ? (
                     <p className="text-muted-foreground text-sm">{t("loading")}</p>
                 ) : sets.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
+                    <div className="workbench-empty">
                         <FileCode2 className="h-8 w-8 mb-3 text-muted-foreground/60" />
                         <p className="text-sm font-medium text-foreground">{t("emptyTitle")}</p>
                         <p className="text-[13px] mt-1 max-w-sm">{t("emptyHint")}</p>
                     </div>
                 ) : filtered.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
+                    <div className="workbench-empty">
                         <Search className="h-8 w-8 mb-3 text-muted-foreground/60" />
                         <p className="text-sm font-medium text-foreground">{t("noResultsTitle")}</p>
                         <p className="text-[13px] mt-1 max-w-sm">{t("noResultsHint")}</p>
@@ -234,7 +234,7 @@ export function EnvironmentSetList() {
                             {filtered.map((entry) => (
                                 <Card
                                     key={entry.id}
-                                    className="flex flex-col rounded-xl shadow-elev-1"
+                                    className="workbench-frame flex flex-col"
                                 >
                                     <CardHeader className="pb-2 space-y-1">
                                         <CardTitle className="text-[15px] font-semibold leading-tight">

@@ -285,7 +285,7 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }
                 className="flex-1 flex flex-col min-h-0"
             >
                 <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
-                    <TabsList className="max-w-full overflow-x-auto no-scrollbar [&>*]:shrink-0">
+                    <TabsList className="h-auto max-w-full flex-wrap justify-start [&>*]:shrink-0">
                         {streamEvents && (
                             <TabsTrigger value="stream" className="flex items-center gap-1.5">
                                 {t("streamTab")}
@@ -392,7 +392,7 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }
                         ))}
                     </div>
                 )}
-                <div className="mt-3 rounded-xl border border-border overflow-hidden flex-1 min-h-0 relative bg-card">
+                <div className="workbench-frame relative mt-3 min-h-0 flex-1 overflow-hidden">
                     <TabsContent value="body" className="mt-0 h-full absolute inset-0 flex flex-col">
                         {truncated && !response.isBase64 && (
                             <div className="flex items-center gap-2 px-3 py-2 text-xs bg-warning/10 border-b border-warning/25 shrink-0">

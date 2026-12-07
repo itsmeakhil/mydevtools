@@ -143,10 +143,10 @@ function ToolSidebarRowImpl({
         }}
         style={{ paddingLeft: 8 + level * 12 }}
         className={cn(
-          'flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg pr-2.5 text-left text-[13px] transition-colors',
+          'foundation-focus foundation-focus-inset flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-[var(--radius-control)] pe-2.5 text-start transition-colors',
           active
-            ? 'bg-primary/[0.12] font-medium text-foreground'
-            : 'text-foreground/80 hover:bg-foreground/[0.05] hover:text-foreground',
+            ? 'foundation-selected font-semibold'
+            : 'text-muted-foreground hover:bg-accent hover:text-foreground',
         )}
       >
         {Icon && <Icon className={cn('size-4 shrink-0', active ? 'text-primary' : 'text-muted-foreground')} aria-hidden />}
@@ -187,7 +187,7 @@ export function ToolSidebarEmpty({
   action?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
+    <div className="workbench-empty">
       <Icon className="h-8 w-8 text-muted-foreground/60" aria-hidden />
       <p className="text-[13px] text-muted-foreground">{message}</p>
       {action}

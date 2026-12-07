@@ -1850,7 +1850,7 @@
       "executing": "正在运行… {seconds} 秒",
       "sessionNotice": "每次运行都会新开一个会话。请在同一次运行中发送 BEGIN 和 COMMIT，否则事务会被回滚。",
       "emptyTitle": "暂无结果",
-      "emptyHint": "按运行或 ⌘↩",
+      "emptyHint": "按运行或 {shortcut}",
       "filePath": "数据库文件",
       "filePathHint": "粘贴完整路径。引号和 file:// 地址会自动清理。",
       "readOnlyHintSqlite": "以只读方式打开文件，因此拒绝写入的是系统而非界面。"

@@ -2,7 +2,6 @@
 
 import { apiFetch, sendProxyRequest } from "@/lib/desktop/api-fetch";
 import * as React from "react"
-import { Card } from "@/components/ui/card"
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable"
 import { RequestPanel } from "./request-panel"
 import { RequestTabs } from "./request-tabs"
@@ -44,7 +43,7 @@ import {
 import type { ScriptContext } from "./workers/scripts-runner.worker"
 import { useTranslations } from "next-intl"
 import { toast } from "sonner"
-import { useIsMobile } from "@/components/hooks/use-mobile"
+import { useWorkbenchWidth } from "@/components/tools/use-workbench-width"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { FolderOpen, MoreVertical, MoreHorizontal, Cookie, Download, Activity, Keyboard, Send, Save, Plus, Plug, Boxes, X, Copy, ArrowRight, ArrowLeft, Link2, Terminal, SquareTerminal, Layers, Network, Puzzle } from "lucide-react"
@@ -149,7 +148,8 @@ function ApiClientInner() {
     // the next request's variable substitution. Cleared on tab close.
     const sessionVarsRef = React.useRef<Record<string, string>>({})
 
-    const isMobile = useIsMobile()
+    const { ref: workbenchRef, wide } = useWorkbenchWidth(840)
+    const isMobile = !wide
     const [mobilePanel, setMobilePanel] = React.useState<'request' | 'response'>('request')
     const [envMgrOpen, setEnvMgrOpen] = React.useState(false)
     const [codeGenOpen, setCodeGenOpen] = React.useState(false)
@@ -1445,11 +1445,11 @@ function ApiClientInner() {
             sidebar={<CollectionsSidebar onLoadRequest={handleLoadRequest} />}
             className="mobile-nav-offset"
         >
-            <div className="flex-1 flex flex-col gap-3 min-w-0 h-full">
-                <div className="flex flex-wrap justify-between items-center gap-2 px-4 pt-3">
+            <div ref={workbenchRef} className="flex h-full min-w-0 flex-1 flex-col">
+                <div className="workbench-bar justify-between">
                     {/* The panel header carries "Collections"; without this the tool
                         itself was unnamed, and unnamed entirely once collapsed. */}
-                    <h1 className="text-[15px] font-semibold tracking-[-0.01em]">{tNav("apiClient")}</h1>
+                    <h1 className="foundation-title">{tNav("apiClient")}</h1>
                     <div className="flex flex-wrap items-center gap-2 ml-auto">
                         {isMobile ? (
                             /* Mobile: secondary actions collapsed into dropdown */
@@ -1653,7 +1653,7 @@ function ApiClientInner() {
                     </div>
                 </div>
 
-                <Card className="flex-1 flex flex-col overflow-hidden">
+                <div className="workbench-pane flex flex-1 flex-col overflow-hidden">
                     <TabBar
                         tabs={tabs}
                         activeTabId={activeTabId}
@@ -1667,12 +1667,13 @@ function ApiClientInner() {
 
                     {/* Mobile Request/Response tab switcher */}
                     {isMobile && (
-                        <div className="flex shrink-0 bg-foreground/[0.06] p-[3px] gap-1 mx-2 mt-2 mb-1 rounded-[10px]">
+                        <div className="mx-3 mb-1 mt-2 flex shrink-0 gap-1 rounded-[var(--radius-group)] bg-muted p-0.5">
                             <button
                                 onClick={() => setMobilePanel('request')}
-                                className={`flex-1 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                                aria-pressed={mobilePanel === 'request'}
+                                className={`foundation-focus min-h-8 flex-1 rounded-[var(--radius-control)] px-3 font-medium transition-colors ${
                                     mobilePanel === 'request'
-                                        ? 'bg-card text-foreground shadow-elev-1'
+                                        ? 'foundation-selected'
                                         : 'text-muted-foreground hover:text-foreground'
                                 }`}
                             >
@@ -1680,9 +1681,10 @@ function ApiClientInner() {
                             </button>
                             <button
                                 onClick={() => setMobilePanel('response')}
-                                className={`flex-1 rounded-[7px] px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                                aria-pressed={mobilePanel === 'response'}
+                                className={`foundation-focus min-h-8 flex-1 rounded-[var(--radius-control)] px-3 font-medium transition-colors ${
                                     mobilePanel === 'response'
-                                        ? 'bg-card text-foreground shadow-elev-1'
+                                        ? 'foundation-selected'
                                         : 'text-muted-foreground hover:text-foreground'
                                 }`}
                             >
@@ -1723,7 +1725,7 @@ function ApiClientInner() {
                                     className={`h-full overflow-y-auto${mobilePanel === 'request' ? '' : ' hidden'}`}
                                     onScroll={(e) => { scrollMemory.current.request = (e.target as HTMLDivElement).scrollTop }}
                                 >
-                                    <div className="p-4 flex flex-col gap-6 min-h-full">
+                                    <div className="flex min-h-full flex-col gap-3 p-3">
                                         <RequestPanel
                                             method={activeTab.method}
                                             setMethod={handleMethodChange}
@@ -1778,7 +1780,7 @@ function ApiClientInner() {
                                     className={`h-full overflow-y-auto${mobilePanel === 'response' ? '' : ' hidden'}`}
                                     onScroll={(e) => { scrollMemory.current.response = (e.target as HTMLDivElement).scrollTop }}
                                 >
-                                    <div className="p-4">
+                                    <div className="h-full min-h-0 p-4">
                                         <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} />
                                     </div>
                                 </div>
@@ -1804,7 +1806,7 @@ function ApiClientInner() {
                             </ResizablePanelGroup>
                         )}
                     </div>
-                </Card>
+                </div>
             </div>
         </ToolSidebarLayout>
     )

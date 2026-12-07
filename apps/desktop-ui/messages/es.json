@@ -1850,7 +1850,7 @@
       "executing": "Ejecutando… {seconds}s",
       "sessionNotice": "Cada ejecución abre una sesión nueva. Envía BEGIN y COMMIT en la misma ejecución o la transacción se revertirá.",
       "emptyTitle": "Aún no hay resultados",
-      "emptyHint": "Pulsa Ejecutar o ⌘↩",
+      "emptyHint": "Pulsa Ejecutar o {shortcut}",
       "filePath": "Archivo de base de datos",
       "filePathHint": "Pega una ruta completa. Las comillas y las URL file:// se limpian automáticamente.",
       "readOnlyHintSqlite": "Abre el archivo en solo lectura, de modo que la escritura la rechaza el sistema, no la interfaz."

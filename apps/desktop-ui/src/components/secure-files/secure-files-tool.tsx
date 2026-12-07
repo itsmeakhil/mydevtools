@@ -600,7 +600,7 @@ export function SecureFilesTool() {
     <ToolSidebarLayout toolId="secure-files" icon={FolderLock} title={t("title")} actions={actions} sidebar={sidebar} className="bg-background mobile-nav-offset">
       <div className="flex h-full min-h-0 flex-col">
         {/* Toolbar */}
-        <div className="flex min-h-11 shrink-0 flex-wrap items-center gap-2 border-b border-border px-4 py-1.5">
+        <div className="workbench-bar">
           <nav className="flex min-w-0 flex-1 items-center gap-1 text-[13px]" aria-label={t("breadcrumb")}>
             {showOverview ? (
               <span className="truncate font-medium">{t("overview")}</span>

@@ -38,10 +38,10 @@ export function UnifiedTabBar({
     // Defensive: a malformed entry would crash the whole strip on `tab.id`.
     const safeTabs = tabs.filter((tab): tab is UnifiedTab => !!tab && typeof tab.id === "string");
 
-    if (safeTabs.length === 0) return <div className="h-9 border-b border-border bg-muted/40" />;
+    if (safeTabs.length === 0) return null;
 
     return (
-        <div className="flex h-9 items-center border-b border-border bg-muted/40">
+        <div className="flex h-10 items-center border-b border-border bg-background">
             <ScrollArea className="flex-1 w-full whitespace-nowrap">
                 <div className="flex items-center px-1">
                     {safeTabs.map((tab) => {

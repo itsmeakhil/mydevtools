@@ -244,7 +244,7 @@ export function ApiKeyList() {
             </div>
 
             {!isLoading && filteredSorted.length === 0 && (
-                <div className="flex flex-col items-center justify-center text-center py-20 px-4 text-muted-foreground">
+                <div className="workbench-empty">
                     <KeyRound className="h-8 w-8 text-muted-foreground/60 mb-3" />
                     <p className="text-sm font-medium text-foreground">
                         {entries.length === 0 ? "No API keys yet" : "No matches"}
@@ -272,7 +272,7 @@ export function ApiKeyList() {
                     return (
                         <Card
                             key={entry.id}
-                            className="group overflow-hidden rounded-xl shadow-elev-1"
+                            className="workbench-frame group overflow-hidden"
                         >
                             <CardContent className="p-4 space-y-3">
                                 <div className="flex items-start justify-between gap-2">

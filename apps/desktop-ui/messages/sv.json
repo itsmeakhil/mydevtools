@@ -1850,7 +1850,7 @@
       "executing": "Kör… {seconds}s",
       "sessionNotice": "Varje körning öppnar en ny session. Skicka BEGIN och COMMIT i samma körning, annars återställs transaktionen.",
       "emptyTitle": "Inga resultat ännu",
-      "emptyHint": "Tryck på Kör eller ⌘↩",
+      "emptyHint": "Tryck på Kör eller {shortcut}",
       "filePath": "Databasfil",
       "filePathHint": "Klistra in en fullständig sökväg. Citattecken och file://-adresser rensas automatiskt.",
       "readOnlyHintSqlite": "Öppnar filen skrivskyddad, så det är systemet som nekar skrivningen, inte gränssnittet."

@@ -212,9 +212,9 @@ export default function DataExplorerPage() {
     const body = (() => {
         if (!activeTab) {
             return (
-                <div className="flex h-full flex-col items-center justify-center gap-2 p-8 text-center">
+                <div className="workbench-empty h-full">
                     <IconDatabase className="h-8 w-8 text-muted-foreground/60" />
-                    <h2 className="text-sm font-medium">{t("noTabsTitle")}</h2>
+                    <h2 className="foundation-title text-foreground">{t("noTabsTitle")}</h2>
                     <p className="max-w-sm text-[13px] text-muted-foreground">{t("noTabsBody")}</p>
                 </div>
             );
@@ -222,7 +222,7 @@ export default function DataExplorerPage() {
         const adapter = getAdapter(activeTab.sourceId);
         if (!adapter || !activeConnection?.config) {
             return (
-                <div className="flex h-full flex-col items-center justify-center gap-2 p-8 text-center">
+                <div className="workbench-empty h-full">
                     <IconAlertTriangle className="h-8 w-8 text-warning" />
                     <h2 className="text-sm font-medium">{t("unsupportedSource")}</h2>
                     <p className="max-w-sm text-[13px] text-muted-foreground">
@@ -278,7 +278,7 @@ export default function DataExplorerPage() {
                     onTabClose={closeTab}
                     onCloseAll={closeAllTabs}
                 />
-                <div className="min-h-0 flex-1 bg-card">{body}</div>
+                <div className="workbench-pane flex-1">{body}</div>
             </div>
             <ConnectionDialog
                 open={connectionDialogOpen}

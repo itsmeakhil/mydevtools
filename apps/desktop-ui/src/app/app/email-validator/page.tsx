@@ -3,7 +3,7 @@ import { DesktopOnlineGate } from "@/components/desktop/desktop-online-gate";
 export default function EmailValidatorPage() {
     return (
         <DesktopOnlineGate toolName="Email Validator">
-            <div className="h-full w-full min-h-0 p-2 md:p-4">
+            <div className="h-full w-full min-h-0">
                 <EmailValidator />
             </div>
         </DesktopOnlineGate>

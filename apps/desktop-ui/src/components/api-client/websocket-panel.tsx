@@ -185,7 +185,7 @@ export function WebSocketPanel({ tab, onUpdate }: WebSocketPanelProps) {
             </div>
 
             <div className="grid grid-rows-[1fr_auto] gap-3 flex-1 min-h-0">
-                <div className="border border-border rounded-xl flex flex-col bg-card shadow-elev-1 overflow-hidden min-h-0">
+                <div className="workbench-frame flex flex-col overflow-hidden min-h-0">
                     <div className="flex items-center justify-between h-11 px-4 border-b border-border text-[13px] font-semibold">
                         <span>{t("transcript", { count: state.messages.length })}</span>
                         <Button size="sm" variant="ghost" onClick={clearTranscript} disabled={state.messages.length === 0}>
@@ -227,7 +227,7 @@ export function WebSocketPanel({ tab, onUpdate }: WebSocketPanelProps) {
                     </ScrollArea>
                 </div>
 
-                <div className="border border-border rounded-xl bg-card shadow-elev-1 p-3 space-y-2">
+                <div className="workbench-frame p-3 space-y-2">
                     <div className="text-[13px] font-semibold">
                         {t("compose")}
                     </div>

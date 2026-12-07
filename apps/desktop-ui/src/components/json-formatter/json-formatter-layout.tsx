@@ -3,7 +3,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard'
 import { useTranslations } from 'next-intl'
-import { useIsMobile } from '@/components/hooks/use-mobile'
+import { useWorkbenchWidth } from '@/components/tools/use-workbench-width'
 import {
   IconAlignLeft,
   IconArrowsMinimize,
@@ -11,6 +11,7 @@ import {
   IconChevronDown,
   IconCopy,
   IconDeviceFloppy,
+  IconDots,
   IconFilePlus,
   IconFolderOpen,
   IconJson,
@@ -25,10 +26,10 @@ import { toast } from 'sonner'
 import type { Mode, Content, OnChangeStatus } from 'vanilla-jsoneditor'
 import { fetchAllPages } from '@/lib/fetch-all-pages'
 import { docTime, formatDocDate } from '@/lib/json-formatter-docs'
-import { ToolPageHeader } from '@/components/tools/tool-page-header'
+import { ToolShell } from '@/components/tools/tool-shell'
 import { ToolMobileTabs } from '@/components/tools/tool-mobile-tabs'
-import { RevealItem } from '@/components/dashboard/dashboard-reveal'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { apiFetch } from '@/lib/desktop/api-fetch'
 import { repairJSON } from '@/lib/json-utils/repair'
 import { sortKeysDeep } from '@/lib/json-utils/sort'
@@ -119,6 +120,7 @@ const createPaneState = (initialName: string, mode: Mode): PaneState => ({
 
 export function JsonFormatterLayout() {
   const t = useTranslations('JsonFormatter')
+  const tActions = useTranslations('ApiClient.toolbar')
   const { copyToClipboard } = useCopyToClipboard()
   const searchParams = useSearchParams()
   const initialInputParam = searchParams.get('input')
@@ -158,7 +160,8 @@ export function JsonFormatterLayout() {
     createPaneState(t('documentNameTree', { n: 1 }), 'tree' as Mode)
   )
 
-  const isMobile = useIsMobile()
+  const { ref, wide } = useWorkbenchWidth()
+  const isMobile = !wide
   const [activePane, setActivePane] = useState<PaneKey>('left')
   const [loadOpen, setLoadOpen] = useState(false)
   const [loadPane, setLoadPane] = useState<PaneKey>('left')
@@ -401,21 +404,20 @@ export function JsonFormatterLayout() {
     const state = pane === 'left' ? leftPane : rightPane
     const isTextMode = state.mode === ('text' as Mode)
     return (
-      <div className="flex min-h-11 flex-wrap items-center gap-1 border-b border-border px-2 py-1.5">
+      <div className="workbench-bar">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="sm" className="h-8 max-w-[180px] gap-1 px-2">
-              <span className="truncate text-xs font-medium">{state.documentName}</span>
+              <span className="truncate font-semibold">{state.documentName}</span>
               <IconChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="w-60">
             <div className="px-2 py-1.5">
-              <input
+              <Input
                 value={state.documentName}
                 onChange={(event) => handlePaneNameChange(pane, event.target.value)}
                 onKeyDown={(event) => event.stopPropagation()}
-                className="h-8 w-full rounded-md border border-input bg-background px-2.5 text-xs font-medium text-foreground outline-none transition-[color,border-color,box-shadow] duration-150 hover:border-border focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/20"
                 aria-label={pane === 'left' ? t('leftDocNameLabel') : t('rightDocNameLabel')}
               />
             </div>
@@ -435,16 +437,14 @@ export function JsonFormatterLayout() {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <div className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden />
-
-        <div className="flex items-center rounded-lg bg-foreground/[0.05] p-0.5">
+        <div className="flex items-center rounded-[var(--radius-group)] bg-muted p-0.5">
           {MODES.map(({ mode, label, Icon }) => (
             <Tooltip key={mode}>
               <TooltipTrigger asChild>
                 <Button
-                  variant={state.mode === mode ? 'secondary' : 'ghost'}
+                  variant="ghost"
                   size="icon"
-                  className="h-7 w-7"
+                  className={state.mode === mode ? 'foundation-selected size-7' : 'size-7'}
                   onClick={() => handleModeChange(pane, mode)}
                   aria-label={label}
                   aria-pressed={state.mode === mode}
@@ -457,25 +457,20 @@ export function JsonFormatterLayout() {
           ))}
         </div>
 
-        <div className="mx-1 h-5 w-px shrink-0 bg-border" aria-hidden />
-
         {isTextMode && (
           <>
-            {renderToolbarIconButton(t('format'), IconBraces, () => handleFormat(pane))}
-            {renderToolbarIconButton(t('compact'), IconArrowsMinimize, () => handleCompact(pane))}
-            {renderToolbarIconButton(t('repair'), IconWand, () => handleRepair(pane))}
+            <Button size="sm" onClick={() => handleFormat(pane)}>
+              <IconBraces className="size-4" aria-hidden />
+              {t('format')}
+            </Button>
           </>
         )}
-        {renderToolbarIconButton(t('sortKeys'), IconSortAscendingLetters, () =>
-          handleSortKeys(pane)
-        )}
-        {renderToolbarIconButton(t('query'), IconTransform, () => handleQuery(pane))}
-
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ms-auto flex items-center gap-1">
           {renderToolbarIconButton(t('copy'), IconCopy, () => handleCopy(pane))}
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
+                variant="ghost"
                 size="icon"
                 className="h-8 w-8"
                 onClick={() => handleSave(pane)}
@@ -487,6 +482,23 @@ export function JsonFormatterLayout() {
             </TooltipTrigger>
             <TooltipContent>{state.isSaving ? t('saving') : t('save')}</TooltipContent>
           </Tooltip>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="icon" variant="ghost" aria-label={tActions('moreActions')} title={tActions('moreActions')}>
+                <IconDots className="size-4" aria-hidden />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {isTextMode && (
+                <>
+                  <DropdownMenuItem onSelect={() => handleCompact(pane)}><IconArrowsMinimize className="size-4" aria-hidden />{t('compact')}</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => handleRepair(pane)}><IconWand className="size-4" aria-hidden />{t('repair')}</DropdownMenuItem>
+                </>
+              )}
+              <DropdownMenuItem onSelect={() => handleSortKeys(pane)}><IconSortAscendingLetters className="size-4" aria-hidden />{t('sortKeys')}</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => handleQuery(pane)}><IconTransform className="size-4" aria-hidden />{t('query')}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     )
@@ -512,13 +524,8 @@ export function JsonFormatterLayout() {
 
   return (
     <TooltipProvider delayDuration={300}>
-    <div className="relative flex h-full min-h-0 w-full flex-col gap-4 overflow-hidden">
-
-      <RevealItem index={0}>
-        <ToolPageHeader icon={IconJson} title={t('title')} description={t('description')} />
-      </RevealItem>
-
-      {isMobile && (
+    <ToolShell ref={ref} icon={IconJson} title={t('title')} description={t('description')}
+      toolbar={isMobile && (
         <ToolMobileTabs
           value={activePane}
           onValueChange={setActivePane}
@@ -527,11 +534,11 @@ export function JsonFormatterLayout() {
             { value: 'right', label: 'Tree' },
           ]}
         />
-      )}
+      )}>
 
       {isMobile ? (
         /* Mobile: single full-height pane, toggled by tabs */
-        <div className="min-h-0 flex-1 rounded-xl border border-border bg-card shadow-elev-1 overflow-hidden flex flex-col">
+        <div className="workbench-frame flex min-h-0 flex-1 flex-col overflow-hidden">
           {renderPaneToolbar(activePane)}
           <div className="min-h-0 flex-1">{renderEditor(activePane)}</div>
         </div>
@@ -539,7 +546,7 @@ export function JsonFormatterLayout() {
         /* Desktop: side-by-side resizable panes */
         <ResizablePanelGroup
           direction="horizontal"
-          className="min-h-0 flex-1 rounded-xl border border-border bg-card shadow-elev-1 overflow-hidden"
+          className="workbench-frame min-h-0 flex-1 overflow-hidden"
         >
           <ResizablePanel defaultSize={50} minSize={20} className="min-h-0">
             <div className="flex h-full min-h-0 flex-col">
@@ -625,7 +632,7 @@ export function JsonFormatterLayout() {
           </ScrollArea>
         </ResponsiveModalBody>
       </ResponsiveModal>
-    </div>
+    </ToolShell>
     </TooltipProvider>
   )
 }

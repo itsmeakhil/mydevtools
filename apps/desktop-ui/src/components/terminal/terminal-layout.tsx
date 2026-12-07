@@ -126,7 +126,7 @@ function TabBar({ project, isRepo, onWorktreeClosed }: {
   const focusedInProject = !!focusedId && !!activeTab && leafIds(activeTab.layout).includes(focusedId)
 
   return (
-    <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border px-2">
+    <div className="workbench-bar flex-nowrap">
       <div role="tablist" aria-label={project.name} className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
         {project.tabs.map((tab, i) => {
           const active = tab.id === project.activeTabId
@@ -278,8 +278,8 @@ function Empty({ message, action, onAction, secondary, icon: Icon }: {
   secondary?: { label: string; icon: React.ElementType; onClick: () => void }
 }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
-      <Icon className="h-8 w-8 text-muted-foreground/60" aria-hidden />
+    <div className="workbench-empty flex-1">
+      <Icon className="text-muted-foreground" aria-hidden />
       <p className="text-[13px] text-muted-foreground">{message}</p>
       <div className="flex items-center gap-2">
         <Button size="sm" onClick={onAction}>{action}</Button>

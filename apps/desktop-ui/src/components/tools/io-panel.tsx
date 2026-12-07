@@ -18,7 +18,7 @@ export function ToolPanels({
   return (
     <div
       className={cn(
-        'grid min-h-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2',
+        'grid min-h-0 flex-1 grid-cols-1 gap-px bg-border md:grid-cols-2',
         className,
       )}
     >
@@ -54,13 +54,13 @@ export function IOPanel({
   return (
     <div
       className={cn(
-        'flex min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card shadow-elev-1',
+        'workbench-pane flex flex-col overflow-hidden',
         className,
       )}
       {...rest}
     >
       {(label != null || actions != null) && (
-        <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
+        <div className="workbench-bar justify-between">
           <div className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-foreground">
             {label}
           </div>
@@ -92,7 +92,7 @@ export const ToolTextArea = React.forwardRef<
       ref={ref}
       spellCheck={false}
       className={cn(
-        'absolute inset-0 h-full w-full resize-none bg-transparent p-3 text-sm font-mono leading-relaxed outline-none placeholder:text-muted-foreground/50',
+        'foundation-focus foundation-focus-inset absolute inset-0 h-full w-full resize-none bg-transparent p-3 font-mono text-[length:var(--type-body)] leading-5 placeholder:text-muted-foreground',
         className,
       )}
       {...props}

@@ -1850,7 +1850,7 @@
       "executing": "Trwa… {seconds}s",
       "sessionNotice": "Każde uruchomienie otwiera nową sesję. Wyślij BEGIN i COMMIT w jednym uruchomieniu, w przeciwnym razie transakcja zostanie wycofana.",
       "emptyTitle": "Brak wyników",
-      "emptyHint": "Naciśnij Uruchom lub ⌘↩",
+      "emptyHint": "Naciśnij Uruchom lub {shortcut}",
       "filePath": "Plik bazy danych",
       "filePathHint": "Wklej pełną ścieżkę. Cudzysłowy i adresy file:// są usuwane automatycznie.",
       "readOnlyHintSqlite": "Otwiera plik tylko do odczytu, więc zapis odrzuca system, a nie interfejs."

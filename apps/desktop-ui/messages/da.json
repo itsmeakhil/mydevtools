@@ -1850,7 +1850,7 @@
       "executing": "Kører… {seconds}s",
       "sessionNotice": "Hver kørsel åbner en ny session. Send BEGIN og COMMIT i samme kørsel, ellers rulles transaktionen tilbage.",
       "emptyTitle": "Ingen resultater endnu",
-      "emptyHint": "Tryk Kør eller ⌘↩",
+      "emptyHint": "Tryk Kør eller {shortcut}",
       "filePath": "Databasefil",
       "filePathHint": "Indsæt en fuld sti. Anførselstegn og file://-URL'er fjernes automatisk.",
       "readOnlyHintSqlite": "Åbner filen skrivebeskyttet, så det er systemet der afviser skrivningen, ikke brugerfladen."

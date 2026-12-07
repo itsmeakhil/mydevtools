@@ -5,7 +5,7 @@ import { ToolPageHeader } from '@/components/tools/tool-page-header'
 import { cn } from '@/lib/utils'
 
 interface ToolShellProps {
-  /** Shown in the header's icon well. */
+  /** Tool glyph shown next to the title. */
   icon?: React.ElementType
   title: string
   description: React.ReactNode
@@ -13,18 +13,16 @@ interface ToolShellProps {
   offline?: boolean
   /** Row between the header and the content: mode switches, primary actions. */
   toolbar?: React.ReactNode
+  actions?: React.ReactNode
+  ref?: React.Ref<HTMLDivElement>
   children: React.ReactNode
   className?: string
   contentClassName?: string
 }
 
 /**
- * The standard outer frame for a single-page tool: the identity header, an optional toolbar row, then a flex-1 content
- * region — the same skeleton json-formatter/regex-tester use, so every tool
- * opens into the same rhythm instead of its own hand-rolled layout.
- *
- * Horizontal breathing room comes from the tool's page.tsx wrapper
- * (`p-2 md:p-4`), matching every existing tool — the shell adds none itself.
+ * Shared page frame for utilities. The workbench supplies the insets around
+ * the identity header, optional toolbar, and flexible working surface.
  */
 export function ToolShell({
   icon,
@@ -32,14 +30,17 @@ export function ToolShell({
   description,
   offline,
   toolbar,
+  actions,
+  ref,
   children,
   className,
   contentClassName,
 }: ToolShellProps) {
   return (
     <div
+      ref={ref}
       className={cn(
-        'relative flex h-full min-h-0 w-full flex-col gap-4 overflow-hidden',
+        'workbench-page relative flex h-full min-h-0 w-full flex-col overflow-hidden',
         className,
       )}
     >
@@ -48,6 +49,7 @@ export function ToolShell({
         title={title}
         description={description}
         offline={offline}
+        actions={actions}
       />
       {toolbar}
       <div className={cn('flex min-h-0 flex-1 flex-col', contentClassName)}>

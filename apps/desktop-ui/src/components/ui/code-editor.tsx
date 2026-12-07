@@ -56,6 +56,7 @@ export default function CodeEditor({
                 options={{
                     minimap: { enabled: minimap },
                     fontSize: 13,
+                    lineHeight: 20,
                     lineNumbers: 'on',
                     roundedSelection: false,
                     scrollBeyondLastLine: false,

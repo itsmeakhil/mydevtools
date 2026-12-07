@@ -46,9 +46,7 @@ export default function KanbanColumn({
     <div
       ref={setNodeRef}
       className={cn(
-        "flex flex-col h-full rounded-xl p-3 md:p-4 transition-colors duration-150",
-        // Neutral glass column — the status color lives in the header (dot, title, count).
-        "glass-card",
+        "workbench-frame flex h-full min-h-0 flex-col p-3 transition-colors",
         isOver ? "ring-1 ring-primary/60 bg-primary/[0.04]" : ""
       )}
       role="region"
@@ -73,28 +71,26 @@ export default function KanbanColumn({
         <div
           ref={scrollRef}
           className={cn(
-            "flex-1 overflow-y-auto min-h-[200px] max-h-[calc(100vh-300px)] scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent",
-            !shouldVirtualize && "space-y-3"
+            "min-h-0 flex-1 overflow-y-auto",
+            !shouldVirtualize && "space-y-2"
           )}
         >
           {tasks.length === 0 ? (
             <div
               className={cn(
-                "flex flex-col items-center justify-center h-40 text-muted-foreground text-sm rounded-lg border-2 border-dashed transition-all duration-300",
-                isOver
-                  ? "border-primary bg-primary/10 scale-105"
-                  : "border-border/50 hover:border-border"
+                "workbench-empty rounded-[var(--radius-control)] text-[length:var(--type-compact)]",
+                isOver && "foundation-selected"
               )}
               role="status"
               aria-label={tKanban("emptyColumnAria")}
             >
               <div className={cn(
-                "p-3 rounded-full mb-2 transition-colors",
-                isOver ? config.iconBg : "bg-muted/50"
+                "transition-colors",
+                isOver && config.color
               )}>
                 <Icon className={cn(
-                  "h-6 w-6",
-                  isOver ? config.color : "text-muted-foreground/50"
+                  "size-4",
+                  isOver ? config.color : "text-muted-foreground"
                 )} />
               </div>
               <span className={cn(
@@ -104,7 +100,7 @@ export default function KanbanColumn({
                 {isOver ? tKanban("dropHere") : tKanban("noTasksYet")}
               </span>
               {!isOver && config.description && (
-                <p className="text-xs text-muted-foreground/50 mt-1">
+                <p className="text-xs text-muted-foreground">
                   {config.description}
                 </p>
               )}

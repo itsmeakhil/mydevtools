@@ -116,7 +116,7 @@ export function PasswordCard({
             transition={{ duration: 0.2 }}
             className="h-full"
         >
-            <Card className="group h-full flex flex-col rounded-xl border-border bg-card shadow-elev-1 overflow-hidden relative">
+            <Card className="group h-full flex flex-col workbench-frame overflow-hidden relative">
                 <CardHeader className="p-4 pb-3 relative space-y-3">
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-3 overflow-hidden">

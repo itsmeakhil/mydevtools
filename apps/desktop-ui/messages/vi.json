@@ -1850,7 +1850,7 @@
       "executing": "Đang chạy… {seconds}s",
       "sessionNotice": "Mỗi lần chạy mở một phiên mới. Hãy gửi BEGIN và COMMIT trong cùng một lần chạy, nếu không giao dịch sẽ bị hoàn tác.",
       "emptyTitle": "Chưa có kết quả",
-      "emptyHint": "Nhấn Chạy hoặc ⌘↩",
+      "emptyHint": "Nhấn Chạy hoặc {shortcut}",
       "filePath": "Tệp cơ sở dữ liệu",
       "filePathHint": "Dán đường dẫn đầy đủ. Dấu nháy và URL file:// sẽ được dọn tự động.",
       "readOnlyHintSqlite": "Mở tệp ở chế độ chỉ đọc, nên hệ thống mới là bên từ chối ghi, không phải giao diện."

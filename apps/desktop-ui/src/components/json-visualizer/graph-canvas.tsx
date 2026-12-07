@@ -20,13 +20,13 @@ import {
 import { downloadFile } from '@/lib/desktop/save-file'
 
 const TYPE_COLORS: Record<string, string> = {
-  string: '#10b981',
-  number: '#0ea5e9',
-  boolean: '#8b5cf6',
-  null: 'hsl(var(--muted-foreground))',
+  string: 'hsl(var(--writing-icon))',
+  number: 'hsl(var(--data-icon))',
+  boolean: 'hsl(var(--system-icon))',
+  null: 'hsl(var(--text-tertiary))',
 }
 
-const HIT_COLOR = '#f59e0b'
+const HIT_COLOR = 'hsl(var(--warning-ink))'
 
 const MIN_ZOOM = 0.05
 const MAX_ZOOM = 4
@@ -46,6 +46,7 @@ export interface GraphCanvasHandle {
 }
 
 interface GraphCanvasProps {
+  label: string
   graph: JsonGraph
   collapsedIds: ReadonlySet<string>
   onToggleCollapse: (id: string) => void
@@ -56,7 +57,7 @@ interface GraphCanvasProps {
 }
 
 export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function GraphCanvas(
-  { graph, collapsedIds, onToggleCollapse, selectedId, onSelect, searchHits, activeHitId },
+  { label, graph, collapsedIds, onToggleCollapse, selectedId, onSelect, searchHits, activeHitId },
   ref,
 ) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -208,6 +209,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       role="img"
+      aria-label={label}
     >
       <g ref={contentRef} transform={`translate(${transform.x},${transform.y}) scale(${transform.k})`}>
         {layout.edges.map((e) => {
@@ -298,7 +300,7 @@ const GraphNodeView = React.memo(function GraphNodeView({
             fontSize={12}
             fontWeight={600}
             fontFamily="var(--font-geist-mono), ui-monospace, monospace"
-            fill={node.kind === 'array' ? '#8b5cf6' : 'hsl(var(--foreground))'}
+            fill={node.kind === 'array' ? TYPE_COLORS.boolean : 'hsl(var(--foreground))'}
           >
             {truncate(node.label === '$' ? '$ (root)' : node.label, maxChars - 6)}
           </text>

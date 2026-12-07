@@ -1,0 +1,96 @@
+/* Shared working surfaces. Keep these geometries independent of the active tool. */
+.workbench-page {
+  min-inline-size: 0;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: hsl(var(--surface-work));
+}
+
+.workbench-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.625rem;
+  padding: var(--space-1) var(--space-3);
+  border-block-end: 1px solid hsl(var(--border-subtle));
+  background: hsl(var(--surface-work));
+}
+
+.workbench-bar--flush { padding-inline: 0; }
+.workbench-bar.flex-nowrap { flex-wrap: nowrap; }
+
+.workbench-pane {
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: hsl(var(--surface-recess));
+}
+
+.workbench-frame {
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: var(--radius-group);
+  background: hsl(var(--surface-recess));
+}
+
+.workbench-sidebar {
+  border-inline-end: 1px solid hsl(var(--border-subtle));
+  background: hsl(var(--surface-work));
+}
+
+.workbench-form {
+  inline-size: 100%;
+  max-inline-size: 42rem;
+  padding-block: var(--space-4);
+}
+
+.workbench-form-line {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.workbench-form-line > :first-child { flex: 1 1 14rem; }
+
+.workbench-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  color: hsl(var(--text-secondary));
+  text-align: center;
+}
+
+.workbench-empty > svg:first-child { inline-size: 1.5rem; block-size: 1.5rem; }
+
+.settings-page {
+  inline-size: 100%;
+  max-inline-size: 54rem;
+  margin-inline: auto;
+  padding: var(--space-8);
+}
+
+.jse-app-theme,
+html.dark .jse-app-theme.jse-theme-dark {
+  --jse-background-color: hsl(var(--surface-recess));
+  --jse-main-border: 0;
+  --jse-font-size-mono: 0.8125rem;
+  --jse-line-height: 1.25rem;
+  --jse-modal-overlay-background: var(--scrim);
+  --jse-key-color: hsl(var(--request-icon));
+  --jse-value-color-number: hsl(var(--data-icon));
+  --jse-value-color-boolean: hsl(var(--system-icon));
+  --jse-value-color-string: hsl(var(--writing-icon));
+  --jse-value-color-url: hsl(var(--request-icon));
+  --jse-value-color-null: hsl(var(--text-tertiary));
+  --jse-search-match-color: hsl(var(--warning-fill));
+  --jse-search-match-active-color: hsl(var(--state-selected));
+}
+
+@media (max-width: 520px) {
+  .workbench-page { padding-inline: var(--space-2); }
+  .settings-page { padding: var(--space-5) var(--space-4); }
+}

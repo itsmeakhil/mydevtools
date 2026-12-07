@@ -18,7 +18,7 @@ function formatBytes(bytes: number): string {
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border border-border bg-card px-4 py-3 shadow-elev-1">
+    <div className="workbench-frame px-4 py-3">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-xl font-semibold tabular-nums">{value}</div>
       {hint && <div className="mt-0.5 truncate text-[11px] text-muted-foreground">{hint}</div>}
@@ -86,7 +86,7 @@ export function Overview({
         {byType.length === 0 ? (
           <p className="text-xs text-muted-foreground">{t("emptyTitle")}</p>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-elev-1">
+          <div className="overflow-hidden workbench-frame">
             {byType.map((s, i) => (
               <div
                 key={s.type}
@@ -137,7 +137,7 @@ function FileList({
   return (
     <section className="space-y-2">
       <h3 className="text-sm font-medium">{title}</h3>
-      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-elev-1">
+      <div className="overflow-hidden workbench-frame">
         {files.map((f, i) => (
           <button
             key={f.id}

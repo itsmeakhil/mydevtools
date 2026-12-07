@@ -5,6 +5,8 @@ import { apiFetch } from "@/lib/desktop/api-fetch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { TableBody, TableHeader, TableRow } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import { IconAlertTriangle, IconDownload, IconSearch, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -192,8 +194,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
     return (
         <div className="flex flex-col h-full bg-card">
             {/* Toolbar */}
-            <div className="flex h-11 items-center gap-2 px-3 border-b border-border flex-shrink-0">
-                <div className="relative flex-1 max-w-xs">
+            <div className="workbench-bar">
+                <div className="relative min-w-32 max-w-xs flex-1">
                     <IconSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                     <Input
                         className="h-7 pl-8 pr-7 text-[13px]"
@@ -240,15 +242,16 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
             <ScrollArea className="flex-1 min-h-0">
                 <div className="min-w-max">
                     <table className="w-full text-xs border-collapse tabular-nums">
-                        <thead className="sticky top-0 z-10 bg-muted text-[12px] text-muted-foreground">
+                        <TableHeader className="sticky top-0 z-10 text-xs text-muted-foreground">
                             <tr>
-                                <th className="w-10 h-7 px-2 text-left font-medium border-b border-r border-border select-none">
+                                <th scope="col" className="w-10 h-7 px-2 text-right font-medium border-b border-r border-border select-none">
                                     #
                                 </th>
                                 {result.columns.map((col, colIdx) => (
                                     <th
                                         // Two result columns can share a name; the position is the identity.
                                         key={colIdx}
+                                        scope="col"
                                         className="h-7 px-3 text-left font-medium border-b border-r border-border whitespace-nowrap"
                                     >
                                         {col}
@@ -258,8 +261,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                     </th>
                                 ))}
                             </tr>
-                        </thead>
-                        <tbody>
+                        </TableHeader>
+                        <TableBody>
                             {filteredIdx.length === 0 ? (
                                 <tr>
                                     <td
@@ -271,7 +274,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                 </tr>
                             ) : (
                                 filteredIdx.map((origIdx, displayIdx) => (
-                                    <tr key={origIdx} className="hover:bg-foreground/[0.03] group">
+                                    <TableRow key={origIdx} className="group">
                                         <td className="h-7 px-2 text-muted-foreground/70 border-b border-r border-border text-right select-none">
                                             {displayIdx + 1}
                                         </td>
@@ -318,7 +321,10 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                             return (
                                                 <td
                                                     key={colIdx}
-                                                    className="h-7 px-3 border-b border-r border-border max-w-[300px] truncate font-mono"
+                                                    className={cn(
+                                                        "h-7 px-3 border-b border-r border-border max-w-[300px] truncate font-mono",
+                                                        typeof val === "number" && "text-right",
+                                                    )}
                                                     title={isNull ? "NULL" : String(val)}
                                                     onDoubleClick={() => {
                                                         // PK cells are the row identity — not editable in place.
@@ -339,7 +345,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                                                 typeof val === "boolean"
                                                                     ? "text-primary"
                                                                     : typeof val === "number"
-                                                                    ? "text-warning"
+                                                                    ? "text-[hsl(var(--data-icon))]"
                                                                     : ""
                                                             }
                                                         >
@@ -349,10 +355,10 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                                 </td>
                                             );
                                         })}
-                                    </tr>
+                                    </TableRow>
                                 ))
                             )}
-                        </tbody>
+                        </TableBody>
                     </table>
                 </div>
             </ScrollArea>
