@@ -170,6 +170,8 @@ pub struct StatusMap {
 const AFTER_DONE: Duration = Duration::from_secs(2);
 
 impl StatusMap {
+    /// Tests' shorthand for a program-sourced status; the app goes through `apply_from`.
+    #[cfg(test)]
     pub fn apply(&mut self, id: &str, s: TermStatus) -> Option<Transition> {
         self.apply_inner(id, s, Source::Program)
     }
