@@ -7,7 +7,9 @@ import { fetchAllPages } from "@/lib/fetch-all-pages";
 import { apiRequestRaw } from "@/lib/backend-api";
 import { useCipherKey, cipherKeyErrorMessage } from "@/lib/use-cipher-key";
 import { encryptField, decryptField, isEnvelope, type ContentEnvelope } from "@/lib/content-envelope";
-import { setCachedPlainText, deleteCachedPlainText, clearPlainTextCache } from "@/components/notes/notes-helpers";
+import { setCachedPlainText, deleteCachedPlainText, clearPlainTextCache, readPref, writePref } from "@/components/notes/notes-helpers";
+import { OPEN_NOTE_EVENT, takeOpenNote } from "@/lib/notes/open-request";
+import { NOTE_CHANGED_EVENT } from "@/lib/notes/unsaved";
 
 const NOTES_PAGE_SIZE = 500;
 const EMPTY_CONTENT: Map<string, unknown> = new Map();
@@ -30,6 +32,8 @@ interface NotesData {
 interface NotesContent {
     contentById: Map<string, unknown>;
     isContentLoading: boolean;
+    /** Bumps when a note was rewritten outside the editor, which then remounts. */
+    externalRevision: number;
 }
 
 interface NotesUI {
@@ -40,7 +44,7 @@ interface NotesUI {
 }
 
 interface NotesActions {
-    createNote: (parentId?: string | null) => Promise<string>;
+    createNote: (parentId?: string | null, init?: { title: string; content: string }) => Promise<string>;
     updateNote: (id: string, updates: Partial<Note>) => Promise<void>;
     deleteNote: (id: string) => Promise<void>;
     pinNote: (id: string, pinned: boolean) => Promise<void>;
@@ -61,8 +65,19 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
     const [notes, setNotes] = useState<Note[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [isContentLoading, setIsContentLoading] = useState(false);
-    const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
+    const [activeNoteId, setActiveNoteId] = useState<string | null>(() => readPref<string | null>("last", null));
     const [focusMode, setFocusMode] = useState(false);
+
+    useEffect(() => {
+        const open = () => {
+            const id = takeOpenNote();
+            if (id) setActiveNoteId(id);
+        };
+        open(); // a request made before Notes was mounted
+        window.addEventListener(OPEN_NOTE_EVENT, open);
+        return () => window.removeEventListener(OPEN_NOTE_EVENT, open);
+    }, []);
+    useEffect(() => { writePref("last", activeNoteId); }, [activeNoteId]);
     // Decrypted bodies, tagged with the key they were decrypted under: a vault
     // lock/unlock invalidates the whole map on read, with no reset effect.
     const [contentStore, setContentStore] = useState<ContentStore>({ key: null, map: EMPTY_CONTENT });
@@ -154,6 +169,8 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
                 ),
         });
         setNotes([...allNotes].sort((a, b) => a.createdAt.localeCompare(b.createdAt)));
+        // A remembered note may be gone (deleted, or from another workspace).
+        setActiveNoteId((id) => (id && allNotes.some((n) => n.id === id) ? id : null));
     }, [apiRequest]);
 
     // Body of the active note. Runs on cipherKey change too: a note opened while
@@ -188,6 +205,29 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
             .finally(() => { if (!cancelled) setIsContentLoading(false); });
         return () => { cancelled = true; };
     }, [activeNoteId, cipherKey, apiRequest, decryptBody, setContent]);
+
+    const [externalRevision, setExternalRevision] = useState(0);
+    useEffect(() => {
+        const reload = async (e: Event) => {
+            const id = (e as CustomEvent<string>).detail;
+            // Never loaded: opening it will fetch the new body anyway.
+            if (!contentLoadedIds.current.has(id)) return;
+            try {
+                const full = await apiRequest<Note>("GET", `/api/v1/notes/${id}`);
+                if (!full?.id) return;
+                const body = await decryptBody(full);
+                if (lockedIds.current.has(id)) return;
+                setCachedPlainText(id, body);
+                setContent(id, body);
+                setExternalRevision((n) => n + 1);
+            } catch {
+                // Reload on next open rather than keep showing the stale body.
+                contentLoadedIds.current.delete(id);
+            }
+        };
+        window.addEventListener(NOTE_CHANGED_EVENT, reload);
+        return () => window.removeEventListener(NOTE_CHANGED_EVENT, reload);
+    }, [apiRequest, decryptBody, setContent]);
 
     // Flush parked updatedAt bumps from body saves when the user leaves a note —
     // one re-render per switch instead of one per autosave.
@@ -246,16 +286,18 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
         }
     }, [apiRequest, decryptBody]);
 
-    const createNote = useCallback(async (parentId: string | null = null) => {
+    const createNote = useCallback(async (parentId: string | null = null, init?: { title: string; content: string }) => {
+        const body: unknown = init?.content ?? {};
         const created = await apiRequest<Note>("POST", "/api/v1/notes", {
-            title: t("defaultTitle"),
-            content: await encryptContent({}),
+            title: init?.title || t("defaultTitle"),
+            content: await encryptContent(body),
             parentId,
             icon: undefined,
         });
         if (!created?.id) throw new Error("Note create failed");
         contentLoadedIds.current.add(created.id);
-        setContent(created.id, {});
+        setContent(created.id, body);
+        setCachedPlainText(created.id, body);
         setActiveNoteId(created.id);
         // Server echoes the envelope back; the metadata array never carries a body.
         setNotes((prev) => [...prev, { ...created, content: null }].sort((a, b) => a.createdAt.localeCompare(b.createdAt)));
@@ -326,7 +368,7 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
         }
         if (lockedIds.current.has(id) || !cipherKeyRef.current) throw new Error(cipherKeyErrorMessage());
         const created = await apiRequest<Note>("POST", "/api/v1/notes", {
-            title: `${src.title || t("defaultTitle")} (copy)`,
+            title: t("copyTitle", { title: src.title || t("defaultTitle") }),
             content: await encryptContent(content),
             parentId: src.parentId ?? null,
             icon: src.icon,
@@ -399,8 +441,8 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
     );
 
     const contentValue = useMemo<NotesContent>(
-        () => ({ contentById, isContentLoading }),
-        [contentById, isContentLoading]
+        () => ({ contentById, isContentLoading, externalRevision }),
+        [contentById, isContentLoading, externalRevision]
     );
 
     const uiValue = useMemo<NotesUI>(

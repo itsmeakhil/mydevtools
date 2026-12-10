@@ -198,7 +198,7 @@ export function GlobalCommandPalette() {
           />
           <CommandList className="max-h-[min(60vh,480px)] overflow-y-auto">
             <CommandEmpty>No results found.</CommandEmpty>
-            {toolActions.map((group) => group.actions.length > 0 && (
+            {toolActions.map((group) => group.actions.length > 0 && (!group.searchOnly || query.trim() !== '') && (
               <React.Fragment key={`group-${group.heading}`}>
                 <CommandGroup heading={group.heading}>
                   {group.actions.map((action) => {

@@ -13,8 +13,6 @@ import { Button } from '@/components/ui/button'
 interface DashboardPinnedSectionProps {
   pinnedItems: RenderToolItem[]
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
 }
 
 const VISIBLE_CAP = 8
@@ -30,15 +28,10 @@ const SKELETON_GRID_CLASS =
 export function DashboardPinnedSection({
   pinnedItems,
   toolCardProps,
-  searchQuery,
-  filterGroup,
 }: DashboardPinnedSectionProps) {
   const t = useTranslations('Dashboard')
   const hydrated = usePinnedToolsHydrated()
   const [expanded, setExpanded] = useState(false)
-
-  // Hide entirely when searching or filtering by category
-  if (searchQuery || filterGroup) return null
 
   // Show skeleton until persisted state hydrates — avoids empty-state flash
   if (!hydrated) {

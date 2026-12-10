@@ -10,8 +10,6 @@ import { DashboardSectionHeader } from './dashboard-section-header'
 interface DashboardWhatsNewProps {
   whatsNewItems: RenderToolItem[]
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
 }
 
 /**
@@ -21,12 +19,10 @@ interface DashboardWhatsNewProps {
 export function DashboardWhatsNew({
   whatsNewItems,
   toolCardProps,
-  searchQuery,
-  filterGroup,
 }: DashboardWhatsNewProps) {
   const t = useTranslations('Dashboard')
 
-  if (whatsNewItems.length === 0 || searchQuery || filterGroup) return null
+  if (whatsNewItems.length === 0) return null
 
   return (
     <section className="space-y-3">

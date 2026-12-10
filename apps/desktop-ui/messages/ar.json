@@ -291,16 +291,7 @@
       "evening": "مساء الخير"
     },
     "commaName": "، {name}",
-    "welcomeBack": "مرحبًا بعودتك",
-    "welcomeBackNamed": "مرحبًا بعودتك، {name}",
-    "tagline": "ماذا تريد أن تنشئ اليوم؟",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "الأدوات",
-      "favorites": "المفضلة",
-      "pinned": "مثبت",
-      "recent": "المستخدمة مؤخرًا"
-    },
     "sections": {
       "recentlyUsed": "المستخدمة مؤخرًا",
       "favorites": "المفضلة",
@@ -378,10 +369,6 @@
       "favoriteTools": "الأدوات المفضلة",
       "toolsWithUsage": "أدوات مع تتبع الاستخدام"
     },
-    "noResults": "لا توجد أدوات تطابق بحثك",
-    "noResultsHint": "جرّب كلمة مفتاحية مختلفة أو امسح الفلتر.",
-    "filterAll": "الكل",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "تصفح كل الأدوات",
+    "browseAllHint": "استكشف مجموعة الأدوات الكاملة حسب الفئة",
+    "backToHome": "العودة إلى الرئيسية",
+    "startHere": "ابدأ من هنا",
+    "continue": {
+      "title": "تابع من حيث توقفت",
+      "request": "طلب",
+      "note": "ملاحظة",
+      "task": "مهمة",
+      "connection": "اتصال"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "خيارات الملاحظة",
       "hideSidebarAria": "إخفاء الشريط الجانبي",
       "expand": "توسيع",
-      "collapse": "طي"
+      "collapse": "طي",
+      "changeIcon": "تغيير الأيقونة",
+      "unpin": "إلغاء التثبيت",
+      "pinToTop": "تثبيت في الأعلى",
+      "duplicate": "تكرار",
+      "moveTo": "نقل إلى…",
+      "sortNotes": "فرز الملاحظات",
+      "sortCreated": "تاريخ الإنشاء",
+      "sortUpdated": "آخر تعديل",
+      "sortTitle": "العنوان",
+      "ascending": "تصاعدي",
+      "descending": "تنازلي",
+      "clearSearch": "مسح البحث",
+      "pinnedHeading": "المثبتة",
+      "newNote": "ملاحظة جديدة",
+      "importMd": "استيراد Markdown",
+      "importTooLarge": "{name} أكبر من 5 ميغابايت",
+      "deleteSubpages": "الصفحات الفرعية التي ستُحذف أيضًا: {count}"
     },
     "editor": {
       "emptyState": "اختر ملاحظة أو أنشئ ملاحظة جديدة للبدء.",
@@ -670,11 +685,22 @@
       "searchHint": "للبحث",
       "focusHint": "وضع التركيز",
       "notePath": "مسار الملاحظة",
-      "export": "تصدير"
+      "export": "تصدير",
+      "chooseTemplate": "اختر قالبًا",
+      "noSuchNote": "لا توجد ملاحظة بعنوان «{title}»",
+      "placeholder": "اكتب شيئًا، اضغط / للأوامر، ⌘ مع النقر على [[العنوان]] لفتح ملاحظة",
+      "notSaved": "لم يتم الحفظ. انقر على حفظ لإعادة المحاولة"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (نسخة)"
+    },
+    "move": {
+      "title": "نقل الملاحظة",
+      "searchPlaceholder": "ابحث عن الوجهة…",
+      "root": "المستوى الأعلى",
+      "noMatches": "لا توجد نتائج"
     }
   },
   "PasswordManager": {

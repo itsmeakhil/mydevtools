@@ -291,16 +291,7 @@
       "evening": "Good evening"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Welcome back",
-    "welcomeBackNamed": "Welcome back, {name}",
-    "tagline": "What would you like to build today?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Tools",
-      "favorites": "Favorites",
-      "pinned": "Pinned",
-      "recent": "Recently Used"
-    },
     "sections": {
       "recentlyUsed": "Recently Used",
       "favorites": "Favorites",
@@ -378,10 +369,6 @@
       "favoriteTools": "Ulubione narzędzia",
       "toolsWithUsage": "Narzędzia ze statystyką użycia"
     },
-    "noResults": "Żadne narzędzie nie pasuje do Twojego wyszukiwania",
-    "noResultsHint": "Spróbuj innego słowa kluczowego lub wyczyść filtr.",
-    "filterAll": "Wszystkie",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Przeglądaj wszystkie narzędzia",
+    "browseAllHint": "Poznaj cały zestaw narzędzi według kategorii",
+    "backToHome": "Wróć na stronę główną",
+    "startHere": "Zacznij tutaj",
+    "continue": {
+      "title": "Kontynuuj od miejsca, w którym skończyłeś",
+      "request": "Żądanie",
+      "note": "Notatka",
+      "task": "Zadanie",
+      "connection": "Połączenie"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Note options",
       "hideSidebarAria": "Ukryj pasek boczny",
       "expand": "Rozwiń",
-      "collapse": "Zwiń"
+      "collapse": "Zwiń",
+      "changeIcon": "Zmień ikonę",
+      "unpin": "Odepnij",
+      "pinToTop": "Przypnij na górze",
+      "duplicate": "Duplikuj",
+      "moveTo": "Przenieś do…",
+      "sortNotes": "Sortuj notatki",
+      "sortCreated": "Data utworzenia",
+      "sortUpdated": "Ostatnia zmiana",
+      "sortTitle": "Tytuł",
+      "ascending": "Rosnąco",
+      "descending": "Malejąco",
+      "clearSearch": "Wyczyść wyszukiwanie",
+      "pinnedHeading": "Przypięte",
+      "newNote": "Nowa notatka",
+      "importMd": "Importuj Markdown",
+      "importTooLarge": "{name} jest większy niż 5 MB",
+      "deleteSubpages": "Podstrony, które też zostaną usunięte: {count}"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",
@@ -670,11 +685,22 @@
       "searchHint": "aby wyszukać",
       "focusHint": "tryb skupienia",
       "notePath": "Ścieżka notatki",
-      "export": "Eksportuj"
+      "export": "Eksportuj",
+      "chooseTemplate": "Wybierz szablon",
+      "noSuchNote": "Brak notatki o tytule „{title}”",
+      "placeholder": "Napisz coś, naciśnij / po polecenia, ⌘-kliknij [[Tytuł]], aby otworzyć notatkę",
+      "notSaved": "Nie zapisano. Kliknij Zapisz, aby spróbować ponownie"
     },
     "context": {
       "defaultTitle": "Untitled",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopia)"
+    },
+    "move": {
+      "title": "Przenieś notatkę",
+      "searchPlaceholder": "Szukaj miejsca docelowego…",
+      "root": "Najwyższy poziom",
+      "noMatches": "Brak wyników"
     }
   },
   "PasswordManager": {

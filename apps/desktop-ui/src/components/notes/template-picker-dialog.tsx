@@ -1,6 +1,7 @@
 "use client";
 
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 import { NOTE_TEMPLATES, type NoteTemplate } from "@/app/app/notes/utils/noteTemplates";
 
@@ -13,11 +14,12 @@ export function TemplatePickerDialog({
     onOpenChange: (v: boolean) => void;
     onSelect: (tpl: NoteTemplate) => void;
 }) {
+    const t = useTranslations("Notes.editor");
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Choose a template</DialogTitle>
+                    <DialogTitle>{t("chooseTemplate")}</DialogTitle>
                 </DialogHeader>
                 <div className="grid grid-cols-2 gap-3 py-2">
                     {NOTE_TEMPLATES.map((tpl) => (

@@ -10,27 +10,22 @@ import { DashboardSectionHeader } from './dashboard-section-header'
 interface DashboardFeaturedProps {
   items: RenderToolItem[]
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
 }
 
 /**
- * "Popular tools" section — a suggested starting point.
- * Hidden while searching/filtering (the grid below handles those states).
+ * "Start here" section — suggested tools for an empty home screen.
  */
 export function DashboardFeatured({
   items,
   toolCardProps,
-  searchQuery,
-  filterGroup,
 }: DashboardFeaturedProps) {
   const t = useTranslations('Dashboard')
 
-  if (items.length === 0 || searchQuery || filterGroup) return null
+  if (items.length === 0) return null
 
   return (
     <section className="space-y-3">
-      <DashboardSectionHeader icon={TrendingUp} title={t('popularTools')} />
+      <DashboardSectionHeader icon={TrendingUp} title={t('startHere')} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         {items.map((item, index) => (
           <ToolCard

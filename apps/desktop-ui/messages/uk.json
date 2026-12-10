@@ -291,16 +291,7 @@
       "evening": "Доброго вечора"
     },
     "commaName": ", {name}",
-    "welcomeBack": "З поверненням",
-    "welcomeBackNamed": "З поверненням, {name}",
-    "tagline": "Що ви хочете створити сьогодні?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Інструменти",
-      "favorites": "Обране",
-      "pinned": "Закріплені",
-      "recent": "Нещодавно використані"
-    },
     "sections": {
       "recentlyUsed": "Нещодавно використані",
       "favorites": "Обране",
@@ -378,10 +369,6 @@
       "favoriteTools": "Обрані інструменти",
       "toolsWithUsage": "Інструменти зі статистикою"
     },
-    "noResults": "Жоден інструмент не відповідає вашому пошуку",
-    "noResultsHint": "Спробуйте інше ключове слово або очистіть фільтр.",
-    "filterAll": "Усі",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Усі інструменти",
+    "browseAllHint": "Повний набір інструментів за категоріями",
+    "backToHome": "Назад на головну",
+    "startHere": "Почніть тут",
+    "continue": {
+      "title": "Продовжити з того ж місця",
+      "request": "Запит",
+      "note": "Нотатка",
+      "task": "Завдання",
+      "connection": "Підключення"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Опції нотатки",
       "hideSidebarAria": "Приховати бічну панель",
       "expand": "Розгорнути",
-      "collapse": "Згорнути"
+      "collapse": "Згорнути",
+      "changeIcon": "Змінити значок",
+      "unpin": "Відкріпити",
+      "pinToTop": "Закріпити вгорі",
+      "duplicate": "Дублювати",
+      "moveTo": "Перемістити в…",
+      "sortNotes": "Сортувати нотатки",
+      "sortCreated": "Дата створення",
+      "sortUpdated": "Дата зміни",
+      "sortTitle": "Назва",
+      "ascending": "За зростанням",
+      "descending": "За спаданням",
+      "clearSearch": "Очистити пошук",
+      "pinnedHeading": "Закріплені",
+      "newNote": "Нова нотатка",
+      "importMd": "Імпорт Markdown",
+      "importTooLarge": "{name} більше за 5 МБ",
+      "deleteSubpages": "Підсторінки, які також буде видалено: {count}"
     },
     "editor": {
       "emptyState": "Оберіть нотатку або створіть нову, щоб почати.",
@@ -670,11 +685,22 @@
       "searchHint": "для пошуку",
       "focusHint": "режим фокусування",
       "notePath": "Шлях нотатки",
-      "export": "Експорт"
+      "export": "Експорт",
+      "chooseTemplate": "Виберіть шаблон",
+      "noSuchNote": "Немає нотатки з назвою «{title}»",
+      "placeholder": "Напишіть щось, / — команди, ⌘-клік по [[Назва]] відкриває нотатку",
+      "notSaved": "Не збережено. Натисніть «Зберегти», щоб повторити"
     },
     "context": {
       "defaultTitle": "Без назви",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (копія)"
+    },
+    "move": {
+      "title": "Перемістити нотатку",
+      "searchPlaceholder": "Пошук призначення…",
+      "root": "Верхній рівень",
+      "noMatches": "Немає збігів"
     }
   },
   "PasswordManager": {

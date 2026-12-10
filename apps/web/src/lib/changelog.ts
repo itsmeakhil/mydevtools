@@ -26,6 +26,22 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.5',
+    date: '2026-12-10',
+    title: 'A home screen built from your work, and a safer Notes',
+    summary:
+      'The dashboard lists your latest requests, notes, open tasks and connections, and Notes gains Markdown import, links between notes and note search from ⌘K, without losing work to a move, a delete or an autosave.',
+    changes: [
+      { type: 'added', text: 'Continue where you left off: the dashboard lists your latest API requests, notes, open tasks and database connections, with note titles hidden while the vault is locked.' },
+      { type: 'added', text: 'Import Markdown files into Notes, ⌘/Ctrl-click [[Note title]] to open a linked note, and find notes by title from ⌘K.' },
+      { type: 'improved', text: 'A simpler home screen without the stats strip or a second search box, and Notes remembers your last note, sort order and open folders.' },
+      { type: 'improved', text: 'Deleting a note says how many sub-pages go with it.' },
+      { type: 'fixed', text: 'Moving a note under one of its own sub-pages no longer makes the branch disappear.' },
+      { type: 'fixed', text: 'An agent appending to an open note is no longer overwritten by the next autosave, and a failed save says so and can be retried.' },
+      { type: 'fixed', text: 'Sorting applies to sub-pages, search covers every note, and Notes errors are shown instead of swallowed.' },
+    ],
+  },
+  {
     version: '0.2.4',
     date: '2026-12-06',
     title: 'Tighter agent access, and Workspaces that keep their promises',

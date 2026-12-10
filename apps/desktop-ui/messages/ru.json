@@ -291,16 +291,7 @@
       "evening": "Добрый вечер"
     },
     "commaName": ", {name}",
-    "welcomeBack": "С возвращением",
-    "welcomeBackNamed": "С возвращением, {name}",
-    "tagline": "Что вы хотите создать сегодня?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Инструменты",
-      "favorites": "Избранное",
-      "pinned": "Закреплённые",
-      "recent": "Недавно использованные"
-    },
     "sections": {
       "recentlyUsed": "Недавно использованные",
       "favorites": "Избранное",
@@ -378,10 +369,6 @@
       "favoriteTools": "Избранные инструменты",
       "toolsWithUsage": "Инструменты со статистикой"
     },
-    "noResults": "Ни один инструмент не соответствует вашему поиску",
-    "noResultsHint": "Попробуйте другое ключевое слово или очистите фильтр.",
-    "filterAll": "Все",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Все инструменты",
+    "browseAllHint": "Весь набор инструментов по категориям",
+    "backToHome": "Назад на главную",
+    "startHere": "Начните здесь",
+    "continue": {
+      "title": "Продолжить с того же места",
+      "request": "Запрос",
+      "note": "Заметка",
+      "task": "Задача",
+      "connection": "Подключение"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Параметры заметки",
       "hideSidebarAria": "Скрыть боковую панель",
       "expand": "Развернуть",
-      "collapse": "Свернуть"
+      "collapse": "Свернуть",
+      "changeIcon": "Изменить значок",
+      "unpin": "Открепить",
+      "pinToTop": "Закрепить сверху",
+      "duplicate": "Дублировать",
+      "moveTo": "Переместить в…",
+      "sortNotes": "Сортировать заметки",
+      "sortCreated": "Дата создания",
+      "sortUpdated": "Дата изменения",
+      "sortTitle": "Название",
+      "ascending": "По возрастанию",
+      "descending": "По убыванию",
+      "clearSearch": "Очистить поиск",
+      "pinnedHeading": "Закреплённые",
+      "newNote": "Новая заметка",
+      "importMd": "Импорт Markdown",
+      "importTooLarge": "{name} больше 5 МБ",
+      "deleteSubpages": "Подстраницы, которые тоже будут удалены: {count}"
     },
     "editor": {
       "emptyState": "Выберите заметку или создайте новую, чтобы начать.",
@@ -670,11 +685,22 @@
       "searchHint": "для поиска",
       "focusHint": "режим фокуса",
       "notePath": "Путь заметки",
-      "export": "Экспорт"
+      "export": "Экспорт",
+      "chooseTemplate": "Выберите шаблон",
+      "noSuchNote": "Нет заметки с названием «{title}»",
+      "placeholder": "Напишите что-нибудь, / — команды, ⌘-клик по [[Название]] открывает заметку",
+      "notSaved": "Не сохранено. Нажмите «Сохранить», чтобы повторить"
     },
     "context": {
       "defaultTitle": "Без названия",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (копия)"
+    },
+    "move": {
+      "title": "Переместить заметку",
+      "searchPlaceholder": "Поиск назначения…",
+      "root": "Верхний уровень",
+      "noMatches": "Нет совпадений"
     }
   },
   "PasswordManager": {

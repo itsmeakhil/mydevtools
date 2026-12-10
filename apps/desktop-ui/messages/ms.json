@@ -285,25 +285,13 @@
     }
   },
   "Dashboard": {
-    "noResults": "Tiada alat yang sepadan dengan carian anda",
-    "noResultsHint": "Cuba kata kunci lain atau kosongkan penapis.",
-    "filterAll": "Semua",
     "greeting": {
       "morning": "Selamat pagi",
       "afternoon": "Selamat petang",
       "evening": "Selamat malam"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Selamat kembali",
-    "welcomeBackNamed": "Selamat kembali, {name}",
-    "tagline": "Apa yang ingin anda bina hari ini?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Alat",
-      "favorites": "Kegemaran",
-      "pinned": "Disematkan",
-      "recent": "Baru Digunakan"
-    },
     "sections": {
       "recentlyUsed": "Baru Digunakan",
       "favorites": "Kegemaran",
@@ -381,7 +369,6 @@
       "favoriteTools": "Alat kegemaran",
       "toolsWithUsage": "Alat dengan penjejakan penggunaan"
     },
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Layari semua alat",
+    "browseAllHint": "Teroka set alat penuh mengikut kategori",
+    "backToHome": "Kembali ke laman utama",
+    "startHere": "Mula di sini",
+    "continue": {
+      "title": "Sambung dari tempat anda berhenti",
+      "request": "Permintaan",
+      "note": "Nota",
+      "task": "Tugasan",
+      "connection": "Sambungan"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Pilihan nota",
       "hideSidebarAria": "Sembunyikan bar sisi",
       "expand": "Kembangkan",
-      "collapse": "Kuncupkan"
+      "collapse": "Kuncupkan",
+      "changeIcon": "Tukar ikon",
+      "unpin": "Nyahsemat",
+      "pinToTop": "Semat di atas",
+      "duplicate": "Pendua",
+      "moveTo": "Alih ke…",
+      "sortNotes": "Isih nota",
+      "sortCreated": "Tarikh dicipta",
+      "sortUpdated": "Terakhir diubah",
+      "sortTitle": "Tajuk",
+      "ascending": "Menaik",
+      "descending": "Menurun",
+      "clearSearch": "Kosongkan carian",
+      "pinnedHeading": "Disemat",
+      "newNote": "Nota baharu",
+      "importMd": "Import Markdown",
+      "importTooLarge": "{name} lebih besar daripada 5 MB",
+      "deleteSubpages": "Subhalaman yang turut dipadamkan: {count}"
     },
     "editor": {
       "emptyState": "Pilih nota atau cipta yang baharu untuk bermula.",
@@ -670,11 +685,22 @@
       "searchHint": "untuk mencari",
       "focusHint": "mod fokus",
       "notePath": "Laluan nota",
-      "export": "Eksport"
+      "export": "Eksport",
+      "chooseTemplate": "Pilih templat",
+      "noSuchNote": "Tiada nota bertajuk “{title}”",
+      "placeholder": "Tulis sesuatu, tekan / untuk arahan, ⌘-klik [[Tajuk]] untuk membuka nota",
+      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi"
     },
     "context": {
       "defaultTitle": "Tanpa Tajuk",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (salinan)"
+    },
+    "move": {
+      "title": "Alih nota",
+      "searchPlaceholder": "Cari destinasi…",
+      "root": "Peringkat teratas",
+      "noMatches": "Tiada padanan"
     }
   },
   "PasswordManager": {

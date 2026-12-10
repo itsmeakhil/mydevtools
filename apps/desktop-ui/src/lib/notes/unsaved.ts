@@ -17,3 +17,10 @@ export const setNoteUnsaved = (id: string | null, isDirty: boolean) => {
 }
 
 export const noteHasUnsavedEdits = (id: string) => dirty === id
+
+/** A note body was written behind the editor's back; it must reload before its next save. */
+export const NOTE_CHANGED_EVENT = "notes:changed-outside"
+
+export const noteChangedOutside = (id: string) => {
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(NOTE_CHANGED_EVENT, { detail: id }))
+}

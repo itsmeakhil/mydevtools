@@ -291,16 +291,7 @@
       "evening": "こんばんは"
     },
     "commaName": "、{name}",
-    "welcomeBack": "おかえりなさい",
-    "welcomeBackNamed": "おかえりなさい、{name}",
-    "tagline": "今日は何を作りますか？",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "ツール",
-      "favorites": "お気に入り",
-      "pinned": "ピン留め",
-      "recent": "最近使用したツール"
-    },
     "sections": {
       "recentlyUsed": "最近使用したツール",
       "favorites": "お気に入り",
@@ -378,10 +369,6 @@
       "favoriteTools": "お気に入りのツール",
       "toolsWithUsage": "利用状況が記録されたツール"
     },
-    "noResults": "検索に一致するツールがありません",
-    "noResultsHint": "別のキーワードを試すか、フィルターをクリアしてください。",
-    "filterAll": "すべて",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "すべてのツールを表示",
+    "browseAllHint": "カテゴリ別にツール一式を確認",
+    "backToHome": "ホームに戻る",
+    "startHere": "ここから始める",
+    "continue": {
+      "title": "前回の続きから",
+      "request": "リクエスト",
+      "note": "ノート",
+      "task": "タスク",
+      "connection": "接続"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "ノートオプション",
       "hideSidebarAria": "サイドバーを非表示",
       "expand": "展開",
-      "collapse": "折りたたむ"
+      "collapse": "折りたたむ",
+      "changeIcon": "アイコンを変更",
+      "unpin": "固定を解除",
+      "pinToTop": "上部に固定",
+      "duplicate": "複製",
+      "moveTo": "移動先…",
+      "sortNotes": "ノートを並べ替え",
+      "sortCreated": "作成日",
+      "sortUpdated": "更新日",
+      "sortTitle": "タイトル",
+      "ascending": "昇順",
+      "descending": "降順",
+      "clearSearch": "検索をクリア",
+      "pinnedHeading": "固定済み",
+      "newNote": "新規ノート",
+      "importMd": "Markdown を読み込む",
+      "importTooLarge": "{name} は 5 MB を超えています",
+      "deleteSubpages": "一緒に削除されるサブページ: {count}"
     },
     "editor": {
       "emptyState": "ノートを選択するか、新しいノートを作成してください。",
@@ -670,11 +685,22 @@
       "searchHint": "で検索",
       "focusHint": "集中モード",
       "notePath": "ノートのパス",
-      "export": "エクスポート"
+      "export": "エクスポート",
+      "chooseTemplate": "テンプレートを選択",
+      "noSuchNote": "「{title}」というノートはありません",
+      "placeholder": "入力してください。/ でコマンド、[[タイトル]] を ⌘ クリックでノートを開く",
+      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください"
     },
     "context": {
       "defaultTitle": "無題",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title}（コピー）"
+    },
+    "move": {
+      "title": "ノートを移動",
+      "searchPlaceholder": "移動先を検索…",
+      "root": "最上位",
+      "noMatches": "一致なし"
     }
   },
   "PasswordManager": {

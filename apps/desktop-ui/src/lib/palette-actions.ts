@@ -19,6 +19,8 @@ export interface PaletteAction {
 export interface PaletteActionGroup {
     heading: string
     actions: PaletteAction[]
+    /** Long lists (e.g. notes): show only once something is typed. */
+    searchOnly?: boolean
 }
 
 const groups = new Map<string, PaletteActionGroup>()

@@ -291,16 +291,7 @@
       "evening": "God aften"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Velkommen tilbage",
-    "welcomeBackNamed": "Velkommen tilbage, {name}",
-    "tagline": "Hvad vil du bygge i dag?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Værktøjer",
-      "favorites": "Favoritter",
-      "pinned": "Fastgjort",
-      "recent": "Senest brugt"
-    },
     "sections": {
       "recentlyUsed": "Senest brugt",
       "favorites": "Favoritter",
@@ -378,10 +369,6 @@
       "favoriteTools": "Foretrukne værktøjer",
       "toolsWithUsage": "Værktøjer med brugsstatistik"
     },
-    "noResults": "Ingen værktøjer matcher din søgning",
-    "noResultsHint": "Prøv et andet nøgleord, eller ryd filteret.",
-    "filterAll": "Alle",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Gennemse alle værktøjer",
+    "browseAllHint": "Udforsk hele værktøjssættet efter kategori",
+    "backToHome": "Tilbage til start",
+    "startHere": "Start her",
+    "continue": {
+      "title": "Fortsæt, hvor du slap",
+      "request": "Forespørgsel",
+      "note": "Note",
+      "task": "Opgave",
+      "connection": "Forbindelse"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Bemærk muligheder",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Udvid",
-      "collapse": "Skjul"
+      "collapse": "Skjul",
+      "changeIcon": "Skift ikon",
+      "unpin": "Frigør",
+      "pinToTop": "Fastgør øverst",
+      "duplicate": "Dupliker",
+      "moveTo": "Flyt til…",
+      "sortNotes": "Sortér noter",
+      "sortCreated": "Oprettelsesdato",
+      "sortUpdated": "Senest ændret",
+      "sortTitle": "Titel",
+      "ascending": "Stigende",
+      "descending": "Faldende",
+      "clearSearch": "Ryd søgning",
+      "pinnedHeading": "Fastgjorte",
+      "newNote": "Ny note",
+      "importMd": "Importér Markdown",
+      "importTooLarge": "{name} er større end 5 MB",
+      "deleteSubpages": "Undersider, der også slettes: {count}"
     },
     "editor": {
       "emptyState": "Vælg en note, eller opret en ny for at komme i gang.",
@@ -670,11 +685,22 @@
       "searchHint": "for at søge",
       "focusHint": "fokustilstand",
       "notePath": "Notesti",
-      "export": "Eksportér"
+      "export": "Eksportér",
+      "chooseTemplate": "Vælg en skabelon",
+      "noSuchNote": "Ingen note med titlen “{title}”",
+      "placeholder": "Skriv noget, tryk / for kommandoer, ⌘-klik på [[Titel]] for at åbne en note",
+      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen"
     },
     "context": {
       "defaultTitle": "Uden titel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopi)"
+    },
+    "move": {
+      "title": "Flyt note",
+      "searchPlaceholder": "Søg efter destination…",
+      "root": "Øverste niveau",
+      "noMatches": "Ingen resultater"
     }
   },
   "PasswordManager": {

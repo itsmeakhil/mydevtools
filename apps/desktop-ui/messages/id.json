@@ -291,16 +291,7 @@
       "evening": "Selamat sore."
     },
     "commaName": ", {name}",
-    "welcomeBack": "Selamat datang kembali. ",
-    "welcomeBackNamed": "Selamat datang kembali, {name}",
-    "tagline": "Apa yang ingin Anda bangun hari ini?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Alat yang digunakan",
-      "favorites": "Favorit",
-      "pinned": "Disematkan",
-      "recent": "Baru Digunakan"
-    },
     "sections": {
       "recentlyUsed": "Baru Digunakan",
       "favorites": "Favorit",
@@ -378,10 +369,6 @@
       "favoriteTools": "Alat favorit",
       "toolsWithUsage": "Alat dengan pelacakan penggunaan"
     },
-    "noResults": "Tidak ada alat yang cocok dengan pencarian Anda",
-    "noResultsHint": "Coba kata kunci lain atau hapus filter.",
-    "filterAll": "Semua",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Jelajahi semua alat",
+    "browseAllHint": "Jelajahi seluruh perangkat berdasarkan kategori",
+    "backToHome": "Kembali ke beranda",
+    "startHere": "Mulai di sini",
+    "continue": {
+      "title": "Lanjutkan dari yang terakhir",
+      "request": "Permintaan",
+      "note": "Catatan",
+      "task": "Tugas",
+      "connection": "Koneksi"
     }
   },
   "Tasks": {
@@ -646,7 +644,24 @@
       "noteOptionsAria": "Opsi catatan",
       "hideSidebarAria": "Sembunyikan bilah samping",
       "expand": "Bentangkan",
-      "collapse": "Ciutkan"
+      "collapse": "Ciutkan",
+      "changeIcon": "Ubah ikon",
+      "unpin": "Lepas sematan",
+      "pinToTop": "Sematkan di atas",
+      "duplicate": "Duplikat",
+      "moveTo": "Pindahkan ke…",
+      "sortNotes": "Urutkan catatan",
+      "sortCreated": "Tanggal dibuat",
+      "sortUpdated": "Terakhir diubah",
+      "sortTitle": "Judul",
+      "ascending": "Naik",
+      "descending": "Turun",
+      "clearSearch": "Hapus pencarian",
+      "pinnedHeading": "Disematkan",
+      "newNote": "Catatan baru",
+      "importMd": "Impor Markdown",
+      "importTooLarge": "{name} lebih besar dari 5 MB",
+      "deleteSubpages": "Subhalaman yang juga akan dihapus: {count}"
     },
     "editor": {
       "emptyState": "Pilih catatan atau buat catatan baru untuk memulai.",
@@ -670,11 +685,22 @@
       "searchHint": "untuk mencari",
       "focusHint": "mode fokus",
       "notePath": "Jalur catatan",
-      "export": "Ekspor"
+      "export": "Ekspor",
+      "chooseTemplate": "Pilih templat",
+      "noSuchNote": "Tidak ada catatan berjudul “{title}”",
+      "placeholder": "Tulis sesuatu, tekan / untuk perintah, ⌘-klik [[Judul]] untuk membuka catatan",
+      "notSaved": "Belum tersimpan. Klik Simpan untuk mencoba lagi"
     },
     "context": {
       "defaultTitle": "Tanpa judul",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (salinan)"
+    },
+    "move": {
+      "title": "Pindahkan catatan",
+      "searchPlaceholder": "Cari tujuan…",
+      "root": "Tingkat teratas",
+      "noMatches": "Tidak ada hasil"
     }
   },
   "PasswordManager": {
