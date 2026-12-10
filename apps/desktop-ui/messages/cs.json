@@ -459,7 +459,20 @@
       "hideArchived": "Skrýt archivované",
       "archived": "Archivované",
       "archive": "Archiv",
-      "shortcutsHint": "/ hledat, N přidat, Esc vymazat"
+      "shortcutsHint": "/ hledat · C přidat · J/K pohyb · ? všechny zkratky",
+      "filter": "Filtr",
+      "status": "Stav",
+      "priority": "Priorita",
+      "label": "Štítek",
+      "project": "Projekt",
+      "clear": "Vymazat",
+      "saveView": "Uložit zobrazení",
+      "deleteView": "Smazat zobrazení „{name}“",
+      "viewName": "Název zobrazení",
+      "viewsHeading": "Zobrazení",
+      "more": "Další akce",
+      "save": "Uložit",
+      "removeFilter": "Odebrat filtr {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Spustit časovač",
       "stopTimer": "Zastavit časovač",
       "archive": "Archivovat",
-      "restore": "Obnovit"
+      "restore": "Obnovit",
+      "selectAria": "Vybrat {title}"
     },
     "editDialog": {
       "title": "Upravit úkol",
@@ -574,7 +588,15 @@
       "cancel": "Zrušit",
       "saving": "Ukládání...",
       "saveChanges": "Uložit změny",
-      "tagColorAria": "Barva štítku"
+      "tagColorAria": "Barva štítku",
+      "lowContrast": "Nízký kontrast ({ratio}:1): bílý text štítku může být špatně čitelný. Cílem je 4.5:1 a více.",
+      "errors": {
+        "titleRequired": "Název je povinný",
+        "titleTooLong": "Max. 200 znaků",
+        "descriptionTooLong": "Max. 2000 znaků",
+        "wholeNumber": "Musí být celé číslo",
+        "positive": "Musí být kladné"
+      }
     },
     "export": {
       "title": "Export úkolů",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projekt byl aktualizován",
       "projectUpdateFailedTitle": "Projekt se nepodařilo aktualizovat",
       "projectDeletedTitle": "Projekt byl smazán",
-      "projectDeleteFailedTitle": "Projekt se nepodařilo smazat"
+      "projectDeleteFailedTitle": "Projekt se nepodařilo smazat",
+      "tasksDeletedTitle": "Smazané úkoly: {count}"
     },
     "due": {
       "overdue": "Po termínu",
@@ -649,7 +672,66 @@
       "save": "Uložit",
       "cancel": "Zrušit",
       "editAria": "Upravit {name}",
-      "deleteAria": "Smazat {name}"
+      "deleteAria": "Smazat {name}",
+      "deleteTitle": "Smazat „{name}“?",
+      "deleteBody": "Jeho úkoly zůstanou, bez projektu.",
+      "deleteConfirm": "Smazat projekt"
+    },
+    "shortcuts": {
+      "title": "Klávesové zkratky",
+      "navigate": "Navigace",
+      "next": "Další úkol",
+      "previous": "Předchozí úkol",
+      "open": "Otevřít úkol",
+      "search": "Hledat",
+      "clear": "Zrušit výběr nebo hledání",
+      "create": "Vytvořit",
+      "quickCreate": "Rychle přidat do seznamu",
+      "fullCreate": "Nový úkol se všemi poli",
+      "edit": "Úpravy",
+      "select": "Vybrat úkol",
+      "selectAll": "Vybrat vše",
+      "status": "Stav",
+      "priority": "Priorita",
+      "dueDate": "Termín",
+      "labels": "Štítky",
+      "delete": "Smazat",
+      "save": "Uložit v panelu"
+    },
+    "picker": {
+      "statusPlaceholder": "Změnit stav…",
+      "priorityPlaceholder": "Nastavit prioritu…",
+      "duePlaceholder": "Nastavit termín…",
+      "labelsPlaceholder": "Přidat nebo odebrat štítky…",
+      "noMatches": "Žádné shody.",
+      "nextWeek": "Příští týden",
+      "noDueDate": "Bez termínu",
+      "pickDate": "Vyberte datum",
+      "createLabel": "Vytvořit štítek „{name}“"
+    },
+    "bulk": {
+      "selected": "Vybráno: {count}",
+      "archive": "Archivovat / obnovit",
+      "clear": "Zrušit výběr",
+      "deleteTitle": "Smazat vybrané úkoly ({count})?",
+      "deleteBody": "Tuto akci nelze vrátit.",
+      "cancel": "Zrušit"
+    },
+    "quickCreate": {
+      "placeholder": "Název úkolu",
+      "hint": "Enter přidá · ⌘/Ctrl+Enter pro všechna pole · Esc zavře"
+    },
+    "assignee": {
+      "assign": "Přiřadit",
+      "assignedTo": "Přiřazeno: {name}",
+      "unassigned": "Nepřiřazeno",
+      "assignTo": "Přiřadit komu…",
+      "loading": "Načítání…",
+      "noMembers": "Žádní členové."
+    },
+    "lazy": {
+      "loadFailed": "Tuto část nelze načíst. Aplikace se možná od otevření aktualizovala.",
+      "reload": "Načíst znovu"
     }
   },
   "Notes": {

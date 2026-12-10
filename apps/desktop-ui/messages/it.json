@@ -459,7 +459,20 @@
       "hideArchived": "Nascondi archiviate",
       "archived": "Archiviate",
       "archive": "Archivio",
-      "shortcutsHint": "/ cerca, N aggiungi, Esc cancella"
+      "shortcutsHint": "/ cerca · C aggiungi · J/K spostati · ? tutte le scorciatoie",
+      "filter": "Filtra",
+      "status": "Stato",
+      "priority": "Priorità",
+      "label": "Etichetta",
+      "project": "Progetto",
+      "clear": "Cancella",
+      "saveView": "Salva vista",
+      "deleteView": "Elimina la vista «{name}»",
+      "viewName": "Nome della vista",
+      "viewsHeading": "Viste",
+      "more": "Altre azioni",
+      "save": "Salva",
+      "removeFilter": "Rimuovi il filtro {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Avvia timer",
       "stopTimer": "Ferma timer",
       "archive": "Archivia",
-      "restore": "Ripristina"
+      "restore": "Ripristina",
+      "selectAria": "Seleziona {title}"
     },
     "editDialog": {
       "title": "Modifica attività",
@@ -574,7 +588,15 @@
       "cancel": "Cancellare",
       "saving": "Risparmio...",
       "saveChanges": "Salva modifiche",
-      "tagColorAria": "Colore etichetta"
+      "tagColorAria": "Colore etichetta",
+      "lowContrast": "Contrasto basso ({ratio}:1): il testo bianco dell'etichetta può essere difficile da leggere. Punta a 4.5:1 o più.",
+      "errors": {
+        "titleRequired": "Il titolo è obbligatorio",
+        "titleTooLong": "Max 200 caratteri",
+        "descriptionTooLong": "Max 2000 caratteri",
+        "wholeNumber": "Deve essere un numero intero",
+        "positive": "Deve essere positivo"
+      }
     },
     "export": {
       "title": "Esporta attività",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Progetto aggiornato con successo",
       "projectUpdateFailedTitle": "Impossibile aggiornare il progetto",
       "projectDeletedTitle": "Progetto eliminato correttamente",
-      "projectDeleteFailedTitle": "Impossibile eliminare il progetto"
+      "projectDeleteFailedTitle": "Impossibile eliminare il progetto",
+      "tasksDeletedTitle": "Attività eliminate: {count}"
     },
     "due": {
       "overdue": "Scaduta",
@@ -649,7 +672,66 @@
       "save": "Salva",
       "cancel": "Annulla",
       "editAria": "Modifica {name}",
-      "deleteAria": "Elimina {name}"
+      "deleteAria": "Elimina {name}",
+      "deleteTitle": "Eliminare «{name}»?",
+      "deleteBody": "Le sue attività restano, senza progetto.",
+      "deleteConfirm": "Elimina progetto"
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "navigate": "Navigazione",
+      "next": "Attività successiva",
+      "previous": "Attività precedente",
+      "open": "Apri attività",
+      "search": "Cerca",
+      "clear": "Annulla selezione o ricerca",
+      "create": "Crea",
+      "quickCreate": "Aggiunta rapida nell'elenco",
+      "fullCreate": "Nuova attività con tutti i campi",
+      "edit": "Modifica",
+      "select": "Seleziona attività",
+      "selectAll": "Seleziona tutto",
+      "status": "Stato",
+      "priority": "Priorità",
+      "dueDate": "Scadenza",
+      "labels": "Etichette",
+      "delete": "Elimina",
+      "save": "Salva nel pannello"
+    },
+    "picker": {
+      "statusPlaceholder": "Cambia stato…",
+      "priorityPlaceholder": "Imposta priorità…",
+      "duePlaceholder": "Imposta scadenza…",
+      "labelsPlaceholder": "Aggiungi o rimuovi etichette…",
+      "noMatches": "Nessun risultato.",
+      "nextWeek": "La prossima settimana",
+      "noDueDate": "Nessuna scadenza",
+      "pickDate": "Scegli una data",
+      "createLabel": "Crea l'etichetta «{name}»"
+    },
+    "bulk": {
+      "selected": "Selezionate: {count}",
+      "archive": "Archivia / ripristina",
+      "clear": "Annulla selezione",
+      "deleteTitle": "Eliminare le attività selezionate ({count})?",
+      "deleteBody": "Non si può annullare.",
+      "cancel": "Annulla"
+    },
+    "quickCreate": {
+      "placeholder": "Titolo dell'attività",
+      "hint": "Invio per aggiungere · ⌘/Ctrl+Invio per tutti i campi · Esc per chiudere"
+    },
+    "assignee": {
+      "assign": "Assegna",
+      "assignedTo": "Assegnata a {name}",
+      "unassigned": "Non assegnata",
+      "assignTo": "Assegna a…",
+      "loading": "Caricamento…",
+      "noMembers": "Nessun membro trovato."
+    },
+    "lazy": {
+      "loadFailed": "Impossibile caricare questa sezione. L'app potrebbe essere stata aggiornata dopo l'apertura.",
+      "reload": "Ricarica"
     }
   },
   "Notes": {

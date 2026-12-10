@@ -459,7 +459,20 @@
       "hideArchived": "Skjul arkiverede",
       "archived": "Arkiveret",
       "archive": "Arkiv",
-      "shortcutsHint": "/ søg, N tilføj, Esc ryd"
+      "shortcutsHint": "/ søg · C tilføj · J/K flyt · ? alle genveje",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Mærke",
+      "project": "Projekt",
+      "clear": "Ryd",
+      "saveView": "Gem visning",
+      "deleteView": "Slet visningen “{name}”",
+      "viewName": "Navn på visning",
+      "viewsHeading": "Visninger",
+      "more": "Flere handlinger",
+      "save": "Gem",
+      "removeFilter": "Fjern filteret {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Start timer",
       "stopTimer": "Stop timer",
       "archive": "Arkivér",
-      "restore": "Gendan"
+      "restore": "Gendan",
+      "selectAria": "Markér {title}"
     },
     "editDialog": {
       "title": "Rediger opgave",
@@ -574,7 +588,15 @@
       "cancel": "Ophæve",
       "saving": "Gemmer...",
       "saveChanges": "Gem ændringer",
-      "tagColorAria": "Mærkefarve"
+      "tagColorAria": "Mærkefarve",
+      "lowContrast": "Lav kontrast ({ratio}:1): hvid mærketekst kan være svær at læse. Sigt efter 4.5:1 eller mere.",
+      "errors": {
+        "titleRequired": "Titel er påkrævet",
+        "titleTooLong": "Maks. 200 tegn",
+        "descriptionTooLong": "Maks. 2000 tegn",
+        "wholeNumber": "Skal være et heltal",
+        "positive": "Skal være positivt"
+      }
     },
     "export": {
       "title": "Eksporter opgaver",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projektet blev opdateret",
       "projectUpdateFailedTitle": "Projektet kunne ikke opdateres",
       "projectDeletedTitle": "Projektet blev slettet",
-      "projectDeleteFailedTitle": "Projektet kunne ikke slettes"
+      "projectDeleteFailedTitle": "Projektet kunne ikke slettes",
+      "tasksDeletedTitle": "Slettede opgaver: {count}"
     },
     "due": {
       "overdue": "Forfalden",
@@ -649,7 +672,66 @@
       "save": "Gem",
       "cancel": "Annuller",
       "editAria": "Redigér {name}",
-      "deleteAria": "Slet {name}"
+      "deleteAria": "Slet {name}",
+      "deleteTitle": "Slet “{name}”?",
+      "deleteBody": "Dets opgaver bliver, uden projekt.",
+      "deleteConfirm": "Slet projekt"
+    },
+    "shortcuts": {
+      "title": "Tastaturgenveje",
+      "navigate": "Navigér",
+      "next": "Næste opgave",
+      "previous": "Forrige opgave",
+      "open": "Åbn opgave",
+      "search": "Søg",
+      "clear": "Ryd markering eller søgning",
+      "create": "Opret",
+      "quickCreate": "Hurtig tilføjelse i listen",
+      "fullCreate": "Ny opgave med alle felter",
+      "edit": "Redigér",
+      "select": "Markér opgave",
+      "selectAll": "Markér alle",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Forfaldsdato",
+      "labels": "Mærker",
+      "delete": "Slet",
+      "save": "Gem i panelet"
+    },
+    "picker": {
+      "statusPlaceholder": "Skift status…",
+      "priorityPlaceholder": "Angiv prioritet…",
+      "duePlaceholder": "Angiv forfaldsdato…",
+      "labelsPlaceholder": "Tilføj eller fjern mærker…",
+      "noMatches": "Ingen resultater.",
+      "nextWeek": "Næste uge",
+      "noDueDate": "Ingen forfaldsdato",
+      "pickDate": "Vælg en dato",
+      "createLabel": "Opret mærket “{name}”"
+    },
+    "bulk": {
+      "selected": "Markeret: {count}",
+      "archive": "Arkivér / gendan",
+      "clear": "Ryd markering",
+      "deleteTitle": "Slet markerede opgaver ({count})?",
+      "deleteBody": "Dette kan ikke fortrydes.",
+      "cancel": "Annuller"
+    },
+    "quickCreate": {
+      "placeholder": "Opgavetitel",
+      "hint": "Enter tilføjer · ⌘/Ctrl+Enter for alle felter · Esc lukker"
+    },
+    "assignee": {
+      "assign": "Tildel",
+      "assignedTo": "Tildelt {name}",
+      "unassigned": "Ikke tildelt",
+      "assignTo": "Tildel til…",
+      "loading": "Indlæser…",
+      "noMembers": "Ingen medlemmer fundet."
+    },
+    "lazy": {
+      "loadFailed": "Kunne ikke indlæse denne sektion. Appen er måske blevet opdateret, siden du åbnede den.",
+      "reload": "Genindlæs"
     }
   },
   "Notes": {

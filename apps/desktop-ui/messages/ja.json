@@ -459,7 +459,20 @@
       "hideArchived": "アーカイブを隠す",
       "archived": "アーカイブ済み",
       "archive": "アーカイブ",
-      "shortcutsHint": "/ 検索、N 追加、Esc クリア"
+      "shortcutsHint": "/ 検索 · C 追加 · J/K 移動 · ? ショートカット一覧",
+      "filter": "フィルター",
+      "status": "ステータス",
+      "priority": "優先度",
+      "label": "ラベル",
+      "project": "プロジェクト",
+      "clear": "クリア",
+      "saveView": "ビューを保存",
+      "deleteView": "ビュー「{name}」を削除",
+      "viewName": "ビュー名",
+      "viewsHeading": "ビュー",
+      "more": "その他の操作",
+      "save": "保存",
+      "removeFilter": "フィルター {filter} を外す"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "タイマー開始",
       "stopTimer": "タイマー停止",
       "archive": "アーカイブ",
-      "restore": "復元"
+      "restore": "復元",
+      "selectAria": "{title} を選択"
     },
     "editDialog": {
       "title": "タスクを編集",
@@ -574,7 +588,15 @@
       "cancel": "キャンセル",
       "saving": "保存中...",
       "saveChanges": "変更を保存",
-      "tagColorAria": "タグの色"
+      "tagColorAria": "タグの色",
+      "lowContrast": "コントラストが低い（{ratio}:1）：白いラベル文字が読みにくい場合があります。4.5:1 以上を目安にしてください。",
+      "errors": {
+        "titleRequired": "タイトルは必須です",
+        "titleTooLong": "200 文字以内",
+        "descriptionTooLong": "2000 文字以内",
+        "wholeNumber": "整数で入力してください",
+        "positive": "正の数を入力してください"
+      }
     },
     "export": {
       "title": "タスクをエクスポート",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "プロジェクトが正常に更新されました",
       "projectUpdateFailedTitle": "プロジェクトの更新に失敗しました",
       "projectDeletedTitle": "プロジェクトが正常に削除されました",
-      "projectDeleteFailedTitle": "プロジェクトの削除に失敗しました"
+      "projectDeleteFailedTitle": "プロジェクトの削除に失敗しました",
+      "tasksDeletedTitle": "削除したタスク：{count}"
     },
     "due": {
       "overdue": "期限切れ",
@@ -649,7 +672,66 @@
       "save": "保存",
       "cancel": "キャンセル",
       "editAria": "{name} を編集",
-      "deleteAria": "{name} を削除"
+      "deleteAria": "{name} を削除",
+      "deleteTitle": "「{name}」を削除しますか？",
+      "deleteBody": "タスクはプロジェクトなしで残ります。",
+      "deleteConfirm": "プロジェクトを削除"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "navigate": "移動",
+      "next": "次のタスク",
+      "previous": "前のタスク",
+      "open": "タスクを開く",
+      "search": "検索",
+      "clear": "選択または検索をクリア",
+      "create": "作成",
+      "quickCreate": "リストにすばやく追加",
+      "fullCreate": "全項目で新しいタスク",
+      "edit": "編集",
+      "select": "タスクを選択",
+      "selectAll": "すべて選択",
+      "status": "ステータス",
+      "priority": "優先度",
+      "dueDate": "期限",
+      "labels": "ラベル",
+      "delete": "削除",
+      "save": "パネルで保存"
+    },
+    "picker": {
+      "statusPlaceholder": "ステータスを変更…",
+      "priorityPlaceholder": "優先度を設定…",
+      "duePlaceholder": "期限を設定…",
+      "labelsPlaceholder": "ラベルを追加・削除…",
+      "noMatches": "一致なし。",
+      "nextWeek": "来週",
+      "noDueDate": "期限なし",
+      "pickDate": "日付を選択",
+      "createLabel": "ラベル「{name}」を作成"
+    },
+    "bulk": {
+      "selected": "{count} 件選択",
+      "archive": "アーカイブ / 復元",
+      "clear": "選択を解除",
+      "deleteTitle": "選択したタスク（{count}）を削除しますか？",
+      "deleteBody": "元に戻せません。",
+      "cancel": "キャンセル"
+    },
+    "quickCreate": {
+      "placeholder": "タスク名",
+      "hint": "Enter で追加 · ⌘/Ctrl+Enter で全項目 · Esc で閉じる"
+    },
+    "assignee": {
+      "assign": "割り当て",
+      "assignedTo": "{name} に割り当て済み",
+      "unassigned": "未割り当て",
+      "assignTo": "割り当て先…",
+      "loading": "読み込み中…",
+      "noMembers": "メンバーが見つかりません。"
+    },
+    "lazy": {
+      "loadFailed": "このセクションを読み込めませんでした。開いた後にアプリが更新された可能性があります。",
+      "reload": "再読み込み"
     }
   },
   "Notes": {

@@ -459,7 +459,20 @@
       "hideArchived": "إخفاء المؤرشفة",
       "archived": "مؤرشفة",
       "archive": "الأرشيف",
-      "shortcutsHint": "/ بحث، N إضافة، Esc مسح"
+      "shortcutsHint": "/ بحث · C إضافة · J/K تنقّل · ? كل الاختصارات",
+      "filter": "تصفية",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "label": "الوسم",
+      "project": "المشروع",
+      "clear": "مسح",
+      "saveView": "حفظ العرض",
+      "deleteView": "حذف العرض “{name}”",
+      "viewName": "اسم العرض",
+      "viewsHeading": "العروض",
+      "more": "إجراءات أخرى",
+      "save": "حفظ",
+      "removeFilter": "إزالة عامل التصفية {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "بدء المؤقت",
       "stopTimer": "إيقاف المؤقت",
       "archive": "أرشفة",
-      "restore": "استعادة"
+      "restore": "استعادة",
+      "selectAria": "تحديد {title}"
     },
     "editDialog": {
       "title": "تعديل المهمة",
@@ -574,7 +588,15 @@
       "cancel": "إلغاء",
       "saving": "جاري الحفظ...",
       "saveChanges": "حفظ التغييرات",
-      "tagColorAria": "لون الوسم"
+      "tagColorAria": "لون الوسم",
+      "lowContrast": "تباين منخفض ({ratio}:1): قد يصعب قراءة نص الوسم الأبيض. استهدف 4.5:1 أو أكثر.",
+      "errors": {
+        "titleRequired": "العنوان مطلوب",
+        "titleTooLong": "200 حرف كحد أقصى",
+        "descriptionTooLong": "2000 حرف كحد أقصى",
+        "wholeNumber": "يجب أن يكون عددًا صحيحًا",
+        "positive": "يجب أن يكون موجبًا"
+      }
     },
     "export": {
       "title": "تصدير المهام",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "تم تحديث المشروع بنجاح",
       "projectUpdateFailedTitle": "فشل تحديث المشروع",
       "projectDeletedTitle": "تم حذف المشروع بنجاح",
-      "projectDeleteFailedTitle": "فشل حذف المشروع"
+      "projectDeleteFailedTitle": "فشل حذف المشروع",
+      "tasksDeletedTitle": "المهام المحذوفة: {count}"
     },
     "due": {
       "overdue": "متأخرة",
@@ -649,7 +672,66 @@
       "save": "حفظ",
       "cancel": "إلغاء",
       "editAria": "تعديل {name}",
-      "deleteAria": "حذف {name}"
+      "deleteAria": "حذف {name}",
+      "deleteTitle": "حذف “{name}”؟",
+      "deleteBody": "تبقى مهامه، بلا مشروع.",
+      "deleteConfirm": "حذف المشروع"
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "navigate": "التنقل",
+      "next": "المهمة التالية",
+      "previous": "المهمة السابقة",
+      "open": "فتح المهمة",
+      "search": "بحث",
+      "clear": "مسح التحديد أو البحث",
+      "create": "إنشاء",
+      "quickCreate": "إضافة سريعة في القائمة",
+      "fullCreate": "مهمة جديدة بكل الحقول",
+      "edit": "تعديل",
+      "select": "تحديد المهمة",
+      "selectAll": "تحديد الكل",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "dueDate": "تاريخ الاستحقاق",
+      "labels": "الوسوم",
+      "delete": "حذف",
+      "save": "حفظ في اللوحة"
+    },
+    "picker": {
+      "statusPlaceholder": "تغيير الحالة…",
+      "priorityPlaceholder": "تعيين الأولوية…",
+      "duePlaceholder": "تعيين تاريخ الاستحقاق…",
+      "labelsPlaceholder": "إضافة وسوم أو إزالتها…",
+      "noMatches": "لا توجد نتائج.",
+      "nextWeek": "الأسبوع القادم",
+      "noDueDate": "بلا تاريخ استحقاق",
+      "pickDate": "اختر تاريخًا",
+      "createLabel": "إنشاء الوسم “{name}”"
+    },
+    "bulk": {
+      "selected": "المحدد: {count}",
+      "archive": "أرشفة / استعادة",
+      "clear": "مسح التحديد",
+      "deleteTitle": "حذف المهام المحددة ({count})؟",
+      "deleteBody": "لا يمكن التراجع عن هذا.",
+      "cancel": "إلغاء"
+    },
+    "quickCreate": {
+      "placeholder": "عنوان المهمة",
+      "hint": "Enter للإضافة · ⌘/Ctrl+Enter لكل الحقول · Esc للإغلاق"
+    },
+    "assignee": {
+      "assign": "تعيين",
+      "assignedTo": "مُعيّنة إلى {name}",
+      "unassigned": "غير مُعيّنة",
+      "assignTo": "تعيين إلى…",
+      "loading": "جارٍ التحميل…",
+      "noMembers": "لم يُعثر على أعضاء."
+    },
+    "lazy": {
+      "loadFailed": "تعذّر تحميل هذا القسم. ربما تم تحديث التطبيق منذ فتحه.",
+      "reload": "إعادة التحميل"
     }
   },
   "Notes": {

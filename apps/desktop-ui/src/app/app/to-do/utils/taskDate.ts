@@ -47,15 +47,15 @@ export type DueKey = "overdue" | "today" | "tomorrow" | "inDays" | "daysAgo";
  * overdue until the day is over; a finished task shows how long ago it was due.
  */
 export function dueInfo(
-  dueDate: string | undefined,
+  dueDate: string | null | undefined,
   completed: boolean,
   now: Date = new Date()
-): { key: DueKey; days: number } | null {
-  const due = safeParseDate(dueDate);
-  if (!due) return null;
-  const days = differenceInCalendarDays(due, now);
-  if (days < 0) return { key: completed ? "daysAgo" : "overdue", days: -days };
-  if (days === 0) return { key: "today", days };
-  if (days === 1) return { key: "tomorrow", days };
-  return { key: "inDays", days };
+): { key: DueKey; days: number; date: Date } | null {
+  const date = safeParseDate(dueDate ?? undefined);
+  if (!date) return null;
+  const days = differenceInCalendarDays(date, now);
+  if (days < 0) return { key: completed ? "daysAgo" : "overdue", days: -days, date };
+  if (days === 0) return { key: "today", days, date };
+  if (days === 1) return { key: "tomorrow", days, date };
+  return { key: "inDays", days, date };
 }

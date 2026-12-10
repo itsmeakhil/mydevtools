@@ -459,7 +459,20 @@
       "hideArchived": "Ẩn mục đã lưu trữ",
       "archived": "Đã lưu trữ",
       "archive": "Lưu trữ",
-      "shortcutsHint": "/ tìm, N thêm, Esc xóa"
+      "shortcutsHint": "/ tìm · C thêm · J/K di chuyển · ? mọi phím tắt",
+      "filter": "Lọc",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "label": "Nhãn",
+      "project": "Dự án",
+      "clear": "Xóa",
+      "saveView": "Lưu chế độ xem",
+      "deleteView": "Xóa chế độ xem “{name}”",
+      "viewName": "Tên chế độ xem",
+      "viewsHeading": "Chế độ xem",
+      "more": "Thao tác khác",
+      "save": "Lưu",
+      "removeFilter": "Bỏ bộ lọc {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Bắt đầu hẹn giờ",
       "stopTimer": "Dừng hẹn giờ",
       "archive": "Lưu trữ",
-      "restore": "Khôi phục"
+      "restore": "Khôi phục",
+      "selectAria": "Chọn {title}"
     },
     "editDialog": {
       "title": "Sửa công việc",
@@ -574,7 +588,15 @@
       "cancel": "Hủy",
       "saving": "Đang lưu...",
       "saveChanges": "Lưu thay đổi",
-      "tagColorAria": "Màu thẻ"
+      "tagColorAria": "Màu thẻ",
+      "lowContrast": "Độ tương phản thấp ({ratio}:1): chữ nhãn màu trắng có thể khó đọc. Nên đạt 4.5:1 trở lên.",
+      "errors": {
+        "titleRequired": "Bắt buộc có tiêu đề",
+        "titleTooLong": "Tối đa 200 ký tự",
+        "descriptionTooLong": "Tối đa 2000 ký tự",
+        "wholeNumber": "Phải là số nguyên",
+        "positive": "Phải là số dương"
+      }
     },
     "export": {
       "title": "Xuất công việc",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Đã cập nhật dự án thành công",
       "projectUpdateFailedTitle": "Không thể cập nhật dự án",
       "projectDeletedTitle": "Đã xóa dự án thành công",
-      "projectDeleteFailedTitle": "Không thể xóa dự án"
+      "projectDeleteFailedTitle": "Không thể xóa dự án",
+      "tasksDeletedTitle": "Công việc đã xóa: {count}"
     },
     "due": {
       "overdue": "Quá hạn",
@@ -649,7 +672,66 @@
       "save": "Lưu",
       "cancel": "Hủy",
       "editAria": "Sửa {name}",
-      "deleteAria": "Xóa {name}"
+      "deleteAria": "Xóa {name}",
+      "deleteTitle": "Xóa “{name}”?",
+      "deleteBody": "Các công việc của nó vẫn còn, không có dự án.",
+      "deleteConfirm": "Xóa dự án"
+    },
+    "shortcuts": {
+      "title": "Phím tắt",
+      "navigate": "Điều hướng",
+      "next": "Công việc tiếp theo",
+      "previous": "Công việc trước",
+      "open": "Mở công việc",
+      "search": "Tìm kiếm",
+      "clear": "Bỏ chọn hoặc xóa tìm kiếm",
+      "create": "Tạo",
+      "quickCreate": "Thêm nhanh vào danh sách",
+      "fullCreate": "Công việc mới với mọi trường",
+      "edit": "Chỉnh sửa",
+      "select": "Chọn công việc",
+      "selectAll": "Chọn tất cả",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "dueDate": "Hạn",
+      "labels": "Nhãn",
+      "delete": "Xóa",
+      "save": "Lưu trong bảng"
+    },
+    "picker": {
+      "statusPlaceholder": "Đổi trạng thái…",
+      "priorityPlaceholder": "Đặt ưu tiên…",
+      "duePlaceholder": "Đặt hạn…",
+      "labelsPlaceholder": "Thêm hoặc bỏ nhãn…",
+      "noMatches": "Không có kết quả.",
+      "nextWeek": "Tuần sau",
+      "noDueDate": "Không có hạn",
+      "pickDate": "Chọn ngày",
+      "createLabel": "Tạo nhãn “{name}”"
+    },
+    "bulk": {
+      "selected": "Đã chọn: {count}",
+      "archive": "Lưu trữ / khôi phục",
+      "clear": "Bỏ chọn",
+      "deleteTitle": "Xóa các công việc đã chọn ({count})?",
+      "deleteBody": "Không thể hoàn tác.",
+      "cancel": "Hủy"
+    },
+    "quickCreate": {
+      "placeholder": "Tên công việc",
+      "hint": "Enter để thêm · ⌘/Ctrl+Enter cho mọi trường · Esc để đóng"
+    },
+    "assignee": {
+      "assign": "Giao",
+      "assignedTo": "Đã giao cho {name}",
+      "unassigned": "Chưa giao",
+      "assignTo": "Giao cho…",
+      "loading": "Đang tải…",
+      "noMembers": "Không tìm thấy thành viên."
+    },
+    "lazy": {
+      "loadFailed": "Không tải được phần này. Có thể ứng dụng đã cập nhật kể từ khi bạn mở.",
+      "reload": "Tải lại"
     }
   },
   "Notes": {

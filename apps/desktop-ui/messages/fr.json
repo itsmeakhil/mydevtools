@@ -459,7 +459,20 @@
       "hideArchived": "Masquer les archivées",
       "archived": "Archivées",
       "archive": "Archives",
-      "shortcutsHint": "/ rechercher, N ajouter, Échap effacer"
+      "shortcutsHint": "/ rechercher · C ajouter · J/K naviguer · ? tous les raccourcis",
+      "filter": "Filtrer",
+      "status": "Statut",
+      "priority": "Priorité",
+      "label": "Étiquette",
+      "project": "Projet",
+      "clear": "Effacer",
+      "saveView": "Enregistrer la vue",
+      "deleteView": "Supprimer la vue « {name} »",
+      "viewName": "Nom de la vue",
+      "viewsHeading": "Vues",
+      "more": "Plus d'actions",
+      "save": "Enregistrer",
+      "removeFilter": "Retirer le filtre {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Démarrer le minuteur",
       "stopTimer": "Arrêter le minuteur",
       "archive": "Archiver",
-      "restore": "Restaurer"
+      "restore": "Restaurer",
+      "selectAria": "Sélectionner {title}"
     },
     "editDialog": {
       "title": "Modifier la tâche",
@@ -574,7 +588,15 @@
       "cancel": "Annuler",
       "saving": "Enregistrement…",
       "saveChanges": "Enregistrer",
-      "tagColorAria": "Couleur de l'étiquette"
+      "tagColorAria": "Couleur de l'étiquette",
+      "lowContrast": "Contraste faible ({ratio}:1) : le texte blanc de l'étiquette peut être difficile à lire. Visez 4.5:1 ou plus.",
+      "errors": {
+        "titleRequired": "Le titre est obligatoire",
+        "titleTooLong": "200 caractères max.",
+        "descriptionTooLong": "2000 caractères max.",
+        "wholeNumber": "Doit être un nombre entier",
+        "positive": "Doit être positif"
+      }
     },
     "export": {
       "title": "Exporter les tâches",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projet mis à jour",
       "projectUpdateFailedTitle": "Impossible de mettre à jour le projet",
       "projectDeletedTitle": "Projet supprimé",
-      "projectDeleteFailedTitle": "Impossible de supprimer le projet"
+      "projectDeleteFailedTitle": "Impossible de supprimer le projet",
+      "tasksDeletedTitle": "Tâches supprimées : {count}"
     },
     "due": {
       "overdue": "En retard",
@@ -649,7 +672,66 @@
       "save": "Enregistrer",
       "cancel": "Annuler",
       "editAria": "Modifier {name}",
-      "deleteAria": "Supprimer {name}"
+      "deleteAria": "Supprimer {name}",
+      "deleteTitle": "Supprimer « {name} » ?",
+      "deleteBody": "Ses tâches restent, sans projet.",
+      "deleteConfirm": "Supprimer le projet"
+    },
+    "shortcuts": {
+      "title": "Raccourcis clavier",
+      "navigate": "Naviguer",
+      "next": "Tâche suivante",
+      "previous": "Tâche précédente",
+      "open": "Ouvrir la tâche",
+      "search": "Rechercher",
+      "clear": "Effacer la sélection ou la recherche",
+      "create": "Créer",
+      "quickCreate": "Ajout rapide dans la liste",
+      "fullCreate": "Nouvelle tâche avec tous les champs",
+      "edit": "Modifier",
+      "select": "Sélectionner la tâche",
+      "selectAll": "Tout sélectionner",
+      "status": "Statut",
+      "priority": "Priorité",
+      "dueDate": "Échéance",
+      "labels": "Étiquettes",
+      "delete": "Supprimer",
+      "save": "Enregistrer dans le panneau"
+    },
+    "picker": {
+      "statusPlaceholder": "Changer le statut…",
+      "priorityPlaceholder": "Définir la priorité…",
+      "duePlaceholder": "Définir l'échéance…",
+      "labelsPlaceholder": "Ajouter ou retirer des étiquettes…",
+      "noMatches": "Aucun résultat.",
+      "nextWeek": "La semaine prochaine",
+      "noDueDate": "Sans échéance",
+      "pickDate": "Choisir une date",
+      "createLabel": "Créer l'étiquette « {name} »"
+    },
+    "bulk": {
+      "selected": "Sélection : {count}",
+      "archive": "Archiver / restaurer",
+      "clear": "Effacer la sélection",
+      "deleteTitle": "Supprimer les tâches sélectionnées ({count}) ?",
+      "deleteBody": "Action irréversible.",
+      "cancel": "Annuler"
+    },
+    "quickCreate": {
+      "placeholder": "Titre de la tâche",
+      "hint": "Entrée pour ajouter · ⌘/Ctrl+Entrée pour tous les champs · Échap pour fermer"
+    },
+    "assignee": {
+      "assign": "Attribuer",
+      "assignedTo": "Attribuée à {name}",
+      "unassigned": "Non attribuée",
+      "assignTo": "Attribuer à…",
+      "loading": "Chargement…",
+      "noMembers": "Aucun membre trouvé."
+    },
+    "lazy": {
+      "loadFailed": "Impossible de charger cette section. L'app a peut-être été mise à jour depuis son ouverture.",
+      "reload": "Recharger"
     }
   },
   "Notes": {

@@ -459,7 +459,20 @@
       "hideArchived": "Сховати архівні",
       "archived": "В архіві",
       "archive": "Архів",
-      "shortcutsHint": "/ пошук, N додати, Esc очистити"
+      "shortcutsHint": "/ пошук · C додати · J/K переміщення · ? усі комбінації",
+      "filter": "Фільтр",
+      "status": "Статус",
+      "priority": "Пріоритет",
+      "label": "Мітка",
+      "project": "Проєкт",
+      "clear": "Скинути",
+      "saveView": "Зберегти вигляд",
+      "deleteView": "Видалити вигляд «{name}»",
+      "viewName": "Назва вигляду",
+      "viewsHeading": "Вигляди",
+      "more": "Інші дії",
+      "save": "Зберегти",
+      "removeFilter": "Прибрати фільтр {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Запустити таймер",
       "stopTimer": "Зупинити таймер",
       "archive": "В архів",
-      "restore": "Відновити"
+      "restore": "Відновити",
+      "selectAria": "Вибрати {title}"
     },
     "editDialog": {
       "title": "Редагувати завдання",
@@ -574,7 +588,15 @@
       "cancel": "Скасувати",
       "saving": "Збереження...",
       "saveChanges": "Зберегти зміни",
-      "tagColorAria": "Колір мітки"
+      "tagColorAria": "Колір мітки",
+      "lowContrast": "Низький контраст ({ratio}:1): білий текст мітки може погано читатися. Прагніть до 4.5:1 і вище.",
+      "errors": {
+        "titleRequired": "Назва обовʼязкова",
+        "titleTooLong": "Не більше 200 символів",
+        "descriptionTooLong": "Не більше 2000 символів",
+        "wholeNumber": "Має бути цілим числом",
+        "positive": "Має бути додатним"
+      }
     },
     "export": {
       "title": "Експорт завдань",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Проєкт оновлено успішно",
       "projectUpdateFailedTitle": "Не вдалося оновити проєкт",
       "projectDeletedTitle": "Проєкт видалено успішно",
-      "projectDeleteFailedTitle": "Не вдалося видалити проєкт"
+      "projectDeleteFailedTitle": "Не вдалося видалити проєкт",
+      "tasksDeletedTitle": "Видалено завдань: {count}"
     },
     "due": {
       "overdue": "Прострочено",
@@ -649,7 +672,66 @@
       "save": "Зберегти",
       "cancel": "Скасувати",
       "editAria": "Змінити {name}",
-      "deleteAria": "Видалити {name}"
+      "deleteAria": "Видалити {name}",
+      "deleteTitle": "Видалити «{name}»?",
+      "deleteBody": "Його завдання залишаться, без проєкту.",
+      "deleteConfirm": "Видалити проєкт"
+    },
+    "shortcuts": {
+      "title": "Комбінації клавіш",
+      "navigate": "Навігація",
+      "next": "Наступне завдання",
+      "previous": "Попереднє завдання",
+      "open": "Відкрити завдання",
+      "search": "Пошук",
+      "clear": "Скинути вибір або пошук",
+      "create": "Створення",
+      "quickCreate": "Швидко додати до списку",
+      "fullCreate": "Нове завдання з усіма полями",
+      "edit": "Редагування",
+      "select": "Вибрати завдання",
+      "selectAll": "Вибрати все",
+      "status": "Статус",
+      "priority": "Пріоритет",
+      "dueDate": "Термін",
+      "labels": "Мітки",
+      "delete": "Видалити",
+      "save": "Зберегти в панелі"
+    },
+    "picker": {
+      "statusPlaceholder": "Змінити статус…",
+      "priorityPlaceholder": "Задати пріоритет…",
+      "duePlaceholder": "Задати термін…",
+      "labelsPlaceholder": "Додати або прибрати мітки…",
+      "noMatches": "Немає збігів.",
+      "nextWeek": "Наступного тижня",
+      "noDueDate": "Без терміну",
+      "pickDate": "Виберіть дату",
+      "createLabel": "Створити мітку «{name}»"
+    },
+    "bulk": {
+      "selected": "Вибрано: {count}",
+      "archive": "В архів / відновити",
+      "clear": "Зняти вибір",
+      "deleteTitle": "Видалити вибрані завдання ({count})?",
+      "deleteBody": "Цю дію не можна скасувати.",
+      "cancel": "Скасувати"
+    },
+    "quickCreate": {
+      "placeholder": "Назва завдання",
+      "hint": "Enter — додати · ⌘/Ctrl+Enter — усі поля · Esc — закрити"
+    },
+    "assignee": {
+      "assign": "Призначити",
+      "assignedTo": "Призначено: {name}",
+      "unassigned": "Не призначено",
+      "assignTo": "Призначити…",
+      "loading": "Завантаження…",
+      "noMembers": "Учасників не знайдено."
+    },
+    "lazy": {
+      "loadFailed": "Не вдалося завантажити цей розділ. Можливо, застосунок оновився після відкриття.",
+      "reload": "Перезавантажити"
     }
   },
   "Notes": {

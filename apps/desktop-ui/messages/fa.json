@@ -459,7 +459,20 @@
       "hideArchived": "پنهان کردن بایگانی‌شده‌ها",
       "archived": "بایگانی‌شده",
       "archive": "بایگانی",
-      "shortcutsHint": "/ جستجو، N افزودن، Esc پاک کردن"
+      "shortcutsHint": "/ جستجو · C افزودن · J/K جابه‌جایی · ? همه میان‌برها",
+      "filter": "فیلتر",
+      "status": "وضعیت",
+      "priority": "اولویت",
+      "label": "برچسب",
+      "project": "پروژه",
+      "clear": "پاک کردن",
+      "saveView": "ذخیره نما",
+      "deleteView": "حذف نمای «{name}»",
+      "viewName": "نام نما",
+      "viewsHeading": "نماها",
+      "more": "کارهای بیشتر",
+      "save": "ذخیره",
+      "removeFilter": "حذف فیلتر {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "شروع زمان‌سنج",
       "stopTimer": "توقف زمان‌سنج",
       "archive": "بایگانی",
-      "restore": "بازیابی"
+      "restore": "بازیابی",
+      "selectAria": "انتخاب {title}"
     },
     "editDialog": {
       "title": "ویرایش وظیفه",
@@ -574,7 +588,15 @@
       "cancel": "لغو کنید",
       "saving": "در حال ذخیره...",
       "saveChanges": "ذخیره تغییرات",
-      "tagColorAria": "رنگ برچسب"
+      "tagColorAria": "رنگ برچسب",
+      "lowContrast": "کنتراست کم ({ratio}:1): ممکن است متن سفید برچسب سخت خوانده شود. حداقل 4.5:1 را هدف بگیرید.",
+      "errors": {
+        "titleRequired": "عنوان الزامی است",
+        "titleTooLong": "حداکثر ۲۰۰ نویسه",
+        "descriptionTooLong": "حداکثر ۲۰۰۰ نویسه",
+        "wholeNumber": "باید عدد صحیح باشد",
+        "positive": "باید مثبت باشد"
+      }
     },
     "export": {
       "title": "صادرات وظایف",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "پروژه با موفقیت به روز شد",
       "projectUpdateFailedTitle": "پروژه به روز رسانی نشد",
       "projectDeletedTitle": "پروژه با موفقیت حذف شد",
-      "projectDeleteFailedTitle": "پروژه حذف نشد"
+      "projectDeleteFailedTitle": "پروژه حذف نشد",
+      "tasksDeletedTitle": "کارهای حذف‌شده: {count}"
     },
     "due": {
       "overdue": "سررسید گذشته",
@@ -649,7 +672,66 @@
       "save": "ذخیره",
       "cancel": "لغو",
       "editAria": "ویرایش {name}",
-      "deleteAria": "حذف {name}"
+      "deleteAria": "حذف {name}",
+      "deleteTitle": "«{name}» حذف شود؟",
+      "deleteBody": "کارهایش می‌مانند، بدون پروژه.",
+      "deleteConfirm": "حذف پروژه"
+    },
+    "shortcuts": {
+      "title": "میان‌برهای صفحه‌کلید",
+      "navigate": "پیمایش",
+      "next": "کار بعدی",
+      "previous": "کار قبلی",
+      "open": "باز کردن کار",
+      "search": "جستجو",
+      "clear": "پاک کردن انتخاب یا جستجو",
+      "create": "ایجاد",
+      "quickCreate": "افزودن سریع در فهرست",
+      "fullCreate": "کار جدید با همه فیلدها",
+      "edit": "ویرایش",
+      "select": "انتخاب کار",
+      "selectAll": "انتخاب همه",
+      "status": "وضعیت",
+      "priority": "اولویت",
+      "dueDate": "سررسید",
+      "labels": "برچسب‌ها",
+      "delete": "حذف",
+      "save": "ذخیره در پنل"
+    },
+    "picker": {
+      "statusPlaceholder": "تغییر وضعیت…",
+      "priorityPlaceholder": "تعیین اولویت…",
+      "duePlaceholder": "تعیین سررسید…",
+      "labelsPlaceholder": "افزودن یا حذف برچسب…",
+      "noMatches": "موردی یافت نشد.",
+      "nextWeek": "هفته بعد",
+      "noDueDate": "بدون سررسید",
+      "pickDate": "انتخاب تاریخ",
+      "createLabel": "ایجاد برچسب «{name}»"
+    },
+    "bulk": {
+      "selected": "انتخاب‌شده: {count}",
+      "archive": "بایگانی / بازیابی",
+      "clear": "پاک کردن انتخاب",
+      "deleteTitle": "کارهای انتخاب‌شده ({count}) حذف شوند؟",
+      "deleteBody": "این کار برگشت‌پذیر نیست.",
+      "cancel": "لغو"
+    },
+    "quickCreate": {
+      "placeholder": "عنوان کار",
+      "hint": "Enter برای افزودن · ⌘/Ctrl+Enter برای همه فیلدها · Esc برای بستن"
+    },
+    "assignee": {
+      "assign": "واگذاری",
+      "assignedTo": "واگذارشده به {name}",
+      "unassigned": "واگذارنشده",
+      "assignTo": "واگذاری به…",
+      "loading": "در حال بارگیری…",
+      "noMembers": "عضوی یافت نشد."
+    },
+    "lazy": {
+      "loadFailed": "بارگیری این بخش ممکن نشد. شاید برنامه پس از باز شدن به‌روز شده باشد.",
+      "reload": "بارگیری دوباره"
     }
   },
   "Notes": {

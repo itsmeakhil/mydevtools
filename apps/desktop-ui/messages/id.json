@@ -459,7 +459,20 @@
       "hideArchived": "Sembunyikan yang diarsipkan",
       "archived": "Diarsipkan",
       "archive": "Arsip",
-      "shortcutsHint": "/ cari, N tambah, Esc hapus"
+      "shortcutsHint": "/ cari · C tambah · J/K pindah · ? semua pintasan",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritas",
+      "label": "Label",
+      "project": "Proyek",
+      "clear": "Hapus",
+      "saveView": "Simpan tampilan",
+      "deleteView": "Hapus tampilan “{name}”",
+      "viewName": "Nama tampilan",
+      "viewsHeading": "Tampilan",
+      "more": "Tindakan lain",
+      "save": "Simpan",
+      "removeFilter": "Hapus filter {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Mulai pengatur waktu",
       "stopTimer": "Hentikan pengatur waktu",
       "archive": "Arsipkan",
-      "restore": "Pulihkan"
+      "restore": "Pulihkan",
+      "selectAria": "Pilih {title}"
     },
     "editDialog": {
       "title": "Edit tugas",
@@ -574,7 +588,15 @@
       "cancel": "Batalkan",
       "saving": "Penghematan...",
       "saveChanges": "Simpan Perubahan",
-      "tagColorAria": "Warna tag"
+      "tagColorAria": "Warna tag",
+      "lowContrast": "Kontras rendah ({ratio}:1): teks label putih mungkin sulit dibaca. Usahakan 4.5:1 atau lebih.",
+      "errors": {
+        "titleRequired": "Judul wajib diisi",
+        "titleTooLong": "Maks. 200 karakter",
+        "descriptionTooLong": "Maks. 2000 karakter",
+        "wholeNumber": "Harus bilangan bulat",
+        "positive": "Harus positif"
+      }
     },
     "export": {
       "title": "Ekspor Tugas",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Proyek berhasil diperbarui",
       "projectUpdateFailedTitle": "Gagal memperbarui proyek",
       "projectDeletedTitle": "Proyek berhasil dihapus",
-      "projectDeleteFailedTitle": "Gagal menghapus proyek"
+      "projectDeleteFailedTitle": "Gagal menghapus proyek",
+      "tasksDeletedTitle": "Tugas dihapus: {count}"
     },
     "due": {
       "overdue": "Terlambat",
@@ -649,7 +672,66 @@
       "save": "Simpan",
       "cancel": "Batal",
       "editAria": "Edit {name}",
-      "deleteAria": "Hapus {name}"
+      "deleteAria": "Hapus {name}",
+      "deleteTitle": "Hapus “{name}”?",
+      "deleteBody": "Tugasnya tetap ada, tanpa proyek.",
+      "deleteConfirm": "Hapus proyek"
+    },
+    "shortcuts": {
+      "title": "Pintasan keyboard",
+      "navigate": "Navigasi",
+      "next": "Tugas berikutnya",
+      "previous": "Tugas sebelumnya",
+      "open": "Buka tugas",
+      "search": "Cari",
+      "clear": "Hapus pilihan atau pencarian",
+      "create": "Buat",
+      "quickCreate": "Tambah cepat di daftar",
+      "fullCreate": "Tugas baru dengan semua kolom",
+      "edit": "Edit",
+      "select": "Pilih tugas",
+      "selectAll": "Pilih semua",
+      "status": "Status",
+      "priority": "Prioritas",
+      "dueDate": "Tenggat",
+      "labels": "Label",
+      "delete": "Hapus",
+      "save": "Simpan di panel"
+    },
+    "picker": {
+      "statusPlaceholder": "Ubah status…",
+      "priorityPlaceholder": "Atur prioritas…",
+      "duePlaceholder": "Atur tenggat…",
+      "labelsPlaceholder": "Tambah atau hapus label…",
+      "noMatches": "Tidak ada hasil.",
+      "nextWeek": "Minggu depan",
+      "noDueDate": "Tanpa tenggat",
+      "pickDate": "Pilih tanggal",
+      "createLabel": "Buat label “{name}”"
+    },
+    "bulk": {
+      "selected": "Dipilih: {count}",
+      "archive": "Arsipkan / pulihkan",
+      "clear": "Hapus pilihan",
+      "deleteTitle": "Hapus tugas terpilih ({count})?",
+      "deleteBody": "Tindakan ini tidak bisa dibatalkan.",
+      "cancel": "Batal"
+    },
+    "quickCreate": {
+      "placeholder": "Judul tugas",
+      "hint": "Enter untuk menambah · ⌘/Ctrl+Enter untuk semua kolom · Esc untuk menutup"
+    },
+    "assignee": {
+      "assign": "Tetapkan",
+      "assignedTo": "Ditetapkan ke {name}",
+      "unassigned": "Belum ditetapkan",
+      "assignTo": "Tetapkan ke…",
+      "loading": "Memuat…",
+      "noMembers": "Tidak ada anggota."
+    },
+    "lazy": {
+      "loadFailed": "Bagian ini gagal dimuat. Aplikasi mungkin telah diperbarui sejak Anda membukanya.",
+      "reload": "Muat ulang"
     }
   },
   "Notes": {

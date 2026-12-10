@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, useEffect } from "react";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -9,9 +9,8 @@ import { formatElapsed, getElapsedMinutes } from "@/app/app/to-do/utils/taskTime
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Task } from "@/app/app/to-do/types/Task";
-
-const TaskEditDialog = lazy(() => import("./TaskEditDialog"));
-import { LazyBoundary } from "./components/LazyBoundary";
+import { useOpenTask } from "./context/OpenTask";
+import { taskKey } from "./utils/taskView";
 import { dueInfo } from "@/app/app/to-do/utils/taskDate";
 import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
@@ -42,7 +41,9 @@ interface KanbanCardProps {
 export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanCardProps) {
   const tItem = useTranslations("Tasks.taskItem");
   const tDue = useTranslations("Tasks.due");
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const tPriorities = useTranslations("Tasks.priorities");
+  const openTask = useOpenTask();
+  const key = taskKey(task);
   const { isCopied: copied, copyToClipboard } = useCopyToClipboard();
   const [elapsed, setElapsed] = useState(() => getElapsedMinutes(task));
 
@@ -87,10 +88,6 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
   const due = dueInfo(task.dueDate, task.status === "completed");
   const isOverdue = due?.key === "overdue";
 
-  const handleSaveEdit = async (updates: Partial<Task>) => {
-    await onUpdateTask(task.id, updates);
-  };
-
   const handleCopy = () => {
     const taskText = `${task.text}${task.description ? `\n${task.description}` : ''}`;
     void copyToClipboard(taskText, { silent: true });
@@ -111,7 +108,12 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
         )}
         role="button"
         tabIndex={0}
-        aria-label={`Task: ${task.text}`}
+        aria-label={key ? `${key} ${task.text}` : task.text}
+        // A press without a drag (the sensor needs 8px) opens the task.
+        onClick={() => openTask(task.id)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.target === e.currentTarget) openTask(task.id);
+        }}
       >
         {/* Drag Handle - Enhanced */}
         <div
@@ -132,14 +134,17 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>{PRIORITY_CONFIG[task.priority].label} Priority</p>
+                    <p>{tPriorities(task.priority)}</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
             ) : (
               <span />
             )}
-            <StatusIcon className={cn("h-4 w-4 flex-shrink-0", statusConfig.color)} />
+            <span className="flex items-center gap-1.5">
+              {key && <span className="font-mono text-[10px] tabular-nums text-muted-foreground">{key}</span>}
+              <StatusIcon className={cn("h-4 w-4 flex-shrink-0", statusConfig.color)} />
+            </span>
           </div>
           <div className="min-w-0 space-y-1.5">
             <h3
@@ -281,7 +286,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>{tDue("tooltip", { date: task.dueDate ?? "" })}</p>
+                    <p>{tDue("tooltip", { date: due.date.toLocaleDateString() })}</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -310,7 +315,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                 className="h-7 w-7 p-0 hover:bg-muted"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setIsEditDialogOpen(true);
+                  openTask(task.id);
                 }}
                 aria-label={tItem("editTaskAria")}
               >
@@ -356,7 +361,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
-                  <DropdownMenuItem onClick={() => setIsEditDialogOpen(true)}>
+                  <DropdownMenuItem onClick={() => openTask(task.id)}>
                     <Edit className="h-4 w-4 mr-2" />
                     {tItem("editTask")}
                   </DropdownMenuItem>
@@ -401,18 +406,6 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
         </div>
       </div>
 
-      {isEditDialogOpen && (
-        <LazyBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <TaskEditDialog
-              task={task}
-              open={isEditDialogOpen}
-              onOpenChange={setIsEditDialogOpen}
-              onSave={handleSaveEdit}
-            />
-          </Suspense>
-        </LazyBoundary>
-      )}
     </>
   );
 }

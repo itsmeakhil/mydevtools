@@ -54,6 +54,18 @@ export const STATUS_CONFIG: Record<BuiltInStatus, StatusConfig> = {
     }
 };
 
+/** Labels offered before the user has made any of their own. */
+export const PRESET_TAGS = [
+    { name: "Work", color: "#3b82f6" },
+    { name: "Personal", color: "#10b981" },
+    { name: "Urgent", color: "#ef4444" },
+    { name: "Important", color: "#f59e0b" },
+    { name: "Bug", color: "#dc2626" },
+    { name: "Feature", color: "#8b5cf6" },
+    { name: "Review", color: "#ec4899" },
+    { name: "Meeting", color: "#06b6d4" },
+];
+
 export interface PriorityConfig {
     id: TaskPriority;
     label: string;

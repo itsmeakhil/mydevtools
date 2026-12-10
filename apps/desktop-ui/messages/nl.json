@@ -459,7 +459,20 @@
       "hideArchived": "Gearchiveerde verbergen",
       "archived": "Gearchiveerd",
       "archive": "Archief",
-      "shortcutsHint": "/ zoeken, N toevoegen, Esc wissen"
+      "shortcutsHint": "/ zoeken · C toevoegen · J/K bewegen · ? alle sneltoetsen",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "label": "Label",
+      "project": "Project",
+      "clear": "Wissen",
+      "saveView": "Weergave opslaan",
+      "deleteView": "Weergave ‘{name}’ verwijderen",
+      "viewName": "Naam weergave",
+      "viewsHeading": "Weergaven",
+      "more": "Meer acties",
+      "save": "Opslaan",
+      "removeFilter": "Filter {filter} verwijderen"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Timer starten",
       "stopTimer": "Timer stoppen",
       "archive": "Archiveren",
-      "restore": "Herstellen"
+      "restore": "Herstellen",
+      "selectAria": "{title} selecteren"
     },
     "editDialog": {
       "title": "Taak bewerken",
@@ -574,7 +588,15 @@
       "cancel": "Annuleren",
       "saving": "Opslaan...",
       "saveChanges": "Wijzigingen opslaan",
-      "tagColorAria": "Labelkleur"
+      "tagColorAria": "Labelkleur",
+      "lowContrast": "Laag contrast ({ratio}:1): witte labeltekst is mogelijk slecht leesbaar. Streef naar 4.5:1 of meer.",
+      "errors": {
+        "titleRequired": "Titel is verplicht",
+        "titleTooLong": "Max. 200 tekens",
+        "descriptionTooLong": "Max. 2000 tekens",
+        "wholeNumber": "Moet een geheel getal zijn",
+        "positive": "Moet positief zijn"
+      }
     },
     "export": {
       "title": "Taken exporteren",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Project succesvol bijgewerkt",
       "projectUpdateFailedTitle": "Project bijwerken mislukt",
       "projectDeletedTitle": "Project succesvol verwijderd",
-      "projectDeleteFailedTitle": "Project verwijderen mislukt"
+      "projectDeleteFailedTitle": "Project verwijderen mislukt",
+      "tasksDeletedTitle": "Verwijderde taken: {count}"
     },
     "due": {
       "overdue": "Te laat",
@@ -649,7 +672,66 @@
       "save": "Opslaan",
       "cancel": "Annuleren",
       "editAria": "{name} bewerken",
-      "deleteAria": "{name} verwijderen"
+      "deleteAria": "{name} verwijderen",
+      "deleteTitle": "‘{name}’ verwijderen?",
+      "deleteBody": "De taken blijven, zonder project.",
+      "deleteConfirm": "Project verwijderen"
+    },
+    "shortcuts": {
+      "title": "Sneltoetsen",
+      "navigate": "Navigeren",
+      "next": "Volgende taak",
+      "previous": "Vorige taak",
+      "open": "Taak openen",
+      "search": "Zoeken",
+      "clear": "Selectie of zoekopdracht wissen",
+      "create": "Maken",
+      "quickCreate": "Snel toevoegen in de lijst",
+      "fullCreate": "Nieuwe taak met alle velden",
+      "edit": "Bewerken",
+      "select": "Taak selecteren",
+      "selectAll": "Alles selecteren",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "dueDate": "Deadline",
+      "labels": "Labels",
+      "delete": "Verwijderen",
+      "save": "Opslaan in het paneel"
+    },
+    "picker": {
+      "statusPlaceholder": "Status wijzigen…",
+      "priorityPlaceholder": "Prioriteit instellen…",
+      "duePlaceholder": "Deadline instellen…",
+      "labelsPlaceholder": "Labels toevoegen of verwijderen…",
+      "noMatches": "Geen resultaten.",
+      "nextWeek": "Volgende week",
+      "noDueDate": "Geen deadline",
+      "pickDate": "Kies een datum",
+      "createLabel": "Label ‘{name}’ maken"
+    },
+    "bulk": {
+      "selected": "Geselecteerd: {count}",
+      "archive": "Archiveren / herstellen",
+      "clear": "Selectie wissen",
+      "deleteTitle": "Geselecteerde taken ({count}) verwijderen?",
+      "deleteBody": "Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren"
+    },
+    "quickCreate": {
+      "placeholder": "Taaktitel",
+      "hint": "Enter om toe te voegen · ⌘/Ctrl+Enter voor alle velden · Esc om te sluiten"
+    },
+    "assignee": {
+      "assign": "Toewijzen",
+      "assignedTo": "Toegewezen aan {name}",
+      "unassigned": "Niet toegewezen",
+      "assignTo": "Toewijzen aan…",
+      "loading": "Laden…",
+      "noMembers": "Geen leden gevonden."
+    },
+    "lazy": {
+      "loadFailed": "Dit onderdeel kon niet worden geladen. De app is mogelijk bijgewerkt sinds je hem opende.",
+      "reload": "Opnieuw laden"
     }
   },
   "Notes": {

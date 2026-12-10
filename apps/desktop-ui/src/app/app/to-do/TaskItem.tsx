@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, useEffect } from "react";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { formatElapsed, getElapsedMinutes } from "@/app/app/to-do/utils/taskTimeUtils";
 import { Button } from "@/components/ui/button";
@@ -8,9 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import {
   Edit, Calendar, MoreVertical, Copy, Check, Trash2, CheckCircle2, Archive, ArchiveRestore, Play, Pause, Timer
 } from "lucide-react";
-
-const TaskEditDialog = lazy(() => import("./TaskEditDialog"));
-import { LazyBoundary } from "./components/LazyBoundary";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useOpenTask } from "./context/OpenTask";
+import { taskKey } from "./utils/taskView";
 import { dueInfo } from "@/app/app/to-do/utils/taskDate";
 import { Task } from "@/app/app/to-do/types/Task";
 import {
@@ -33,6 +33,11 @@ interface TaskItemProps {
   onUpdateStatus: (id: string, newStatus: string) => void;
   onUpdateTask: (id: string, updates: Partial<Task>) => Promise<void>;
   onDeleteTask: (id: string) => void;
+  /** Keyboard cursor (J/K) is on this row. */
+  focused?: boolean;
+  selected?: boolean;
+  onToggleSelect?: (id: string, range: boolean) => void;
+  onFocusRow?: (id: string) => void;
 }
 
 function TaskItem({
@@ -40,10 +45,15 @@ function TaskItem({
   onUpdateStatus,
   onUpdateTask,
   onDeleteTask,
+  focused,
+  selected,
+  onToggleSelect,
+  onFocusRow,
 }: TaskItemProps) {
   const tItem = useTranslations("Tasks.taskItem");
   const tDue = useTranslations("Tasks.due");
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+  const openTask = useOpenTask();
+  const key = taskKey(task);
   const [justCompleted, setJustCompleted] = useState(false);
   const { isCopied: copied, copyToClipboard } = useCopyToClipboard();
   const [elapsed, setElapsed] = useState(() => getElapsedMinutes(task));
@@ -95,10 +105,6 @@ function TaskItem({
     }
   };
 
-  const handleSaveEdit = async (updates: Partial<Task>) => {
-    await onUpdateTask(task.id, updates);
-  };
-
   const handleStatusChange = (newStatus: Task["status"]) => {
     const wasCompleted = task.status === "completed";
     const willComplete = newStatus === "completed";
@@ -135,7 +141,13 @@ function TaskItem({
 
   return (
     <>
-      <li className="relative group" aria-label={`Task: ${task.text}`}>
+      <li
+        className="relative group"
+        aria-label={key ? `${key} ${task.text}` : task.text}
+        aria-current={focused ? "true" : undefined}
+        data-task-id={task.id}
+        onMouseMove={() => !focused && onFocusRow?.(task.id)}
+      >
         {/* Swipe Backgrounds */}
         <div className="absolute inset-0 rounded-md overflow-hidden flex pointer-events-none">
           <motion.div
@@ -164,11 +176,28 @@ function TaskItem({
           style={{ x }}
           className={cn(
             "relative flex items-center gap-1.5 h-11 px-2 sm:px-3 rounded-lg transition-colors",
-            "hover:bg-foreground/[0.03]",
+            focused ? "bg-foreground/[0.05]" : "hover:bg-foreground/[0.03]",
+            selected && "bg-primary/[0.08]",
             isCompleted && "opacity-60",
             justCompleted && "bg-success/5 ring-1 ring-success/30"
           )}
         >
+          {/* Select — shows on hover, focus, or once anything is selected */}
+          {onToggleSelect && (
+            <Checkbox
+              checked={!!selected}
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleSelect(task.id, e.shiftKey);
+              }}
+              aria-label={tItem("selectAria", { title: task.text })}
+              className={cn(
+                "hidden md:flex shrink-0 transition-opacity",
+                selected || focused ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+              )}
+            />
+          )}
+
           {/* Priority */}
           <span className="w-4 flex items-center justify-center shrink-0">
             {priority &&
@@ -202,9 +231,21 @@ function TaskItem({
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {/* Title — opens the edit dialog */}
+          {key && (
+            <span className="hidden sm:block w-12 shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+              {key}
+            </span>
+          )}
+
+          {/* Title — opens the detail panel */}
           <button
-            onClick={() => setIsEditDialogOpen(true)}
+            onClick={(e) => {
+              if ((e.metaKey || e.ctrlKey || e.shiftKey) && onToggleSelect) {
+                onToggleSelect(task.id, e.shiftKey);
+                return;
+              }
+              openTask(task.id);
+            }}
             className="min-w-0 flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             aria-label={tItem("editTaskAria")}
           >
@@ -319,7 +360,7 @@ function TaskItem({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-44">
-                <DropdownMenuItem onClick={() => setIsEditDialogOpen(true)}>
+                <DropdownMenuItem onClick={() => openTask(task.id)}>
                   <Edit className="h-4 w-4 mr-2" />
                   {tItem("editTask")}
                 </DropdownMenuItem>
@@ -363,18 +404,6 @@ function TaskItem({
         </motion.div>
       </li>
 
-      {isEditDialogOpen && (
-        <LazyBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <TaskEditDialog
-              task={task}
-              open={isEditDialogOpen}
-              onOpenChange={setIsEditDialogOpen}
-              onSave={handleSaveEdit}
-            />
-          </Suspense>
-        </LazyBoundary>
-      )}
     </>
   );
 }

@@ -344,6 +344,25 @@ mod tests {
     }
 
     #[test]
+    fn tasks_get_short_numbers_that_imports_and_patches_cannot_take() {
+        let state = AppState::in_memory();
+        let num = |r: &ApiResponse| body_json(r)["number"].as_u64().unwrap();
+        let a = route(&state, "POST", "/api/v1/tasks", Some(r#"{"text":"a","number":99}"#)).unwrap();
+        assert_eq!(num(&a), 1);
+        let b = route(&state, "POST", "/api/v1/tasks", Some(r#"{"text":"b"}"#)).unwrap();
+        assert_eq!(num(&b), 2);
+        let id = body_json(&b)["id"].as_str().unwrap().to_string();
+        let r = route(&state, "PATCH", &format!("/api/v1/tasks/{id}"), Some(r#"{"number":7}"#)).unwrap();
+        assert_eq!(num(&r), 2);
+        route(&state, "POST", "/api/v1/tasks/import", Some(r#"{"tasks":[{"text":"c","number":1}]}"#)).unwrap();
+        let r = route(&state, "GET", "/api/v1/tasks", None).unwrap();
+        let mut nums: Vec<u64> = body_json(&r)["items"].as_array().unwrap()
+            .iter().map(|t| t["number"].as_u64().unwrap()).collect();
+        nums.sort();
+        assert_eq!(nums, vec![1, 2, 3]);
+    }
+
+    #[test]
     fn api_client_collections_apply_delta() {
         let state = AppState::in_memory();
         let r = route(&state, "POST", "/api/v1/api-client/collections", Some(r#"{"name":"My APIs"}"#)).unwrap();

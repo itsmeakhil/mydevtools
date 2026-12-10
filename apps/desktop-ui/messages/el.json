@@ -459,7 +459,20 @@
       "hideArchived": "Απόκρυψη αρχειοθετημένων",
       "archived": "Αρχειοθετημένες",
       "archive": "Αρχείο",
-      "shortcutsHint": "/ αναζήτηση, N προσθήκη, Esc καθαρισμός"
+      "shortcutsHint": "/ αναζήτηση · C προσθήκη · J/K μετακίνηση · ? όλες οι συντομεύσεις",
+      "filter": "Φίλτρο",
+      "status": "Κατάσταση",
+      "priority": "Προτεραιότητα",
+      "label": "Ετικέτα",
+      "project": "Έργο",
+      "clear": "Εκκαθάριση",
+      "saveView": "Αποθήκευση προβολής",
+      "deleteView": "Διαγραφή προβολής «{name}»",
+      "viewName": "Όνομα προβολής",
+      "viewsHeading": "Προβολές",
+      "more": "Περισσότερες ενέργειες",
+      "save": "Αποθήκευση",
+      "removeFilter": "Αφαίρεση φίλτρου {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Έναρξη χρονομέτρου",
       "stopTimer": "Διακοπή χρονομέτρου",
       "archive": "Αρχειοθέτηση",
-      "restore": "Επαναφορά"
+      "restore": "Επαναφορά",
+      "selectAria": "Επιλογή {title}"
     },
     "editDialog": {
       "title": "Επεξεργασία εργασίας",
@@ -574,7 +588,15 @@
       "cancel": "Ματαίωση",
       "saving": "Οικονομία...",
       "saveChanges": "Αποθήκευση αλλαγών",
-      "tagColorAria": "Χρώμα ετικέτας"
+      "tagColorAria": "Χρώμα ετικέτας",
+      "lowContrast": "Χαμηλή αντίθεση ({ratio}:1): το λευκό κείμενο ετικέτας ίσως διαβάζεται δύσκολα. Στόχος 4.5:1 ή περισσότερο.",
+      "errors": {
+        "titleRequired": "Ο τίτλος είναι υποχρεωτικός",
+        "titleTooLong": "Έως 200 χαρακτήρες",
+        "descriptionTooLong": "Έως 2000 χαρακτήρες",
+        "wholeNumber": "Πρέπει να είναι ακέραιος",
+        "positive": "Πρέπει να είναι θετικός"
+      }
     },
     "export": {
       "title": "Εξαγωγή εργασιών",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Το έργο ενημερώθηκε με επιτυχία",
       "projectUpdateFailedTitle": "Η ενημέρωση του έργου απέτυχε",
       "projectDeletedTitle": "Το έργο διαγράφηκε με επιτυχία",
-      "projectDeleteFailedTitle": "Αποτυχία διαγραφής έργου"
+      "projectDeleteFailedTitle": "Αποτυχία διαγραφής έργου",
+      "tasksDeletedTitle": "Διαγραμμένες εργασίες: {count}"
     },
     "due": {
       "overdue": "Εκπρόθεσμη",
@@ -649,7 +672,66 @@
       "save": "Αποθήκευση",
       "cancel": "Ακύρωση",
       "editAria": "Επεξεργασία {name}",
-      "deleteAria": "Διαγραφή {name}"
+      "deleteAria": "Διαγραφή {name}",
+      "deleteTitle": "Διαγραφή «{name}»;",
+      "deleteBody": "Οι εργασίες του μένουν, χωρίς έργο.",
+      "deleteConfirm": "Διαγραφή έργου"
+    },
+    "shortcuts": {
+      "title": "Συντομεύσεις πληκτρολογίου",
+      "navigate": "Πλοήγηση",
+      "next": "Επόμενη εργασία",
+      "previous": "Προηγούμενη εργασία",
+      "open": "Άνοιγμα εργασίας",
+      "search": "Αναζήτηση",
+      "clear": "Εκκαθάριση επιλογής ή αναζήτησης",
+      "create": "Δημιουργία",
+      "quickCreate": "Γρήγορη προσθήκη στη λίστα",
+      "fullCreate": "Νέα εργασία με όλα τα πεδία",
+      "edit": "Επεξεργασία",
+      "select": "Επιλογή εργασίας",
+      "selectAll": "Επιλογή όλων",
+      "status": "Κατάσταση",
+      "priority": "Προτεραιότητα",
+      "dueDate": "Προθεσμία",
+      "labels": "Ετικέτες",
+      "delete": "Διαγραφή",
+      "save": "Αποθήκευση στο πλαίσιο"
+    },
+    "picker": {
+      "statusPlaceholder": "Αλλαγή κατάστασης…",
+      "priorityPlaceholder": "Ορισμός προτεραιότητας…",
+      "duePlaceholder": "Ορισμός προθεσμίας…",
+      "labelsPlaceholder": "Προσθήκη ή αφαίρεση ετικετών…",
+      "noMatches": "Κανένα αποτέλεσμα.",
+      "nextWeek": "Την επόμενη εβδομάδα",
+      "noDueDate": "Χωρίς προθεσμία",
+      "pickDate": "Επιλέξτε ημερομηνία",
+      "createLabel": "Δημιουργία ετικέτας «{name}»"
+    },
+    "bulk": {
+      "selected": "Επιλεγμένες: {count}",
+      "archive": "Αρχειοθέτηση / επαναφορά",
+      "clear": "Εκκαθάριση επιλογής",
+      "deleteTitle": "Διαγραφή επιλεγμένων εργασιών ({count});",
+      "deleteBody": "Αυτό δεν αναιρείται.",
+      "cancel": "Ακύρωση"
+    },
+    "quickCreate": {
+      "placeholder": "Τίτλος εργασίας",
+      "hint": "Enter για προσθήκη · ⌘/Ctrl+Enter για όλα τα πεδία · Esc για κλείσιμο"
+    },
+    "assignee": {
+      "assign": "Ανάθεση",
+      "assignedTo": "Ανατέθηκε σε {name}",
+      "unassigned": "Χωρίς ανάθεση",
+      "assignTo": "Ανάθεση σε…",
+      "loading": "Φόρτωση…",
+      "noMembers": "Δεν βρέθηκαν μέλη."
+    },
+    "lazy": {
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση αυτής της ενότητας. Η εφαρμογή ίσως ενημερώθηκε από τότε που την ανοίξατε.",
+      "reload": "Επαναφόρτωση"
     }
   },
   "Notes": {

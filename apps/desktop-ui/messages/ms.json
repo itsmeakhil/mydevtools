@@ -459,7 +459,20 @@
       "hideArchived": "Sembunyikan yang diarkibkan",
       "archived": "Diarkibkan",
       "archive": "Arkib",
-      "shortcutsHint": "/ cari, N tambah, Esc kosongkan"
+      "shortcutsHint": "/ cari · C tambah · J/K gerak · ? semua pintasan",
+      "filter": "Tapis",
+      "status": "Status",
+      "priority": "Keutamaan",
+      "label": "Label",
+      "project": "Projek",
+      "clear": "Kosongkan",
+      "saveView": "Simpan paparan",
+      "deleteView": "Padam paparan “{name}”",
+      "viewName": "Nama paparan",
+      "viewsHeading": "Paparan",
+      "more": "Tindakan lain",
+      "save": "Simpan",
+      "removeFilter": "Buang penapis {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Mulakan pemasa",
       "stopTimer": "Hentikan pemasa",
       "archive": "Arkibkan",
-      "restore": "Pulihkan"
+      "restore": "Pulihkan",
+      "selectAria": "Pilih {title}"
     },
     "editDialog": {
       "title": "Edit Tugasan",
@@ -574,7 +588,15 @@
       "cancel": "Batal",
       "saving": "Menyimpan...",
       "saveChanges": "Simpan Perubahan",
-      "tagColorAria": "Warna tag"
+      "tagColorAria": "Warna tag",
+      "lowContrast": "Kontras rendah ({ratio}:1): teks label putih mungkin sukar dibaca. Sasarkan 4.5:1 atau lebih.",
+      "errors": {
+        "titleRequired": "Tajuk diperlukan",
+        "titleTooLong": "Maks. 200 aksara",
+        "descriptionTooLong": "Maks. 2000 aksara",
+        "wholeNumber": "Mesti nombor bulat",
+        "positive": "Mesti positif"
+      }
     },
     "export": {
       "title": "Eksport Tugasan",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projek berjaya dikemas kini",
       "projectUpdateFailedTitle": "Gagal mengemas kini projek",
       "projectDeletedTitle": "Projek berjaya dipadam",
-      "projectDeleteFailedTitle": "Gagal memadam projek"
+      "projectDeleteFailedTitle": "Gagal memadam projek",
+      "tasksDeletedTitle": "Tugas dipadam: {count}"
     },
     "due": {
       "overdue": "Lewat tempoh",
@@ -649,7 +672,66 @@
       "save": "Simpan",
       "cancel": "Batal",
       "editAria": "Edit {name}",
-      "deleteAria": "Padam {name}"
+      "deleteAria": "Padam {name}",
+      "deleteTitle": "Padam “{name}”?",
+      "deleteBody": "Tugasnya kekal, tanpa projek.",
+      "deleteConfirm": "Padam projek"
+    },
+    "shortcuts": {
+      "title": "Pintasan papan kekunci",
+      "navigate": "Navigasi",
+      "next": "Tugas seterusnya",
+      "previous": "Tugas sebelumnya",
+      "open": "Buka tugas",
+      "search": "Cari",
+      "clear": "Kosongkan pilihan atau carian",
+      "create": "Cipta",
+      "quickCreate": "Tambah pantas dalam senarai",
+      "fullCreate": "Tugas baharu dengan semua medan",
+      "edit": "Edit",
+      "select": "Pilih tugas",
+      "selectAll": "Pilih semua",
+      "status": "Status",
+      "priority": "Keutamaan",
+      "dueDate": "Tarikh akhir",
+      "labels": "Label",
+      "delete": "Padam",
+      "save": "Simpan dalam panel"
+    },
+    "picker": {
+      "statusPlaceholder": "Tukar status…",
+      "priorityPlaceholder": "Tetapkan keutamaan…",
+      "duePlaceholder": "Tetapkan tarikh akhir…",
+      "labelsPlaceholder": "Tambah atau buang label…",
+      "noMatches": "Tiada padanan.",
+      "nextWeek": "Minggu depan",
+      "noDueDate": "Tiada tarikh akhir",
+      "pickDate": "Pilih tarikh",
+      "createLabel": "Cipta label “{name}”"
+    },
+    "bulk": {
+      "selected": "Dipilih: {count}",
+      "archive": "Arkibkan / pulihkan",
+      "clear": "Kosongkan pilihan",
+      "deleteTitle": "Padam tugas yang dipilih ({count})?",
+      "deleteBody": "Ini tidak boleh dibuat asal.",
+      "cancel": "Batal"
+    },
+    "quickCreate": {
+      "placeholder": "Tajuk tugas",
+      "hint": "Enter untuk tambah · ⌘/Ctrl+Enter untuk semua medan · Esc untuk tutup"
+    },
+    "assignee": {
+      "assign": "Tugaskan",
+      "assignedTo": "Ditugaskan kepada {name}",
+      "unassigned": "Belum ditugaskan",
+      "assignTo": "Tugaskan kepada…",
+      "loading": "Memuatkan…",
+      "noMembers": "Tiada ahli ditemui."
+    },
+    "lazy": {
+      "loadFailed": "Bahagian ini gagal dimuatkan. Aplikasi mungkin telah dikemas kini sejak anda membukanya.",
+      "reload": "Muat semula"
     }
   },
   "Notes": {

@@ -6,10 +6,21 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
+import { useTaskContext } from "@/app/app/to-do/context/TaskContext";
 import { Plus, Trash2, Edit2, Check, X, FolderKanban } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useTranslations } from "use-intl";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const COLORS = [
     "bg-red-500",
@@ -34,12 +45,14 @@ const COLORS = [
 export function ProjectManagerDialog() {
     const t = useTranslations("Tasks.projects");
     const { projects, addProject, updateProject, deleteProject } = useProjectContext();
+    const { filterProject, setFilterProject } = useTaskContext();
     const [isOpen, setIsOpen] = useState(false);
     const [newProjectName, setNewProjectName] = useState("");
     const [newProjectColor, setNewProjectColor] = useState(COLORS[0]);
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editName, setEditName] = useState("");
     const [editColor, setEditColor] = useState("");
+    const [pendingDelete, setPendingDelete] = useState<{ id: string; name: string } | null>(null);
 
     const handleAddProject = async () => {
         if (!newProjectName.trim()) return;
@@ -176,7 +189,7 @@ export function ProjectManagerDialog() {
                                             <Button onClick={() => startEditing(project)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-primary" aria-label={t("editAria", { name: project.name })}>
                                                 <Edit2 className="h-3.5 w-3.5" />
                                             </Button>
-                                            <Button onClick={() => deleteProject(project.id)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive" aria-label={t("deleteAria", { name: project.name })}>
+                                            <Button onClick={() => setPendingDelete({ id: project.id, name: project.name })} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive" aria-label={t("deleteAria", { name: project.name })}>
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </Button>
                                         </div>
@@ -187,6 +200,30 @@ export function ProjectManagerDialog() {
                     </div>
                 </div>
             </DialogContent>
+            <AlertDialog open={!!pendingDelete} onOpenChange={(open) => !open && setPendingDelete(null)}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>{t("deleteTitle", { name: pendingDelete?.name ?? "" })}</AlertDialogTitle>
+                        <AlertDialogDescription>{t("deleteBody")}</AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                        <AlertDialogAction
+                            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                            onClick={() => {
+                                if (pendingDelete) {
+                                    // Don't leave the list filtered to a project that's gone.
+                                    if (filterProject === pendingDelete.id) setFilterProject("all");
+                                    void deleteProject(pendingDelete.id);
+                                }
+                                setPendingDelete(null);
+                            }}
+                        >
+                            {t("deleteConfirm")}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </Dialog>
     );
 }

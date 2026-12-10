@@ -464,7 +464,20 @@
       "hideArchived": "Hide archived",
       "archived": "Archived",
       "archive": "Archive",
-      "shortcutsHint": "/ search, N add, Esc clear"
+      "shortcutsHint": "/ search · C add · J/K move · ? all shortcuts",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Priority",
+      "label": "Label",
+      "project": "Project",
+      "clear": "Clear",
+      "saveView": "Save view",
+      "deleteView": "Delete view “{name}”",
+      "viewName": "View name",
+      "viewsHeading": "Views",
+      "more": "More actions",
+      "save": "Save",
+      "removeFilter": "Remove filter {filter}"
     },
     "status": {
       "not-started": {
@@ -553,7 +566,8 @@
       "startTimer": "Start timer",
       "stopTimer": "Stop timer",
       "archive": "Archive",
-      "restore": "Restore"
+      "restore": "Restore",
+      "selectAria": "Select {title}"
     },
     "editDialog": {
       "title": "Edit Task",
@@ -579,7 +593,15 @@
       "cancel": "Cancel",
       "saving": "Saving...",
       "saveChanges": "Save Changes",
-      "tagColorAria": "Tag color"
+      "tagColorAria": "Tag color",
+      "lowContrast": "Low contrast ({ratio}:1): white label text may be hard to read. Aim for 4.5:1 or more.",
+      "errors": {
+        "titleRequired": "Title is required",
+        "titleTooLong": "Max 200 characters",
+        "descriptionTooLong": "Max 2000 characters",
+        "wholeNumber": "Must be a whole number",
+        "positive": "Must be positive"
+      }
     },
     "export": {
       "title": "Export Tasks",
@@ -629,7 +651,8 @@
       "projectUpdatedTitle": "Project updated successfully",
       "projectUpdateFailedTitle": "Failed to update project",
       "projectDeletedTitle": "Project deleted successfully",
-      "projectDeleteFailedTitle": "Failed to delete project"
+      "projectDeleteFailedTitle": "Failed to delete project",
+      "tasksDeletedTitle": "Tasks deleted: {count}"
     },
     "due": {
       "overdue": "Overdue",
@@ -654,7 +677,66 @@
       "save": "Save",
       "cancel": "Cancel",
       "editAria": "Edit {name}",
-      "deleteAria": "Delete {name}"
+      "deleteAria": "Delete {name}",
+      "deleteTitle": "Delete “{name}”?",
+      "deleteBody": "Its tasks stay, without a project.",
+      "deleteConfirm": "Delete project"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "navigate": "Navigate",
+      "next": "Next task",
+      "previous": "Previous task",
+      "open": "Open task",
+      "search": "Search",
+      "clear": "Clear selection or search",
+      "create": "Create",
+      "quickCreate": "Quick add in the list",
+      "fullCreate": "New task with all fields",
+      "edit": "Edit",
+      "select": "Select task",
+      "selectAll": "Select all",
+      "status": "Status",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "labels": "Labels",
+      "delete": "Delete",
+      "save": "Save in the panel"
+    },
+    "picker": {
+      "statusPlaceholder": "Change status…",
+      "priorityPlaceholder": "Set priority…",
+      "duePlaceholder": "Set due date…",
+      "labelsPlaceholder": "Add or remove labels…",
+      "noMatches": "No matches.",
+      "nextWeek": "Next week",
+      "noDueDate": "No due date",
+      "pickDate": "Pick a date",
+      "createLabel": "Create label “{name}”"
+    },
+    "bulk": {
+      "selected": "{count} selected",
+      "archive": "Archive / restore",
+      "clear": "Clear selection",
+      "deleteTitle": "Delete selected tasks ({count})?",
+      "deleteBody": "This can't be undone.",
+      "cancel": "Cancel"
+    },
+    "quickCreate": {
+      "placeholder": "Task title",
+      "hint": "Enter to add · ⌘/Ctrl+Enter for all fields · Esc to close"
+    },
+    "assignee": {
+      "assign": "Assign",
+      "assignedTo": "Assigned to {name}",
+      "unassigned": "Unassigned",
+      "assignTo": "Assign to…",
+      "loading": "Loading…",
+      "noMembers": "No members found."
+    },
+    "lazy": {
+      "loadFailed": "Couldn't load this section. The app may have updated since you opened it.",
+      "reload": "Reload"
     }
   },
   "Notes": {

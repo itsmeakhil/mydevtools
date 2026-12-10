@@ -459,7 +459,20 @@
       "hideArchived": "Arşivlenenleri gizle",
       "archived": "Arşivlendi",
       "archive": "Arşiv",
-      "shortcutsHint": "/ ara, N ekle, Esc temizle"
+      "shortcutsHint": "/ ara · C ekle · J/K gezin · ? tüm kısayollar",
+      "filter": "Filtre",
+      "status": "Durum",
+      "priority": "Öncelik",
+      "label": "Etiket",
+      "project": "Proje",
+      "clear": "Temizle",
+      "saveView": "Görünümü kaydet",
+      "deleteView": "“{name}” görünümünü sil",
+      "viewName": "Görünüm adı",
+      "viewsHeading": "Görünümler",
+      "more": "Diğer işlemler",
+      "save": "Kaydet",
+      "removeFilter": "{filter} filtresini kaldır"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Zamanlayıcıyı başlat",
       "stopTimer": "Zamanlayıcıyı durdur",
       "archive": "Arşivle",
-      "restore": "Geri yükle"
+      "restore": "Geri yükle",
+      "selectAria": "{title} öğesini seç"
     },
     "editDialog": {
       "title": "Görevi Düzenle",
@@ -574,7 +588,15 @@
       "cancel": "İptal",
       "saving": "Kaydediliyor...",
       "saveChanges": "Değişiklikleri Kaydet",
-      "tagColorAria": "Etiket rengi"
+      "tagColorAria": "Etiket rengi",
+      "lowContrast": "Düşük kontrast ({ratio}:1): beyaz etiket metni zor okunabilir. 4.5:1 veya üstünü hedefleyin.",
+      "errors": {
+        "titleRequired": "Başlık zorunludur",
+        "titleTooLong": "En fazla 200 karakter",
+        "descriptionTooLong": "En fazla 2000 karakter",
+        "wholeNumber": "Tam sayı olmalıdır",
+        "positive": "Pozitif olmalıdır"
+      }
     },
     "export": {
       "title": "Görevleri Dışa Aktar",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Proje başarıyla güncellendi",
       "projectUpdateFailedTitle": "Proje güncellenemedi",
       "projectDeletedTitle": "Proje başarıyla silindi",
-      "projectDeleteFailedTitle": "Proje silinemedi"
+      "projectDeleteFailedTitle": "Proje silinemedi",
+      "tasksDeletedTitle": "Silinen görevler: {count}"
     },
     "due": {
       "overdue": "Gecikmiş",
@@ -649,7 +672,66 @@
       "save": "Kaydet",
       "cancel": "İptal",
       "editAria": "{name} düzenle",
-      "deleteAria": "{name} sil"
+      "deleteAria": "{name} sil",
+      "deleteTitle": "“{name}” silinsin mi?",
+      "deleteBody": "Görevleri projesiz olarak kalır.",
+      "deleteConfirm": "Projeyi sil"
+    },
+    "shortcuts": {
+      "title": "Klavye kısayolları",
+      "navigate": "Gezinme",
+      "next": "Sonraki görev",
+      "previous": "Önceki görev",
+      "open": "Görevi aç",
+      "search": "Ara",
+      "clear": "Seçimi veya aramayı temizle",
+      "create": "Oluşturma",
+      "quickCreate": "Listeye hızlı ekle",
+      "fullCreate": "Tüm alanlarla yeni görev",
+      "edit": "Düzenleme",
+      "select": "Görevi seç",
+      "selectAll": "Tümünü seç",
+      "status": "Durum",
+      "priority": "Öncelik",
+      "dueDate": "Bitiş tarihi",
+      "labels": "Etiketler",
+      "delete": "Sil",
+      "save": "Panelde kaydet"
+    },
+    "picker": {
+      "statusPlaceholder": "Durumu değiştir…",
+      "priorityPlaceholder": "Öncelik belirle…",
+      "duePlaceholder": "Bitiş tarihi belirle…",
+      "labelsPlaceholder": "Etiket ekle veya kaldır…",
+      "noMatches": "Eşleşme yok.",
+      "nextWeek": "Gelecek hafta",
+      "noDueDate": "Bitiş tarihi yok",
+      "pickDate": "Bir tarih seç",
+      "createLabel": "“{name}” etiketini oluştur"
+    },
+    "bulk": {
+      "selected": "Seçilen: {count}",
+      "archive": "Arşivle / geri yükle",
+      "clear": "Seçimi temizle",
+      "deleteTitle": "Seçili görevler ({count}) silinsin mi?",
+      "deleteBody": "Bu işlem geri alınamaz.",
+      "cancel": "İptal"
+    },
+    "quickCreate": {
+      "placeholder": "Görev başlığı",
+      "hint": "Eklemek için Enter · tüm alanlar için ⌘/Ctrl+Enter · kapatmak için Esc"
+    },
+    "assignee": {
+      "assign": "Ata",
+      "assignedTo": "{name} kişisine atandı",
+      "unassigned": "Atanmadı",
+      "assignTo": "Şuna ata…",
+      "loading": "Yükleniyor…",
+      "noMembers": "Üye bulunamadı."
+    },
+    "lazy": {
+      "loadFailed": "Bu bölüm yüklenemedi. Uygulama, açtığınızdan beri güncellenmiş olabilir.",
+      "reload": "Yeniden yükle"
     }
   },
   "Notes": {

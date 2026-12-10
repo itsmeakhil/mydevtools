@@ -459,7 +459,20 @@
       "hideArchived": "Скрыть архивные",
       "archived": "В архиве",
       "archive": "Архив",
-      "shortcutsHint": "/ поиск, N добавить, Esc очистить"
+      "shortcutsHint": "/ поиск · C добавить · J/K перемещение · ? все сочетания",
+      "filter": "Фильтр",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "label": "Метка",
+      "project": "Проект",
+      "clear": "Сбросить",
+      "saveView": "Сохранить вид",
+      "deleteView": "Удалить вид «{name}»",
+      "viewName": "Название вида",
+      "viewsHeading": "Виды",
+      "more": "Другие действия",
+      "save": "Сохранить",
+      "removeFilter": "Убрать фильтр {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Запустить таймер",
       "stopTimer": "Остановить таймер",
       "archive": "В архив",
-      "restore": "Восстановить"
+      "restore": "Восстановить",
+      "selectAria": "Выбрать {title}"
     },
     "editDialog": {
       "title": "Редактировать задачу",
@@ -574,7 +588,15 @@
       "cancel": "Отмена",
       "saving": "Сохранение...",
       "saveChanges": "Сохранить изменения",
-      "tagColorAria": "Цвет метки"
+      "tagColorAria": "Цвет метки",
+      "lowContrast": "Низкий контраст ({ratio}:1): белый текст метки может плохо читаться. Стремитесь к 4.5:1 и выше.",
+      "errors": {
+        "titleRequired": "Название обязательно",
+        "titleTooLong": "Не более 200 символов",
+        "descriptionTooLong": "Не более 2000 символов",
+        "wholeNumber": "Должно быть целым числом",
+        "positive": "Должно быть положительным"
+      }
     },
     "export": {
       "title": "Экспорт задач",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Проект успешно обновлён",
       "projectUpdateFailedTitle": "Не удалось обновить проект",
       "projectDeletedTitle": "Проект успешно удалён",
-      "projectDeleteFailedTitle": "Не удалось удалить проект"
+      "projectDeleteFailedTitle": "Не удалось удалить проект",
+      "tasksDeletedTitle": "Удалено задач: {count}"
     },
     "due": {
       "overdue": "Просрочено",
@@ -649,7 +672,66 @@
       "save": "Сохранить",
       "cancel": "Отмена",
       "editAria": "Изменить {name}",
-      "deleteAria": "Удалить {name}"
+      "deleteAria": "Удалить {name}",
+      "deleteTitle": "Удалить «{name}»?",
+      "deleteBody": "Его задачи останутся, без проекта.",
+      "deleteConfirm": "Удалить проект"
+    },
+    "shortcuts": {
+      "title": "Сочетания клавиш",
+      "navigate": "Навигация",
+      "next": "Следующая задача",
+      "previous": "Предыдущая задача",
+      "open": "Открыть задачу",
+      "search": "Поиск",
+      "clear": "Сбросить выбор или поиск",
+      "create": "Создание",
+      "quickCreate": "Быстро добавить в список",
+      "fullCreate": "Новая задача со всеми полями",
+      "edit": "Правка",
+      "select": "Выбрать задачу",
+      "selectAll": "Выбрать все",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "dueDate": "Срок",
+      "labels": "Метки",
+      "delete": "Удалить",
+      "save": "Сохранить в панели"
+    },
+    "picker": {
+      "statusPlaceholder": "Изменить статус…",
+      "priorityPlaceholder": "Задать приоритет…",
+      "duePlaceholder": "Задать срок…",
+      "labelsPlaceholder": "Добавить или убрать метки…",
+      "noMatches": "Нет совпадений.",
+      "nextWeek": "На следующей неделе",
+      "noDueDate": "Без срока",
+      "pickDate": "Выберите дату",
+      "createLabel": "Создать метку «{name}»"
+    },
+    "bulk": {
+      "selected": "Выбрано: {count}",
+      "archive": "В архив / восстановить",
+      "clear": "Снять выбор",
+      "deleteTitle": "Удалить выбранные задачи ({count})?",
+      "deleteBody": "Это действие нельзя отменить.",
+      "cancel": "Отмена"
+    },
+    "quickCreate": {
+      "placeholder": "Название задачи",
+      "hint": "Enter — добавить · ⌘/Ctrl+Enter — все поля · Esc — закрыть"
+    },
+    "assignee": {
+      "assign": "Назначить",
+      "assignedTo": "Назначено: {name}",
+      "unassigned": "Не назначено",
+      "assignTo": "Назначить…",
+      "loading": "Загрузка…",
+      "noMembers": "Участники не найдены."
+    },
+    "lazy": {
+      "loadFailed": "Не удалось загрузить этот раздел. Возможно, приложение обновилось после открытия.",
+      "reload": "Перезагрузить"
     }
   },
   "Notes": {

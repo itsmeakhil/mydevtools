@@ -459,7 +459,20 @@
       "hideArchived": "Archivierte ausblenden",
       "archived": "Archiviert",
       "archive": "Archiv",
-      "shortcutsHint": "/ suchen, N hinzufügen, Esc leeren"
+      "shortcutsHint": "/ suchen · C hinzufügen · J/K bewegen · ? alle Kürzel",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Priorität",
+      "label": "Label",
+      "project": "Projekt",
+      "clear": "Zurücksetzen",
+      "saveView": "Ansicht speichern",
+      "deleteView": "Ansicht „{name}“ löschen",
+      "viewName": "Name der Ansicht",
+      "viewsHeading": "Ansichten",
+      "more": "Weitere Aktionen",
+      "save": "Speichern",
+      "removeFilter": "Filter {filter} entfernen"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Timer starten",
       "stopTimer": "Timer stoppen",
       "archive": "Archivieren",
-      "restore": "Wiederherstellen"
+      "restore": "Wiederherstellen",
+      "selectAria": "{title} auswählen"
     },
     "editDialog": {
       "title": "Aufgabe bearbeiten",
@@ -574,7 +588,15 @@
       "cancel": "Abbrechen",
       "saving": "Speichern...",
       "saveChanges": "Änderungen speichern",
-      "tagColorAria": "Tag-Farbe"
+      "tagColorAria": "Tag-Farbe",
+      "lowContrast": "Geringer Kontrast ({ratio}:1): weißer Labeltext ist schwer lesbar. Ziel: 4.5:1 oder mehr.",
+      "errors": {
+        "titleRequired": "Titel ist erforderlich",
+        "titleTooLong": "Max. 200 Zeichen",
+        "descriptionTooLong": "Max. 2000 Zeichen",
+        "wholeNumber": "Muss eine ganze Zahl sein",
+        "positive": "Muss positiv sein"
+      }
     },
     "export": {
       "title": "Aufgaben exportieren",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projekt aktualisiert",
       "projectUpdateFailedTitle": "Projekt konnte nicht aktualisiert werden",
       "projectDeletedTitle": "Projekt gelöscht",
-      "projectDeleteFailedTitle": "Projekt konnte nicht gelöscht werden"
+      "projectDeleteFailedTitle": "Projekt konnte nicht gelöscht werden",
+      "tasksDeletedTitle": "Gelöschte Aufgaben: {count}"
     },
     "due": {
       "overdue": "Überfällig",
@@ -649,7 +672,66 @@
       "save": "Speichern",
       "cancel": "Abbrechen",
       "editAria": "{name} bearbeiten",
-      "deleteAria": "{name} löschen"
+      "deleteAria": "{name} löschen",
+      "deleteTitle": "„{name}“ löschen?",
+      "deleteBody": "Seine Aufgaben bleiben, ohne Projekt.",
+      "deleteConfirm": "Projekt löschen"
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "navigate": "Navigieren",
+      "next": "Nächste Aufgabe",
+      "previous": "Vorherige Aufgabe",
+      "open": "Aufgabe öffnen",
+      "search": "Suchen",
+      "clear": "Auswahl oder Suche aufheben",
+      "create": "Erstellen",
+      "quickCreate": "Schnell in der Liste hinzufügen",
+      "fullCreate": "Neue Aufgabe mit allen Feldern",
+      "edit": "Bearbeiten",
+      "select": "Aufgabe auswählen",
+      "selectAll": "Alle auswählen",
+      "status": "Status",
+      "priority": "Priorität",
+      "dueDate": "Fälligkeit",
+      "labels": "Labels",
+      "delete": "Löschen",
+      "save": "Im Panel speichern"
+    },
+    "picker": {
+      "statusPlaceholder": "Status ändern…",
+      "priorityPlaceholder": "Priorität festlegen…",
+      "duePlaceholder": "Fälligkeit festlegen…",
+      "labelsPlaceholder": "Labels hinzufügen oder entfernen…",
+      "noMatches": "Keine Treffer.",
+      "nextWeek": "Nächste Woche",
+      "noDueDate": "Kein Fälligkeitsdatum",
+      "pickDate": "Datum wählen",
+      "createLabel": "Label „{name}“ erstellen"
+    },
+    "bulk": {
+      "selected": "Ausgewählt: {count}",
+      "archive": "Archivieren / wiederherstellen",
+      "clear": "Auswahl aufheben",
+      "deleteTitle": "Ausgewählte Aufgaben löschen ({count})?",
+      "deleteBody": "Das kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen"
+    },
+    "quickCreate": {
+      "placeholder": "Aufgabentitel",
+      "hint": "Enter fügt hinzu · ⌘/Strg+Enter für alle Felder · Esc schließt"
+    },
+    "assignee": {
+      "assign": "Zuweisen",
+      "assignedTo": "Zugewiesen an {name}",
+      "unassigned": "Nicht zugewiesen",
+      "assignTo": "Zuweisen an…",
+      "loading": "Wird geladen…",
+      "noMembers": "Keine Mitglieder gefunden."
+    },
+    "lazy": {
+      "loadFailed": "Dieser Bereich konnte nicht geladen werden. Die App wurde eventuell seit dem Öffnen aktualisiert.",
+      "reload": "Neu laden"
     }
   },
   "Notes": {

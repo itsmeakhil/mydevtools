@@ -459,7 +459,20 @@
       "hideArchived": "Versteek geargiveerde",
       "archived": "Geargiveer",
       "archive": "Argief",
-      "shortcutsHint": "/ soek, N voeg by, Esc maak skoon"
+      "shortcutsHint": "/ soek · C voeg by · J/K beweeg · ? alle kortpaaie",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "label": "Etiket",
+      "project": "Projek",
+      "clear": "Vee uit",
+      "saveView": "Stoor aansig",
+      "deleteView": "Skrap aansig “{name}”",
+      "viewName": "Aansignaam",
+      "viewsHeading": "Aansigte",
+      "more": "Meer aksies",
+      "save": "Stoor",
+      "removeFilter": "Verwyder filter {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Begin tydhouer",
       "stopTimer": "Stop tydhouer",
       "archive": "Argiveer",
-      "restore": "Herstel"
+      "restore": "Herstel",
+      "selectAria": "Kies {title}"
     },
     "editDialog": {
       "title": "Wysig taak",
@@ -574,7 +588,15 @@
       "cancel": "Kanselleer",
       "saving": "Stoor...",
       "saveChanges": "Stoor veranderinge",
-      "tagColorAria": "Etiketkleur"
+      "tagColorAria": "Etiketkleur",
+      "lowContrast": "Lae kontras ({ratio}:1): wit etiketteks kan moeilik leesbaar wees. Mik vir 4.5:1 of meer.",
+      "errors": {
+        "titleRequired": "Titel word vereis",
+        "titleTooLong": "Maks. 200 karakters",
+        "descriptionTooLong": "Maks. 2000 karakters",
+        "wholeNumber": "Moet 'n heelgetal wees",
+        "positive": "Moet positief wees"
+      }
     },
     "export": {
       "title": "Voer take uit",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projek suksesvol bygewerk",
       "projectUpdateFailedTitle": "Kon nie projek bywerk nie",
       "projectDeletedTitle": "Projek suksesvol uitgevee",
-      "projectDeleteFailedTitle": "Kon nie projek uitvee nie"
+      "projectDeleteFailedTitle": "Kon nie projek uitvee nie",
+      "tasksDeletedTitle": "Take geskrap: {count}"
     },
     "due": {
       "overdue": "Agterstallig",
@@ -649,7 +672,66 @@
       "save": "Stoor",
       "cancel": "Kanselleer",
       "editAria": "Wysig {name}",
-      "deleteAria": "Skrap {name}"
+      "deleteAria": "Skrap {name}",
+      "deleteTitle": "Skrap “{name}”?",
+      "deleteBody": "Sy take bly, sonder 'n projek.",
+      "deleteConfirm": "Skrap projek"
+    },
+    "shortcuts": {
+      "title": "Sleutelbordkortpaaie",
+      "navigate": "Navigeer",
+      "next": "Volgende taak",
+      "previous": "Vorige taak",
+      "open": "Maak taak oop",
+      "search": "Soek",
+      "clear": "Vee keuse of soektog uit",
+      "create": "Skep",
+      "quickCreate": "Voeg vinnig by in die lys",
+      "fullCreate": "Nuwe taak met alle velde",
+      "edit": "Wysig",
+      "select": "Kies taak",
+      "selectAll": "Kies alles",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "dueDate": "Sperdatum",
+      "labels": "Etikette",
+      "delete": "Skrap",
+      "save": "Stoor in die paneel"
+    },
+    "picker": {
+      "statusPlaceholder": "Verander status…",
+      "priorityPlaceholder": "Stel prioriteit…",
+      "duePlaceholder": "Stel sperdatum…",
+      "labelsPlaceholder": "Voeg etikette by of verwyder…",
+      "noMatches": "Geen resultate nie.",
+      "nextWeek": "Volgende week",
+      "noDueDate": "Geen sperdatum",
+      "pickDate": "Kies 'n datum",
+      "createLabel": "Skep etiket “{name}”"
+    },
+    "bulk": {
+      "selected": "{count} gekies",
+      "archive": "Argiveer / herstel",
+      "clear": "Vee keuse uit",
+      "deleteTitle": "Skrap gekose take ({count})?",
+      "deleteBody": "Dit kan nie ontdoen word nie.",
+      "cancel": "Kanselleer"
+    },
+    "quickCreate": {
+      "placeholder": "Taaktitel",
+      "hint": "Enter om by te voeg · ⌘/Ctrl+Enter vir alle velde · Esc om te sluit"
+    },
+    "assignee": {
+      "assign": "Ken toe",
+      "assignedTo": "Toegeken aan {name}",
+      "unassigned": "Nie toegeken nie",
+      "assignTo": "Ken toe aan…",
+      "loading": "Laai tans…",
+      "noMembers": "Geen lede gevind nie."
+    },
+    "lazy": {
+      "loadFailed": "Kon nie hierdie afdeling laai nie. Die toep is dalk opgedateer sedert jy dit oopgemaak het.",
+      "reload": "Herlaai"
     }
   },
   "Notes": {

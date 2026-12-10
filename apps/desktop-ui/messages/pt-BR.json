@@ -459,7 +459,20 @@
       "hideArchived": "Ocultar arquivadas",
       "archived": "Arquivadas",
       "archive": "Arquivo",
-      "shortcutsHint": "/ buscar, N adicionar, Esc limpar"
+      "shortcutsHint": "/ buscar · C adicionar · J/K mover · ? todos os atalhos",
+      "filter": "Filtrar",
+      "status": "Status",
+      "priority": "Prioridade",
+      "label": "Etiqueta",
+      "project": "Projeto",
+      "clear": "Limpar",
+      "saveView": "Salvar visualização",
+      "deleteView": "Excluir a visualização “{name}”",
+      "viewName": "Nome da visualização",
+      "viewsHeading": "Visualizações",
+      "more": "Mais ações",
+      "save": "Salvar",
+      "removeFilter": "Remover o filtro {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Iniciar cronômetro",
       "stopTimer": "Parar cronômetro",
       "archive": "Arquivar",
-      "restore": "Restaurar"
+      "restore": "Restaurar",
+      "selectAria": "Selecionar {title}"
     },
     "editDialog": {
       "title": "Editar Tarefa",
@@ -574,7 +588,15 @@
       "cancel": "Cancelar",
       "saving": "Salvando...",
       "saveChanges": "Salvar Alterações",
-      "tagColorAria": "Cor da etiqueta"
+      "tagColorAria": "Cor da etiqueta",
+      "lowContrast": "Contraste baixo ({ratio}:1): o texto branco da etiqueta pode ficar difícil de ler. Busque 4.5:1 ou mais.",
+      "errors": {
+        "titleRequired": "O título é obrigatório",
+        "titleTooLong": "Máx. 200 caracteres",
+        "descriptionTooLong": "Máx. 2000 caracteres",
+        "wholeNumber": "Deve ser um número inteiro",
+        "positive": "Deve ser positivo"
+      }
     },
     "export": {
       "title": "Exportar Tarefas",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projeto atualizado com sucesso",
       "projectUpdateFailedTitle": "Falha ao atualizar projeto",
       "projectDeletedTitle": "Projeto excluído com sucesso",
-      "projectDeleteFailedTitle": "Falha ao excluir projeto"
+      "projectDeleteFailedTitle": "Falha ao excluir projeto",
+      "tasksDeletedTitle": "Tarefas excluídas: {count}"
     },
     "due": {
       "overdue": "Atrasada",
@@ -649,7 +672,66 @@
       "save": "Salvar",
       "cancel": "Cancelar",
       "editAria": "Editar {name}",
-      "deleteAria": "Excluir {name}"
+      "deleteAria": "Excluir {name}",
+      "deleteTitle": "Excluir “{name}”?",
+      "deleteBody": "As tarefas dele ficam, sem projeto.",
+      "deleteConfirm": "Excluir projeto"
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "navigate": "Navegar",
+      "next": "Próxima tarefa",
+      "previous": "Tarefa anterior",
+      "open": "Abrir tarefa",
+      "search": "Buscar",
+      "clear": "Limpar seleção ou busca",
+      "create": "Criar",
+      "quickCreate": "Adição rápida na lista",
+      "fullCreate": "Nova tarefa com todos os campos",
+      "edit": "Editar",
+      "select": "Selecionar tarefa",
+      "selectAll": "Selecionar tudo",
+      "status": "Status",
+      "priority": "Prioridade",
+      "dueDate": "Prazo",
+      "labels": "Etiquetas",
+      "delete": "Excluir",
+      "save": "Salvar no painel"
+    },
+    "picker": {
+      "statusPlaceholder": "Mudar status…",
+      "priorityPlaceholder": "Definir prioridade…",
+      "duePlaceholder": "Definir prazo…",
+      "labelsPlaceholder": "Adicionar ou remover etiquetas…",
+      "noMatches": "Nenhum resultado.",
+      "nextWeek": "Próxima semana",
+      "noDueDate": "Sem prazo",
+      "pickDate": "Escolha uma data",
+      "createLabel": "Criar a etiqueta “{name}”"
+    },
+    "bulk": {
+      "selected": "Selecionadas: {count}",
+      "archive": "Arquivar / restaurar",
+      "clear": "Limpar seleção",
+      "deleteTitle": "Excluir as tarefas selecionadas ({count})?",
+      "deleteBody": "Não é possível desfazer.",
+      "cancel": "Cancelar"
+    },
+    "quickCreate": {
+      "placeholder": "Título da tarefa",
+      "hint": "Enter para adicionar · ⌘/Ctrl+Enter para todos os campos · Esc para fechar"
+    },
+    "assignee": {
+      "assign": "Atribuir",
+      "assignedTo": "Atribuída a {name}",
+      "unassigned": "Não atribuída",
+      "assignTo": "Atribuir a…",
+      "loading": "Carregando…",
+      "noMembers": "Nenhum membro encontrado."
+    },
+    "lazy": {
+      "loadFailed": "Não foi possível carregar esta seção. O app pode ter sido atualizado desde que você o abriu.",
+      "reload": "Recarregar"
     }
   },
   "Notes": {

@@ -459,7 +459,20 @@
       "hideArchived": "Amaga les arxivades",
       "archived": "Arxivades",
       "archive": "Arxiu",
-      "shortcutsHint": "/ cerca, N afegeix, Esc neteja"
+      "shortcutsHint": "/ cerca · C afegeix · J/K mou · ? totes les dreceres",
+      "filter": "Filtre",
+      "status": "Estat",
+      "priority": "Prioritat",
+      "label": "Etiqueta",
+      "project": "Projecte",
+      "clear": "Esborra",
+      "saveView": "Desa la vista",
+      "deleteView": "Suprimeix la vista “{name}”",
+      "viewName": "Nom de la vista",
+      "viewsHeading": "Vistes",
+      "more": "Més accions",
+      "save": "Desa",
+      "removeFilter": "Treu el filtre {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Inicia el temporitzador",
       "stopTimer": "Atura el temporitzador",
       "archive": "Arxiva",
-      "restore": "Restaura"
+      "restore": "Restaura",
+      "selectAria": "Selecciona {title}"
     },
     "editDialog": {
       "title": "Edita la tasca",
@@ -574,7 +588,15 @@
       "cancel": "Cancel·la",
       "saving": "S'està desant...",
       "saveChanges": "Desa els canvis",
-      "tagColorAria": "Color de l'etiqueta"
+      "tagColorAria": "Color de l'etiqueta",
+      "lowContrast": "Contrast baix ({ratio}:1): el text blanc de l'etiqueta pot costar de llegir. Apunta a 4.5:1 o més.",
+      "errors": {
+        "titleRequired": "El títol és obligatori",
+        "titleTooLong": "Màx. 200 caràcters",
+        "descriptionTooLong": "Màx. 2000 caràcters",
+        "wholeNumber": "Ha de ser un nombre enter",
+        "positive": "Ha de ser positiu"
+      }
     },
     "export": {
       "title": "Exporta tasques",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projecte actualitzat correctament",
       "projectUpdateFailedTitle": "No s'ha pogut actualitzar el projecte",
       "projectDeletedTitle": "Projecte eliminat correctament",
-      "projectDeleteFailedTitle": "No s'ha pogut eliminar el projecte"
+      "projectDeleteFailedTitle": "No s'ha pogut eliminar el projecte",
+      "tasksDeletedTitle": "Tasques suprimides: {count}"
     },
     "due": {
       "overdue": "Endarrerida",
@@ -649,7 +672,66 @@
       "save": "Desa",
       "cancel": "Cancel·la",
       "editAria": "Edita {name}",
-      "deleteAria": "Suprimeix {name}"
+      "deleteAria": "Suprimeix {name}",
+      "deleteTitle": "Vols suprimir “{name}”?",
+      "deleteBody": "Les seves tasques es queden, sense projecte.",
+      "deleteConfirm": "Suprimeix el projecte"
+    },
+    "shortcuts": {
+      "title": "Dreceres de teclat",
+      "navigate": "Navega",
+      "next": "Tasca següent",
+      "previous": "Tasca anterior",
+      "open": "Obre la tasca",
+      "search": "Cerca",
+      "clear": "Esborra la selecció o la cerca",
+      "create": "Crea",
+      "quickCreate": "Afegeix ràpid a la llista",
+      "fullCreate": "Tasca nova amb tots els camps",
+      "edit": "Edita",
+      "select": "Selecciona la tasca",
+      "selectAll": "Selecciona-ho tot",
+      "status": "Estat",
+      "priority": "Prioritat",
+      "dueDate": "Data de venciment",
+      "labels": "Etiquetes",
+      "delete": "Suprimeix",
+      "save": "Desa al panell"
+    },
+    "picker": {
+      "statusPlaceholder": "Canvia l'estat…",
+      "priorityPlaceholder": "Defineix la prioritat…",
+      "duePlaceholder": "Defineix la data de venciment…",
+      "labelsPlaceholder": "Afegeix o treu etiquetes…",
+      "noMatches": "Cap coincidència.",
+      "nextWeek": "La setmana vinent",
+      "noDueDate": "Sense data de venciment",
+      "pickDate": "Tria una data",
+      "createLabel": "Crea l'etiqueta “{name}”"
+    },
+    "bulk": {
+      "selected": "Seleccionades: {count}",
+      "archive": "Arxiva / restaura",
+      "clear": "Esborra la selecció",
+      "deleteTitle": "Vols suprimir les tasques seleccionades ({count})?",
+      "deleteBody": "No es pot desfer.",
+      "cancel": "Cancel·la"
+    },
+    "quickCreate": {
+      "placeholder": "Títol de la tasca",
+      "hint": "Enter per afegir · ⌘/Ctrl+Enter per a tots els camps · Esc per tancar"
+    },
+    "assignee": {
+      "assign": "Assigna",
+      "assignedTo": "Assignada a {name}",
+      "unassigned": "Sense assignar",
+      "assignTo": "Assigna a…",
+      "loading": "S'està carregant…",
+      "noMembers": "No s'han trobat membres."
+    },
+    "lazy": {
+      "loadFailed": "No s'ha pogut carregar aquesta secció. Potser l'app s'ha actualitzat des que la vas obrir.",
+      "reload": "Torna a carregar"
     }
   },
   "Notes": {

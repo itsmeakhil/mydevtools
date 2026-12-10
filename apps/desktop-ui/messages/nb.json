@@ -459,7 +459,20 @@
       "hideArchived": "Skjul arkiverte",
       "archived": "Arkivert",
       "archive": "Arkiv",
-      "shortcutsHint": "/ søk, N legg til, Esc tøm"
+      "shortcutsHint": "/ søk · C legg til · J/K flytt · ? alle snarveier",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Etikett",
+      "project": "Prosjekt",
+      "clear": "Tøm",
+      "saveView": "Lagre visning",
+      "deleteView": "Slett visningen «{name}»",
+      "viewName": "Navn på visning",
+      "viewsHeading": "Visninger",
+      "more": "Flere handlinger",
+      "save": "Lagre",
+      "removeFilter": "Fjern filteret {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Start tidtaker",
       "stopTimer": "Stopp tidtaker",
       "archive": "Arkiver",
-      "restore": "Gjenopprett"
+      "restore": "Gjenopprett",
+      "selectAria": "Merk {title}"
     },
     "editDialog": {
       "title": "Rediger oppgave",
@@ -574,7 +588,15 @@
       "cancel": "Avbryt",
       "saving": "Lagrer...",
       "saveChanges": "Lagre endringer",
-      "tagColorAria": "Etikettfarge"
+      "tagColorAria": "Etikettfarge",
+      "lowContrast": "Lav kontrast ({ratio}:1): hvit etikettekst kan være vanskelig å lese. Sikt mot 4.5:1 eller mer.",
+      "errors": {
+        "titleRequired": "Tittel er påkrevd",
+        "titleTooLong": "Maks. 200 tegn",
+        "descriptionTooLong": "Maks. 2000 tegn",
+        "wholeNumber": "Må være et heltall",
+        "positive": "Må være positivt"
+      }
     },
     "export": {
       "title": "Eksporter oppgaver",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Prosjekt oppdatert",
       "projectUpdateFailedTitle": "Kunne ikke oppdatere prosjekt",
       "projectDeletedTitle": "Prosjekt slettet",
-      "projectDeleteFailedTitle": "Kunne ikke slette prosjekt"
+      "projectDeleteFailedTitle": "Kunne ikke slette prosjekt",
+      "tasksDeletedTitle": "Slettede oppgaver: {count}"
     },
     "due": {
       "overdue": "Forfalt",
@@ -649,7 +672,66 @@
       "save": "Lagre",
       "cancel": "Avbryt",
       "editAria": "Rediger {name}",
-      "deleteAria": "Slett {name}"
+      "deleteAria": "Slett {name}",
+      "deleteTitle": "Slette «{name}»?",
+      "deleteBody": "Oppgavene blir, uten prosjekt.",
+      "deleteConfirm": "Slett prosjekt"
+    },
+    "shortcuts": {
+      "title": "Hurtigtaster",
+      "navigate": "Naviger",
+      "next": "Neste oppgave",
+      "previous": "Forrige oppgave",
+      "open": "Åpne oppgave",
+      "search": "Søk",
+      "clear": "Fjern markering eller søk",
+      "create": "Opprett",
+      "quickCreate": "Rask tilføyelse i listen",
+      "fullCreate": "Ny oppgave med alle felt",
+      "edit": "Rediger",
+      "select": "Merk oppgave",
+      "selectAll": "Merk alle",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Frist",
+      "labels": "Etiketter",
+      "delete": "Slett",
+      "save": "Lagre i panelet"
+    },
+    "picker": {
+      "statusPlaceholder": "Endre status…",
+      "priorityPlaceholder": "Angi prioritet…",
+      "duePlaceholder": "Angi frist…",
+      "labelsPlaceholder": "Legg til eller fjern etiketter…",
+      "noMatches": "Ingen treff.",
+      "nextWeek": "Neste uke",
+      "noDueDate": "Ingen frist",
+      "pickDate": "Velg en dato",
+      "createLabel": "Opprett etiketten «{name}»"
+    },
+    "bulk": {
+      "selected": "Merket: {count}",
+      "archive": "Arkiver / gjenopprett",
+      "clear": "Fjern markering",
+      "deleteTitle": "Slette merkede oppgaver ({count})?",
+      "deleteBody": "Dette kan ikke angres.",
+      "cancel": "Avbryt"
+    },
+    "quickCreate": {
+      "placeholder": "Oppgavetittel",
+      "hint": "Enter legger til · ⌘/Ctrl+Enter for alle felt · Esc lukker"
+    },
+    "assignee": {
+      "assign": "Tildel",
+      "assignedTo": "Tildelt {name}",
+      "unassigned": "Ikke tildelt",
+      "assignTo": "Tildel til…",
+      "loading": "Laster…",
+      "noMembers": "Fant ingen medlemmer."
+    },
+    "lazy": {
+      "loadFailed": "Kunne ikke laste denne delen. Appen kan ha blitt oppdatert siden du åpnet den.",
+      "reload": "Last inn på nytt"
     }
   },
   "Notes": {

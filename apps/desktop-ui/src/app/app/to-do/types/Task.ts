@@ -16,12 +16,14 @@ export interface TaskTag {
 
 export interface Task {
   id: string;
+  /** Short per-workspace number from the store, shown as `T-<n>`. */
+  number?: number;
   text: string;
   description?: string;
   status: TaskStatus;
   statusOrder: number;
   priority?: TaskPriority;
-  dueDate?: string;
+  dueDate?: string | null; // null clears it
   tags?: TaskTag[];
   subTasks?: SubTask[];
   createdAt: string;

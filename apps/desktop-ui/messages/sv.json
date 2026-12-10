@@ -459,7 +459,20 @@
       "hideArchived": "Dölj arkiverade",
       "archived": "Arkiverade",
       "archive": "Arkiv",
-      "shortcutsHint": "/ sök, N lägg till, Esc rensa"
+      "shortcutsHint": "/ sök · C lägg till · J/K flytta · ? alla kortkommandon",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Etikett",
+      "project": "Projekt",
+      "clear": "Rensa",
+      "saveView": "Spara vy",
+      "deleteView": "Ta bort vyn ”{name}”",
+      "viewName": "Vyns namn",
+      "viewsHeading": "Vyer",
+      "more": "Fler åtgärder",
+      "save": "Spara",
+      "removeFilter": "Ta bort filtret {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Starta timer",
       "stopTimer": "Stoppa timer",
       "archive": "Arkivera",
-      "restore": "Återställ"
+      "restore": "Återställ",
+      "selectAria": "Markera {title}"
     },
     "editDialog": {
       "title": "Redigera uppgift",
@@ -574,7 +588,15 @@
       "cancel": "Avbryt",
       "saving": "Sparar...",
       "saveChanges": "Spara ändringar",
-      "tagColorAria": "Etikettfärg"
+      "tagColorAria": "Etikettfärg",
+      "lowContrast": "Låg kontrast ({ratio}:1): vit etikettext kan vara svår att läsa. Sikta på 4.5:1 eller mer.",
+      "errors": {
+        "titleRequired": "Titel krävs",
+        "titleTooLong": "Max 200 tecken",
+        "descriptionTooLong": "Max 2000 tecken",
+        "wholeNumber": "Måste vara ett heltal",
+        "positive": "Måste vara positivt"
+      }
     },
     "export": {
       "title": "Exportera uppgifter",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Projekt uppdaterat",
       "projectUpdateFailedTitle": "Misslyckades att uppdatera projekt",
       "projectDeletedTitle": "Projekt borttaget",
-      "projectDeleteFailedTitle": "Misslyckades att ta bort projekt"
+      "projectDeleteFailedTitle": "Misslyckades att ta bort projekt",
+      "tasksDeletedTitle": "Borttagna uppgifter: {count}"
     },
     "due": {
       "overdue": "Försenad",
@@ -649,7 +672,66 @@
       "save": "Spara",
       "cancel": "Avbryt",
       "editAria": "Redigera {name}",
-      "deleteAria": "Ta bort {name}"
+      "deleteAria": "Ta bort {name}",
+      "deleteTitle": "Ta bort ”{name}”?",
+      "deleteBody": "Dess uppgifter finns kvar, utan projekt.",
+      "deleteConfirm": "Ta bort projekt"
+    },
+    "shortcuts": {
+      "title": "Kortkommandon",
+      "navigate": "Navigera",
+      "next": "Nästa uppgift",
+      "previous": "Föregående uppgift",
+      "open": "Öppna uppgift",
+      "search": "Sök",
+      "clear": "Rensa markering eller sökning",
+      "create": "Skapa",
+      "quickCreate": "Snabbtillägg i listan",
+      "fullCreate": "Ny uppgift med alla fält",
+      "edit": "Redigera",
+      "select": "Markera uppgift",
+      "selectAll": "Markera alla",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Förfallodatum",
+      "labels": "Etiketter",
+      "delete": "Ta bort",
+      "save": "Spara i panelen"
+    },
+    "picker": {
+      "statusPlaceholder": "Ändra status…",
+      "priorityPlaceholder": "Ange prioritet…",
+      "duePlaceholder": "Ange förfallodatum…",
+      "labelsPlaceholder": "Lägg till eller ta bort etiketter…",
+      "noMatches": "Inga träffar.",
+      "nextWeek": "Nästa vecka",
+      "noDueDate": "Inget förfallodatum",
+      "pickDate": "Välj ett datum",
+      "createLabel": "Skapa etiketten ”{name}”"
+    },
+    "bulk": {
+      "selected": "Markerade: {count}",
+      "archive": "Arkivera / återställ",
+      "clear": "Rensa markering",
+      "deleteTitle": "Ta bort markerade uppgifter ({count})?",
+      "deleteBody": "Det går inte att ångra.",
+      "cancel": "Avbryt"
+    },
+    "quickCreate": {
+      "placeholder": "Uppgiftens titel",
+      "hint": "Enter lägger till · ⌘/Ctrl+Enter för alla fält · Esc stänger"
+    },
+    "assignee": {
+      "assign": "Tilldela",
+      "assignedTo": "Tilldelad {name}",
+      "unassigned": "Ej tilldelad",
+      "assignTo": "Tilldela till…",
+      "loading": "Läser in…",
+      "noMembers": "Inga medlemmar hittades."
+    },
+    "lazy": {
+      "loadFailed": "Det gick inte att läsa in den här delen. Appen kan ha uppdaterats sedan du öppnade den.",
+      "reload": "Läs in igen"
     }
   },
   "Notes": {

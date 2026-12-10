@@ -1,6 +1,23 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "use-intl";
+
+function LoadFailed() {
+  const t = useTranslations("Tasks.lazy");
+  return (
+    <div role="alert" className="flex flex-col items-center justify-center gap-3 py-8 px-4 text-center">
+      <p className="text-sm text-muted-foreground">{t("loadFailed")}</p>
+      <button
+        type="button"
+        onClick={() => window.location.reload()}
+        className="text-sm font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+      >
+        {t("reload")}
+      </button>
+    </div>
+  );
+}
 
 interface LazyBoundaryProps {
   children: React.ReactNode;
@@ -27,23 +44,7 @@ export class LazyBoundary extends React.Component<LazyBoundaryProps, LazyBoundar
   render() {
     if (this.state.error) {
       if (this.props.fallback) return this.props.fallback;
-      return (
-        <div
-          role="alert"
-          className="flex flex-col items-center justify-center gap-3 py-8 px-4 text-center"
-        >
-          <p className="text-sm text-muted-foreground">
-            Couldn&apos;t load this section. The app may have updated since you opened it.
-          </p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="text-sm font-medium text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
-          >
-            Reload
-          </button>
-        </div>
-      );
+      return <LoadFailed />;
     }
     return this.props.children;
   }

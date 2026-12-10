@@ -459,7 +459,20 @@
       "hideArchived": "Ukryj zarchiwizowane",
       "archived": "Zarchiwizowane",
       "archive": "Archiwum",
-      "shortcutsHint": "/ szukaj, N dodaj, Esc wyczyść"
+      "shortcutsHint": "/ szukaj · C dodaj · J/K ruch · ? wszystkie skróty",
+      "filter": "Filtr",
+      "status": "Status",
+      "priority": "Priorytet",
+      "label": "Etykieta",
+      "project": "Projekt",
+      "clear": "Wyczyść",
+      "saveView": "Zapisz widok",
+      "deleteView": "Usuń widok „{name}”",
+      "viewName": "Nazwa widoku",
+      "viewsHeading": "Widoki",
+      "more": "Więcej działań",
+      "save": "Zapisz",
+      "removeFilter": "Usuń filtr {filter}"
     },
     "status": {
       "not-started": {
@@ -548,7 +561,8 @@
       "startTimer": "Uruchom minutnik",
       "stopTimer": "Zatrzymaj minutnik",
       "archive": "Archiwizuj",
-      "restore": "Przywróć"
+      "restore": "Przywróć",
+      "selectAria": "Zaznacz {title}"
     },
     "editDialog": {
       "title": "Edit Task",
@@ -574,7 +588,15 @@
       "cancel": "Cancel",
       "saving": "Saving...",
       "saveChanges": "Save Changes",
-      "tagColorAria": "Kolor etykiety"
+      "tagColorAria": "Kolor etykiety",
+      "lowContrast": "Niski kontrast ({ratio}:1): biały tekst etykiety może być słabo czytelny. Celuj w 4.5:1 lub więcej.",
+      "errors": {
+        "titleRequired": "Tytuł jest wymagany",
+        "titleTooLong": "Maks. 200 znaków",
+        "descriptionTooLong": "Maks. 2000 znaków",
+        "wholeNumber": "Musi być liczbą całkowitą",
+        "positive": "Musi być dodatnie"
+      }
     },
     "export": {
       "title": "Export Tasks",
@@ -624,7 +646,8 @@
       "projectUpdatedTitle": "Project updated successfully",
       "projectUpdateFailedTitle": "Failed to update project",
       "projectDeletedTitle": "Project deleted successfully",
-      "projectDeleteFailedTitle": "Failed to delete project"
+      "projectDeleteFailedTitle": "Failed to delete project",
+      "tasksDeletedTitle": "Usunięte zadania: {count}"
     },
     "due": {
       "overdue": "Zaległe",
@@ -649,7 +672,66 @@
       "save": "Zapisz",
       "cancel": "Anuluj",
       "editAria": "Edytuj {name}",
-      "deleteAria": "Usuń {name}"
+      "deleteAria": "Usuń {name}",
+      "deleteTitle": "Usunąć „{name}”?",
+      "deleteBody": "Jego zadania zostaną, bez projektu.",
+      "deleteConfirm": "Usuń projekt"
+    },
+    "shortcuts": {
+      "title": "Skróty klawiszowe",
+      "navigate": "Nawigacja",
+      "next": "Następne zadanie",
+      "previous": "Poprzednie zadanie",
+      "open": "Otwórz zadanie",
+      "search": "Szukaj",
+      "clear": "Wyczyść zaznaczenie lub wyszukiwanie",
+      "create": "Tworzenie",
+      "quickCreate": "Szybkie dodawanie na liście",
+      "fullCreate": "Nowe zadanie ze wszystkimi polami",
+      "edit": "Edycja",
+      "select": "Zaznacz zadanie",
+      "selectAll": "Zaznacz wszystko",
+      "status": "Status",
+      "priority": "Priorytet",
+      "dueDate": "Termin",
+      "labels": "Etykiety",
+      "delete": "Usuń",
+      "save": "Zapisz w panelu"
+    },
+    "picker": {
+      "statusPlaceholder": "Zmień status…",
+      "priorityPlaceholder": "Ustaw priorytet…",
+      "duePlaceholder": "Ustaw termin…",
+      "labelsPlaceholder": "Dodaj lub usuń etykiety…",
+      "noMatches": "Brak wyników.",
+      "nextWeek": "W przyszłym tygodniu",
+      "noDueDate": "Bez terminu",
+      "pickDate": "Wybierz datę",
+      "createLabel": "Utwórz etykietę „{name}”"
+    },
+    "bulk": {
+      "selected": "Zaznaczone: {count}",
+      "archive": "Archiwizuj / przywróć",
+      "clear": "Wyczyść zaznaczenie",
+      "deleteTitle": "Usunąć zaznaczone zadania ({count})?",
+      "deleteBody": "Tej operacji nie można cofnąć.",
+      "cancel": "Anuluj"
+    },
+    "quickCreate": {
+      "placeholder": "Tytuł zadania",
+      "hint": "Enter dodaje · ⌘/Ctrl+Enter dla wszystkich pól · Esc zamyka"
+    },
+    "assignee": {
+      "assign": "Przypisz",
+      "assignedTo": "Przypisano: {name}",
+      "unassigned": "Nieprzypisane",
+      "assignTo": "Przypisz do…",
+      "loading": "Wczytywanie…",
+      "noMembers": "Nie znaleziono członków."
+    },
+    "lazy": {
+      "loadFailed": "Nie udało się wczytać tej sekcji. Aplikacja mogła zostać zaktualizowana od jej otwarcia.",
+      "reload": "Wczytaj ponownie"
     }
   },
   "Notes": {
