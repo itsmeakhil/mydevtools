@@ -644,7 +644,24 @@
       "noteOptionsAria": "ノートオプション",
       "hideSidebarAria": "サイドバーを非表示",
       "expand": "展開",
-      "collapse": "折りたたむ"
+      "collapse": "折りたたむ",
+      "changeIcon": "アイコンを変更",
+      "unpin": "固定を解除",
+      "pinToTop": "上部に固定",
+      "duplicate": "複製",
+      "moveTo": "移動先…",
+      "sortNotes": "ノートを並べ替え",
+      "sortCreated": "作成日",
+      "sortUpdated": "更新日",
+      "sortTitle": "タイトル",
+      "ascending": "昇順",
+      "descending": "降順",
+      "clearSearch": "検索をクリア",
+      "pinnedHeading": "固定済み",
+      "newNote": "新規ノート",
+      "importMd": "Markdown を読み込む",
+      "importTooLarge": "{name} は 5 MB を超えています",
+      "deleteSubpages": "一緒に削除されるサブページ: {count}"
     },
     "editor": {
       "emptyState": "ノートを選択するか、新しいノートを作成してください。",
@@ -668,11 +685,22 @@
       "searchHint": "で検索",
       "focusHint": "集中モード",
       "notePath": "ノートのパス",
-      "export": "エクスポート"
+      "export": "エクスポート",
+      "chooseTemplate": "テンプレートを選択",
+      "noSuchNote": "「{title}」というノートはありません",
+      "placeholder": "入力してください。/ でコマンド、[[タイトル]] を ⌘ クリックでノートを開く",
+      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください"
     },
     "context": {
       "defaultTitle": "無題",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title}（コピー）"
+    },
+    "move": {
+      "title": "ノートを移動",
+      "searchPlaceholder": "移動先を検索…",
+      "root": "最上位",
+      "noMatches": "一致なし"
     }
   },
   "PasswordManager": {

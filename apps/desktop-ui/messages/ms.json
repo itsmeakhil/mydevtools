@@ -644,7 +644,24 @@
       "noteOptionsAria": "Pilihan nota",
       "hideSidebarAria": "Sembunyikan bar sisi",
       "expand": "Kembangkan",
-      "collapse": "Kuncupkan"
+      "collapse": "Kuncupkan",
+      "changeIcon": "Tukar ikon",
+      "unpin": "Nyahsemat",
+      "pinToTop": "Semat di atas",
+      "duplicate": "Pendua",
+      "moveTo": "Alih ke…",
+      "sortNotes": "Isih nota",
+      "sortCreated": "Tarikh dicipta",
+      "sortUpdated": "Terakhir diubah",
+      "sortTitle": "Tajuk",
+      "ascending": "Menaik",
+      "descending": "Menurun",
+      "clearSearch": "Kosongkan carian",
+      "pinnedHeading": "Disemat",
+      "newNote": "Nota baharu",
+      "importMd": "Import Markdown",
+      "importTooLarge": "{name} lebih besar daripada 5 MB",
+      "deleteSubpages": "Subhalaman yang turut dipadamkan: {count}"
     },
     "editor": {
       "emptyState": "Pilih nota atau cipta yang baharu untuk bermula.",
@@ -668,11 +685,22 @@
       "searchHint": "untuk mencari",
       "focusHint": "mod fokus",
       "notePath": "Laluan nota",
-      "export": "Eksport"
+      "export": "Eksport",
+      "chooseTemplate": "Pilih templat",
+      "noSuchNote": "Tiada nota bertajuk “{title}”",
+      "placeholder": "Tulis sesuatu, tekan / untuk arahan, ⌘-klik [[Tajuk]] untuk membuka nota",
+      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi"
     },
     "context": {
       "defaultTitle": "Tanpa Tajuk",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (salinan)"
+    },
+    "move": {
+      "title": "Alih nota",
+      "searchPlaceholder": "Cari destinasi…",
+      "root": "Peringkat teratas",
+      "noMatches": "Tiada padanan"
     }
   },
   "PasswordManager": {

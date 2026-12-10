@@ -644,7 +644,24 @@
       "noteOptionsAria": "Notizoptionen",
       "hideSidebarAria": "Seitenleiste ausblenden",
       "expand": "Ausklappen",
-      "collapse": "Einklappen"
+      "collapse": "Einklappen",
+      "changeIcon": "Symbol ändern",
+      "unpin": "Lösen",
+      "pinToTop": "Oben anheften",
+      "duplicate": "Duplizieren",
+      "moveTo": "Verschieben nach…",
+      "sortNotes": "Notizen sortieren",
+      "sortCreated": "Erstellungsdatum",
+      "sortUpdated": "Zuletzt geändert",
+      "sortTitle": "Titel",
+      "ascending": "Aufsteigend",
+      "descending": "Absteigend",
+      "clearSearch": "Suche löschen",
+      "pinnedHeading": "Angeheftet",
+      "newNote": "Neue Notiz",
+      "importMd": "Markdown importieren",
+      "importTooLarge": "{name} ist größer als 5 MB",
+      "deleteSubpages": "Unterseiten, die ebenfalls gelöscht werden: {count}"
     },
     "editor": {
       "emptyState": "Wählen Sie eine Notiz oder legen Sie eine neue an.",
@@ -668,11 +685,22 @@
       "searchHint": "zum Suchen",
       "focusHint": "Fokusmodus",
       "notePath": "Notizpfad",
-      "export": "Exportieren"
+      "export": "Exportieren",
+      "chooseTemplate": "Vorlage wählen",
+      "noSuchNote": "Keine Notiz mit dem Titel „{title}“",
+      "placeholder": "Schreib etwas, / für Befehle, ⌘-Klick auf [[Titel]] öffnet eine Notiz",
+      "notSaved": "Nicht gespeichert. Zum Wiederholen auf Speichern klicken"
     },
     "context": {
       "defaultTitle": "Ohne Titel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (Kopie)"
+    },
+    "move": {
+      "title": "Notiz verschieben",
+      "searchPlaceholder": "Ziel suchen…",
+      "root": "Oberste Ebene",
+      "noMatches": "Keine Treffer"
     }
   },
   "PasswordManager": {

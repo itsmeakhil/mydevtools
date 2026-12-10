@@ -644,7 +644,24 @@
       "noteOptionsAria": "Επιλογές σημειώσεων",
       "hideSidebarAria": "Απόκρυψη πλευρικής στήλης",
       "expand": "Ανάπτυξη",
-      "collapse": "Σύμπτυξη"
+      "collapse": "Σύμπτυξη",
+      "changeIcon": "Αλλαγή εικονιδίου",
+      "unpin": "Ξεκαρφίτσωμα",
+      "pinToTop": "Καρφίτσωμα στην κορυφή",
+      "duplicate": "Δημιουργία αντιγράφου",
+      "moveTo": "Μετακίνηση σε…",
+      "sortNotes": "Ταξινόμηση σημειώσεων",
+      "sortCreated": "Ημερομηνία δημιουργίας",
+      "sortUpdated": "Τελευταία τροποποίηση",
+      "sortTitle": "Τίτλος",
+      "ascending": "Αύξουσα",
+      "descending": "Φθίνουσα",
+      "clearSearch": "Καθαρισμός αναζήτησης",
+      "pinnedHeading": "Καρφιτσωμένες",
+      "newNote": "Νέα σημείωση",
+      "importMd": "Εισαγωγή Markdown",
+      "importTooLarge": "Το {name} υπερβαίνει τα 5 MB",
+      "deleteSubpages": "Υποσελίδες που θα διαγραφούν επίσης: {count}"
     },
     "editor": {
       "emptyState": "Επιλέξτε μια σημείωση ή δημιουργήστε μια νέα για να ξεκινήσετε.",
@@ -668,11 +685,22 @@
       "searchHint": "για αναζήτηση",
       "focusHint": "λειτουργία εστίασης",
       "notePath": "Διαδρομή σημείωσης",
-      "export": "Εξαγωγή"
+      "export": "Εξαγωγή",
+      "chooseTemplate": "Επιλέξτε πρότυπο",
+      "noSuchNote": "Δεν υπάρχει σημείωση με τίτλο «{title}»",
+      "placeholder": "Γράψτε κάτι, πατήστε / για εντολές, ⌘-κλικ στο [[Τίτλος]] για άνοιγμα σημείωσης",
+      "notSaved": "Δεν αποθηκεύτηκε. Πατήστε Αποθήκευση για νέα προσπάθεια"
     },
     "context": {
       "defaultTitle": "Χωρίς τίτλο",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (αντίγραφο)"
+    },
+    "move": {
+      "title": "Μετακίνηση σημείωσης",
+      "searchPlaceholder": "Αναζήτηση προορισμού…",
+      "root": "Ανώτατο επίπεδο",
+      "noMatches": "Κανένα αποτέλεσμα"
     }
   },
   "PasswordManager": {

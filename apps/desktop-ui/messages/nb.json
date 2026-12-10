@@ -644,7 +644,24 @@
       "noteOptionsAria": "Notatalternativer",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Utvid",
-      "collapse": "Skjul"
+      "collapse": "Skjul",
+      "changeIcon": "Bytt ikon",
+      "unpin": "Løsne",
+      "pinToTop": "Fest øverst",
+      "duplicate": "Dupliser",
+      "moveTo": "Flytt til…",
+      "sortNotes": "Sorter notater",
+      "sortCreated": "Opprettet",
+      "sortUpdated": "Sist endret",
+      "sortTitle": "Tittel",
+      "ascending": "Stigende",
+      "descending": "Synkende",
+      "clearSearch": "Tøm søk",
+      "pinnedHeading": "Festet",
+      "newNote": "Nytt notat",
+      "importMd": "Importer Markdown",
+      "importTooLarge": "{name} er større enn 5 MB",
+      "deleteSubpages": "Undersider som også slettes: {count}"
     },
     "editor": {
       "emptyState": "Velg et notat eller opprett et nytt for å komme i gang.",
@@ -668,11 +685,22 @@
       "searchHint": "for å søke",
       "focusHint": "fokusmodus",
       "notePath": "Notatsti",
-      "export": "Eksporter"
+      "export": "Eksporter",
+      "chooseTemplate": "Velg en mal",
+      "noSuchNote": "Ingen notater med tittelen «{title}»",
+      "placeholder": "Skriv noe, trykk / for kommandoer, ⌘-klikk på [[Tittel]] for å åpne et notat",
+      "notSaved": "Ikke lagret. Klikk Lagre for å prøve igjen"
     },
     "context": {
       "defaultTitle": "Uten tittel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopi)"
+    },
+    "move": {
+      "title": "Flytt notat",
+      "searchPlaceholder": "Søk etter mål…",
+      "root": "Øverste nivå",
+      "noMatches": "Ingen treff"
     }
   },
   "PasswordManager": {

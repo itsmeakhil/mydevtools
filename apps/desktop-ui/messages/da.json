@@ -644,7 +644,24 @@
       "noteOptionsAria": "Bemærk muligheder",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Udvid",
-      "collapse": "Skjul"
+      "collapse": "Skjul",
+      "changeIcon": "Skift ikon",
+      "unpin": "Frigør",
+      "pinToTop": "Fastgør øverst",
+      "duplicate": "Dupliker",
+      "moveTo": "Flyt til…",
+      "sortNotes": "Sortér noter",
+      "sortCreated": "Oprettelsesdato",
+      "sortUpdated": "Senest ændret",
+      "sortTitle": "Titel",
+      "ascending": "Stigende",
+      "descending": "Faldende",
+      "clearSearch": "Ryd søgning",
+      "pinnedHeading": "Fastgjorte",
+      "newNote": "Ny note",
+      "importMd": "Importér Markdown",
+      "importTooLarge": "{name} er større end 5 MB",
+      "deleteSubpages": "Undersider, der også slettes: {count}"
     },
     "editor": {
       "emptyState": "Vælg en note, eller opret en ny for at komme i gang.",
@@ -668,11 +685,22 @@
       "searchHint": "for at søge",
       "focusHint": "fokustilstand",
       "notePath": "Notesti",
-      "export": "Eksportér"
+      "export": "Eksportér",
+      "chooseTemplate": "Vælg en skabelon",
+      "noSuchNote": "Ingen note med titlen “{title}”",
+      "placeholder": "Skriv noget, tryk / for kommandoer, ⌘-klik på [[Titel]] for at åbne en note",
+      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen"
     },
     "context": {
       "defaultTitle": "Uden titel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopi)"
+    },
+    "move": {
+      "title": "Flyt note",
+      "searchPlaceholder": "Søg efter destination…",
+      "root": "Øverste niveau",
+      "noMatches": "Ingen resultater"
     }
   },
   "PasswordManager": {

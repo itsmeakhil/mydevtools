@@ -9,7 +9,7 @@
 
 import { apiRequest } from "@/lib/backend-api"
 import { decryptField, encryptField, isEnvelope, type ContentEnvelope } from "@/lib/content-envelope"
-import { noteHasUnsavedEdits } from "@/lib/notes/unsaved"
+import { noteChangedOutside, noteHasUnsavedEdits } from "@/lib/notes/unsaved"
 import { useMasterKeyStore } from "@/store/master-key-store"
 import { args, Refused, type ToolRequest } from "@/lib/agent-tools/tools"
 
@@ -106,6 +106,7 @@ export const NOTES_TOOLS = {
       await apiRequest<NoteDoc>("PATCH", `/api/v1/notes/${encodeURIComponent(note.id)}`, {
         content: await encryptField(key(), content),
       })
+      noteChangedOutside(note.id)
       return { id: note.id, title: note.title ?? "", appended: text.trim().length }
     },
   },

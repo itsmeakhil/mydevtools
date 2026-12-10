@@ -644,7 +644,24 @@
       "noteOptionsAria": "Opcions de la nota",
       "hideSidebarAria": "Amaga la barra lateral",
       "expand": "Desplega",
-      "collapse": "Replega"
+      "collapse": "Replega",
+      "changeIcon": "Canvia la icona",
+      "unpin": "No fixis",
+      "pinToTop": "Fixa a dalt",
+      "duplicate": "Duplica",
+      "moveTo": "Mou a…",
+      "sortNotes": "Ordena les notes",
+      "sortCreated": "Data de creació",
+      "sortUpdated": "Darrera modificació",
+      "sortTitle": "Títol",
+      "ascending": "Ascendent",
+      "descending": "Descendent",
+      "clearSearch": "Esborra la cerca",
+      "pinnedHeading": "Fixades",
+      "newNote": "Nota nova",
+      "importMd": "Importa Markdown",
+      "importTooLarge": "{name} supera els 5 MB",
+      "deleteSubpages": "Subpàgines que també se suprimiran: {count}"
     },
     "editor": {
       "emptyState": "Selecciona una nota o crea'n una de nova per començar.",
@@ -668,11 +685,22 @@
       "searchHint": "per cercar",
       "focusHint": "mode concentració",
       "notePath": "Camí de la nota",
-      "export": "Exporta"
+      "export": "Exporta",
+      "chooseTemplate": "Tria una plantilla",
+      "noSuchNote": "No hi ha cap nota titulada “{title}”",
+      "placeholder": "Escriu alguna cosa, prem / per a ordres, ⌘-clic a [[Títol]] per obrir una nota",
+      "notSaved": "No s'ha desat. Fes clic a Desa per tornar-ho a provar"
     },
     "context": {
       "defaultTitle": "Sense títol",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (còpia)"
+    },
+    "move": {
+      "title": "Mou la nota",
+      "searchPlaceholder": "Cerca la destinació…",
+      "root": "Nivell superior",
+      "noMatches": "Sense resultats"
     }
   },
   "PasswordManager": {

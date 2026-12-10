@@ -4,6 +4,8 @@ import {
     deleteCachedPlainText,
     clearPlainTextCache,
     buildChildrenMap,
+    descendantIds,
+    detachCycles,
     mergePendingUpdate,
     requeuePendingUpdates,
     type PendingUpdates,
@@ -90,5 +92,22 @@ describe("pending update queue", () => {
         mergePendingUpdate(queue, "a", { content: "newer", tags: ["t"] });
         requeuePendingUpdates(queue, [["a", { content: "failed", title: "T" }]]);
         expect(queue.get("a")).toEqual({ content: "newer", tags: ["t"], title: "T" });
+    });
+});
+
+describe("note tree safety", () => {
+    const tree = (pairs: [string, string | null][]) => pairs.map(([id, parentId]) => note({ id, parentId }));
+
+    it("lists descendants at any depth, and stops on a loop", () => {
+        const notes = tree([["a", null], ["b", "a"], ["c", "b"]]);
+        expect([...descendantIds(notes, "a")]).toEqual(["b", "c"]);
+        expect(descendantIds(tree([["a", "b"], ["b", "a"]]), "a").size).toBe(1);
+    });
+
+    it("surfaces a looped or orphaned branch at the top level", () => {
+        const fixed = detachCycles(tree([["a", "c"], ["b", "a"], ["c", "b"], ["d", "gone"], ["e", null]]));
+        expect(fixed.filter((n) => !n.parentId).map((n) => n.id)).toHaveLength(3);
+        for (const n of fixed) expect(descendantIds(fixed, n.id).has(n.id)).toBe(false);
+        expect(buildChildrenMap(fixed).get(null)!.map((n) => n.id)).toContain("d");
     });
 });

@@ -644,7 +644,24 @@
       "noteOptionsAria": "Opções da nota",
       "hideSidebarAria": "Ocultar barra lateral",
       "expand": "Expandir",
-      "collapse": "Recolher"
+      "collapse": "Recolher",
+      "changeIcon": "Mudar ícone",
+      "unpin": "Desafixar",
+      "pinToTop": "Fixar no topo",
+      "duplicate": "Duplicar",
+      "moveTo": "Mover para…",
+      "sortNotes": "Ordenar notas",
+      "sortCreated": "Data de criação",
+      "sortUpdated": "Última modificação",
+      "sortTitle": "Título",
+      "ascending": "Crescente",
+      "descending": "Decrescente",
+      "clearSearch": "Limpar pesquisa",
+      "pinnedHeading": "Fixadas",
+      "newNote": "Nova nota",
+      "importMd": "Importar Markdown",
+      "importTooLarge": "{name} tem mais de 5 MB",
+      "deleteSubpages": "Subpáginas que também serão eliminadas: {count}"
     },
     "editor": {
       "emptyState": "Seleciona uma nota ou cria uma nova para começar.",
@@ -668,11 +685,22 @@
       "searchHint": "para pesquisar",
       "focusHint": "modo de foco",
       "notePath": "Caminho da nota",
-      "export": "Exportar"
+      "export": "Exportar",
+      "chooseTemplate": "Escolher um modelo",
+      "noSuchNote": "Nenhuma nota com o título “{title}”",
+      "placeholder": "Escreva algo, prima / para comandos, ⌘-clique em [[Título]] para abrir uma nota",
+      "notSaved": "Não guardado. Clique em Guardar para tentar de novo"
     },
     "context": {
       "defaultTitle": "Sem Título",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (cópia)"
+    },
+    "move": {
+      "title": "Mover nota",
+      "searchPlaceholder": "Procurar destino…",
+      "root": "Nível superior",
+      "noMatches": "Sem resultados"
     }
   },
   "PasswordManager": {

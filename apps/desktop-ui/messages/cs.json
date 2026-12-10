@@ -644,7 +644,24 @@
       "noteOptionsAria": "Možnosti poznámky",
       "hideSidebarAria": "Skrýt boční panel",
       "expand": "Rozbalit",
-      "collapse": "Sbalit"
+      "collapse": "Sbalit",
+      "changeIcon": "Změnit ikonu",
+      "unpin": "Odepnout",
+      "pinToTop": "Připnout nahoru",
+      "duplicate": "Duplikovat",
+      "moveTo": "Přesunout do…",
+      "sortNotes": "Seřadit poznámky",
+      "sortCreated": "Datum vytvoření",
+      "sortUpdated": "Poslední úprava",
+      "sortTitle": "Název",
+      "ascending": "Vzestupně",
+      "descending": "Sestupně",
+      "clearSearch": "Vymazat hledání",
+      "pinnedHeading": "Připnuté",
+      "newNote": "Nová poznámka",
+      "importMd": "Importovat Markdown",
+      "importTooLarge": "{name} je větší než 5 MB",
+      "deleteSubpages": "Podstránky, které budou také smazány: {count}"
     },
     "editor": {
       "emptyState": "Vyberte poznámku nebo vytvořte novou.",
@@ -668,11 +685,22 @@
       "searchHint": "pro vyhledávání",
       "focusHint": "režim soustředění",
       "notePath": "Cesta poznámky",
-      "export": "Exportovat"
+      "export": "Exportovat",
+      "chooseTemplate": "Vyberte šablonu",
+      "noSuchNote": "Žádná poznámka s názvem „{title}“",
+      "placeholder": "Něco napište, / otevře příkazy, ⌘-klik na [[Název]] otevře poznámku",
+      "notSaved": "Neuloženo. Kliknutím na Uložit to zkuste znovu"
     },
     "context": {
       "defaultTitle": "Bez názvu",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopie)"
+    },
+    "move": {
+      "title": "Přesunout poznámku",
+      "searchPlaceholder": "Hledat cíl…",
+      "root": "Nejvyšší úroveň",
+      "noMatches": "Žádné výsledky"
     }
   },
   "PasswordManager": {

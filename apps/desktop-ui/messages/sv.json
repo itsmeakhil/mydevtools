@@ -644,7 +644,24 @@
       "noteOptionsAria": "Anteckningsalternativ",
       "hideSidebarAria": "Dölj sidopanel",
       "expand": "Expandera",
-      "collapse": "Fäll ihop"
+      "collapse": "Fäll ihop",
+      "changeIcon": "Byt ikon",
+      "unpin": "Lossa",
+      "pinToTop": "Fäst överst",
+      "duplicate": "Duplicera",
+      "moveTo": "Flytta till…",
+      "sortNotes": "Sortera anteckningar",
+      "sortCreated": "Skapad",
+      "sortUpdated": "Senast ändrad",
+      "sortTitle": "Titel",
+      "ascending": "Stigande",
+      "descending": "Fallande",
+      "clearSearch": "Rensa sökning",
+      "pinnedHeading": "Fästa",
+      "newNote": "Ny anteckning",
+      "importMd": "Importera Markdown",
+      "importTooLarge": "{name} är större än 5 MB",
+      "deleteSubpages": "Undersidor som också tas bort: {count}"
     },
     "editor": {
       "emptyState": "Välj en anteckning eller skapa en ny för att komma igång.",
@@ -668,11 +685,22 @@
       "searchHint": "för att söka",
       "focusHint": "fokusläge",
       "notePath": "Anteckningssökväg",
-      "export": "Exportera"
+      "export": "Exportera",
+      "chooseTemplate": "Välj en mall",
+      "noSuchNote": "Ingen anteckning med titeln ”{title}”",
+      "placeholder": "Skriv något, tryck / för kommandon, ⌘-klicka på [[Titel]] för att öppna en anteckning",
+      "notSaved": "Inte sparat. Klicka på Spara för att försöka igen"
     },
     "context": {
       "defaultTitle": "Namnlös",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopia)"
+    },
+    "move": {
+      "title": "Flytta anteckning",
+      "searchPlaceholder": "Sök mål…",
+      "root": "Översta nivån",
+      "noMatches": "Inga träffar"
     }
   },
   "PasswordManager": {

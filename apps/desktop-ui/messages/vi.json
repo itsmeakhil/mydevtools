@@ -644,7 +644,24 @@
       "noteOptionsAria": "Tùy chọn ghi chú",
       "hideSidebarAria": "Ẩn thanh bên",
       "expand": "Mở rộng",
-      "collapse": "Thu gọn"
+      "collapse": "Thu gọn",
+      "changeIcon": "Đổi biểu tượng",
+      "unpin": "Bỏ ghim",
+      "pinToTop": "Ghim lên đầu",
+      "duplicate": "Nhân bản",
+      "moveTo": "Chuyển đến…",
+      "sortNotes": "Sắp xếp ghi chú",
+      "sortCreated": "Ngày tạo",
+      "sortUpdated": "Sửa lần cuối",
+      "sortTitle": "Tiêu đề",
+      "ascending": "Tăng dần",
+      "descending": "Giảm dần",
+      "clearSearch": "Xóa tìm kiếm",
+      "pinnedHeading": "Đã ghim",
+      "newNote": "Ghi chú mới",
+      "importMd": "Nhập Markdown",
+      "importTooLarge": "{name} lớn hơn 5 MB",
+      "deleteSubpages": "Trang con cũng sẽ bị xóa: {count}"
     },
     "editor": {
       "emptyState": "Chọn ghi chú hoặc tạo mới để bắt đầu.",
@@ -668,11 +685,22 @@
       "searchHint": "để tìm kiếm",
       "focusHint": "chế độ tập trung",
       "notePath": "Đường dẫn ghi chú",
-      "export": "Xuất"
+      "export": "Xuất",
+      "chooseTemplate": "Chọn mẫu",
+      "noSuchNote": "Không có ghi chú tên “{title}”",
+      "placeholder": "Viết gì đó, nhấn / để xem lệnh, ⌘-nhấp [[Tiêu đề]] để mở ghi chú",
+      "notSaved": "Chưa lưu. Nhấn Lưu để thử lại"
     },
     "context": {
       "defaultTitle": "Không tiêu đề",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (bản sao)"
+    },
+    "move": {
+      "title": "Chuyển ghi chú",
+      "searchPlaceholder": "Tìm nơi đến…",
+      "root": "Cấp cao nhất",
+      "noMatches": "Không có kết quả"
     }
   },
   "PasswordManager": {

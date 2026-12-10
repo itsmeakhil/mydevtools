@@ -644,7 +644,24 @@
       "noteOptionsAria": "گزینه های یادداشت",
       "hideSidebarAria": "پنهان کردن نوار کناری",
       "expand": "گستردن",
-      "collapse": "جمع کردن"
+      "collapse": "جمع کردن",
+      "changeIcon": "تغییر نماد",
+      "unpin": "برداشتن سنجاق",
+      "pinToTop": "سنجاق در بالا",
+      "duplicate": "تکثیر",
+      "moveTo": "انتقال به…",
+      "sortNotes": "مرتب‌سازی یادداشت‌ها",
+      "sortCreated": "تاریخ ایجاد",
+      "sortUpdated": "آخرین تغییر",
+      "sortTitle": "عنوان",
+      "ascending": "صعودی",
+      "descending": "نزولی",
+      "clearSearch": "پاک کردن جستجو",
+      "pinnedHeading": "سنجاق‌شده",
+      "newNote": "یادداشت جدید",
+      "importMd": "درون‌ریزی Markdown",
+      "importTooLarge": "{name} بزرگ‌تر از ۵ مگابایت است",
+      "deleteSubpages": "زیرصفحه‌هایی که حذف می‌شوند: {count}"
     },
     "editor": {
       "emptyState": "برای شروع یادداشتی را انتخاب کنید یا یادداشت جدیدی ایجاد کنید.",
@@ -668,11 +685,22 @@
       "searchHint": "برای جستجو",
       "focusHint": "حالت تمرکز",
       "notePath": "مسیر یادداشت",
-      "export": "خروجی گرفتن"
+      "export": "خروجی گرفتن",
+      "chooseTemplate": "انتخاب قالب",
+      "noSuchNote": "یادداشتی با عنوان «{title}» نیست",
+      "placeholder": "چیزی بنویسید، برای دستورها / بزنید، با ⌘ و کلیک روی [[عنوان]] یادداشت را باز کنید",
+      "notSaved": "ذخیره نشد. برای تلاش دوباره روی ذخیره بزنید"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (رونوشت)"
+    },
+    "move": {
+      "title": "انتقال یادداشت",
+      "searchPlaceholder": "جستجوی مقصد…",
+      "root": "سطح بالا",
+      "noMatches": "نتیجه‌ای نیست"
     }
   },
   "PasswordManager": {

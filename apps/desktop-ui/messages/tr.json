@@ -644,7 +644,24 @@
       "noteOptionsAria": "Not seçenekleri",
       "hideSidebarAria": "Kenar çubuğunu gizle",
       "expand": "Genişlet",
-      "collapse": "Daralt"
+      "collapse": "Daralt",
+      "changeIcon": "Simgeyi değiştir",
+      "unpin": "Sabitlemeyi kaldır",
+      "pinToTop": "Üste sabitle",
+      "duplicate": "Çoğalt",
+      "moveTo": "Taşı…",
+      "sortNotes": "Notları sırala",
+      "sortCreated": "Oluşturulma tarihi",
+      "sortUpdated": "Son değişiklik",
+      "sortTitle": "Başlık",
+      "ascending": "Artan",
+      "descending": "Azalan",
+      "clearSearch": "Aramayı temizle",
+      "pinnedHeading": "Sabitlenenler",
+      "newNote": "Yeni not",
+      "importMd": "Markdown içe aktar",
+      "importTooLarge": "{name} 5 MB'tan büyük",
+      "deleteSubpages": "Birlikte silinecek alt sayfalar: {count}"
     },
     "editor": {
       "emptyState": "Başlamak için bir not seçin veya yeni bir not oluşturun.",
@@ -668,11 +685,22 @@
       "searchHint": "aramak için",
       "focusHint": "odak modu",
       "notePath": "Not yolu",
-      "export": "Dışa aktar"
+      "export": "Dışa aktar",
+      "chooseTemplate": "Şablon seçin",
+      "noSuchNote": "“{title}” başlıklı not yok",
+      "placeholder": "Bir şeyler yazın, komutlar için / tuşuna basın, notu açmak için [[Başlık]] üzerine ⌘-tıklayın",
+      "notSaved": "Kaydedilmedi. Yeniden denemek için Kaydet'e tıklayın"
     },
     "context": {
       "defaultTitle": "Başlıksız",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopya)"
+    },
+    "move": {
+      "title": "Notu taşı",
+      "searchPlaceholder": "Hedef ara…",
+      "root": "En üst düzey",
+      "noMatches": "Eşleşme yok"
     }
   },
   "PasswordManager": {

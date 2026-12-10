@@ -29,6 +29,7 @@ import {
     ArrowUpDown,
     NotebookPen,
     FileText,
+    FileUp,
     ArrowUp,
     ArrowDown,
 } from "lucide-react";
@@ -59,7 +60,10 @@ import { ToolSidebarActions, useToolSidebarPanel, useToolSidebarRail } from "@/c
 import { useTranslations } from "use-intl";
 import { activateProps } from "@/lib/a11y";
 import { extractSnippet } from "@/app/app/notes/utils/noteContentUtils";
-import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, getCachedPlainText } from "./notes-helpers";
+import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, descendantIds, detachCycles, getCachedPlainText, readPref, writePref } from "./notes-helpers";
+import { parseMarkdownFile } from "@/lib/notes/text";
+
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 import { EmojiPicker } from "./emoji-picker";
 import { MoveDialog } from "./move-dialog";
 
@@ -130,7 +134,7 @@ const NoteItem = React.memo(({
     };
 
     const handleEmojiSelect = async (emoji: string) => {
-        await updateNote(note.id, { icon: emoji });
+        await updateNote(note.id, { icon: emoji }).catch(toastActionError);
     };
 
     return (
@@ -170,7 +174,7 @@ const NoteItem = React.memo(({
                             type="button"
                             className="mr-1 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center text-sm cursor-pointer hover:opacity-70"
                             onClick={(e) => { e.stopPropagation(); setEmojiPickerOpen(true); }}
-                            title="Change icon"
+                            title={t("changeIcon")}
                         >
                             {note.icon
                                 ? note.icon
@@ -234,19 +238,19 @@ const NoteItem = React.memo(({
                         </DropdownMenuTrigger>
                         <DropdownMenuContent side="right" align="start" className="w-48">
                             <DropdownMenuItem
-                                onClick={(e) => { e.stopPropagation(); pinNote(note.id, !note.pinned); }}
+                                onClick={(e) => { e.stopPropagation(); pinNote(note.id, !note.pinned).catch(toastActionError); }}
                             >
                                 {note.pinned ? (
-                                    <><PinOff className="h-4 w-4 mr-2" />Unpin</>
+                                    <><PinOff className="h-4 w-4 mr-2" />{t("unpin")}</>
                                 ) : (
-                                    <><Pin className="h-4 w-4 mr-2" />Pin to top</>
+                                    <><Pin className="h-4 w-4 mr-2" />{t("pinToTop")}</>
                                 )}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={handleDuplicate}>
-                                <Copy className="h-4 w-4 mr-2" />Duplicate
+                                <Copy className="h-4 w-4 mr-2" />{t("duplicate")}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onMoveClick(note); }}>
-                                <FolderInput className="h-4 w-4 mr-2" />Move to…
+                                <FolderInput className="h-4 w-4 mr-2" />{t("moveTo")}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={handleDeleteClick} className="text-destructive focus:text-destructive focus:bg-destructive/10">
@@ -290,10 +294,27 @@ export default function NotesSidebar() {
     const [noteToMove, setNoteToMove] = useState<Note | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [debouncedQuery] = useDebounce(searchQuery, 200);
-    const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-    const [sortKey, setSortKey] = useState<SortKey>("createdAt");
-    const [sortDir, setSortDir] = useState<SortDir>("desc");
+    const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(readPref<string[]>("expanded", [])));
+    const [sortKey, setSortKey] = useState<SortKey>(() => readPref<SortKey>("sort-key", "createdAt"));
+    const [sortDir, setSortDir] = useState<SortDir>(() => readPref<SortDir>("sort-dir", "desc"));
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const importInputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => { writePref("expanded", [...expandedIds]); }, [expandedIds]);
+    useEffect(() => { writePref("sort-key", sortKey); writePref("sort-dir", sortDir); }, [sortKey, sortDir]);
+
+    const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = Array.from(e.target.files ?? []);
+        e.target.value = ""; // so the same file can be picked again
+        for (const file of files) {
+            try {
+                if (file.size > MAX_IMPORT_BYTES) throw new Error(t("importTooLarge", { name: file.name }));
+                await createNote(null, parseMarkdownFile(file.name, await file.text()));
+            } catch (err) {
+                toastActionError(err);
+            }
+        }
+    };
 
     // Bodies aren't in memory after the metadata/body split — decrypt them once,
     // on the first search of the session. Until then, matching is title/tag only.
@@ -302,10 +323,8 @@ export default function NotesSidebar() {
         void warmSearchIndex().catch(() => { /* locked vault: titles still match */ });
     }, [debouncedQuery, searchIndexReady, warmSearchIndex]);
 
-    const childrenMap = useMemo(() => buildChildrenMap(notes), [notes]);
-
     const sortedNotes = useMemo(() => {
-        const arr = [...notes];
+        const arr = [...detachCycles(notes)];
         arr.sort((a, b) => {
             let cmp = 0;
             if (sortKey === "title") cmp = (a.title || "").localeCompare(b.title || "");
@@ -315,6 +334,9 @@ export default function NotesSidebar() {
         });
         return arr;
     }, [notes, sortKey, sortDir]);
+
+    // From the sorted list, so sub-pages follow the chosen order too.
+    const childrenMap = useMemo(() => buildChildrenMap(sortedNotes), [sortedNotes]);
 
     const rootNotes = useMemo(() => sortedNotes.filter(n => !n.parentId), [sortedNotes]);
     const pinnedNotes = useMemo(() => rootNotes.filter(n => n.pinned), [rootNotes]);
@@ -410,16 +432,19 @@ export default function NotesSidebar() {
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, []);
 
+    // Counted from the stored tree, which is what the recursive delete walks.
+    const subPageCount = noteToDelete ? descendantIds(notes, noteToDelete.id).size : 0;
+
     const handleDeleteConfirm = async () => {
         if (noteToDelete) {
-            await deleteNote(noteToDelete.id);
+            await deleteNote(noteToDelete.id).catch(toastActionError);
             setNoteToDelete(null);
         }
     };
 
     const handleMove = async (newParentId: string | null) => {
         if (noteToMove) {
-            await moveNote(noteToMove.id, newParentId);
+            await moveNote(noteToMove.id, newParentId).catch(toastActionError);
             setNoteToMove(null);
         }
     };
@@ -429,9 +454,9 @@ export default function NotesSidebar() {
     const handleSetNoteToMove = useCallback((n: Note) => setNoteToMove(n), []);
 
     const sortLabel: Record<SortKey, string> = {
-        createdAt: "Date created",
-        updatedAt: "Last modified",
-        title: "Title",
+        createdAt: t("sortCreated"),
+        updatedAt: t("sortUpdated"),
+        title: t("sortTitle"),
     };
 
     return (
@@ -442,7 +467,7 @@ export default function NotesSidebar() {
             <ToolSidebarActions>
                 <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 cursor-pointer" title="Sort notes">
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 cursor-pointer" title={t("sortNotes")}>
                                         <ArrowUpDown className="h-3.5 w-3.5" />
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -460,11 +485,29 @@ export default function NotesSidebar() {
                                         className="cursor-pointer"
                                     >
                                         {sortDir === "asc"
-                                            ? <><ArrowUp className="h-3.5 w-3.5 mr-2" />Ascending</>
-                                            : <><ArrowDown className="h-3.5 w-3.5 mr-2" />Descending</>}
+                                            ? <><ArrowUp className="h-3.5 w-3.5 mr-2" />{t("ascending")}</>
+                                            : <><ArrowDown className="h-3.5 w-3.5 mr-2" />{t("descending")}</>}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                 </DropdownMenu>
+                <input
+                    ref={importInputRef}
+                    type="file"
+                    accept=".md,.markdown,.txt"
+                    multiple
+                    className="hidden"
+                    onChange={handleImport}
+                />
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => importInputRef.current?.click()}
+                    className="h-8 w-8 cursor-pointer"
+                    title={t("importMd")}
+                    aria-label={t("importMd")}
+                >
+                    <FileUp className="h-3.5 w-3.5" />
+                </Button>
                 <Button
                     variant="ghost"
                     size="icon"
@@ -493,7 +536,7 @@ export default function NotesSidebar() {
                                 size="icon"
                                 className="absolute right-0.5 top-1/2 -translate-y-1/2 h-7 w-7"
                                 onClick={() => setSearchQuery("")}
-                                aria-label="Clear search"
+                                aria-label={t("clearSearch")}
                             >
                                 <X className="h-3.5 w-3.5" />
                             </Button>
@@ -537,7 +580,7 @@ export default function NotesSidebar() {
                                 {pinnedNotes.length > 0 && (
                                     <>
                                         <div className="px-2.5 pt-1 pb-0.5 text-[11px] font-semibold text-muted-foreground/70">
-                                            Pinned
+                                            {t("pinnedHeading")}
                                         </div>
                                         {pinnedNotes.map(note => (
                                             <NoteItem
@@ -555,7 +598,7 @@ export default function NotesSidebar() {
                                         ))}
                                         {unpinnedNotes.length > 0 && (
                                             <div className="px-2.5 pt-2 pb-0.5 text-[11px] font-semibold text-muted-foreground/70">
-                                                Notes
+                                                {t("title")}
                                             </div>
                                         )}
                                     </>
@@ -571,7 +614,7 @@ export default function NotesSidebar() {
                                             className="h-8 text-xs cursor-pointer"
                                         >
                                             <Plus className="h-3.5 w-3.5 mr-1.5" />
-                                            New note
+                                            {t("newNote")}
                                         </Button>
                                     </div>
                                 ) : (
@@ -606,6 +649,11 @@ export default function NotesSidebar() {
                         <AlertDialogTitle>{t("deleteConfirmTitle")}</AlertDialogTitle>
                         <AlertDialogDescription>
                             {t("deleteConfirmDescription", { title: noteToDelete?.title || t("untitled") })}
+                            {subPageCount > 0 && (
+                                <span className="mt-2 block font-medium text-destructive">
+                                    {t("deleteSubpages", { count: subPageCount })}
+                                </span>
+                            )}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
