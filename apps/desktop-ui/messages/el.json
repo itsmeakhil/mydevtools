@@ -291,16 +291,7 @@
       "evening": "Καλησπέρα"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Καλώς ήρθατε πίσω",
-    "welcomeBackNamed": "Καλώς ήρθατε πίσω, {name}",
-    "tagline": "Τι θα θέλατε να δημιουργήσετε σήμερα;",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Εργαλεία",
-      "favorites": "Αγαπημένα",
-      "pinned": "Καρφιτσωμένα",
-      "recent": "Πρόσφατα"
-    },
     "sections": {
       "recentlyUsed": "Πρόσφατα",
       "favorites": "Αγαπημένα",
@@ -378,10 +369,6 @@
       "favoriteTools": "Αγαπημένα εργαλεία",
       "toolsWithUsage": "Εργαλεία με παρακολούθηση χρήσης"
     },
-    "noResults": "Κανένα εργαλείο δεν ταιριάζει με την αναζήτησή σας",
-    "noResultsHint": "Δοκιμάστε διαφορετική λέξη-κλειδί ή καθαρίστε το φίλτρο.",
-    "filterAll": "Όλα",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Περιήγηση σε όλα τα εργαλεία",
+    "browseAllHint": "Εξερευνήστε όλη την εργαλειοθήκη ανά κατηγορία",
+    "backToHome": "Επιστροφή στην αρχική",
+    "startHere": "Ξεκινήστε εδώ",
+    "continue": {
+      "title": "Συνεχίστε από εκεί που σταματήσατε",
+      "request": "Αίτημα",
+      "note": "Σημείωση",
+      "task": "Εργασία",
+      "connection": "Σύνδεση"
     }
   },
   "Tasks": {

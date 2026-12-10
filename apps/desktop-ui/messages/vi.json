@@ -291,16 +291,7 @@
       "evening": "Chào buổi tối"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Chào mừng trở lại",
-    "welcomeBackNamed": "Chào mừng trở lại, {name}",
-    "tagline": "Hôm nay bạn muốn xây dựng gì?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Công cụ",
-      "favorites": "Yêu thích",
-      "pinned": "Đã ghim",
-      "recent": "Dùng gần đây"
-    },
     "sections": {
       "recentlyUsed": "Dùng gần đây",
       "favorites": "Yêu thích",
@@ -378,10 +369,6 @@
       "favoriteTools": "Công cụ yêu thích",
       "toolsWithUsage": "Công cụ có theo dõi sử dụng"
     },
-    "noResults": "Không có công cụ nào phù hợp với tìm kiếm của bạn",
-    "noResultsHint": "Thử từ khóa khác hoặc xóa bộ lọc.",
-    "filterAll": "Tất cả",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Xem tất cả công cụ",
+    "browseAllHint": "Khám phá toàn bộ công cụ theo danh mục",
+    "backToHome": "Về trang chủ",
+    "startHere": "Bắt đầu tại đây",
+    "continue": {
+      "title": "Tiếp tục từ chỗ bạn dừng lại",
+      "request": "Yêu cầu",
+      "note": "Ghi chú",
+      "task": "Công việc",
+      "connection": "Kết nối"
     }
   },
   "Tasks": {

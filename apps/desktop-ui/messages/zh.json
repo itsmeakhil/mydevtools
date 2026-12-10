@@ -291,16 +291,7 @@
       "evening": "晚上好"
     },
     "commaName": "，{name}",
-    "welcomeBack": "欢迎回来",
-    "welcomeBackNamed": "欢迎回来，{name}",
-    "tagline": "今天想做什么？",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "工具",
-      "favorites": "收藏",
-      "pinned": "已固定",
-      "recent": "最近使用"
-    },
     "sections": {
       "recentlyUsed": "最近使用",
       "favorites": "收藏",
@@ -378,10 +369,6 @@
       "favoriteTools": "收藏的工具",
       "toolsWithUsage": "已记录使用情况的工具"
     },
-    "noResults": "没有工具与您的搜索匹配",
-    "noResultsHint": "尝试不同的关键词或清除筛选条件。",
-    "filterAll": "全部",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "浏览所有工具",
+    "browseAllHint": "按类别查看完整工具包",
+    "backToHome": "返回首页",
+    "startHere": "从这里开始",
+    "continue": {
+      "title": "继续上次的工作",
+      "request": "请求",
+      "note": "笔记",
+      "task": "任务",
+      "connection": "连接"
     }
   },
   "Tasks": {

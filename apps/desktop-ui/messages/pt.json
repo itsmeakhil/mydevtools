@@ -291,16 +291,7 @@
       "evening": "Boa noite"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Bem-vindo de volta",
-    "welcomeBackNamed": "Bem-vindo de volta, {name}",
-    "tagline": "O que gostarias de criar hoje?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Ferramentas",
-      "favorites": "Favoritos",
-      "pinned": "Fixados",
-      "recent": "Utilizados Recentemente"
-    },
     "sections": {
       "recentlyUsed": "Utilizados Recentemente",
       "favorites": "Favoritos",
@@ -378,10 +369,6 @@
       "favoriteTools": "Ferramentas favoritas",
       "toolsWithUsage": "Ferramentas com utilização registada"
     },
-    "noResults": "Nenhuma ferramenta corresponde à sua pesquisa",
-    "noResultsHint": "Experimente uma palavra-chave diferente ou limpe o filtro.",
-    "filterAll": "Tudo",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Ver todas as ferramentas",
+    "browseAllHint": "Explore o conjunto completo por categoria",
+    "backToHome": "Voltar ao início",
+    "startHere": "Comece aqui",
+    "continue": {
+      "title": "Continue de onde parou",
+      "request": "Requisição",
+      "note": "Nota",
+      "task": "Tarefa",
+      "connection": "Conexão"
     }
   },
   "Tasks": {

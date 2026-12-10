@@ -13,7 +13,6 @@ interface DashboardRecentToolsProps {
   recentItems: FavoriteItem[]
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
   user: { displayName?: string | null } | null
-  searchQuery: string
 }
 
 const VISIBLE_CAP = 8
@@ -26,12 +25,11 @@ export function DashboardRecentTools({
   recentItems,
   toolCardProps,
   user,
-  searchQuery,
 }: DashboardRecentToolsProps) {
   const t = useTranslations('Dashboard')
   const [expanded, setExpanded] = useState(false)
 
-  if (!user || recentItems.length === 0 || searchQuery) return null
+  if (!user || recentItems.length === 0) return null
 
   const overflow = recentItems.length - VISIBLE_CAP
   const visible = expanded ? recentItems : recentItems.slice(0, VISIBLE_CAP)

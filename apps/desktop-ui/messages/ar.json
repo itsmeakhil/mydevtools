@@ -291,16 +291,7 @@
       "evening": "مساء الخير"
     },
     "commaName": "، {name}",
-    "welcomeBack": "مرحبًا بعودتك",
-    "welcomeBackNamed": "مرحبًا بعودتك، {name}",
-    "tagline": "ماذا تريد أن تنشئ اليوم؟",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "الأدوات",
-      "favorites": "المفضلة",
-      "pinned": "مثبت",
-      "recent": "المستخدمة مؤخرًا"
-    },
     "sections": {
       "recentlyUsed": "المستخدمة مؤخرًا",
       "favorites": "المفضلة",
@@ -378,10 +369,6 @@
       "favoriteTools": "الأدوات المفضلة",
       "toolsWithUsage": "أدوات مع تتبع الاستخدام"
     },
-    "noResults": "لا توجد أدوات تطابق بحثك",
-    "noResultsHint": "جرّب كلمة مفتاحية مختلفة أو امسح الفلتر.",
-    "filterAll": "الكل",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "تصفح كل الأدوات",
+    "browseAllHint": "استكشف مجموعة الأدوات الكاملة حسب الفئة",
+    "backToHome": "العودة إلى الرئيسية",
+    "startHere": "ابدأ من هنا",
+    "continue": {
+      "title": "تابع من حيث توقفت",
+      "request": "طلب",
+      "note": "ملاحظة",
+      "task": "مهمة",
+      "connection": "اتصال"
     }
   },
   "Tasks": {

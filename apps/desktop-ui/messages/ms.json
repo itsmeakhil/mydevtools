@@ -285,25 +285,13 @@
     }
   },
   "Dashboard": {
-    "noResults": "Tiada alat yang sepadan dengan carian anda",
-    "noResultsHint": "Cuba kata kunci lain atau kosongkan penapis.",
-    "filterAll": "Semua",
     "greeting": {
       "morning": "Selamat pagi",
       "afternoon": "Selamat petang",
       "evening": "Selamat malam"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Selamat kembali",
-    "welcomeBackNamed": "Selamat kembali, {name}",
-    "tagline": "Apa yang ingin anda bina hari ini?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Alat",
-      "favorites": "Kegemaran",
-      "pinned": "Disematkan",
-      "recent": "Baru Digunakan"
-    },
     "sections": {
       "recentlyUsed": "Baru Digunakan",
       "favorites": "Kegemaran",
@@ -381,7 +369,6 @@
       "favoriteTools": "Alat kegemaran",
       "toolsWithUsage": "Alat dengan penjejakan penggunaan"
     },
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Layari semua alat",
+    "browseAllHint": "Teroka set alat penuh mengikut kategori",
+    "backToHome": "Kembali ke laman utama",
+    "startHere": "Mula di sini",
+    "continue": {
+      "title": "Sambung dari tempat anda berhenti",
+      "request": "Permintaan",
+      "note": "Nota",
+      "task": "Tugasan",
+      "connection": "Sambungan"
     }
   },
   "Tasks": {

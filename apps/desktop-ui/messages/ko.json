@@ -291,16 +291,7 @@
       "evening": "좋은 저녁이에요"
     },
     "commaName": ", {name}",
-    "welcomeBack": "다시 오신 것을 환영합니다",
-    "welcomeBackNamed": "다시 오신 것을 환영합니다, {name}",
-    "tagline": "오늘은 무엇을 만들어 볼까요?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "도구",
-      "favorites": "즐겨찾기",
-      "pinned": "고정",
-      "recent": "최근 사용"
-    },
     "sections": {
       "recentlyUsed": "최근 사용",
       "favorites": "즐겨찾기",
@@ -378,10 +369,6 @@
       "favoriteTools": "즐겨찾는 도구",
       "toolsWithUsage": "사용량이 추적된 도구"
     },
-    "noResults": "검색과 일치하는 도구가 없습니다",
-    "noResultsHint": "다른 키워드를 시도하거나 필터를 지우세요.",
-    "filterAll": "전체",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "모든 도구 둘러보기",
+    "browseAllHint": "카테고리별로 전체 도구 모음 살펴보기",
+    "backToHome": "홈으로 돌아가기",
+    "startHere": "여기서 시작",
+    "continue": {
+      "title": "이어서 작업하기",
+      "request": "요청",
+      "note": "노트",
+      "task": "작업",
+      "connection": "연결"
     }
   },
   "Tasks": {

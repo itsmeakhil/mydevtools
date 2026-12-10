@@ -2,11 +2,10 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, SearchX } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 import { useTranslations } from 'use-intl'
 import {
   type RenderGroup,
-  type RenderToolItem,
   type ToolItem,
   type ToolCardProps,
   createItemId,
@@ -17,23 +16,11 @@ import { DashboardSectionHeader } from './dashboard-section-header'
 
 interface DashboardToolGridProps {
   filteredGroups: RenderGroup[]
-  popularItems: RenderToolItem[]
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
-  searchQuery: string
-  filterGroup: string | null
 }
 
-/**
- * Main tool grid — renders all tool groups and individual cards.
- * Also handles the no-results state with popular tool suggestions.
- */
-export function DashboardToolGrid({
-  filteredGroups,
-  popularItems,
-  toolCardProps,
-  searchQuery,
-  filterGroup,
-}: DashboardToolGridProps) {
+/** Every tool, grouped as in the sidebar. */
+export function DashboardToolGrid({ filteredGroups, toolCardProps }: DashboardToolGridProps) {
   const t = useTranslations('Dashboard')
 
   return (
@@ -49,7 +36,7 @@ export function DashboardToolGrid({
               0,
             )}
           />
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
             {group.items.map((item: any, itemIndex: number) => (
               <React.Fragment key={`${groupIndex}-${itemIndex}`}>
                 {/* Render search result items (flattened) */}
@@ -86,36 +73,6 @@ export function DashboardToolGrid({
         </section>
         )
       })}
-      {/* No results state */}
-      {(searchQuery || filterGroup) && filteredGroups.length === 0 && (
-        <div className="space-y-5">
-          <div className="flex flex-col items-center gap-3 glass-card rounded-xl p-10 text-center">
-            <SearchX className="h-8 w-8 text-muted-foreground/60" strokeWidth={1.5} />
-            <div>
-              <p className="text-sm font-medium text-foreground">{t('noResults')}</p>
-              <p className="mt-1 text-[13px] text-muted-foreground">{t('noResultsHint')}</p>
-            </div>
-          </div>
-          {popularItems.length > 0 && (
-            <div className="space-y-3">
-              <p className="text-[13px] font-semibold text-foreground">
-                {t('popularTools')}
-              </p>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                {popularItems.map((item, index) => (
-                  <ToolCard
-                    key={`popular-${item.originalId}`}
-                    item={item}
-                    id={item.originalId!}
-                    index={index}
-                    {...toolCardProps}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   )
 }

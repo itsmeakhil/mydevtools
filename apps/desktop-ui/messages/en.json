@@ -290,10 +290,6 @@
     }
   },
   "Dashboard": {
-    "noResults": "No tools match your search",
-    "noResultsHint": "Try a different keyword or clear the filter.",
-    "popularTools": "Popular tools",
-    "filterAll": "All",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "greeting": {
       "morning": "Good morning",
@@ -301,17 +297,8 @@
       "evening": "Good evening"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Welcome back",
-    "welcomeBackNamed": "Welcome back, {name}",
-    "tagline": "What would you like to build today?",
     "brandName": "MyDevTools",
     "viewActivity": "Recent activity",
-    "stats": {
-      "tools": "Tools",
-      "favorites": "Favorites",
-      "pinned": "Pinned",
-      "recent": "Recently Used"
-    },
     "sections": {
       "recentlyUsed": "Recently Used",
       "favorites": "Favorites",
@@ -439,6 +426,17 @@
         "title": "Workspaces",
         "description": "A workspace per project: tabs, split panes, git changes and a Needs you list for Claude Code."
       }
+    },
+    "browseAll": "Browse all tools",
+    "browseAllHint": "Explore the full toolkit by category",
+    "backToHome": "Back to home",
+    "startHere": "Start here",
+    "continue": {
+      "title": "Continue where you left off",
+      "request": "Request",
+      "note": "Note",
+      "task": "Task",
+      "connection": "Connection"
     }
   },
   "Tasks": {

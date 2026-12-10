@@ -291,16 +291,7 @@
       "evening": "Bona nit"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Benvingut de nou",
-    "welcomeBackNamed": "Benvingut de nou, {name}",
-    "tagline": "Què t’agradaria crear avui?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Eines",
-      "favorites": "Preferits",
-      "pinned": "Fixat",
-      "recent": "Usades recentment"
-    },
     "sections": {
       "recentlyUsed": "Usades recentment",
       "favorites": "Preferits",
@@ -378,10 +369,6 @@
       "favoriteTools": "Eines favorites",
       "toolsWithUsage": "Eines amb ús registrat"
     },
-    "noResults": "Cap eina coincideix amb la vostra cerca",
-    "noResultsHint": "Proveu una paraula clau diferent o elimineu el filtre.",
-    "filterAll": "Tot",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Mostra totes les eines",
+    "browseAllHint": "Explora el conjunt complet per categoria",
+    "backToHome": "Torna a l'inici",
+    "startHere": "Comença aquí",
+    "continue": {
+      "title": "Continua on ho vas deixar",
+      "request": "Petició",
+      "note": "Nota",
+      "task": "Tasca",
+      "connection": "Connexió"
     }
   },
   "Tasks": {

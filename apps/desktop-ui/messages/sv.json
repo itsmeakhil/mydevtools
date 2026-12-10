@@ -291,16 +291,7 @@
       "evening": "God kväll"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Välkommen tillbaka",
-    "welcomeBackNamed": "Välkommen tillbaka, {name}",
-    "tagline": "Vad vill du bygga idag?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Verktyg",
-      "favorites": "Favoriter",
-      "pinned": "Fästa",
-      "recent": "Nyligen använda"
-    },
     "sections": {
       "recentlyUsed": "Nyligen använda",
       "favorites": "Favoriter",
@@ -378,10 +369,6 @@
       "favoriteTools": "Favoritverktyg",
       "toolsWithUsage": "Verktyg med användningsstatistik"
     },
-    "noResults": "Inga verktyg matchar din sökning",
-    "noResultsHint": "Prova ett annat sökord eller rensa filtret.",
-    "filterAll": "Alla",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Visa alla verktyg",
+    "browseAllHint": "Utforska hela verktygslådan efter kategori",
+    "backToHome": "Tillbaka till start",
+    "startHere": "Börja här",
+    "continue": {
+      "title": "Fortsätt där du slutade",
+      "request": "Förfrågan",
+      "note": "Anteckning",
+      "task": "Uppgift",
+      "connection": "Anslutning"
     }
   },
   "Tasks": {

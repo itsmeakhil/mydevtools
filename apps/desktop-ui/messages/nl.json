@@ -291,16 +291,7 @@
       "evening": "Goedenavond"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Welkom terug",
-    "welcomeBackNamed": "Welkom terug, {name}",
-    "tagline": "Wat wil je vandaag bouwen?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Tools",
-      "favorites": "Favorieten",
-      "pinned": "Vastgemaakt",
-      "recent": "Recent gebruikt"
-    },
     "sections": {
       "recentlyUsed": "Recent gebruikt",
       "favorites": "Favorieten",
@@ -378,10 +369,6 @@
       "favoriteTools": "Favoriete tools",
       "toolsWithUsage": "Tools met gebruiksstatistieken"
     },
-    "noResults": "Geen tools komen overeen met je zoekopdracht",
-    "noResultsHint": "Probeer een ander trefwoord of wis het filter.",
-    "filterAll": "Alles",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Alle tools bekijken",
+    "browseAllHint": "Verken de volledige toolkit per categorie",
+    "backToHome": "Terug naar start",
+    "startHere": "Begin hier",
+    "continue": {
+      "title": "Ga verder waar je was gebleven",
+      "request": "Verzoek",
+      "note": "Notitie",
+      "task": "Taak",
+      "connection": "Verbinding"
     }
   },
   "Tasks": {

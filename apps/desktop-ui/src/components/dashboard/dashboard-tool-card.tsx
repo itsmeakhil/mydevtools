@@ -97,7 +97,7 @@ export const ToolCard = React.memo(function ToolCard({
                 )}
               </div>
               {displayDescription && (
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
                   {displayDescription}
                 </p>
               )}

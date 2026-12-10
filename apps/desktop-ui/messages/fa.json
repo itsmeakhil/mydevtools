@@ -291,16 +291,7 @@
       "evening": "عصر بخیر"
     },
     "commaName": "، {name}",
-    "welcomeBack": "خوش آمدید",
-    "welcomeBackNamed": "خوش آمدید، {name}",
-    "tagline": "دوست دارید امروز چه چیزی بسازید؟",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "ابزار",
-      "favorites": "موارد دلخواه",
-      "pinned": "سنجاق‌شده",
-      "recent": "اخیرا استفاده شده است"
-    },
     "sections": {
       "recentlyUsed": "اخیرا استفاده شده است",
       "favorites": "موارد دلخواه",
@@ -378,10 +369,6 @@
       "favoriteTools": "ابزارهای مورد علاقه",
       "toolsWithUsage": "ابزارها با آمار استفاده"
     },
-    "noResults": "هیچ ابزاری با جستجوی شما مطابقت ندارد",
-    "noResultsHint": "یک کلیدواژه متفاوت امتحان کنید یا فیلتر را پاک کنید.",
-    "filterAll": "همه",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -434,6 +421,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "مرور همه ابزارها",
+    "browseAllHint": "کل جعبه‌ابزار را بر اساس دسته ببینید",
+    "backToHome": "بازگشت به خانه",
+    "startHere": "از اینجا شروع کنید",
+    "continue": {
+      "title": "از همان‌جا که مانده بودید ادامه دهید",
+      "request": "درخواست",
+      "note": "یادداشت",
+      "task": "کار",
+      "connection": "اتصال"
     }
   },
   "Tasks": {
