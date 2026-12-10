@@ -454,7 +454,12 @@
       "clearSearchAria": "جستجو را پاک کنید",
       "foundTasks": "پیدا شد {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "فیلتر بر اساس همه",
-      "filterByStatusAria": "فیلتر بر اساس {status}"
+      "filterByStatusAria": "فیلتر بر اساس {status}",
+      "showArchived": "نمایش بایگانی‌شده‌ها",
+      "hideArchived": "پنهان کردن بایگانی‌شده‌ها",
+      "archived": "بایگانی‌شده",
+      "archive": "بایگانی",
+      "shortcutsHint": "/ جستجو، N افزودن، Esc پاک کردن"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "کپی شده!",
       "deleteTask": "Task را حذف کنید",
       "statusHeading": "وضعیت",
-      "editTaskAria": "ویرایش کار"
+      "editTaskAria": "ویرایش کار",
+      "startTimer": "شروع زمان‌سنج",
+      "stopTimer": "توقف زمان‌سنج",
+      "archive": "بایگانی",
+      "restore": "بازیابی"
     },
     "editDialog": {
       "title": "ویرایش وظیفه",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "اضافه کردن یک کار فرعی...",
       "cancel": "لغو کنید",
       "saving": "در حال ذخیره...",
-      "saveChanges": "ذخیره تغییرات"
+      "saveChanges": "ذخیره تغییرات",
+      "tagColorAria": "رنگ برچسب"
     },
     "export": {
       "title": "صادرات وظایف",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "پروژه به روز رسانی نشد",
       "projectDeletedTitle": "پروژه با موفقیت حذف شد",
       "projectDeleteFailedTitle": "پروژه حذف نشد"
+    },
+    "due": {
+      "overdue": "سررسید گذشته",
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "inDays": "{days} روز",
+      "daysAgo": "{days} روز پیش",
+      "tooltip": "سررسید: {date}"
+    },
+    "palette": {
+      "clearFilters": "پاک کردن همه فیلترها",
+      "listView": "رفتن به نمای فهرست",
+      "boardView": "رفتن به نمای تخته"
+    },
+    "projects": {
+      "manage": "مدیریت پروژه‌ها",
+      "newName": "نام پروژه جدید",
+      "namePlaceholder": "مثلاً کار، شخصی",
+      "colorAria": "رنگ پروژه",
+      "add": "افزودن پروژه",
+      "empty": "هنوز پروژه‌ای نیست.",
+      "save": "ذخیره",
+      "cancel": "لغو",
+      "editAria": "ویرایش {name}",
+      "deleteAria": "حذف {name}"
     }
   },
   "Notes": {

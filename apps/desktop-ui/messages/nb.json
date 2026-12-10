@@ -454,7 +454,12 @@
       "clearSearchAria": "Tøm søk",
       "foundTasks": "Fant {count} {count, plural, one {oppgave} other {oppgaver}}",
       "filterByAllAria": "Filtrer etter alle",
-      "filterByStatusAria": "Filtrer etter {status}"
+      "filterByStatusAria": "Filtrer etter {status}",
+      "showArchived": "Vis arkiverte",
+      "hideArchived": "Skjul arkiverte",
+      "archived": "Arkivert",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ søk, N legg til, Esc tøm"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Kopiert!",
       "deleteTask": "Slett oppgave",
       "statusHeading": "Status",
-      "editTaskAria": "Rediger oppgave"
+      "editTaskAria": "Rediger oppgave",
+      "startTimer": "Start tidtaker",
+      "stopTimer": "Stopp tidtaker",
+      "archive": "Arkiver",
+      "restore": "Gjenopprett"
     },
     "editDialog": {
       "title": "Rediger oppgave",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Legg til en deloppgave...",
       "cancel": "Avbryt",
       "saving": "Lagrer...",
-      "saveChanges": "Lagre endringer"
+      "saveChanges": "Lagre endringer",
+      "tagColorAria": "Etikettfarge"
     },
     "export": {
       "title": "Eksporter oppgaver",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Kunne ikke oppdatere prosjekt",
       "projectDeletedTitle": "Prosjekt slettet",
       "projectDeleteFailedTitle": "Kunne ikke slette prosjekt"
+    },
+    "due": {
+      "overdue": "Forfalt",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": "{days} d",
+      "daysAgo": "for {days} d siden",
+      "tooltip": "Frist: {date}"
+    },
+    "palette": {
+      "clearFilters": "Fjern alle filtre",
+      "listView": "Bytt til listevisning",
+      "boardView": "Bytt til tavlevisning"
+    },
+    "projects": {
+      "manage": "Administrer prosjekter",
+      "newName": "Navn på nytt prosjekt",
+      "namePlaceholder": "f.eks. Jobb, Privat",
+      "colorAria": "Prosjektfarge",
+      "add": "Legg til prosjekt",
+      "empty": "Ingen prosjekter ennå.",
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "editAria": "Rediger {name}",
+      "deleteAria": "Slett {name}"
     }
   },
   "Notes": {

@@ -454,7 +454,12 @@
       "clearSearchAria": "Aramayı temizle",
       "foundTasks": "{count} {count, plural, one {görev} other {görev}} bulundu",
       "filterByAllAria": "Tümüne göre filtrele",
-      "filterByStatusAria": "{status} durumuna göre filtrele"
+      "filterByStatusAria": "{status} durumuna göre filtrele",
+      "showArchived": "Arşivlenenleri göster",
+      "hideArchived": "Arşivlenenleri gizle",
+      "archived": "Arşivlendi",
+      "archive": "Arşiv",
+      "shortcutsHint": "/ ara, N ekle, Esc temizle"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Kopyalandı!",
       "deleteTask": "Görevi Sil",
       "statusHeading": "Durum",
-      "editTaskAria": "Görevi düzenle"
+      "editTaskAria": "Görevi düzenle",
+      "startTimer": "Zamanlayıcıyı başlat",
+      "stopTimer": "Zamanlayıcıyı durdur",
+      "archive": "Arşivle",
+      "restore": "Geri yükle"
     },
     "editDialog": {
       "title": "Görevi Düzenle",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Alt görev ekle...",
       "cancel": "İptal",
       "saving": "Kaydediliyor...",
-      "saveChanges": "Değişiklikleri Kaydet"
+      "saveChanges": "Değişiklikleri Kaydet",
+      "tagColorAria": "Etiket rengi"
     },
     "export": {
       "title": "Görevleri Dışa Aktar",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Proje güncellenemedi",
       "projectDeletedTitle": "Proje başarıyla silindi",
       "projectDeleteFailedTitle": "Proje silinemedi"
+    },
+    "due": {
+      "overdue": "Gecikmiş",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "inDays": "{days} g",
+      "daysAgo": "{days} g önce",
+      "tooltip": "Bitiş: {date}"
+    },
+    "palette": {
+      "clearFilters": "Tüm filtreleri temizle",
+      "listView": "Liste görünümüne geç",
+      "boardView": "Pano görünümüne geç"
+    },
+    "projects": {
+      "manage": "Projeleri yönet",
+      "newName": "Yeni proje adı",
+      "namePlaceholder": "örn. İş, Kişisel",
+      "colorAria": "Proje rengi",
+      "add": "Proje ekle",
+      "empty": "Henüz proje yok.",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "editAria": "{name} düzenle",
+      "deleteAria": "{name} sil"
     }
   },
   "Notes": {

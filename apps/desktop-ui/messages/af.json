@@ -454,7 +454,12 @@
       "clearSearchAria": "Maak soektog skoon",
       "foundTasks": "{count} {count, plural, one {taak} other {take}} gevind",
       "filterByAllAria": "Filter volgens alles",
-      "filterByStatusAria": "Filter volgens {status}"
+      "filterByStatusAria": "Filter volgens {status}",
+      "showArchived": "Wys geargiveerde",
+      "hideArchived": "Versteek geargiveerde",
+      "archived": "Geargiveer",
+      "archive": "Argief",
+      "shortcutsHint": "/ soek, N voeg by, Esc maak skoon"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Gekopieer!",
       "deleteTask": "Vee taak uit",
       "statusHeading": "Status",
-      "editTaskAria": "Wysig taak"
+      "editTaskAria": "Wysig taak",
+      "startTimer": "Begin tydhouer",
+      "stopTimer": "Stop tydhouer",
+      "archive": "Argiveer",
+      "restore": "Herstel"
     },
     "editDialog": {
       "title": "Wysig taak",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Voeg 'n subtaak by...",
       "cancel": "Kanselleer",
       "saving": "Stoor...",
-      "saveChanges": "Stoor veranderinge"
+      "saveChanges": "Stoor veranderinge",
+      "tagColorAria": "Etiketkleur"
     },
     "export": {
       "title": "Voer take uit",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Kon nie projek bywerk nie",
       "projectDeletedTitle": "Projek suksesvol uitgevee",
       "projectDeleteFailedTitle": "Kon nie projek uitvee nie"
+    },
+    "due": {
+      "overdue": "Agterstallig",
+      "today": "Vandag",
+      "tomorrow": "Môre",
+      "inDays": "{days}d",
+      "daysAgo": "{days}d gelede",
+      "tooltip": "Sperdatum: {date}"
+    },
+    "palette": {
+      "clearFilters": "Vee alle filters uit",
+      "listView": "Wissel na lysaansig",
+      "boardView": "Wissel na bordaansig"
+    },
+    "projects": {
+      "manage": "Bestuur projekte",
+      "newName": "Nuwe projeknaam",
+      "namePlaceholder": "bv. Werk, Persoonlik",
+      "colorAria": "Projekkleur",
+      "add": "Voeg projek by",
+      "empty": "Nog geen projekte nie.",
+      "save": "Stoor",
+      "cancel": "Kanselleer",
+      "editAria": "Wysig {name}",
+      "deleteAria": "Skrap {name}"
     }
   },
   "Notes": {

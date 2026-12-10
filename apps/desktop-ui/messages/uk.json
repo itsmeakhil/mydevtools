@@ -454,7 +454,12 @@
       "clearSearchAria": "Очистити пошук",
       "foundTasks": "Знайдено {count} {count, plural, one {завдання} few {завдання} other {завдань}}",
       "filterByAllAria": "Фільтр: Усі",
-      "filterByStatusAria": "Фільтр за статусом: {status}"
+      "filterByStatusAria": "Фільтр за статусом: {status}",
+      "showArchived": "Показати архівні",
+      "hideArchived": "Сховати архівні",
+      "archived": "В архіві",
+      "archive": "Архів",
+      "shortcutsHint": "/ пошук, N додати, Esc очистити"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Скопійовано!",
       "deleteTask": "Видалити завдання",
       "statusHeading": "Статус",
-      "editTaskAria": "Редагувати завдання"
+      "editTaskAria": "Редагувати завдання",
+      "startTimer": "Запустити таймер",
+      "stopTimer": "Зупинити таймер",
+      "archive": "В архів",
+      "restore": "Відновити"
     },
     "editDialog": {
       "title": "Редагувати завдання",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Додати підзавдання...",
       "cancel": "Скасувати",
       "saving": "Збереження...",
-      "saveChanges": "Зберегти зміни"
+      "saveChanges": "Зберегти зміни",
+      "tagColorAria": "Колір мітки"
     },
     "export": {
       "title": "Експорт завдань",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Не вдалося оновити проєкт",
       "projectDeletedTitle": "Проєкт видалено успішно",
       "projectDeleteFailedTitle": "Не вдалося видалити проєкт"
+    },
+    "due": {
+      "overdue": "Прострочено",
+      "today": "Сьогодні",
+      "tomorrow": "Завтра",
+      "inDays": "{days} дн.",
+      "daysAgo": "{days} дн. тому",
+      "tooltip": "Термін: {date}"
+    },
+    "palette": {
+      "clearFilters": "Скинути всі фільтри",
+      "listView": "Перейти до списку",
+      "boardView": "Перейти до дошки"
+    },
+    "projects": {
+      "manage": "Керування проєктами",
+      "newName": "Назва нового проєкту",
+      "namePlaceholder": "напр. Робота, Особисте",
+      "colorAria": "Колір проєкту",
+      "add": "Додати проєкт",
+      "empty": "Проєктів поки немає.",
+      "save": "Зберегти",
+      "cancel": "Скасувати",
+      "editAria": "Змінити {name}",
+      "deleteAria": "Видалити {name}"
     }
   },
   "Notes": {

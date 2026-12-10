@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 export default function TaskSkeleton() {
   return (
     <li
@@ -23,8 +25,9 @@ export default function TaskSkeleton() {
 }
 
 export function TaskSkeletonList({ count = 5 }: { count?: number }) {
+  const t = useTranslations("Tasks.list");
   return (
-    <ul className="space-y-3" role="status" aria-label="Loading tasks">
+    <ul className="space-y-3" role="status" aria-label={t("loading")}>
       {Array.from({ length: count }).map((_, i) => (
         <TaskSkeleton key={i} />
       ))}

@@ -454,7 +454,12 @@
       "clearSearchAria": "Rensa sökning",
       "foundTasks": "Hittade {count} {count, plural, one {uppgift} other {uppgifter}}",
       "filterByAllAria": "Filtrera efter alla",
-      "filterByStatusAria": "Filtrera efter {status}"
+      "filterByStatusAria": "Filtrera efter {status}",
+      "showArchived": "Visa arkiverade",
+      "hideArchived": "Dölj arkiverade",
+      "archived": "Arkiverade",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ sök, N lägg till, Esc rensa"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Kopierat!",
       "deleteTask": "Ta bort uppgift",
       "statusHeading": "Status",
-      "editTaskAria": "Redigera uppgift"
+      "editTaskAria": "Redigera uppgift",
+      "startTimer": "Starta timer",
+      "stopTimer": "Stoppa timer",
+      "archive": "Arkivera",
+      "restore": "Återställ"
     },
     "editDialog": {
       "title": "Redigera uppgift",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Lägg till en deluppgift...",
       "cancel": "Avbryt",
       "saving": "Sparar...",
-      "saveChanges": "Spara ändringar"
+      "saveChanges": "Spara ändringar",
+      "tagColorAria": "Etikettfärg"
     },
     "export": {
       "title": "Exportera uppgifter",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Misslyckades att uppdatera projekt",
       "projectDeletedTitle": "Projekt borttaget",
       "projectDeleteFailedTitle": "Misslyckades att ta bort projekt"
+    },
+    "due": {
+      "overdue": "Försenad",
+      "today": "Idag",
+      "tomorrow": "Imorgon",
+      "inDays": "{days} d",
+      "daysAgo": "för {days} d sedan",
+      "tooltip": "Förfaller: {date}"
+    },
+    "palette": {
+      "clearFilters": "Rensa alla filter",
+      "listView": "Byt till listvy",
+      "boardView": "Byt till tavelvy"
+    },
+    "projects": {
+      "manage": "Hantera projekt",
+      "newName": "Namn på nytt projekt",
+      "namePlaceholder": "t.ex. Jobb, Privat",
+      "colorAria": "Projektfärg",
+      "add": "Lägg till projekt",
+      "empty": "Inga projekt ännu.",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "editAria": "Redigera {name}",
+      "deleteAria": "Ta bort {name}"
     }
   },
   "Notes": {

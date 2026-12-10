@@ -454,7 +454,12 @@
       "clearSearchAria": "検索をクリア",
       "foundTasks": "{count}件のタスクが見つかりました",
       "filterByAllAria": "すべてでフィルター",
-      "filterByStatusAria": "{status}でフィルター"
+      "filterByStatusAria": "{status}でフィルター",
+      "showArchived": "アーカイブを表示",
+      "hideArchived": "アーカイブを隠す",
+      "archived": "アーカイブ済み",
+      "archive": "アーカイブ",
+      "shortcutsHint": "/ 検索、N 追加、Esc クリア"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "コピーしました！",
       "deleteTask": "タスクを削除",
       "statusHeading": "ステータス",
-      "editTaskAria": "タスクを編集"
+      "editTaskAria": "タスクを編集",
+      "startTimer": "タイマー開始",
+      "stopTimer": "タイマー停止",
+      "archive": "アーカイブ",
+      "restore": "復元"
     },
     "editDialog": {
       "title": "タスクを編集",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "サブタスクを追加...",
       "cancel": "キャンセル",
       "saving": "保存中...",
-      "saveChanges": "変更を保存"
+      "saveChanges": "変更を保存",
+      "tagColorAria": "タグの色"
     },
     "export": {
       "title": "タスクをエクスポート",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "プロジェクトの更新に失敗しました",
       "projectDeletedTitle": "プロジェクトが正常に削除されました",
       "projectDeleteFailedTitle": "プロジェクトの削除に失敗しました"
+    },
+    "due": {
+      "overdue": "期限切れ",
+      "today": "今日",
+      "tomorrow": "明日",
+      "inDays": "{days}日",
+      "daysAgo": "{days}日前",
+      "tooltip": "期限: {date}"
+    },
+    "palette": {
+      "clearFilters": "すべてのフィルターをクリア",
+      "listView": "リスト表示に切り替え",
+      "boardView": "ボード表示に切り替え"
+    },
+    "projects": {
+      "manage": "プロジェクトを管理",
+      "newName": "新しいプロジェクト名",
+      "namePlaceholder": "例: 仕事、個人",
+      "colorAria": "プロジェクトの色",
+      "add": "プロジェクトを追加",
+      "empty": "プロジェクトはまだありません。",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "editAria": "{name} を編集",
+      "deleteAria": "{name} を削除"
     }
   },
   "Notes": {

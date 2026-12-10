@@ -12,8 +12,8 @@ import { Task } from "@/app/app/to-do/types/Task";
 
 const TaskEditDialog = lazy(() => import("./TaskEditDialog"));
 import { LazyBoundary } from "./components/LazyBoundary";
-import { differenceInDays, isPast } from "date-fns";
-import { safeParseDate } from "@/app/app/to-do/utils/taskDate";
+import { dueInfo } from "@/app/app/to-do/utils/taskDate";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 import {
   Tooltip,
@@ -40,6 +40,8 @@ interface KanbanCardProps {
 }
 
 export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanCardProps) {
+  const tItem = useTranslations("Tasks.taskItem");
+  const tDue = useTranslations("Tasks.due");
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const { isCopied: copied, copyToClipboard } = useCopyToClipboard();
   const [elapsed, setElapsed] = useState(() => getElapsedMinutes(task));
@@ -82,9 +84,8 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
   const StatusIcon = statusConfig.icon;
 
   // Check if task is overdue
-  const dueDateObj = task.dueDate ? safeParseDate(task.dueDate) : null;
-  const isOverdue = dueDateObj && isPast(dueDateObj) && task.status !== "completed";
-  const dueInDays = dueDateObj ? differenceInDays(dueDateObj, new Date()) : null;
+  const due = dueInfo(task.dueDate, task.status === "completed");
+  const isOverdue = due?.key === "overdue";
 
   const handleSaveEdit = async (updates: Partial<Task>) => {
     await onUpdateTask(task.id, updates);
@@ -254,7 +255,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                 <button
                   onClick={task.isTimerRunning ? handleStopTimer : handleStartTimer}
                   className="hover:opacity-70 transition-opacity cursor-pointer"
-                  aria-label={task.isTimerRunning ? "Stop timer" : "Start timer"}
+                  aria-label={task.isTimerRunning ? tItem("stopTimer") : tItem("startTimer")}
                 >
                   {task.isTimerRunning ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 </button>
@@ -265,7 +266,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                 </span>
               </div>
             )}
-            {task.dueDate && (
+            {due && (
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -275,21 +276,12 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     )}>
                       <Calendar className="h-3 w-3 flex-shrink-0" />
                       <span>
-                        {isOverdue
-                          ? "Overdue"
-                          : dueInDays === 0
-                            ? "Today"
-                            : dueInDays === 1
-                              ? "Tomorrow"
-                              : dueInDays !== null && dueInDays > 0
-                                ? `${dueInDays}d`
-                                : `${Math.abs(dueInDays!)}d ago`
-                        }
+                        {tDue(due.key, { days: due.days })}
                       </span>
                     </div>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Due: {task.dueDate}</p>
+                    <p>{tDue("tooltip", { date: task.dueDate ?? "" })}</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
@@ -320,7 +312,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                   e.stopPropagation();
                   setIsEditDialogOpen(true);
                 }}
-                aria-label="Edit task"
+                aria-label={tItem("editTaskAria")}
               >
                 <Edit className="h-3.5 w-3.5" />
               </Button>
@@ -332,7 +324,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                   e.stopPropagation();
                   onUpdateTask(task.id, { archived: !task.archived });
                 }}
-                aria-label={task.archived ? "Restore task" : "Archive task"}
+                aria-label={task.archived ? tItem("restore") : tItem("archive")}
               >
                 {task.archived ? <ArchiveRestore className="h-3.5 w-3.5" /> : <Archive className="h-3.5 w-3.5" />}
               </Button>
@@ -344,7 +336,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                   e.stopPropagation();
                   onDeleteTask(task.id);
                 }}
-                aria-label="Delete task"
+                aria-label={tItem("deleteTask")}
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </Button>
@@ -358,7 +350,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     variant="ghost"
                     size="sm"
                     className="h-7 w-7 p-0"
-                    aria-label="Task options"
+                    aria-label={tItem("taskOptionsAria")}
                   >
                     <MoreHorizontal className="h-4 w-4" />
                   </Button>
@@ -366,18 +358,18 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem onClick={() => setIsEditDialogOpen(true)}>
                     <Edit className="h-4 w-4 mr-2" />
-                    Edit Task
+                    {tItem("editTask")}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleCopy}>
                     {copied ? (
                       <>
                         <Check className="h-4 w-4 mr-2" />
-                        Copied!
+                        {tItem("copied")}
                       </>
                     ) : (
                       <>
                         <Copy className="h-4 w-4 mr-2" />
-                        Copy Task
+                        {tItem("copyTask")}
                       </>
                     )}
                   </DropdownMenuItem>
@@ -385,12 +377,12 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     {task.archived ? (
                       <>
                         <ArchiveRestore className="h-4 w-4 mr-2" />
-                        Restore
+                        {tItem("restore")}
                       </>
                     ) : (
                       <>
                         <Archive className="h-4 w-4 mr-2" />
-                        Archive
+                        {tItem("archive")}
                       </>
                     )}
                   </DropdownMenuItem>
@@ -400,7 +392,7 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
                     className="text-destructive focus:text-destructive focus:bg-destructive/10"
                   >
                     <Trash2 className="h-4 w-4 mr-2" />
-                    Delete Task
+                    {tItem("deleteTask")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

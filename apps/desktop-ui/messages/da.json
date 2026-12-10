@@ -454,7 +454,12 @@
       "clearSearchAria": "Ryd søgning",
       "foundTasks": "Fundet {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filtrer efter alle",
-      "filterByStatusAria": "Filtrer efter {status}"
+      "filterByStatusAria": "Filtrer efter {status}",
+      "showArchived": "Vis arkiverede",
+      "hideArchived": "Skjul arkiverede",
+      "archived": "Arkiveret",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ søg, N tilføj, Esc ryd"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Kopieret!",
       "deleteTask": "Slet opgave",
       "statusHeading": "Status",
-      "editTaskAria": "Rediger opgave"
+      "editTaskAria": "Rediger opgave",
+      "startTimer": "Start timer",
+      "stopTimer": "Stop timer",
+      "archive": "Arkivér",
+      "restore": "Gendan"
     },
     "editDialog": {
       "title": "Rediger opgave",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Tilføj en underopgave...",
       "cancel": "Ophæve",
       "saving": "Gemmer...",
-      "saveChanges": "Gem ændringer"
+      "saveChanges": "Gem ændringer",
+      "tagColorAria": "Mærkefarve"
     },
     "export": {
       "title": "Eksporter opgaver",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Projektet kunne ikke opdateres",
       "projectDeletedTitle": "Projektet blev slettet",
       "projectDeleteFailedTitle": "Projektet kunne ikke slettes"
+    },
+    "due": {
+      "overdue": "Forfalden",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": "{days} d",
+      "daysAgo": "for {days} d siden",
+      "tooltip": "Forfald: {date}"
+    },
+    "palette": {
+      "clearFilters": "Ryd alle filtre",
+      "listView": "Skift til listevisning",
+      "boardView": "Skift til tavlevisning"
+    },
+    "projects": {
+      "manage": "Administrer projekter",
+      "newName": "Navn på nyt projekt",
+      "namePlaceholder": "f.eks. Arbejde, Privat",
+      "colorAria": "Projektfarve",
+      "add": "Tilføj projekt",
+      "empty": "Ingen projekter endnu.",
+      "save": "Gem",
+      "cancel": "Annuller",
+      "editAria": "Redigér {name}",
+      "deleteAria": "Slet {name}"
     }
   },
   "Notes": {

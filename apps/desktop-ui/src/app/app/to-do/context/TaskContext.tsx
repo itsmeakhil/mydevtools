@@ -33,15 +33,12 @@ interface TaskStats {
 
 interface TasksPage {
   items: Task[];
-  total_pages: number;
   total: number;
 }
 
 interface TaskContextType {
   tasks: Task[];
   isLoading: boolean;
-  currentPage: number;
-  totalPages: number;
   totalTaskCount: number;
   filterStatus: string; // "all" | any status id (built-in or custom)
   setFilterStatus: (status: string) => void;
@@ -52,9 +49,6 @@ interface TaskContextType {
   showArchived: boolean;
   setShowArchived: (show: boolean) => void;
   allTaskStats: TaskStats;
-  fetchNextPage: () => void;
-  fetchPreviousPage: () => void;
-  handlePageChange: (page: number) => void;
   addTask: (text: string, projectId?: string, extras?: Partial<Task>) => Promise<void>;
   updateTask: (taskId: string, updates: Partial<Task>) => Promise<void>;
   updateTaskStatus: (taskId: string, newStatus: string) => Promise<void>;
@@ -77,9 +71,6 @@ type TaskActions = Pick<
   | "restoreTask"
   | "importTasks"
   | "getFilteredTasksForExport"
-  | "fetchNextPage"
-  | "fetchPreviousPage"
-  | "handlePageChange"
   | "setFilterStatus"
   | "setFilterProject"
   | "setFilterAssignee"
@@ -89,16 +80,18 @@ type TaskActions = Pick<
 const TaskContext = createContext<TaskContextType | undefined>(undefined);
 const TaskActionsContext = createContext<TaskActions | undefined>(undefined);
 const TASK_EXPORT_PAGE_SIZE = 1000;
-const TASKS_PER_PAGE = 10;
+// ponytail: the store is local, so the list loads every task in one call;
+// page it again if a workspace ever holds enough tasks for that to lag.
+const TASKS_PAGE_SIZE = 100000;
 
 const TASKS_QUERY_PREFIX = "todoTasks";
 const STATS_QUERY_KEY = ["todoStats"] as const;
 
 const DEFAULT_STATS: TaskStats = { total: 0, completed: 0, ongoing: 0, notStarted: 0 };
 
+// Status is filtered on the client: the board shows every status, and the list
+// switches between them without a refetch.
 interface TasksQueryFilters {
-  page: number;
-  status: string;
   projectId: string;
   assignee: string;
   archived: boolean;
@@ -113,7 +106,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const tStatus = useTranslations("Tasks.status");
   const queryClient = useQueryClient();
 
-  const [currentPage, setCurrentPage] = useState(1);
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [filterProject, setFilterProject] = useState<string | "all">("all");
   const [filterAssignee, setFilterAssignee] = useState<string>("all");
@@ -123,12 +115,10 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const filterProjectRef = useRef(filterProject);
   const filterAssigneeRef = useRef(filterAssignee);
   const showArchivedRef = useRef(showArchived);
-  const currentPageRef = useRef(currentPage);
   useEffect(() => { filterStatusRef.current = filterStatus; }, [filterStatus]);
   useEffect(() => { filterProjectRef.current = filterProject; }, [filterProject]);
   useEffect(() => { filterAssigneeRef.current = filterAssignee; }, [filterAssignee]);
   useEffect(() => { showArchivedRef.current = showArchived; }, [showArchived]);
-  useEffect(() => { currentPageRef.current = currentPage; }, [currentPage]);
 
   const authedFetch = useCallback(
     async (path: string, init?: RequestInit) => {
@@ -154,13 +144,11 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
 
   const currentFilters = useMemo<TasksQueryFilters>(
     () => ({
-      page: currentPage,
-      status: filterStatus,
       projectId: filterProject,
       assignee: filterAssignee,
       archived: showArchived,
     }),
-    [currentPage, filterStatus, filterProject, filterAssignee, showArchived]
+    [filterProject, filterAssignee, showArchived]
   );
 
   // Tasks list query (cached, dedup'd, stale-while-revalidate)
@@ -168,17 +156,14 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     queryKey: tasksQueryKey(user?.uid, currentFilters),
     queryFn: async () => {
       const params = new URLSearchParams();
-      params.set("status", currentFilters.status);
       params.set("projectId", currentFilters.projectId);
       params.set("assignee", currentFilters.assignee);
-      params.set("page", String(currentFilters.page));
-      params.set("pageSize", String(TASKS_PER_PAGE));
+      params.set("pageSize", String(TASKS_PAGE_SIZE));
       params.set("archived", String(currentFilters.archived));
       const res = await authedFetch(`/api/backend/tasks?${params.toString()}`, { method: "GET" });
       const data = await res.json();
       return {
         items: data.items ?? [],
-        total_pages: data.total_pages ?? 1,
         total: data.total ?? 0,
       };
     },
@@ -197,9 +182,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   });
 
   const tasks = useMemo(() => tasksQuery.data?.items ?? [], [tasksQuery.data]);
-  const totalPages = tasksQuery.data?.total_pages
-    ? Math.max(1, tasksQuery.data.total_pages)
-    : Math.max(1, Math.ceil((statsQuery.data?.total ?? 0) / TASKS_PER_PAGE));
   const totalTaskCount = tasksQuery.data?.total ?? statsQuery.data?.total ?? 0;
   const allTaskStats = statsQuery.data ?? DEFAULT_STATS;
   const isLoading = tasksQuery.isPending || (tasksQuery.isFetching && !tasksQuery.data);
@@ -212,38 +194,11 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const buildCurrentKey = useCallback(
     () =>
       tasksQueryKey(user?.uid, {
-        page: currentPageRef.current,
-        status: filterStatusRef.current,
         projectId: filterProjectRef.current,
         assignee: filterAssigneeRef.current,
         archived: showArchivedRef.current,
       }),
     [user?.uid]
-  );
-
-  // Reset to page 1 on filter change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filterStatus, filterProject, filterAssignee, showArchived]);
-
-  // Pagination helpers
-  const fetchNextPage = useCallback(() => {
-    setCurrentPage((p) => {
-      if (p >= totalPages) return p;
-      return p + 1;
-    });
-  }, [totalPages]);
-
-  const fetchPreviousPage = useCallback(() => {
-    setCurrentPage((p) => Math.max(1, p - 1));
-  }, []);
-
-  const handlePageChange = useCallback(
-    async (page: number) => {
-      if (page === currentPageRef.current || page > totalPages || page < 1) return;
-      setCurrentPage(page);
-    },
-    [totalPages]
   );
 
   // ----- Mutations -----
@@ -493,10 +448,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
               next.notStarted = Math.max(0, next.notStarted - 1);
             return next;
           });
-
-          if (tasksRef.current.length === 0 && currentPageRef.current > 1) {
-            invalidateTasks();
-          }
         } catch (error) {
           console.error("Failed to delete task:", error);
           invalidateTasks();
@@ -602,9 +553,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       restoreTask,
       importTasks,
       getFilteredTasksForExport,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       setFilterStatus,
       setFilterProject,
       setFilterAssignee,
@@ -619,9 +567,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       restoreTask,
       importTasks,
       getFilteredTasksForExport,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
     ]
   );
 
@@ -629,8 +574,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     () => ({
       tasks,
       isLoading,
-      currentPage,
-      totalPages,
       totalTaskCount,
       filterStatus,
       setFilterStatus,
@@ -641,9 +584,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       showArchived,
       setShowArchived,
       allTaskStats,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       addTask,
       updateTask,
       updateTaskStatus,
@@ -657,17 +597,12 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     [
       tasks,
       isLoading,
-      currentPage,
-      totalPages,
       totalTaskCount,
       filterStatus,
       filterProject,
       filterAssignee,
       showArchived,
       allTaskStats,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       addTask,
       updateTask,
       updateTaskStatus,

@@ -454,7 +454,12 @@
       "clearSearchAria": "Εκκαθάριση αναζήτησης",
       "foundTasks": "Βρέθηκε {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Φιλτράρισμα κατά όλα",
-      "filterByStatusAria": "Φιλτράρισμα κατά {status}"
+      "filterByStatusAria": "Φιλτράρισμα κατά {status}",
+      "showArchived": "Εμφάνιση αρχειοθετημένων",
+      "hideArchived": "Απόκρυψη αρχειοθετημένων",
+      "archived": "Αρχειοθετημένες",
+      "archive": "Αρχείο",
+      "shortcutsHint": "/ αναζήτηση, N προσθήκη, Esc καθαρισμός"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Αντιγράφηκε!",
       "deleteTask": "Διαγραφή Εργασίας",
       "statusHeading": "Κατάσταση",
-      "editTaskAria": "Επεξεργασία εργασίας"
+      "editTaskAria": "Επεξεργασία εργασίας",
+      "startTimer": "Έναρξη χρονομέτρου",
+      "stopTimer": "Διακοπή χρονομέτρου",
+      "archive": "Αρχειοθέτηση",
+      "restore": "Επαναφορά"
     },
     "editDialog": {
       "title": "Επεξεργασία εργασίας",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Προσθήκη δευτερεύουσας εργασίας...",
       "cancel": "Ματαίωση",
       "saving": "Οικονομία...",
-      "saveChanges": "Αποθήκευση αλλαγών"
+      "saveChanges": "Αποθήκευση αλλαγών",
+      "tagColorAria": "Χρώμα ετικέτας"
     },
     "export": {
       "title": "Εξαγωγή εργασιών",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Η ενημέρωση του έργου απέτυχε",
       "projectDeletedTitle": "Το έργο διαγράφηκε με επιτυχία",
       "projectDeleteFailedTitle": "Αποτυχία διαγραφής έργου"
+    },
+    "due": {
+      "overdue": "Εκπρόθεσμη",
+      "today": "Σήμερα",
+      "tomorrow": "Αύριο",
+      "inDays": "{days} ημ.",
+      "daysAgo": "πριν {days} ημ.",
+      "tooltip": "Λήξη: {date}"
+    },
+    "palette": {
+      "clearFilters": "Εκκαθάριση όλων των φίλτρων",
+      "listView": "Μετάβαση σε προβολή λίστας",
+      "boardView": "Μετάβαση σε προβολή πίνακα"
+    },
+    "projects": {
+      "manage": "Διαχείριση έργων",
+      "newName": "Όνομα νέου έργου",
+      "namePlaceholder": "π.χ. Εργασία, Προσωπικά",
+      "colorAria": "Χρώμα έργου",
+      "add": "Προσθήκη έργου",
+      "empty": "Δεν υπάρχουν έργα ακόμη.",
+      "save": "Αποθήκευση",
+      "cancel": "Ακύρωση",
+      "editAria": "Επεξεργασία {name}",
+      "deleteAria": "Διαγραφή {name}"
     }
   },
   "Notes": {

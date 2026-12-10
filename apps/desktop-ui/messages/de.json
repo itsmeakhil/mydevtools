@@ -454,7 +454,12 @@
       "clearSearchAria": "Suche löschen",
       "foundTasks": "{count} {count, plural, one {Aufgabe} other {Aufgaben}} gefunden",
       "filterByAllAria": "Nach Alle filtern",
-      "filterByStatusAria": "Nach {status} filtern"
+      "filterByStatusAria": "Nach {status} filtern",
+      "showArchived": "Archivierte anzeigen",
+      "hideArchived": "Archivierte ausblenden",
+      "archived": "Archiviert",
+      "archive": "Archiv",
+      "shortcutsHint": "/ suchen, N hinzufügen, Esc leeren"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Kopiert!",
       "deleteTask": "Aufgabe löschen",
       "statusHeading": "Status",
-      "editTaskAria": "Aufgabe bearbeiten"
+      "editTaskAria": "Aufgabe bearbeiten",
+      "startTimer": "Timer starten",
+      "stopTimer": "Timer stoppen",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen"
     },
     "editDialog": {
       "title": "Aufgabe bearbeiten",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Unteraufgabe hinzufügen...",
       "cancel": "Abbrechen",
       "saving": "Speichern...",
-      "saveChanges": "Änderungen speichern"
+      "saveChanges": "Änderungen speichern",
+      "tagColorAria": "Tag-Farbe"
     },
     "export": {
       "title": "Aufgaben exportieren",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Projekt konnte nicht aktualisiert werden",
       "projectDeletedTitle": "Projekt gelöscht",
       "projectDeleteFailedTitle": "Projekt konnte nicht gelöscht werden"
+    },
+    "due": {
+      "overdue": "Überfällig",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "inDays": "{days} T.",
+      "daysAgo": "vor {days} T.",
+      "tooltip": "Fällig: {date}"
+    },
+    "palette": {
+      "clearFilters": "Alle Filter zurücksetzen",
+      "listView": "Zur Listenansicht wechseln",
+      "boardView": "Zur Boardansicht wechseln"
+    },
+    "projects": {
+      "manage": "Projekte verwalten",
+      "newName": "Name des neuen Projekts",
+      "namePlaceholder": "z. B. Arbeit, Privat",
+      "colorAria": "Projektfarbe",
+      "add": "Projekt hinzufügen",
+      "empty": "Noch keine Projekte.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "editAria": "{name} bearbeiten",
+      "deleteAria": "{name} löschen"
     }
   },
   "Notes": {

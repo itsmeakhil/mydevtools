@@ -9,6 +9,7 @@ import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
 import { Plus, Trash2, Edit2, Check, X, FolderKanban } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { useTranslations } from "use-intl";
 
 const COLORS = [
     "bg-red-500",
@@ -31,6 +32,7 @@ const COLORS = [
 ];
 
 export function ProjectManagerDialog() {
+    const t = useTranslations("Tasks.projects");
     const { projects, addProject, updateProject, deleteProject } = useProjectContext();
     const [isOpen, setIsOpen] = useState(false);
     const [newProjectName, setNewProjectName] = useState("");
@@ -69,23 +71,23 @@ export function ProjectManagerDialog() {
             <DialogTrigger asChild>
                 <Button variant="ghost" size="sm" className="w-full justify-start text-xs font-normal h-8 px-2">
                     <FolderKanban className="mr-2 h-3.5 w-3.5" />
-                    Manage Projects
+                    {t("manage")}
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[425px]">
                 <DialogHeader>
-                    <DialogTitle>Manage Projects</DialogTitle>
+                    <DialogTitle>{t("manage")}</DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                     {/* Add New Project */}
                     <div className="flex items-end gap-2">
                         <div className="grid gap-2 flex-1">
-                            <Label htmlFor="name" className="text-xs">New Project Name</Label>
+                            <Label htmlFor="name" className="text-xs">{t("newName")}</Label>
                             <Input
                                 id="name"
                                 value={newProjectName}
                                 onChange={(e) => setNewProjectName(e.target.value)}
-                                placeholder="e.g., Work, Personal"
+                                placeholder={t("namePlaceholder")}
                                 className="h-8 text-sm"
                             />
                         </div>
@@ -94,6 +96,7 @@ export function ProjectManagerDialog() {
                                 <Button
                                     variant="outline"
                                     className={cn("w-8 h-8 p-0 rounded-full shrink-0", newProjectColor)}
+                                    aria-label={t("colorAria")}
                                 />
                             </PopoverTrigger>
                             <PopoverContent className="w-48 p-2">
@@ -112,7 +115,7 @@ export function ProjectManagerDialog() {
                                 </div>
                             </PopoverContent>
                         </Popover>
-                        <Button onClick={handleAddProject} size="sm" className="h-8 w-8 p-0 shrink-0">
+                        <Button onClick={handleAddProject} size="sm" className="h-8 w-8 p-0 shrink-0" aria-label={t("add")}>
                             <Plus className="h-4 w-4" />
                         </Button>
                     </div>
@@ -122,7 +125,7 @@ export function ProjectManagerDialog() {
                     {/* Project List */}
                     <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                         {projects.length === 0 && (
-                            <p className="text-sm text-muted-foreground text-center py-4">No projects yet.</p>
+                            <p className="text-sm text-muted-foreground text-center py-4">{t("empty")}</p>
                         )}
                         {projects.map((project) => (
                             <div key={project.id} className="flex items-center gap-2 p-2 rounded-md border bg-muted/20 group">
@@ -133,6 +136,7 @@ export function ProjectManagerDialog() {
                                                 <Button
                                                     variant="outline"
                                                     className={cn("w-6 h-6 p-0 rounded-full shrink-0", editColor)}
+                                                    aria-label={t("colorAria")}
                                                 />
                                             </PopoverTrigger>
                                             <PopoverContent className="w-48 p-2">
@@ -155,11 +159,12 @@ export function ProjectManagerDialog() {
                                             value={editName}
                                             onChange={(e) => setEditName(e.target.value)}
                                             className="h-7 text-sm flex-1"
+                                            aria-label={t("newName")}
                                         />
-                                        <Button onClick={() => saveEditing(project.id)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-success">
+                                        <Button onClick={() => saveEditing(project.id)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-success" aria-label={t("save")}>
                                             <Check className="h-4 w-4" />
                                         </Button>
-                                        <Button onClick={cancelEditing} size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive">
+                                        <Button onClick={cancelEditing} size="sm" variant="ghost" className="h-7 w-7 p-0 text-destructive" aria-label={t("cancel")}>
                                             <X className="h-4 w-4" />
                                         </Button>
                                     </>
@@ -167,11 +172,11 @@ export function ProjectManagerDialog() {
                                     <>
                                         <div className={cn("w-3 h-3 rounded-full shrink-0", project.color)} />
                                         <span className="text-sm font-medium flex-1 truncate">{project.name}</span>
-                                        <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                            <Button onClick={() => startEditing(project)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-primary">
+                                        <div className="flex items-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+                                            <Button onClick={() => startEditing(project)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-primary" aria-label={t("editAria", { name: project.name })}>
                                                 <Edit2 className="h-3.5 w-3.5" />
                                             </Button>
-                                            <Button onClick={() => deleteProject(project.id)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive">
+                                            <Button onClick={() => deleteProject(project.id)} size="sm" variant="ghost" className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive" aria-label={t("deleteAria", { name: project.name })}>
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </Button>
                                         </div>

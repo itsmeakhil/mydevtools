@@ -459,7 +459,12 @@
       "clearSearchAria": "Clear search",
       "foundTasks": "Found {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filter by All",
-      "filterByStatusAria": "Filter by {status}"
+      "filterByStatusAria": "Filter by {status}",
+      "showArchived": "Show archived",
+      "hideArchived": "Hide archived",
+      "archived": "Archived",
+      "archive": "Archive",
+      "shortcutsHint": "/ search, N add, Esc clear"
     },
     "status": {
       "not-started": {
@@ -544,7 +549,11 @@
       "copied": "Copied!",
       "deleteTask": "Delete Task",
       "statusHeading": "Status",
-      "editTaskAria": "Edit task"
+      "editTaskAria": "Edit task",
+      "startTimer": "Start timer",
+      "stopTimer": "Stop timer",
+      "archive": "Archive",
+      "restore": "Restore"
     },
     "editDialog": {
       "title": "Edit Task",
@@ -569,7 +578,8 @@
       "addSubtaskPlaceholder": "Add a subtask...",
       "cancel": "Cancel",
       "saving": "Saving...",
-      "saveChanges": "Save Changes"
+      "saveChanges": "Save Changes",
+      "tagColorAria": "Tag color"
     },
     "export": {
       "title": "Export Tasks",
@@ -620,6 +630,31 @@
       "projectUpdateFailedTitle": "Failed to update project",
       "projectDeletedTitle": "Project deleted successfully",
       "projectDeleteFailedTitle": "Failed to delete project"
+    },
+    "due": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "inDays": "{days}d",
+      "daysAgo": "{days}d ago",
+      "tooltip": "Due: {date}"
+    },
+    "palette": {
+      "clearFilters": "Clear all filters",
+      "listView": "Switch to list view",
+      "boardView": "Switch to board view"
+    },
+    "projects": {
+      "manage": "Manage projects",
+      "newName": "New project name",
+      "namePlaceholder": "e.g. Work, Personal",
+      "colorAria": "Project color",
+      "add": "Add project",
+      "empty": "No projects yet.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "editAria": "Edit {name}",
+      "deleteAria": "Delete {name}"
     }
   },
   "Notes": {

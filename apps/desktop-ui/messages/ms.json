@@ -454,7 +454,12 @@
       "clearSearchAria": "Kosongkan carian",
       "foundTasks": "Dijumpai {count} {count, plural, one {tugasan} other {tugasan}}",
       "filterByAllAria": "Tapis mengikut Semua",
-      "filterByStatusAria": "Tapis mengikut {status}"
+      "filterByStatusAria": "Tapis mengikut {status}",
+      "showArchived": "Tunjukkan yang diarkibkan",
+      "hideArchived": "Sembunyikan yang diarkibkan",
+      "archived": "Diarkibkan",
+      "archive": "Arkib",
+      "shortcutsHint": "/ cari, N tambah, Esc kosongkan"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Disalin!",
       "deleteTask": "Padam Tugasan",
       "statusHeading": "Status",
-      "editTaskAria": "Edit tugasan"
+      "editTaskAria": "Edit tugasan",
+      "startTimer": "Mulakan pemasa",
+      "stopTimer": "Hentikan pemasa",
+      "archive": "Arkibkan",
+      "restore": "Pulihkan"
     },
     "editDialog": {
       "title": "Edit Tugasan",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Tambah subtugasan...",
       "cancel": "Batal",
       "saving": "Menyimpan...",
-      "saveChanges": "Simpan Perubahan"
+      "saveChanges": "Simpan Perubahan",
+      "tagColorAria": "Warna tag"
     },
     "export": {
       "title": "Eksport Tugasan",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Gagal mengemas kini projek",
       "projectDeletedTitle": "Projek berjaya dipadam",
       "projectDeleteFailedTitle": "Gagal memadam projek"
+    },
+    "due": {
+      "overdue": "Lewat tempoh",
+      "today": "Hari ini",
+      "tomorrow": "Esok",
+      "inDays": "{days} h",
+      "daysAgo": "{days} h lalu",
+      "tooltip": "Tarikh akhir: {date}"
+    },
+    "palette": {
+      "clearFilters": "Kosongkan semua penapis",
+      "listView": "Tukar ke paparan senarai",
+      "boardView": "Tukar ke paparan papan"
+    },
+    "projects": {
+      "manage": "Urus projek",
+      "newName": "Nama projek baharu",
+      "namePlaceholder": "cth. Kerja, Peribadi",
+      "colorAria": "Warna projek",
+      "add": "Tambah projek",
+      "empty": "Belum ada projek.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "editAria": "Edit {name}",
+      "deleteAria": "Padam {name}"
     }
   },
   "Notes": {

@@ -454,7 +454,12 @@
       "clearSearchAria": "مسح البحث",
       "foundTasks": "تم العثور على {count} {count, plural, one {مهمة} other {مهام}}",
       "filterByAllAria": "تصفية بالكل",
-      "filterByStatusAria": "تصفية حسب {status}"
+      "filterByStatusAria": "تصفية حسب {status}",
+      "showArchived": "إظهار المؤرشفة",
+      "hideArchived": "إخفاء المؤرشفة",
+      "archived": "مؤرشفة",
+      "archive": "الأرشيف",
+      "shortcutsHint": "/ بحث، N إضافة، Esc مسح"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "تم النسخ!",
       "deleteTask": "حذف المهمة",
       "statusHeading": "الحالة",
-      "editTaskAria": "تعديل المهمة"
+      "editTaskAria": "تعديل المهمة",
+      "startTimer": "بدء المؤقت",
+      "stopTimer": "إيقاف المؤقت",
+      "archive": "أرشفة",
+      "restore": "استعادة"
     },
     "editDialog": {
       "title": "تعديل المهمة",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "أضف مهمة فرعية...",
       "cancel": "إلغاء",
       "saving": "جاري الحفظ...",
-      "saveChanges": "حفظ التغييرات"
+      "saveChanges": "حفظ التغييرات",
+      "tagColorAria": "لون الوسم"
     },
     "export": {
       "title": "تصدير المهام",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "فشل تحديث المشروع",
       "projectDeletedTitle": "تم حذف المشروع بنجاح",
       "projectDeleteFailedTitle": "فشل حذف المشروع"
+    },
+    "due": {
+      "overdue": "متأخرة",
+      "today": "اليوم",
+      "tomorrow": "غدًا",
+      "inDays": "{days} ي",
+      "daysAgo": "قبل {days} ي",
+      "tooltip": "الاستحقاق: {date}"
+    },
+    "palette": {
+      "clearFilters": "مسح كل عوامل التصفية",
+      "listView": "التبديل إلى عرض القائمة",
+      "boardView": "التبديل إلى عرض اللوحة"
+    },
+    "projects": {
+      "manage": "إدارة المشاريع",
+      "newName": "اسم المشروع الجديد",
+      "namePlaceholder": "مثال: العمل، شخصي",
+      "colorAria": "لون المشروع",
+      "add": "إضافة مشروع",
+      "empty": "لا توجد مشاريع بعد.",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "editAria": "تعديل {name}",
+      "deleteAria": "حذف {name}"
     }
   },
   "Notes": {

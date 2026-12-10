@@ -454,7 +454,12 @@
       "clearSearchAria": "Limpar busca",
       "foundTasks": "{count} {count, plural, one {tarefa encontrada} other {tarefas encontradas}}",
       "filterByAllAria": "Filtrar por Todas",
-      "filterByStatusAria": "Filtrar por {status}"
+      "filterByStatusAria": "Filtrar por {status}",
+      "showArchived": "Mostrar arquivadas",
+      "hideArchived": "Ocultar arquivadas",
+      "archived": "Arquivadas",
+      "archive": "Arquivo",
+      "shortcutsHint": "/ buscar, N adicionar, Esc limpar"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Copiado!",
       "deleteTask": "Excluir Tarefa",
       "statusHeading": "Status",
-      "editTaskAria": "Editar tarefa"
+      "editTaskAria": "Editar tarefa",
+      "startTimer": "Iniciar cronômetro",
+      "stopTimer": "Parar cronômetro",
+      "archive": "Arquivar",
+      "restore": "Restaurar"
     },
     "editDialog": {
       "title": "Editar Tarefa",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Adicionar uma subtarefa...",
       "cancel": "Cancelar",
       "saving": "Salvando...",
-      "saveChanges": "Salvar Alterações"
+      "saveChanges": "Salvar Alterações",
+      "tagColorAria": "Cor da etiqueta"
     },
     "export": {
       "title": "Exportar Tarefas",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Falha ao atualizar projeto",
       "projectDeletedTitle": "Projeto excluído com sucesso",
       "projectDeleteFailedTitle": "Falha ao excluir projeto"
+    },
+    "due": {
+      "overdue": "Atrasada",
+      "today": "Hoje",
+      "tomorrow": "Amanhã",
+      "inDays": "{days} d",
+      "daysAgo": "há {days} d",
+      "tooltip": "Prazo: {date}"
+    },
+    "palette": {
+      "clearFilters": "Limpar todos os filtros",
+      "listView": "Mudar para visualização em lista",
+      "boardView": "Mudar para visualização em quadro"
+    },
+    "projects": {
+      "manage": "Gerenciar projetos",
+      "newName": "Nome do novo projeto",
+      "namePlaceholder": "ex.: Trabalho, Pessoal",
+      "colorAria": "Cor do projeto",
+      "add": "Adicionar projeto",
+      "empty": "Nenhum projeto ainda.",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "editAria": "Editar {name}",
+      "deleteAria": "Excluir {name}"
     }
   },
   "Notes": {

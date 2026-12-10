@@ -454,7 +454,12 @@
       "clearSearchAria": "Clear search",
       "foundTasks": "Found {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filter by All",
-      "filterByStatusAria": "Filter by {status}"
+      "filterByStatusAria": "Filter by {status}",
+      "showArchived": "Pokaż zarchiwizowane",
+      "hideArchived": "Ukryj zarchiwizowane",
+      "archived": "Zarchiwizowane",
+      "archive": "Archiwum",
+      "shortcutsHint": "/ szukaj, N dodaj, Esc wyczyść"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Copied!",
       "deleteTask": "Delete Task",
       "statusHeading": "Status",
-      "editTaskAria": "Edit task"
+      "editTaskAria": "Edit task",
+      "startTimer": "Uruchom minutnik",
+      "stopTimer": "Zatrzymaj minutnik",
+      "archive": "Archiwizuj",
+      "restore": "Przywróć"
     },
     "editDialog": {
       "title": "Edit Task",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Add a subtask...",
       "cancel": "Cancel",
       "saving": "Saving...",
-      "saveChanges": "Save Changes"
+      "saveChanges": "Save Changes",
+      "tagColorAria": "Kolor etykiety"
     },
     "export": {
       "title": "Export Tasks",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Failed to update project",
       "projectDeletedTitle": "Project deleted successfully",
       "projectDeleteFailedTitle": "Failed to delete project"
+    },
+    "due": {
+      "overdue": "Zaległe",
+      "today": "Dziś",
+      "tomorrow": "Jutro",
+      "inDays": "{days} d",
+      "daysAgo": "{days} d temu",
+      "tooltip": "Termin: {date}"
+    },
+    "palette": {
+      "clearFilters": "Wyczyść wszystkie filtry",
+      "listView": "Przełącz na widok listy",
+      "boardView": "Przełącz na widok tablicy"
+    },
+    "projects": {
+      "manage": "Zarządzaj projektami",
+      "newName": "Nazwa nowego projektu",
+      "namePlaceholder": "np. Praca, Prywatne",
+      "colorAria": "Kolor projektu",
+      "add": "Dodaj projekt",
+      "empty": "Brak projektów.",
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "editAria": "Edytuj {name}",
+      "deleteAria": "Usuń {name}"
     }
   },
   "Notes": {

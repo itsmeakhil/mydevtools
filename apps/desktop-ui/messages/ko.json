@@ -454,7 +454,12 @@
       "clearSearchAria": "검색 지우기",
       "foundTasks": "{count}개의 할 일을 찾았습니다",
       "filterByAllAria": "전체로 필터",
-      "filterByStatusAria": "{status}로 필터"
+      "filterByStatusAria": "{status}로 필터",
+      "showArchived": "보관된 항목 표시",
+      "hideArchived": "보관된 항목 숨기기",
+      "archived": "보관됨",
+      "archive": "보관함",
+      "shortcutsHint": "/ 검색, N 추가, Esc 지우기"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "복사됨!",
       "deleteTask": "할 일 삭제",
       "statusHeading": "상태",
-      "editTaskAria": "할 일 수정"
+      "editTaskAria": "할 일 수정",
+      "startTimer": "타이머 시작",
+      "stopTimer": "타이머 중지",
+      "archive": "보관",
+      "restore": "복원"
     },
     "editDialog": {
       "title": "할 일 수정",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "하위 작업 추가...",
       "cancel": "취소",
       "saving": "저장 중...",
-      "saveChanges": "변경 사항 저장"
+      "saveChanges": "변경 사항 저장",
+      "tagColorAria": "태그 색상"
     },
     "export": {
       "title": "할 일 내보내기",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "프로젝트 업데이트에 실패했습니다",
       "projectDeletedTitle": "프로젝트가 삭제되었습니다",
       "projectDeleteFailedTitle": "프로젝트 삭제에 실패했습니다"
+    },
+    "due": {
+      "overdue": "기한 지남",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "inDays": "{days}일",
+      "daysAgo": "{days}일 전",
+      "tooltip": "마감: {date}"
+    },
+    "palette": {
+      "clearFilters": "모든 필터 지우기",
+      "listView": "목록 보기로 전환",
+      "boardView": "보드 보기로 전환"
+    },
+    "projects": {
+      "manage": "프로젝트 관리",
+      "newName": "새 프로젝트 이름",
+      "namePlaceholder": "예: 업무, 개인",
+      "colorAria": "프로젝트 색상",
+      "add": "프로젝트 추가",
+      "empty": "아직 프로젝트가 없습니다.",
+      "save": "저장",
+      "cancel": "취소",
+      "editAria": "{name} 편집",
+      "deleteAria": "{name} 삭제"
     }
   },
   "Notes": {

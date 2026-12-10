@@ -454,7 +454,12 @@
       "clearSearchAria": "Bersihkan pencarian",
       "foundTasks": "Ditemukan {count, plural, one {# tugas} other {# tugas}}",
       "filterByAllAria": "Saring bedasarkan",
-      "filterByStatusAria": "Filter menurut {status}"
+      "filterByStatusAria": "Filter menurut {status}",
+      "showArchived": "Tampilkan yang diarsipkan",
+      "hideArchived": "Sembunyikan yang diarsipkan",
+      "archived": "Diarsipkan",
+      "archive": "Arsip",
+      "shortcutsHint": "/ cari, N tambah, Esc hapus"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Disalin!",
       "deleteTask": "Hapus tugas",
       "statusHeading": "Status",
-      "editTaskAria": "Edit tugas"
+      "editTaskAria": "Edit tugas",
+      "startTimer": "Mulai pengatur waktu",
+      "stopTimer": "Hentikan pengatur waktu",
+      "archive": "Arsipkan",
+      "restore": "Pulihkan"
     },
     "editDialog": {
       "title": "Edit tugas",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Tambahkan subtugas...",
       "cancel": "Batalkan",
       "saving": "Penghematan...",
-      "saveChanges": "Simpan Perubahan"
+      "saveChanges": "Simpan Perubahan",
+      "tagColorAria": "Warna tag"
     },
     "export": {
       "title": "Ekspor Tugas",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Gagal memperbarui proyek",
       "projectDeletedTitle": "Proyek berhasil dihapus",
       "projectDeleteFailedTitle": "Gagal menghapus proyek"
+    },
+    "due": {
+      "overdue": "Terlambat",
+      "today": "Hari ini",
+      "tomorrow": "Besok",
+      "inDays": "{days} h",
+      "daysAgo": "{days} h lalu",
+      "tooltip": "Tenggat: {date}"
+    },
+    "palette": {
+      "clearFilters": "Hapus semua filter",
+      "listView": "Beralih ke tampilan daftar",
+      "boardView": "Beralih ke tampilan papan"
+    },
+    "projects": {
+      "manage": "Kelola proyek",
+      "newName": "Nama proyek baru",
+      "namePlaceholder": "mis. Kerja, Pribadi",
+      "colorAria": "Warna proyek",
+      "add": "Tambah proyek",
+      "empty": "Belum ada proyek.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "editAria": "Edit {name}",
+      "deleteAria": "Hapus {name}"
     }
   },
   "Notes": {

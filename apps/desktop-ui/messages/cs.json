@@ -454,7 +454,12 @@
       "clearSearchAria": "Vymazat hledání",
       "foundTasks": "Nalezeno {count} {count, plural, one {úkol} few {úkoly} many {úkolů} other {úkolů}}",
       "filterByAllAria": "Filtrovat: vše",
-      "filterByStatusAria": "Filtrovat podle {status}"
+      "filterByStatusAria": "Filtrovat podle {status}",
+      "showArchived": "Zobrazit archivované",
+      "hideArchived": "Skrýt archivované",
+      "archived": "Archivované",
+      "archive": "Archiv",
+      "shortcutsHint": "/ hledat, N přidat, Esc vymazat"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Zkopírováno!",
       "deleteTask": "Smazat úkol",
       "statusHeading": "Stav",
-      "editTaskAria": "Upravit úkol"
+      "editTaskAria": "Upravit úkol",
+      "startTimer": "Spustit časovač",
+      "stopTimer": "Zastavit časovač",
+      "archive": "Archivovat",
+      "restore": "Obnovit"
     },
     "editDialog": {
       "title": "Upravit úkol",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Přidat podúkol...",
       "cancel": "Zrušit",
       "saving": "Ukládání...",
-      "saveChanges": "Uložit změny"
+      "saveChanges": "Uložit změny",
+      "tagColorAria": "Barva štítku"
     },
     "export": {
       "title": "Export úkolů",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Projekt se nepodařilo aktualizovat",
       "projectDeletedTitle": "Projekt byl smazán",
       "projectDeleteFailedTitle": "Projekt se nepodařilo smazat"
+    },
+    "due": {
+      "overdue": "Po termínu",
+      "today": "Dnes",
+      "tomorrow": "Zítra",
+      "inDays": "{days} d",
+      "daysAgo": "před {days} d",
+      "tooltip": "Termín: {date}"
+    },
+    "palette": {
+      "clearFilters": "Vymazat všechny filtry",
+      "listView": "Přepnout na seznam",
+      "boardView": "Přepnout na nástěnku"
+    },
+    "projects": {
+      "manage": "Spravovat projekty",
+      "newName": "Název nového projektu",
+      "namePlaceholder": "např. Práce, Osobní",
+      "colorAria": "Barva projektu",
+      "add": "Přidat projekt",
+      "empty": "Zatím žádné projekty.",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "editAria": "Upravit {name}",
+      "deleteAria": "Smazat {name}"
     }
   },
   "Notes": {

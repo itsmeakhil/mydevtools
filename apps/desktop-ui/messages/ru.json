@@ -454,7 +454,12 @@
       "clearSearchAria": "Очистить поиск",
       "foundTasks": "Найдено {count} {count, plural, one {задача} few {задачи} other {задач}}",
       "filterByAllAria": "Фильтр: Все",
-      "filterByStatusAria": "Фильтр по статусу: {status}"
+      "filterByStatusAria": "Фильтр по статусу: {status}",
+      "showArchived": "Показать архивные",
+      "hideArchived": "Скрыть архивные",
+      "archived": "В архиве",
+      "archive": "Архив",
+      "shortcutsHint": "/ поиск, N добавить, Esc очистить"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Скопировано!",
       "deleteTask": "Удалить задачу",
       "statusHeading": "Статус",
-      "editTaskAria": "Редактировать задачу"
+      "editTaskAria": "Редактировать задачу",
+      "startTimer": "Запустить таймер",
+      "stopTimer": "Остановить таймер",
+      "archive": "В архив",
+      "restore": "Восстановить"
     },
     "editDialog": {
       "title": "Редактировать задачу",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Добавить подзадачу...",
       "cancel": "Отмена",
       "saving": "Сохранение...",
-      "saveChanges": "Сохранить изменения"
+      "saveChanges": "Сохранить изменения",
+      "tagColorAria": "Цвет метки"
     },
     "export": {
       "title": "Экспорт задач",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Не удалось обновить проект",
       "projectDeletedTitle": "Проект успешно удалён",
       "projectDeleteFailedTitle": "Не удалось удалить проект"
+    },
+    "due": {
+      "overdue": "Просрочено",
+      "today": "Сегодня",
+      "tomorrow": "Завтра",
+      "inDays": "{days} дн.",
+      "daysAgo": "{days} дн. назад",
+      "tooltip": "Срок: {date}"
+    },
+    "palette": {
+      "clearFilters": "Сбросить все фильтры",
+      "listView": "Перейти к списку",
+      "boardView": "Перейти к доске"
+    },
+    "projects": {
+      "manage": "Управление проектами",
+      "newName": "Название нового проекта",
+      "namePlaceholder": "напр. Работа, Личное",
+      "colorAria": "Цвет проекта",
+      "add": "Добавить проект",
+      "empty": "Проектов пока нет.",
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "editAria": "Изменить {name}",
+      "deleteAria": "Удалить {name}"
     }
   },
   "Notes": {

@@ -454,7 +454,12 @@
       "clearSearchAria": "Neteja la cerca",
       "foundTasks": "S'han trobat {count} {count, plural, one {tasca} other {tasques}}",
       "filterByAllAria": "Filtra per totes",
-      "filterByStatusAria": "Filtra per {status}"
+      "filterByStatusAria": "Filtra per {status}",
+      "showArchived": "Mostra les arxivades",
+      "hideArchived": "Amaga les arxivades",
+      "archived": "Arxivades",
+      "archive": "Arxiu",
+      "shortcutsHint": "/ cerca, N afegeix, Esc neteja"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Copiat!",
       "deleteTask": "Elimina la tasca",
       "statusHeading": "Estat",
-      "editTaskAria": "Edita la tasca"
+      "editTaskAria": "Edita la tasca",
+      "startTimer": "Inicia el temporitzador",
+      "stopTimer": "Atura el temporitzador",
+      "archive": "Arxiva",
+      "restore": "Restaura"
     },
     "editDialog": {
       "title": "Edita la tasca",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Afegeix una subtasca...",
       "cancel": "Cancel·la",
       "saving": "S'està desant...",
-      "saveChanges": "Desa els canvis"
+      "saveChanges": "Desa els canvis",
+      "tagColorAria": "Color de l'etiqueta"
     },
     "export": {
       "title": "Exporta tasques",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "No s'ha pogut actualitzar el projecte",
       "projectDeletedTitle": "Projecte eliminat correctament",
       "projectDeleteFailedTitle": "No s'ha pogut eliminar el projecte"
+    },
+    "due": {
+      "overdue": "Endarrerida",
+      "today": "Avui",
+      "tomorrow": "Demà",
+      "inDays": "{days} d",
+      "daysAgo": "fa {days} d",
+      "tooltip": "Venciment: {date}"
+    },
+    "palette": {
+      "clearFilters": "Esborra tots els filtres",
+      "listView": "Canvia a la vista de llista",
+      "boardView": "Canvia a la vista de tauler"
+    },
+    "projects": {
+      "manage": "Gestiona els projectes",
+      "newName": "Nom del projecte nou",
+      "namePlaceholder": "p. ex. Feina, Personal",
+      "colorAria": "Color del projecte",
+      "add": "Afegeix un projecte",
+      "empty": "Encara no hi ha projectes.",
+      "save": "Desa",
+      "cancel": "Cancel·la",
+      "editAria": "Edita {name}",
+      "deleteAria": "Suprimeix {name}"
     }
   },
   "Notes": {

@@ -454,7 +454,12 @@
       "clearSearchAria": "Cancella ricerca",
       "foundTasks": "Trovato {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filtra per Tutti",
-      "filterByStatusAria": "Filtra per {status}"
+      "filterByStatusAria": "Filtra per {status}",
+      "showArchived": "Mostra archiviate",
+      "hideArchived": "Nascondi archiviate",
+      "archived": "Archiviate",
+      "archive": "Archivio",
+      "shortcutsHint": "/ cerca, N aggiungi, Esc cancella"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Copiato!",
       "deleteTask": "Elimina attività",
       "statusHeading": "Stato",
-      "editTaskAria": "Modifica attività"
+      "editTaskAria": "Modifica attività",
+      "startTimer": "Avvia timer",
+      "stopTimer": "Ferma timer",
+      "archive": "Archivia",
+      "restore": "Ripristina"
     },
     "editDialog": {
       "title": "Modifica attività",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Aggiungi un'attività secondaria...",
       "cancel": "Cancellare",
       "saving": "Risparmio...",
-      "saveChanges": "Salva modifiche"
+      "saveChanges": "Salva modifiche",
+      "tagColorAria": "Colore etichetta"
     },
     "export": {
       "title": "Esporta attività",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Impossibile aggiornare il progetto",
       "projectDeletedTitle": "Progetto eliminato correttamente",
       "projectDeleteFailedTitle": "Impossibile eliminare il progetto"
+    },
+    "due": {
+      "overdue": "Scaduta",
+      "today": "Oggi",
+      "tomorrow": "Domani",
+      "inDays": "{days} g",
+      "daysAgo": "{days} g fa",
+      "tooltip": "Scadenza: {date}"
+    },
+    "palette": {
+      "clearFilters": "Cancella tutti i filtri",
+      "listView": "Passa alla vista elenco",
+      "boardView": "Passa alla vista bacheca"
+    },
+    "projects": {
+      "manage": "Gestisci progetti",
+      "newName": "Nome del nuovo progetto",
+      "namePlaceholder": "es. Lavoro, Personale",
+      "colorAria": "Colore progetto",
+      "add": "Aggiungi progetto",
+      "empty": "Ancora nessun progetto.",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "editAria": "Modifica {name}",
+      "deleteAria": "Elimina {name}"
     }
   },
   "Notes": {

@@ -5,16 +5,10 @@ import { CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import TaskList from "@/app/app/to-do/TaskList";
 import type { Task } from "@/app/app/to-do/types/Task";
-import PaginationDemo from "@/app/app/to-do/PaginationS";
 import { LazyBoundary } from "@/app/app/to-do/components/LazyBoundary";
 
 const KanbanBoard = lazy(() => import("@/app/app/to-do/KanbanBoard"));
 const ExportImportDialog = lazy(() => import("@/app/app/to-do/ExportImportDialog"));
-const TaskCommandPalette = lazy(() =>
-  import("@/app/app/to-do/components/TaskCommandPalette").then((m) => ({
-    default: m.TaskCommandPalette,
-  }))
-);
 const ManageStatusesDialog = lazy(() => import("@/app/app/to-do/ManageStatusesDialog"));
 const TaskEditDialog = lazy(() => import("@/app/app/to-do/TaskEditDialog"));
 const ProjectManagerDialog = lazy(() =>
@@ -23,9 +17,10 @@ const ProjectManagerDialog = lazy(() =>
   }))
 );
 import { useTaskContext } from "@/app/app/to-do/context/TaskContext";
-import { useWorkspaceMembers, memberLabel } from "@/app/app/to-do/hooks/useWorkspaceMembers";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { ListTodo, Circle, LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, UserRound, Palette } from "lucide-react";
+import { ListTodo, Circle, LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, Palette } from "lucide-react";
+import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions";
+import { useTabStore } from "@/store/tab-store";
 import {
   ToolSidebarFilterList,
   ToolSidebarLayout,
@@ -38,48 +33,55 @@ import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/components/hooks/use-mobile";
 import { useTranslations } from "use-intl";
 import { Badge } from "@/components/ui/badge";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-  SelectSeparator,
-} from "@/components/ui/select";
+
+type ViewMode = "list" | "kanban";
+const VIEW_KEY = "tasks-view";
+const readView = (): ViewMode => {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "kanban" ? "kanban" : "list";
+  } catch {
+    return "list";
+  }
+};
 
 export const TaskContainer = () => {
   const tPage = useTranslations("Tasks.page");
   const tFilters = useTranslations("Tasks.filters");
   const tManage = useTranslations("Tasks.manageStatuses");
   const tDrawer = useTranslations("Tasks.mobileDrawer");
+  const tStatus = useTranslations("Tasks.status");
+  const tPalette = useTranslations("Tasks.palette");
+  const tNav = useTranslations("Navigation");
   const { statuses } = useStatuses();
   const [isManageStatusesOpen, setIsManageStatusesOpen] = useState(false);
   const isMobile = useIsMobile();
-  const [viewMode, setViewMode] = useState<"list" | "kanban">("kanban");
+  const [viewMode, setViewModeState] = useState<ViewMode>(readView);
+  const setViewMode = useCallback((mode: ViewMode) => {
+    setViewModeState(mode);
+    try {
+      localStorage.setItem(VIEW_KEY, mode);
+    } catch {
+      // Private mode / quota: the choice just isn't remembered.
+    }
+  }, []);
 
-  // Force list view on mobile when it mounts or changes
+  // Force list view on mobile when it mounts or changes (not remembered).
   useEffect(() => {
     if (isMobile) {
-      setViewMode("list");
+      setViewModeState("list");
     }
   }, [isMobile]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
   const [addTaskStatus, setAddTaskStatus] = useState<string | null>(null);
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const {
     tasks,
     isLoading,
-    currentPage,
-    totalPages,
     filterStatus,
     setFilterStatus,
     allTaskStats,
-    fetchNextPage,
-    fetchPreviousPage,
-    handlePageChange,
     addTask,
     updateTask,
     updateTaskStatus,
@@ -92,7 +94,6 @@ export const TaskContainer = () => {
     setShowArchived,
   } = useTaskContext();
   const { projects } = useProjectContext();
-  const { members, isShared } = useWorkspaceMembers();
 
   // The stats endpoint only counts the built-in trio; custom statuses show no count.
   const statusCounts: Record<string, number | undefined> = {
@@ -184,8 +185,13 @@ export const TaskContainer = () => {
 
   const liveStatsMessage = useMemo(() => {
     const { total, completed, ongoing, notStarted } = allTaskStats;
-    return `${total} task${total === 1 ? "" : "s"}: ${notStarted} not started, ${ongoing} ongoing, ${completed} completed`;
-  }, [allTaskStats]);
+    return [
+      `${tFilters("total")}: ${total}`,
+      `${tStatus("not-started.label")}: ${notStarted}`,
+      `${tStatus("ongoing.label")}: ${ongoing}`,
+      `${tStatus("completed.label")}: ${completed}`,
+    ].join(", ");
+  }, [allTaskStats, tFilters, tStatus]);
 
   const clearAllFilters = useCallback(() => {
     setSearchQuery("");
@@ -206,12 +212,6 @@ export const TaskContainer = () => {
         target?.tagName === "TEXTAREA" ||
         target?.isContentEditable;
 
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setIsPaletteOpen((open) => !open);
-        return;
-      }
-
       if (event.key === "/" && !isTypingInField) {
         event.preventDefault();
         searchInputRef.current?.focus();
@@ -231,7 +231,47 @@ export const TaskContainer = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [hasSearchFilter, isMobile]);
+  }, [hasSearchFilter, isMobile, openAddTask]);
+
+  // Tasks commands live in the app-wide ⌘K palette while this tab is in front.
+  const toolActive = useTabStore((s) => s.activeTabPath === "/app/to-do");
+  const paletteGroup = useMemo((): PaletteActionGroup | null => {
+    if (!toolActive) return null;
+    return {
+      heading: tNav("toDo"),
+      actions: [
+        { id: "tasks-new", title: tDrawer("addTaskSrOnly"), hint: "N", Icon: Plus, run: () => openAddTask() },
+        { id: "tasks-clear", title: tPalette("clearFilters"), Icon: X, run: clearAllFilters },
+        viewMode === "list"
+          ? { id: "tasks-board", title: tPalette("boardView"), Icon: LayoutGrid, run: () => setViewMode("kanban") }
+          : { id: "tasks-list", title: tPalette("listView"), Icon: List, run: () => setViewMode("list") },
+        {
+          id: "tasks-archived",
+          title: showArchived ? tFilters("hideArchived") : tFilters("showArchived"),
+          Icon: showArchived ? ArchiveRestore : Archive,
+          run: () => setShowArchived(!showArchived),
+        },
+        ...statuses.map((cfg) => ({
+          id: `tasks-status-${cfg.id}`,
+          title: tFilters("filterByStatusAria", { status: cfg.label }),
+          Icon: cfg.icon,
+          run: () => {
+            setViewMode("list");
+            setFilterStatus(cfg.id);
+          },
+        })),
+        ...projects.map((p) => ({
+          id: `tasks-project-${p.id}`,
+          title: tFilters("filterByStatusAria", { status: p.name }),
+          keywords: [tFilters("projectsHeading")],
+          Icon: Folder,
+          run: () => setFilterProject(p.id),
+        })),
+      ],
+    };
+  }, [toolActive, tNav, tPalette, tFilters, tDrawer, openAddTask, clearAllFilters, viewMode, setViewMode,
+      showArchived, setShowArchived, statuses, setFilterStatus, projects, setFilterProject]);
+  usePaletteActions("tasks", paletteGroup);
 
   const projectFilters: ToolSidebarFilterItem[] = [
     { id: "all", label: tFilters("allProjects") },
@@ -453,40 +493,17 @@ export const TaskContainer = () => {
 
                 {/* Project filter lives in the ToolSidebarLayout panel. */}
 
-                {/* Assignee Filter — only meaningful in a shared workspace */}
-                {isShared && (
-                  <Select value={filterAssignee} onValueChange={setFilterAssignee}>
-                    <SelectTrigger className="w-[140px] h-9 text-xs">
-                      <div className="flex items-center gap-2 truncate">
-                        <UserRound className="h-3.5 w-3.5 text-muted-foreground" />
-                        <SelectValue placeholder="Anyone" />
-                      </div>
-                    </SelectTrigger>
-                    <SelectContent align="end">
-                      <SelectItem value="all" className="text-xs">Anyone</SelectItem>
-                      <SelectItem value="me" className="text-xs">Assigned to me</SelectItem>
-                      <SelectItem value="unassigned" className="text-xs">Unassigned</SelectItem>
-                      {members.length > 0 && <SelectSeparator />}
-                      {members.map((m) => (
-                        <SelectItem key={m.uid} value={m.uid} className="text-xs">
-                          {memberLabel(m)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-
                 {/* Archive Toggle */}
                 <Button
                   variant={showArchived ? "default" : "outline"}
                   size="sm"
                   onClick={() => setShowArchived(!showArchived)}
                   className="h-9 px-3 gap-2"
-                  title={showArchived ? "Hide archived" : "Show archived"}
+                  title={showArchived ? tFilters("hideArchived") : tFilters("showArchived")}
                 >
                   {showArchived ? <ArchiveRestore className="h-3.5 w-3.5" /> : <Archive className="h-3.5 w-3.5" />}
                   <span className="hidden sm:inline text-xs font-medium">
-                    {showArchived ? "Archived" : "Archive"}
+                    {showArchived ? tFilters("archived") : tFilters("archive")}
                   </span>
                 </Button>
 
@@ -572,7 +589,7 @@ export const TaskContainer = () => {
                     {tFilters("all")}
                   </Button>
                   <span className="ml-auto hidden lg:inline-flex items-center rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] text-muted-foreground">
-                    / search, N add, Esc clear
+                    {tFilters("shortcutsHint")}
                   </span>
                 </div>
               )}
@@ -696,18 +713,6 @@ export const TaskContainer = () => {
                 </div>
               )}
 
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex justify-center mt-4 mb-2">
-                  <PaginationDemo
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onNextPage={fetchNextPage}
-                    onPreviousPage={fetchPreviousPage}
-                    onPageChange={handlePageChange}
-                  />
-                </div>
-              )}
             </>
           )}
         </div>
@@ -763,19 +768,6 @@ export const TaskContainer = () => {
         </LazyBoundary>
       )}
 
-      {isPaletteOpen && (
-        <LazyBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <TaskCommandPalette
-              open={isPaletteOpen}
-              onOpenChange={setIsPaletteOpen}
-              viewMode={viewMode}
-              onViewModeChange={setViewMode}
-              onNewTask={() => openAddTask()}
-            />
-          </Suspense>
-        </LazyBoundary>
-      )}
     </div>
     </ToolSidebarLayout>
   );

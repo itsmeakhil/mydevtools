@@ -454,7 +454,12 @@
       "clearSearchAria": "Effacer la recherche",
       "foundTasks": "Trouvé {count} {count, plural, one {tâche} other {tâches}}",
       "filterByAllAria": "Filtrer par toutes",
-      "filterByStatusAria": "Filtrer par {status}"
+      "filterByStatusAria": "Filtrer par {status}",
+      "showArchived": "Afficher les archivées",
+      "hideArchived": "Masquer les archivées",
+      "archived": "Archivées",
+      "archive": "Archives",
+      "shortcutsHint": "/ rechercher, N ajouter, Échap effacer"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Copié !",
       "deleteTask": "Supprimer la tâche",
       "statusHeading": "Statut",
-      "editTaskAria": "Modifier la tâche"
+      "editTaskAria": "Modifier la tâche",
+      "startTimer": "Démarrer le minuteur",
+      "stopTimer": "Arrêter le minuteur",
+      "archive": "Archiver",
+      "restore": "Restaurer"
     },
     "editDialog": {
       "title": "Modifier la tâche",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Ajouter une sous-tâche…",
       "cancel": "Annuler",
       "saving": "Enregistrement…",
-      "saveChanges": "Enregistrer"
+      "saveChanges": "Enregistrer",
+      "tagColorAria": "Couleur de l'étiquette"
     },
     "export": {
       "title": "Exporter les tâches",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Impossible de mettre à jour le projet",
       "projectDeletedTitle": "Projet supprimé",
       "projectDeleteFailedTitle": "Impossible de supprimer le projet"
+    },
+    "due": {
+      "overdue": "En retard",
+      "today": "Aujourd'hui",
+      "tomorrow": "Demain",
+      "inDays": "{days} j",
+      "daysAgo": "il y a {days} j",
+      "tooltip": "Échéance : {date}"
+    },
+    "palette": {
+      "clearFilters": "Effacer tous les filtres",
+      "listView": "Passer en vue liste",
+      "boardView": "Passer en vue tableau"
+    },
+    "projects": {
+      "manage": "Gérer les projets",
+      "newName": "Nom du nouveau projet",
+      "namePlaceholder": "ex. Travail, Perso",
+      "colorAria": "Couleur du projet",
+      "add": "Ajouter un projet",
+      "empty": "Aucun projet pour l'instant.",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "editAria": "Modifier {name}",
+      "deleteAria": "Supprimer {name}"
     }
   },
   "Notes": {

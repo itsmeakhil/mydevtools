@@ -454,7 +454,12 @@
       "clearSearchAria": "Xóa tìm kiếm",
       "foundTasks": "Tìm thấy {count} {count, plural, one {công việc} other {công việc}}",
       "filterByAllAria": "Lọc theo Tất cả",
-      "filterByStatusAria": "Lọc theo {status}"
+      "filterByStatusAria": "Lọc theo {status}",
+      "showArchived": "Hiện mục đã lưu trữ",
+      "hideArchived": "Ẩn mục đã lưu trữ",
+      "archived": "Đã lưu trữ",
+      "archive": "Lưu trữ",
+      "shortcutsHint": "/ tìm, N thêm, Esc xóa"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Đã sao chép!",
       "deleteTask": "Xóa công việc",
       "statusHeading": "Trạng thái",
-      "editTaskAria": "Sửa công việc"
+      "editTaskAria": "Sửa công việc",
+      "startTimer": "Bắt đầu hẹn giờ",
+      "stopTimer": "Dừng hẹn giờ",
+      "archive": "Lưu trữ",
+      "restore": "Khôi phục"
     },
     "editDialog": {
       "title": "Sửa công việc",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Thêm công việc con...",
       "cancel": "Hủy",
       "saving": "Đang lưu...",
-      "saveChanges": "Lưu thay đổi"
+      "saveChanges": "Lưu thay đổi",
+      "tagColorAria": "Màu thẻ"
     },
     "export": {
       "title": "Xuất công việc",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Không thể cập nhật dự án",
       "projectDeletedTitle": "Đã xóa dự án thành công",
       "projectDeleteFailedTitle": "Không thể xóa dự án"
+    },
+    "due": {
+      "overdue": "Quá hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "inDays": "{days} ng",
+      "daysAgo": "{days} ng trước",
+      "tooltip": "Hạn: {date}"
+    },
+    "palette": {
+      "clearFilters": "Xóa mọi bộ lọc",
+      "listView": "Chuyển sang dạng danh sách",
+      "boardView": "Chuyển sang dạng bảng"
+    },
+    "projects": {
+      "manage": "Quản lý dự án",
+      "newName": "Tên dự án mới",
+      "namePlaceholder": "vd: Công việc, Cá nhân",
+      "colorAria": "Màu dự án",
+      "add": "Thêm dự án",
+      "empty": "Chưa có dự án nào.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "editAria": "Sửa {name}",
+      "deleteAria": "Xóa {name}"
     }
   },
   "Notes": {

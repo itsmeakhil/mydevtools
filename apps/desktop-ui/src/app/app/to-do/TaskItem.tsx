@@ -11,8 +11,7 @@ import {
 
 const TaskEditDialog = lazy(() => import("./TaskEditDialog"));
 import { LazyBoundary } from "./components/LazyBoundary";
-import { differenceInDays, isPast } from "date-fns";
-import { safeParseDate } from "@/app/app/to-do/utils/taskDate";
+import { dueInfo } from "@/app/app/to-do/utils/taskDate";
 import { Task } from "@/app/app/to-do/types/Task";
 import {
   DropdownMenu,
@@ -43,6 +42,7 @@ function TaskItem({
   onDeleteTask,
 }: TaskItemProps) {
   const tItem = useTranslations("Tasks.taskItem");
+  const tDue = useTranslations("Tasks.due");
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
   const { isCopied: copied, copyToClipboard } = useCopyToClipboard();
@@ -73,9 +73,8 @@ function TaskItem({
   const isCompleted = task.status === "completed";
 
   // Check if task is overdue
-  const dueDateObj = task.dueDate ? safeParseDate(task.dueDate) : null;
-  const isOverdue = dueDateObj && isPast(dueDateObj) && !isCompleted;
-  const dueInDays = dueDateObj ? differenceInDays(dueDateObj, new Date()) : null;
+  const due = dueInfo(task.dueDate, isCompleted);
+  const isOverdue = due?.key === "overdue";
 
   // Swipe logic
   const x = useMotionValue(0);
@@ -278,7 +277,7 @@ function TaskItem({
                 <button
                   onClick={task.isTimerRunning ? handleStopTimer : handleStartTimer}
                   className="hover:opacity-70 transition-opacity cursor-pointer"
-                  aria-label={task.isTimerRunning ? "Stop timer" : "Start timer"}
+                  aria-label={task.isTimerRunning ? tItem("stopTimer") : tItem("startTimer")}
                 >
                   {task.isTimerRunning ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 </button>
@@ -289,7 +288,7 @@ function TaskItem({
             )}
 
             {/* Due date */}
-            {task.dueDate && (
+            {due && (
               <span
                 className={cn(
                   "flex items-center gap-1 text-[11px] shrink-0",
@@ -297,15 +296,7 @@ function TaskItem({
                 )}
               >
                 <Calendar className="h-3 w-3" />
-                {isOverdue
-                  ? "Overdue"
-                  : dueInDays === 0
-                    ? "Today"
-                    : dueInDays === 1
-                      ? "Tmrw"
-                      : dueInDays !== null && dueInDays > 0
-                        ? `${dueInDays}d`
-                        : `${Math.abs(dueInDays!)}d ago`}
+                {tDue(due.key, { days: due.days })}
               </span>
             )}
 
@@ -349,12 +340,12 @@ function TaskItem({
                   {task.archived ? (
                     <>
                       <ArchiveRestore className="h-4 w-4 mr-2" />
-                      Restore
+                      {tItem("restore")}
                     </>
                   ) : (
                     <>
                       <Archive className="h-4 w-4 mr-2" />
-                      Archive
+                      {tItem("archive")}
                     </>
                   )}
                 </DropdownMenuItem>

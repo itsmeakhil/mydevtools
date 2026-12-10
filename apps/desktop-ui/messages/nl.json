@@ -454,7 +454,12 @@
       "clearSearchAria": "Zoekopdracht wissen",
       "foundTasks": "{count} {count, plural, one {taak} other {taken}} gevonden",
       "filterByAllAria": "Filteren op alles",
-      "filterByStatusAria": "Filteren op {status}"
+      "filterByStatusAria": "Filteren op {status}",
+      "showArchived": "Gearchiveerde tonen",
+      "hideArchived": "Gearchiveerde verbergen",
+      "archived": "Gearchiveerd",
+      "archive": "Archief",
+      "shortcutsHint": "/ zoeken, N toevoegen, Esc wissen"
     },
     "status": {
       "not-started": {
@@ -539,7 +544,11 @@
       "copied": "Gekopieerd!",
       "deleteTask": "Taak verwijderen",
       "statusHeading": "Status",
-      "editTaskAria": "Taak bewerken"
+      "editTaskAria": "Taak bewerken",
+      "startTimer": "Timer starten",
+      "stopTimer": "Timer stoppen",
+      "archive": "Archiveren",
+      "restore": "Herstellen"
     },
     "editDialog": {
       "title": "Taak bewerken",
@@ -564,7 +573,8 @@
       "addSubtaskPlaceholder": "Voeg een subtaak toe...",
       "cancel": "Annuleren",
       "saving": "Opslaan...",
-      "saveChanges": "Wijzigingen opslaan"
+      "saveChanges": "Wijzigingen opslaan",
+      "tagColorAria": "Labelkleur"
     },
     "export": {
       "title": "Taken exporteren",
@@ -615,6 +625,31 @@
       "projectUpdateFailedTitle": "Project bijwerken mislukt",
       "projectDeletedTitle": "Project succesvol verwijderd",
       "projectDeleteFailedTitle": "Project verwijderen mislukt"
+    },
+    "due": {
+      "overdue": "Te laat",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "inDays": "{days} d",
+      "daysAgo": "{days} d geleden",
+      "tooltip": "Deadline: {date}"
+    },
+    "palette": {
+      "clearFilters": "Alle filters wissen",
+      "listView": "Naar lijstweergave",
+      "boardView": "Naar bordweergave"
+    },
+    "projects": {
+      "manage": "Projecten beheren",
+      "newName": "Naam nieuw project",
+      "namePlaceholder": "bijv. Werk, Privé",
+      "colorAria": "Projectkleur",
+      "add": "Project toevoegen",
+      "empty": "Nog geen projecten.",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "editAria": "{name} bewerken",
+      "deleteAria": "{name} verwijderen"
     }
   },
   "Notes": {
