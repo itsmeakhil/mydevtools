@@ -873,7 +873,10 @@
         "reused": "Réutilisés",
         "noUrl": "Sans URL",
         "tagsHeading": "Étiquettes",
-        "allTags": "Toutes les étiquettes"
+        "allTags": "Toutes les étiquettes",
+        "favorites": "Favoris",
+        "old": "1 an ou plus",
+        "breached": "Divulgués"
       },
       "searchPlaceholderMobile": "Rechercher dans le coffre…",
       "searchPlaceholderDesktop": "Rechercher…",
@@ -899,7 +902,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1an+",
-      "clipboardClears": "Le presse-papiers sera vidé dans {seconds}s"
+      "clipboardClears": "Le presse-papiers sera vidé dans {seconds}s",
+      "sortName": "Nom",
+      "sortDate": "Dernière modification",
+      "sortStrength": "Robustesse",
+      "sortAria": "Trier les mots de passe",
+      "breachCheck": "Vérifier les fuites",
+      "breachCheckTitle": "Comparer les mots de passe aux fuites de données connues",
+      "more": "Plus d'actions",
+      "reset": "Réinitialiser",
+      "shortcutsHint": "J/K naviguer · ⌘/Ctrl+C copier le mot de passe · O ouvrir le site · ? tous les raccourcis",
+      "undecryptable": "Entrées impossibles à déchiffrer : {count}. Elles sont conservées telles quelles, pas supprimées.",
+      "emptyHint": "Ajoutez votre premier mot de passe ou importez-les depuis un autre gestionnaire.",
+      "deleteDialogUndo": "Vous pourrez annuler juste après.",
+      "listAria": "Mots de passe"
     },
     "toasts": {
       "copiedPassword": "Mot de passe copié",
@@ -911,7 +927,9 @@
       "copiedTotp": "Code TOTP copié dans le presse-papiers",
       "copyFailed": "Impossible de copier dans le presse-papiers",
       "wrongMasterPassword": "Mot de passe maître incorrect",
-      "importedPartial": "{imported} importés, {failed} en échec"
+      "importedPartial": "{imported} importés, {failed} en échec",
+      "undo": "Annuler",
+      "restoreFailed": "Impossible de restaurer le mot de passe"
     },
     "form": {
       "addTitle": "Nouveau mot de passe",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Impossible de mettre à jour",
       "totpTooShort": "Le secret TOTP est trop court (8 caractères minimum)",
       "totpNotBase32": "Le secret TOTP doit être en Base32 (A–Z, 2–7)",
-      "removeTag": "Supprimer l'étiquette {tag}"
+      "removeTag": "Supprimer l'étiquette {tag}",
+      "totpLabel": "Secret 2FA / TOTP (facultatif)",
+      "totpHint": "Collez le secret Base32 de la page de configuration 2FA du service. Stocké chiffré.",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
     },
     "security": {
       "vaultHealth": "Santé du coffre",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Copier le nom d’utilisateur",
       "openUrl": "Ouvrir l’URL",
-      "strength": "Robustesse"
+      "strength": "Robustesse",
+      "passwordChanged": "Mot de passe changé le {date}",
+      "showNotes": "Afficher les notes",
+      "hideNotes": "Masquer les notes"
     },
     "swipeable": {
       "copy": "Copier",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Impossible à vérifier : {count}",
       "unknownBody": "Non vérifiés car la requête a échoué. Considérez-les comme inconnus, pas comme sûrs.",
       "useGenerator": "Utilisez le générateur pour créer des remplacements solides.",
-      "checkAgain": "Vérifier à nouveau"
+      "checkAgain": "Vérifier à nouveau",
+      "showEntry": "Afficher {service}"
+    },
+    "detail": {
+      "copyTotp": "Copier le code 2FA",
+      "copyUsername": "Copier l'identifiant",
+      "copyPassword": "Copier le mot de passe",
+      "reveal": "Afficher",
+      "hide": "Masquer",
+      "username": "Identifiant",
+      "password": "Mot de passe",
+      "totp": "Code 2FA",
+      "website": "Site web",
+      "openAndCopy": "Ouvrir et copier le mot de passe",
+      "tags": "Étiquettes",
+      "notes": "Notes",
+      "history": "Historique des mots de passe",
+      "historyReplaced": "Remplacé le {date}",
+      "created": "Créé le {date}",
+      "updated": "Modifié le {date}",
+      "passwordChanged": "Mot de passe changé le {date}",
+      "favorite": "Ajouter aux favoris",
+      "unfavorite": "Retirer des favoris",
+      "favoriteBadge": "Favori",
+      "edit": "Modifier",
+      "more": "Plus d'actions",
+      "breached": "Trouvé dans une fuite",
+      "emptyTitle": "Aucun mot de passe sélectionné",
+      "emptyHint": "Choisissez-en un dans la liste ou appuyez sur N pour en ajouter un."
+    },
+    "shortcuts": {
+      "title": "Raccourcis clavier",
+      "navigate": "Naviguer",
+      "next": "Entrée suivante",
+      "previous": "Entrée précédente",
+      "search": "Rechercher",
+      "clear": "Effacer la recherche ou quitter l'édition",
+      "copy": "Copier",
+      "copyPassword": "Copier le mot de passe",
+      "copyUsername": "Copier l'identifiant",
+      "copyTotp": "Copier le code 2FA",
+      "openSite": "Ouvrir le site et copier le mot de passe",
+      "actions": "Actions",
+      "newEntry": "Nouveau mot de passe",
+      "edit": "Modifier",
+      "favorite": "Favori",
+      "delete": "Supprimer",
+      "save": "Enregistrer en édition",
+      "lock": "Verrouiller le coffre"
     }
   },
   "EnvironmentManager": {

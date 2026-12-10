@@ -878,7 +878,10 @@
         "reused": "Reused",
         "noUrl": "No URL",
         "tagsHeading": "Tags",
-        "allTags": "All tags"
+        "allTags": "All tags",
+        "favorites": "Favorites",
+        "old": "1 year or older",
+        "breached": "Breached"
       },
       "searchPlaceholderMobile": "Search your vault...",
       "searchPlaceholderDesktop": "Search vault...",
@@ -904,7 +907,20 @@
       "ageAging": "3mo+",
       "ageOld": "6mo+",
       "ageCritical": "1yr+",
-      "clipboardClears": "Clipboard clears in {seconds}s"
+      "clipboardClears": "Clipboard clears in {seconds}s",
+      "sortName": "Name",
+      "sortDate": "Last updated",
+      "sortStrength": "Strength",
+      "sortAria": "Sort passwords",
+      "breachCheck": "Breach check",
+      "breachCheckTitle": "Check passwords against known data breaches",
+      "more": "More actions",
+      "reset": "Reset",
+      "shortcutsHint": "J/K move · ⌘/Ctrl+C copy password · O open site · ? all shortcuts",
+      "undecryptable": "Entries that could not be decrypted: {count}. They are kept as they are, not deleted.",
+      "emptyHint": "Add your first password, or import from another password manager.",
+      "deleteDialogUndo": "You can undo this right after.",
+      "listAria": "Passwords"
     },
     "toasts": {
       "copiedPassword": "Password copied to clipboard",
@@ -916,7 +932,9 @@
       "copiedTotp": "TOTP code copied to clipboard",
       "copyFailed": "Could not copy to the clipboard",
       "wrongMasterPassword": "Incorrect master password",
-      "importedPartial": "Imported {imported}, failed {failed}"
+      "importedPartial": "Imported {imported}, failed {failed}",
+      "undo": "Undo",
+      "restoreFailed": "Could not restore the password"
     },
     "form": {
       "addTitle": "Add new password",
@@ -951,7 +969,11 @@
       "toastUpdateFailed": "Failed to update password",
       "totpTooShort": "TOTP secret is too short (minimum 8 characters)",
       "totpNotBase32": "TOTP secret must be Base32 (A–Z, 2–7)",
-      "removeTag": "Remove tag {tag}"
+      "removeTag": "Remove tag {tag}",
+      "totpLabel": "2FA / TOTP secret (optional)",
+      "totpHint": "Paste the Base32 secret from the service's 2FA setup page. Stored encrypted.",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
     },
     "security": {
       "vaultHealth": "Vault health",
@@ -1010,7 +1032,10 @@
     "card": {
       "copyUsername": "Copy username",
       "openUrl": "Open URL",
-      "strength": "Strength"
+      "strength": "Strength",
+      "passwordChanged": "Password changed {date}",
+      "showNotes": "Show notes",
+      "hideNotes": "Hide notes"
     },
     "swipeable": {
       "copy": "Copy",
@@ -1059,7 +1084,55 @@
       "unknownHeading": "Could not be checked: {count}",
       "unknownBody": "These were not verified because the lookup failed. Treat them as unknown, not as safe.",
       "useGenerator": "Use the password generator to create strong replacements.",
-      "checkAgain": "Check again"
+      "checkAgain": "Check again",
+      "showEntry": "Show {service}"
+    },
+    "detail": {
+      "copyTotp": "Copy 2FA code",
+      "copyUsername": "Copy username",
+      "copyPassword": "Copy password",
+      "reveal": "Show",
+      "hide": "Hide",
+      "username": "Username",
+      "password": "Password",
+      "totp": "2FA code",
+      "website": "Website",
+      "openAndCopy": "Open and copy password",
+      "tags": "Tags",
+      "notes": "Notes",
+      "history": "Password history",
+      "historyReplaced": "Replaced {date}",
+      "created": "Created {date}",
+      "updated": "Updated {date}",
+      "passwordChanged": "Password changed {date}",
+      "favorite": "Add to favorites",
+      "unfavorite": "Remove from favorites",
+      "favoriteBadge": "Favorite",
+      "edit": "Edit",
+      "more": "More actions",
+      "breached": "Found in a breach",
+      "emptyTitle": "No password selected",
+      "emptyHint": "Pick one from the list, or press N to add one."
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "navigate": "Navigate",
+      "next": "Next entry",
+      "previous": "Previous entry",
+      "search": "Search",
+      "clear": "Clear search or stop editing",
+      "copy": "Copy",
+      "copyPassword": "Copy password",
+      "copyUsername": "Copy username",
+      "copyTotp": "Copy 2FA code",
+      "openSite": "Open site and copy password",
+      "actions": "Actions",
+      "newEntry": "New password",
+      "edit": "Edit",
+      "favorite": "Favorite",
+      "delete": "Delete",
+      "save": "Save while editing",
+      "lock": "Lock vault"
     }
   },
   "EnvironmentManager": {

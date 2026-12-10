@@ -873,7 +873,10 @@
         "reused": "Hergebruik",
         "noUrl": "Geen URL",
         "tagsHeading": "Etikette",
-        "allTags": "Alle etikette"
+        "allTags": "Alle etikette",
+        "favorites": "Gunstelinge",
+        "old": "1 jaar of ouer",
+        "breached": "Gelek"
       },
       "searchPlaceholderMobile": "Soek in jou kluis...",
       "searchPlaceholderDesktop": "Soek kluis...",
@@ -899,7 +902,20 @@
       "ageAging": "3md+",
       "ageOld": "6md+",
       "ageCritical": "1jr+",
-      "clipboardClears": "Knipbord vee oor {seconds}s uit"
+      "clipboardClears": "Knipbord vee oor {seconds}s uit",
+      "sortName": "Naam",
+      "sortDate": "Laas opgedateer",
+      "sortStrength": "Sterkte",
+      "sortAria": "Sorteer wagwoorde",
+      "breachCheck": "Lekkasietoets",
+      "breachCheckTitle": "Toets wagwoorde teen bekende datalekkasies",
+      "more": "Meer aksies",
+      "reset": "Herstel",
+      "shortcutsHint": "J/K beweeg · ⌘/Ctrl+C kopieer wagwoord · O maak werf oop · ? alle kortpaaie",
+      "undecryptable": "Inskrywings wat nie ontsleutel kon word nie: {count}. Hulle word gehou soos hulle is, nie geskrap nie.",
+      "emptyHint": "Voeg jou eerste wagwoord by, of voer in uit 'n ander wagwoordbestuurder.",
+      "deleteDialogUndo": "Jy kan dit dadelik daarna ontdoen.",
+      "listAria": "Wagwoorde"
     },
     "toasts": {
       "copiedPassword": "Wagwoord na knipbord gekopieer",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-kode na knipbord gekopieer",
       "copyFailed": "Kon nie na die knipbord kopieer nie",
       "wrongMasterPassword": "Verkeerde meesterwagwoord",
-      "importedPartial": "{imported} ingevoer, {failed} het misluk"
+      "importedPartial": "{imported} ingevoer, {failed} het misluk",
+      "undo": "Ontdoen",
+      "restoreFailed": "Kon nie die wagwoord herstel nie"
     },
     "form": {
       "addTitle": "Voeg nuwe wagwoord by",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Kon nie wagwoord bywerk nie",
       "totpTooShort": "TOTP-geheim is te kort (minstens 8 karakters)",
       "totpNotBase32": "TOTP-geheim moet Base32 wees (A–Z, 2–7)",
-      "removeTag": "Verwyder etiket {tag}"
+      "removeTag": "Verwyder etiket {tag}",
+      "totpLabel": "2FA / TOTP-geheim (opsioneel)",
+      "totpHint": "Plak die Base32-geheim van die diens se 2FA-opstelblad. Word geënkripteer gestoor.",
+      "showPassword": "Wys wagwoord",
+      "hidePassword": "Versteek wagwoord"
     },
     "security": {
       "vaultHealth": "Kluisgesondheid",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kopieer gebruikersnaam",
       "openUrl": "Maak URL oop",
-      "strength": "Sterkte"
+      "strength": "Sterkte",
+      "passwordChanged": "Wagwoord verander {date}",
+      "showNotes": "Wys notas",
+      "hideNotes": "Versteek notas"
     },
     "swipeable": {
       "copy": "Kopieer",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kon nie gekontroleer word nie: {count}",
       "unknownBody": "Hierdie is nie geverifieer nie omdat die opsoek misluk het. Behandel hulle as onbekend, nie as veilig nie.",
       "useGenerator": "Gebruik die wagwoordgenerator om sterk vervangings te skep.",
-      "checkAgain": "Kontroleer weer"
+      "checkAgain": "Kontroleer weer",
+      "showEntry": "Wys {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopieer 2FA-kode",
+      "copyUsername": "Kopieer gebruikersnaam",
+      "copyPassword": "Kopieer wagwoord",
+      "reveal": "Wys",
+      "hide": "Versteek",
+      "username": "Gebruikersnaam",
+      "password": "Wagwoord",
+      "totp": "2FA-kode",
+      "website": "Webwerf",
+      "openAndCopy": "Maak oop en kopieer wagwoord",
+      "tags": "Etikette",
+      "notes": "Notas",
+      "history": "Wagwoordgeskiedenis",
+      "historyReplaced": "Vervang {date}",
+      "created": "Geskep {date}",
+      "updated": "Opgedateer {date}",
+      "passwordChanged": "Wagwoord verander {date}",
+      "favorite": "Voeg by gunstelinge",
+      "unfavorite": "Verwyder uit gunstelinge",
+      "favoriteBadge": "Gunsteling",
+      "edit": "Wysig",
+      "more": "Meer aksies",
+      "breached": "In 'n lekkasie gevind",
+      "emptyTitle": "Geen wagwoord gekies nie",
+      "emptyHint": "Kies een uit die lys, of druk N om een by te voeg."
+    },
+    "shortcuts": {
+      "title": "Sleutelbordkortpaaie",
+      "navigate": "Navigeer",
+      "next": "Volgende inskrywing",
+      "previous": "Vorige inskrywing",
+      "search": "Soek",
+      "clear": "Vee soektog uit of stop wysiging",
+      "copy": "Kopieer",
+      "copyPassword": "Kopieer wagwoord",
+      "copyUsername": "Kopieer gebruikersnaam",
+      "copyTotp": "Kopieer 2FA-kode",
+      "openSite": "Maak werf oop en kopieer wagwoord",
+      "actions": "Aksies",
+      "newEntry": "Nuwe wagwoord",
+      "edit": "Wysig",
+      "favorite": "Gunsteling",
+      "delete": "Skrap",
+      "save": "Stoor tydens wysiging",
+      "lock": "Sluit kluis"
     }
   },
   "EnvironmentManager": {

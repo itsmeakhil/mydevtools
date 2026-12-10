@@ -873,7 +873,10 @@
         "reused": "مُعاد استخدامها",
         "noUrl": "بدون رابط",
         "tagsHeading": "الوسوم",
-        "allTags": "كل الوسوم"
+        "allTags": "كل الوسوم",
+        "favorites": "المفضلة",
+        "old": "عمرها سنة أو أكثر",
+        "breached": "مسرّبة"
       },
       "searchPlaceholderMobile": "ابحث في خزنتك...",
       "searchPlaceholderDesktop": "ابحث في الخزنة...",
@@ -899,7 +902,20 @@
       "ageAging": "+٣ أشهر",
       "ageOld": "+٦ أشهر",
       "ageCritical": "+سنة",
-      "clipboardClears": "ستُمسح الحافظة خلال {seconds} ثانية"
+      "clipboardClears": "ستُمسح الحافظة خلال {seconds} ثانية",
+      "sortName": "الاسم",
+      "sortDate": "آخر تحديث",
+      "sortStrength": "القوة",
+      "sortAria": "ترتيب كلمات المرور",
+      "breachCheck": "فحص التسريبات",
+      "breachCheckTitle": "افحص كلمات المرور مقابل تسريبات البيانات المعروفة",
+      "more": "إجراءات أخرى",
+      "reset": "إعادة ضبط",
+      "shortcutsHint": "J/K تنقّل · ⌘/Ctrl+C نسخ كلمة المرور · O فتح الموقع · ? كل الاختصارات",
+      "undecryptable": "إدخالات تعذّر فك تشفيرها: {count}. تبقى كما هي ولا تُحذف.",
+      "emptyHint": "أضف أول كلمة مرور، أو استوردها من مدير كلمات مرور آخر.",
+      "deleteDialogUndo": "يمكنك التراجع عن ذلك مباشرة بعده.",
+      "listAria": "كلمات المرور"
     },
     "toasts": {
       "copiedPassword": "تم نسخ كلمة المرور",
@@ -911,7 +927,9 @@
       "copiedTotp": "تم نسخ رمز TOTP إلى الحافظة",
       "copyFailed": "تعذّر النسخ إلى الحافظة",
       "wrongMasterPassword": "كلمة المرور الرئيسية غير صحيحة",
-      "importedPartial": "تم استيراد {imported}، وفشل {failed}"
+      "importedPartial": "تم استيراد {imported}، وفشل {failed}",
+      "undo": "تراجع",
+      "restoreFailed": "تعذّرت استعادة كلمة المرور"
     },
     "form": {
       "addTitle": "إضافة كلمة مرور جديدة",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "فشل تحديث كلمة المرور",
       "totpTooShort": "سر TOTP قصير جدًا (٨ أحرف على الأقل)",
       "totpNotBase32": "يجب أن يكون سر TOTP بترميز Base32 (A–Z، 2–7)",
-      "removeTag": "إزالة الوسم {tag}"
+      "removeTag": "إزالة الوسم {tag}",
+      "totpLabel": "سر 2FA / TOTP (اختياري)",
+      "totpHint": "الصق سر Base32 من صفحة إعداد 2FA للخدمة. يُخزَّن مشفّرًا.",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور"
     },
     "security": {
       "vaultHealth": "صحة الخزنة",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "نسخ اسم المستخدم",
       "openUrl": "فتح الرابط",
-      "strength": "القوة"
+      "strength": "القوة",
+      "passwordChanged": "تغيّرت كلمة المرور {date}",
+      "showNotes": "إظهار الملاحظات",
+      "hideNotes": "إخفاء الملاحظات"
     },
     "swipeable": {
       "copy": "نسخ",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "تعذّر فحصها: {count}",
       "unknownBody": "لم يتم التحقق منها لفشل الاستعلام. عاملها كغير معروفة، لا كآمنة.",
       "useGenerator": "استخدم مولّد كلمات المرور لإنشاء بدائل قوية.",
-      "checkAgain": "إعادة الفحص"
+      "checkAgain": "إعادة الفحص",
+      "showEntry": "إظهار {service}"
+    },
+    "detail": {
+      "copyTotp": "نسخ رمز 2FA",
+      "copyUsername": "نسخ اسم المستخدم",
+      "copyPassword": "نسخ كلمة المرور",
+      "reveal": "إظهار",
+      "hide": "إخفاء",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "totp": "رمز 2FA",
+      "website": "الموقع",
+      "openAndCopy": "فتح ونسخ كلمة المرور",
+      "tags": "الوسوم",
+      "notes": "الملاحظات",
+      "history": "سجل كلمات المرور",
+      "historyReplaced": "استُبدلت {date}",
+      "created": "أُنشئت {date}",
+      "updated": "حُدّثت {date}",
+      "passwordChanged": "تغيّرت كلمة المرور {date}",
+      "favorite": "إضافة إلى المفضلة",
+      "unfavorite": "إزالة من المفضلة",
+      "favoriteBadge": "مفضّلة",
+      "edit": "تعديل",
+      "more": "إجراءات أخرى",
+      "breached": "موجودة في تسريب",
+      "emptyTitle": "لم تُحدَّد كلمة مرور",
+      "emptyHint": "اختر واحدة من القائمة، أو اضغط N لإضافة واحدة."
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "navigate": "التنقل",
+      "next": "الإدخال التالي",
+      "previous": "الإدخال السابق",
+      "search": "بحث",
+      "clear": "مسح البحث أو إيقاف التعديل",
+      "copy": "نسخ",
+      "copyPassword": "نسخ كلمة المرور",
+      "copyUsername": "نسخ اسم المستخدم",
+      "copyTotp": "نسخ رمز 2FA",
+      "openSite": "فتح الموقع ونسخ كلمة المرور",
+      "actions": "إجراءات",
+      "newEntry": "كلمة مرور جديدة",
+      "edit": "تعديل",
+      "favorite": "مفضّلة",
+      "delete": "حذف",
+      "save": "حفظ أثناء التعديل",
+      "lock": "قفل الخزنة"
     }
   },
   "EnvironmentManager": {

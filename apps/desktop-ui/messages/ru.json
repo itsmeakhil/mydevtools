@@ -873,7 +873,10 @@
         "reused": "Повторяющиеся",
         "noUrl": "Без URL",
         "tagsHeading": "Теги",
-        "allTags": "Все теги"
+        "allTags": "Все теги",
+        "favorites": "Избранное",
+        "old": "Старше года",
+        "breached": "Утёкшие"
       },
       "searchPlaceholderMobile": "Поиск по хранилищу...",
       "searchPlaceholderDesktop": "Поиск по хранилищу...",
@@ -899,7 +902,20 @@
       "ageAging": "3мес+",
       "ageOld": "6мес+",
       "ageCritical": "1год+",
-      "clipboardClears": "Буфер обмена очистится через {seconds} с"
+      "clipboardClears": "Буфер обмена очистится через {seconds} с",
+      "sortName": "Название",
+      "sortDate": "Последнее изменение",
+      "sortStrength": "Надёжность",
+      "sortAria": "Сортировка паролей",
+      "breachCheck": "Проверка утечек",
+      "breachCheckTitle": "Проверить пароли по известным утечкам данных",
+      "more": "Другие действия",
+      "reset": "Сбросить",
+      "shortcutsHint": "J/K перемещение · ⌘/Ctrl+C копировать пароль · O открыть сайт · ? все сочетания",
+      "undecryptable": "Записей не удалось расшифровать: {count}. Они сохранены как есть и не удалены.",
+      "emptyHint": "Добавьте первый пароль или импортируйте из другого менеджера паролей.",
+      "deleteDialogUndo": "Это можно отменить сразу после.",
+      "listAria": "Пароли"
     },
     "toasts": {
       "copiedPassword": "Пароль скопирован в буфер обмена",
@@ -911,7 +927,9 @@
       "copiedTotp": "Код TOTP скопирован в буфер обмена",
       "copyFailed": "Не удалось скопировать в буфер обмена",
       "wrongMasterPassword": "Неверный мастер-пароль",
-      "importedPartial": "Импортировано: {imported}, с ошибкой: {failed}"
+      "importedPartial": "Импортировано: {imported}, с ошибкой: {failed}",
+      "undo": "Отменить",
+      "restoreFailed": "Не удалось восстановить пароль"
     },
     "form": {
       "addTitle": "Добавить новый пароль",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Не удалось обновить пароль",
       "totpTooShort": "Секрет TOTP слишком короткий (минимум 8 символов)",
       "totpNotBase32": "Секрет TOTP должен быть в Base32 (A–Z, 2–7)",
-      "removeTag": "Удалить тег {tag}"
+      "removeTag": "Удалить тег {tag}",
+      "totpLabel": "Секрет 2FA / TOTP (необязательно)",
+      "totpHint": "Вставьте секрет Base32 со страницы настройки 2FA сервиса. Хранится в зашифрованном виде.",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль"
     },
     "security": {
       "vaultHealth": "Состояние хранилища",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Копировать имя пользователя",
       "openUrl": "Открыть URL",
-      "strength": "Надёжность"
+      "strength": "Надёжность",
+      "passwordChanged": "Пароль изменён {date}",
+      "showNotes": "Показать заметки",
+      "hideNotes": "Скрыть заметки"
     },
     "swipeable": {
       "copy": "Копировать",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Не удалось проверить: {count}",
       "unknownBody": "Они не подтверждены, так как запрос не удался. Считайте их неизвестными, а не безопасными.",
       "useGenerator": "Используйте генератор, чтобы создать надёжные замены.",
-      "checkAgain": "Проверить снова"
+      "checkAgain": "Проверить снова",
+      "showEntry": "Показать {service}"
+    },
+    "detail": {
+      "copyTotp": "Копировать код 2FA",
+      "copyUsername": "Копировать имя пользователя",
+      "copyPassword": "Копировать пароль",
+      "reveal": "Показать",
+      "hide": "Скрыть",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "totp": "Код 2FA",
+      "website": "Сайт",
+      "openAndCopy": "Открыть и скопировать пароль",
+      "tags": "Теги",
+      "notes": "Заметки",
+      "history": "История паролей",
+      "historyReplaced": "Заменён {date}",
+      "created": "Создан {date}",
+      "updated": "Изменён {date}",
+      "passwordChanged": "Пароль изменён {date}",
+      "favorite": "Добавить в избранное",
+      "unfavorite": "Убрать из избранного",
+      "favoriteBadge": "Избранное",
+      "edit": "Изменить",
+      "more": "Другие действия",
+      "breached": "Найден в утечке",
+      "emptyTitle": "Пароль не выбран",
+      "emptyHint": "Выберите запись в списке или нажмите N, чтобы добавить."
+    },
+    "shortcuts": {
+      "title": "Сочетания клавиш",
+      "navigate": "Навигация",
+      "next": "Следующая запись",
+      "previous": "Предыдущая запись",
+      "search": "Поиск",
+      "clear": "Очистить поиск или завершить правку",
+      "copy": "Копирование",
+      "copyPassword": "Копировать пароль",
+      "copyUsername": "Копировать имя пользователя",
+      "copyTotp": "Копировать код 2FA",
+      "openSite": "Открыть сайт и скопировать пароль",
+      "actions": "Действия",
+      "newEntry": "Новый пароль",
+      "edit": "Изменить",
+      "favorite": "Избранное",
+      "delete": "Удалить",
+      "save": "Сохранить при правке",
+      "lock": "Заблокировать хранилище"
     }
   },
   "EnvironmentManager": {

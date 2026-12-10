@@ -873,7 +873,10 @@
         "reused": "Mehrfach genutzt",
         "noUrl": "Ohne URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle Tags"
+        "allTags": "Alle Tags",
+        "favorites": "Favoriten",
+        "old": "1 Jahr oder älter",
+        "breached": "Geleakt"
       },
       "searchPlaceholderMobile": "Tresor durchsuchen...",
       "searchPlaceholderDesktop": "Tresor durchsuchen...",
@@ -899,7 +902,20 @@
       "ageAging": "3M+",
       "ageOld": "6M+",
       "ageCritical": "1J+",
-      "clipboardClears": "Zwischenablage wird in {seconds}s geleert"
+      "clipboardClears": "Zwischenablage wird in {seconds}s geleert",
+      "sortName": "Name",
+      "sortDate": "Zuletzt geändert",
+      "sortStrength": "Stärke",
+      "sortAria": "Passwörter sortieren",
+      "breachCheck": "Leak-Prüfung",
+      "breachCheckTitle": "Passwörter mit bekannten Datenlecks abgleichen",
+      "more": "Weitere Aktionen",
+      "reset": "Zurücksetzen",
+      "shortcutsHint": "J/K bewegen · ⌘/Strg+C Passwort kopieren · O Seite öffnen · ? alle Kürzel",
+      "undecryptable": "Einträge, die nicht entschlüsselt werden konnten: {count}. Sie bleiben unverändert erhalten und werden nicht gelöscht.",
+      "emptyHint": "Füge dein erstes Passwort hinzu oder importiere aus einem anderen Passwortmanager.",
+      "deleteDialogUndo": "Du kannst das direkt danach rückgängig machen.",
+      "listAria": "Passwörter"
     },
     "toasts": {
       "copiedPassword": "Passwort in die Zwischenablage kopiert",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-Code in die Zwischenablage kopiert",
       "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
       "wrongMasterPassword": "Falsches Master-Passwort",
-      "importedPartial": "{imported} importiert, {failed} fehlgeschlagen"
+      "importedPartial": "{imported} importiert, {failed} fehlgeschlagen",
+      "undo": "Rückgängig",
+      "restoreFailed": "Passwort konnte nicht wiederhergestellt werden"
     },
     "form": {
       "addTitle": "Neues Passwort",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Aktualisierung fehlgeschlagen",
       "totpTooShort": "TOTP-Geheimnis ist zu kurz (mindestens 8 Zeichen)",
       "totpNotBase32": "TOTP-Geheimnis muss Base32 sein (A–Z, 2–7)",
-      "removeTag": "Tag {tag} entfernen"
+      "removeTag": "Tag {tag} entfernen",
+      "totpLabel": "2FA-/TOTP-Geheimnis (optional)",
+      "totpHint": "Füge das Base32-Geheimnis von der 2FA-Einrichtungsseite des Dienstes ein. Wird verschlüsselt gespeichert.",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
     },
     "security": {
       "vaultHealth": "Tresor-Gesundheit",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Benutzername kopieren",
       "openUrl": "URL öffnen",
-      "strength": "Stärke"
+      "strength": "Stärke",
+      "passwordChanged": "Passwort geändert am {date}",
+      "showNotes": "Notizen anzeigen",
+      "hideNotes": "Notizen verbergen"
     },
     "swipeable": {
       "copy": "Kopieren",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Konnten nicht geprüft werden: {count}",
       "unknownBody": "Diese wurden nicht verifiziert, weil die Abfrage fehlschlug. Behandeln Sie sie als unbekannt, nicht als sicher.",
       "useGenerator": "Nutzen Sie den Passwortgenerator für starke Alternativen.",
-      "checkAgain": "Erneut prüfen"
+      "checkAgain": "Erneut prüfen",
+      "showEntry": "{service} anzeigen"
+    },
+    "detail": {
+      "copyTotp": "2FA-Code kopieren",
+      "copyUsername": "Benutzernamen kopieren",
+      "copyPassword": "Passwort kopieren",
+      "reveal": "Anzeigen",
+      "hide": "Verbergen",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "totp": "2FA-Code",
+      "website": "Website",
+      "openAndCopy": "Öffnen und Passwort kopieren",
+      "tags": "Tags",
+      "notes": "Notizen",
+      "history": "Passwortverlauf",
+      "historyReplaced": "Ersetzt am {date}",
+      "created": "Erstellt am {date}",
+      "updated": "Geändert am {date}",
+      "passwordChanged": "Passwort geändert am {date}",
+      "favorite": "Zu Favoriten hinzufügen",
+      "unfavorite": "Aus Favoriten entfernen",
+      "favoriteBadge": "Favorit",
+      "edit": "Bearbeiten",
+      "more": "Weitere Aktionen",
+      "breached": "In einem Leak gefunden",
+      "emptyTitle": "Kein Passwort ausgewählt",
+      "emptyHint": "Wähle eines aus der Liste oder drücke N, um eines hinzuzufügen."
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "navigate": "Navigieren",
+      "next": "Nächster Eintrag",
+      "previous": "Vorheriger Eintrag",
+      "search": "Suchen",
+      "clear": "Suche leeren oder Bearbeiten beenden",
+      "copy": "Kopieren",
+      "copyPassword": "Passwort kopieren",
+      "copyUsername": "Benutzernamen kopieren",
+      "copyTotp": "2FA-Code kopieren",
+      "openSite": "Seite öffnen und Passwort kopieren",
+      "actions": "Aktionen",
+      "newEntry": "Neues Passwort",
+      "edit": "Bearbeiten",
+      "favorite": "Favorit",
+      "delete": "Löschen",
+      "save": "Beim Bearbeiten speichern",
+      "lock": "Tresor sperren"
     }
   },
   "EnvironmentManager": {

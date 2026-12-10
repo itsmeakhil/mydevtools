@@ -873,7 +873,10 @@
         "reused": "Reutilizadas",
         "noUrl": "Sem URL",
         "tagsHeading": "Tags",
-        "allTags": "Todas as tags"
+        "allTags": "Todas as tags",
+        "favorites": "Favoritas",
+        "old": "1 ano ou mais",
+        "breached": "Vazadas"
       },
       "searchPlaceholderMobile": "Buscar no cofre...",
       "searchPlaceholderDesktop": "Buscar no cofre...",
@@ -899,7 +902,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1a+",
-      "clipboardClears": "A área de transferência será limpa em {seconds}s"
+      "clipboardClears": "A área de transferência será limpa em {seconds}s",
+      "sortName": "Nome",
+      "sortDate": "Última atualização",
+      "sortStrength": "Força",
+      "sortAria": "Ordenar senhas",
+      "breachCheck": "Verificar vazamentos",
+      "breachCheckTitle": "Verificar as senhas em vazamentos de dados conhecidos",
+      "more": "Mais ações",
+      "reset": "Redefinir",
+      "shortcutsHint": "J/K mover · ⌘/Ctrl+C copiar senha · O abrir site · ? todos os atalhos",
+      "undecryptable": "Entradas que não puderam ser descriptografadas: {count}. Elas ficam como estão, não são excluídas.",
+      "emptyHint": "Adicione sua primeira senha ou importe de outro gerenciador.",
+      "deleteDialogUndo": "Você pode desfazer logo em seguida.",
+      "listAria": "Senhas"
     },
     "toasts": {
       "copiedPassword": "Senha copiada para a área de transferência",
@@ -911,7 +927,9 @@
       "copiedTotp": "Código TOTP copiado",
       "copyFailed": "Não foi possível copiar para a área de transferência",
       "wrongMasterPassword": "Senha mestra incorreta",
-      "importedPartial": "{imported} importadas, {failed} falharam"
+      "importedPartial": "{imported} importadas, {failed} falharam",
+      "undo": "Desfazer",
+      "restoreFailed": "Não foi possível restaurar a senha"
     },
     "form": {
       "addTitle": "Adicionar nova senha",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Falha ao atualizar senha",
       "totpTooShort": "O segredo TOTP é curto demais (mínimo 8 caracteres)",
       "totpNotBase32": "O segredo TOTP deve ser Base32 (A–Z, 2–7)",
-      "removeTag": "Remover tag {tag}"
+      "removeTag": "Remover tag {tag}",
+      "totpLabel": "Segredo 2FA / TOTP (opcional)",
+      "totpHint": "Cole o segredo Base32 da página de configuração 2FA do serviço. Armazenado com criptografia.",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha"
     },
     "security": {
       "vaultHealth": "Saúde do cofre",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Copiar usuário",
       "openUrl": "Abrir URL",
-      "strength": "Força"
+      "strength": "Força",
+      "passwordChanged": "Senha alterada em {date}",
+      "showNotes": "Mostrar notas",
+      "hideNotes": "Ocultar notas"
     },
     "swipeable": {
       "copy": "Copiar",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Não foi possível verificar: {count}",
       "unknownBody": "Não foram verificadas porque a consulta falhou. Trate-as como desconhecidas, não como seguras.",
       "useGenerator": "Use o gerador para criar substituições fortes.",
-      "checkAgain": "Verificar de novo"
+      "checkAgain": "Verificar de novo",
+      "showEntry": "Mostrar {service}"
+    },
+    "detail": {
+      "copyTotp": "Copiar código 2FA",
+      "copyUsername": "Copiar nome de usuário",
+      "copyPassword": "Copiar senha",
+      "reveal": "Mostrar",
+      "hide": "Ocultar",
+      "username": "Nome de usuário",
+      "password": "Senha",
+      "totp": "Código 2FA",
+      "website": "Site",
+      "openAndCopy": "Abrir e copiar senha",
+      "tags": "Etiquetas",
+      "notes": "Notas",
+      "history": "Histórico de senhas",
+      "historyReplaced": "Substituída em {date}",
+      "created": "Criada em {date}",
+      "updated": "Atualizada em {date}",
+      "passwordChanged": "Senha alterada em {date}",
+      "favorite": "Adicionar às favoritas",
+      "unfavorite": "Remover das favoritas",
+      "favoriteBadge": "Favorita",
+      "edit": "Editar",
+      "more": "Mais ações",
+      "breached": "Encontrada em um vazamento",
+      "emptyTitle": "Nenhuma senha selecionada",
+      "emptyHint": "Escolha uma da lista ou pressione N para adicionar."
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "navigate": "Navegar",
+      "next": "Próxima entrada",
+      "previous": "Entrada anterior",
+      "search": "Buscar",
+      "clear": "Limpar busca ou parar de editar",
+      "copy": "Copiar",
+      "copyPassword": "Copiar senha",
+      "copyUsername": "Copiar nome de usuário",
+      "copyTotp": "Copiar código 2FA",
+      "openSite": "Abrir site e copiar senha",
+      "actions": "Ações",
+      "newEntry": "Nova senha",
+      "edit": "Editar",
+      "favorite": "Favorita",
+      "delete": "Excluir",
+      "save": "Salvar ao editar",
+      "lock": "Bloquear cofre"
     }
   },
   "EnvironmentManager": {

@@ -873,7 +873,10 @@
         "reused": "重复使用",
         "noUrl": "无网址",
         "tagsHeading": "标签",
-        "allTags": "所有标签"
+        "allTags": "所有标签",
+        "favorites": "收藏",
+        "old": "1 年或更久",
+        "breached": "已泄露"
       },
       "searchPlaceholderMobile": "搜索保险库…",
       "searchPlaceholderDesktop": "搜索保险库…",
@@ -899,7 +902,20 @@
       "ageAging": "3个月+",
       "ageOld": "6个月+",
       "ageCritical": "1年+",
-      "clipboardClears": "剪贴板将在 {seconds} 秒后清空"
+      "clipboardClears": "剪贴板将在 {seconds} 秒后清空",
+      "sortName": "名称",
+      "sortDate": "最近更新",
+      "sortStrength": "强度",
+      "sortAria": "排序密码",
+      "breachCheck": "泄露检查",
+      "breachCheckTitle": "将密码与已知数据泄露进行比对",
+      "more": "更多操作",
+      "reset": "重置",
+      "shortcutsHint": "J/K 移动 · ⌘/Ctrl+C 复制密码 · O 打开网站 · ? 全部快捷键",
+      "undecryptable": "无法解密的条目：{count}。它们保持原样，不会被删除。",
+      "emptyHint": "添加你的第一个密码，或从其他密码管理器导入。",
+      "deleteDialogUndo": "之后可以立即撤销。",
+      "listAria": "密码"
     },
     "toasts": {
       "copiedPassword": "密码已复制到剪贴板",
@@ -911,7 +927,9 @@
       "copiedTotp": "已复制 TOTP 验证码",
       "copyFailed": "无法复制到剪贴板",
       "wrongMasterPassword": "主密码不正确",
-      "importedPartial": "已导入 {imported} 条，失败 {failed} 条"
+      "importedPartial": "已导入 {imported} 条，失败 {failed} 条",
+      "undo": "撤销",
+      "restoreFailed": "无法恢复密码"
     },
     "form": {
       "addTitle": "添加新密码",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "更新密码失败",
       "totpTooShort": "TOTP 密钥太短（至少 8 个字符）",
       "totpNotBase32": "TOTP 密钥必须为 Base32（A–Z、2–7）",
-      "removeTag": "移除标签 {tag}"
+      "removeTag": "移除标签 {tag}",
+      "totpLabel": "2FA / TOTP 密钥（可选）",
+      "totpHint": "粘贴该服务 2FA 设置页面中的 Base32 密钥。加密保存。",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码"
     },
     "security": {
       "vaultHealth": "保险库健康度",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "复制用户名",
       "openUrl": "打开链接",
-      "strength": "强度"
+      "strength": "强度",
+      "passwordChanged": "密码更改于 {date}",
+      "showNotes": "显示备注",
+      "hideNotes": "隐藏备注"
     },
     "swipeable": {
       "copy": "复制",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "无法检查 {count} 条",
       "unknownBody": "因查询失败而未能验证。请视为未知，而非安全。",
       "useGenerator": "使用密码生成器创建高强度的替代密码。",
-      "checkAgain": "重新检查"
+      "checkAgain": "重新检查",
+      "showEntry": "显示 {service}"
+    },
+    "detail": {
+      "copyTotp": "复制 2FA 验证码",
+      "copyUsername": "复制用户名",
+      "copyPassword": "复制密码",
+      "reveal": "显示",
+      "hide": "隐藏",
+      "username": "用户名",
+      "password": "密码",
+      "totp": "2FA 验证码",
+      "website": "网站",
+      "openAndCopy": "打开并复制密码",
+      "tags": "标签",
+      "notes": "备注",
+      "history": "密码历史",
+      "historyReplaced": "替换于 {date}",
+      "created": "创建于 {date}",
+      "updated": "更新于 {date}",
+      "passwordChanged": "密码更改于 {date}",
+      "favorite": "加入收藏",
+      "unfavorite": "取消收藏",
+      "favoriteBadge": "收藏",
+      "edit": "编辑",
+      "more": "更多操作",
+      "breached": "在泄露中发现",
+      "emptyTitle": "未选择密码",
+      "emptyHint": "从列表中选择一项，或按 N 添加。"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "navigate": "导航",
+      "next": "下一条",
+      "previous": "上一条",
+      "search": "搜索",
+      "clear": "清除搜索或结束编辑",
+      "copy": "复制",
+      "copyPassword": "复制密码",
+      "copyUsername": "复制用户名",
+      "copyTotp": "复制 2FA 验证码",
+      "openSite": "打开网站并复制密码",
+      "actions": "操作",
+      "newEntry": "新建密码",
+      "edit": "编辑",
+      "favorite": "收藏",
+      "delete": "删除",
+      "save": "编辑时保存",
+      "lock": "锁定保险库"
     }
   },
   "EnvironmentManager": {

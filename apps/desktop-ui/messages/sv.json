@@ -873,7 +873,10 @@
         "reused": "Återanvända",
         "noUrl": "Ingen URL",
         "tagsHeading": "Taggar",
-        "allTags": "Alla taggar"
+        "allTags": "Alla taggar",
+        "favorites": "Favoriter",
+        "old": "1 år eller äldre",
+        "breached": "Läckta"
       },
       "searchPlaceholderMobile": "Sök i ditt valv...",
       "searchPlaceholderDesktop": "Sök i valvet...",
@@ -899,7 +902,20 @@
       "ageAging": "3mån+",
       "ageOld": "6mån+",
       "ageCritical": "1år+",
-      "clipboardClears": "Urklipp töms om {seconds}s"
+      "clipboardClears": "Urklipp töms om {seconds}s",
+      "sortName": "Namn",
+      "sortDate": "Senast uppdaterad",
+      "sortStrength": "Styrka",
+      "sortAria": "Sortera lösenord",
+      "breachCheck": "Läckagekontroll",
+      "breachCheckTitle": "Kontrollera lösenord mot kända dataläckor",
+      "more": "Fler åtgärder",
+      "reset": "Återställ",
+      "shortcutsHint": "J/K flytta · ⌘/Ctrl+C kopiera lösenord · O öppna webbplats · ? alla kortkommandon",
+      "undecryptable": "Poster som inte kunde dekrypteras: {count}. De behålls som de är och raderas inte.",
+      "emptyHint": "Lägg till ditt första lösenord eller importera från en annan lösenordshanterare.",
+      "deleteDialogUndo": "Du kan ångra direkt efteråt.",
+      "listAria": "Lösenord"
     },
     "toasts": {
       "copiedPassword": "Lösenord kopierat till urklipp",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-kod kopierad till urklipp",
       "copyFailed": "Kunde inte kopiera till urklipp",
       "wrongMasterPassword": "Fel huvudlösenord",
-      "importedPartial": "{imported} importerade, {failed} misslyckades"
+      "importedPartial": "{imported} importerade, {failed} misslyckades",
+      "undo": "Ångra",
+      "restoreFailed": "Det gick inte att återställa lösenordet"
     },
     "form": {
       "addTitle": "Lägg till nytt lösenord",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Misslyckades att uppdatera lösenord",
       "totpTooShort": "TOTP-hemligheten är för kort (minst 8 tecken)",
       "totpNotBase32": "TOTP-hemligheten måste vara Base32 (A–Z, 2–7)",
-      "removeTag": "Ta bort tagg {tag}"
+      "removeTag": "Ta bort tagg {tag}",
+      "totpLabel": "2FA-/TOTP-hemlighet (valfritt)",
+      "totpHint": "Klistra in Base32-hemligheten från tjänstens 2FA-inställningssida. Lagras krypterad.",
+      "showPassword": "Visa lösenord",
+      "hidePassword": "Dölj lösenord"
     },
     "security": {
       "vaultHealth": "Valvhälsa",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kopiera användarnamn",
       "openUrl": "Öppna URL",
-      "strength": "Styrka"
+      "strength": "Styrka",
+      "passwordChanged": "Lösenord ändrat {date}",
+      "showNotes": "Visa anteckningar",
+      "hideNotes": "Dölj anteckningar"
     },
     "swipeable": {
       "copy": "Kopiera",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kunde inte kontrolleras: {count}",
       "unknownBody": "Dessa verifierades inte eftersom uppslagningen misslyckades. Betrakta dem som okända, inte som säkra.",
       "useGenerator": "Använd lösenordsgeneratorn för att skapa starka ersättare.",
-      "checkAgain": "Kontrollera igen"
+      "checkAgain": "Kontrollera igen",
+      "showEntry": "Visa {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopiera 2FA-kod",
+      "copyUsername": "Kopiera användarnamn",
+      "copyPassword": "Kopiera lösenord",
+      "reveal": "Visa",
+      "hide": "Dölj",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "totp": "2FA-kod",
+      "website": "Webbplats",
+      "openAndCopy": "Öppna och kopiera lösenord",
+      "tags": "Taggar",
+      "notes": "Anteckningar",
+      "history": "Lösenordshistorik",
+      "historyReplaced": "Ersatt {date}",
+      "created": "Skapad {date}",
+      "updated": "Uppdaterad {date}",
+      "passwordChanged": "Lösenord ändrat {date}",
+      "favorite": "Lägg till i favoriter",
+      "unfavorite": "Ta bort från favoriter",
+      "favoriteBadge": "Favorit",
+      "edit": "Redigera",
+      "more": "Fler åtgärder",
+      "breached": "Hittad i en läcka",
+      "emptyTitle": "Inget lösenord valt",
+      "emptyHint": "Välj ett i listan eller tryck N för att lägga till."
+    },
+    "shortcuts": {
+      "title": "Kortkommandon",
+      "navigate": "Navigera",
+      "next": "Nästa post",
+      "previous": "Föregående post",
+      "search": "Sök",
+      "clear": "Rensa sökning eller sluta redigera",
+      "copy": "Kopiera",
+      "copyPassword": "Kopiera lösenord",
+      "copyUsername": "Kopiera användarnamn",
+      "copyTotp": "Kopiera 2FA-kod",
+      "openSite": "Öppna webbplats och kopiera lösenord",
+      "actions": "Åtgärder",
+      "newEntry": "Nytt lösenord",
+      "edit": "Redigera",
+      "favorite": "Favorit",
+      "delete": "Ta bort",
+      "save": "Spara under redigering",
+      "lock": "Lås valvet"
     }
   },
   "EnvironmentManager": {

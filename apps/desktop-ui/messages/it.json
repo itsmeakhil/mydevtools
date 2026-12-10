@@ -873,7 +873,10 @@
         "reused": "Riutilizzate",
         "noUrl": "Senza URL",
         "tagsHeading": "Tag",
-        "allTags": "Tutti i tag"
+        "allTags": "Tutti i tag",
+        "favorites": "Preferite",
+        "old": "1 anno o più",
+        "breached": "Violate"
       },
       "searchPlaceholderMobile": "Cerca nel tuo caveau...",
       "searchPlaceholderDesktop": "Cerca nel caveau...",
@@ -899,7 +902,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1a+",
-      "clipboardClears": "Gli appunti verranno svuotati tra {seconds}s"
+      "clipboardClears": "Gli appunti verranno svuotati tra {seconds}s",
+      "sortName": "Nome",
+      "sortDate": "Ultimo aggiornamento",
+      "sortStrength": "Robustezza",
+      "sortAria": "Ordina le password",
+      "breachCheck": "Controllo violazioni",
+      "breachCheckTitle": "Confronta le password con violazioni di dati note",
+      "more": "Altre azioni",
+      "reset": "Reimposta",
+      "shortcutsHint": "J/K spostati · ⌘/Ctrl+C copia password · O apri sito · ? tutte le scorciatoie",
+      "undecryptable": "Voci che non è stato possibile decifrare: {count}. Restano così come sono, non vengono eliminate.",
+      "emptyHint": "Aggiungi la tua prima password o importale da un altro gestore.",
+      "deleteDialogUndo": "Puoi annullare subito dopo.",
+      "listAria": "Password"
     },
     "toasts": {
       "copiedPassword": "Password copiata negli appunti",
@@ -911,7 +927,9 @@
       "copiedTotp": "Codice TOTP copiato negli appunti",
       "copyFailed": "Impossibile copiare negli appunti",
       "wrongMasterPassword": "Password principale errata",
-      "importedPartial": "Importate {imported}, fallite {failed}"
+      "importedPartial": "Importate {imported}, fallite {failed}",
+      "undo": "Annulla",
+      "restoreFailed": "Impossibile ripristinare la password"
     },
     "form": {
       "addTitle": "Aggiungi nuova password",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Impossibile aggiornare la password",
       "totpTooShort": "Il segreto TOTP è troppo corto (minimo 8 caratteri)",
       "totpNotBase32": "Il segreto TOTP deve essere Base32 (A–Z, 2–7)",
-      "removeTag": "Rimuovi tag {tag}"
+      "removeTag": "Rimuovi tag {tag}",
+      "totpLabel": "Segreto 2FA / TOTP (facoltativo)",
+      "totpHint": "Incolla il segreto Base32 dalla pagina di configurazione 2FA del servizio. Salvato cifrato.",
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password"
     },
     "security": {
       "vaultHealth": "Salute del caveau",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Copia nome utente",
       "openUrl": "Apri l'URL",
-      "strength": "Forza"
+      "strength": "Forza",
+      "passwordChanged": "Password cambiata il {date}",
+      "showNotes": "Mostra note",
+      "hideNotes": "Nascondi note"
     },
     "swipeable": {
       "copy": "Copia",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Impossibile controllare: {count}",
       "unknownBody": "Non verificate perché la ricerca è fallita. Consideralo sconosciuto, non sicuro.",
       "useGenerator": "Usa il generatore per creare sostituzioni robuste.",
-      "checkAgain": "Controlla di nuovo"
+      "checkAgain": "Controlla di nuovo",
+      "showEntry": "Mostra {service}"
+    },
+    "detail": {
+      "copyTotp": "Copia codice 2FA",
+      "copyUsername": "Copia nome utente",
+      "copyPassword": "Copia password",
+      "reveal": "Mostra",
+      "hide": "Nascondi",
+      "username": "Nome utente",
+      "password": "Password",
+      "totp": "Codice 2FA",
+      "website": "Sito web",
+      "openAndCopy": "Apri e copia password",
+      "tags": "Tag",
+      "notes": "Note",
+      "history": "Cronologia password",
+      "historyReplaced": "Sostituita il {date}",
+      "created": "Creata il {date}",
+      "updated": "Aggiornata il {date}",
+      "passwordChanged": "Password cambiata il {date}",
+      "favorite": "Aggiungi ai preferiti",
+      "unfavorite": "Rimuovi dai preferiti",
+      "favoriteBadge": "Preferita",
+      "edit": "Modifica",
+      "more": "Altre azioni",
+      "breached": "Trovata in una violazione",
+      "emptyTitle": "Nessuna password selezionata",
+      "emptyHint": "Scegline una dall'elenco o premi N per aggiungerne una."
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "navigate": "Navigazione",
+      "next": "Voce successiva",
+      "previous": "Voce precedente",
+      "search": "Cerca",
+      "clear": "Cancella ricerca o termina modifica",
+      "copy": "Copia",
+      "copyPassword": "Copia password",
+      "copyUsername": "Copia nome utente",
+      "copyTotp": "Copia codice 2FA",
+      "openSite": "Apri sito e copia password",
+      "actions": "Azioni",
+      "newEntry": "Nuova password",
+      "edit": "Modifica",
+      "favorite": "Preferita",
+      "delete": "Elimina",
+      "save": "Salva durante la modifica",
+      "lock": "Blocca cassaforte"
     }
   },
   "EnvironmentManager": {

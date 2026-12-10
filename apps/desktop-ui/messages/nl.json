@@ -873,7 +873,10 @@
         "reused": "Hergebruikt",
         "noUrl": "Geen URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle tags"
+        "allTags": "Alle tags",
+        "favorites": "Favorieten",
+        "old": "1 jaar of ouder",
+        "breached": "Gelekt"
       },
       "searchPlaceholderMobile": "Doorzoek je kluis...",
       "searchPlaceholderDesktop": "Kluis doorzoeken...",
@@ -899,7 +902,20 @@
       "ageAging": "3mnd+",
       "ageOld": "6mnd+",
       "ageCritical": "1jr+",
-      "clipboardClears": "Klembord wordt over {seconds}s gewist"
+      "clipboardClears": "Klembord wordt over {seconds}s gewist",
+      "sortName": "Naam",
+      "sortDate": "Laatst bijgewerkt",
+      "sortStrength": "Sterkte",
+      "sortAria": "Wachtwoorden sorteren",
+      "breachCheck": "Lekcontrole",
+      "breachCheckTitle": "Wachtwoorden controleren op bekende datalekken",
+      "more": "Meer acties",
+      "reset": "Herstellen",
+      "shortcutsHint": "J/K bewegen · ⌘/Ctrl+C wachtwoord kopiëren · O site openen · ? alle sneltoetsen",
+      "undecryptable": "Items die niet ontsleuteld konden worden: {count}. Ze blijven ongewijzigd bewaard en worden niet verwijderd.",
+      "emptyHint": "Voeg je eerste wachtwoord toe of importeer uit een andere wachtwoordmanager.",
+      "deleteDialogUndo": "Je kunt dit direct daarna ongedaan maken.",
+      "listAria": "Wachtwoorden"
     },
     "toasts": {
       "copiedPassword": "Wachtwoord gekopieerd naar klembord",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-code naar klembord gekopieerd",
       "copyFailed": "Kon niet naar het klembord kopiëren",
       "wrongMasterPassword": "Onjuist hoofdwachtwoord",
-      "importedPartial": "{imported} geïmporteerd, {failed} mislukt"
+      "importedPartial": "{imported} geïmporteerd, {failed} mislukt",
+      "undo": "Ongedaan maken",
+      "restoreFailed": "Kan het wachtwoord niet herstellen"
     },
     "form": {
       "addTitle": "Nieuw wachtwoord toevoegen",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Wachtwoord bijwerken mislukt",
       "totpTooShort": "TOTP-geheim is te kort (minimaal 8 tekens)",
       "totpNotBase32": "TOTP-geheim moet Base32 zijn (A–Z, 2–7)",
-      "removeTag": "Tag {tag} verwijderen"
+      "removeTag": "Tag {tag} verwijderen",
+      "totpLabel": "2FA-/TOTP-geheim (optioneel)",
+      "totpHint": "Plak het Base32-geheim van de 2FA-instelpagina van de dienst. Wordt versleuteld opgeslagen.",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen"
     },
     "security": {
       "vaultHealth": "Kluisgezondheid",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Gebruikersnaam kopiëren",
       "openUrl": "URL openen",
-      "strength": "Sterkte"
+      "strength": "Sterkte",
+      "passwordChanged": "Wachtwoord gewijzigd op {date}",
+      "showNotes": "Notities tonen",
+      "hideNotes": "Notities verbergen"
     },
     "swipeable": {
       "copy": "Kopiëren",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kon niet worden gecontroleerd: {count}",
       "unknownBody": "Deze zijn niet geverifieerd omdat de opvraging mislukte. Beschouw ze als onbekend, niet als veilig.",
       "useGenerator": "Gebruik de wachtwoordgenerator voor sterke vervangers.",
-      "checkAgain": "Opnieuw controleren"
+      "checkAgain": "Opnieuw controleren",
+      "showEntry": "{service} tonen"
+    },
+    "detail": {
+      "copyTotp": "2FA-code kopiëren",
+      "copyUsername": "Gebruikersnaam kopiëren",
+      "copyPassword": "Wachtwoord kopiëren",
+      "reveal": "Tonen",
+      "hide": "Verbergen",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "totp": "2FA-code",
+      "website": "Website",
+      "openAndCopy": "Openen en wachtwoord kopiëren",
+      "tags": "Labels",
+      "notes": "Notities",
+      "history": "Wachtwoordgeschiedenis",
+      "historyReplaced": "Vervangen op {date}",
+      "created": "Gemaakt op {date}",
+      "updated": "Bijgewerkt op {date}",
+      "passwordChanged": "Wachtwoord gewijzigd op {date}",
+      "favorite": "Toevoegen aan favorieten",
+      "unfavorite": "Verwijderen uit favorieten",
+      "favoriteBadge": "Favoriet",
+      "edit": "Bewerken",
+      "more": "Meer acties",
+      "breached": "Gevonden in een lek",
+      "emptyTitle": "Geen wachtwoord geselecteerd",
+      "emptyHint": "Kies er een uit de lijst, of druk op N om er een toe te voegen."
+    },
+    "shortcuts": {
+      "title": "Sneltoetsen",
+      "navigate": "Navigeren",
+      "next": "Volgend item",
+      "previous": "Vorig item",
+      "search": "Zoeken",
+      "clear": "Zoekopdracht wissen of bewerken stoppen",
+      "copy": "Kopiëren",
+      "copyPassword": "Wachtwoord kopiëren",
+      "copyUsername": "Gebruikersnaam kopiëren",
+      "copyTotp": "2FA-code kopiëren",
+      "openSite": "Site openen en wachtwoord kopiëren",
+      "actions": "Acties",
+      "newEntry": "Nieuw wachtwoord",
+      "edit": "Bewerken",
+      "favorite": "Favoriet",
+      "delete": "Verwijderen",
+      "save": "Opslaan tijdens bewerken",
+      "lock": "Kluis vergrendelen"
     }
   },
   "EnvironmentManager": {

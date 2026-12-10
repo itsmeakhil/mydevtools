@@ -873,7 +873,10 @@
         "reused": "تکراری",
         "noUrl": "بدون نشانی",
         "tagsHeading": "برچسب‌ها",
-        "allTags": "همه برچسب‌ها"
+        "allTags": "همه برچسب‌ها",
+        "favorites": "برگزیده‌ها",
+        "old": "یک سال یا قدیمی‌تر",
+        "breached": "نشت‌کرده"
       },
       "searchPlaceholderMobile": "خزانه خود را جستجو کنید ...",
       "searchPlaceholderDesktop": "صندوق جستجو...",
@@ -899,7 +902,20 @@
       "ageAging": "+۳ ماه",
       "ageOld": "+۶ ماه",
       "ageCritical": "+۱ سال",
-      "clipboardClears": "کلیپ‌بورد تا {seconds} ثانیه پاک می‌شود"
+      "clipboardClears": "کلیپ‌بورد تا {seconds} ثانیه پاک می‌شود",
+      "sortName": "نام",
+      "sortDate": "آخرین به‌روزرسانی",
+      "sortStrength": "قدرت",
+      "sortAria": "مرتب‌سازی گذرواژه‌ها",
+      "breachCheck": "بررسی نشت",
+      "breachCheckTitle": "بررسی گذرواژه‌ها در برابر نشت‌های داده شناخته‌شده",
+      "more": "کارهای بیشتر",
+      "reset": "بازنشانی",
+      "shortcutsHint": "J/K جابه‌جایی · ⌘/Ctrl+C کپی گذرواژه · O باز کردن سایت · ? همه میان‌برها",
+      "undecryptable": "مواردی که رمزگشایی نشدند: {count}. همان‌طور نگه داشته می‌شوند و حذف نمی‌شوند.",
+      "emptyHint": "نخستین گذرواژه را اضافه کنید یا از مدیر گذرواژه دیگری وارد کنید.",
+      "deleteDialogUndo": "می‌توانید بلافاصله پس از آن برگردانید.",
+      "listAria": "گذرواژه‌ها"
     },
     "toasts": {
       "copiedPassword": "رمز عبور در کلیپ بورد کپی شد",
@@ -911,7 +927,9 @@
       "copiedTotp": "کد TOTP در کلیپ‌بورد کپی شد",
       "copyFailed": "کپی در کلیپ‌بورد ممکن نشد",
       "wrongMasterPassword": "گذرواژه اصلی نادرست است",
-      "importedPartial": "{imported} وارد شد، {failed} ناموفق"
+      "importedPartial": "{imported} وارد شد، {failed} ناموفق",
+      "undo": "برگرداندن",
+      "restoreFailed": "بازیابی گذرواژه ممکن نشد"
     },
     "form": {
       "addTitle": "رمز عبور جدید اضافه کنید",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "رمز عبور به روز نشد",
       "totpTooShort": "سرّ TOTP خیلی کوتاه است (حداقل ۸ نویسه)",
       "totpNotBase32": "سرّ TOTP باید Base32 باشد (A–Z، 2–7)",
-      "removeTag": "حذف برچسب {tag}"
+      "removeTag": "حذف برچسب {tag}",
+      "totpLabel": "رمز 2FA / TOTP (اختیاری)",
+      "totpHint": "رمز Base32 را از صفحه راه‌اندازی 2FA سرویس جای‌گذاری کنید. رمزگذاری‌شده ذخیره می‌شود.",
+      "showPassword": "نمایش گذرواژه",
+      "hidePassword": "پنهان کردن گذرواژه"
     },
     "security": {
       "vaultHealth": "سلامت خرک",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "نام کاربری را کپی کنید",
       "openUrl": "URL را باز کنید",
-      "strength": "قدرت"
+      "strength": "قدرت",
+      "passwordChanged": "گذرواژه در {date} تغییر کرد",
+      "showNotes": "نمایش یادداشت‌ها",
+      "hideNotes": "پنهان کردن یادداشت‌ها"
     },
     "swipeable": {
       "copy": "کپی کنید",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "قابل بررسی نبود: {count}",
       "unknownBody": "به دلیل شکست جست‌وجو تأیید نشدند. آنها را نامعلوم بدانید، نه امن.",
       "useGenerator": "برای ساخت جایگزین‌های قوی از تولیدکننده گذرواژه استفاده کنید.",
-      "checkAgain": "بررسی دوباره"
+      "checkAgain": "بررسی دوباره",
+      "showEntry": "نمایش {service}"
+    },
+    "detail": {
+      "copyTotp": "کپی کد 2FA",
+      "copyUsername": "کپی نام کاربری",
+      "copyPassword": "کپی گذرواژه",
+      "reveal": "نمایش",
+      "hide": "پنهان",
+      "username": "نام کاربری",
+      "password": "گذرواژه",
+      "totp": "کد 2FA",
+      "website": "وب‌سایت",
+      "openAndCopy": "باز کردن و کپی گذرواژه",
+      "tags": "برچسب‌ها",
+      "notes": "یادداشت‌ها",
+      "history": "تاریخچه گذرواژه",
+      "historyReplaced": "جایگزین‌شده در {date}",
+      "created": "ایجادشده در {date}",
+      "updated": "به‌روزشده در {date}",
+      "passwordChanged": "گذرواژه در {date} تغییر کرد",
+      "favorite": "افزودن به برگزیده‌ها",
+      "unfavorite": "حذف از برگزیده‌ها",
+      "favoriteBadge": "برگزیده",
+      "edit": "ویرایش",
+      "more": "کارهای بیشتر",
+      "breached": "در یک نشت یافت شد",
+      "emptyTitle": "گذرواژه‌ای انتخاب نشده",
+      "emptyHint": "یکی را از فهرست انتخاب کنید یا N را برای افزودن بزنید."
+    },
+    "shortcuts": {
+      "title": "میان‌برهای صفحه‌کلید",
+      "navigate": "پیمایش",
+      "next": "مورد بعدی",
+      "previous": "مورد قبلی",
+      "search": "جستجو",
+      "clear": "پاک کردن جستجو یا پایان ویرایش",
+      "copy": "کپی",
+      "copyPassword": "کپی گذرواژه",
+      "copyUsername": "کپی نام کاربری",
+      "copyTotp": "کپی کد 2FA",
+      "openSite": "باز کردن سایت و کپی گذرواژه",
+      "actions": "کارها",
+      "newEntry": "گذرواژه جدید",
+      "edit": "ویرایش",
+      "favorite": "برگزیده",
+      "delete": "حذف",
+      "save": "ذخیره هنگام ویرایش",
+      "lock": "قفل گاوصندوق"
     }
   },
   "EnvironmentManager": {

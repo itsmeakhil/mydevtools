@@ -873,7 +873,10 @@
         "reused": "Повторювані",
         "noUrl": "Без URL",
         "tagsHeading": "Теги",
-        "allTags": "Усі теги"
+        "allTags": "Усі теги",
+        "favorites": "Обране",
+        "old": "Старші за рік",
+        "breached": "Витеклі"
       },
       "searchPlaceholderMobile": "Пошук у сховищі...",
       "searchPlaceholderDesktop": "Пошук у сховищі...",
@@ -899,7 +902,20 @@
       "ageAging": "3міс+",
       "ageOld": "6міс+",
       "ageCritical": "1рік+",
-      "clipboardClears": "Буфер обміну очиститься через {seconds} с"
+      "clipboardClears": "Буфер обміну очиститься через {seconds} с",
+      "sortName": "Назва",
+      "sortDate": "Остання зміна",
+      "sortStrength": "Надійність",
+      "sortAria": "Сортування паролів",
+      "breachCheck": "Перевірка витоків",
+      "breachCheckTitle": "Перевірити паролі за відомими витоками даних",
+      "more": "Інші дії",
+      "reset": "Скинути",
+      "shortcutsHint": "J/K переміщення · ⌘/Ctrl+C копіювати пароль · O відкрити сайт · ? усі комбінації",
+      "undecryptable": "Записів, які не вдалося розшифрувати: {count}. Вони збережені як є й не видалені.",
+      "emptyHint": "Додайте перший пароль або імпортуйте з іншого менеджера паролів.",
+      "deleteDialogUndo": "Це можна скасувати одразу після.",
+      "listAria": "Паролі"
     },
     "toasts": {
       "copiedPassword": "Пароль скопійовано до буфера обміну",
@@ -911,7 +927,9 @@
       "copiedTotp": "Код TOTP скопійовано до буфера обміну",
       "copyFailed": "Не вдалося скопіювати до буфера обміну",
       "wrongMasterPassword": "Неправильний головний пароль",
-      "importedPartial": "Імпортовано: {imported}, з помилкою: {failed}"
+      "importedPartial": "Імпортовано: {imported}, з помилкою: {failed}",
+      "undo": "Скасувати",
+      "restoreFailed": "Не вдалося відновити пароль"
     },
     "form": {
       "addTitle": "Додати новий пароль",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Не вдалося оновити пароль",
       "totpTooShort": "Секрет TOTP закороткий (щонайменше 8 символів)",
       "totpNotBase32": "Секрет TOTP має бути в Base32 (A–Z, 2–7)",
-      "removeTag": "Видалити тег {tag}"
+      "removeTag": "Видалити тег {tag}",
+      "totpLabel": "Секрет 2FA / TOTP (необовʼязково)",
+      "totpHint": "Вставте секрет Base32 зі сторінки налаштування 2FA сервісу. Зберігається зашифрованим.",
+      "showPassword": "Показати пароль",
+      "hidePassword": "Сховати пароль"
     },
     "security": {
       "vaultHealth": "Стан сховища",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Копіювати імʼя користувача",
       "openUrl": "Відкрити URL",
-      "strength": "Надійність"
+      "strength": "Надійність",
+      "passwordChanged": "Пароль змінено {date}",
+      "showNotes": "Показати нотатки",
+      "hideNotes": "Сховати нотатки"
     },
     "swipeable": {
       "copy": "Копіювати",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Не вдалося перевірити: {count}",
       "unknownBody": "Їх не підтверджено, бо запит не вдався. Вважайте їх невідомими, а не безпечними.",
       "useGenerator": "Скористайтеся генератором, щоб створити надійні заміни.",
-      "checkAgain": "Перевірити знову"
+      "checkAgain": "Перевірити знову",
+      "showEntry": "Показати {service}"
+    },
+    "detail": {
+      "copyTotp": "Копіювати код 2FA",
+      "copyUsername": "Копіювати імʼя користувача",
+      "copyPassword": "Копіювати пароль",
+      "reveal": "Показати",
+      "hide": "Сховати",
+      "username": "Імʼя користувача",
+      "password": "Пароль",
+      "totp": "Код 2FA",
+      "website": "Сайт",
+      "openAndCopy": "Відкрити й скопіювати пароль",
+      "tags": "Теги",
+      "notes": "Нотатки",
+      "history": "Історія паролів",
+      "historyReplaced": "Замінено {date}",
+      "created": "Створено {date}",
+      "updated": "Змінено {date}",
+      "passwordChanged": "Пароль змінено {date}",
+      "favorite": "Додати в обране",
+      "unfavorite": "Прибрати з обраного",
+      "favoriteBadge": "Обране",
+      "edit": "Редагувати",
+      "more": "Інші дії",
+      "breached": "Знайдено у витоку",
+      "emptyTitle": "Пароль не вибрано",
+      "emptyHint": "Виберіть запис у списку або натисніть N, щоб додати."
+    },
+    "shortcuts": {
+      "title": "Комбінації клавіш",
+      "navigate": "Навігація",
+      "next": "Наступний запис",
+      "previous": "Попередній запис",
+      "search": "Пошук",
+      "clear": "Очистити пошук або завершити редагування",
+      "copy": "Копіювання",
+      "copyPassword": "Копіювати пароль",
+      "copyUsername": "Копіювати імʼя користувача",
+      "copyTotp": "Копіювати код 2FA",
+      "openSite": "Відкрити сайт і скопіювати пароль",
+      "actions": "Дії",
+      "newEntry": "Новий пароль",
+      "edit": "Редагувати",
+      "favorite": "Обране",
+      "delete": "Видалити",
+      "save": "Зберегти під час редагування",
+      "lock": "Заблокувати сховище"
     }
   },
   "EnvironmentManager": {

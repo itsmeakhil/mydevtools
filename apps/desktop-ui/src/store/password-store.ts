@@ -10,8 +10,18 @@ export interface PasswordEntry {
     notes?: string
     tags?: string[]
     totpSecret?: string
+    favorite?: boolean
+    /** When the password last changed; older entries only have `updatedAt`. */
+    passwordChangedAt?: number
+    /** Replaced passwords, newest first. Encrypted with the rest of the entry. */
+    history?: PasswordHistoryItem[]
     createdAt: number
     updatedAt: number
+}
+
+export interface PasswordHistoryItem {
+    password: string
+    replacedAt: number
 }
 
 export type BreachStatus = 'idle' | 'checking' | 'done' | 'error'
@@ -19,6 +29,8 @@ export type BreachStatus = 'idle' | 'checking' | 'done' | 'error'
 interface PasswordStore {
     passwords: PasswordEntry[]
     isLoading: boolean
+    /** Rows that failed to decrypt on load. They stay in the store on disk. */
+    undecryptable: number
 
     // breach check state — keyed by entry id. A missing key means "not
     // checked"; an entry whose lookup failed is stored as `unknown`, never as
@@ -32,6 +44,7 @@ interface PasswordStore {
     updatePassword: (entry: PasswordEntry) => void
     deletePassword: (id: string) => void
     setLoading: (loading: boolean) => void
+    setUndecryptable: (count: number) => void
     /** Clear in-memory passwords (call on sign-out or when locking the vault). */
     clearPasswords: () => void
 
@@ -44,6 +57,7 @@ interface PasswordStore {
 export const usePasswordStore = create<PasswordStore>((set) => ({
     passwords: [],
     isLoading: false,
+    undecryptable: 0,
 
     breachResults: new Map(),
     breachStatus: 'idle',
@@ -60,7 +74,8 @@ export const usePasswordStore = create<PasswordStore>((set) => ({
             passwords: state.passwords.filter((p) => p.id !== id),
         })),
     setLoading: (loading) => set({ isLoading: loading }),
-    clearPasswords: () => set({ passwords: [], breachResults: new Map(), breachStatus: 'idle', breachProgress: { checked: 0, total: 0 } }),
+    setUndecryptable: (undecryptable) => set({ undecryptable }),
+    clearPasswords: () => set({ passwords: [], undecryptable: 0, breachResults: new Map(), breachStatus: 'idle', breachProgress: { checked: 0, total: 0 } }),
 
     setBreachResults: (results) => set({ breachResults: results }),
     setBreachStatus: (status) => set({ breachStatus: status }),

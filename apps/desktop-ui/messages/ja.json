@@ -873,7 +873,10 @@
         "reused": "使い回し",
         "noUrl": "URLなし",
         "tagsHeading": "タグ",
-        "allTags": "すべてのタグ"
+        "allTags": "すべてのタグ",
+        "favorites": "お気に入り",
+        "old": "1 年以上前",
+        "breached": "漏えい"
       },
       "searchPlaceholderMobile": "ボールトを検索...",
       "searchPlaceholderDesktop": "ボールトを検索...",
@@ -899,7 +902,20 @@
       "ageAging": "3か月+",
       "ageOld": "6か月+",
       "ageCritical": "1年+",
-      "clipboardClears": "クリップボードは {seconds} 秒後に消去されます"
+      "clipboardClears": "クリップボードは {seconds} 秒後に消去されます",
+      "sortName": "名前",
+      "sortDate": "最終更新",
+      "sortStrength": "強度",
+      "sortAria": "パスワードを並べ替え",
+      "breachCheck": "漏えいチェック",
+      "breachCheckTitle": "既知のデータ漏えいとパスワードを照合",
+      "more": "その他の操作",
+      "reset": "リセット",
+      "shortcutsHint": "J/K 移動 · ⌘/Ctrl+C パスワードをコピー · O サイトを開く · ? ショートカット一覧",
+      "undecryptable": "復号できなかった項目：{count}。削除せずそのまま保持しています。",
+      "emptyHint": "最初のパスワードを追加するか、他のパスワードマネージャーから読み込みます。",
+      "deleteDialogUndo": "直後なら元に戻せます。",
+      "listAria": "パスワード"
     },
     "toasts": {
       "copiedPassword": "パスワードをクリップボードにコピーしました",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP コードをクリップボードにコピーしました",
       "copyFailed": "クリップボードにコピーできませんでした",
       "wrongMasterPassword": "マスターパスワードが違います",
-      "importedPartial": "{imported} 件を取り込み、{failed} 件が失敗"
+      "importedPartial": "{imported} 件を取り込み、{failed} 件が失敗",
+      "undo": "元に戻す",
+      "restoreFailed": "パスワードを復元できませんでした"
     },
     "form": {
       "addTitle": "新しいパスワードを追加",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "パスワードの更新に失敗しました",
       "totpTooShort": "TOTP シークレットが短すぎます（8文字以上）",
       "totpNotBase32": "TOTP シークレットは Base32（A–Z、2–7）である必要があります",
-      "removeTag": "タグ {tag} を削除"
+      "removeTag": "タグ {tag} を削除",
+      "totpLabel": "2FA / TOTP シークレット（任意）",
+      "totpHint": "サービスの 2FA 設定ページの Base32 シークレットを貼り付けます。暗号化して保存されます。",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを隠す"
     },
     "security": {
       "vaultHealth": "ボールトの健全性",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "ユーザー名をコピー",
       "openUrl": "URLを開く",
-      "strength": "強度"
+      "strength": "強度",
+      "passwordChanged": "パスワード変更日 {date}",
+      "showNotes": "メモを表示",
+      "hideNotes": "メモを隠す"
     },
     "swipeable": {
       "copy": "コピー",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "確認できませんでした: {count} 件",
       "unknownBody": "照会に失敗したため未確認です。安全ではなく「不明」として扱ってください。",
       "useGenerator": "パスワード生成ツールで強力なものに置き換えてください。",
-      "checkAgain": "再チェック"
+      "checkAgain": "再チェック",
+      "showEntry": "{service} を表示"
+    },
+    "detail": {
+      "copyTotp": "2FA コードをコピー",
+      "copyUsername": "ユーザー名をコピー",
+      "copyPassword": "パスワードをコピー",
+      "reveal": "表示",
+      "hide": "隠す",
+      "username": "ユーザー名",
+      "password": "パスワード",
+      "totp": "2FA コード",
+      "website": "ウェブサイト",
+      "openAndCopy": "開いてパスワードをコピー",
+      "tags": "タグ",
+      "notes": "メモ",
+      "history": "パスワード履歴",
+      "historyReplaced": "{date} に置き換え",
+      "created": "作成日 {date}",
+      "updated": "更新日 {date}",
+      "passwordChanged": "パスワード変更日 {date}",
+      "favorite": "お気に入りに追加",
+      "unfavorite": "お気に入りから削除",
+      "favoriteBadge": "お気に入り",
+      "edit": "編集",
+      "more": "その他の操作",
+      "breached": "漏えいで見つかりました",
+      "emptyTitle": "パスワードが選択されていません",
+      "emptyHint": "リストから選ぶか、N を押して追加します。"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "navigate": "移動",
+      "next": "次の項目",
+      "previous": "前の項目",
+      "search": "検索",
+      "clear": "検索をクリア／編集を終了",
+      "copy": "コピー",
+      "copyPassword": "パスワードをコピー",
+      "copyUsername": "ユーザー名をコピー",
+      "copyTotp": "2FA コードをコピー",
+      "openSite": "サイトを開いてパスワードをコピー",
+      "actions": "操作",
+      "newEntry": "新しいパスワード",
+      "edit": "編集",
+      "favorite": "お気に入り",
+      "delete": "削除",
+      "save": "編集中に保存",
+      "lock": "保管庫をロック"
     }
   },
   "EnvironmentManager": {

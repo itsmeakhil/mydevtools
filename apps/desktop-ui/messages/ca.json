@@ -873,7 +873,10 @@
         "reused": "Reutilitzades",
         "noUrl": "Sense URL",
         "tagsHeading": "Etiquetes",
-        "allTags": "Totes les etiquetes"
+        "allTags": "Totes les etiquetes",
+        "favorites": "Preferides",
+        "old": "1 any o més",
+        "breached": "Filtrades"
       },
       "searchPlaceholderMobile": "Cerca al coffre...",
       "searchPlaceholderDesktop": "Cerca al coffre...",
@@ -899,7 +902,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1a+",
-      "clipboardClears": "El porta-retalls s'esborra en {seconds}s"
+      "clipboardClears": "El porta-retalls s'esborra en {seconds}s",
+      "sortName": "Nom",
+      "sortDate": "Darrera actualització",
+      "sortStrength": "Robustesa",
+      "sortAria": "Ordena les contrasenyes",
+      "breachCheck": "Comprovació de filtracions",
+      "breachCheckTitle": "Comprova les contrasenyes amb filtracions de dades conegudes",
+      "more": "Més accions",
+      "reset": "Restableix",
+      "shortcutsHint": "J/K mou · ⌘/Ctrl+C copia la contrasenya · O obre el lloc · ? totes les dreceres",
+      "undecryptable": "Entrades que no s'han pogut desxifrar: {count}. Es conserven tal com són, no s'eliminen.",
+      "emptyHint": "Afegeix la teva primera contrasenya o importa-les d'un altre gestor.",
+      "deleteDialogUndo": "Ho pots desfer just després.",
+      "listAria": "Contrasenyes"
     },
     "toasts": {
       "copiedPassword": "Contrasenya copiada al porta-retalls",
@@ -911,7 +927,9 @@
       "copiedTotp": "Codi TOTP copiat al porta-retalls",
       "copyFailed": "No s'ha pogut copiar al porta-retalls",
       "wrongMasterPassword": "Contrasenya mestra incorrecta",
-      "importedPartial": "Importades {imported}, fallides {failed}"
+      "importedPartial": "Importades {imported}, fallides {failed}",
+      "undo": "Desfés",
+      "restoreFailed": "No s'ha pogut restaurar la contrasenya"
     },
     "form": {
       "addTitle": "Contrasenya nova",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "No s'ha pogut actualitzar la contrasenya",
       "totpTooShort": "El secret TOTP és massa curt (mínim 8 caràcters)",
       "totpNotBase32": "El secret TOTP ha de ser Base32 (A–Z, 2–7)",
-      "removeTag": "Elimina l'etiqueta {tag}"
+      "removeTag": "Elimina l'etiqueta {tag}",
+      "totpLabel": "Secret 2FA / TOTP (opcional)",
+      "totpHint": "Enganxa el secret Base32 de la pàgina de configuració 2FA del servei. Es desa xifrat.",
+      "showPassword": "Mostra la contrasenya",
+      "hidePassword": "Amaga la contrasenya"
     },
     "security": {
       "vaultHealth": "Salut del coffre",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Copia l'usuari",
       "openUrl": "Obre l'URL",
-      "strength": "Fortalesa"
+      "strength": "Fortalesa",
+      "passwordChanged": "Contrasenya canviada el {date}",
+      "showNotes": "Mostra les notes",
+      "hideNotes": "Amaga les notes"
     },
     "swipeable": {
       "copy": "Copia",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "No s'han pogut comprovar: {count}",
       "unknownBody": "No s'han verificat perquè la consulta ha fallat. Considera-les desconegudes, no segures.",
       "useGenerator": "Fes servir el generador per crear substituts forts.",
-      "checkAgain": "Torna a comprovar"
+      "checkAgain": "Torna a comprovar",
+      "showEntry": "Mostra {service}"
+    },
+    "detail": {
+      "copyTotp": "Copia el codi 2FA",
+      "copyUsername": "Copia el nom d'usuari",
+      "copyPassword": "Copia la contrasenya",
+      "reveal": "Mostra",
+      "hide": "Amaga",
+      "username": "Nom d'usuari",
+      "password": "Contrasenya",
+      "totp": "Codi 2FA",
+      "website": "Lloc web",
+      "openAndCopy": "Obre i copia la contrasenya",
+      "tags": "Etiquetes",
+      "notes": "Notes",
+      "history": "Historial de contrasenyes",
+      "historyReplaced": "Substituïda el {date}",
+      "created": "Creada el {date}",
+      "updated": "Actualitzada el {date}",
+      "passwordChanged": "Contrasenya canviada el {date}",
+      "favorite": "Afegeix a preferides",
+      "unfavorite": "Treu de preferides",
+      "favoriteBadge": "Preferida",
+      "edit": "Edita",
+      "more": "Més accions",
+      "breached": "Trobada en una filtració",
+      "emptyTitle": "Cap contrasenya seleccionada",
+      "emptyHint": "Tria'n una de la llista o prem N per afegir-ne una."
+    },
+    "shortcuts": {
+      "title": "Dreceres de teclat",
+      "navigate": "Navega",
+      "next": "Entrada següent",
+      "previous": "Entrada anterior",
+      "search": "Cerca",
+      "clear": "Esborra la cerca o deixa d'editar",
+      "copy": "Copia",
+      "copyPassword": "Copia la contrasenya",
+      "copyUsername": "Copia el nom d'usuari",
+      "copyTotp": "Copia el codi 2FA",
+      "openSite": "Obre el lloc i copia la contrasenya",
+      "actions": "Accions",
+      "newEntry": "Contrasenya nova",
+      "edit": "Edita",
+      "favorite": "Preferida",
+      "delete": "Suprimeix",
+      "save": "Desa mentre edites",
+      "lock": "Bloqueja la caixa forta"
     }
   },
   "EnvironmentManager": {

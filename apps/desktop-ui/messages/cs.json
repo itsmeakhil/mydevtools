@@ -873,7 +873,10 @@
         "reused": "Opakovaná",
         "noUrl": "Bez URL",
         "tagsHeading": "Štítky",
-        "allTags": "Všechny štítky"
+        "allTags": "Všechny štítky",
+        "favorites": "Oblíbené",
+        "old": "Starší než 1 rok",
+        "breached": "Uniklá"
       },
       "searchPlaceholderMobile": "Hledat v trezoru...",
       "searchPlaceholderDesktop": "Hledat v trezoru...",
@@ -899,7 +902,20 @@
       "ageAging": "3měs+",
       "ageOld": "6měs+",
       "ageCritical": "1rok+",
-      "clipboardClears": "Schránka se vymaže za {seconds}s"
+      "clipboardClears": "Schránka se vymaže za {seconds}s",
+      "sortName": "Název",
+      "sortDate": "Naposledy upraveno",
+      "sortStrength": "Síla",
+      "sortAria": "Seřadit hesla",
+      "breachCheck": "Kontrola úniků",
+      "breachCheckTitle": "Zkontrolovat hesla proti známým únikům dat",
+      "more": "Další akce",
+      "reset": "Obnovit",
+      "shortcutsHint": "J/K pohyb · ⌘/Ctrl+C kopírovat heslo · O otevřít web · ? všechny zkratky",
+      "undecryptable": "Položky, které nešlo dešifrovat: {count}. Zůstávají beze změny, nejsou smazány.",
+      "emptyHint": "Přidejte první heslo nebo je importujte z jiného správce hesel.",
+      "deleteDialogUndo": "Hned poté to můžete vrátit.",
+      "listAria": "Hesla"
     },
     "toasts": {
       "copiedPassword": "Heslo zkopírováno do schránky",
@@ -911,7 +927,9 @@
       "copiedTotp": "Kód TOTP zkopírován do schránky",
       "copyFailed": "Nepodařilo se zkopírovat do schránky",
       "wrongMasterPassword": "Nesprávné hlavní heslo",
-      "importedPartial": "Importováno {imported}, selhalo {failed}"
+      "importedPartial": "Importováno {imported}, selhalo {failed}",
+      "undo": "Zpět",
+      "restoreFailed": "Heslo nelze obnovit"
     },
     "form": {
       "addTitle": "Nové heslo",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Aktualizace hesla se nezdařila",
       "totpTooShort": "Tajemství TOTP je příliš krátké (minimálně 8 znaků)",
       "totpNotBase32": "Tajemství TOTP musí být Base32 (A–Z, 2–7)",
-      "removeTag": "Odebrat štítek {tag}"
+      "removeTag": "Odebrat štítek {tag}",
+      "totpLabel": "Tajný klíč 2FA / TOTP (volitelné)",
+      "totpHint": "Vložte tajný klíč Base32 ze stránky nastavení 2FA dané služby. Ukládá se šifrovaně.",
+      "showPassword": "Zobrazit heslo",
+      "hidePassword": "Skrýt heslo"
     },
     "security": {
       "vaultHealth": "Stav trezoru",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kopírovat uživatelské jméno",
       "openUrl": "Otevřít URL",
-      "strength": "Síla"
+      "strength": "Síla",
+      "passwordChanged": "Heslo změněno {date}",
+      "showNotes": "Zobrazit poznámky",
+      "hideNotes": "Skrýt poznámky"
     },
     "swipeable": {
       "copy": "Kopírovat",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Nepodařilo se zkontrolovat: {count}",
       "unknownBody": "Tato nebyla ověřena, protože dotaz selhal. Považujte je za neznámá, ne za bezpečná.",
       "useGenerator": "Použijte generátor hesel k vytvoření silných náhrad.",
-      "checkAgain": "Zkontrolovat znovu"
+      "checkAgain": "Zkontrolovat znovu",
+      "showEntry": "Zobrazit {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopírovat kód 2FA",
+      "copyUsername": "Kopírovat uživatelské jméno",
+      "copyPassword": "Kopírovat heslo",
+      "reveal": "Zobrazit",
+      "hide": "Skrýt",
+      "username": "Uživatelské jméno",
+      "password": "Heslo",
+      "totp": "Kód 2FA",
+      "website": "Web",
+      "openAndCopy": "Otevřít a zkopírovat heslo",
+      "tags": "Štítky",
+      "notes": "Poznámky",
+      "history": "Historie hesel",
+      "historyReplaced": "Nahrazeno {date}",
+      "created": "Vytvořeno {date}",
+      "updated": "Upraveno {date}",
+      "passwordChanged": "Heslo změněno {date}",
+      "favorite": "Přidat do oblíbených",
+      "unfavorite": "Odebrat z oblíbených",
+      "favoriteBadge": "Oblíbené",
+      "edit": "Upravit",
+      "more": "Další akce",
+      "breached": "Nalezeno v úniku",
+      "emptyTitle": "Není vybráno žádné heslo",
+      "emptyHint": "Vyberte ze seznamu, nebo stiskněte N a přidejte nové."
+    },
+    "shortcuts": {
+      "title": "Klávesové zkratky",
+      "navigate": "Navigace",
+      "next": "Další položka",
+      "previous": "Předchozí položka",
+      "search": "Hledat",
+      "clear": "Vymazat hledání nebo ukončit úpravy",
+      "copy": "Kopírování",
+      "copyPassword": "Kopírovat heslo",
+      "copyUsername": "Kopírovat uživatelské jméno",
+      "copyTotp": "Kopírovat kód 2FA",
+      "openSite": "Otevřít web a zkopírovat heslo",
+      "actions": "Akce",
+      "newEntry": "Nové heslo",
+      "edit": "Upravit",
+      "favorite": "Oblíbené",
+      "delete": "Smazat",
+      "save": "Uložit při úpravách",
+      "lock": "Zamknout trezor"
     }
   },
   "EnvironmentManager": {

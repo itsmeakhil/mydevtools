@@ -873,7 +873,10 @@
         "reused": "Gjenbrukte",
         "noUrl": "Ingen URL",
         "tagsHeading": "Merkelapper",
-        "allTags": "Alle merkelapper"
+        "allTags": "Alle merkelapper",
+        "favorites": "Favoritter",
+        "old": "1 år eller eldre",
+        "breached": "Lekket"
       },
       "searchPlaceholderMobile": "Søk i hvelvet ditt...",
       "searchPlaceholderDesktop": "Søk i hvelv...",
@@ -899,7 +902,20 @@
       "ageAging": "3mnd+",
       "ageOld": "6mnd+",
       "ageCritical": "1år+",
-      "clipboardClears": "Utklippstavlen tømmes om {seconds}s"
+      "clipboardClears": "Utklippstavlen tømmes om {seconds}s",
+      "sortName": "Navn",
+      "sortDate": "Sist oppdatert",
+      "sortStrength": "Styrke",
+      "sortAria": "Sorter passord",
+      "breachCheck": "Lekkasjesjekk",
+      "breachCheckTitle": "Sjekk passord mot kjente datalekkasjer",
+      "more": "Flere handlinger",
+      "reset": "Tilbakestill",
+      "shortcutsHint": "J/K flytt · ⌘/Ctrl+C kopier passord · O åpne side · ? alle snarveier",
+      "undecryptable": "Oppføringer som ikke kunne dekrypteres: {count}. De beholdes som de er og slettes ikke.",
+      "emptyHint": "Legg til ditt første passord, eller importer fra en annen passordbehandler.",
+      "deleteDialogUndo": "Du kan angre rett etterpå.",
+      "listAria": "Passord"
     },
     "toasts": {
       "copiedPassword": "Passord kopiert til utklippstavle",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-kode kopiert til utklippstavlen",
       "copyFailed": "Kunne ikke kopiere til utklippstavlen",
       "wrongMasterPassword": "Feil hovedpassord",
-      "importedPartial": "{imported} importert, {failed} mislyktes"
+      "importedPartial": "{imported} importert, {failed} mislyktes",
+      "undo": "Angre",
+      "restoreFailed": "Kunne ikke gjenopprette passordet"
     },
     "form": {
       "addTitle": "Legg til nytt passord",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Kunne ikke oppdatere passord",
       "totpTooShort": "TOTP-hemmeligheten er for kort (minst 8 tegn)",
       "totpNotBase32": "TOTP-hemmeligheten må være Base32 (A–Z, 2–7)",
-      "removeTag": "Fjern etikett {tag}"
+      "removeTag": "Fjern etikett {tag}",
+      "totpLabel": "2FA-/TOTP-hemmelighet (valgfritt)",
+      "totpHint": "Lim inn Base32-hemmeligheten fra tjenestens 2FA-oppsettside. Lagres kryptert.",
+      "showPassword": "Vis passord",
+      "hidePassword": "Skjul passord"
     },
     "security": {
       "vaultHealth": "Hvelvhelse",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kopier brukernavn",
       "openUrl": "Åpne URL",
-      "strength": "Styrke"
+      "strength": "Styrke",
+      "passwordChanged": "Passord endret {date}",
+      "showNotes": "Vis notater",
+      "hideNotes": "Skjul notater"
     },
     "swipeable": {
       "copy": "Kopier",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kunne ikke sjekkes: {count}",
       "unknownBody": "Disse ble ikke bekreftet fordi oppslaget mislyktes. Behandle dem som ukjente, ikke som trygge.",
       "useGenerator": "Bruk passordgeneratoren til å lage sterke erstatninger.",
-      "checkAgain": "Sjekk igjen"
+      "checkAgain": "Sjekk igjen",
+      "showEntry": "Vis {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopier 2FA-kode",
+      "copyUsername": "Kopier brukernavn",
+      "copyPassword": "Kopier passord",
+      "reveal": "Vis",
+      "hide": "Skjul",
+      "username": "Brukernavn",
+      "password": "Passord",
+      "totp": "2FA-kode",
+      "website": "Nettsted",
+      "openAndCopy": "Åpne og kopier passord",
+      "tags": "Etiketter",
+      "notes": "Notater",
+      "history": "Passordhistorikk",
+      "historyReplaced": "Erstattet {date}",
+      "created": "Opprettet {date}",
+      "updated": "Oppdatert {date}",
+      "passwordChanged": "Passord endret {date}",
+      "favorite": "Legg til i favoritter",
+      "unfavorite": "Fjern fra favoritter",
+      "favoriteBadge": "Favoritt",
+      "edit": "Rediger",
+      "more": "Flere handlinger",
+      "breached": "Funnet i en lekkasje",
+      "emptyTitle": "Ingen passord valgt",
+      "emptyHint": "Velg ett fra listen, eller trykk N for å legge til."
+    },
+    "shortcuts": {
+      "title": "Hurtigtaster",
+      "navigate": "Naviger",
+      "next": "Neste oppføring",
+      "previous": "Forrige oppføring",
+      "search": "Søk",
+      "clear": "Tøm søk eller avslutt redigering",
+      "copy": "Kopier",
+      "copyPassword": "Kopier passord",
+      "copyUsername": "Kopier brukernavn",
+      "copyTotp": "Kopier 2FA-kode",
+      "openSite": "Åpne side og kopier passord",
+      "actions": "Handlinger",
+      "newEntry": "Nytt passord",
+      "edit": "Rediger",
+      "favorite": "Favoritt",
+      "delete": "Slett",
+      "save": "Lagre under redigering",
+      "lock": "Lås hvelvet"
     }
   },
   "EnvironmentManager": {

@@ -873,7 +873,10 @@
         "reused": "Dipakai ulang",
         "noUrl": "Tanpa URL",
         "tagsHeading": "Tag",
-        "allTags": "Semua tag"
+        "allTags": "Semua tag",
+        "favorites": "Favorit",
+        "old": "1 tahun atau lebih",
+        "breached": "Bocor"
       },
       "searchPlaceholderMobile": "Cari brankas Anda...",
       "searchPlaceholderDesktop": "Cari brankas...",
@@ -899,7 +902,20 @@
       "ageAging": "3bln+",
       "ageOld": "6bln+",
       "ageCritical": "1thn+",
-      "clipboardClears": "Papan klip dibersihkan dalam {seconds}d"
+      "clipboardClears": "Papan klip dibersihkan dalam {seconds}d",
+      "sortName": "Nama",
+      "sortDate": "Terakhir diperbarui",
+      "sortStrength": "Kekuatan",
+      "sortAria": "Urutkan kata sandi",
+      "breachCheck": "Cek kebocoran",
+      "breachCheckTitle": "Periksa kata sandi terhadap kebocoran data yang diketahui",
+      "more": "Tindakan lain",
+      "reset": "Atur ulang",
+      "shortcutsHint": "J/K pindah · ⌘/Ctrl+C salin kata sandi · O buka situs · ? semua pintasan",
+      "undecryptable": "Entri yang tidak bisa didekripsi: {count}. Disimpan apa adanya, tidak dihapus.",
+      "emptyHint": "Tambahkan kata sandi pertama Anda, atau impor dari pengelola kata sandi lain.",
+      "deleteDialogUndo": "Anda bisa membatalkannya tepat setelahnya.",
+      "listAria": "Kata sandi"
     },
     "toasts": {
       "copiedPassword": "Kata sandi disalin ke papan klip",
@@ -911,7 +927,9 @@
       "copiedTotp": "Kode TOTP disalin ke papan klip",
       "copyFailed": "Tidak dapat menyalin ke papan klip",
       "wrongMasterPassword": "Kata sandi utama salah",
-      "importedPartial": "{imported} diimpor, {failed} gagal"
+      "importedPartial": "{imported} diimpor, {failed} gagal",
+      "undo": "Urungkan",
+      "restoreFailed": "Gagal memulihkan kata sandi"
     },
     "form": {
       "addTitle": "Kata sandi baru",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Gagal memperbarui kata sandi",
       "totpTooShort": "Rahasia TOTP terlalu pendek (minimal 8 karakter)",
       "totpNotBase32": "Rahasia TOTP harus Base32 (A–Z, 2–7)",
-      "removeTag": "Hapus tag {tag}"
+      "removeTag": "Hapus tag {tag}",
+      "totpLabel": "Rahasia 2FA / TOTP (opsional)",
+      "totpHint": "Tempel rahasia Base32 dari halaman penyiapan 2FA layanan. Disimpan terenkripsi.",
+      "showPassword": "Tampilkan kata sandi",
+      "hidePassword": "Sembunyikan kata sandi"
     },
     "security": {
       "vaultHealth": "Kesehatan lemari besi",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Salin nama pengguna",
       "openUrl": "Buka URL",
-      "strength": "Kekuatan"
+      "strength": "Kekuatan",
+      "passwordChanged": "Kata sandi diubah {date}",
+      "showNotes": "Tampilkan catatan",
+      "hideNotes": "Sembunyikan catatan"
     },
     "swipeable": {
       "copy": "Tembusan",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Tidak dapat diperiksa: {count}",
       "unknownBody": "Ini tidak terverifikasi karena pencarian gagal. Anggap tidak diketahui, bukan aman.",
       "useGenerator": "Gunakan generator kata sandi untuk membuat pengganti yang kuat.",
-      "checkAgain": "Periksa lagi"
+      "checkAgain": "Periksa lagi",
+      "showEntry": "Tampilkan {service}"
+    },
+    "detail": {
+      "copyTotp": "Salin kode 2FA",
+      "copyUsername": "Salin nama pengguna",
+      "copyPassword": "Salin kata sandi",
+      "reveal": "Tampilkan",
+      "hide": "Sembunyikan",
+      "username": "Nama pengguna",
+      "password": "Kata sandi",
+      "totp": "Kode 2FA",
+      "website": "Situs web",
+      "openAndCopy": "Buka dan salin kata sandi",
+      "tags": "Tag",
+      "notes": "Catatan",
+      "history": "Riwayat kata sandi",
+      "historyReplaced": "Diganti {date}",
+      "created": "Dibuat {date}",
+      "updated": "Diperbarui {date}",
+      "passwordChanged": "Kata sandi diubah {date}",
+      "favorite": "Tambahkan ke favorit",
+      "unfavorite": "Hapus dari favorit",
+      "favoriteBadge": "Favorit",
+      "edit": "Edit",
+      "more": "Tindakan lain",
+      "breached": "Ditemukan dalam kebocoran",
+      "emptyTitle": "Tidak ada kata sandi dipilih",
+      "emptyHint": "Pilih satu dari daftar, atau tekan N untuk menambah."
+    },
+    "shortcuts": {
+      "title": "Pintasan keyboard",
+      "navigate": "Navigasi",
+      "next": "Entri berikutnya",
+      "previous": "Entri sebelumnya",
+      "search": "Cari",
+      "clear": "Hapus pencarian atau berhenti mengedit",
+      "copy": "Salin",
+      "copyPassword": "Salin kata sandi",
+      "copyUsername": "Salin nama pengguna",
+      "copyTotp": "Salin kode 2FA",
+      "openSite": "Buka situs dan salin kata sandi",
+      "actions": "Tindakan",
+      "newEntry": "Kata sandi baru",
+      "edit": "Edit",
+      "favorite": "Favorit",
+      "delete": "Hapus",
+      "save": "Simpan saat mengedit",
+      "lock": "Kunci brankas"
     }
   },
   "EnvironmentManager": {

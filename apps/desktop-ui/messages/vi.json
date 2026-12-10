@@ -873,7 +873,10 @@
         "reused": "Dùng lại",
         "noUrl": "Không có URL",
         "tagsHeading": "Thẻ",
-        "allTags": "Tất cả thẻ"
+        "allTags": "Tất cả thẻ",
+        "favorites": "Yêu thích",
+        "old": "Từ 1 năm trở lên",
+        "breached": "Bị rò rỉ"
       },
       "searchPlaceholderMobile": "Tìm trong kho...",
       "searchPlaceholderDesktop": "Tìm trong kho...",
@@ -899,7 +902,20 @@
       "ageAging": "3th+",
       "ageOld": "6th+",
       "ageCritical": "1năm+",
-      "clipboardClears": "Bảng nhớ tạm sẽ được xóa sau {seconds}s"
+      "clipboardClears": "Bảng nhớ tạm sẽ được xóa sau {seconds}s",
+      "sortName": "Tên",
+      "sortDate": "Cập nhật gần nhất",
+      "sortStrength": "Độ mạnh",
+      "sortAria": "Sắp xếp mật khẩu",
+      "breachCheck": "Kiểm tra rò rỉ",
+      "breachCheckTitle": "Đối chiếu mật khẩu với các vụ rò rỉ dữ liệu đã biết",
+      "more": "Thao tác khác",
+      "reset": "Đặt lại",
+      "shortcutsHint": "J/K di chuyển · ⌘/Ctrl+C sao chép mật khẩu · O mở trang · ? mọi phím tắt",
+      "undecryptable": "Mục không giải mã được: {count}. Chúng được giữ nguyên, không bị xóa.",
+      "emptyHint": "Thêm mật khẩu đầu tiên, hoặc nhập từ trình quản lý mật khẩu khác.",
+      "deleteDialogUndo": "Bạn có thể hoàn tác ngay sau đó.",
+      "listAria": "Mật khẩu"
     },
     "toasts": {
       "copiedPassword": "Đã sao chép mật khẩu vào bộ nhớ tạm",
@@ -911,7 +927,9 @@
       "copiedTotp": "Đã sao chép mã TOTP",
       "copyFailed": "Không thể sao chép vào bảng nhớ tạm",
       "wrongMasterPassword": "Mật khẩu chính không đúng",
-      "importedPartial": "Đã nhập {imported}, thất bại {failed}"
+      "importedPartial": "Đã nhập {imported}, thất bại {failed}",
+      "undo": "Hoàn tác",
+      "restoreFailed": "Không thể khôi phục mật khẩu"
     },
     "form": {
       "addTitle": "Thêm mật khẩu mới",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Không thể cập nhật mật khẩu",
       "totpTooShort": "Khóa bí mật TOTP quá ngắn (tối thiểu 8 ký tự)",
       "totpNotBase32": "Khóa bí mật TOTP phải ở dạng Base32 (A–Z, 2–7)",
-      "removeTag": "Xóa thẻ {tag}"
+      "removeTag": "Xóa thẻ {tag}",
+      "totpLabel": "Khóa bí mật 2FA / TOTP (tùy chọn)",
+      "totpHint": "Dán khóa bí mật Base32 từ trang thiết lập 2FA của dịch vụ. Được lưu dạng mã hóa.",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu"
     },
     "security": {
       "vaultHealth": "Sức khỏe kho",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Sao chép tên đăng nhập",
       "openUrl": "Mở URL",
-      "strength": "Độ mạnh"
+      "strength": "Độ mạnh",
+      "passwordChanged": "Đổi mật khẩu {date}",
+      "showNotes": "Hiện ghi chú",
+      "hideNotes": "Ẩn ghi chú"
     },
     "swipeable": {
       "copy": "Sao chép",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Không kiểm tra được: {count}",
       "unknownBody": "Chúng chưa được xác minh vì tra cứu thất bại. Hãy coi là chưa rõ, không phải an toàn.",
       "useGenerator": "Dùng trình tạo mật khẩu để tạo bản thay thế mạnh.",
-      "checkAgain": "Kiểm tra lại"
+      "checkAgain": "Kiểm tra lại",
+      "showEntry": "Hiện {service}"
+    },
+    "detail": {
+      "copyTotp": "Sao chép mã 2FA",
+      "copyUsername": "Sao chép tên người dùng",
+      "copyPassword": "Sao chép mật khẩu",
+      "reveal": "Hiện",
+      "hide": "Ẩn",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "totp": "Mã 2FA",
+      "website": "Trang web",
+      "openAndCopy": "Mở và sao chép mật khẩu",
+      "tags": "Thẻ",
+      "notes": "Ghi chú",
+      "history": "Lịch sử mật khẩu",
+      "historyReplaced": "Đã thay {date}",
+      "created": "Tạo {date}",
+      "updated": "Cập nhật {date}",
+      "passwordChanged": "Đổi mật khẩu {date}",
+      "favorite": "Thêm vào yêu thích",
+      "unfavorite": "Bỏ khỏi yêu thích",
+      "favoriteBadge": "Yêu thích",
+      "edit": "Sửa",
+      "more": "Thao tác khác",
+      "breached": "Có trong vụ rò rỉ",
+      "emptyTitle": "Chưa chọn mật khẩu",
+      "emptyHint": "Chọn một mục trong danh sách, hoặc nhấn N để thêm."
+    },
+    "shortcuts": {
+      "title": "Phím tắt",
+      "navigate": "Điều hướng",
+      "next": "Mục tiếp theo",
+      "previous": "Mục trước",
+      "search": "Tìm kiếm",
+      "clear": "Xóa tìm kiếm hoặc thôi sửa",
+      "copy": "Sao chép",
+      "copyPassword": "Sao chép mật khẩu",
+      "copyUsername": "Sao chép tên người dùng",
+      "copyTotp": "Sao chép mã 2FA",
+      "openSite": "Mở trang và sao chép mật khẩu",
+      "actions": "Thao tác",
+      "newEntry": "Mật khẩu mới",
+      "edit": "Sửa",
+      "favorite": "Yêu thích",
+      "delete": "Xóa",
+      "save": "Lưu khi đang sửa",
+      "lock": "Khóa kho"
     }
   },
   "EnvironmentManager": {

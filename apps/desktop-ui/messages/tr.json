@@ -873,7 +873,10 @@
         "reused": "Tekrar kullanılan",
         "noUrl": "URL yok",
         "tagsHeading": "Etiketler",
-        "allTags": "Tüm etiketler"
+        "allTags": "Tüm etiketler",
+        "favorites": "Favoriler",
+        "old": "1 yıl veya daha eski",
+        "breached": "Sızdırılmış"
       },
       "searchPlaceholderMobile": "Kasanızda arayın...",
       "searchPlaceholderDesktop": "Kasada ara...",
@@ -899,7 +902,20 @@
       "ageAging": "3ay+",
       "ageOld": "6ay+",
       "ageCritical": "1yıl+",
-      "clipboardClears": "Pano {seconds} sn içinde temizlenecek"
+      "clipboardClears": "Pano {seconds} sn içinde temizlenecek",
+      "sortName": "Ad",
+      "sortDate": "Son güncelleme",
+      "sortStrength": "Güç",
+      "sortAria": "Parolaları sırala",
+      "breachCheck": "Sızıntı kontrolü",
+      "breachCheckTitle": "Parolaları bilinen veri sızıntılarına karşı kontrol et",
+      "more": "Diğer işlemler",
+      "reset": "Sıfırla",
+      "shortcutsHint": "J/K gezin · ⌘/Ctrl+C parolayı kopyala · O siteyi aç · ? tüm kısayollar",
+      "undecryptable": "Şifresi çözülemeyen kayıtlar: {count}. Olduğu gibi korunur, silinmez.",
+      "emptyHint": "İlk parolanızı ekleyin ya da başka bir parola yöneticisinden içe aktarın.",
+      "deleteDialogUndo": "Hemen ardından geri alabilirsiniz.",
+      "listAria": "Parolalar"
     },
     "toasts": {
       "copiedPassword": "Şifre panoya kopyalandı",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP kodu panoya kopyalandı",
       "copyFailed": "Panoya kopyalanamadı",
       "wrongMasterPassword": "Ana parola yanlış",
-      "importedPartial": "{imported} içe aktarıldı, {failed} başarısız"
+      "importedPartial": "{imported} içe aktarıldı, {failed} başarısız",
+      "undo": "Geri al",
+      "restoreFailed": "Parola geri yüklenemedi"
     },
     "form": {
       "addTitle": "Yeni şifre ekle",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Şifre güncellenemedi",
       "totpTooShort": "TOTP gizli anahtarı çok kısa (en az 8 karakter)",
       "totpNotBase32": "TOTP gizli anahtarı Base32 olmalı (A–Z, 2–7)",
-      "removeTag": "{tag} etiketini kaldır"
+      "removeTag": "{tag} etiketini kaldır",
+      "totpLabel": "2FA / TOTP gizli anahtarı (isteğe bağlı)",
+      "totpHint": "Hizmetin 2FA kurulum sayfasındaki Base32 gizli anahtarını yapıştırın. Şifreli saklanır.",
+      "showPassword": "Parolayı göster",
+      "hidePassword": "Parolayı gizle"
     },
     "security": {
       "vaultHealth": "Kasa sağlığı",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kullanıcı adını kopyala",
       "openUrl": "URL'yi aç",
-      "strength": "Güç"
+      "strength": "Güç",
+      "passwordChanged": "Parola değişti: {date}",
+      "showNotes": "Notları göster",
+      "hideNotes": "Notları gizle"
     },
     "swipeable": {
       "copy": "Kopyala",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kontrol edilemedi: {count}",
       "unknownBody": "Sorgu başarısız olduğu için doğrulanmadılar. Güvenli değil, bilinmiyor olarak değerlendirin.",
       "useGenerator": "Güçlü alternatifler için parola üretecini kullanın.",
-      "checkAgain": "Tekrar kontrol et"
+      "checkAgain": "Tekrar kontrol et",
+      "showEntry": "{service} göster"
+    },
+    "detail": {
+      "copyTotp": "2FA kodunu kopyala",
+      "copyUsername": "Kullanıcı adını kopyala",
+      "copyPassword": "Parolayı kopyala",
+      "reveal": "Göster",
+      "hide": "Gizle",
+      "username": "Kullanıcı adı",
+      "password": "Parola",
+      "totp": "2FA kodu",
+      "website": "Web sitesi",
+      "openAndCopy": "Aç ve parolayı kopyala",
+      "tags": "Etiketler",
+      "notes": "Notlar",
+      "history": "Parola geçmişi",
+      "historyReplaced": "Değiştirildi: {date}",
+      "created": "Oluşturuldu: {date}",
+      "updated": "Güncellendi: {date}",
+      "passwordChanged": "Parola değişti: {date}",
+      "favorite": "Favorilere ekle",
+      "unfavorite": "Favorilerden çıkar",
+      "favoriteBadge": "Favori",
+      "edit": "Düzenle",
+      "more": "Diğer işlemler",
+      "breached": "Bir sızıntıda bulundu",
+      "emptyTitle": "Parola seçilmedi",
+      "emptyHint": "Listeden birini seçin ya da eklemek için N'ye basın."
+    },
+    "shortcuts": {
+      "title": "Klavye kısayolları",
+      "navigate": "Gezinme",
+      "next": "Sonraki kayıt",
+      "previous": "Önceki kayıt",
+      "search": "Ara",
+      "clear": "Aramayı temizle veya düzenlemeyi bitir",
+      "copy": "Kopyalama",
+      "copyPassword": "Parolayı kopyala",
+      "copyUsername": "Kullanıcı adını kopyala",
+      "copyTotp": "2FA kodunu kopyala",
+      "openSite": "Siteyi aç ve parolayı kopyala",
+      "actions": "İşlemler",
+      "newEntry": "Yeni parola",
+      "edit": "Düzenle",
+      "favorite": "Favori",
+      "delete": "Sil",
+      "save": "Düzenlerken kaydet",
+      "lock": "Kasayı kilitle"
     }
   },
   "EnvironmentManager": {

@@ -873,7 +873,10 @@
         "reused": "Genbrugte",
         "noUrl": "Ingen URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle tags"
+        "allTags": "Alle tags",
+        "favorites": "Favoritter",
+        "old": "1 år eller ældre",
+        "breached": "Lækket"
       },
       "searchPlaceholderMobile": "Søg i din boks...",
       "searchPlaceholderDesktop": "Søg i boksen...",
@@ -899,7 +902,20 @@
       "ageAging": "3md+",
       "ageOld": "6md+",
       "ageCritical": "1år+",
-      "clipboardClears": "Udklipsholderen ryddes om {seconds}s"
+      "clipboardClears": "Udklipsholderen ryddes om {seconds}s",
+      "sortName": "Navn",
+      "sortDate": "Senest opdateret",
+      "sortStrength": "Styrke",
+      "sortAria": "Sortér adgangskoder",
+      "breachCheck": "Lækagetjek",
+      "breachCheckTitle": "Tjek adgangskoder mod kendte datalæk",
+      "more": "Flere handlinger",
+      "reset": "Nulstil",
+      "shortcutsHint": "J/K flyt · ⌘/Ctrl+C kopiér adgangskode · O åbn side · ? alle genveje",
+      "undecryptable": "Poster, der ikke kunne dekrypteres: {count}. De bevares uændret og slettes ikke.",
+      "emptyHint": "Tilføj din første adgangskode, eller importér fra en anden adgangskodemanager.",
+      "deleteDialogUndo": "Du kan fortryde det lige bagefter.",
+      "listAria": "Adgangskoder"
     },
     "toasts": {
       "copiedPassword": "Adgangskode kopieret til udklipsholder",
@@ -911,7 +927,9 @@
       "copiedTotp": "TOTP-kode kopieret til udklipsholderen",
       "copyFailed": "Kunne ikke kopiere til udklipsholderen",
       "wrongMasterPassword": "Forkert hovedadgangskode",
-      "importedPartial": "Importeret {imported}, mislykkedes {failed}"
+      "importedPartial": "Importeret {imported}, mislykkedes {failed}",
+      "undo": "Fortryd",
+      "restoreFailed": "Adgangskoden kunne ikke gendannes"
     },
     "form": {
       "addTitle": "Tilføj ny adgangskode",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Kunne ikke opdatere adgangskoden",
       "totpTooShort": "TOTP-hemmeligheden er for kort (mindst 8 tegn)",
       "totpNotBase32": "TOTP-hemmeligheden skal være Base32 (A–Z, 2–7)",
-      "removeTag": "Fjern tag {tag}"
+      "removeTag": "Fjern tag {tag}",
+      "totpLabel": "2FA / TOTP-hemmelighed (valgfri)",
+      "totpHint": "Indsæt Base32-hemmeligheden fra tjenestens 2FA-opsætningsside. Gemmes krypteret.",
+      "showPassword": "Vis adgangskode",
+      "hidePassword": "Skjul adgangskode"
     },
     "security": {
       "vaultHealth": "Vault sundhed",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Kopiér brugernavn",
       "openUrl": "Åbn URL",
-      "strength": "Styrke"
+      "strength": "Styrke",
+      "passwordChanged": "Adgangskode ændret {date}",
+      "showNotes": "Vis noter",
+      "hideNotes": "Skjul noter"
     },
     "swipeable": {
       "copy": "Kopi",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Kunne ikke kontrolleres: {count}",
       "unknownBody": "Disse blev ikke bekræftet, fordi opslaget mislykkedes. Betragt dem som ukendte, ikke som sikre.",
       "useGenerator": "Brug adgangskodegeneratoren til at lave stærke erstatninger.",
-      "checkAgain": "Kontrollér igen"
+      "checkAgain": "Kontrollér igen",
+      "showEntry": "Vis {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopiér 2FA-kode",
+      "copyUsername": "Kopiér brugernavn",
+      "copyPassword": "Kopiér adgangskode",
+      "reveal": "Vis",
+      "hide": "Skjul",
+      "username": "Brugernavn",
+      "password": "Adgangskode",
+      "totp": "2FA-kode",
+      "website": "Websted",
+      "openAndCopy": "Åbn og kopiér adgangskode",
+      "tags": "Mærker",
+      "notes": "Noter",
+      "history": "Adgangskodehistorik",
+      "historyReplaced": "Erstattet {date}",
+      "created": "Oprettet {date}",
+      "updated": "Opdateret {date}",
+      "passwordChanged": "Adgangskode ændret {date}",
+      "favorite": "Tilføj til favoritter",
+      "unfavorite": "Fjern fra favoritter",
+      "favoriteBadge": "Favorit",
+      "edit": "Redigér",
+      "more": "Flere handlinger",
+      "breached": "Fundet i et læk",
+      "emptyTitle": "Ingen adgangskode valgt",
+      "emptyHint": "Vælg en på listen, eller tryk N for at tilføje en."
+    },
+    "shortcuts": {
+      "title": "Tastaturgenveje",
+      "navigate": "Navigér",
+      "next": "Næste post",
+      "previous": "Forrige post",
+      "search": "Søg",
+      "clear": "Ryd søgning eller stop redigering",
+      "copy": "Kopiér",
+      "copyPassword": "Kopiér adgangskode",
+      "copyUsername": "Kopiér brugernavn",
+      "copyTotp": "Kopiér 2FA-kode",
+      "openSite": "Åbn side og kopiér adgangskode",
+      "actions": "Handlinger",
+      "newEntry": "Ny adgangskode",
+      "edit": "Redigér",
+      "favorite": "Favorit",
+      "delete": "Slet",
+      "save": "Gem under redigering",
+      "lock": "Lås boksen"
     }
   },
   "EnvironmentManager": {

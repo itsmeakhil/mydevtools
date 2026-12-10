@@ -873,7 +873,10 @@
         "reused": "Powtórzone",
         "noUrl": "Bez adresu URL",
         "tagsHeading": "Tagi",
-        "allTags": "Wszystkie tagi"
+        "allTags": "Wszystkie tagi",
+        "favorites": "Ulubione",
+        "old": "Starsze niż rok",
+        "breached": "Wyciekłe"
       },
       "searchPlaceholderMobile": "Search your vault...",
       "searchPlaceholderDesktop": "Search vault...",
@@ -899,7 +902,20 @@
       "ageAging": "3mies+",
       "ageOld": "6mies+",
       "ageCritical": "1rok+",
-      "clipboardClears": "Schowek zostanie wyczyszczony za {seconds}s"
+      "clipboardClears": "Schowek zostanie wyczyszczony za {seconds}s",
+      "sortName": "Nazwa",
+      "sortDate": "Ostatnia zmiana",
+      "sortStrength": "Siła",
+      "sortAria": "Sortuj hasła",
+      "breachCheck": "Sprawdzenie wycieków",
+      "breachCheckTitle": "Sprawdź hasła w znanych wyciekach danych",
+      "more": "Więcej działań",
+      "reset": "Resetuj",
+      "shortcutsHint": "J/K ruch · ⌘/Ctrl+C kopiuj hasło · O otwórz stronę · ? wszystkie skróty",
+      "undecryptable": "Wpisy, których nie udało się odszyfrować: {count}. Pozostają bez zmian, nie są usuwane.",
+      "emptyHint": "Dodaj pierwsze hasło lub zaimportuj je z innego menedżera haseł.",
+      "deleteDialogUndo": "Możesz to cofnąć zaraz potem.",
+      "listAria": "Hasła"
     },
     "toasts": {
       "copiedPassword": "Password copied to clipboard",
@@ -911,7 +927,9 @@
       "copiedTotp": "Skopiowano kod TOTP do schowka",
       "copyFailed": "Nie udało się skopiować do schowka",
       "wrongMasterPassword": "Nieprawidłowe hasło główne",
-      "importedPartial": "Zaimportowano {imported}, nie powiodło się {failed}"
+      "importedPartial": "Zaimportowano {imported}, nie powiodło się {failed}",
+      "undo": "Cofnij",
+      "restoreFailed": "Nie udało się przywrócić hasła"
     },
     "form": {
       "addTitle": "Add new password",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Failed to update password",
       "totpTooShort": "Sekret TOTP jest za krótki (minimum 8 znaków)",
       "totpNotBase32": "Sekret TOTP musi być w Base32 (A–Z, 2–7)",
-      "removeTag": "Usuń tag {tag}"
+      "removeTag": "Usuń tag {tag}",
+      "totpLabel": "Sekret 2FA / TOTP (opcjonalnie)",
+      "totpHint": "Wklej sekret Base32 ze strony konfiguracji 2FA usługi. Przechowywany w postaci zaszyfrowanej.",
+      "showPassword": "Pokaż hasło",
+      "hidePassword": "Ukryj hasło"
     },
     "security": {
       "vaultHealth": "Vault health",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Copy username",
       "openUrl": "Open URL",
-      "strength": "Strength"
+      "strength": "Strength",
+      "passwordChanged": "Hasło zmienione {date}",
+      "showNotes": "Pokaż notatki",
+      "hideNotes": "Ukryj notatki"
     },
     "swipeable": {
       "copy": "Copy",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Nie udało się sprawdzić: {count}",
       "unknownBody": "Nie zostały zweryfikowane, bo zapytanie się nie powiodło. Traktuj je jako nieznane, nie jako bezpieczne.",
       "useGenerator": "Użyj generatora, aby utworzyć silne zamienniki.",
-      "checkAgain": "Sprawdź ponownie"
+      "checkAgain": "Sprawdź ponownie",
+      "showEntry": "Pokaż {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopiuj kod 2FA",
+      "copyUsername": "Kopiuj nazwę użytkownika",
+      "copyPassword": "Kopiuj hasło",
+      "reveal": "Pokaż",
+      "hide": "Ukryj",
+      "username": "Nazwa użytkownika",
+      "password": "Hasło",
+      "totp": "Kod 2FA",
+      "website": "Strona",
+      "openAndCopy": "Otwórz i skopiuj hasło",
+      "tags": "Tagi",
+      "notes": "Notatki",
+      "history": "Historia haseł",
+      "historyReplaced": "Zastąpione {date}",
+      "created": "Utworzone {date}",
+      "updated": "Zmienione {date}",
+      "passwordChanged": "Hasło zmienione {date}",
+      "favorite": "Dodaj do ulubionych",
+      "unfavorite": "Usuń z ulubionych",
+      "favoriteBadge": "Ulubione",
+      "edit": "Edytuj",
+      "more": "Więcej działań",
+      "breached": "Znalezione w wycieku",
+      "emptyTitle": "Nie wybrano hasła",
+      "emptyHint": "Wybierz z listy lub naciśnij N, aby dodać."
+    },
+    "shortcuts": {
+      "title": "Skróty klawiszowe",
+      "navigate": "Nawigacja",
+      "next": "Następny wpis",
+      "previous": "Poprzedni wpis",
+      "search": "Szukaj",
+      "clear": "Wyczyść wyszukiwanie lub zakończ edycję",
+      "copy": "Kopiowanie",
+      "copyPassword": "Kopiuj hasło",
+      "copyUsername": "Kopiuj nazwę użytkownika",
+      "copyTotp": "Kopiuj kod 2FA",
+      "openSite": "Otwórz stronę i skopiuj hasło",
+      "actions": "Działania",
+      "newEntry": "Nowe hasło",
+      "edit": "Edytuj",
+      "favorite": "Ulubione",
+      "delete": "Usuń",
+      "save": "Zapisz podczas edycji",
+      "lock": "Zablokuj sejf"
     }
   },
   "EnvironmentManager": {

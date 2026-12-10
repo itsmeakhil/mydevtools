@@ -873,7 +873,10 @@
         "reused": "Diguna semula",
         "noUrl": "Tiada URL",
         "tagsHeading": "Tag",
-        "allTags": "Semua tag"
+        "allTags": "Semua tag",
+        "favorites": "Kegemaran",
+        "old": "1 tahun atau lebih",
+        "breached": "Bocor"
       },
       "searchPlaceholderMobile": "Cari peti besi anda...",
       "searchPlaceholderDesktop": "Cari peti besi...",
@@ -899,7 +902,20 @@
       "ageAging": "3bln+",
       "ageOld": "6bln+",
       "ageCritical": "1thn+",
-      "clipboardClears": "Papan keratan dikosongkan dalam {seconds}s"
+      "clipboardClears": "Papan keratan dikosongkan dalam {seconds}s",
+      "sortName": "Nama",
+      "sortDate": "Terakhir dikemas kini",
+      "sortStrength": "Kekuatan",
+      "sortAria": "Isih kata laluan",
+      "breachCheck": "Semakan kebocoran",
+      "breachCheckTitle": "Semak kata laluan dengan kebocoran data yang diketahui",
+      "more": "Tindakan lain",
+      "reset": "Tetap semula",
+      "shortcutsHint": "J/K gerak · ⌘/Ctrl+C salin kata laluan · O buka laman · ? semua pintasan",
+      "undecryptable": "Entri yang tidak dapat dinyahsulit: {count}. Disimpan seadanya, tidak dipadam.",
+      "emptyHint": "Tambah kata laluan pertama anda, atau import dari pengurus kata laluan lain.",
+      "deleteDialogUndo": "Anda boleh membuat asal sejurus selepas itu.",
+      "listAria": "Kata laluan"
     },
     "toasts": {
       "copiedPassword": "Kata laluan disalin ke papan klip",
@@ -911,7 +927,9 @@
       "copiedTotp": "Kod TOTP disalin ke papan keratan",
       "copyFailed": "Tidak dapat menyalin ke papan keratan",
       "wrongMasterPassword": "Kata laluan induk salah",
-      "importedPartial": "{imported} diimport, {failed} gagal"
+      "importedPartial": "{imported} diimport, {failed} gagal",
+      "undo": "Buat asal",
+      "restoreFailed": "Tidak dapat memulihkan kata laluan"
     },
     "form": {
       "addTitle": "Tambah kata laluan baharu",
@@ -946,7 +964,11 @@
       "toastUpdateFailed": "Gagal mengemas kini kata laluan",
       "totpTooShort": "Rahsia TOTP terlalu pendek (minimum 8 aksara)",
       "totpNotBase32": "Rahsia TOTP mestilah Base32 (A–Z, 2–7)",
-      "removeTag": "Buang tag {tag}"
+      "removeTag": "Buang tag {tag}",
+      "totpLabel": "Rahsia 2FA / TOTP (pilihan)",
+      "totpHint": "Tampal rahsia Base32 dari halaman persediaan 2FA perkhidmatan. Disimpan dalam bentuk tersulit.",
+      "showPassword": "Tunjuk kata laluan",
+      "hidePassword": "Sembunyi kata laluan"
     },
     "security": {
       "vaultHealth": "Kesihatan peti besi",
@@ -1005,7 +1027,10 @@
     "card": {
       "copyUsername": "Salin nama pengguna",
       "openUrl": "Buka URL",
-      "strength": "Kekuatan"
+      "strength": "Kekuatan",
+      "passwordChanged": "Kata laluan ditukar {date}",
+      "showNotes": "Tunjuk nota",
+      "hideNotes": "Sembunyi nota"
     },
     "swipeable": {
       "copy": "Salin",
@@ -1054,7 +1079,55 @@
       "unknownHeading": "Tidak dapat disemak: {count}",
       "unknownBody": "Ini tidak disahkan kerana carian gagal. Anggap sebagai tidak diketahui, bukan selamat.",
       "useGenerator": "Gunakan penjana kata laluan untuk ganti yang kukuh.",
-      "checkAgain": "Semak semula"
+      "checkAgain": "Semak semula",
+      "showEntry": "Tunjuk {service}"
+    },
+    "detail": {
+      "copyTotp": "Salin kod 2FA",
+      "copyUsername": "Salin nama pengguna",
+      "copyPassword": "Salin kata laluan",
+      "reveal": "Tunjuk",
+      "hide": "Sembunyi",
+      "username": "Nama pengguna",
+      "password": "Kata laluan",
+      "totp": "Kod 2FA",
+      "website": "Laman web",
+      "openAndCopy": "Buka dan salin kata laluan",
+      "tags": "Tag",
+      "notes": "Nota",
+      "history": "Sejarah kata laluan",
+      "historyReplaced": "Diganti {date}",
+      "created": "Dicipta {date}",
+      "updated": "Dikemas kini {date}",
+      "passwordChanged": "Kata laluan ditukar {date}",
+      "favorite": "Tambah ke kegemaran",
+      "unfavorite": "Buang dari kegemaran",
+      "favoriteBadge": "Kegemaran",
+      "edit": "Edit",
+      "more": "Tindakan lain",
+      "breached": "Ditemui dalam kebocoran",
+      "emptyTitle": "Tiada kata laluan dipilih",
+      "emptyHint": "Pilih satu dari senarai, atau tekan N untuk menambah."
+    },
+    "shortcuts": {
+      "title": "Pintasan papan kekunci",
+      "navigate": "Navigasi",
+      "next": "Entri seterusnya",
+      "previous": "Entri sebelumnya",
+      "search": "Cari",
+      "clear": "Kosongkan carian atau berhenti mengedit",
+      "copy": "Salin",
+      "copyPassword": "Salin kata laluan",
+      "copyUsername": "Salin nama pengguna",
+      "copyTotp": "Salin kod 2FA",
+      "openSite": "Buka laman dan salin kata laluan",
+      "actions": "Tindakan",
+      "newEntry": "Kata laluan baharu",
+      "edit": "Edit",
+      "favorite": "Kegemaran",
+      "delete": "Padam",
+      "save": "Simpan semasa mengedit",
+      "lock": "Kunci peti besi"
     }
   },
   "EnvironmentManager": {
