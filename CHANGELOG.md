@@ -2,6 +2,33 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.5] — 2026-12-10
+
+A home screen that starts from your own work, and a safer, more capable Notes. The dashboard now lists your latest requests, notes, open tasks and connections; Notes gains Markdown import, links between notes and note search from ⌘K, and no longer loses a branch, sub-pages or an agent's text to a move, a delete or an autosave.
+
+### Changed — read before upgrading
+
+- **The dashboard is shorter.** The greeting stays; the stats strip, tagline and the page's own search box are gone (⌘K searches everything). "Popular tools" is now "Start here" and only shows while the home screen is otherwise empty.
+- **Deleting a note says how many sub-pages go with it.** Delete was always recursive and permanent; the dialog now says so.
+
+### Added
+
+- **Continue where you left off** on the dashboard: your latest API requests, notes, open tasks and database connections. Request URLs are shown without query strings or credentials, and note titles are hidden while the vault is locked.
+- **Import Markdown** into Notes: one or more `.md` / `.txt` files (up to 5 MB each); a leading `# heading` becomes the title.
+- **Links between notes**: ⌘/Ctrl-click `[[Note title]]` to open that note.
+- **Notes in ⌘K**: type a title to open a note. Notes appear only while the vault is unlocked.
+- Notes remembers the last open note, the sort order and expanded folders across restarts, and a dashboard row opens that exact note.
+
+### Fixed
+
+- **Moving a note under one of its own sub-pages is no longer possible.** It made the whole branch disappear from the sidebar; a branch that already loops now shows at the top level.
+- **An agent's `notes_append` is no longer overwritten** by the editor's next autosave when the note is open: the editor reloads the note.
+- **A failed note save says "Not saved"** instead of "Ready", and Save retries it.
+- Sorting now applies to sub-pages, and body search covers every note instead of stopping at 500.
+- Delete, move, pin and icon changes that fail show why instead of failing silently.
+- HTML export escapes the note title.
+- Dashboard and Notes strings that were English-only are translated in every language.
+
 ## [0.2.4] — 2026-12-06
 
 A hardening release for 0.2.3's agent features. The paths agents use to reach your databases, API client and approval prompts are tighter; several things the 0.2.3 notes promised now actually hold — schedules that fire with the tab off screen, a task sheet that starts on a new branch, a typed prompt that is never lost; and Workspaces does far less work in the background.
