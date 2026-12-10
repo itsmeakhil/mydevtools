@@ -37,10 +37,10 @@ export function QuickCreate({
     <div className="mb-2 flex h-11 items-center gap-2 rounded-lg border border-primary/40 bg-background px-3">
       <Plus className="h-4 w-4 shrink-0 text-muted-foreground" />
       <input
-         
         autoFocus
         value={title}
-        disabled={busy}
+        // readOnly, not disabled: disabling blurs the field, so focus was lost after every add.
+        readOnly={busy}
         onChange={(e) => setTitle(e.target.value)}
         onBlur={() => !title.trim() && onClose()}
         onKeyDown={(e) => {

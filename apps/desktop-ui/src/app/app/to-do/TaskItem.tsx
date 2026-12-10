@@ -136,7 +136,7 @@ function TaskItem({
     }
   };
 
-  const priority = task.priority && task.priority !== "medium" ? PRIORITY_CONFIG[task.priority] : null;
+  const priority = (task.priority && task.priority !== "medium" && PRIORITY_CONFIG[task.priority]) || null;
   const subTasksDone = task.subTasks?.filter((st) => st.completed).length ?? 0;
 
   return (

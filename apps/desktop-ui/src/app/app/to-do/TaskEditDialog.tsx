@@ -215,7 +215,8 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
       {/* Task Title */}
       <div className="space-y-2">
         <Label htmlFor="task-title">
-          {t("taskTitleLabel")} <span className="text-destructive">*</span>
+          {/* The label text already carries its "*". */}
+          {t("taskTitleLabel")}
         </Label>
         <Input
           id="task-title"
@@ -224,6 +225,13 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
           onChange={(e) => {
             setEditedTask({ ...editedTask, text: e.target.value });
             clearError("text");
+          }}
+          // Enter in the title saves, as in every one-line form.
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing && !(e.metaKey || e.ctrlKey)) {
+              e.preventDefault();
+              void handleSave();
+            }
           }}
           placeholder={t("taskTitlePlaceholder")}
           className={cn("text-base", errors.text && "border-destructive focus-visible:ring-destructive/30")}
@@ -455,7 +463,8 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
             </Button>
           </div>
           {(() => {
-            const ratio = contrastVsWhite(customTagColor);
+            // Only while a custom tag is being made: the default colour alone is not a problem yet.
+            const ratio = customTagName.trim() ? contrastVsWhite(customTagColor) : null;
             if (ratio !== null && ratio < 4.5) {
               return (
                 <p className="text-xs text-warning" role="status">

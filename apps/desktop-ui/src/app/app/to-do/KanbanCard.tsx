@@ -125,7 +125,8 @@ export default function KanbanCard({ task, onUpdateTask, onDeleteTask }: KanbanC
         {/* Header (priority left, status right) + content */}
         <div className="mb-2">
           <div className="flex items-center justify-between gap-1.5 mb-1.5 pr-6">
-            {task.priority && task.priority !== "medium" ? (
+            {/* Imported data can carry a priority this app doesn't know: show nothing, don't crash the board. */}
+            {task.priority && task.priority !== "medium" && PRIORITY_CONFIG[task.priority] ? (
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
