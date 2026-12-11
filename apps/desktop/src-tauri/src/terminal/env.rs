@@ -75,13 +75,19 @@ pub fn shell_launch_with(
 
 /// Claude Code `--settings` JSON adding our hooks. Hook entries merge with the
 /// user's own across settings levels, so this never replaces their hooks.
+///
+/// Each command first checks the helper is still there: a running Claude keeps
+/// reading this file, so a helper that has since gone (a deleted dev build, an
+/// app moved or uninstalled) must be a silent no-op, not a hook error on every
+/// prompt and tool call.
 pub fn claude_hooks_settings(hook_bin: &Path) -> Value {
     let bin = format!(
         "'{}'",
         hook_bin.display().to_string().replace('\'', r"'\''")
     );
-    let group =
-        |ev: &str| json!({"hooks": [{"type": "command", "command": format!("{bin} claude-{ev}")}]});
+    let group = |ev: &str| {
+        json!({"hooks": [{"type": "command", "command": format!("[ ! -x {bin} ] || {bin} claude-{ev}")}]})
+    };
     let mut pre = group("PreToolUse");
     pre["matcher"] = json!("*");
     json!({"hooks": {
@@ -107,6 +113,28 @@ pub struct Launch {
 }
 
 impl Launch {
+    /// The bundled hook helper the settings file must point at.
+    pub fn hook_bin(&self) -> PathBuf {
+        self.res_dir.join("terminal/bin/mdt-hook")
+    }
+
+    /// The bundled MCP shim the MCP config must point at.
+    pub fn mcp_bin(&self) -> PathBuf {
+        self.res_dir.join("terminal/bin/mdt-mcp")
+    }
+
+    /// Bring both generated configs back in line with this app's helpers before a
+    /// pane opens, in case another build rewrote or removed them since startup.
+    /// A no-op when they already match.
+    pub fn refresh_configs(&self) {
+        if let Err(e) = write_claude_settings_to(&self.settings, &self.hook_bin()) {
+            eprintln!("terminal: claude hooks settings not refreshed: {e}");
+        }
+        if let Err(e) = write_mcp_config_to(&self.mcp_config, &self.mcp_bin()) {
+            eprintln!("terminal: mcp config not refreshed: {e}");
+        }
+    }
+
     /// The per-pane `MDT_*` env for `shell_launch`.
     /// `tools`: this pane's project allows at least one agent tool group. Only then is
     /// the MCP config exported, so a project with nothing enabled starts no server.
@@ -131,15 +159,48 @@ impl Launch {
     }
 }
 
-/// Write `<data_dir>/terminal/mcp.json`: the MCP server entry agents are pointed at.
+/// Debug (`tauri dev`) builds share the installed app's data dir, so they write
+/// their own copies of the generated configs. Otherwise a dev run would point the
+/// installed app's Claude sessions at helpers inside a build tree that may later
+/// be deleted.
+pub const DEV_BUILD: bool = cfg!(debug_assertions);
+
+/// `<data_dir>/terminal/<stem>.json`, or `<stem>-dev.json` for a dev build.
+pub fn config_path(data_dir: &Path, stem: &str, dev: bool) -> PathBuf {
+    let suffix = if dev { "-dev" } else { "" };
+    data_dir.join("terminal").join(format!("{stem}{suffix}.json"))
+}
+
+/// Write `bytes` to `path` only when the file differs (missing, stale helper path,
+/// overwritten by another build). Written to a temp file and renamed, so a Claude
+/// reading it mid-update never sees half a file. Returns whether it wrote.
+pub fn write_if_changed(path: &Path, bytes: &[u8]) -> std::io::Result<bool> {
+    if std::fs::read(path).is_ok_and(|cur| cur == bytes) {
+        return Ok(false);
+    }
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(format!(".{}.tmp", std::process::id()));
+    let tmp = PathBuf::from(tmp);
+    std::fs::write(&tmp, bytes)?;
+    std::fs::rename(&tmp, path).inspect_err(|_| {
+        let _ = std::fs::remove_file(&tmp);
+    })?;
+    Ok(true)
+}
+
+/// Write the MCP config (`mcp.json`): the MCP server entry agents are pointed at.
 /// The shim reads the pane's own `MDT_*` from its environment, so the file holds no
 /// token and is the same for every pane.
 pub fn write_mcp_config(data_dir: &Path, mcp_bin: &Path) -> std::io::Result<PathBuf> {
-    let dir = data_dir.join("terminal");
-    std::fs::create_dir_all(&dir)?;
-    let path = dir.join("mcp.json");
-    std::fs::write(&path, serde_json::to_vec_pretty(&mcp_config(mcp_bin))?)?;
-    Ok(path)
+    write_mcp_config_to(&config_path(data_dir, "mcp", DEV_BUILD), mcp_bin)
+}
+
+fn write_mcp_config_to(path: &Path, mcp_bin: &Path) -> std::io::Result<PathBuf> {
+    write_if_changed(path, &serde_json::to_vec_pretty(&mcp_config(mcp_bin))?)?;
+    Ok(path.to_path_buf())
 }
 
 /// `{"mcpServers": {...}}`, the shape Claude Code's `--mcp-config` reads.
@@ -155,16 +216,14 @@ pub fn mcp_config(mcp_bin: &Path) -> serde_json::Value {
     })
 }
 
-/// Write `<data_dir>/terminal/claude-hooks.json`; returns its path.
+/// Write the Claude hooks settings (`claude-hooks.json`); returns its path.
 pub fn write_claude_settings(data_dir: &Path, hook_bin: &Path) -> std::io::Result<PathBuf> {
-    let dir = data_dir.join("terminal");
-    std::fs::create_dir_all(&dir)?;
-    let path = dir.join("claude-hooks.json");
-    std::fs::write(
-        &path,
-        serde_json::to_vec_pretty(&claude_hooks_settings(hook_bin))?,
-    )?;
-    Ok(path)
+    write_claude_settings_to(&config_path(data_dir, "claude-hooks", DEV_BUILD), hook_bin)
+}
+
+fn write_claude_settings_to(path: &Path, hook_bin: &Path) -> std::io::Result<PathBuf> {
+    write_if_changed(path, &serde_json::to_vec_pretty(&claude_hooks_settings(hook_bin))?)?;
+    Ok(path.to_path_buf())
 }
 
 #[cfg(all(test, unix))]
@@ -833,11 +892,112 @@ mod tests {
         for (ev, groups) in hooks {
             let g = &groups[0];
             assert_eq!(g["hooks"][0]["type"], "command");
+            let bin = "'/A B/it'\\''s/mdt-hook'";
             assert_eq!(
                 g["hooks"][0]["command"],
-                format!("'/A B/it'\\''s/mdt-hook' claude-{ev}")
+                format!("[ ! -x {bin} ] || {bin} claude-{ev}")
             );
         }
         assert_eq!(hooks["PreToolUse"][0]["matcher"], "*");
+    }
+
+    /// Runs one generated hook command the way Claude does (`sh -c`, JSON on stdin).
+    fn run_hook_command(settings: &Value, ev: &str) -> Output {
+        let cmd = settings["hooks"][ev][0]["hooks"][0]["command"].as_str().unwrap();
+        let mut child = Command::new("/bin/sh")
+            .args(["-c", cmd])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        use std::io::Write;
+        // A command that exits without reading its input closes the pipe first.
+        let _ = child.stdin.take().unwrap().write_all(b"{}");
+        child.wait_with_output().unwrap()
+    }
+
+    #[test]
+    fn hook_command_is_silent_when_the_helper_is_gone() {
+        // e.g. a deleted dev build: no "hook error" on every prompt and tool call
+        let gone = tmp("hook-gone").join("dev build/target/debug/resources/terminal/bin/mdt-hook");
+        let v = claude_hooks_settings(&gone);
+        for ev in ["UserPromptSubmit", "PreToolUse", "Notification", "Stop", "SessionEnd"] {
+            let o = run_hook_command(&v, ev);
+            assert!(o.status.success(), "{ev}: {o:?}");
+            assert!(o.stdout.is_empty() && o.stderr.is_empty(), "{ev}: {o:?}");
+        }
+    }
+
+    #[test]
+    fn hook_command_runs_the_helper_when_present() {
+        let root = tmp("hook-present");
+        let d = root.join("it's here");
+        std::fs::create_dir_all(&d).unwrap();
+        let bin = d.join("mdt-hook");
+        let out = root.join("out");
+        std::fs::write(&bin, format!("#!/bin/sh\n{{ echo \"$1\"; cat; }} > '{}'\n", out.display())).unwrap();
+        std::fs::set_permissions(&bin, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        let o = run_hook_command(&claude_hooks_settings(&bin), "Stop");
+        assert!(o.status.success(), "{o:?}");
+        assert_eq!(std::fs::read_to_string(&out).unwrap(), "claude-Stop\n{}");
+    }
+
+    #[test]
+    fn dev_builds_write_their_own_config_files() {
+        let d = Path::new("/data");
+        assert_eq!(config_path(d, "claude-hooks", false), Path::new("/data/terminal/claude-hooks.json"));
+        assert_eq!(config_path(d, "claude-hooks", true), Path::new("/data/terminal/claude-hooks-dev.json"));
+        assert_eq!(config_path(d, "mcp", true), Path::new("/data/terminal/mcp-dev.json"));
+        // tests are a debug build: they must never touch the installed app's file
+        let data = tmp("devfiles");
+        let path = write_claude_settings(&data, Path::new("/r/terminal/bin/mdt-hook")).unwrap();
+        assert_eq!(path, data.join("terminal/claude-hooks-dev.json"));
+        assert!(!data.join("terminal/claude-hooks.json").exists());
+    }
+
+    #[test]
+    fn settings_are_regenerated_when_the_helper_path_changes() {
+        let path = tmp("regen").join("terminal/claude-hooks.json");
+        let read = || std::fs::read_to_string(&path).unwrap();
+        let installed = Path::new("/Applications/MyDevTools.app/Contents/Resources/resources/terminal/bin/mdt-hook");
+        // a stale file left by a dev build
+        write_claude_settings_to(&path, Path::new("/src/apps/desktop/src-tauri/target/debug/resources/terminal/bin/mdt-hook")).unwrap();
+        assert!(read().contains("target/debug"));
+
+        write_claude_settings_to(&path, installed).unwrap();
+        assert!(!read().contains("target/debug"));
+        assert!(read().contains("/Applications/MyDevTools.app/"));
+
+        // unchanged → not rewritten
+        let bytes = serde_json::to_vec_pretty(&claude_hooks_settings(installed)).unwrap();
+        assert!(!write_if_changed(&path, &bytes).unwrap());
+        assert!(write_if_changed(&path, b"{}").unwrap());
+        // no temp files left behind
+        let names: Vec<_> = std::fs::read_dir(path.parent().unwrap()).unwrap().map(|e| e.unwrap().file_name()).collect();
+        assert_eq!(names, vec![std::ffi::OsString::from("claude-hooks.json")]);
+    }
+
+    #[test]
+    fn refresh_restores_configs_another_build_overwrote() {
+        let data = tmp("refresh");
+        let l = Launch {
+            res_dir: "/Applications/MyDevTools.app/Contents/Resources/resources".into(),
+            socket: "/h".into(),
+            ctl_socket: "/c".into(),
+            settings: data.join("terminal/claude-hooks.json"),
+            mcp_config: data.join("terminal/mcp.json"),
+        };
+        write_claude_settings_to(&l.settings, Path::new("/gone/dev/mdt-hook")).unwrap();
+        write_mcp_config_to(&l.mcp_config, Path::new("/gone/dev/mdt-mcp")).unwrap();
+        l.refresh_configs();
+        let settings: Value = serde_json::from_slice(&std::fs::read(&l.settings).unwrap()).unwrap();
+        assert_eq!(settings, claude_hooks_settings(&l.hook_bin()));
+        let mcp: Value = serde_json::from_slice(&std::fs::read(&l.mcp_config).unwrap()).unwrap();
+        assert_eq!(mcp, mcp_config(&l.mcp_bin()));
+        // removed entirely → recreated
+        std::fs::remove_file(&l.settings).unwrap();
+        l.refresh_configs();
+        assert!(l.settings.is_file());
     }
 }
