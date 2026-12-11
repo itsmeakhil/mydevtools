@@ -26,6 +26,23 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.6',
+    date: '2026-12-11',
+    title: 'JSON Studio, keyboard-first Tasks and a rebuilt Password Manager',
+    summary:
+      'JSON Studio replaces the JSON Formatter and JSON Visualizer, Tasks and Password Manager work from the keyboard with a list and a detail panel, and Notes gains a Trash. The API client says why a request failed.',
+    changes: [
+      { type: 'added', text: 'JSON Studio: one document as tree, graph, table, chart, query, convert, compare and schema views. The JSON Formatter and JSON Visualizer open it.' },
+      { type: 'added', text: 'Tasks from the keyboard: one list with a side panel, task ids, bulk edit, filter chips and saved views.' },
+      { type: 'added', text: 'Password Manager with a list and detail panel, Vault Health filters, shortcuts, password history and favourites.' },
+      { type: 'added', text: 'A Trash in Notes with restore, and an Email Validator bulk mode for pasted lists and files.' },
+      { type: 'improved', text: 'The API client keeps the URL and Params in step, offers Retry on a failed request, and API Keys copies a ready {{vault.<name>}} reference.' },
+      { type: 'fixed', text: 'Failed API requests say what went wrong and how long it took, instead of "0 · 0ms · 0.00 KB".' },
+      { type: 'fixed', text: 'Environment Manager and API Keys no longer drop or reset what you typed, and copied keys clear from the clipboard after 30 seconds.' },
+      { type: 'fixed', text: 'Tasks past the first ten show up, clearing a due date saves, and an offline email lookup says "Not checked" instead of "invalid".' },
+    ],
+  },
+  {
     version: '0.2.5',
     date: '2026-12-10',
     title: 'A home screen built from your work, and a safer Notes',

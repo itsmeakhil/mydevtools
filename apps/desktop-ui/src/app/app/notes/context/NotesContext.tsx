@@ -50,6 +50,8 @@ interface NotesActions {
     pinNote: (id: string, pinned: boolean) => Promise<void>;
     duplicateNote: (id: string) => Promise<string>;
     moveNote: (id: string, newParentId: string | null) => Promise<void>;
+    /** Bring a note (and the sub-pages deleted with it) back from the trash, then open it. */
+    restoreNote: (id: string) => Promise<void>;
     warmSearchIndex: () => Promise<void>;
 }
 
@@ -64,7 +66,9 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
     const t = useTranslations("Notes.context");
     const [notes, setNotes] = useState<Note[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [isContentLoading, setIsContentLoading] = useState(false);
+    // Which note a body fetch is running for. Loading is "for the open note", so
+    // switching back to an already-loaded note mid-fetch never shows a spinner.
+    const [loadingId, setLoadingId] = useState<string | null>(null);
     const [activeNoteId, setActiveNoteId] = useState<string | null>(() => readPref<string | null>("last", null));
     const [focusMode, setFocusMode] = useState(false);
 
@@ -188,7 +192,8 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
         }
         if (!activeNoteId || contentLoadedIds.current.has(activeNoteId)) return;
         let cancelled = false;
-        setIsContentLoading(true);
+        const id = activeNoteId;
+        setLoadingId(id);
         apiRequest<Note>("GET", `/api/v1/notes/${activeNoteId}`)
             .then(async (full) => {
                 if (!full?.id) return;
@@ -202,7 +207,7 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
                 setContent(full.id, body);
             })
             .catch(() => { /* note may have been deleted */ })
-            .finally(() => { if (!cancelled) setIsContentLoading(false); });
+            .finally(() => setLoadingId((cur) => (cur === id ? null : cur)));
         return () => { cancelled = true; };
     }, [activeNoteId, cipherKey, apiRequest, decryptBody, setContent]);
 
@@ -425,6 +430,13 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
         setNotes((prev) => prev.filter((n) => !toDelete.has(n.id)));
     }, [apiRequest]);
 
+    const restoreNote = useCallback(async (id: string) => {
+        await apiRequest<Note>("POST", `/api/v1/notes/${id}/restore`);
+        // Sub-pages come back too; reload the metadata rather than guess them.
+        await refreshNotes();
+        setActiveNoteId(id);
+    }, [apiRequest, refreshNotes]);
+
     const noteById = useMemo(() => {
         const map = new Map<string, Note>();
         for (const n of notes) map.set(n.id, n);
@@ -434,6 +446,7 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
     // Warmed/decrypted under a different key (or none) means it's stale.
     const searchIndexReady = warmedKey !== null && warmedKey === cipherKey;
     const contentById = contentStore.key === cipherKey ? contentStore.map : EMPTY_CONTENT;
+    const isContentLoading = loadingId !== null && loadingId === activeNoteId;
 
     const dataValue = useMemo<NotesData>(
         () => ({ notes, noteById, isLoading, searchIndexReady }),
@@ -451,8 +464,8 @@ export function NotesProvider({ children }: { children: React.ReactNode }) {
     );
 
     const actionsValue = useMemo<NotesActions>(
-        () => ({ createNote, updateNote, deleteNote, pinNote, duplicateNote, moveNote, warmSearchIndex }),
-        [createNote, updateNote, deleteNote, pinNote, duplicateNote, moveNote, warmSearchIndex]
+        () => ({ createNote, updateNote, deleteNote, pinNote, duplicateNote, moveNote, restoreNote, warmSearchIndex }),
+        [createNote, updateNote, deleteNote, pinNote, duplicateNote, moveNote, restoreNote, warmSearchIndex]
     );
 
     return (

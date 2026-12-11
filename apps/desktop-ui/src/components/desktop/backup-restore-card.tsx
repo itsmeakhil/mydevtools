@@ -7,7 +7,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SettingsGroup } from "@/components/settings/settings-group";
-import { downloadBackup, importBackup } from "@/lib/desktop/backup";
+import { importBackup } from "@/lib/desktop/backup";
+import { BackupExportForm } from "@/components/desktop/backup-export-form";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 
 /**
@@ -18,8 +19,6 @@ import { isDesktop } from "@/lib/desktop/is-desktop";
  */
 export function BackupRestoreCard() {
   const t = useTranslations("SettingsPage.backup");
-  const [exportPassphrase, setExportPassphrase] = useState("");
-  const [exporting, setExporting] = useState(false);
   const [restorePassphrase, setRestorePassphrase] = useState("");
   const [fileText, setFileText] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
@@ -27,22 +26,6 @@ export function BackupRestoreCard() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!isDesktop()) return null;
-
-  const handleExport = async () => {
-    if (exportPassphrase.length < 8) {
-      toast.error(t("passphraseTooShort"));
-      return;
-    }
-    setExporting(true);
-    try {
-      await downloadBackup(exportPassphrase);
-      toast.success(t("exportSuccess"));
-    } catch {
-      toast.error(t("exportError"));
-    } finally {
-      setExporting(false);
-    }
-  };
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -74,23 +57,7 @@ export function BackupRestoreCard() {
     <SettingsGroup title={t("title")} footer={t("description")}>
         <div className="space-y-2 px-4 py-3">
           <p className="text-[13px] text-muted-foreground">{t("exportHint")}</p>
-          <div className="flex gap-2">
-            <Input
-              type="password"
-              value={exportPassphrase}
-              onChange={(e) => setExportPassphrase(e.target.value)}
-              placeholder={t("passphrasePlaceholder")}
-              disabled={exporting}
-            />
-            <Button
-              variant="secondary"
-              onClick={handleExport}
-              disabled={exporting}
-              className="shrink-0"
-            >
-              {t("exportButton")}
-            </Button>
-          </div>
+          <BackupExportForm />
         </div>
 
         <div className="space-y-2 px-4 py-3">

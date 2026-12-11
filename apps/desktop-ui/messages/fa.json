@@ -5,7 +5,7 @@
     "apiClient": "سرویس گیرنده API",
     "passwordManager": "مدیر رمز عبور",
     "environmentManager": "مدیر محیط",
-    "jsonFormatter": "قالب‌ده JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "اعتبار سنجی ایمیل",
     "nosqlExplorer": "کاوشگر پایگاه داده",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "ویرایش",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "افزودن عکس",
+      "changePhoto": "تغییر عکس",
+      "removePhoto": "حذف عکس",
+      "photoError": "خواندن آن تصویر ممکن نشد."
     },
     "tools": {
       "title": "ابزارها و ویژگی ها",
@@ -231,7 +230,9 @@
       "available": "نسخه {version} در دسترس است.",
       "install": "دانلود و نصب",
       "upToDate": "شما به‌روز هستید.",
-      "checkError": "بررسی به‌روزرسانی‌ها ممکن نشد. آیا به اینترنت متصل هستید؟"
+      "checkError": "بررسی به‌روزرسانی‌ها ممکن نشد. آیا به اینترنت متصل هستید؟",
+      "openSource": "MyDevTools رایگان و متن‌باز است (AGPL-3.0).",
+      "github": "مشاهده در GitHub"
     },
     "dangerZone": {
       "title": "منطقه خطر",
@@ -240,11 +241,6 @@
       "dialogTitle": "بازنشانی کارخانه‌ای",
       "dialogWarning": "این کار همه چیزهایی را که در برنامه ذخیره شده برای همیشه حذف می‌کند — موارد گاوصندوق، یادداشت‌ها، وظایف، نشانک‌ها و تنظیمات برگزیده، همراه با کلید رمزنگاری. این کار قابل بازگشت نیست. برنامه دوباره راه‌اندازی می‌شود و شما را دوباره از مراحل راه‌اندازی اولیه عبور می‌دهد.",
       "exportHint": "اختیاری: ابتدا یک نسخه پشتیبان رمزنگاری‌شده دانلود کنید. یک عبارت عبور پشتیبان با حداقل ۸ نویسه انتخاب کنید — برای بازیابی به آن نیاز خواهید داشت.",
-      "passphrasePlaceholder": "عبارت عبور نسخه پشتیبان",
-      "passphraseTooShort": "عبارت عبور نسخه پشتیبان باید حداقل ۸ نویسه باشد",
-      "exportButton": "برون‌بری نسخه پشتیبان",
-      "exportSuccess": "نسخه پشتیبان دانلود شد",
-      "exportError": "برون‌بری نسخه پشتیبان ناموفق بود",
       "confirmCheckbox": "می‌دانم که همه داده‌های من برای همیشه حذف خواهند شد",
       "confirmButton": "پاک کردن همه چیز و راه‌اندازی مجدد",
       "resetting": "در حال پاک کردن…",
@@ -265,7 +261,10 @@
       "restoreButton": "بازیابی نسخه پشتیبان",
       "restoring": "در حال بازیابی…",
       "restoreSuccess": "نسخه پشتیبان بازیابی شد",
-      "restoreError": "بازیابی ناموفق بود — عبارت عبور اشتباه یا فایل پشتیبان نامعتبر"
+      "restoreError": "بازیابی ناموفق بود — عبارت عبور اشتباه یا فایل پشتیبان نامعتبر",
+      "confirmPlaceholder": "تأیید عبارت عبور",
+      "passphraseMismatch": "عبارت‌های عبور مطابقت ندارند",
+      "exporting": "در حال صدور…"
     },
     "backupCodes": {
       "title": "کدهای پشتیبان",
@@ -338,9 +337,9 @@
         "title": "اعتبار سنجی ایمیل",
         "description": "آدرس های ایمیل را تأیید و تأیید کنید."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "JSON را قالب‌بندی و تعمیر کنید و به‌صورت متن، درخت یا گراف ببینید."
       },
       "snippetManager": {
         "title": "قطعه‌کدها",
@@ -454,7 +453,25 @@
       "clearSearchAria": "جستجو را پاک کنید",
       "foundTasks": "پیدا شد {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "فیلتر بر اساس همه",
-      "filterByStatusAria": "فیلتر بر اساس {status}"
+      "filterByStatusAria": "فیلتر بر اساس {status}",
+      "showArchived": "نمایش بایگانی‌شده‌ها",
+      "hideArchived": "پنهان کردن بایگانی‌شده‌ها",
+      "archived": "بایگانی‌شده",
+      "archive": "بایگانی",
+      "shortcutsHint": "/ جستجو · C افزودن · J/K جابه‌جایی · ? همه میان‌برها",
+      "filter": "فیلتر",
+      "status": "وضعیت",
+      "priority": "اولویت",
+      "label": "برچسب",
+      "project": "پروژه",
+      "clear": "پاک کردن",
+      "saveView": "ذخیره نما",
+      "deleteView": "حذف نمای «{name}»",
+      "viewName": "نام نما",
+      "viewsHeading": "نماها",
+      "more": "کارهای بیشتر",
+      "save": "ذخیره",
+      "removeFilter": "حذف فیلتر {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "کپی شده!",
       "deleteTask": "Task را حذف کنید",
       "statusHeading": "وضعیت",
-      "editTaskAria": "ویرایش کار"
+      "editTaskAria": "ویرایش کار",
+      "startTimer": "شروع زمان‌سنج",
+      "stopTimer": "توقف زمان‌سنج",
+      "archive": "بایگانی",
+      "restore": "بازیابی",
+      "selectAria": "انتخاب {title}"
     },
     "editDialog": {
       "title": "ویرایش وظیفه",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "اضافه کردن یک کار فرعی...",
       "cancel": "لغو کنید",
       "saving": "در حال ذخیره...",
-      "saveChanges": "ذخیره تغییرات"
+      "saveChanges": "ذخیره تغییرات",
+      "tagColorAria": "رنگ برچسب",
+      "lowContrast": "کنتراست کم ({ratio}:1): ممکن است متن سفید برچسب سخت خوانده شود. حداقل 4.5:1 را هدف بگیرید.",
+      "errors": {
+        "titleRequired": "عنوان الزامی است",
+        "titleTooLong": "حداکثر ۲۰۰ نویسه",
+        "descriptionTooLong": "حداکثر ۲۰۰۰ نویسه",
+        "wholeNumber": "باید عدد صحیح باشد",
+        "positive": "باید مثبت باشد"
+      }
     },
     "export": {
       "title": "صادرات وظایف",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "پروژه با موفقیت به روز شد",
       "projectUpdateFailedTitle": "پروژه به روز رسانی نشد",
       "projectDeletedTitle": "پروژه با موفقیت حذف شد",
-      "projectDeleteFailedTitle": "پروژه حذف نشد"
+      "projectDeleteFailedTitle": "پروژه حذف نشد",
+      "tasksDeletedTitle": "کارهای حذف‌شده: {count}"
+    },
+    "due": {
+      "overdue": "سررسید گذشته",
+      "today": "امروز",
+      "tomorrow": "فردا",
+      "inDays": "{days} روز",
+      "daysAgo": "{days} روز پیش",
+      "tooltip": "سررسید: {date}"
+    },
+    "palette": {
+      "clearFilters": "پاک کردن همه فیلترها",
+      "listView": "رفتن به نمای فهرست",
+      "boardView": "رفتن به نمای تخته"
+    },
+    "projects": {
+      "manage": "مدیریت پروژه‌ها",
+      "newName": "نام پروژه جدید",
+      "namePlaceholder": "مثلاً کار، شخصی",
+      "colorAria": "رنگ پروژه",
+      "add": "افزودن پروژه",
+      "empty": "هنوز پروژه‌ای نیست.",
+      "save": "ذخیره",
+      "cancel": "لغو",
+      "editAria": "ویرایش {name}",
+      "deleteAria": "حذف {name}",
+      "deleteTitle": "«{name}» حذف شود؟",
+      "deleteBody": "کارهایش می‌مانند، بدون پروژه.",
+      "deleteConfirm": "حذف پروژه"
+    },
+    "shortcuts": {
+      "title": "میان‌برهای صفحه‌کلید",
+      "navigate": "پیمایش",
+      "next": "کار بعدی",
+      "previous": "کار قبلی",
+      "open": "باز کردن کار",
+      "search": "جستجو",
+      "clear": "پاک کردن انتخاب یا جستجو",
+      "create": "ایجاد",
+      "quickCreate": "افزودن سریع در فهرست",
+      "fullCreate": "کار جدید با همه فیلدها",
+      "edit": "ویرایش",
+      "select": "انتخاب کار",
+      "selectAll": "انتخاب همه",
+      "status": "وضعیت",
+      "priority": "اولویت",
+      "dueDate": "سررسید",
+      "labels": "برچسب‌ها",
+      "delete": "حذف",
+      "save": "ذخیره در پنل"
+    },
+    "picker": {
+      "statusPlaceholder": "تغییر وضعیت…",
+      "priorityPlaceholder": "تعیین اولویت…",
+      "duePlaceholder": "تعیین سررسید…",
+      "labelsPlaceholder": "افزودن یا حذف برچسب…",
+      "noMatches": "موردی یافت نشد.",
+      "nextWeek": "هفته بعد",
+      "noDueDate": "بدون سررسید",
+      "pickDate": "انتخاب تاریخ",
+      "createLabel": "ایجاد برچسب «{name}»"
+    },
+    "bulk": {
+      "selected": "انتخاب‌شده: {count}",
+      "archive": "بایگانی / بازیابی",
+      "clear": "پاک کردن انتخاب",
+      "deleteTitle": "کارهای انتخاب‌شده ({count}) حذف شوند؟",
+      "deleteBody": "این کار برگشت‌پذیر نیست.",
+      "cancel": "لغو"
+    },
+    "quickCreate": {
+      "placeholder": "عنوان کار",
+      "hint": "Enter برای افزودن · ⌘/Ctrl+Enter برای همه فیلدها · Esc برای بستن"
+    },
+    "assignee": {
+      "assign": "واگذاری",
+      "assignedTo": "واگذارشده به {name}",
+      "unassigned": "واگذارنشده",
+      "assignTo": "واگذاری به…",
+      "loading": "در حال بارگیری…",
+      "noMembers": "عضوی یافت نشد."
+    },
+    "lazy": {
+      "loadFailed": "بارگیری این بخش ممکن نشد. شاید برنامه پس از باز شدن به‌روز شده باشد.",
+      "reload": "بارگیری دوباره"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "در {parentTitle}",
       "untitled": "بدون عنوان",
       "addSubPage": "افزودن صفحه فرعی",
-      "delete": "حذف کنید",
-      "deleteConfirmTitle": "یادداشت حذف شود؟",
-      "deleteConfirmDescription": "آیا مطمئنید که می خواهید \"{title}\" را حذف کنید؟ این عمل قابل لغو نیست.",
       "cancel": "لغو کنید",
-      "confirmDelete": "حذف کنید",
       "noteOptionsAria": "گزینه های یادداشت",
       "hideSidebarAria": "پنهان کردن نوار کناری",
       "expand": "گستردن",
@@ -661,7 +773,13 @@
       "newNote": "یادداشت جدید",
       "importMd": "درون‌ریزی Markdown",
       "importTooLarge": "{name} بزرگ‌تر از ۵ مگابایت است",
-      "deleteSubpages": "زیرصفحه‌هایی که حذف می‌شوند: {count}"
+      "trash": "سطل زباله",
+      "trashConfirmTitle": "به سطل زباله منتقل شود؟",
+      "trashConfirmDescription": "«{title}» به سطل زباله می‌رود. می‌توانید از آنجا بازیابی‌اش کنید.",
+      "subpagesToTrash": "زیرصفحه‌هایی که همراهش می‌روند: {count}",
+      "moveToTrash": "انتقال به سطل زباله",
+      "movedToTrash": "به سطل زباله منتقل شد",
+      "undo": "برگرداندن"
     },
     "editor": {
       "emptyState": "برای شروع یادداشتی را انتخاب کنید یا یادداشت جدیدی ایجاد کنید.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "انتخاب قالب",
       "noSuchNote": "یادداشتی با عنوان «{title}» نیست",
       "placeholder": "چیزی بنویسید، برای دستورها / بزنید، با ⌘ و کلیک روی [[عنوان]] یادداشت را باز کنید",
-      "notSaved": "ذخیره نشد. برای تلاش دوباره روی ذخیره بزنید"
+      "notSaved": "ذخیره نشد. برای تلاش دوباره روی ذخیره بزنید",
+      "templateApplied": "الگو اعمال شد",
+      "undo": "برگرداندن"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "جستجوی مقصد…",
       "root": "سطح بالا",
       "noMatches": "نتیجه‌ای نیست"
+    },
+    "trash": {
+      "title": "سطل زباله",
+      "description": "یادداشت‌های حذف‌شده تا زمانی که برای همیشه حذفشان کنید اینجا می‌مانند.",
+      "empty": "سطل زباله خالی است",
+      "deletedOn": "حذف‌شده در {date}",
+      "subPages": "زیرصفحه‌ها: {count}",
+      "restore": "بازیابی",
+      "deleteForever": "حذف برای همیشه",
+      "confirmDeleteForever": "حذف برای همیشه",
+      "emptyTrash": "خالی کردن سطل زباله",
+      "confirmEmpty": "بله، خالی شود",
+      "loadFailed": "بارگیری سطل زباله ممکن نشد"
+    },
+    "templates": {
+      "blank": {
+        "label": "خالی",
+        "description": "از صفر شروع کنید"
+      },
+      "meeting": {
+        "label": "یادداشت جلسه",
+        "description": "حاضران، دستور جلسه، اقدام‌ها"
+      },
+      "daily": {
+        "label": "روزنوشت",
+        "description": "اهداف، یادداشت‌ها، تأمل"
+      },
+      "bug": {
+        "label": "گزارش خطا",
+        "description": "خلاصه، مراحل، انتظار و واقعیت"
+      },
+      "headings": {
+        "attendees": "حاضران",
+        "agenda": "دستور جلسه",
+        "notes": "یادداشت‌ها",
+        "actionItems": "اقدام‌ها",
+        "goals": "اهداف امروز",
+        "reflection": "تأمل",
+        "summary": "خلاصه",
+        "steps": "مراحل بازتولید",
+        "expected": "رفتار مورد انتظار",
+        "actual": "رفتار واقعی",
+        "fix": "رفع / یادداشت‌ها"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "تکراری",
         "noUrl": "بدون نشانی",
         "tagsHeading": "برچسب‌ها",
-        "allTags": "همه برچسب‌ها"
+        "allTags": "همه برچسب‌ها",
+        "favorites": "برگزیده‌ها",
+        "old": "یک سال یا قدیمی‌تر",
+        "breached": "نشت‌کرده"
       },
       "searchPlaceholderMobile": "خزانه خود را جستجو کنید ...",
       "searchPlaceholderDesktop": "صندوق جستجو...",
@@ -782,7 +949,20 @@
       "ageAging": "+۳ ماه",
       "ageOld": "+۶ ماه",
       "ageCritical": "+۱ سال",
-      "clipboardClears": "کلیپ‌بورد تا {seconds} ثانیه پاک می‌شود"
+      "clipboardClears": "کلیپ‌بورد تا {seconds} ثانیه پاک می‌شود",
+      "sortName": "نام",
+      "sortDate": "آخرین به‌روزرسانی",
+      "sortStrength": "قدرت",
+      "sortAria": "مرتب‌سازی گذرواژه‌ها",
+      "breachCheck": "بررسی نشت",
+      "breachCheckTitle": "بررسی گذرواژه‌ها در برابر نشت‌های داده شناخته‌شده",
+      "more": "کارهای بیشتر",
+      "reset": "بازنشانی",
+      "shortcutsHint": "J/K جابه‌جایی · ⌘/Ctrl+C کپی گذرواژه · O باز کردن سایت · ? همه میان‌برها",
+      "undecryptable": "مواردی که رمزگشایی نشدند: {count}. همان‌طور نگه داشته می‌شوند و حذف نمی‌شوند.",
+      "emptyHint": "نخستین گذرواژه را اضافه کنید یا از مدیر گذرواژه دیگری وارد کنید.",
+      "deleteDialogUndo": "می‌توانید بلافاصله پس از آن برگردانید.",
+      "listAria": "گذرواژه‌ها"
     },
     "toasts": {
       "copiedPassword": "رمز عبور در کلیپ بورد کپی شد",
@@ -794,7 +974,9 @@
       "copiedTotp": "کد TOTP در کلیپ‌بورد کپی شد",
       "copyFailed": "کپی در کلیپ‌بورد ممکن نشد",
       "wrongMasterPassword": "گذرواژه اصلی نادرست است",
-      "importedPartial": "{imported} وارد شد، {failed} ناموفق"
+      "importedPartial": "{imported} وارد شد، {failed} ناموفق",
+      "undo": "برگرداندن",
+      "restoreFailed": "بازیابی گذرواژه ممکن نشد"
     },
     "form": {
       "addTitle": "رمز عبور جدید اضافه کنید",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "رمز عبور به روز نشد",
       "totpTooShort": "سرّ TOTP خیلی کوتاه است (حداقل ۸ نویسه)",
       "totpNotBase32": "سرّ TOTP باید Base32 باشد (A–Z، 2–7)",
-      "removeTag": "حذف برچسب {tag}"
+      "removeTag": "حذف برچسب {tag}",
+      "totpLabel": "رمز 2FA / TOTP (اختیاری)",
+      "totpHint": "رمز Base32 را از صفحه راه‌اندازی 2FA سرویس جای‌گذاری کنید. رمزگذاری‌شده ذخیره می‌شود.",
+      "showPassword": "نمایش گذرواژه",
+      "hidePassword": "پنهان کردن گذرواژه"
     },
     "security": {
       "vaultHealth": "سلامت خرک",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "نام کاربری را کپی کنید",
       "openUrl": "URL را باز کنید",
-      "strength": "قدرت"
+      "strength": "قدرت",
+      "passwordChanged": "گذرواژه در {date} تغییر کرد",
+      "showNotes": "نمایش یادداشت‌ها",
+      "hideNotes": "پنهان کردن یادداشت‌ها"
     },
     "swipeable": {
       "copy": "کپی کنید",
@@ -937,7 +1126,55 @@
       "unknownHeading": "قابل بررسی نبود: {count}",
       "unknownBody": "به دلیل شکست جست‌وجو تأیید نشدند. آنها را نامعلوم بدانید، نه امن.",
       "useGenerator": "برای ساخت جایگزین‌های قوی از تولیدکننده گذرواژه استفاده کنید.",
-      "checkAgain": "بررسی دوباره"
+      "checkAgain": "بررسی دوباره",
+      "showEntry": "نمایش {service}"
+    },
+    "detail": {
+      "copyTotp": "کپی کد 2FA",
+      "copyUsername": "کپی نام کاربری",
+      "copyPassword": "کپی گذرواژه",
+      "reveal": "نمایش",
+      "hide": "پنهان",
+      "username": "نام کاربری",
+      "password": "گذرواژه",
+      "totp": "کد 2FA",
+      "website": "وب‌سایت",
+      "openAndCopy": "باز کردن و کپی گذرواژه",
+      "tags": "برچسب‌ها",
+      "notes": "یادداشت‌ها",
+      "history": "تاریخچه گذرواژه",
+      "historyReplaced": "جایگزین‌شده در {date}",
+      "created": "ایجادشده در {date}",
+      "updated": "به‌روزشده در {date}",
+      "passwordChanged": "گذرواژه در {date} تغییر کرد",
+      "favorite": "افزودن به برگزیده‌ها",
+      "unfavorite": "حذف از برگزیده‌ها",
+      "favoriteBadge": "برگزیده",
+      "edit": "ویرایش",
+      "more": "کارهای بیشتر",
+      "breached": "در یک نشت یافت شد",
+      "emptyTitle": "گذرواژه‌ای انتخاب نشده",
+      "emptyHint": "یکی را از فهرست انتخاب کنید یا N را برای افزودن بزنید."
+    },
+    "shortcuts": {
+      "title": "میان‌برهای صفحه‌کلید",
+      "navigate": "پیمایش",
+      "next": "مورد بعدی",
+      "previous": "مورد قبلی",
+      "search": "جستجو",
+      "clear": "پاک کردن جستجو یا پایان ویرایش",
+      "copy": "کپی",
+      "copyPassword": "کپی گذرواژه",
+      "copyUsername": "کپی نام کاربری",
+      "copyTotp": "کپی کد 2FA",
+      "openSite": "باز کردن سایت و کپی گذرواژه",
+      "actions": "کارها",
+      "newEntry": "گذرواژه جدید",
+      "edit": "ویرایش",
+      "favorite": "برگزیده",
+      "delete": "حذف",
+      "save": "ذخیره هنگام ویرایش",
+      "lock": "قفل گاوصندوق"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "در حال بارگذاری مجموعه‌ها…",
       "emptyTitle": "هنوز مجموعه محیطی وجود ندارد",
       "emptyHint": "برای هر پروژه و محیط یک مجموعه بسازید (مثلاً کلیدهای API تولید). همه قبل از آپلود در مرورگر شما رمزگذاری می‌شوند.",
-      "searchPlaceholder": "جستجوی پروژه، محیط، برچسب، یادداشت…",
+      "searchPlaceholder": "جستجوی پروژه‌ها، نام متغیرها، برچسب‌ها، یادداشت‌ها...",
       "tagFilterPlaceholder": "فیلتر با برچسب",
       "allProjects": "همه پروژه‌ها",
       "projectsHeading": "پروژه‌ها",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "مجموعه‌هایی که رمزگشایی نشدند: {count}. اینجا پنهان هستند و دست‌نخورده مانده‌اند."
     },
     "toasts": {
       "copiedDotEnv": ".env در کلیپ‌بورد کپی شد",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "نمایش مقادیر",
+      "hideValues": "پنهان کردن مقادیر",
+      "discardTitle": "تغییرات کنار گذاشته شود؟",
+      "discardDescription": "این مجموعه محیط تغییرات ذخیره‌نشده دارد. بدون ذخیره بسته شود؟",
+      "discardConfirm": "کنار گذاشتن",
+      "keepEditing": "ادامه ویرایش",
+      "keyMissing": "یک کلید اضافه کنید یا مقدار را پاک کنید",
+      "keyInvalid": "از حروف، ارقام، _ . یا - استفاده کنید و با رقم شروع نکنید",
+      "keyDuplicate": "این کلید بالاتر استفاده شده است",
+      "toastFixRows": "پیش از ذخیره، متغیرهای مشخص‌شده را اصلاح کنید",
+      "removeRow": "حذف متغیر",
+      "removeTag": "حذف برچسب {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "کلیدهای API",
+    "loadFailed": "بارگیری کلیدهای API ناموفق بود",
+    "unreadable": "کلیدهایی که رمزگشایی نشدند: {count}. این کلیدها اینجا پنهان شده‌اند و دست‌نخورده باقی می‌مانند.",
+    "env": {
+      "development": "توسعه",
+      "staging": "استیجینگ",
+      "production": "عملیاتی"
+    },
+    "envShort": {
+      "development": "توسعه",
+      "staging": "استیج",
+      "production": "عملیاتی"
+    },
+    "list": {
+      "allKeys": "همه کلیدها",
+      "envHeading": "محیط",
+      "searchPlaceholder": "جستجوی نام، محیط یا یادداشت‌ها…",
+      "sortLabel": "مرتب‌سازی بر اساس",
+      "sortUpdated": "به‌روزشده اخیر",
+      "sortName": "نام (A–Z)",
+      "sortEnv": "محیط",
+      "add": "افزودن کلید API",
+      "emptyTitle": "هنوز کلید API وجود ندارد",
+      "emptyHint": "نخستین کلید خود را اضافه کنید: یک نام، مقدار و محیط آن. این کلید در یک گاوصندوق محلی روی همین دستگاه رمزگذاری می‌شود. در درخواست‌های کلاینت API آن را به‌صورت {example} به کار ببرید.",
+      "noMatchesTitle": "موردی یافت نشد",
+      "noMatchesHint": "جستجو یا فیلتر محیط دیگری را امتحان کنید.",
+      "untitled": "بدون عنوان",
+      "key": "کلید",
+      "secret": "راز",
+      "actions": "اقدامات",
+      "edit": "ویرایش",
+      "copyKey": "کپی کلید",
+      "copySecret": "کپی راز",
+      "copyReference": "کپی ارجاع",
+      "copySecretReference": "کپی ارجاع راز",
+      "delete": "حذف",
+      "showKey": "نمایش کلید",
+      "hideKey": "پنهان کردن کلید",
+      "showSecret": "نمایش راز",
+      "hideSecret": "پنهان کردن راز",
+      "revealHint": "نمایش (پس از {seconds} ثانیه دوباره پنهان می‌شود)",
+      "deleteTitle": "این کلید API حذف شود؟",
+      "deleteDescription": "«{name}» برای همیشه حذف می‌شود و درخواست‌هایی که از {reference} استفاده می‌کنند دیگر حل نمی‌شوند. این کار برگشت‌پذیر نیست.",
+      "cancel": "لغو",
+      "confirmDelete": "حذف"
+    },
+    "toasts": {
+      "keyCopied": "کلید کپی شد",
+      "secretCopied": "راز کپی شد",
+      "referenceCopied": "ارجاع کپی شد",
+      "copyFailed": "کپی در کلیپ‌بورد ممکن نشد",
+      "clipboardClears": "کلیپ‌بورد پس از {seconds} ثانیه پاک می‌شود",
+      "deleted": "کلید API حذف شد",
+      "deleteFailed": "حذف کلید API ناموفق بود",
+      "saved": "کلید API ذخیره شد",
+      "saveFailed": "ذخیره کلید API ناموفق بود",
+      "updated": "کلید API به‌روزرسانی شد",
+      "updateFailed": "به‌روزرسانی کلید API ناموفق بود",
+      "required": "نام و کلید API الزامی است",
+      "fixName": "پیش از ذخیره، نام را اصلاح کنید"
+    },
+    "form": {
+      "addTitle": "افزودن کلید API",
+      "addDescription": "رمزگذاری‌شده و ذخیره‌شده روی دستگاه شما.",
+      "editTitle": "ویرایش کلید API",
+      "editDescription": "هنگام ذخیره دوباره رمزگذاری می‌شود.",
+      "name": "نام",
+      "namePlaceholder": "مثلاً GitHub PAT، Stripe live",
+      "nameDuplicate": "کلید دیگری از قبل از این نام استفاده می‌کند، بنابراین {reference} مبهم خواهد بود.",
+      "nameBraces": "نام‌ها نمی‌توانند آکولاد داشته باشند.",
+      "renameWarning": "درخواست‌ها و ترمینال‌هایی که از {reference} استفاده می‌کنند دیگر حل نمی‌شوند.",
+      "environment": "محیط",
+      "envHint": {
+        "development": "امن برای آزمایش محلی",
+        "staging": "محیط پیش‌عملیاتی",
+        "production": "عملیاتی: با احتیاط استفاده کنید"
+      },
+      "apiKey": "کلید API",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / و غیره",
+      "secret": "راز",
+      "optional": "(اختیاری)",
+      "secretPlaceholder": "راز امضا، راز وب‌هوک…",
+      "notes": "یادداشت‌ها",
+      "notesPlaceholder": "دامنه‌ها، انقضا، مالک…",
+      "cancel": "لغو",
+      "save": "ذخیره کلید API",
+      "saveChanges": "ذخیره تغییرات",
+      "saving": "در حال ذخیره…",
+      "discardTitle": "تغییرات نادیده گرفته شود؟",
+      "discardDescription": "این کلید API تغییرات ذخیره‌نشده دارد. بدون ذخیره بسته شود؟",
+      "discardConfirm": "نادیده گرفتن",
+      "keepEditing": "ادامه ویرایش"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "اعتبار سنجی ایمیل",
-      "description": "آدرس‌های ایمیل را برای نحو، دامنه و قابلیت تحویل تأیید و تأیید کنید."
+      "description": "قالب یک نشانی ایمیل و اینکه دامنه آن می‌تواند ایمیل دریافت کند را بررسی کنید."
     },
     "tabs": {
       "single": "تایید تک",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "تایید تک ایمیل",
-      "cardDescription": "یک آدرس ایمیل برای بررسی قابلیت تحویل و شهرت آن وارد کنید.",
       "placeholder": "آدرس ایمیل را وارد کنید...",
       "clearAria": "ایمیل را پاک کنید",
       "validate": "اعتبار سنجی",
       "validating": "در حال اعتبارسنجی...",
-      "formatError": "لطفا یک آدرس ایمیل معتبر وارد کنید"
+      "intro": "قالب و سرورهای ایمیل دامنه را بررسی می‌کند. با سرور ایمیل تماس نمی‌گیرد، پس نمی‌تواند وجود یک صندوق ایمیل مشخص را تأیید کند."
     },
     "toasts": {
       "errorTitle": "خطا",
-      "enterEmail": "لطفا یک آدرس ایمیل وارد کنید",
-      "invalidFormatTitle": "قالب ایمیل نامعتبر است",
-      "invalidFormatDescription": "لطفا یک آدرس ایمیل معتبر وارد کنید",
-      "validateFailedDescription": "هنگام تأیید اعتبار ایمیل خطایی رخ داد",
       "noEmailsTitle": "هیچ ایمیلی یافت نشد",
-      "noEmailsDescription": "لطفاً مطمئن شوید که اکسل شما دارای ستون \"ایمیل\" است.",
-      "fileTooLargeTitle": "فایل خیلی بزرگ است",
-      "fileTooLargeDescription": "{total} ایمیل پیدا شد. فقط 4000 مورد اول تایید خواهند شد.",
+      "noEmailsDescription": "هیچ نشانی ایمیلی پیدا نشد.",
       "successTitle": "موفقیت",
       "successValidated": "{count} ایمیل با موفقیت تایید شد.",
       "batchFailedTitle": "اعتبار سنجی دسته ای ناموفق بود",
       "batchFailedDescription": "هنگام پردازش اعتبارسنجی انبوه خطایی روی داد.",
-      "noExportTitle": "داده ای برای صادرات وجود ندارد",
-      "noExportValidOnly": "هیچ ایمیل معتبری برای صادرات یافت نشد.",
       "noExportAll": "هیچ نتیجه ای برای صادرات وجود ندارد.",
       "exportSuccessTitle": "صادرات با موفقیت انجام شد",
       "exportSuccessExcelAll": "{count} ایمیل به اکسل صادر شد.",
-      "exportSuccessExcelValid": "{count} ایمیل معتبر به اکسل صادر شد.",
       "exportSuccessCsvAll": "{count} ایمیل به CSV صادر شد.",
-      "exportSuccessCsvValid": "{count} ایمیل معتبر به CSV صادر شد."
-    },
-    "disposableAlert": {
-      "title": "ایمیل یکبار مصرف شناسایی شد",
-      "description": "این آدرس ایمیل متعلق به یک ارائه دهنده ایمیل یکبار مصرف است. ممکن است موقت یا ناامن باشد."
+      "cancelled": "لغو شد. نشانی‌های بررسی‌شده: {count}",
+      "copied": "نشانی‌های کپی‌شده: {count}"
     },
     "score": {
       "reliabilityTitle": "امتیاز قابلیت اطمینان",
       "scoreLabel": "امتیاز"
-    },
-    "details": {
-      "sectionTitle": "جزئیات اعتبار سنجی"
     },
     "validation": {
       "syntaxLabel": "نحو معتبر",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "تأیید می کند که نام دامنه در آدرس ایمیل واقعاً وجود دارد",
       "mxLabel": "رکوردهای MX پیدا شد",
       "mxTooltip": "بررسی می‌کند که آیا دامنه رکوردهای تبادل ایمیل (MX) برای دریافت ایمیل‌ها پیکربندی شده است یا خیر",
-      "mailboxLabel": "صندوق پستی موجود است",
-      "mailboxTooltip": "بررسی می کند که صندوق پستی/حساب خاص در سرور ایمیل وجود دارد",
       "disposableLabel": "ایمیل یکبار مصرف",
       "disposableTooltip": "نشان می دهد که آیا این ایمیل متعلق به یک سرویس ایمیل موقت/یکبار مصرف است (ممکن است خطرناک باشد)",
       "roleBasedLabel": "ایمیل مبتنی بر نقش",
-      "roleBasedTooltip": "تشخیص می دهد که آیا این ایمیل مبتنی بر نقش است (به عنوان مثال، support@، info@) به جای یک آدرس شخصی"
+      "roleBasedTooltip": "تشخیص می دهد که آیا این ایمیل مبتنی بر نقش است (به عنوان مثال، support@، info@) به جای یک آدرس شخصی",
+      "notChecked": "بررسی نشده",
+      "freeProviderLabel": "ارائه‌دهنده ایمیل رایگان",
+      "freeProviderTooltip": "نشان می‌دهد نشانی در یک سرویس رایگان عمومی مانند Gmail یا Outlook است، نه در دامنه شرکتی"
     },
     "copy": {
       "emailCopied": "ایمیل کپی شد!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "فایل خود را اینجا رها کنید",
       "dragHere": "فایل خود را در اینجا بکشید و رها کنید",
-      "uploadHint": "برای تأیید اعتبار حداکثر 4000 ایمیل، یک فایل xlsx.، .xls.، یا .csv. حاوی یک ستون «ایمیل» آپلود کنید.",
-      "filePrefix": "فایل:",
+      "uploadHint": "یک فایل .xlsx، .xls، .csv یا .txt بارگذاری کنید. نشانی‌ها در هر ستونی پیدا می‌شوند. حداکثر {max} نشانی بررسی می‌شود.",
       "selectFile": "فایل را انتخاب کنید",
-      "downloadTemplate": "دانلود قالب"
+      "cancel": "انصراف",
+      "pasteLabel": "یا نشانی‌ها را جای‌گذاری کنید",
+      "pastePlaceholder": "هر نشانی در یک خط، یا هر متنی که شامل نشانی باشد",
+      "validateCount": "اعتبارسنجی ({count})"
     },
     "bulkLoading": {
       "title": "در حال تایید ایمیل ها...",
-      "batchProgress": "در حال پردازش دسته {current} از {total}..."
+      "progress": "{done} از {total} بررسی شد"
     },
     "stats": {
-      "totalProcessed": "کل پردازش شده",
-      "valid": "معتبر است",
-      "risky": "مخاطره آمیز",
-      "invalid": "نامعتبر است"
+      "totalProcessed": "کل پردازش شده"
     },
     "results": {
-      "detailedTitle": "نتایج تفصیلی",
       "searchPlaceholder": "جستجو در ایمیل ها...",
       "newVerification": "تأیید جدید",
-      "exportAll": "صادرات همه",
       "exportExcel": "Excel (xlsx.)",
       "exportCsv": "CSV (csv.)",
-      "exportValid": "صادر کردن معتبر ({count})"
+      "duplicates": "موارد تکراری حذف‌شده: {count}",
+      "truncated": "فقط {max} نشانی اول از {total} نشانی بررسی شد.",
+      "retryFailed": "تلاش دوباره برای بررسی‌نشده‌ها ({count})",
+      "copyEmails": "کپی نشانی‌ها",
+      "export": "خروجی گرفتن"
     },
     "showingResults": "نمایش {shown} از {total} نتایج",
     "table": {
       "email": "ایمیل",
       "status": "وضعیت",
       "score": "امتیاز",
-      "checks": "چک ها"
-    },
-    "noSearchResults": "هیچ نتیجه ای مطابق با \"{query}\" یافت نشد",
-    "checksTooltip": {
-      "syntax": "نحو",
-      "domain": "دامنه",
-      "mx": "MX",
-      "mailbox": "صندوق پستی"
+      "reason": "دلیل",
+      "provider": "ارائه‌دهنده ایمیل"
     },
     "exportColumns": {
       "email": "ایمیل",
@@ -1145,19 +1468,50 @@
       "syntax": "نحو",
       "domain": "دامنه",
       "mx": "MX",
-      "mailbox": "صندوق پستی",
       "disposable": "یکبار مصرف",
       "roleBased": "مبتنی بر نقش",
-      "valid": "معتبر است",
-      "invalid": "نامعتبر است",
       "yes": "بله",
-      "no": "خیر"
+      "no": "خیر",
+      "reason": "دلیل",
+      "freeProvider": "ارائه‌دهنده رایگان",
+      "provider": "ارائه‌دهنده ایمیل",
+      "suggestion": "پیشنهاد"
     },
     "sheets": {
-      "validEmails": "ایمیل های معتبر",
-      "results": "نتایج",
-      "template": "الگو"
-    }
+      "results": "نتایج"
+    },
+    "status": {
+      "VALID": "معتبر",
+      "RISKY": "پرخطر",
+      "INVALID": "نامعتبر",
+      "UNKNOWN": "بررسی نشده"
+    },
+    "reason": {
+      "ok": "قالب درست است و دامنه ایمیل را می‌پذیرد.",
+      "syntax": "نشانی درست نوشته نشده است.",
+      "noDomain": "دامنه وجود ندارد.",
+      "noMail": "دامنه اعلام می‌کند که ایمیل نمی‌پذیرد.",
+      "implicitMx": "دامنه وجود دارد اما سرور ایمیلی ندارد. ممکن است ایمیل همچنان به نشانی وب آن تحویل داده شود.",
+      "disposable": "نشانی موقت از یک سرویس ایمیل یک‌بارمصرف.",
+      "roleBased": "قابل تحویل است، اما نشانی مشترک یک نقش است، نه یک شخص.",
+      "lookupFailed": "جست‌وجوی دامنه ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید."
+    },
+    "syntax": {
+      "missingAt": "نشانی علامت @ ندارد.",
+      "emptyLocal": "پیش از علامت @ چیزی نیست.",
+      "emptyDomain": "پس از علامت @ چیزی نیست.",
+      "tooLong": "نشانی بیش از ۲۵۴ نویسه است.",
+      "localTooLong": "بخش پیش از @ بیش از ۶۴ نویسه است.",
+      "localChars": "بخش پیش از @ فاصله یا نویسه غیرمجاز دارد.",
+      "localDots": "بخش پیش از @ نمی‌تواند با نقطه شروع یا تمام شود و نمی‌تواند دو نقطه پشت‌سرهم داشته باشد.",
+      "domainTooLong": "دامنه بیش از ۲۵۳ نویسه است.",
+      "domainLabel": "دامنه بخش خالی یا نویسه غیرمجاز دارد.",
+      "noTld": "دامنه به پسوندی مانند .com نیاز دارد."
+    },
+    "suggestion": "منظورتان {email} بود؟",
+    "retry": "تلاش دوباره",
+    "mailServers": "سرورهای ایمیل",
+    "noResults": "هیچ نشانی‌ای مطابقت ندارد."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "انقضا: {value}",
       "scriptErrors": "خطاهای اسکریپت",
       "assertions": "ادعاها",
-      "console": "کنسول"
+      "console": "کنسول",
+      "retry": "تلاش دوباره",
+      "failure": {
+        "noResponse": "پاسخی دریافت نشد",
+        "failedAfter": "پس از {ms} میلی‌ثانیه ناموفق بود",
+        "details": "جزئیات",
+        "copyError": "کپی خطا",
+        "kinds": {
+          "dns": {
+            "title": "میزبان پیدا نشد",
+            "hint": "نام میزبان ترجمه نشد. نشانی URL، DNS یا VPN را بررسی کنید."
+          },
+          "refused": {
+            "title": "اتصال رد شد",
+            "hint": "چیزی روی این نشانی گوش نمی‌دهد. درگاه و روشن بودن سرور را بررسی کنید."
+          },
+          "timeout": {
+            "title": "مهلت درخواست تمام شد",
+            "hint": "سرور به‌موقع پاسخ نداد. مهلت را افزایش دهید یا سرور را بررسی کنید."
+          },
+          "tls": {
+            "title": "خطای TLS یا گواهی",
+            "hint": "اتصال امن ناموفق بود. گواهی را بررسی کنید، یا اگر به سرور اعتماد دارید بررسی SSL را برای این درخواست خاموش کنید."
+          },
+          "proxy": {
+            "title": "خطای پراکسی",
+            "hint": "پراکسی تنظیم‌شده ناموفق بود یا اتصال را رد کرد. پراکسی را در تنظیمات شبکه بررسی کنید."
+          },
+          "connection": {
+            "title": "اتصال ناموفق بود",
+            "hint": "اتصال بازنشانی شد یا شبکه در دسترس نیست."
+          },
+          "redirect": {
+            "title": "خطای تغییر مسیر",
+            "hint": "تغییر مسیرهای بیش از حد، یا تغییر مسیر به نشانی نامعتبر."
+          },
+          "body": {
+            "title": "پاسخ قطع شد",
+            "hint": "اتصال هنگام دریافت پاسخ قطع شد."
+          },
+          "tooLarge": {
+            "title": "پاسخ خیلی بزرگ است",
+            "hint": "پاسخ از اندازه‌ای که برنامه می‌تواند بارگیری کند بزرگ‌تر است."
+          },
+          "invalidRequest": {
+            "title": "ارسال درخواست ممکن نشد",
+            "hint": "چیزی در درخواست نامعتبر است، مانند یک سرآیند، متد، فایل گواهی یا بدنه."
+          },
+          "other": {
+            "title": "درخواست ناموفق بود",
+            "hint": "هیچ پاسخی دریافت نشد."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "برگه جدید",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "قالب‌ده JSON",
-    "description": "JSON را در نمای متنی و درختی قالب‌بندی، اعتبارسنجی و ویرایش کنید.",
-    "documentNameText": "سند متنی {n}",
-    "documentNameTree": "سند درختی {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "جدید",
     "copy": "کپی",
     "save": "ذخیره",
-    "load": "بارگذاری",
     "saving": "در حال ذخیره...",
-    "leftDocNameLabel": "نام سند سمت چپ",
-    "rightDocNameLabel": "نام سند سمت راست",
-    "toastCopiedText": "پنل متن کپی شد",
-    "toastCopiedTree": "پنل درختی کپی شد",
     "toastCopyFailed": "کپی JSON ناموفق بود",
     "toastSaved": "سند ذخیره شد",
     "toastSaveFailed": "ذخیره سند ناموفق بود",
@@ -2948,11 +3347,217 @@
     "compact": "فشرده‌سازی",
     "sortKeys": "مرتب‌سازی کلیدها",
     "repair": "تعمیر",
-    "query": "پرس‌وجو",
     "toastInvalidJson": "JSON نامعتبر",
     "toastAlreadyValid": "JSON از قبل معتبر است",
     "toastRepaired": "JSON تعمیر شد",
-    "toastRepairFailed": "JSON قابل تعمیر نیست"
+    "toastRepairFailed": "JSON قابل تعمیر نیست",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "درخت",
+      "convert": "تبدیل",
+      "table": "جدول",
+      "chart": "نمودار",
+      "query": "پرس‌وجو",
+      "compare": "مقایسه",
+      "schema": "طرحواره"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON معتبر",
+      "invalid": "JSON نامعتبر",
+      "empty": "خالی",
+      "cursor": "سطر {line}، ستون {column}",
+      "lines": "سطرها: {count}",
+      "size": "اندازه: {size}",
+      "minified": "فشرده: {size}",
+      "tokens": "توکن‌ها (تخمین): ~{count}",
+      "processing": "در حال پردازش…",
+      "nodes": "مقادیر: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "بازرسی",
+      "expand": "گسترش",
+      "collapse": "جمع کردن"
+    },
+    "description": "JSON را قالب‌بندی و تعمیر کنید و به‌صورت متن، درخت یا گراف ببینید.",
+    "documentName": "بدون عنوان {n}",
+    "toastCopied": "کپی شد",
+    "openFile": "باز کردن فایل",
+    "saveFile": "ذخیره در فایل",
+    "savedDocuments": "سندهای ذخیره‌شده",
+    "savedEmpty": "هنوز سندی ذخیره نشده است.",
+    "loading": "در حال بارگذاری…",
+    "closeDocument": "بستن",
+    "closedToast": "{name} بسته شد",
+    "undo": "واگرد",
+    "rename": "برای تغییر نام دوبار کلیک کنید",
+    "indent": "تورفتگی",
+    "indent2": "۲ فاصله",
+    "indent4": "۴ فاصله",
+    "indentTab": "Tab",
+    "toastOpenFailed": "سند باز نشد",
+    "convert": {
+      "string": "رشتهٔ escape‌شده",
+      "jsObject": "شیء JavaScript",
+      "openAsDocument": "باز کردن به‌عنوان سند جدید",
+      "exportExcel": "خروجی به Excel",
+      "notTabular": "CSV و Excel به یک شیء یا آرایه‌ای از شیءها نیاز دارند.",
+      "detected": "به نظر می‌رسد این {format} است.",
+      "toJson": "تبدیل به JSON",
+      "failed": "تبدیل انجام نشد",
+      "empty": "برای تبدیل، JSON را جای‌گذاری کنید.",
+      "lossyXml": "XML آرایه و نوع مقدار ندارد، بنابراین ممکن است به همان JSON برنگردد.",
+      "lossyCsv": "مقادیر تودرتو به نام ستون‌های نقطه‌دار تخت می‌شوند."
+    },
+    "generate": "ساخت داده نمونه",
+    "sampleKinds": {
+      "users": "کاربران",
+      "products": "محصولات",
+      "orders": "سفارش‌ها"
+    },
+    "table": {
+      "field": "فیلد",
+      "empty": "چیزی برای نمایش به‌صورت جدول وجود ندارد.",
+      "source": "منبع داده",
+      "search": "جستجوی ردیف‌ها",
+      "flatten": "مسطح‌سازی",
+      "transpose": "جابه‌جایی سطر و ستون",
+      "rows": "ردیف‌ها: {count}",
+      "filter": "فیلتر",
+      "resize": "تغییر اندازه ستون"
+    },
+    "chart": {
+      "type": "نوع نمودار",
+      "types": {
+        "bar": "میله‌ای",
+        "hbar": "میله‌ای افقی",
+        "line": "خطی",
+        "area": "ناحیه‌ای",
+        "pie": "دایره‌ای",
+        "donut": "حلقه‌ای"
+      },
+      "label": "ستون برچسب",
+      "rowNumber": "شماره ردیف",
+      "values": "مقادیر",
+      "sort": "مرتب‌سازی",
+      "sorts": {
+        "original": "ترتیب اصلی",
+        "desc": "زیاد به کم",
+        "asc": "کم به زیاد",
+        "label": "الف تا ی"
+      },
+      "top": "نمایش",
+      "all": "همه",
+      "topN": "{count} مورد برتر",
+      "legend": "راهنما",
+      "grid": "شبکه",
+      "sum": "مجموع: {value}",
+      "avg": "میانگین: {value}",
+      "min": "کمینه: {value}",
+      "max": "بیشینه: {value}",
+      "noNumbers": "ستون عددی برای رسم نمودار وجود ندارد.",
+      "other": "سایر"
+    },
+    "query": {
+      "matches": "تطابق‌ها: {count}",
+      "recent": "پرس‌وجوهای اخیر",
+      "examples": "نمونه‌ها:",
+      "empty": "برای فیلتر یا بازسازی سند، یک پرس‌وجو بنویسید."
+    },
+    "compare": {
+      "pick": "مقایسه با…",
+      "normalize": "مرتب‌سازی کلیدها و قالب‌بندی",
+      "ignoreOrder": "نادیده گرفتن ترتیب آرایه",
+      "ignoreSpace": "نادیده گرفتن فاصله‌ها",
+      "formatBoth": "قالب‌بندی هر دو",
+      "swap": "جابه‌جایی طرف‌ها",
+      "identical": "سندها یکسان هستند.",
+      "added": "افزوده‌شده: {count}",
+      "removed": "حذف‌شده: {count}",
+      "changed": "تغییرکرده: {count}",
+      "needValid": "برای مقایسه، هر دو طرف باید JSON معتبر باشند.",
+      "hint": "سند باز دیگری را انتخاب کنید یا JSON را در سمت راست جای‌گذاری کنید.",
+      "filter": "نمایش یا پنهان کردن این نوع تغییر",
+      "previous": "تفاوت قبلی",
+      "next": "تفاوت بعدی",
+      "copySummary": "کپی خلاصه"
+    },
+    "schema": {
+      "pick": "سند طرحواره…",
+      "generate": "ساخت طرحواره",
+      "badSchema": "این سند یک JSON Schema معتبر نیست",
+      "hint": "یک سند باز حاوی JSON Schema انتخاب کنید یا از این سند یکی بسازید.",
+      "valid": "مطابق طرحواره معتبر است.",
+      "errors": "مشکلات: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "بازرسی",
+      "search": "جستجو",
+      "close": "بستن پنل",
+      "toggle": "پنل بازرسی"
+    },
+    "inspect": {
+      "noDocument": "سند خالی است یا JSON معتبر نیست.",
+      "empty": "برای بازرسی، یک مقدار را در هر نمایی انتخاب کنید.",
+      "parent": "والد",
+      "key": "کلید",
+      "type": "نوع",
+      "types": {
+        "object": "شیء",
+        "array": "آرایه",
+        "string": "رشته",
+        "number": "عدد",
+        "boolean": "بولی",
+        "null": "Null"
+      },
+      "length": "طول",
+      "children": "فرزندان",
+      "size": "اندازه",
+      "validation": "طرح‌واره",
+      "value": "مقدار",
+      "tooLarge": "برای ویرایش در اینجا بیش از حد بزرگ است. آن را در ویرایشگر منبع ویرایش کنید.",
+      "apply": "اعمال",
+      "revert": "بازگردانی",
+      "addItem": "افزودن مورد",
+      "addProperty": "افزودن ویژگی",
+      "duplicate": "تکثیر",
+      "delete": "حذف",
+      "edited": "سند تغییر کرد"
+    },
+    "search": {
+      "placeholder": "جستجوی کلیدها، مقادیر یا $.path",
+      "caseSensitive": "تطبیق حروف بزرگ و کوچک",
+      "exact": "کل مقدار",
+      "regex": "عبارت منظم",
+      "results": "نتایج: {count}",
+      "hint": "همه کلیدها و مقادیر را جستجو می‌کند. برای جستجوی مسیرها با $ شروع کنید.",
+      "capped": "نمایش {count} نتیجه اول."
+    },
+    "wordWrap": "شکستن خطوط",
+    "readOnly": "فقط خواندنی"
   },
   "SnippetManager": {
     "title": "مدیر قطعه‌کد",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "هیچ ردیفی تغییر نکرد — ممکن است حذف شده باشد یا از قبل همان مقدار را داشته باشد.",
       "toastRowsMatched": "{count} ردیف مطابقت داشت — چیزی تغییر نکرد، زیرا فیلتر یکتا نیست."
     }
-  },
-  "JsonVisualizer": {
-    "title": "نمایشگر JSON",
-    "subtitle": "کاوش JSON به‌صورت گراف گره‌ای تعاملی",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "آزمایشگر Webhook",
@@ -3691,5 +4263,11 @@
     "committed": "کامیت شد {sha}",
     "nothingStaged": "اول یک پرونده را آماده کنید",
     "diffView": "تفاوت"
+  },
+  "StarPrompt": {
+    "title": "از MyDevTools لذت می‌برید؟",
+    "body": "MyDevTools رایگان و متن‌باز است. یک ستاره در GitHub به توسعه‌دهندگان دیگر کمک می‌کند آن را پیدا کنند.",
+    "star": "ستاره دادن در GitHub",
+    "later": "شاید بعداً"
   }
 }

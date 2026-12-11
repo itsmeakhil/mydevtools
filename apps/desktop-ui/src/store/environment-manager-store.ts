@@ -18,9 +18,12 @@ export interface EnvSetEntry {
 
 interface EnvironmentManagerStore {
     sets: EnvSetEntry[]
+    /** Starts true so the list shows "loading", not the empty state, before the first load. */
     isLoading: boolean
+    /** Stored sets that could not be decrypted on the last load (hidden, left untouched). */
+    unreadable: number
 
-    setSets: (sets: EnvSetEntry[]) => void
+    setSets: (sets: EnvSetEntry[], unreadable?: number) => void
     addSet: (entry: EnvSetEntry) => void
     updateSet: (entry: EnvSetEntry) => void
     deleteSet: (id: string) => void
@@ -30,9 +33,10 @@ interface EnvironmentManagerStore {
 
 export const useEnvironmentManagerStore = create<EnvironmentManagerStore>((set) => ({
     sets: [],
-    isLoading: false,
+    isLoading: true,
+    unreadable: 0,
 
-    setSets: (sets) => set({ sets }),
+    setSets: (sets, unreadable = 0) => set({ sets, unreadable }),
     addSet: (entry) => set((state) => ({ sets: [...state.sets, entry] })),
     updateSet: (entry) =>
         set((state) => ({
@@ -43,5 +47,5 @@ export const useEnvironmentManagerStore = create<EnvironmentManagerStore>((set) 
             sets: state.sets.filter((s) => s.id !== id),
         })),
     setLoading: (loading) => set({ isLoading: loading }),
-    clearSets: () => set({ sets: [] }),
+    clearSets: () => set({ sets: [], unreadable: 0 }),
 }))

@@ -5,7 +5,7 @@
     "apiClient": "APIクライアント",
     "passwordManager": "パスワードマネージャー",
     "environmentManager": "環境変数マネージャー",
-    "jsonFormatter": "JSON フォーマッター",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "メールバリデーター",
     "nosqlExplorer": "データベースエクスプローラー",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "編集",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "写真を追加",
+      "changePhoto": "写真を変更",
+      "removePhoto": "写真を削除",
+      "photoError": "その画像を読み込めませんでした。"
     },
     "tools": {
       "title": "ツールと機能",
@@ -231,7 +230,9 @@
       "available": "バージョン {version} が利用可能です。",
       "install": "ダウンロードしてインストール",
       "upToDate": "最新の状態です。",
-      "checkError": "更新を確認できませんでした。オンラインですか？"
+      "checkError": "更新を確認できませんでした。オンラインですか？",
+      "openSource": "MyDevToolsは無料のオープンソースです（AGPL-3.0）。",
+      "github": "GitHubで見る"
     },
     "dangerZone": {
       "title": "危険ゾーン",
@@ -240,11 +241,6 @@
       "dialogTitle": "工場出荷時リセット",
       "dialogWarning": "アプリに保存されているすべてのデータ — 保管庫の項目、メモ、タスク、ブックマーク、設定、そして暗号化キー — が完全に削除されます。この操作は取り消せません。アプリが再起動し、初期セットアップを最初からやり直します。",
       "exportHint": "任意: 先に暗号化バックアップをダウンロードしてください。8文字以上のバックアップ用パスフレーズを設定します — 復元時に必要です。",
-      "passphrasePlaceholder": "バックアップ用パスフレーズ",
-      "passphraseTooShort": "バックアップ用パスフレーズは8文字以上にしてください",
-      "exportButton": "バックアップを書き出す",
-      "exportSuccess": "バックアップをダウンロードしました",
-      "exportError": "バックアップの書き出しに失敗しました",
       "confirmCheckbox": "すべてのデータが完全に削除されることを理解しました",
       "confirmButton": "すべて消去して再起動",
       "resetting": "消去中…",
@@ -265,7 +261,10 @@
       "restoreButton": "バックアップを復元",
       "restoring": "復元中…",
       "restoreSuccess": "バックアップを復元しました",
-      "restoreError": "復元に失敗しました — パスフレーズが違うか、無効なバックアップファイルです"
+      "restoreError": "復元に失敗しました — パスフレーズが違うか、無効なバックアップファイルです",
+      "confirmPlaceholder": "パスフレーズを確認",
+      "passphraseMismatch": "パスフレーズが一致しません",
+      "exporting": "エクスポート中…"
     },
     "backupCodes": {
       "title": "バックアップコード",
@@ -338,9 +337,9 @@
         "title": "メールバリデーター",
         "description": "メールアドレスの検証と確認を行います。"
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "JSON を整形・修復し、テキスト、ツリー、グラフで確認できます。"
       },
       "snippetManager": {
         "title": "コードスニペット",
@@ -454,7 +453,25 @@
       "clearSearchAria": "検索をクリア",
       "foundTasks": "{count}件のタスクが見つかりました",
       "filterByAllAria": "すべてでフィルター",
-      "filterByStatusAria": "{status}でフィルター"
+      "filterByStatusAria": "{status}でフィルター",
+      "showArchived": "アーカイブを表示",
+      "hideArchived": "アーカイブを隠す",
+      "archived": "アーカイブ済み",
+      "archive": "アーカイブ",
+      "shortcutsHint": "/ 検索 · C 追加 · J/K 移動 · ? ショートカット一覧",
+      "filter": "フィルター",
+      "status": "ステータス",
+      "priority": "優先度",
+      "label": "ラベル",
+      "project": "プロジェクト",
+      "clear": "クリア",
+      "saveView": "ビューを保存",
+      "deleteView": "ビュー「{name}」を削除",
+      "viewName": "ビュー名",
+      "viewsHeading": "ビュー",
+      "more": "その他の操作",
+      "save": "保存",
+      "removeFilter": "フィルター {filter} を外す"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "コピーしました！",
       "deleteTask": "タスクを削除",
       "statusHeading": "ステータス",
-      "editTaskAria": "タスクを編集"
+      "editTaskAria": "タスクを編集",
+      "startTimer": "タイマー開始",
+      "stopTimer": "タイマー停止",
+      "archive": "アーカイブ",
+      "restore": "復元",
+      "selectAria": "{title} を選択"
     },
     "editDialog": {
       "title": "タスクを編集",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "サブタスクを追加...",
       "cancel": "キャンセル",
       "saving": "保存中...",
-      "saveChanges": "変更を保存"
+      "saveChanges": "変更を保存",
+      "tagColorAria": "タグの色",
+      "lowContrast": "コントラストが低い（{ratio}:1）：白いラベル文字が読みにくい場合があります。4.5:1 以上を目安にしてください。",
+      "errors": {
+        "titleRequired": "タイトルは必須です",
+        "titleTooLong": "200 文字以内",
+        "descriptionTooLong": "2000 文字以内",
+        "wholeNumber": "整数で入力してください",
+        "positive": "正の数を入力してください"
+      }
     },
     "export": {
       "title": "タスクをエクスポート",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "プロジェクトが正常に更新されました",
       "projectUpdateFailedTitle": "プロジェクトの更新に失敗しました",
       "projectDeletedTitle": "プロジェクトが正常に削除されました",
-      "projectDeleteFailedTitle": "プロジェクトの削除に失敗しました"
+      "projectDeleteFailedTitle": "プロジェクトの削除に失敗しました",
+      "tasksDeletedTitle": "削除したタスク：{count}"
+    },
+    "due": {
+      "overdue": "期限切れ",
+      "today": "今日",
+      "tomorrow": "明日",
+      "inDays": "{days}日",
+      "daysAgo": "{days}日前",
+      "tooltip": "期限: {date}"
+    },
+    "palette": {
+      "clearFilters": "すべてのフィルターをクリア",
+      "listView": "リスト表示に切り替え",
+      "boardView": "ボード表示に切り替え"
+    },
+    "projects": {
+      "manage": "プロジェクトを管理",
+      "newName": "新しいプロジェクト名",
+      "namePlaceholder": "例: 仕事、個人",
+      "colorAria": "プロジェクトの色",
+      "add": "プロジェクトを追加",
+      "empty": "プロジェクトはまだありません。",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "editAria": "{name} を編集",
+      "deleteAria": "{name} を削除",
+      "deleteTitle": "「{name}」を削除しますか？",
+      "deleteBody": "タスクはプロジェクトなしで残ります。",
+      "deleteConfirm": "プロジェクトを削除"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "navigate": "移動",
+      "next": "次のタスク",
+      "previous": "前のタスク",
+      "open": "タスクを開く",
+      "search": "検索",
+      "clear": "選択または検索をクリア",
+      "create": "作成",
+      "quickCreate": "リストにすばやく追加",
+      "fullCreate": "全項目で新しいタスク",
+      "edit": "編集",
+      "select": "タスクを選択",
+      "selectAll": "すべて選択",
+      "status": "ステータス",
+      "priority": "優先度",
+      "dueDate": "期限",
+      "labels": "ラベル",
+      "delete": "削除",
+      "save": "パネルで保存"
+    },
+    "picker": {
+      "statusPlaceholder": "ステータスを変更…",
+      "priorityPlaceholder": "優先度を設定…",
+      "duePlaceholder": "期限を設定…",
+      "labelsPlaceholder": "ラベルを追加・削除…",
+      "noMatches": "一致なし。",
+      "nextWeek": "来週",
+      "noDueDate": "期限なし",
+      "pickDate": "日付を選択",
+      "createLabel": "ラベル「{name}」を作成"
+    },
+    "bulk": {
+      "selected": "{count} 件選択",
+      "archive": "アーカイブ / 復元",
+      "clear": "選択を解除",
+      "deleteTitle": "選択したタスク（{count}）を削除しますか？",
+      "deleteBody": "元に戻せません。",
+      "cancel": "キャンセル"
+    },
+    "quickCreate": {
+      "placeholder": "タスク名",
+      "hint": "Enter で追加 · ⌘/Ctrl+Enter で全項目 · Esc で閉じる"
+    },
+    "assignee": {
+      "assign": "割り当て",
+      "assignedTo": "{name} に割り当て済み",
+      "unassigned": "未割り当て",
+      "assignTo": "割り当て先…",
+      "loading": "読み込み中…",
+      "noMembers": "メンバーが見つかりません。"
+    },
+    "lazy": {
+      "loadFailed": "このセクションを読み込めませんでした。開いた後にアプリが更新された可能性があります。",
+      "reload": "再読み込み"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "{parentTitle}内",
       "untitled": "無題",
       "addSubPage": "サブページを追加",
-      "delete": "削除",
-      "deleteConfirmTitle": "ノートを削除しますか？",
-      "deleteConfirmDescription": "「{title}」を削除してもよろしいですか？この操作は取り消せません。",
       "cancel": "キャンセル",
-      "confirmDelete": "削除",
       "noteOptionsAria": "ノートオプション",
       "hideSidebarAria": "サイドバーを非表示",
       "expand": "展開",
@@ -661,7 +773,13 @@
       "newNote": "新規ノート",
       "importMd": "Markdown を読み込む",
       "importTooLarge": "{name} は 5 MB を超えています",
-      "deleteSubpages": "一緒に削除されるサブページ: {count}"
+      "trash": "ゴミ箱",
+      "trashConfirmTitle": "ゴミ箱に移動しますか？",
+      "trashConfirmDescription": "「{title}」はゴミ箱に移動します。そこから復元できます。",
+      "subpagesToTrash": "一緒に移動するサブページ：{count}",
+      "moveToTrash": "ゴミ箱に移動",
+      "movedToTrash": "ゴミ箱に移動しました",
+      "undo": "元に戻す"
     },
     "editor": {
       "emptyState": "ノートを選択するか、新しいノートを作成してください。",
@@ -689,7 +807,9 @@
       "chooseTemplate": "テンプレートを選択",
       "noSuchNote": "「{title}」というノートはありません",
       "placeholder": "入力してください。/ でコマンド、[[タイトル]] を ⌘ クリックでノートを開く",
-      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください"
+      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください",
+      "templateApplied": "テンプレートを適用しました",
+      "undo": "元に戻す"
     },
     "context": {
       "defaultTitle": "無題",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "移動先を検索…",
       "root": "最上位",
       "noMatches": "一致なし"
+    },
+    "trash": {
+      "title": "ゴミ箱",
+      "description": "削除したノートは完全に削除するまでここに残ります。",
+      "empty": "ゴミ箱は空です",
+      "deletedOn": "{date} に削除",
+      "subPages": "サブページ：{count}",
+      "restore": "復元",
+      "deleteForever": "完全に削除",
+      "confirmDeleteForever": "完全に削除",
+      "emptyTrash": "ゴミ箱を空にする",
+      "confirmEmpty": "はい、空にします",
+      "loadFailed": "ゴミ箱を読み込めませんでした"
+    },
+    "templates": {
+      "blank": {
+        "label": "空白",
+        "description": "ゼロから始める"
+      },
+      "meeting": {
+        "label": "議事録",
+        "description": "出席者、議題、アクション"
+      },
+      "daily": {
+        "label": "日誌",
+        "description": "目標、メモ、振り返り"
+      },
+      "bug": {
+        "label": "バグ報告",
+        "description": "概要、手順、期待値と実際"
+      },
+      "headings": {
+        "attendees": "出席者",
+        "agenda": "議題",
+        "notes": "メモ",
+        "actionItems": "アクション",
+        "goals": "今日の目標",
+        "reflection": "振り返り",
+        "summary": "概要",
+        "steps": "再現手順",
+        "expected": "期待される動作",
+        "actual": "実際の動作",
+        "fix": "修正 / メモ"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "使い回し",
         "noUrl": "URLなし",
         "tagsHeading": "タグ",
-        "allTags": "すべてのタグ"
+        "allTags": "すべてのタグ",
+        "favorites": "お気に入り",
+        "old": "1 年以上前",
+        "breached": "漏えい"
       },
       "searchPlaceholderMobile": "ボールトを検索...",
       "searchPlaceholderDesktop": "ボールトを検索...",
@@ -782,7 +949,20 @@
       "ageAging": "3か月+",
       "ageOld": "6か月+",
       "ageCritical": "1年+",
-      "clipboardClears": "クリップボードは {seconds} 秒後に消去されます"
+      "clipboardClears": "クリップボードは {seconds} 秒後に消去されます",
+      "sortName": "名前",
+      "sortDate": "最終更新",
+      "sortStrength": "強度",
+      "sortAria": "パスワードを並べ替え",
+      "breachCheck": "漏えいチェック",
+      "breachCheckTitle": "既知のデータ漏えいとパスワードを照合",
+      "more": "その他の操作",
+      "reset": "リセット",
+      "shortcutsHint": "J/K 移動 · ⌘/Ctrl+C パスワードをコピー · O サイトを開く · ? ショートカット一覧",
+      "undecryptable": "復号できなかった項目：{count}。削除せずそのまま保持しています。",
+      "emptyHint": "最初のパスワードを追加するか、他のパスワードマネージャーから読み込みます。",
+      "deleteDialogUndo": "直後なら元に戻せます。",
+      "listAria": "パスワード"
     },
     "toasts": {
       "copiedPassword": "パスワードをクリップボードにコピーしました",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP コードをクリップボードにコピーしました",
       "copyFailed": "クリップボードにコピーできませんでした",
       "wrongMasterPassword": "マスターパスワードが違います",
-      "importedPartial": "{imported} 件を取り込み、{failed} 件が失敗"
+      "importedPartial": "{imported} 件を取り込み、{failed} 件が失敗",
+      "undo": "元に戻す",
+      "restoreFailed": "パスワードを復元できませんでした"
     },
     "form": {
       "addTitle": "新しいパスワードを追加",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "パスワードの更新に失敗しました",
       "totpTooShort": "TOTP シークレットが短すぎます（8文字以上）",
       "totpNotBase32": "TOTP シークレットは Base32（A–Z、2–7）である必要があります",
-      "removeTag": "タグ {tag} を削除"
+      "removeTag": "タグ {tag} を削除",
+      "totpLabel": "2FA / TOTP シークレット（任意）",
+      "totpHint": "サービスの 2FA 設定ページの Base32 シークレットを貼り付けます。暗号化して保存されます。",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを隠す"
     },
     "security": {
       "vaultHealth": "ボールトの健全性",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "ユーザー名をコピー",
       "openUrl": "URLを開く",
-      "strength": "強度"
+      "strength": "強度",
+      "passwordChanged": "パスワード変更日 {date}",
+      "showNotes": "メモを表示",
+      "hideNotes": "メモを隠す"
     },
     "swipeable": {
       "copy": "コピー",
@@ -937,7 +1126,55 @@
       "unknownHeading": "確認できませんでした: {count} 件",
       "unknownBody": "照会に失敗したため未確認です。安全ではなく「不明」として扱ってください。",
       "useGenerator": "パスワード生成ツールで強力なものに置き換えてください。",
-      "checkAgain": "再チェック"
+      "checkAgain": "再チェック",
+      "showEntry": "{service} を表示"
+    },
+    "detail": {
+      "copyTotp": "2FA コードをコピー",
+      "copyUsername": "ユーザー名をコピー",
+      "copyPassword": "パスワードをコピー",
+      "reveal": "表示",
+      "hide": "隠す",
+      "username": "ユーザー名",
+      "password": "パスワード",
+      "totp": "2FA コード",
+      "website": "ウェブサイト",
+      "openAndCopy": "開いてパスワードをコピー",
+      "tags": "タグ",
+      "notes": "メモ",
+      "history": "パスワード履歴",
+      "historyReplaced": "{date} に置き換え",
+      "created": "作成日 {date}",
+      "updated": "更新日 {date}",
+      "passwordChanged": "パスワード変更日 {date}",
+      "favorite": "お気に入りに追加",
+      "unfavorite": "お気に入りから削除",
+      "favoriteBadge": "お気に入り",
+      "edit": "編集",
+      "more": "その他の操作",
+      "breached": "漏えいで見つかりました",
+      "emptyTitle": "パスワードが選択されていません",
+      "emptyHint": "リストから選ぶか、N を押して追加します。"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "navigate": "移動",
+      "next": "次の項目",
+      "previous": "前の項目",
+      "search": "検索",
+      "clear": "検索をクリア／編集を終了",
+      "copy": "コピー",
+      "copyPassword": "パスワードをコピー",
+      "copyUsername": "ユーザー名をコピー",
+      "copyTotp": "2FA コードをコピー",
+      "openSite": "サイトを開いてパスワードをコピー",
+      "actions": "操作",
+      "newEntry": "新しいパスワード",
+      "edit": "編集",
+      "favorite": "お気に入り",
+      "delete": "削除",
+      "save": "編集中に保存",
+      "lock": "保管庫をロック"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "セットを読み込み中…",
       "emptyTitle": "環境セットはまだありません",
       "emptyHint": "プロジェクトと環境ごとにセットを作成します（例: 本番 API キー）。アップロード前にブラウザで暗号化されます。",
-      "searchPlaceholder": "プロジェクト・環境・タグ・メモを検索…",
+      "searchPlaceholder": "プロジェクト、変数名、タグ、メモを検索...",
       "tagFilterPlaceholder": "タグで絞り込み",
       "allProjects": "すべてのプロジェクト",
       "projectsHeading": "プロジェクト",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "復号できなかったセット: {count}。ここでは非表示で、変更されていません。"
     },
     "toasts": {
       "copiedDotEnv": ".env をクリップボードにコピーしました",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "値を表示",
+      "hideValues": "値を隠す",
+      "discardTitle": "変更を破棄しますか？",
+      "discardDescription": "この環境セットには未保存の変更があります。保存せずに閉じますか？",
+      "discardConfirm": "破棄",
+      "keepEditing": "編集を続ける",
+      "keyMissing": "キーを入力するか、値を消去してください",
+      "keyInvalid": "英字・数字・_ . - を使い、数字で始めないでください",
+      "keyDuplicate": "このキーは上で既に使われています",
+      "toastFixRows": "保存する前に、強調表示された変数を修正してください",
+      "removeRow": "変数を削除",
+      "removeTag": "タグ {tag} を削除"
+    }
+  },
+  "ApiKeys": {
+    "title": "API キー",
+    "loadFailed": "API キーを読み込めませんでした",
+    "unreadable": "復号できなかったキー: {count} 件。ここでは非表示になり、変更されません。",
+    "env": {
+      "development": "開発",
+      "staging": "ステージング",
+      "production": "本番"
+    },
+    "envShort": {
+      "development": "開発",
+      "staging": "ステージ",
+      "production": "本番"
+    },
+    "list": {
+      "allKeys": "すべてのキー",
+      "envHeading": "環境",
+      "searchPlaceholder": "名前、環境、メモで検索…",
+      "sortLabel": "並べ替え",
+      "sortUpdated": "最近更新した順",
+      "sortName": "名前 (A–Z)",
+      "sortEnv": "環境",
+      "add": "API キーを追加",
+      "emptyTitle": "API キーはまだありません",
+      "emptyHint": "最初のキーを追加しましょう: 名前、値、環境を入力します。このデバイス上のローカル保管庫で暗号化されます。API クライアントのリクエストでは {example} として使用できます。",
+      "noMatchesTitle": "一致する項目はありません",
+      "noMatchesHint": "別の検索語または環境フィルタをお試しください。",
+      "untitled": "無題",
+      "key": "キー",
+      "secret": "シークレット",
+      "actions": "操作",
+      "edit": "編集",
+      "copyKey": "キーをコピー",
+      "copySecret": "シークレットをコピー",
+      "copyReference": "参照をコピー",
+      "copySecretReference": "シークレットの参照をコピー",
+      "delete": "削除",
+      "showKey": "キーを表示",
+      "hideKey": "キーを非表示",
+      "showSecret": "シークレットを表示",
+      "hideSecret": "シークレットを非表示",
+      "revealHint": "表示 ({seconds} 秒後に再び非表示)",
+      "deleteTitle": "この API キーを削除しますか？",
+      "deleteDescription": "「{name}」は完全に削除され、{reference} を使用しているリクエストは解決されなくなります。この操作は取り消せません。",
+      "cancel": "キャンセル",
+      "confirmDelete": "削除"
+    },
+    "toasts": {
+      "keyCopied": "キーをコピーしました",
+      "secretCopied": "シークレットをコピーしました",
+      "referenceCopied": "参照をコピーしました",
+      "copyFailed": "クリップボードにコピーできませんでした",
+      "clipboardClears": "クリップボードは {seconds} 秒後にクリアされます",
+      "deleted": "API キーを削除しました",
+      "deleteFailed": "API キーを削除できませんでした",
+      "saved": "API キーを保存しました",
+      "saveFailed": "API キーを保存できませんでした",
+      "updated": "API キーを更新しました",
+      "updateFailed": "API キーを更新できませんでした",
+      "required": "名前と API キーは必須です",
+      "fixName": "保存する前に名前を修正してください"
+    },
+    "form": {
+      "addTitle": "API キーを追加",
+      "addDescription": "暗号化され、このデバイスに保存されます。",
+      "editTitle": "API キーを編集",
+      "editDescription": "保存時に再暗号化されます。",
+      "name": "名前",
+      "namePlaceholder": "例: GitHub PAT、Stripe live",
+      "nameDuplicate": "この名前は別のキーで使用されているため、{reference} があいまいになります。",
+      "nameBraces": "名前に波かっこは使用できません。",
+      "renameWarning": "{reference} を使用しているリクエストとターミナルは解決されなくなります。",
+      "environment": "環境",
+      "envHint": {
+        "development": "ローカルテストに安全",
+        "staging": "本番前の環境",
+        "production": "本番: 取り扱いに注意"
+      },
+      "apiKey": "API キー",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / など",
+      "secret": "シークレット",
+      "optional": "(任意)",
+      "secretPlaceholder": "署名シークレット、Webhook シークレット…",
+      "notes": "メモ",
+      "notesPlaceholder": "スコープ、有効期限、所有者…",
+      "cancel": "キャンセル",
+      "save": "API キーを保存",
+      "saveChanges": "変更を保存",
+      "saving": "保存中…",
+      "discardTitle": "変更を破棄しますか？",
+      "discardDescription": "この API キーには未保存の変更があります。保存せずに閉じますか？",
+      "discardConfirm": "破棄",
+      "keepEditing": "編集を続ける"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "メールバリデーター",
-      "description": "メールアドレスの構文、ドメイン、配信可能性を検証・確認します。"
+      "description": "メールアドレスの形式と、そのドメインがメールを受信できるかを確認します。"
     },
     "tabs": {
       "single": "単一検証",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "単一メール検証",
-      "cardDescription": "メールアドレスを入力して配信可能性と評判を確認します。",
       "placeholder": "メールアドレスを入力...",
       "clearAria": "メールをクリア",
       "validate": "検証",
       "validating": "検証中...",
-      "formatError": "有効なメールアドレスを入力してください"
+      "intro": "形式とドメインのメールサーバーを確認します。メールサーバーには接続しないため、特定のメールボックスが存在するかは確認できません。"
     },
     "toasts": {
       "errorTitle": "エラー",
-      "enterEmail": "メールアドレスを入力してください",
-      "invalidFormatTitle": "無効なメール形式",
-      "invalidFormatDescription": "有効なメールアドレスを入力してください",
-      "validateFailedDescription": "メールの検証中にエラーが発生しました",
       "noEmailsTitle": "メールが見つかりません",
-      "noEmailsDescription": "Excelに「email」列があることを確認してください。",
-      "fileTooLargeTitle": "ファイルが大きすぎます",
-      "fileTooLargeDescription": "{total}件のメールが見つかりました。最初の4000件のみ検証されます。",
+      "noEmailsDescription": "メールアドレスが見つかりませんでした。",
       "successTitle": "成功",
       "successValidated": "{count}件のメールを正常に検証しました。",
       "batchFailedTitle": "一括検証に失敗しました",
       "batchFailedDescription": "一括検証の処理中にエラーが発生しました。",
-      "noExportTitle": "エクスポートするデータがありません",
-      "noExportValidOnly": "有効なメールが見つかりませんでした。",
       "noExportAll": "エクスポートする結果がありません。",
       "exportSuccessTitle": "エクスポート成功",
       "exportSuccessExcelAll": "{count}件のメールをExcelにエクスポートしました。",
-      "exportSuccessExcelValid": "{count}件の有効なメールをExcelにエクスポートしました。",
       "exportSuccessCsvAll": "{count}件のメールをCSVにエクスポートしました。",
-      "exportSuccessCsvValid": "{count}件の有効なメールをCSVにエクスポートしました。"
-    },
-    "disposableAlert": {
-      "title": "使い捨てメール検出",
-      "description": "このメールアドレスは使い捨てメールプロバイダーに属しています。一時的または安全でない可能性があります。"
+      "cancelled": "キャンセルしました。確認したアドレス：{count}",
+      "copied": "コピーしたアドレス：{count}"
     },
     "score": {
       "reliabilityTitle": "信頼性スコア",
       "scoreLabel": "スコア"
-    },
-    "details": {
-      "sectionTitle": "検証の詳細"
     },
     "validation": {
       "syntaxLabel": "構文が有効",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "メールアドレスのドメイン名が実際に存在するか確認します",
       "mxLabel": "MXレコードあり",
       "mxTooltip": "ドメインにメール受信用のMXレコードが設定されているか確認します",
-      "mailboxLabel": "メールボックスが存在",
-      "mailboxTooltip": "メールサーバー上に特定のメールボックス/アカウントが存在するか確認します",
       "disposableLabel": "使い捨てメール",
       "disposableTooltip": "このメールが一時的/使い捨てメールサービスに属しているかを示します（リスクがある場合があります）",
       "roleBasedLabel": "ロールベースメール",
-      "roleBasedTooltip": "個人アドレスではなく、ロールベースのメール（例：support@、info@）かどうかを識別します"
+      "roleBasedTooltip": "個人アドレスではなく、ロールベースのメール（例：support@、info@）かどうかを識別します",
+      "notChecked": "未確認",
+      "freeProviderLabel": "無料メールプロバイダー",
+      "freeProviderTooltip": "会社のドメインではなく、GmailやOutlookのような無料の一般向けサービスのアドレスかどうかを示します"
     },
     "copy": {
       "emailCopied": "メールをコピーしました！",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "ファイルをここにドロップ",
       "dragHere": "ファイルをここにドラッグ＆ドロップ",
-      "uploadHint": "「email」列を含む.xlsx、.xls、または.csvファイルをアップロードして、最大4000件のメールを検証します。",
-      "filePrefix": "ファイル：",
+      "uploadHint": ".xlsx、.xls、.csv、.txtファイルをアップロードしてください。アドレスはどの列からでも検出されます。最大{max}件まで確認します。",
       "selectFile": "ファイルを選択",
-      "downloadTemplate": "テンプレートをダウンロード"
+      "cancel": "キャンセル",
+      "pasteLabel": "またはアドレスを貼り付け",
+      "pastePlaceholder": "1行に1アドレス、またはアドレスを含む任意のテキスト",
+      "validateCount": "検証 ({count})"
     },
     "bulkLoading": {
       "title": "メールを検証中...",
-      "batchProgress": "バッチ{current}/{total}を処理中..."
+      "progress": "{total}件中{done}件を確認済み"
     },
     "stats": {
-      "totalProcessed": "処理済み合計",
-      "valid": "有効",
-      "risky": "リスクあり",
-      "invalid": "無効"
+      "totalProcessed": "処理済み合計"
     },
     "results": {
-      "detailedTitle": "詳細結果",
       "searchPlaceholder": "メールを検索...",
       "newVerification": "新しい検証",
-      "exportAll": "すべてエクスポート",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "有効なメールをエクスポート（{count}件）"
+      "duplicates": "削除した重複：{count}",
+      "truncated": "{total}件中、最初の{max}件のみ確認しました。",
+      "retryFailed": "未確認を再試行 ({count})",
+      "copyEmails": "アドレスをコピー",
+      "export": "エクスポート"
     },
     "showingResults": "{total}件中{shown}件を表示",
     "table": {
       "email": "メール",
       "status": "ステータス",
       "score": "スコア",
-      "checks": "チェック"
-    },
-    "noSearchResults": "「{query}」に一致する結果が見つかりません",
-    "checksTooltip": {
-      "syntax": "構文",
-      "domain": "ドメイン",
-      "mx": "MX",
-      "mailbox": "メールボックス"
+      "reason": "理由",
+      "provider": "メールプロバイダー"
     },
     "exportColumns": {
       "email": "メール",
@@ -1145,19 +1468,50 @@
       "syntax": "構文",
       "domain": "ドメイン",
       "mx": "MX",
-      "mailbox": "メールボックス",
       "disposable": "使い捨て",
       "roleBased": "ロールベース",
-      "valid": "有効",
-      "invalid": "無効",
       "yes": "はい",
-      "no": "いいえ"
+      "no": "いいえ",
+      "reason": "理由",
+      "freeProvider": "無料プロバイダー",
+      "provider": "メールプロバイダー",
+      "suggestion": "候補"
     },
     "sheets": {
-      "validEmails": "有効なメール",
-      "results": "結果",
-      "template": "テンプレート"
-    }
+      "results": "結果"
+    },
+    "status": {
+      "VALID": "有効",
+      "RISKY": "リスクあり",
+      "INVALID": "無効",
+      "UNKNOWN": "未確認"
+    },
+    "reason": {
+      "ok": "形式は正しく、ドメインはメールを受け付けます。",
+      "syntax": "アドレスが正しく書かれていません。",
+      "noDomain": "ドメインが存在しません。",
+      "noMail": "ドメインはメールを受け付けないと示しています。",
+      "implicitMx": "ドメインは存在しますが、メールサーバーが登録されていません。ウェブアドレスにメールが届く場合もあります。",
+      "disposable": "使い捨てメールサービスの一時的なアドレスです。",
+      "roleBased": "配信可能ですが、個人ではなく共有の役割アドレスです。",
+      "lookupFailed": "ドメインを検索できませんでした。インターネット接続を確認して、もう一度お試しください。"
+    },
+    "syntax": {
+      "missingAt": "アドレスに@がありません。",
+      "emptyLocal": "@の前に何もありません。",
+      "emptyDomain": "@の後に何もありません。",
+      "tooLong": "アドレスが254文字を超えています。",
+      "localTooLong": "@の前の部分が64文字を超えています。",
+      "localChars": "@の前の部分に、スペースまたは使用できない文字があります。",
+      "localDots": "@の前の部分は、ドットで始めたり終えたりすることも、ドットを2つ続けることもできません。",
+      "domainTooLong": "ドメインが253文字を超えています。",
+      "domainLabel": "ドメインに空の部分または使用できない文字があります。",
+      "noTld": "ドメインには.comのような末尾が必要です。"
+    },
+    "suggestion": "{email} ではありませんか？",
+    "retry": "再試行",
+    "mailServers": "メールサーバー",
+    "noResults": "一致するアドレスはありません。"
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "有効期限: {value}",
       "scriptErrors": "スクリプトエラー",
       "assertions": "アサーション",
-      "console": "コンソール"
+      "console": "コンソール",
+      "retry": "再試行",
+      "failure": {
+        "noResponse": "応答なし",
+        "failedAfter": "{ms} ms 後に失敗",
+        "details": "詳細",
+        "copyError": "エラーをコピー",
+        "kinds": {
+          "dns": {
+            "title": "ホストを解決できません",
+            "hint": "ホスト名を解決できませんでした。URL、DNS、VPN を確認してください。"
+          },
+          "refused": {
+            "title": "接続が拒否されました",
+            "hint": "このアドレスで待ち受けているものがありません。ポートとサーバーの起動を確認してください。"
+          },
+          "timeout": {
+            "title": "リクエストがタイムアウトしました",
+            "hint": "サーバーが時間内に応答しませんでした。タイムアウトを延ばすか、サーバーを確認してください。"
+          },
+          "tls": {
+            "title": "TLS または証明書のエラー",
+            "hint": "安全な接続に失敗しました。証明書を確認するか、サーバーを信頼できる場合はこのリクエストの SSL 検証をオフにしてください。"
+          },
+          "proxy": {
+            "title": "プロキシエラー",
+            "hint": "設定されたプロキシが失敗したか、接続を拒否しました。ネットワーク設定のプロキシを確認してください。"
+          },
+          "connection": {
+            "title": "接続に失敗しました",
+            "hint": "接続がリセットされたか、ネットワークに到達できません。"
+          },
+          "redirect": {
+            "title": "リダイレクトエラー",
+            "hint": "リダイレクトが多すぎるか、無効なアドレスへのリダイレクトです。"
+          },
+          "body": {
+            "title": "応答が中断されました",
+            "hint": "応答のダウンロード中に接続が切れました。"
+          },
+          "tooLarge": {
+            "title": "応答が大きすぎます",
+            "hint": "応答がアプリで読み込めるサイズを超えています。"
+          },
+          "invalidRequest": {
+            "title": "リクエストを送信できません",
+            "hint": "ヘッダー、メソッド、証明書ファイル、本文など、リクエストに無効な部分があります。"
+          },
+          "other": {
+            "title": "リクエストに失敗しました",
+            "hint": "応答を受信できませんでした。"
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "新しいタブ",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON フォーマッター",
-    "description": "テキスト表示とツリー表示で JSON を整形・検証・編集します。",
-    "documentNameText": "テキストドキュメント {n}",
-    "documentNameTree": "ツリードキュメント {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "新規",
     "copy": "コピー",
     "save": "保存",
-    "load": "読み込み",
     "saving": "保存中...",
-    "leftDocNameLabel": "左ドキュメント名",
-    "rightDocNameLabel": "右ドキュメント名",
-    "toastCopiedText": "テキストパネルをコピーしました",
-    "toastCopiedTree": "ツリーパネルをコピーしました",
     "toastCopyFailed": "JSONのコピーに失敗しました",
     "toastSaved": "ドキュメントを保存しました",
     "toastSaveFailed": "ドキュメントの保存に失敗しました",
@@ -2948,11 +3347,217 @@
     "compact": "圧縮",
     "sortKeys": "キーをソート",
     "repair": "修復",
-    "query": "クエリ",
     "toastInvalidJson": "無効な JSON",
     "toastAlreadyValid": "JSON はすでに有効です",
     "toastRepaired": "JSON を修復しました",
-    "toastRepairFailed": "JSON を修復できませんでした"
+    "toastRepairFailed": "JSON を修復できませんでした",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "ツリー",
+      "convert": "変換",
+      "table": "テーブル",
+      "chart": "チャート",
+      "query": "クエリ",
+      "compare": "比較",
+      "schema": "スキーマ"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "有効な JSON",
+      "invalid": "無効な JSON",
+      "empty": "空",
+      "cursor": "{line} 行 {column} 列",
+      "lines": "行数: {count}",
+      "size": "サイズ: {size}",
+      "minified": "圧縮後: {size}",
+      "tokens": "トークン (推定): ~{count}",
+      "processing": "処理中…",
+      "nodes": "値: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "検査",
+      "expand": "展開",
+      "collapse": "折りたたむ"
+    },
+    "description": "JSON を整形・修復し、テキスト、ツリー、グラフで確認できます。",
+    "documentName": "無題 {n}",
+    "toastCopied": "コピーしました",
+    "openFile": "ファイルを開く",
+    "saveFile": "ファイルに保存",
+    "savedDocuments": "保存済みドキュメント",
+    "savedEmpty": "保存済みのドキュメントはまだありません。",
+    "loading": "読み込み中…",
+    "closeDocument": "閉じる",
+    "closedToast": "{name} を閉じました",
+    "undo": "元に戻す",
+    "rename": "ダブルクリックで名前を変更",
+    "indent": "インデント",
+    "indent2": "スペース 2 つ",
+    "indent4": "スペース 4 つ",
+    "indentTab": "タブ",
+    "toastOpenFailed": "ドキュメントを開けませんでした",
+    "convert": {
+      "string": "エスケープ済み文字列",
+      "jsObject": "JavaScript オブジェクト",
+      "openAsDocument": "新しいドキュメントとして開く",
+      "exportExcel": "Excel に書き出す",
+      "notTabular": "CSV と Excel にはオブジェクトまたはオブジェクトの配列が必要です。",
+      "detected": "{format} のようです。",
+      "toJson": "JSON に変換",
+      "failed": "変換できませんでした",
+      "empty": "変換する JSON を貼り付けてください。",
+      "lossyXml": "XML には配列や値の型がないため、同じ JSON に変換し直せない場合があります。",
+      "lossyCsv": "ネストされた値は、ドット区切りの列名に平坦化されます。"
+    },
+    "generate": "サンプルデータを生成",
+    "sampleKinds": {
+      "users": "ユーザー",
+      "products": "製品",
+      "orders": "注文"
+    },
+    "table": {
+      "field": "フィールド",
+      "empty": "テーブルとして表示できるものがありません。",
+      "source": "データソース",
+      "search": "行を検索",
+      "flatten": "フラット化",
+      "transpose": "行列を入れ替え",
+      "rows": "行数: {count}",
+      "filter": "フィルター",
+      "resize": "列のサイズを変更"
+    },
+    "chart": {
+      "type": "チャートの種類",
+      "types": {
+        "bar": "棒",
+        "hbar": "横棒",
+        "line": "折れ線",
+        "area": "面",
+        "pie": "円",
+        "donut": "ドーナツ"
+      },
+      "label": "ラベル列",
+      "rowNumber": "行番号",
+      "values": "値",
+      "sort": "並べ替え",
+      "sorts": {
+        "original": "元の順序",
+        "desc": "高い順",
+        "asc": "低い順",
+        "label": "A→Z"
+      },
+      "top": "表示",
+      "all": "すべて",
+      "topN": "上位 {count} 件",
+      "legend": "凡例",
+      "grid": "グリッド",
+      "sum": "合計: {value}",
+      "avg": "平均: {value}",
+      "min": "最小: {value}",
+      "max": "最大: {value}",
+      "noNumbers": "チャートにできる数値列がありません。",
+      "other": "その他"
+    },
+    "query": {
+      "matches": "一致: {count}",
+      "recent": "最近のクエリ",
+      "examples": "例:",
+      "empty": "クエリを入力して、ドキュメントを絞り込んだり整形したりします。"
+    },
+    "compare": {
+      "pick": "比較対象…",
+      "normalize": "キーを並べ替えて整形",
+      "ignoreOrder": "配列の順序を無視",
+      "ignoreSpace": "空白を無視",
+      "formatBoth": "両方を整形",
+      "swap": "左右を入れ替え",
+      "identical": "ドキュメントは同一です。",
+      "added": "追加: {count}",
+      "removed": "削除: {count}",
+      "changed": "変更: {count}",
+      "needValid": "比較するには両側が有効な JSON である必要があります。",
+      "hint": "開いている別のドキュメントを選ぶか、右側に JSON を貼り付けてください。",
+      "filter": "この種類の変更を表示または非表示",
+      "previous": "前の差分",
+      "next": "次の差分",
+      "copySummary": "概要をコピー"
+    },
+    "schema": {
+      "pick": "スキーマのドキュメント…",
+      "generate": "スキーマを生成",
+      "badSchema": "このドキュメントは有効な JSON Schema ではありません",
+      "hint": "JSON Schema を含む開いているドキュメントを選ぶか、このドキュメントから生成してください。",
+      "valid": "スキーマに適合しています。",
+      "errors": "問題: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "検査",
+      "search": "検索",
+      "close": "パネルを閉じる",
+      "toggle": "インスペクタパネル"
+    },
+    "inspect": {
+      "noDocument": "ドキュメントが空か、有効な JSON ではありません。",
+      "empty": "検査する値を任意のビューで選択してください。",
+      "parent": "親",
+      "key": "キー",
+      "type": "型",
+      "types": {
+        "object": "オブジェクト",
+        "array": "配列",
+        "string": "文字列",
+        "number": "数値",
+        "boolean": "真偽値",
+        "null": "Null"
+      },
+      "length": "長さ",
+      "children": "子要素",
+      "size": "サイズ",
+      "validation": "スキーマ",
+      "value": "値",
+      "tooLarge": "大きすぎるためここでは編集できません。ソースエディタで編集してください。",
+      "apply": "適用",
+      "revert": "元に戻す",
+      "addItem": "項目を追加",
+      "addProperty": "プロパティを追加",
+      "duplicate": "複製",
+      "delete": "削除",
+      "edited": "ドキュメントが変更されました"
+    },
+    "search": {
+      "placeholder": "キー、値、または $.path を検索",
+      "caseSensitive": "大文字と小文字を区別",
+      "exact": "値全体",
+      "regex": "正規表現",
+      "results": "結果: {count}",
+      "hint": "すべてのキーと値を検索します。パスを検索するには $ で始めます。",
+      "capped": "最初の {count} 件の結果を表示しています。"
+    },
+    "wordWrap": "折り返し",
+    "readOnly": "読み取り専用"
   },
   "SnippetManager": {
     "title": "スニペットマネージャー",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "行は変更されませんでした — 削除されたか、すでに同じ値だった可能性があります。",
       "toastRowsMatched": "{count} 行が一致しました — フィルタが一意でないため、何も変更していません。"
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSONビジュアライザー",
-    "subtitle": "JSONをインタラクティブなノードグラフで探索",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhookテスター",
@@ -3691,5 +4263,11 @@
     "committed": "{sha} をコミットしました",
     "nothingStaged": "先にファイルをステージしてください",
     "diffView": "差分"
+  },
+  "StarPrompt": {
+    "title": "MyDevTools を気に入っていただけましたか？",
+    "body": "MyDevTools は無料のオープンソースです。GitHub のスターは、他の開発者に見つけてもらう助けになります。",
+    "star": "GitHub でスターを付ける",
+    "later": "あとで"
   }
 }

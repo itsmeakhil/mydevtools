@@ -44,6 +44,27 @@ fn matches_filter(doc: &Value, query: &str) -> bool {
     true
 }
 
+/// Tasks with the short `number` shown as `T-<n>`, giving any task that predates
+/// numbering the next numbers in creation order (one-time backfill, saved).
+fn numbered_docs(db: &rusqlite::Connection, ws: &str) -> Result<Vec<Value>> {
+    let mut docs = list_docs(db, TASKS, ws)?;
+    let mut next = next_number(&docs);
+    for doc in docs.iter_mut().filter(|d| d["number"].as_u64().is_none()) {
+        doc["number"] = json!(next);
+        next += 1;
+        if let Some(id) = doc["id"].as_str().map(str::to_owned) {
+            save_doc(db, TASKS, ws, &id, doc)?;
+        }
+    }
+    Ok(docs)
+}
+
+// ponytail: max + 1 over live tasks, so deleting the newest task frees its
+// number again; keep a counter if numbers must never repeat.
+fn next_number(docs: &[Value]) -> u64 {
+    docs.iter().filter_map(|d| d["number"].as_u64()).max().unwrap_or(0) + 1
+}
+
 pub fn handle_tasks(
     state: &AppState,
     method: &str,
@@ -55,7 +76,7 @@ pub fn handle_tasks(
     let ws = active_workspace(&db);
     match (method, rest) {
         ("GET", "") => {
-            let docs = list_docs(&db, TASKS, &ws)?;
+            let docs = numbered_docs(&db, &ws)?;
             let filtered: Vec<&Value> = docs.iter().filter(|d| matches_filter(d, query)).collect();
             let page: usize = query_param(query, "page").and_then(|v| v.parse().ok()).unwrap_or(1);
             let page_size: usize = query_param(query, "pageSize")
@@ -99,7 +120,7 @@ pub fn handle_tasks(
         }
         ("POST", "") => {
             let req = parse_body(body)?;
-            let docs = list_docs(&db, TASKS, &ws)?;
+            let docs = numbered_docs(&db, &ws)?;
             let max_order = docs
                 .iter()
                 .filter(|d| d["status"].as_str() == Some("not-started"))
@@ -118,11 +139,13 @@ pub fn handle_tasks(
                 "created_by": "desktop-local",
             });
             merge_patch(&mut doc, &req);
+            doc["number"] = json!(next_number(&docs));
             insert_doc(&db, TASKS, &ws, doc["id"].as_str().unwrap(), &doc)?;
             ApiResponse::ok(&doc)
         }
         ("POST", "/import") => {
             let req = parse_body(body)?;
+            let mut next = next_number(&numbered_docs(&db, &ws)?);
             for t in req["tasks"].as_array().unwrap_or(&Vec::new()) {
                 let mut doc = json!({
                     "id": new_id(),
@@ -133,6 +156,9 @@ pub fn handle_tasks(
                     "created_by": "desktop-local",
                 });
                 merge_patch(&mut doc, t);
+                // A number from an exported file belongs to the old list.
+                doc["number"] = json!(next);
+                next += 1;
                 insert_doc(&db, TASKS, &ws, doc["id"].as_str().unwrap(), &doc)?;
             }
             Ok(ApiResponse::detail(200, "ok"))
@@ -142,7 +168,9 @@ pub fn handle_tasks(
             let Some(mut doc) = get_doc(&db, TASKS, &ws, id)? else {
                 return Ok(ApiResponse::detail(404, "Task not found"));
             };
+            let number = doc["number"].clone();
             merge_patch(&mut doc, &parse_body(body)?);
+            doc["number"] = number;
             save_doc(&db, TASKS, &ws, id, &doc)?;
             ApiResponse::ok(&doc)
         }

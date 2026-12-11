@@ -33,7 +33,7 @@ export default function PasswordManagerPage() {
     const { user, loading } = useAuth(true)
     const { encryptionKey } = useMasterKeyStore()
     const { isUnlocked, isRestoring } = useVaultGuard()
-    const { setPasswords, setLoading, clearPasswords } = usePasswordStore()
+    const { setPasswords, setLoading, setUndecryptable, clearPasswords } = usePasswordStore()
     const isMobile = useIsMobile()
     const loadedRef = useRef(false)
 
@@ -41,23 +41,6 @@ export default function PasswordManagerPage() {
     // every hook below so React sees a stable hook order across renders.
     const needsEncryptionGate =
         !!activeWs && !activeWs.is_personal && !hasWorkspaceEncryption(activeWs)
-
-    useEffect(() => {
-        if (!encryptionKey || loadedRef.current) return
-        loadedRef.current = true
-        // Resolve the correct cipher key (master key for personal, DEK for shared)
-        // before loading passwords so the correct key is used for decryption.
-        getCipherKey(activeWs, encryptionKey).then((key) => {
-            if (key) loadPasswords(key)
-        })
-
-        return () => {
-            // Clear decrypted passwords from memory when leaving the page
-            clearPasswords()
-            loadedRef.current = false
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [encryptionKey])
 
     const loadPasswords = async (key: CryptoKey) => {
         setLoading(true)
@@ -84,13 +67,34 @@ export default function PasswordManagerPage() {
                 }),
             )
 
-            setPasswords(decrypted.filter((p): p is PasswordEntry => p !== null))
+            const readable = decrypted.filter((p): p is PasswordEntry => p !== null)
+            setPasswords(readable)
+            // Say so rather than quietly showing a shorter vault.
+            setUndecryptable(decrypted.length - readable.length)
         } catch {
             toast.error(t("loadFailed"))
         } finally {
             setLoading(false)
         }
     }
+
+    useEffect(() => {
+        if (!encryptionKey || loadedRef.current) return
+        loadedRef.current = true
+        // Resolve the correct cipher key (master key for personal, DEK for shared)
+        // before loading passwords so the correct key is used for decryption.
+        getCipherKey(activeWs, encryptionKey).then((key) => {
+            if (key) loadPasswords(key)
+        })
+
+        return () => {
+            // Clear decrypted passwords from memory when leaving the page
+            clearPasswords()
+            loadedRef.current = false
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [encryptionKey])
+
 
     if (needsEncryptionGate) return <EncryptedToolPlaceholder toolName="Password Manager" />
     if (isRestoring) return <VaultRestoringSkeleton />

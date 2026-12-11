@@ -3,7 +3,7 @@ import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 
 describe('findItemByUrl', () => {
   it('resolves a top-level tool route to its sidebar item', () => {
-    expect(findItemByUrl('/app/json-formatter')?.url?.toString()).toBe('/app/json-formatter')
+    expect(findItemByUrl('/app/json-studio')?.url?.toString()).toBe('/app/json-studio')
   })
 
   it('resolves every sidebar tool that has a url', () => {
@@ -40,7 +40,7 @@ describe('findItemByUrl', () => {
   it('is not interchangeable with the positional id lookup — the bug this replaces', () => {
     // Usage history stores route paths. Feeding one to findItemById parses
     // "app"/"json" as indices, yields NaN, and silently drops the entry.
-    expect(findItemById('/app/json-formatter')).toBeUndefined()
+    expect(findItemById('/app/json-studio')).toBeUndefined()
     expect(findItemById(createItemId(0, 0))).toBeDefined()
   })
 })

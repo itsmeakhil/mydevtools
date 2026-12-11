@@ -5,7 +5,7 @@
     "apiClient": "Klien API",
     "passwordManager": "Pengurus Kata Laluan",
     "environmentManager": "Pengurus persekitaran",
-    "jsonFormatter": "Pemformat JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Pengesah E-mel",
     "nosqlExplorer": "Penjelajah Pangkalan Data",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Edit",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Tambah foto",
+      "changePhoto": "Tukar foto",
+      "removePhoto": "Alih keluar foto",
+      "photoError": "Tidak dapat membaca imej itu."
     },
     "tools": {
       "title": "Alat & Ciri",
@@ -231,7 +230,9 @@
       "available": "Versi {version} tersedia.",
       "install": "Muat turun dan pasang",
       "upToDate": "Anda sudah terkini.",
-      "checkError": "Tidak dapat memeriksa kemas kini. Adakah anda dalam talian?"
+      "checkError": "Tidak dapat memeriksa kemas kini. Adakah anda dalam talian?",
+      "openSource": "MyDevTools percuma dan sumber terbuka (AGPL-3.0).",
+      "github": "Lihat di GitHub"
     },
     "dangerZone": {
       "title": "Zon bahaya",
@@ -240,11 +241,6 @@
       "dialogTitle": "Tetapan semula kilang",
       "dialogWarning": "Tindakan ini memadamkan secara kekal semua yang disimpan dalam aplikasi — entri bilik kebal, nota, tugasan, penanda halaman dan keutamaan, bersama kunci penyulitan. Ia tidak boleh dibuat asal. Aplikasi akan dimulakan semula dan membawa anda melalui proses permulaan sekali lagi.",
       "exportHint": "Pilihan: muat turun sandaran tersulit dahulu. Pilih frasa laluan sandaran sekurang-kurangnya 8 aksara — anda memerlukannya untuk memulihkan.",
-      "passphrasePlaceholder": "Frasa laluan sandaran",
-      "passphraseTooShort": "Frasa laluan sandaran mestilah sekurang-kurangnya 8 aksara",
-      "exportButton": "Eksport sandaran",
-      "exportSuccess": "Sandaran dimuat turun",
-      "exportError": "Eksport sandaran gagal",
       "confirmCheckbox": "Saya faham semua data saya akan dipadamkan secara kekal",
       "confirmButton": "Padam semuanya dan mulakan semula",
       "resetting": "Memadam…",
@@ -265,7 +261,10 @@
       "restoreButton": "Pulihkan sandaran",
       "restoring": "Memulihkan…",
       "restoreSuccess": "Sandaran dipulihkan",
-      "restoreError": "Pemulihan gagal — frasa laluan salah atau fail sandaran tidak sah"
+      "restoreError": "Pemulihan gagal — frasa laluan salah atau fail sandaran tidak sah",
+      "confirmPlaceholder": "Sahkan frasa laluan",
+      "passphraseMismatch": "Frasa laluan tidak sepadan",
+      "exporting": "Mengeksport…"
     },
     "backupCodes": {
       "title": "Kod sandaran",
@@ -338,9 +337,9 @@
         "title": "Pengesah E-mel",
         "description": "Sahkan dan pengesahan alamat e-mel."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Format, baiki dan teroka JSON sebagai teks, pepohon atau graf."
       },
       "snippetManager": {
         "title": "Petikan kod",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Kosongkan carian",
       "foundTasks": "Dijumpai {count} {count, plural, one {tugasan} other {tugasan}}",
       "filterByAllAria": "Tapis mengikut Semua",
-      "filterByStatusAria": "Tapis mengikut {status}"
+      "filterByStatusAria": "Tapis mengikut {status}",
+      "showArchived": "Tunjukkan yang diarkibkan",
+      "hideArchived": "Sembunyikan yang diarkibkan",
+      "archived": "Diarkibkan",
+      "archive": "Arkib",
+      "shortcutsHint": "/ cari · C tambah · J/K gerak · ? semua pintasan",
+      "filter": "Tapis",
+      "status": "Status",
+      "priority": "Keutamaan",
+      "label": "Label",
+      "project": "Projek",
+      "clear": "Kosongkan",
+      "saveView": "Simpan paparan",
+      "deleteView": "Padam paparan “{name}”",
+      "viewName": "Nama paparan",
+      "viewsHeading": "Paparan",
+      "more": "Tindakan lain",
+      "save": "Simpan",
+      "removeFilter": "Buang penapis {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Disalin!",
       "deleteTask": "Padam Tugasan",
       "statusHeading": "Status",
-      "editTaskAria": "Edit tugasan"
+      "editTaskAria": "Edit tugasan",
+      "startTimer": "Mulakan pemasa",
+      "stopTimer": "Hentikan pemasa",
+      "archive": "Arkibkan",
+      "restore": "Pulihkan",
+      "selectAria": "Pilih {title}"
     },
     "editDialog": {
       "title": "Edit Tugasan",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Tambah subtugasan...",
       "cancel": "Batal",
       "saving": "Menyimpan...",
-      "saveChanges": "Simpan Perubahan"
+      "saveChanges": "Simpan Perubahan",
+      "tagColorAria": "Warna tag",
+      "lowContrast": "Kontras rendah ({ratio}:1): teks label putih mungkin sukar dibaca. Sasarkan 4.5:1 atau lebih.",
+      "errors": {
+        "titleRequired": "Tajuk diperlukan",
+        "titleTooLong": "Maks. 200 aksara",
+        "descriptionTooLong": "Maks. 2000 aksara",
+        "wholeNumber": "Mesti nombor bulat",
+        "positive": "Mesti positif"
+      }
     },
     "export": {
       "title": "Eksport Tugasan",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Projek berjaya dikemas kini",
       "projectUpdateFailedTitle": "Gagal mengemas kini projek",
       "projectDeletedTitle": "Projek berjaya dipadam",
-      "projectDeleteFailedTitle": "Gagal memadam projek"
+      "projectDeleteFailedTitle": "Gagal memadam projek",
+      "tasksDeletedTitle": "Tugas dipadam: {count}"
+    },
+    "due": {
+      "overdue": "Lewat tempoh",
+      "today": "Hari ini",
+      "tomorrow": "Esok",
+      "inDays": "{days} h",
+      "daysAgo": "{days} h lalu",
+      "tooltip": "Tarikh akhir: {date}"
+    },
+    "palette": {
+      "clearFilters": "Kosongkan semua penapis",
+      "listView": "Tukar ke paparan senarai",
+      "boardView": "Tukar ke paparan papan"
+    },
+    "projects": {
+      "manage": "Urus projek",
+      "newName": "Nama projek baharu",
+      "namePlaceholder": "cth. Kerja, Peribadi",
+      "colorAria": "Warna projek",
+      "add": "Tambah projek",
+      "empty": "Belum ada projek.",
+      "save": "Simpan",
+      "cancel": "Batal",
+      "editAria": "Edit {name}",
+      "deleteAria": "Padam {name}",
+      "deleteTitle": "Padam “{name}”?",
+      "deleteBody": "Tugasnya kekal, tanpa projek.",
+      "deleteConfirm": "Padam projek"
+    },
+    "shortcuts": {
+      "title": "Pintasan papan kekunci",
+      "navigate": "Navigasi",
+      "next": "Tugas seterusnya",
+      "previous": "Tugas sebelumnya",
+      "open": "Buka tugas",
+      "search": "Cari",
+      "clear": "Kosongkan pilihan atau carian",
+      "create": "Cipta",
+      "quickCreate": "Tambah pantas dalam senarai",
+      "fullCreate": "Tugas baharu dengan semua medan",
+      "edit": "Edit",
+      "select": "Pilih tugas",
+      "selectAll": "Pilih semua",
+      "status": "Status",
+      "priority": "Keutamaan",
+      "dueDate": "Tarikh akhir",
+      "labels": "Label",
+      "delete": "Padam",
+      "save": "Simpan dalam panel"
+    },
+    "picker": {
+      "statusPlaceholder": "Tukar status…",
+      "priorityPlaceholder": "Tetapkan keutamaan…",
+      "duePlaceholder": "Tetapkan tarikh akhir…",
+      "labelsPlaceholder": "Tambah atau buang label…",
+      "noMatches": "Tiada padanan.",
+      "nextWeek": "Minggu depan",
+      "noDueDate": "Tiada tarikh akhir",
+      "pickDate": "Pilih tarikh",
+      "createLabel": "Cipta label “{name}”"
+    },
+    "bulk": {
+      "selected": "Dipilih: {count}",
+      "archive": "Arkibkan / pulihkan",
+      "clear": "Kosongkan pilihan",
+      "deleteTitle": "Padam tugas yang dipilih ({count})?",
+      "deleteBody": "Ini tidak boleh dibuat asal.",
+      "cancel": "Batal"
+    },
+    "quickCreate": {
+      "placeholder": "Tajuk tugas",
+      "hint": "Enter untuk tambah · ⌘/Ctrl+Enter untuk semua medan · Esc untuk tutup"
+    },
+    "assignee": {
+      "assign": "Tugaskan",
+      "assignedTo": "Ditugaskan kepada {name}",
+      "unassigned": "Belum ditugaskan",
+      "assignTo": "Tugaskan kepada…",
+      "loading": "Memuatkan…",
+      "noMembers": "Tiada ahli ditemui."
+    },
+    "lazy": {
+      "loadFailed": "Bahagian ini gagal dimuatkan. Aplikasi mungkin telah dikemas kini sejak anda membukanya.",
+      "reload": "Muat semula"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "dalam {parentTitle}",
       "untitled": "Tanpa Tajuk",
       "addSubPage": "Tambah sub-halaman",
-      "delete": "Padam",
-      "deleteConfirmTitle": "Padam nota?",
-      "deleteConfirmDescription": "Adakah anda pasti mahu memadam \"{title}\"? Tindakan ini tidak boleh dibuat asal.",
       "cancel": "Batal",
-      "confirmDelete": "Padam",
       "noteOptionsAria": "Pilihan nota",
       "hideSidebarAria": "Sembunyikan bar sisi",
       "expand": "Kembangkan",
@@ -661,7 +773,13 @@
       "newNote": "Nota baharu",
       "importMd": "Import Markdown",
       "importTooLarge": "{name} lebih besar daripada 5 MB",
-      "deleteSubpages": "Subhalaman yang turut dipadamkan: {count}"
+      "trash": "Tong sampah",
+      "trashConfirmTitle": "Alih ke Tong sampah?",
+      "trashConfirmDescription": "\"{title}\" dialih ke Tong sampah. Anda boleh memulihkannya dari situ.",
+      "subpagesToTrash": "Subhalaman yang turut dialih: {count}",
+      "moveToTrash": "Alih ke Tong sampah",
+      "movedToTrash": "Dialih ke Tong sampah",
+      "undo": "Buat asal"
     },
     "editor": {
       "emptyState": "Pilih nota atau cipta yang baharu untuk bermula.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Pilih templat",
       "noSuchNote": "Tiada nota bertajuk “{title}”",
       "placeholder": "Tulis sesuatu, tekan / untuk arahan, ⌘-klik [[Tajuk]] untuk membuka nota",
-      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi"
+      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi",
+      "templateApplied": "Templat digunakan",
+      "undo": "Buat asal"
     },
     "context": {
       "defaultTitle": "Tanpa Tajuk",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Cari destinasi…",
       "root": "Peringkat teratas",
       "noMatches": "Tiada padanan"
+    },
+    "trash": {
+      "title": "Tong sampah",
+      "description": "Nota yang dipadam kekal di sini sehingga anda memadamnya secara kekal.",
+      "empty": "Tong sampah kosong",
+      "deletedOn": "Dipadam {date}",
+      "subPages": "Subhalaman: {count}",
+      "restore": "Pulihkan",
+      "deleteForever": "Padam secara kekal",
+      "confirmDeleteForever": "Padam secara kekal",
+      "emptyTrash": "Kosongkan Tong sampah",
+      "confirmEmpty": "Ya, kosongkan",
+      "loadFailed": "Tidak dapat memuatkan Tong sampah"
+    },
+    "templates": {
+      "blank": {
+        "label": "Kosong",
+        "description": "Mula dari awal"
+      },
+      "meeting": {
+        "label": "Nota mesyuarat",
+        "description": "Kehadiran, agenda, tindakan"
+      },
+      "daily": {
+        "label": "Jurnal harian",
+        "description": "Matlamat, nota, renungan"
+      },
+      "bug": {
+        "label": "Laporan pepijat",
+        "description": "Ringkasan, langkah, dijangka dan sebenar"
+      },
+      "headings": {
+        "attendees": "Kehadiran",
+        "agenda": "Agenda",
+        "notes": "Nota",
+        "actionItems": "Tindakan",
+        "goals": "Matlamat hari ini",
+        "reflection": "Renungan",
+        "summary": "Ringkasan",
+        "steps": "Langkah untuk menghasilkan semula",
+        "expected": "Tingkah laku dijangka",
+        "actual": "Tingkah laku sebenar",
+        "fix": "Pembetulan / nota"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Diguna semula",
         "noUrl": "Tiada URL",
         "tagsHeading": "Tag",
-        "allTags": "Semua tag"
+        "allTags": "Semua tag",
+        "favorites": "Kegemaran",
+        "old": "1 tahun atau lebih",
+        "breached": "Bocor"
       },
       "searchPlaceholderMobile": "Cari peti besi anda...",
       "searchPlaceholderDesktop": "Cari peti besi...",
@@ -782,7 +949,20 @@
       "ageAging": "3bln+",
       "ageOld": "6bln+",
       "ageCritical": "1thn+",
-      "clipboardClears": "Papan keratan dikosongkan dalam {seconds}s"
+      "clipboardClears": "Papan keratan dikosongkan dalam {seconds}s",
+      "sortName": "Nama",
+      "sortDate": "Terakhir dikemas kini",
+      "sortStrength": "Kekuatan",
+      "sortAria": "Isih kata laluan",
+      "breachCheck": "Semakan kebocoran",
+      "breachCheckTitle": "Semak kata laluan dengan kebocoran data yang diketahui",
+      "more": "Tindakan lain",
+      "reset": "Tetap semula",
+      "shortcutsHint": "J/K gerak · ⌘/Ctrl+C salin kata laluan · O buka laman · ? semua pintasan",
+      "undecryptable": "Entri yang tidak dapat dinyahsulit: {count}. Disimpan seadanya, tidak dipadam.",
+      "emptyHint": "Tambah kata laluan pertama anda, atau import dari pengurus kata laluan lain.",
+      "deleteDialogUndo": "Anda boleh membuat asal sejurus selepas itu.",
+      "listAria": "Kata laluan"
     },
     "toasts": {
       "copiedPassword": "Kata laluan disalin ke papan klip",
@@ -794,7 +974,9 @@
       "copiedTotp": "Kod TOTP disalin ke papan keratan",
       "copyFailed": "Tidak dapat menyalin ke papan keratan",
       "wrongMasterPassword": "Kata laluan induk salah",
-      "importedPartial": "{imported} diimport, {failed} gagal"
+      "importedPartial": "{imported} diimport, {failed} gagal",
+      "undo": "Buat asal",
+      "restoreFailed": "Tidak dapat memulihkan kata laluan"
     },
     "form": {
       "addTitle": "Tambah kata laluan baharu",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Gagal mengemas kini kata laluan",
       "totpTooShort": "Rahsia TOTP terlalu pendek (minimum 8 aksara)",
       "totpNotBase32": "Rahsia TOTP mestilah Base32 (A–Z, 2–7)",
-      "removeTag": "Buang tag {tag}"
+      "removeTag": "Buang tag {tag}",
+      "totpLabel": "Rahsia 2FA / TOTP (pilihan)",
+      "totpHint": "Tampal rahsia Base32 dari halaman persediaan 2FA perkhidmatan. Disimpan dalam bentuk tersulit.",
+      "showPassword": "Tunjuk kata laluan",
+      "hidePassword": "Sembunyi kata laluan"
     },
     "security": {
       "vaultHealth": "Kesihatan peti besi",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Salin nama pengguna",
       "openUrl": "Buka URL",
-      "strength": "Kekuatan"
+      "strength": "Kekuatan",
+      "passwordChanged": "Kata laluan ditukar {date}",
+      "showNotes": "Tunjuk nota",
+      "hideNotes": "Sembunyi nota"
     },
     "swipeable": {
       "copy": "Salin",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Tidak dapat disemak: {count}",
       "unknownBody": "Ini tidak disahkan kerana carian gagal. Anggap sebagai tidak diketahui, bukan selamat.",
       "useGenerator": "Gunakan penjana kata laluan untuk ganti yang kukuh.",
-      "checkAgain": "Semak semula"
+      "checkAgain": "Semak semula",
+      "showEntry": "Tunjuk {service}"
+    },
+    "detail": {
+      "copyTotp": "Salin kod 2FA",
+      "copyUsername": "Salin nama pengguna",
+      "copyPassword": "Salin kata laluan",
+      "reveal": "Tunjuk",
+      "hide": "Sembunyi",
+      "username": "Nama pengguna",
+      "password": "Kata laluan",
+      "totp": "Kod 2FA",
+      "website": "Laman web",
+      "openAndCopy": "Buka dan salin kata laluan",
+      "tags": "Tag",
+      "notes": "Nota",
+      "history": "Sejarah kata laluan",
+      "historyReplaced": "Diganti {date}",
+      "created": "Dicipta {date}",
+      "updated": "Dikemas kini {date}",
+      "passwordChanged": "Kata laluan ditukar {date}",
+      "favorite": "Tambah ke kegemaran",
+      "unfavorite": "Buang dari kegemaran",
+      "favoriteBadge": "Kegemaran",
+      "edit": "Edit",
+      "more": "Tindakan lain",
+      "breached": "Ditemui dalam kebocoran",
+      "emptyTitle": "Tiada kata laluan dipilih",
+      "emptyHint": "Pilih satu dari senarai, atau tekan N untuk menambah."
+    },
+    "shortcuts": {
+      "title": "Pintasan papan kekunci",
+      "navigate": "Navigasi",
+      "next": "Entri seterusnya",
+      "previous": "Entri sebelumnya",
+      "search": "Cari",
+      "clear": "Kosongkan carian atau berhenti mengedit",
+      "copy": "Salin",
+      "copyPassword": "Salin kata laluan",
+      "copyUsername": "Salin nama pengguna",
+      "copyTotp": "Salin kod 2FA",
+      "openSite": "Buka laman dan salin kata laluan",
+      "actions": "Tindakan",
+      "newEntry": "Kata laluan baharu",
+      "edit": "Edit",
+      "favorite": "Kegemaran",
+      "delete": "Padam",
+      "save": "Simpan semasa mengedit",
+      "lock": "Kunci peti besi"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Memuatkan set anda…",
       "emptyTitle": "Tiada set persekitaran lagi",
       "emptyHint": "Cipta set untuk setiap projek dan persekitaran (cth. kunci API pengeluaran). Semua disulitkan dalam pelayar sebelum dimuat naik.",
-      "searchPlaceholder": "Cari projek, persekitaran, teg, nota…",
+      "searchPlaceholder": "Cari projek, nama pemboleh ubah, tag, nota...",
       "tagFilterPlaceholder": "Tapis mengikut teg",
       "allProjects": "Semua projek",
       "projectsHeading": "Projek",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Set yang tidak dapat dinyahsulit: {count}. Ia disembunyikan di sini dan tidak diusik."
     },
     "toasts": {
       "copiedDotEnv": ".env disalin ke papan keratan",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Tunjuk nilai",
+      "hideValues": "Sembunyi nilai",
+      "discardTitle": "Buang perubahan?",
+      "discardDescription": "Set persekitaran ini mempunyai perubahan yang belum disimpan. Tutup tanpa menyimpan?",
+      "discardConfirm": "Buang",
+      "keepEditing": "Teruskan menyunting",
+      "keyMissing": "Tambah kunci, atau kosongkan nilai",
+      "keyInvalid": "Gunakan huruf, digit, _ . atau -, dan jangan mula dengan digit",
+      "keyDuplicate": "Kunci ini sudah digunakan di atas",
+      "toastFixRows": "Betulkan pemboleh ubah yang ditanda sebelum menyimpan",
+      "removeRow": "Buang pemboleh ubah",
+      "removeTag": "Buang tag {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "Kunci API",
+    "loadFailed": "Gagal memuatkan kunci API",
+    "unreadable": "Kunci yang tidak dapat dinyahsulit: {count}. Kunci ini disembunyikan di sini dan tidak diusik.",
+    "env": {
+      "development": "Pembangunan",
+      "staging": "Staging",
+      "production": "Pengeluaran"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Semua kunci",
+      "envHeading": "Persekitaran",
+      "searchPlaceholder": "Cari nama, persekitaran atau nota…",
+      "sortLabel": "Isih mengikut",
+      "sortUpdated": "Dikemas kini baru-baru ini",
+      "sortName": "Nama (A–Z)",
+      "sortEnv": "Persekitaran",
+      "add": "Tambah kunci API",
+      "emptyTitle": "Belum ada kunci API",
+      "emptyHint": "Tambah kunci pertama anda: nama, nilai dan persekitarannya. Kunci disulitkan dalam peti besi setempat pada peranti ini. Gunakannya dalam permintaan Klien API sebagai {example}.",
+      "noMatchesTitle": "Tiada padanan",
+      "noMatchesHint": "Cuba carian atau penapis persekitaran yang lain.",
+      "untitled": "Tanpa tajuk",
+      "key": "Kunci",
+      "secret": "Rahsia",
+      "actions": "Tindakan",
+      "edit": "Edit",
+      "copyKey": "Salin kunci",
+      "copySecret": "Salin rahsia",
+      "copyReference": "Salin rujukan",
+      "copySecretReference": "Salin rujukan rahsia",
+      "delete": "Padam",
+      "showKey": "Tunjukkan kunci",
+      "hideKey": "Sembunyikan kunci",
+      "showSecret": "Tunjukkan rahsia",
+      "hideSecret": "Sembunyikan rahsia",
+      "revealHint": "Tunjukkan (disembunyikan semula selepas {seconds} saat)",
+      "deleteTitle": "Padam kunci API ini?",
+      "deleteDescription": "“{name}” akan dialih keluar secara kekal dan permintaan yang menggunakan {reference} tidak akan dapat diselesaikan lagi. Tindakan ini tidak boleh dibuat asal.",
+      "cancel": "Batal",
+      "confirmDelete": "Padam"
+    },
+    "toasts": {
+      "keyCopied": "Kunci disalin",
+      "secretCopied": "Rahsia disalin",
+      "referenceCopied": "Rujukan disalin",
+      "copyFailed": "Tidak dapat menyalin ke papan keratan",
+      "clipboardClears": "Papan keratan dikosongkan dalam {seconds} saat",
+      "deleted": "Kunci API dipadam",
+      "deleteFailed": "Gagal memadam kunci API",
+      "saved": "Kunci API disimpan",
+      "saveFailed": "Gagal menyimpan kunci API",
+      "updated": "Kunci API dikemas kini",
+      "updateFailed": "Gagal mengemas kini kunci API",
+      "required": "Nama dan kunci API diperlukan",
+      "fixName": "Betulkan nama sebelum menyimpan"
+    },
+    "form": {
+      "addTitle": "Tambah kunci API",
+      "addDescription": "Disulitkan dan disimpan pada peranti anda.",
+      "editTitle": "Edit kunci API",
+      "editDescription": "Disulitkan semula apabila anda menyimpan.",
+      "name": "Nama",
+      "namePlaceholder": "cth. GitHub PAT, Stripe live",
+      "nameDuplicate": "Kunci lain sudah menggunakan nama ini, jadi {reference} akan menjadi taksa.",
+      "nameBraces": "Nama tidak boleh mengandungi tanda kurung kerinting.",
+      "renameWarning": "Permintaan dan terminal yang menggunakan {reference} tidak akan dapat diselesaikan lagi.",
+      "environment": "Persekitaran",
+      "envHint": {
+        "development": "Selamat untuk ujian setempat",
+        "staging": "Persekitaran pra-pengeluaran",
+        "production": "Langsung: kendalikan dengan berhati-hati"
+      },
+      "apiKey": "Kunci API",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / dsb.",
+      "secret": "Rahsia",
+      "optional": "(pilihan)",
+      "secretPlaceholder": "Rahsia tandatangan, rahsia webhook…",
+      "notes": "Nota",
+      "notesPlaceholder": "Skop, tamat tempoh, pemilik…",
+      "cancel": "Batal",
+      "save": "Simpan kunci API",
+      "saveChanges": "Simpan perubahan",
+      "saving": "Menyimpan…",
+      "discardTitle": "Buang perubahan?",
+      "discardDescription": "Kunci API ini mempunyai perubahan yang belum disimpan. Tutup tanpa menyimpan?",
+      "discardConfirm": "Buang",
+      "keepEditing": "Teruskan mengedit"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "Pengesah E-mel",
-      "description": "Sahkan dan pengesahan alamat e-mel untuk sintaks, domain, dan kebolehhantaran."
+      "description": "Semak format alamat e-mel dan sama ada domainnya boleh menerima mel."
     },
     "tabs": {
       "single": "Pengesahan Tunggal",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Pengesahan E-mel Tunggal",
-      "cardDescription": "Masukkan alamat e-mel untuk menyemak kebolehhantaran dan reputasinya.",
       "placeholder": "Masukkan alamat e-mel...",
       "clearAria": "Kosongkan e-mel",
       "validate": "Sahkan",
       "validating": "Mengesahkan...",
-      "formatError": "Sila masukkan alamat e-mel yang sah"
+      "intro": "Menyemak format dan pelayan mel domain. Ia tidak menghubungi pelayan mel, jadi tidak dapat mengesahkan bahawa sesebuah peti mel wujud."
     },
     "toasts": {
       "errorTitle": "Ralat",
-      "enterEmail": "Sila masukkan alamat e-mel",
-      "invalidFormatTitle": "Format E-mel Tidak Sah",
-      "invalidFormatDescription": "Sila masukkan alamat e-mel yang sah",
-      "validateFailedDescription": "Ralat berlaku semasa mengesahkan e-mel",
       "noEmailsTitle": "Tiada E-mel Dijumpai",
-      "noEmailsDescription": "Sila pastikan Excel anda mempunyai lajur 'email'.",
-      "fileTooLargeTitle": "Fail Terlalu Besar",
-      "fileTooLargeDescription": "Dijumpai {total} e-mel. Hanya 4000 pertama yang akan disahkan.",
+      "noEmailsDescription": "Tiada alamat e-mel ditemui.",
       "successTitle": "Berjaya",
       "successValidated": "Berjaya mengesahkan {count} e-mel.",
       "batchFailedTitle": "Pengesahan Pukal Gagal",
       "batchFailedDescription": "Ralat berlaku semasa memproses pengesahan pukal.",
-      "noExportTitle": "Tiada Data untuk Dieksport",
-      "noExportValidOnly": "Tiada e-mel sah dijumpai untuk dieksport.",
       "noExportAll": "Tiada keputusan untuk dieksport.",
       "exportSuccessTitle": "Eksport Berjaya",
       "exportSuccessExcelAll": "Dieksport {count} e-mel ke Excel.",
-      "exportSuccessExcelValid": "Dieksport {count} e-mel sah ke Excel.",
       "exportSuccessCsvAll": "Dieksport {count} e-mel ke CSV.",
-      "exportSuccessCsvValid": "Dieksport {count} e-mel sah ke CSV."
-    },
-    "disposableAlert": {
-      "title": "E-mel Pakai Buang Dikesan",
-      "description": "Alamat e-mel ini kepunyaan pembekal e-mel pakai buang. Ia mungkin sementara atau tidak selamat."
+      "cancelled": "Dibatalkan. Alamat disemak: {count}",
+      "copied": "Alamat disalin: {count}"
     },
     "score": {
       "reliabilityTitle": "Skor Kebolehpercayaan",
       "scoreLabel": "Skor"
-    },
-    "details": {
-      "sectionTitle": "Butiran Pengesahan"
     },
     "validation": {
       "syntaxLabel": "Sintaks Sah",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Mengesahkan bahawa nama domain dalam alamat e-mel benar-benar wujud",
       "mxLabel": "Rekod MX Dijumpai",
       "mxTooltip": "Menyemak sama ada domain mempunyai rekod pertukaran mel (MX) yang dikonfigurasi untuk menerima e-mel",
-      "mailboxLabel": "Peti Mel Wujud",
-      "mailboxTooltip": "Mengesahkan bahawa peti mel/akaun tertentu wujud pada pelayan mel",
       "disposableLabel": "E-mel Pakai Buang",
       "disposableTooltip": "Menunjukkan sama ada e-mel ini kepunyaan perkhidmatan e-mel sementara/pakai buang (mungkin berisiko)",
       "roleBasedLabel": "E-mel Berasaskan Peranan",
-      "roleBasedTooltip": "Mengenal pasti sama ada ini adalah e-mel berasaskan peranan (cth., sokongan@, info@) dan bukan alamat peribadi"
+      "roleBasedTooltip": "Mengenal pasti sama ada ini adalah e-mel berasaskan peranan (cth., sokongan@, info@) dan bukan alamat peribadi",
+      "notChecked": "Belum disemak",
+      "freeProviderLabel": "Penyedia E-mel Percuma",
+      "freeProviderTooltip": "Menunjukkan sama ada alamat berada pada perkhidmatan pengguna percuma seperti Gmail atau Outlook dan bukan domain syarikat"
     },
     "copy": {
       "emailCopied": "E-mel disalin!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Lepaskan fail anda di sini",
       "dragHere": "Seret dan lepaskan fail anda di sini",
-      "uploadHint": "Muat naik fail .xlsx, .xls, atau .csv yang mengandungi lajur 'email' untuk mengesahkan sehingga 4000 e-mel.",
-      "filePrefix": "Fail:",
+      "uploadHint": "Muat naik fail .xlsx, .xls, .csv atau .txt. Alamat dicari dalam mana-mana lajur. Sehingga {max} disemak.",
       "selectFile": "Pilih Fail",
-      "downloadTemplate": "Muat Turun Templat"
+      "cancel": "Batal",
+      "pasteLabel": "Atau tampal alamat",
+      "pastePlaceholder": "Satu alamat setiap baris, atau mana-mana teks yang mengandungi alamat",
+      "validateCount": "Sahkan ({count})"
     },
     "bulkLoading": {
       "title": "Mengesahkan E-mel...",
-      "batchProgress": "Memproses kumpulan {current} daripada {total}..."
+      "progress": "{done} daripada {total} disemak"
     },
     "stats": {
-      "totalProcessed": "Jumlah Diproses",
-      "valid": "Sah",
-      "risky": "Berisiko",
-      "invalid": "Tidak Sah"
+      "totalProcessed": "Jumlah Diproses"
     },
     "results": {
-      "detailedTitle": "Keputusan Terperinci",
       "searchPlaceholder": "Cari e-mel...",
       "newVerification": "Pengesahan Baharu",
-      "exportAll": "Eksport Semua",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksport Sah ({count})"
+      "duplicates": "Pendua dialih keluar: {count}",
+      "truncated": "Hanya {max} pertama daripada {total} alamat disemak.",
+      "retryFailed": "Cuba semula yang belum disemak ({count})",
+      "copyEmails": "Salin alamat",
+      "export": "Eksport"
     },
     "showingResults": "Menunjukkan {shown} daripada {total} keputusan",
     "table": {
       "email": "E-mel",
       "status": "Status",
       "score": "Skor",
-      "checks": "Semakan"
-    },
-    "noSearchResults": "Tiada keputusan dijumpai sepadan dengan \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Sintaks",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Peti Mel"
+      "reason": "Sebab",
+      "provider": "Penyedia mel"
     },
     "exportColumns": {
       "email": "E-mel",
@@ -1145,19 +1468,50 @@
       "syntax": "Sintaks",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Peti Mel",
       "disposable": "Pakai Buang",
       "roleBased": "Berasaskan Peranan",
-      "valid": "Sah",
-      "invalid": "Tidak Sah",
       "yes": "Ya",
-      "no": "Tidak"
+      "no": "Tidak",
+      "reason": "Sebab",
+      "freeProvider": "Penyedia percuma",
+      "provider": "Penyedia mel",
+      "suggestion": "Cadangan"
     },
     "sheets": {
-      "validEmails": "E-mel Sah",
-      "results": "Keputusan",
-      "template": "Templat"
-    }
+      "results": "Keputusan"
+    },
+    "status": {
+      "VALID": "Sah",
+      "RISKY": "Berisiko",
+      "INVALID": "Tidak sah",
+      "UNKNOWN": "Belum disemak"
+    },
+    "reason": {
+      "ok": "Formatnya betul dan domain menerima mel.",
+      "syntax": "Alamat tidak ditulis dengan betul.",
+      "noDomain": "Domain tidak wujud.",
+      "noMail": "Domain menyatakan ia tidak menerima mel.",
+      "implicitMx": "Domain wujud tetapi tiada pelayan mel disenaraikan. Mel mungkin masih dihantar ke alamat webnya.",
+      "disposable": "Alamat sementara daripada perkhidmatan e-mel pakai buang.",
+      "roleBased": "Boleh dihantar, tetapi ia alamat peranan yang dikongsi, bukan individu.",
+      "lookupFailed": "Domain tidak dapat dicari. Semak sambungan internet anda dan cuba lagi."
+    },
+    "syntax": {
+      "missingAt": "Alamat tiada tanda @.",
+      "emptyLocal": "Tiada apa-apa sebelum tanda @.",
+      "emptyDomain": "Tiada apa-apa selepas tanda @.",
+      "tooLong": "Alamat melebihi 254 aksara.",
+      "localTooLong": "Bahagian sebelum @ melebihi 64 aksara.",
+      "localChars": "Bahagian sebelum @ mengandungi ruang atau aksara yang tidak dibenarkan.",
+      "localDots": "Bahagian sebelum @ tidak boleh bermula atau berakhir dengan titik, atau mempunyai dua titik berturut-turut.",
+      "domainTooLong": "Domain melebihi 253 aksara.",
+      "domainLabel": "Domain mempunyai bahagian kosong atau aksara yang tidak dibenarkan.",
+      "noTld": "Domain memerlukan hujung seperti .com."
+    },
+    "suggestion": "Adakah maksud anda {email}?",
+    "retry": "Cuba lagi",
+    "mailServers": "Pelayan mel",
+    "noResults": "Tiada alamat yang sepadan."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Tamat tempoh: {value}",
       "scriptErrors": "Ralat skrip",
       "assertions": "Penegasan",
-      "console": "Konsol"
+      "console": "Konsol",
+      "retry": "Cuba lagi",
+      "failure": {
+        "noResponse": "Tiada respons",
+        "failedAfter": "Gagal selepas {ms} ms",
+        "details": "Butiran",
+        "copyError": "Salin ralat",
+        "kinds": {
+          "dns": {
+            "title": "Hos tidak dapat diselesaikan",
+            "hint": "Nama hos tidak dapat diselesaikan. Semak URL, DNS atau VPN anda."
+          },
+          "refused": {
+            "title": "Sambungan ditolak",
+            "hint": "Tiada apa yang mendengar di alamat ini. Semak port dan pastikan pelayan sedang berjalan."
+          },
+          "timeout": {
+            "title": "Permintaan tamat masa",
+            "hint": "Pelayan tidak menjawab tepat pada masanya. Naikkan had masa atau semak pelayan."
+          },
+          "tls": {
+            "title": "Ralat TLS atau sijil",
+            "hint": "Sambungan selamat gagal. Semak sijil, atau matikan pengesahan SSL untuk permintaan ini jika anda mempercayai pelayan."
+          },
+          "proxy": {
+            "title": "Ralat proksi",
+            "hint": "Proksi yang dikonfigurasi gagal atau menolak sambungan. Semak proksi dalam tetapan rangkaian."
+          },
+          "connection": {
+            "title": "Sambungan gagal",
+            "hint": "Sambungan telah diset semula atau rangkaian tidak dapat dicapai."
+          },
+          "redirect": {
+            "title": "Ralat ubah hala",
+            "hint": "Terlalu banyak ubah hala, atau ubah hala ke alamat yang tidak sah."
+          },
+          "body": {
+            "title": "Respons terganggu",
+            "hint": "Sambungan terputus semasa respons dimuat turun."
+          },
+          "tooLarge": {
+            "title": "Respons terlalu besar",
+            "hint": "Respons melebihi saiz yang boleh dimuatkan oleh aplikasi."
+          },
+          "invalidRequest": {
+            "title": "Permintaan tidak dapat dihantar",
+            "hint": "Sesuatu dalam permintaan tidak sah, seperti pengepala, kaedah, fail sijil atau badan."
+          },
+          "other": {
+            "title": "Permintaan gagal",
+            "hint": "Tiada respons diterima."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Tab baharu",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Pemformat JSON",
-    "description": "Format, sahkan dan sunting JSON dalam paparan teks dan pokok.",
-    "documentNameText": "Dokumen teks {n}",
-    "documentNameTree": "Dokumen pokok {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Baharu",
     "copy": "Salin",
     "save": "Simpan",
-    "load": "Muat",
     "saving": "Menyimpan...",
-    "leftDocNameLabel": "Nama dokumen kiri",
-    "rightDocNameLabel": "Nama dokumen kanan",
-    "toastCopiedText": "Panel teks disalin",
-    "toastCopiedTree": "Panel pokok disalin",
     "toastCopyFailed": "Gagal menyalin JSON",
     "toastSaved": "Dokumen disimpan",
     "toastSaveFailed": "Gagal menyimpan dokumen",
@@ -2948,11 +3347,217 @@
     "compact": "Padatkan",
     "sortKeys": "Susun kunci",
     "repair": "Baiki",
-    "query": "Pertanyaan",
     "toastInvalidJson": "JSON tidak sah",
     "toastAlreadyValid": "JSON sudah sah",
     "toastRepaired": "JSON dibaiki",
-    "toastRepairFailed": "JSON tidak dapat dibaiki"
+    "toastRepairFailed": "JSON tidak dapat dibaiki",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Pepohon",
+      "convert": "Tukar",
+      "table": "Jadual",
+      "chart": "Carta",
+      "query": "Pertanyaan",
+      "compare": "Banding",
+      "schema": "Skema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON sah",
+      "invalid": "JSON tidak sah",
+      "empty": "Kosong",
+      "cursor": "Brs {line}, Laj {column}",
+      "lines": "Baris: {count}",
+      "size": "Saiz: {size}",
+      "minified": "Dikecilkan: {size}",
+      "tokens": "Token (anggaran): ~{count}",
+      "processing": "Memproses…",
+      "nodes": "Nilai: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Periksa",
+      "expand": "Kembangkan",
+      "collapse": "Runtuhkan"
+    },
+    "description": "Format, baiki dan teroka JSON sebagai teks, pepohon atau graf.",
+    "documentName": "Tanpa tajuk {n}",
+    "toastCopied": "Disalin",
+    "openFile": "Buka fail",
+    "saveFile": "Simpan ke fail",
+    "savedDocuments": "Dokumen tersimpan",
+    "savedEmpty": "Belum ada dokumen tersimpan.",
+    "loading": "Memuatkan…",
+    "closeDocument": "Tutup",
+    "closedToast": "{name} ditutup",
+    "undo": "Buat asal",
+    "rename": "Klik dua kali untuk menamakan semula",
+    "indent": "Inden",
+    "indent2": "2 ruang",
+    "indent4": "4 ruang",
+    "indentTab": "Tab",
+    "toastOpenFailed": "Tidak dapat membuka dokumen",
+    "convert": {
+      "string": "Rentetan ter-escape",
+      "jsObject": "Objek JavaScript",
+      "openAsDocument": "Buka sebagai dokumen baharu",
+      "exportExcel": "Eksport ke Excel",
+      "notTabular": "CSV dan Excel memerlukan objek atau tatasusunan objek.",
+      "detected": "Ini kelihatan seperti {format}.",
+      "toJson": "Tukar kepada JSON",
+      "failed": "Tidak dapat menukar",
+      "empty": "Tampal JSON untuk menukarnya.",
+      "lossyXml": "XML tidak mempunyai tatasusunan atau jenis nilai, jadi ia mungkin tidak boleh ditukar semula kepada JSON yang sama.",
+      "lossyCsv": "Nilai bersarang diratakan menjadi nama lajur bertitik."
+    },
+    "generate": "Jana data sampel",
+    "sampleKinds": {
+      "users": "Pengguna",
+      "products": "Produk",
+      "orders": "Pesanan"
+    },
+    "table": {
+      "field": "Medan",
+      "empty": "Tiada apa-apa untuk dipaparkan sebagai jadual.",
+      "source": "Sumber data",
+      "search": "Cari baris",
+      "flatten": "Ratakan",
+      "transpose": "Transposisi",
+      "rows": "Baris: {count}",
+      "filter": "Tapis",
+      "resize": "Ubah saiz lajur"
+    },
+    "chart": {
+      "type": "Jenis carta",
+      "types": {
+        "bar": "Bar",
+        "hbar": "Bar mendatar",
+        "line": "Garis",
+        "area": "Kawasan",
+        "pie": "Pai",
+        "donut": "Donat"
+      },
+      "label": "Lajur label",
+      "rowNumber": "Nombor baris",
+      "values": "Nilai",
+      "sort": "Isih",
+      "sorts": {
+        "original": "Susunan asal",
+        "desc": "Tinggi ke rendah",
+        "asc": "Rendah ke tinggi",
+        "label": "A hingga Z"
+      },
+      "top": "Papar",
+      "all": "Semua",
+      "topN": "{count} teratas",
+      "legend": "Legenda",
+      "grid": "Grid",
+      "sum": "Jumlah: {value}",
+      "avg": "Purata: {value}",
+      "min": "Min: {value}",
+      "max": "Maks: {value}",
+      "noNumbers": "Tiada lajur angka untuk dicartakan.",
+      "other": "Lain-lain"
+    },
+    "query": {
+      "matches": "Padanan: {count}",
+      "recent": "Pertanyaan terkini",
+      "examples": "Contoh:",
+      "empty": "Taip pertanyaan untuk menapis atau membentuk semula dokumen."
+    },
+    "compare": {
+      "pick": "Banding dengan…",
+      "normalize": "Isih kunci dan format",
+      "ignoreOrder": "Abaikan susunan tatasusunan",
+      "ignoreSpace": "Abaikan ruang kosong",
+      "formatBoth": "Formatkan kedua-duanya",
+      "swap": "Tukar sisi",
+      "identical": "Dokumen adalah sama.",
+      "added": "Ditambah: {count}",
+      "removed": "Dibuang: {count}",
+      "changed": "Diubah: {count}",
+      "needValid": "Kedua-dua belah mesti JSON yang sah untuk dibandingkan.",
+      "hint": "Pilih dokumen terbuka yang lain, atau tampal JSON pada sebelah kanan.",
+      "filter": "Tunjuk atau sembunyi jenis perubahan ini",
+      "previous": "Perbezaan sebelumnya",
+      "next": "Perbezaan seterusnya",
+      "copySummary": "Salin ringkasan"
+    },
+    "schema": {
+      "pick": "Dokumen skema…",
+      "generate": "Jana skema",
+      "badSchema": "Dokumen ini bukan JSON Schema yang sah",
+      "hint": "Pilih dokumen terbuka yang mengandungi JSON Schema, atau jana satu daripada dokumen ini.",
+      "valid": "Sah mengikut skema.",
+      "errors": "Masalah: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Periksa",
+      "search": "Cari",
+      "close": "Tutup panel",
+      "toggle": "Panel pemeriksa"
+    },
+    "inspect": {
+      "noDocument": "Dokumen kosong atau bukan JSON yang sah.",
+      "empty": "Pilih nilai dalam mana-mana paparan untuk memeriksanya.",
+      "parent": "Induk",
+      "key": "Kunci",
+      "type": "Jenis",
+      "types": {
+        "object": "Objek",
+        "array": "Tatasusunan",
+        "string": "Rentetan",
+        "number": "Nombor",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Panjang",
+      "children": "Anak",
+      "size": "Saiz",
+      "validation": "Skema",
+      "value": "Nilai",
+      "tooLarge": "Terlalu besar untuk diedit di sini. Edit dalam editor sumber.",
+      "apply": "Guna",
+      "revert": "Kembalikan",
+      "addItem": "Tambah item",
+      "addProperty": "Tambah sifat",
+      "duplicate": "Duplikasi",
+      "delete": "Padam",
+      "edited": "Dokumen berubah"
+    },
+    "search": {
+      "placeholder": "Cari kunci, nilai atau $.path",
+      "caseSensitive": "Padan huruf besar/kecil",
+      "exact": "Seluruh nilai",
+      "regex": "Ungkapan nalar",
+      "results": "Hasil: {count}",
+      "hint": "Mencari setiap kunci dan nilai. Mulakan dengan $ untuk mencari laluan.",
+      "capped": "Menunjukkan {count} hasil pertama."
+    },
+    "wordWrap": "Bungkus perkataan",
+    "readOnly": "Baca sahaja"
   },
   "SnippetManager": {
     "title": "Pengurus Snippet",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Tiada baris berubah — mungkin telah dipadam, atau nilainya memang sama.",
       "toastRowsMatched": "{count} baris sepadan — tiada apa-apa diubah, kerana penapis tidak unik."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Visualisasi JSON",
-    "subtitle": "Teroka JSON sebagai graf nod interaktif",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Penguji Webhook",
@@ -3691,5 +4263,11 @@
     "committed": "Di-commit {sha}",
     "nothingStaged": "Sediakan satu fail dahulu",
     "diffView": "Beza"
+  },
+  "StarPrompt": {
+    "title": "Suka MyDevTools?",
+    "body": "MyDevTools percuma dan sumber terbuka. Bintang di GitHub membantu pembangun lain menemuinya.",
+    "star": "Beri bintang di GitHub",
+    "later": "Mungkin nanti"
   }
 }

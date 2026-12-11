@@ -31,7 +31,8 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TemplatePickerDialog } from "./template-picker-dialog";
-import { type NoteTemplate } from "@/app/app/notes/utils/noteTemplates";
+import { templateMarkdown, type NoteTemplate } from "@/app/app/notes/utils/noteTemplates";
+import { useTabStore } from "@/store/tab-store";
 import {
     contentToMarkdown,
     noteContentToMarkdown,
@@ -52,6 +53,9 @@ import {
 export default function NotionEditor() {
     const tEditor = useTranslations("Notes.editor");
     const tCtx = useTranslations("Notes.context");
+    const tTpl = useTranslations("Notes.templates");
+    // Tool tabs stay mounted when hidden; their shortcuts must not fire there.
+    const toolActive = useTabStore((s) => s.activeTabPath === "/app/notes");
     const { noteById } = useNotesData();
     const { contentById, isContentLoading, externalRevision } = useNotesContent();
     const { activeNoteId, focusMode, setActiveNoteId, setFocusMode } = useNotesUI();
@@ -261,19 +265,43 @@ export default function NotionEditor() {
         downloadFile(blob, `${(title || "note").replace(/\s+/g, "-")}.html`);
     }, [activeContent, title]);
 
-    const handleApplyTemplate = useCallback((tpl: NoteTemplate) => {
-        if (!activeNoteId) return;
-        queueUpdate(activeNoteId, { content: tpl.content, title: tpl.defaultTitle });
-        setTitle(tpl.defaultTitle);
-        latestMarkdownRef.current = tpl.content;
-        setWordCountSource(tpl.content);
-        // Scope the pending template to this note; initialMarkdown reads it on the
+    const activeNoteIdRef = useRef(activeNoteId);
+    const externalRevisionRef = useRef(externalRevision);
+    useEffect(() => {
+        activeNoteIdRef.current = activeNoteId;
+        externalRevisionRef.current = externalRevision;
+    }, [activeNoteId, externalRevision]);
+
+    // Replace a note's body (and maybe title). Works for a note that is no longer
+    // open too, which is what an Undo clicked after switching notes needs.
+    const replaceBody = useCallback((noteId: string, markdown: string, nextTitle: string) => {
+        queueUpdate(noteId, { content: markdown, title: nextTitle });
+        if (noteId !== activeNoteIdRef.current) return;
+        setTitle(nextTitle);
+        latestMarkdownRef.current = markdown;
+        setWordCountSource(markdown);
+        // Scope the pending body to this note; initialMarkdown reads it on the
         // remount forced by bumping editorKey. We deliberately do NOT reset
         // lastSyncedNoteId here — doing so would re-fire the note-sync effect and
         // clobber the title/content we just set.
-        setPendingTemplateContent({ noteId: activeNoteId, markdown: tpl.content, revision: externalRevision });
+        setPendingTemplateContent({ noteId, markdown, revision: externalRevisionRef.current });
         setEditorKey(k => k + 1);
-    }, [activeNoteId, queueUpdate, externalRevision]);
+    }, [queueUpdate]);
+
+    const handleApplyTemplate = useCallback((tpl: NoteTemplate) => {
+        if (!activeNoteId) return;
+        const before = { markdown: latestMarkdownRef.current ?? noteContentToMarkdown(activeContent), title };
+        // A title the user wrote stays; only an empty or default one takes the template's name.
+        const untitled = !title.trim() || title === tCtx("defaultTitle");
+        const nextTitle = untitled && tpl.id !== "blank" ? tTpl(`${tpl.id}.label`) : title;
+        replaceBody(activeNoteId, templateMarkdown(tpl, (k) => tTpl(`headings.${k}`)), nextTitle);
+        if (!before.markdown.trim()) return;
+        const noteId = activeNoteId;
+        toast(tEditor("templateApplied"), {
+            duration: 10_000,
+            action: { label: tEditor("undo"), onClick: () => replaceBody(noteId, before.markdown, before.title) },
+        });
+    }, [activeNoteId, activeContent, title, tCtx, tTpl, tEditor, replaceBody]);
 
     // ⌘/Ctrl-click on [[Title]] opens that note. Read from the clicked text, so
     // the stored Markdown stays plain text.
@@ -291,6 +319,7 @@ export default function NotionEditor() {
     };
 
     useEffect(() => {
+        if (!toolActive) return;
         const handleKeyDown = (event: KeyboardEvent) => {
             if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
                 event.preventDefault();
@@ -303,7 +332,7 @@ export default function NotionEditor() {
         };
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [saveNow, setFocusMode, focusMode]);
+    }, [saveNow, setFocusMode, focusMode, toolActive]);
 
     useEffect(() => {
         const handleBeforeUnload = (e: BeforeUnloadEvent) => {

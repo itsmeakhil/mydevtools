@@ -5,7 +5,7 @@
     "apiClient": "API 客户端",
     "passwordManager": "密码管理器",
     "environmentManager": "环境管理",
-    "jsonFormatter": "JSON 格式化器",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "邮箱验证",
     "nosqlExplorer": "数据库浏览器",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "编辑",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "添加照片",
+      "changePhoto": "更换照片",
+      "removePhoto": "移除照片",
+      "photoError": "无法读取该图片。"
     },
     "tools": {
       "title": "工具与功能",
@@ -231,7 +230,9 @@
       "available": "版本 {version} 可用。",
       "install": "下载并安装",
       "upToDate": "已是最新版本。",
-      "checkError": "无法检查更新。你是否已联网？"
+      "checkError": "无法检查更新。你是否已联网？",
+      "openSource": "MyDevTools 免费且开源（AGPL-3.0）。",
+      "github": "在 GitHub 上查看"
     },
     "dangerZone": {
       "title": "危险区域",
@@ -240,11 +241,6 @@
       "dialogTitle": "恢复出厂设置",
       "dialogWarning": "此操作将永久删除应用中存储的所有内容 — 保险库条目、笔记、任务、书签和偏好设置，以及加密密钥。此操作无法撤销。应用将重新启动，并再次引导你完成初始设置。",
       "exportHint": "可选：请先下载加密备份。设置一个至少 8 个字符的备份口令 — 恢复时需要用到它。",
-      "passphrasePlaceholder": "备份口令",
-      "passphraseTooShort": "备份口令至少需要 8 个字符",
-      "exportButton": "导出备份",
-      "exportSuccess": "备份已下载",
-      "exportError": "备份导出失败",
       "confirmCheckbox": "我了解我的所有数据将被永久删除",
       "confirmButton": "抹掉所有内容并重启",
       "resetting": "正在抹除…",
@@ -265,7 +261,10 @@
       "restoreButton": "恢复备份",
       "restoring": "正在恢复…",
       "restoreSuccess": "备份已恢复",
-      "restoreError": "恢复失败 — 口令错误或备份文件无效"
+      "restoreError": "恢复失败 — 口令错误或备份文件无效",
+      "confirmPlaceholder": "确认密码短语",
+      "passphraseMismatch": "密码短语不匹配",
+      "exporting": "正在导出…"
     },
     "backupCodes": {
       "title": "备用代码",
@@ -338,9 +337,9 @@
         "title": "邮箱验证",
         "description": "验证电子邮件地址。"
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "格式化、修复 JSON，并以文本、树或图的形式浏览。"
       },
       "snippetManager": {
         "title": "代码片段",
@@ -454,7 +453,25 @@
       "clearSearchAria": "清除搜索",
       "foundTasks": "找到 {count} {count, plural, one {个任务} other {个任务}}",
       "filterByAllAria": "按全部筛选",
-      "filterByStatusAria": "按 {status} 筛选"
+      "filterByStatusAria": "按 {status} 筛选",
+      "showArchived": "显示已归档",
+      "hideArchived": "隐藏已归档",
+      "archived": "已归档",
+      "archive": "归档",
+      "shortcutsHint": "/ 搜索 · C 添加 · J/K 移动 · ? 全部快捷键",
+      "filter": "筛选",
+      "status": "状态",
+      "priority": "优先级",
+      "label": "标签",
+      "project": "项目",
+      "clear": "清除",
+      "saveView": "保存视图",
+      "deleteView": "删除视图“{name}”",
+      "viewName": "视图名称",
+      "viewsHeading": "视图",
+      "more": "更多操作",
+      "save": "保存",
+      "removeFilter": "移除筛选 {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "已复制！",
       "deleteTask": "删除任务",
       "statusHeading": "状态",
-      "editTaskAria": "编辑任务"
+      "editTaskAria": "编辑任务",
+      "startTimer": "开始计时",
+      "stopTimer": "停止计时",
+      "archive": "归档",
+      "restore": "恢复",
+      "selectAria": "选择 {title}"
     },
     "editDialog": {
       "title": "编辑任务",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "添加子任务…",
       "cancel": "取消",
       "saving": "保存中…",
-      "saveChanges": "保存更改"
+      "saveChanges": "保存更改",
+      "tagColorAria": "标签颜色",
+      "lowContrast": "对比度低（{ratio}:1）：白色标签文字可能难以阅读。建议 4.5:1 或以上。",
+      "errors": {
+        "titleRequired": "标题为必填项",
+        "titleTooLong": "最多 200 个字符",
+        "descriptionTooLong": "最多 2000 个字符",
+        "wholeNumber": "必须为整数",
+        "positive": "必须为正数"
+      }
     },
     "export": {
       "title": "导出任务",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "项目更新成功",
       "projectUpdateFailedTitle": "项目更新失败",
       "projectDeletedTitle": "项目删除成功",
-      "projectDeleteFailedTitle": "项目删除失败"
+      "projectDeleteFailedTitle": "项目删除失败",
+      "tasksDeletedTitle": "已删除任务：{count}"
+    },
+    "due": {
+      "overdue": "已逾期",
+      "today": "今天",
+      "tomorrow": "明天",
+      "inDays": "{days}天",
+      "daysAgo": "{days}天前",
+      "tooltip": "截止：{date}"
+    },
+    "palette": {
+      "clearFilters": "清除所有筛选",
+      "listView": "切换到列表视图",
+      "boardView": "切换到看板视图"
+    },
+    "projects": {
+      "manage": "管理项目",
+      "newName": "新项目名称",
+      "namePlaceholder": "例如：工作、个人",
+      "colorAria": "项目颜色",
+      "add": "添加项目",
+      "empty": "还没有项目。",
+      "save": "保存",
+      "cancel": "取消",
+      "editAria": "编辑 {name}",
+      "deleteAria": "删除 {name}",
+      "deleteTitle": "删除“{name}”？",
+      "deleteBody": "其中的任务会保留，但不再属于项目。",
+      "deleteConfirm": "删除项目"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "navigate": "导航",
+      "next": "下一个任务",
+      "previous": "上一个任务",
+      "open": "打开任务",
+      "search": "搜索",
+      "clear": "清除选择或搜索",
+      "create": "创建",
+      "quickCreate": "在列表中快速添加",
+      "fullCreate": "填写全部字段新建任务",
+      "edit": "编辑",
+      "select": "选择任务",
+      "selectAll": "全选",
+      "status": "状态",
+      "priority": "优先级",
+      "dueDate": "截止日期",
+      "labels": "标签",
+      "delete": "删除",
+      "save": "在面板中保存"
+    },
+    "picker": {
+      "statusPlaceholder": "更改状态…",
+      "priorityPlaceholder": "设置优先级…",
+      "duePlaceholder": "设置截止日期…",
+      "labelsPlaceholder": "添加或移除标签…",
+      "noMatches": "没有匹配项。",
+      "nextWeek": "下周",
+      "noDueDate": "无截止日期",
+      "pickDate": "选择日期",
+      "createLabel": "创建标签“{name}”"
+    },
+    "bulk": {
+      "selected": "已选 {count} 项",
+      "archive": "归档 / 恢复",
+      "clear": "取消选择",
+      "deleteTitle": "删除所选任务（{count}）？",
+      "deleteBody": "此操作无法撤销。",
+      "cancel": "取消"
+    },
+    "quickCreate": {
+      "placeholder": "任务标题",
+      "hint": "Enter 添加 · ⌘/Ctrl+Enter 填写全部字段 · Esc 关闭"
+    },
+    "assignee": {
+      "assign": "分配",
+      "assignedTo": "已分配给 {name}",
+      "unassigned": "未分配",
+      "assignTo": "分配给…",
+      "loading": "加载中…",
+      "noMembers": "未找到成员。"
+    },
+    "lazy": {
+      "loadFailed": "无法加载此部分。应用可能在你打开后已更新。",
+      "reload": "重新加载"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "位于 {parentTitle}",
       "untitled": "无标题",
       "addSubPage": "添加子页面",
-      "delete": "删除",
-      "deleteConfirmTitle": "删除笔记？",
-      "deleteConfirmDescription": "确定要删除「{title}」吗？此操作无法撤销。",
       "cancel": "取消",
-      "confirmDelete": "删除",
       "noteOptionsAria": "笔记选项",
       "hideSidebarAria": "隐藏侧边栏",
       "expand": "展开",
@@ -661,7 +773,13 @@
       "newNote": "新建笔记",
       "importMd": "导入 Markdown",
       "importTooLarge": "{name} 超过 5 MB",
-      "deleteSubpages": "将一并删除的子页面：{count}"
+      "trash": "回收站",
+      "trashConfirmTitle": "移到回收站？",
+      "trashConfirmDescription": "“{title}”将移到回收站，你可以从那里恢复。",
+      "subpagesToTrash": "一起移动的子页面：{count}",
+      "moveToTrash": "移到回收站",
+      "movedToTrash": "已移到回收站",
+      "undo": "撤销"
     },
     "editor": {
       "emptyState": "选择一篇笔记或新建一篇以开始。",
@@ -689,7 +807,9 @@
       "chooseTemplate": "选择模板",
       "noSuchNote": "没有标题为“{title}”的笔记",
       "placeholder": "写点什么，按 / 打开命令，⌘ 点击 [[标题]] 打开笔记",
-      "notSaved": "未保存。点击“保存”重试"
+      "notSaved": "未保存。点击“保存”重试",
+      "templateApplied": "已应用模板",
+      "undo": "撤销"
     },
     "context": {
       "defaultTitle": "无标题",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "搜索目标位置…",
       "root": "顶层",
       "noMatches": "无匹配项"
+    },
+    "trash": {
+      "title": "回收站",
+      "description": "已删除的笔记会保留在这里，直到你永久删除。",
+      "empty": "回收站为空",
+      "deletedOn": "删除于 {date}",
+      "subPages": "子页面：{count}",
+      "restore": "恢复",
+      "deleteForever": "永久删除",
+      "confirmDeleteForever": "永久删除",
+      "emptyTrash": "清空回收站",
+      "confirmEmpty": "是，清空回收站",
+      "loadFailed": "无法加载回收站"
+    },
+    "templates": {
+      "blank": {
+        "label": "空白",
+        "description": "从零开始"
+      },
+      "meeting": {
+        "label": "会议记录",
+        "description": "参会者、议程、行动项"
+      },
+      "daily": {
+        "label": "日记",
+        "description": "目标、笔记、反思"
+      },
+      "bug": {
+        "label": "缺陷报告",
+        "description": "摘要、步骤、预期与实际"
+      },
+      "headings": {
+        "attendees": "参会者",
+        "agenda": "议程",
+        "notes": "笔记",
+        "actionItems": "行动项",
+        "goals": "今日目标",
+        "reflection": "反思",
+        "summary": "摘要",
+        "steps": "复现步骤",
+        "expected": "预期行为",
+        "actual": "实际行为",
+        "fix": "修复 / 笔记"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "重复使用",
         "noUrl": "无网址",
         "tagsHeading": "标签",
-        "allTags": "所有标签"
+        "allTags": "所有标签",
+        "favorites": "收藏",
+        "old": "1 年或更久",
+        "breached": "已泄露"
       },
       "searchPlaceholderMobile": "搜索保险库…",
       "searchPlaceholderDesktop": "搜索保险库…",
@@ -782,7 +949,20 @@
       "ageAging": "3个月+",
       "ageOld": "6个月+",
       "ageCritical": "1年+",
-      "clipboardClears": "剪贴板将在 {seconds} 秒后清空"
+      "clipboardClears": "剪贴板将在 {seconds} 秒后清空",
+      "sortName": "名称",
+      "sortDate": "最近更新",
+      "sortStrength": "强度",
+      "sortAria": "排序密码",
+      "breachCheck": "泄露检查",
+      "breachCheckTitle": "将密码与已知数据泄露进行比对",
+      "more": "更多操作",
+      "reset": "重置",
+      "shortcutsHint": "J/K 移动 · ⌘/Ctrl+C 复制密码 · O 打开网站 · ? 全部快捷键",
+      "undecryptable": "无法解密的条目：{count}。它们保持原样，不会被删除。",
+      "emptyHint": "添加你的第一个密码，或从其他密码管理器导入。",
+      "deleteDialogUndo": "之后可以立即撤销。",
+      "listAria": "密码"
     },
     "toasts": {
       "copiedPassword": "密码已复制到剪贴板",
@@ -794,7 +974,9 @@
       "copiedTotp": "已复制 TOTP 验证码",
       "copyFailed": "无法复制到剪贴板",
       "wrongMasterPassword": "主密码不正确",
-      "importedPartial": "已导入 {imported} 条，失败 {failed} 条"
+      "importedPartial": "已导入 {imported} 条，失败 {failed} 条",
+      "undo": "撤销",
+      "restoreFailed": "无法恢复密码"
     },
     "form": {
       "addTitle": "添加新密码",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "更新密码失败",
       "totpTooShort": "TOTP 密钥太短（至少 8 个字符）",
       "totpNotBase32": "TOTP 密钥必须为 Base32（A–Z、2–7）",
-      "removeTag": "移除标签 {tag}"
+      "removeTag": "移除标签 {tag}",
+      "totpLabel": "2FA / TOTP 密钥（可选）",
+      "totpHint": "粘贴该服务 2FA 设置页面中的 Base32 密钥。加密保存。",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码"
     },
     "security": {
       "vaultHealth": "保险库健康度",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "复制用户名",
       "openUrl": "打开链接",
-      "strength": "强度"
+      "strength": "强度",
+      "passwordChanged": "密码更改于 {date}",
+      "showNotes": "显示备注",
+      "hideNotes": "隐藏备注"
     },
     "swipeable": {
       "copy": "复制",
@@ -937,7 +1126,55 @@
       "unknownHeading": "无法检查 {count} 条",
       "unknownBody": "因查询失败而未能验证。请视为未知，而非安全。",
       "useGenerator": "使用密码生成器创建高强度的替代密码。",
-      "checkAgain": "重新检查"
+      "checkAgain": "重新检查",
+      "showEntry": "显示 {service}"
+    },
+    "detail": {
+      "copyTotp": "复制 2FA 验证码",
+      "copyUsername": "复制用户名",
+      "copyPassword": "复制密码",
+      "reveal": "显示",
+      "hide": "隐藏",
+      "username": "用户名",
+      "password": "密码",
+      "totp": "2FA 验证码",
+      "website": "网站",
+      "openAndCopy": "打开并复制密码",
+      "tags": "标签",
+      "notes": "备注",
+      "history": "密码历史",
+      "historyReplaced": "替换于 {date}",
+      "created": "创建于 {date}",
+      "updated": "更新于 {date}",
+      "passwordChanged": "密码更改于 {date}",
+      "favorite": "加入收藏",
+      "unfavorite": "取消收藏",
+      "favoriteBadge": "收藏",
+      "edit": "编辑",
+      "more": "更多操作",
+      "breached": "在泄露中发现",
+      "emptyTitle": "未选择密码",
+      "emptyHint": "从列表中选择一项，或按 N 添加。"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "navigate": "导航",
+      "next": "下一条",
+      "previous": "上一条",
+      "search": "搜索",
+      "clear": "清除搜索或结束编辑",
+      "copy": "复制",
+      "copyPassword": "复制密码",
+      "copyUsername": "复制用户名",
+      "copyTotp": "复制 2FA 验证码",
+      "openSite": "打开网站并复制密码",
+      "actions": "操作",
+      "newEntry": "新建密码",
+      "edit": "编辑",
+      "favorite": "收藏",
+      "delete": "删除",
+      "save": "编辑时保存",
+      "lock": "锁定保险库"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "正在加载集合…",
       "emptyTitle": "尚无环境集合",
       "emptyHint": "为每个项目与环境创建集合（例如生产环境 API 密钥）。上传前均在浏览器中加密。",
-      "searchPlaceholder": "搜索项目、环境、标签、备注…",
+      "searchPlaceholder": "搜索项目、变量名、标签、备注...",
       "tagFilterPlaceholder": "按标签筛选",
       "allProjects": "所有项目",
       "projectsHeading": "项目",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "无法解密的集合：{count} 个。它们在此处隐藏，未被改动。"
     },
     "toasts": {
       "copiedDotEnv": "已复制 .env 到剪贴板",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "显示值",
+      "hideValues": "隐藏值",
+      "discardTitle": "放弃更改？",
+      "discardDescription": "此环境集有未保存的更改。不保存就关闭吗？",
+      "discardConfirm": "放弃",
+      "keepEditing": "继续编辑",
+      "keyMissing": "请添加键，或清空该值",
+      "keyInvalid": "请使用字母、数字、_ . 或 -，且不要以数字开头",
+      "keyDuplicate": "此键已在上方使用",
+      "toastFixRows": "保存前请修正标出的变量",
+      "removeRow": "移除变量",
+      "removeTag": "移除标签 {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "API 密钥",
+    "loadFailed": "无法加载 API 密钥",
+    "unreadable": "无法解密的密钥：{count} 个。它们在此处已隐藏，并保持不变。",
+    "env": {
+      "development": "开发",
+      "staging": "预发布",
+      "production": "生产"
+    },
+    "envShort": {
+      "development": "开发",
+      "staging": "预发",
+      "production": "生产"
+    },
+    "list": {
+      "allKeys": "所有密钥",
+      "envHeading": "环境",
+      "searchPlaceholder": "搜索名称、环境或备注…",
+      "sortLabel": "排序方式",
+      "sortUpdated": "最近更新",
+      "sortName": "名称 (A–Z)",
+      "sortEnv": "环境",
+      "add": "添加 API 密钥",
+      "emptyTitle": "暂无 API 密钥",
+      "emptyHint": "添加你的第一个密钥：名称、值及其环境。它会加密存储在此设备上的本地保险库中。在 API 客户端请求中以 {example} 的形式使用。",
+      "noMatchesTitle": "无匹配结果",
+      "noMatchesHint": "请尝试其他搜索词或环境筛选条件。",
+      "untitled": "未命名",
+      "key": "密钥",
+      "secret": "机密",
+      "actions": "操作",
+      "edit": "编辑",
+      "copyKey": "复制密钥",
+      "copySecret": "复制机密",
+      "copyReference": "复制引用",
+      "copySecretReference": "复制机密引用",
+      "delete": "删除",
+      "showKey": "显示密钥",
+      "hideKey": "隐藏密钥",
+      "showSecret": "显示机密",
+      "hideSecret": "隐藏机密",
+      "revealHint": "显示（{seconds} 秒后再次隐藏）",
+      "deleteTitle": "删除此 API 密钥？",
+      "deleteDescription": "“{name}”将被永久删除，使用 {reference} 的请求将无法再解析。此操作无法撤销。",
+      "cancel": "取消",
+      "confirmDelete": "删除"
+    },
+    "toasts": {
+      "keyCopied": "已复制密钥",
+      "secretCopied": "已复制机密",
+      "referenceCopied": "已复制引用",
+      "copyFailed": "无法复制到剪贴板",
+      "clipboardClears": "剪贴板将在 {seconds} 秒后清空",
+      "deleted": "已删除 API 密钥",
+      "deleteFailed": "无法删除 API 密钥",
+      "saved": "已保存 API 密钥",
+      "saveFailed": "无法保存 API 密钥",
+      "updated": "已更新 API 密钥",
+      "updateFailed": "无法更新 API 密钥",
+      "required": "名称和 API 密钥为必填项",
+      "fixName": "请先修正名称再保存"
+    },
+    "form": {
+      "addTitle": "添加 API 密钥",
+      "addDescription": "已加密并存储在你的设备上。",
+      "editTitle": "编辑 API 密钥",
+      "editDescription": "保存时将重新加密。",
+      "name": "名称",
+      "namePlaceholder": "例如 GitHub PAT、Stripe live",
+      "nameDuplicate": "已有其他密钥使用此名称，因此 {reference} 会产生歧义。",
+      "nameBraces": "名称不能包含花括号。",
+      "renameWarning": "使用 {reference} 的请求和终端将无法再解析。",
+      "environment": "环境",
+      "envHint": {
+        "development": "可安全用于本地测试",
+        "staging": "预发布环境",
+        "production": "生产环境：请谨慎操作"
+      },
+      "apiKey": "API 密钥",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / 等",
+      "secret": "机密",
+      "optional": "（可选）",
+      "secretPlaceholder": "签名机密、Webhook 机密…",
+      "notes": "备注",
+      "notesPlaceholder": "权限范围、过期时间、所有者…",
+      "cancel": "取消",
+      "save": "保存 API 密钥",
+      "saveChanges": "保存更改",
+      "saving": "正在保存…",
+      "discardTitle": "放弃更改？",
+      "discardDescription": "此 API 密钥有未保存的更改。不保存就关闭？",
+      "discardConfirm": "放弃",
+      "keepEditing": "继续编辑"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "邮箱验证",
-      "description": "校验邮箱地址的语法、域名与可投递性。"
+      "description": "检查电子邮件地址的格式，以及其域名是否能接收邮件。"
     },
     "tabs": {
       "single": "单个验证",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "单个邮箱验证",
-      "cardDescription": "输入邮箱地址以检查可投递性与信誉。",
       "placeholder": "输入邮箱地址…",
       "clearAria": "清除邮箱",
       "validate": "验证",
       "validating": "验证中…",
-      "formatError": "请输入有效的邮箱地址"
+      "intro": "检查格式和域名的邮件服务器。它不会连接邮件服务器，因此无法确认某个邮箱是否真实存在。"
     },
     "toasts": {
       "errorTitle": "错误",
-      "enterEmail": "请输入邮箱地址",
-      "invalidFormatTitle": "邮箱格式无效",
-      "invalidFormatDescription": "请输入有效的邮箱地址",
-      "validateFailedDescription": "验证邮箱时发生错误",
       "noEmailsTitle": "未找到邮箱",
-      "noEmailsDescription": "请确保 Excel 中包含「email」列。",
-      "fileTooLargeTitle": "文件过大",
-      "fileTooLargeDescription": "共发现 {total} 个邮箱，仅验证前 4000 个。",
+      "noEmailsDescription": "未找到电子邮件地址。",
       "successTitle": "成功",
       "successValidated": "已成功验证 {count} 个邮箱。",
       "batchFailedTitle": "批量验证失败",
       "batchFailedDescription": "处理批量验证时发生错误。",
-      "noExportTitle": "无可导出数据",
-      "noExportValidOnly": "没有可导出的有效邮箱。",
       "noExportAll": "没有可导出的结果。",
       "exportSuccessTitle": "导出成功",
       "exportSuccessExcelAll": "已将 {count} 个邮箱导出到 Excel。",
-      "exportSuccessExcelValid": "已将 {count} 个有效邮箱导出到 Excel。",
       "exportSuccessCsvAll": "已将 {count} 个邮箱导出到 CSV。",
-      "exportSuccessCsvValid": "已将 {count} 个有效邮箱导出到 CSV。"
-    },
-    "disposableAlert": {
-      "title": "检测到临时邮箱",
-      "description": "该地址属于临时邮箱服务，可能不稳定或不安全。"
+      "cancelled": "已取消。已检查地址：{count}",
+      "copied": "已复制地址：{count}"
     },
     "score": {
       "reliabilityTitle": "可靠性评分",
       "scoreLabel": "分数"
-    },
-    "details": {
-      "sectionTitle": "验证详情"
     },
     "validation": {
       "syntaxLabel": "语法有效",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "验证邮箱中的域名是否真实存在",
       "mxLabel": "已找到 MX 记录",
       "mxTooltip": "检查域名是否配置了用于接收邮件的 MX 记录",
-      "mailboxLabel": "邮箱存在",
-      "mailboxTooltip": "验证该邮箱账户在邮件服务器上是否存在",
       "disposableLabel": "临时邮箱",
       "disposableTooltip": "标识是否属于临时/一次性邮箱服务（可能有风险）",
       "roleBasedLabel": "角色邮箱",
-      "roleBasedTooltip": "标识是否为角色类邮箱（如 support@、info@）而非个人地址"
+      "roleBasedTooltip": "标识是否为角色类邮箱（如 support@、info@）而非个人地址",
+      "notChecked": "未检查",
+      "freeProviderLabel": "免费邮箱服务商",
+      "freeProviderTooltip": "显示该地址是否属于 Gmail 或 Outlook 等免费个人服务，而不是公司域名"
     },
     "copy": {
       "emailCopied": "邮箱已复制！",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "将文件拖放到此处",
       "dragHere": "将文件拖放到此处",
-      "uploadHint": "上传包含「email」列的 .xlsx、.xls 或 .csv 文件，最多验证 4000 个邮箱。",
-      "filePrefix": "文件：",
+      "uploadHint": "上传 .xlsx、.xls、.csv 或 .txt 文件。将在任意列中查找地址。最多检查 {max} 个。",
       "selectFile": "选择文件",
-      "downloadTemplate": "下载模板"
+      "cancel": "取消",
+      "pasteLabel": "或粘贴地址",
+      "pastePlaceholder": "每行一个地址，或任何包含地址的文本",
+      "validateCount": "验证（{count}）"
     },
     "bulkLoading": {
       "title": "正在验证邮箱…",
-      "batchProgress": "正在处理第 {current} / {total} 批…"
+      "progress": "已检查 {done}/{total}"
     },
     "stats": {
-      "totalProcessed": "已处理总计",
-      "valid": "有效",
-      "risky": "有风险",
-      "invalid": "无效"
+      "totalProcessed": "已处理总计"
     },
     "results": {
-      "detailedTitle": "详细结果",
       "searchPlaceholder": "搜索邮箱…",
       "newVerification": "新的验证",
-      "exportAll": "全部导出",
       "exportExcel": "Excel（.xlsx）",
       "exportCsv": "CSV（.csv）",
-      "exportValid": "导出有效（{count}）"
+      "duplicates": "已删除重复项：{count}",
+      "truncated": "{total} 个地址中仅检查了前 {max} 个。",
+      "retryFailed": "重试未检查项（{count}）",
+      "copyEmails": "复制地址",
+      "export": "导出"
     },
     "showingResults": "显示 {shown} / {total} 条结果",
     "table": {
       "email": "邮箱",
       "status": "状态",
       "score": "分数",
-      "checks": "检查项"
-    },
-    "noSearchResults": "未找到匹配「{query}」的结果",
-    "checksTooltip": {
-      "syntax": "语法",
-      "domain": "域名",
-      "mx": "MX",
-      "mailbox": "邮箱"
+      "reason": "原因",
+      "provider": "邮件服务商"
     },
     "exportColumns": {
       "email": "邮箱",
@@ -1145,19 +1468,50 @@
       "syntax": "语法",
       "domain": "域名",
       "mx": "MX",
-      "mailbox": "邮箱",
       "disposable": "临时邮箱",
       "roleBased": "角色邮箱",
-      "valid": "有效",
-      "invalid": "无效",
       "yes": "是",
-      "no": "否"
+      "no": "否",
+      "reason": "原因",
+      "freeProvider": "免费服务商",
+      "provider": "邮件服务商",
+      "suggestion": "建议"
     },
     "sheets": {
-      "validEmails": "有效邮箱",
-      "results": "结果",
-      "template": "模板"
-    }
+      "results": "结果"
+    },
+    "status": {
+      "VALID": "有效",
+      "RISKY": "有风险",
+      "INVALID": "无效",
+      "UNKNOWN": "未检查"
+    },
+    "reason": {
+      "ok": "格式正确，域名可接收邮件。",
+      "syntax": "地址写法不正确。",
+      "noDomain": "域名不存在。",
+      "noMail": "该域名表示不接收邮件。",
+      "implicitMx": "域名存在，但未列出邮件服务器。邮件仍可能投递到其网站地址。",
+      "disposable": "来自一次性邮箱服务的临时地址。",
+      "roleBased": "可以投递，但这是共用的角色地址，不是个人邮箱。",
+      "lookupFailed": "无法查询该域名。请检查网络连接后重试。"
+    },
+    "syntax": {
+      "missingAt": "地址中没有 @ 符号。",
+      "emptyLocal": "@ 符号前面没有内容。",
+      "emptyDomain": "@ 符号后面没有内容。",
+      "tooLong": "地址超过 254 个字符。",
+      "localTooLong": "@ 前面的部分超过 64 个字符。",
+      "localChars": "@ 前面的部分包含空格或不允许的字符。",
+      "localDots": "@ 前面的部分不能以点开头或结尾，也不能连续出现两个点。",
+      "domainTooLong": "域名超过 253 个字符。",
+      "domainLabel": "域名包含空的部分或不允许的字符。",
+      "noTld": "域名需要后缀，例如 .com。"
+    },
+    "suggestion": "您是想输入 {email} 吗？",
+    "retry": "重试",
+    "mailServers": "邮件服务器",
+    "noResults": "没有匹配的地址。"
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "过期：{value}",
       "scriptErrors": "脚本错误",
       "assertions": "断言",
-      "console": "控制台"
+      "console": "控制台",
+      "retry": "重试",
+      "failure": {
+        "noResponse": "无响应",
+        "failedAfter": "{ms} 毫秒后失败",
+        "details": "详情",
+        "copyError": "复制错误",
+        "kinds": {
+          "dns": {
+            "title": "无法解析主机",
+            "hint": "无法解析主机名。请检查 URL、DNS 或 VPN。"
+          },
+          "refused": {
+            "title": "连接被拒绝",
+            "hint": "该地址上没有服务在监听。请检查端口以及服务器是否在运行。"
+          },
+          "timeout": {
+            "title": "请求超时",
+            "hint": "服务器未能及时响应。请增大超时时间或检查服务器。"
+          },
+          "tls": {
+            "title": "TLS 或证书错误",
+            "hint": "安全连接失败。请检查证书；如果信任该服务器，也可以为此请求关闭 SSL 验证。"
+          },
+          "proxy": {
+            "title": "代理错误",
+            "hint": "所配置的代理失败或拒绝了连接。请在网络设置中检查代理。"
+          },
+          "connection": {
+            "title": "连接失败",
+            "hint": "连接被重置或网络不可达。"
+          },
+          "redirect": {
+            "title": "重定向错误",
+            "hint": "重定向次数过多，或重定向到了无效地址。"
+          },
+          "body": {
+            "title": "响应中断",
+            "hint": "下载响应时连接断开。"
+          },
+          "tooLarge": {
+            "title": "响应过大",
+            "hint": "响应超过了应用可加载的大小。"
+          },
+          "invalidRequest": {
+            "title": "无法发送请求",
+            "hint": "请求中有无效内容，例如请求头、方法、证书文件或请求体。"
+          },
+          "other": {
+            "title": "请求失败",
+            "hint": "未收到任何响应。"
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "新标签",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON 格式化器",
-    "description": "在文本和树形视图中格式化、校验并编辑 JSON。",
-    "documentNameText": "文本文档 {n}",
-    "documentNameTree": "树形文档 {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "新建",
     "copy": "复制",
     "save": "保存",
-    "load": "加载",
     "saving": "保存中...",
-    "leftDocNameLabel": "左侧文档名称",
-    "rightDocNameLabel": "右侧文档名称",
-    "toastCopiedText": "已复制文本面板",
-    "toastCopiedTree": "已复制树形面板",
     "toastCopyFailed": "复制 JSON 失败",
     "toastSaved": "文档已保存",
     "toastSaveFailed": "文档保存失败",
@@ -2948,11 +3347,217 @@
     "compact": "压缩",
     "sortKeys": "键排序",
     "repair": "修复",
-    "query": "查询",
     "toastInvalidJson": "无效的 JSON",
     "toastAlreadyValid": "JSON 已经有效",
     "toastRepaired": "JSON 已修复",
-    "toastRepairFailed": "无法修复 JSON"
+    "toastRepairFailed": "无法修复 JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "树",
+      "convert": "转换",
+      "table": "表格",
+      "chart": "图表",
+      "query": "查询",
+      "compare": "对比",
+      "schema": "架构"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "有效的 JSON",
+      "invalid": "无效的 JSON",
+      "empty": "空",
+      "cursor": "第 {line} 行，第 {column} 列",
+      "lines": "行数：{count}",
+      "size": "大小：{size}",
+      "minified": "压缩后：{size}",
+      "tokens": "令牌（估算）：~{count}",
+      "processing": "正在处理…",
+      "nodes": "值：{count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "检查",
+      "expand": "展开",
+      "collapse": "折叠"
+    },
+    "description": "格式化、修复 JSON，并以文本、树或图的形式浏览。",
+    "documentName": "未命名 {n}",
+    "toastCopied": "已复制",
+    "openFile": "打开文件",
+    "saveFile": "保存到文件",
+    "savedDocuments": "已保存的文档",
+    "savedEmpty": "还没有已保存的文档。",
+    "loading": "正在加载…",
+    "closeDocument": "关闭",
+    "closedToast": "已关闭 {name}",
+    "undo": "撤销",
+    "rename": "双击重命名",
+    "indent": "缩进",
+    "indent2": "2 个空格",
+    "indent4": "4 个空格",
+    "indentTab": "制表符",
+    "toastOpenFailed": "无法打开文档",
+    "convert": {
+      "string": "转义字符串",
+      "jsObject": "JavaScript 对象",
+      "openAsDocument": "作为新文档打开",
+      "exportExcel": "导出到 Excel",
+      "notTabular": "CSV 和 Excel 需要一个对象或对象数组。",
+      "detected": "这看起来像 {format}。",
+      "toJson": "转换为 JSON",
+      "failed": "无法转换",
+      "empty": "粘贴 JSON 以进行转换。",
+      "lossyXml": "XML 没有数组和值类型，因此可能无法转换回相同的 JSON。",
+      "lossyCsv": "嵌套值会被展平为以点分隔的列名。"
+    },
+    "generate": "生成示例数据",
+    "sampleKinds": {
+      "users": "用户",
+      "products": "产品",
+      "orders": "订单"
+    },
+    "table": {
+      "field": "字段",
+      "empty": "没有可显示为表格的内容。",
+      "source": "数据源",
+      "search": "搜索行",
+      "flatten": "展平",
+      "transpose": "转置",
+      "rows": "行数：{count}",
+      "filter": "筛选",
+      "resize": "调整列宽"
+    },
+    "chart": {
+      "type": "图表类型",
+      "types": {
+        "bar": "柱状图",
+        "hbar": "条形图",
+        "line": "折线图",
+        "area": "面积图",
+        "pie": "饼图",
+        "donut": "环形图"
+      },
+      "label": "标签列",
+      "rowNumber": "行号",
+      "values": "数值",
+      "sort": "排序",
+      "sorts": {
+        "original": "原始顺序",
+        "desc": "从高到低",
+        "asc": "从低到高",
+        "label": "A 到 Z"
+      },
+      "top": "显示",
+      "all": "全部",
+      "topN": "前 {count} 项",
+      "legend": "图例",
+      "grid": "网格",
+      "sum": "总和：{value}",
+      "avg": "平均值：{value}",
+      "min": "最小值：{value}",
+      "max": "最大值：{value}",
+      "noNumbers": "没有可用于绘图的数值列。",
+      "other": "其他"
+    },
+    "query": {
+      "matches": "匹配：{count}",
+      "recent": "最近的查询",
+      "examples": "示例：",
+      "empty": "输入查询以筛选或重塑文档。"
+    },
+    "compare": {
+      "pick": "对比对象…",
+      "normalize": "排序键并格式化",
+      "ignoreOrder": "忽略数组顺序",
+      "ignoreSpace": "忽略空白字符",
+      "formatBoth": "两侧都格式化",
+      "swap": "交换两侧",
+      "identical": "两个文档完全相同。",
+      "added": "新增：{count}",
+      "removed": "删除：{count}",
+      "changed": "修改：{count}",
+      "needValid": "两侧都必须是有效的 JSON 才能对比。",
+      "hint": "选择另一个已打开的文档，或在右侧粘贴 JSON。",
+      "filter": "显示或隐藏此类更改",
+      "previous": "上一处差异",
+      "next": "下一处差异",
+      "copySummary": "复制摘要"
+    },
+    "schema": {
+      "pick": "架构文档…",
+      "generate": "生成架构",
+      "badSchema": "此文档不是有效的 JSON Schema",
+      "hint": "选择包含 JSON Schema 的已打开文档，或根据此文档生成一个。",
+      "valid": "符合架构。",
+      "errors": "问题：{count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "检查",
+      "search": "搜索",
+      "close": "关闭面板",
+      "toggle": "检查器面板"
+    },
+    "inspect": {
+      "noDocument": "文档为空或不是有效的 JSON。",
+      "empty": "在任意视图中选择一个值以进行检查。",
+      "parent": "父级",
+      "key": "键",
+      "type": "类型",
+      "types": {
+        "object": "对象",
+        "array": "数组",
+        "string": "字符串",
+        "number": "数字",
+        "boolean": "布尔值",
+        "null": "空值"
+      },
+      "length": "长度",
+      "children": "子级",
+      "size": "大小",
+      "validation": "架构",
+      "value": "值",
+      "tooLarge": "太大，无法在此编辑。请在源代码编辑器中编辑。",
+      "apply": "应用",
+      "revert": "还原",
+      "addItem": "添加项",
+      "addProperty": "添加属性",
+      "duplicate": "复制",
+      "delete": "删除",
+      "edited": "文档已更改"
+    },
+    "search": {
+      "placeholder": "搜索键、值或 $.path",
+      "caseSensitive": "区分大小写",
+      "exact": "完整值",
+      "regex": "正则表达式",
+      "results": "结果：{count}",
+      "hint": "搜索所有键和值。以 $ 开头可搜索路径。",
+      "capped": "显示前 {count} 条结果。"
+    },
+    "wordWrap": "自动换行",
+    "readOnly": "只读"
   },
   "SnippetManager": {
     "title": "代码片段管理器",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "没有行被修改 — 它可能已被删除，或本来就是该值。",
       "toastRowsMatched": "匹配到 {count} 行 — 由于筛选条件不唯一，未做任何修改。"
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON 可视化",
-    "subtitle": "以交互式节点图浏览 JSON",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook 测试器",
@@ -3691,5 +4263,11 @@
     "committed": "已提交 {sha}",
     "nothingStaged": "请先暂存一个文件",
     "diffView": "差异"
+  },
+  "StarPrompt": {
+    "title": "喜欢 MyDevTools 吗？",
+    "body": "MyDevTools 免费且开源。在 GitHub 上点一颗星，能帮助其他开发者发现它。",
+    "star": "在 GitHub 上点星",
+    "later": "以后再说"
   }
 }

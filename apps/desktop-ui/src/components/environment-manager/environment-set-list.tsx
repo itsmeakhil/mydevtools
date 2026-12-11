@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Search, Copy, Pencil, Trash2, FileCode2, Eye, ArrowUpDown, Check, Folders as IconFolders } from "lucide-react"
+import { Search, Copy, Pencil, Trash2, FileCode2, Eye, ArrowUpDown, Check, Plus, AlertTriangle, Folders as IconFolders } from "lucide-react"
 import {
     ToolSidebarFilterList,
     ToolSidebarLayout,
@@ -42,8 +42,8 @@ import {
     TooltipProvider,
     TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { EditEnvironmentSetDialog } from "./edit-environment-set-dialog"
-import { AddEnvironmentSetDialog } from "./add-environment-set-dialog"
+import { EnvironmentSetDialog } from "./environment-set-dialog"
+import { useActiveToolPermissions } from "@/lib/workspace-rbac"
 import { formatDistanceToNow } from "date-fns"
 import { cn } from "@/lib/utils"
 import { useIsMobile } from "@/components/hooks/use-mobile"
@@ -76,15 +76,22 @@ function envAccentClass(environment: string) {
 
 export function EnvironmentSetList() {
     const t = useTranslations("EnvironmentManager.list")
+    const tForm = useTranslations("EnvironmentManager.form")
     const tToast = useTranslations("EnvironmentManager.toasts")
-    const { sets, isLoading, deleteSet } = useEnvironmentManagerStore()
+    const { sets, isLoading, unreadable, deleteSet } = useEnvironmentManagerStore()
+    const { canWrite, canDelete } = useActiveToolPermissions()
     const { copyToClipboard } = useCopyToClipboard()
     const [search, setSearch] = useState("")
     const [tagFilter, setTagFilter] = useState("")
     const [projectFilter, setProjectFilter] = useState("all")
     const [sortOrder, setSortOrder] = useState<SortOrder>("updatedDesc")
-    const [editing, setEditing] = useState<EnvSetEntry | null>(null)
-    const [editOpen, setEditOpen] = useState(false)
+    // One add/edit dialog; a new key per opening remounts it with a fresh form.
+    const [form, setForm] = useState<{ entry: EnvSetEntry | null; key: number; open: boolean }>({
+        entry: null,
+        key: 0,
+        open: false,
+    })
+    const openForm = (entry: EnvSetEntry | null) => setForm((f) => ({ entry, key: f.key + 1, open: true }))
     const [deleteEntry, setDeleteEntry] = useState<EnvSetEntry | null>(null)
     const [viewingEntry, setViewingEntry] = useState<EnvSetEntry | null>(null)
     const isMobile = useIsMobile()
@@ -116,7 +123,8 @@ export function EnvironmentSetList() {
             const matchTag =
                 !tf || e.tags.some((x) => x.toLowerCase().includes(tf)) || tf === e.project.toLowerCase()
             if (!q) return matchTag
-            const blob = `${e.project} ${e.environment} ${e.tags.join(" ")}`.toLowerCase()
+            // Variable names are searchable; values are secrets and are not.
+            const blob = `${e.project} ${e.environment} ${e.tags.join(" ")} ${e.variables.map((v) => v.key).join(" ")}`.toLowerCase()
             const notesMatch = e.notes.toLowerCase().includes(q)
             return matchTag && (blob.includes(q) || notesMatch)
         })
@@ -207,12 +215,19 @@ export function EnvironmentSetList() {
                             ))}
                         </DropdownMenuContent>
                     </DropdownMenu>
-                    {!isMobile && (
-                        <div className="shrink-0">
-                            <AddEnvironmentSetDialog />
-                        </div>
+                    {!isMobile && canWrite && (
+                        <Button className="shrink-0" onClick={() => openForm(null)}>
+                            <Plus className="mr-2 h-4 w-4" /> {tForm("triggerAdd")}
+                        </Button>
                     )}
                 </div>
+
+                {unreadable > 0 && (
+                    <div role="status" className="flex items-start gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-[13px] text-muted-foreground">
+                        <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-warning" aria-hidden />
+                        <span>{t("unreadable", { count: unreadable })}</span>
+                    </div>
+                )}
 
                 {isLoading ? (
                     <p className="text-muted-foreground text-sm">{t("loading")}</p>
@@ -311,39 +326,40 @@ export function EnvironmentSetList() {
                                                 </TooltipTrigger>
                                                 <TooltipContent>{t("view")}</TooltipContent>
                                             </Tooltip>
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
-                                                    <Button
-                                                        type="button"
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="h-8 w-8"
-                                                        aria-label={t("edit")}
-                                                        onClick={() => {
-                                                            setEditing(entry)
-                                                            setEditOpen(true)
-                                                        }}
-                                                    >
-                                                        <Pencil className="h-3.5 w-3.5" />
-                                                    </Button>
-                                                </TooltipTrigger>
-                                                <TooltipContent>{t("edit")}</TooltipContent>
-                                            </Tooltip>
-                                            <Tooltip>
-                                                <TooltipTrigger asChild>
-                                                    <Button
-                                                        type="button"
-                                                        variant="ghost"
-                                                        size="icon"
-                                                        className="h-8 w-8 text-destructive hover:text-destructive ml-auto"
-                                                        aria-label={t("delete")}
-                                                        onClick={() => setDeleteEntry(entry)}
-                                                    >
-                                                        <Trash2 className="h-3.5 w-3.5" />
-                                                    </Button>
-                                                </TooltipTrigger>
-                                                <TooltipContent>{t("delete")}</TooltipContent>
-                                            </Tooltip>
+                                            {canWrite && (
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <Button
+                                                            type="button"
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="h-8 w-8"
+                                                            aria-label={t("edit")}
+                                                            onClick={() => openForm(entry)}
+                                                        >
+                                                            <Pencil className="h-3.5 w-3.5" />
+                                                        </Button>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent>{t("edit")}</TooltipContent>
+                                                </Tooltip>
+                                            )}
+                                            {canDelete && (
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <Button
+                                                            type="button"
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            className="h-8 w-8 text-destructive hover:text-destructive ml-auto"
+                                                            aria-label={t("delete")}
+                                                            onClick={() => setDeleteEntry(entry)}
+                                                        >
+                                                            <Trash2 className="h-3.5 w-3.5" />
+                                                        </Button>
+                                                    </TooltipTrigger>
+                                                    <TooltipContent>{t("delete")}</TooltipContent>
+                                                </Tooltip>
+                                            )}
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -353,14 +369,24 @@ export function EnvironmentSetList() {
                 )}
             </div>
 
-            <EditEnvironmentSetDialog
-                entry={editing}
-                open={editOpen}
-                onOpenChange={(o) => {
-                    setEditOpen(o)
-                    if (!o) setEditing(null)
-                }}
+            <EnvironmentSetDialog
+                key={form.key}
+                entry={form.entry}
+                open={form.open}
+                onOpenChange={(open) => setForm((f) => ({ ...f, open }))}
+                projects={projectFilters.slice(1).map((p) => p.label)}
             />
+
+            {isMobile && canWrite && (
+                <Button
+                    className="fixed bottom-20 right-4 h-14 w-14 rounded-full shadow-elev-3 z-50 p-0"
+                    size="icon"
+                    onClick={() => openForm(null)}
+                >
+                    <Plus className="h-7 w-7" />
+                    <span className="sr-only">{tForm("addSrOnly")}</span>
+                </Button>
+            )}
 
             {isMobile ? (
                 <Drawer open={!!viewingEntry} onOpenChange={(o) => !o && setViewingEntry(null)}>

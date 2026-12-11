@@ -7,7 +7,7 @@
     "passwordManager": "Passwort-Manager",
     "environmentManager": "Umgebungs-Manager",
     "emailValidator": "E-Mail-Validator",
-    "jsonFormatter": "JSON-Formatierer",
+    "jsonStudio": "JSON Studio",
     "apiClient": "API-Client",
     "nosqlExplorer": "Datenbank-Explorer",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Bearbeiten",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Foto hinzufügen",
+      "changePhoto": "Foto ändern",
+      "removePhoto": "Foto entfernen",
+      "photoError": "Das Bild konnte nicht gelesen werden."
     },
     "tools": {
       "title": "Tools & Funktionen",
@@ -231,7 +230,9 @@
       "available": "Version {version} ist verfügbar.",
       "install": "Herunterladen und installieren",
       "upToDate": "Du bist auf dem neuesten Stand.",
-      "checkError": "Suche nach Updates fehlgeschlagen. Bist du online?"
+      "checkError": "Suche nach Updates fehlgeschlagen. Bist du online?",
+      "openSource": "MyDevTools ist kostenlos und Open Source (AGPL-3.0).",
+      "github": "Auf GitHub ansehen"
     },
     "dangerZone": {
       "title": "Gefahrenzone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Auf Werkseinstellungen zurücksetzen",
       "dialogWarning": "Dadurch wird alles in der App Gespeicherte dauerhaft gelöscht — Tresoreinträge, Notizen, Aufgaben, Lesezeichen und Einstellungen sowie der Verschlüsselungsschlüssel. Dies kann nicht rückgängig gemacht werden. Die App startet neu und führt dich erneut durch die Einrichtung.",
       "exportHint": "Optional: Lade zuerst ein verschlüsseltes Backup herunter. Wähle eine Backup-Passphrase mit mindestens 8 Zeichen — du brauchst sie zur Wiederherstellung.",
-      "passphrasePlaceholder": "Backup-Passphrase",
-      "passphraseTooShort": "Die Backup-Passphrase muss mindestens 8 Zeichen lang sein",
-      "exportButton": "Backup exportieren",
-      "exportSuccess": "Backup heruntergeladen",
-      "exportError": "Backup-Export fehlgeschlagen",
       "confirmCheckbox": "Ich verstehe, dass alle meine Daten dauerhaft gelöscht werden",
       "confirmButton": "Alles löschen und neu starten",
       "resetting": "Wird gelöscht…",
@@ -265,7 +261,10 @@
       "restoreButton": "Backup wiederherstellen",
       "restoring": "Wird wiederhergestellt…",
       "restoreSuccess": "Backup wiederhergestellt",
-      "restoreError": "Wiederherstellung fehlgeschlagen — falsche Passphrase oder ungültige Backup-Datei"
+      "restoreError": "Wiederherstellung fehlgeschlagen — falsche Passphrase oder ungültige Backup-Datei",
+      "confirmPlaceholder": "Passphrase bestätigen",
+      "passphraseMismatch": "Passphrasen stimmen nicht überein",
+      "exporting": "Exportiere…"
     },
     "backupCodes": {
       "title": "Backup-Codes",
@@ -338,9 +337,9 @@
         "title": "E-Mail-Validator",
         "description": "E-Mail-Adressen prüfen und validieren."
       },
-      "jsonFormatter": {
-        "title": "JSON-Formatierer",
-        "description": "JSON formatieren, validieren und bearbeiten."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "JSON formatieren, reparieren und als Text, Baum oder Graph erkunden."
       },
       "snippetManager": {
         "title": "Code-Snippets",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Suche löschen",
       "foundTasks": "{count} {count, plural, one {Aufgabe} other {Aufgaben}} gefunden",
       "filterByAllAria": "Nach Alle filtern",
-      "filterByStatusAria": "Nach {status} filtern"
+      "filterByStatusAria": "Nach {status} filtern",
+      "showArchived": "Archivierte anzeigen",
+      "hideArchived": "Archivierte ausblenden",
+      "archived": "Archiviert",
+      "archive": "Archiv",
+      "shortcutsHint": "/ suchen · C hinzufügen · J/K bewegen · ? alle Kürzel",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Priorität",
+      "label": "Label",
+      "project": "Projekt",
+      "clear": "Zurücksetzen",
+      "saveView": "Ansicht speichern",
+      "deleteView": "Ansicht „{name}“ löschen",
+      "viewName": "Name der Ansicht",
+      "viewsHeading": "Ansichten",
+      "more": "Weitere Aktionen",
+      "save": "Speichern",
+      "removeFilter": "Filter {filter} entfernen"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Kopiert!",
       "deleteTask": "Aufgabe löschen",
       "statusHeading": "Status",
-      "editTaskAria": "Aufgabe bearbeiten"
+      "editTaskAria": "Aufgabe bearbeiten",
+      "startTimer": "Timer starten",
+      "stopTimer": "Timer stoppen",
+      "archive": "Archivieren",
+      "restore": "Wiederherstellen",
+      "selectAria": "{title} auswählen"
     },
     "editDialog": {
       "title": "Aufgabe bearbeiten",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Unteraufgabe hinzufügen...",
       "cancel": "Abbrechen",
       "saving": "Speichern...",
-      "saveChanges": "Änderungen speichern"
+      "saveChanges": "Änderungen speichern",
+      "tagColorAria": "Tag-Farbe",
+      "lowContrast": "Geringer Kontrast ({ratio}:1): weißer Labeltext ist schwer lesbar. Ziel: 4.5:1 oder mehr.",
+      "errors": {
+        "titleRequired": "Titel ist erforderlich",
+        "titleTooLong": "Max. 200 Zeichen",
+        "descriptionTooLong": "Max. 2000 Zeichen",
+        "wholeNumber": "Muss eine ganze Zahl sein",
+        "positive": "Muss positiv sein"
+      }
     },
     "export": {
       "title": "Aufgaben exportieren",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Projekt aktualisiert",
       "projectUpdateFailedTitle": "Projekt konnte nicht aktualisiert werden",
       "projectDeletedTitle": "Projekt gelöscht",
-      "projectDeleteFailedTitle": "Projekt konnte nicht gelöscht werden"
+      "projectDeleteFailedTitle": "Projekt konnte nicht gelöscht werden",
+      "tasksDeletedTitle": "Gelöschte Aufgaben: {count}"
+    },
+    "due": {
+      "overdue": "Überfällig",
+      "today": "Heute",
+      "tomorrow": "Morgen",
+      "inDays": "{days} T.",
+      "daysAgo": "vor {days} T.",
+      "tooltip": "Fällig: {date}"
+    },
+    "palette": {
+      "clearFilters": "Alle Filter zurücksetzen",
+      "listView": "Zur Listenansicht wechseln",
+      "boardView": "Zur Boardansicht wechseln"
+    },
+    "projects": {
+      "manage": "Projekte verwalten",
+      "newName": "Name des neuen Projekts",
+      "namePlaceholder": "z. B. Arbeit, Privat",
+      "colorAria": "Projektfarbe",
+      "add": "Projekt hinzufügen",
+      "empty": "Noch keine Projekte.",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "editAria": "{name} bearbeiten",
+      "deleteAria": "{name} löschen",
+      "deleteTitle": "„{name}“ löschen?",
+      "deleteBody": "Seine Aufgaben bleiben, ohne Projekt.",
+      "deleteConfirm": "Projekt löschen"
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "navigate": "Navigieren",
+      "next": "Nächste Aufgabe",
+      "previous": "Vorherige Aufgabe",
+      "open": "Aufgabe öffnen",
+      "search": "Suchen",
+      "clear": "Auswahl oder Suche aufheben",
+      "create": "Erstellen",
+      "quickCreate": "Schnell in der Liste hinzufügen",
+      "fullCreate": "Neue Aufgabe mit allen Feldern",
+      "edit": "Bearbeiten",
+      "select": "Aufgabe auswählen",
+      "selectAll": "Alle auswählen",
+      "status": "Status",
+      "priority": "Priorität",
+      "dueDate": "Fälligkeit",
+      "labels": "Labels",
+      "delete": "Löschen",
+      "save": "Im Panel speichern"
+    },
+    "picker": {
+      "statusPlaceholder": "Status ändern…",
+      "priorityPlaceholder": "Priorität festlegen…",
+      "duePlaceholder": "Fälligkeit festlegen…",
+      "labelsPlaceholder": "Labels hinzufügen oder entfernen…",
+      "noMatches": "Keine Treffer.",
+      "nextWeek": "Nächste Woche",
+      "noDueDate": "Kein Fälligkeitsdatum",
+      "pickDate": "Datum wählen",
+      "createLabel": "Label „{name}“ erstellen"
+    },
+    "bulk": {
+      "selected": "Ausgewählt: {count}",
+      "archive": "Archivieren / wiederherstellen",
+      "clear": "Auswahl aufheben",
+      "deleteTitle": "Ausgewählte Aufgaben löschen ({count})?",
+      "deleteBody": "Das kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen"
+    },
+    "quickCreate": {
+      "placeholder": "Aufgabentitel",
+      "hint": "Enter fügt hinzu · ⌘/Strg+Enter für alle Felder · Esc schließt"
+    },
+    "assignee": {
+      "assign": "Zuweisen",
+      "assignedTo": "Zugewiesen an {name}",
+      "unassigned": "Nicht zugewiesen",
+      "assignTo": "Zuweisen an…",
+      "loading": "Wird geladen…",
+      "noMembers": "Keine Mitglieder gefunden."
+    },
+    "lazy": {
+      "loadFailed": "Dieser Bereich konnte nicht geladen werden. Die App wurde eventuell seit dem Öffnen aktualisiert.",
+      "reload": "Neu laden"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Ohne Titel",
       "addSubPage": "Unterseite hinzufügen",
-      "delete": "Löschen",
-      "deleteConfirmTitle": "Notiz löschen?",
-      "deleteConfirmDescription": "„{title}“ wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
       "cancel": "Abbrechen",
-      "confirmDelete": "Löschen",
       "noteOptionsAria": "Notizoptionen",
       "hideSidebarAria": "Seitenleiste ausblenden",
       "expand": "Ausklappen",
@@ -661,7 +773,13 @@
       "newNote": "Neue Notiz",
       "importMd": "Markdown importieren",
       "importTooLarge": "{name} ist größer als 5 MB",
-      "deleteSubpages": "Unterseiten, die ebenfalls gelöscht werden: {count}"
+      "trash": "Papierkorb",
+      "trashConfirmTitle": "In den Papierkorb verschieben?",
+      "trashConfirmDescription": "„{title}“ kommt in den Papierkorb. Von dort kannst du sie wiederherstellen.",
+      "subpagesToTrash": "Unterseiten, die mitgehen: {count}",
+      "moveToTrash": "In den Papierkorb",
+      "movedToTrash": "In den Papierkorb verschoben",
+      "undo": "Rückgängig"
     },
     "editor": {
       "emptyState": "Wählen Sie eine Notiz oder legen Sie eine neue an.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Vorlage wählen",
       "noSuchNote": "Keine Notiz mit dem Titel „{title}“",
       "placeholder": "Schreib etwas, / für Befehle, ⌘-Klick auf [[Titel]] öffnet eine Notiz",
-      "notSaved": "Nicht gespeichert. Zum Wiederholen auf Speichern klicken"
+      "notSaved": "Nicht gespeichert. Zum Wiederholen auf Speichern klicken",
+      "templateApplied": "Vorlage angewendet",
+      "undo": "Rückgängig"
     },
     "context": {
       "defaultTitle": "Ohne Titel",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Ziel suchen…",
       "root": "Oberste Ebene",
       "noMatches": "Keine Treffer"
+    },
+    "trash": {
+      "title": "Papierkorb",
+      "description": "Gelöschte Notizen bleiben hier, bis du sie endgültig löschst.",
+      "empty": "Der Papierkorb ist leer",
+      "deletedOn": "Gelöscht am {date}",
+      "subPages": "Unterseiten: {count}",
+      "restore": "Wiederherstellen",
+      "deleteForever": "Endgültig löschen",
+      "confirmDeleteForever": "Endgültig löschen",
+      "emptyTrash": "Papierkorb leeren",
+      "confirmEmpty": "Ja, Papierkorb leeren",
+      "loadFailed": "Papierkorb konnte nicht geladen werden"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leer",
+        "description": "Ganz von vorn"
+      },
+      "meeting": {
+        "label": "Besprechungsnotizen",
+        "description": "Teilnehmer, Agenda, Aufgaben"
+      },
+      "daily": {
+        "label": "Tagebuch",
+        "description": "Ziele, Notizen, Rückblick"
+      },
+      "bug": {
+        "label": "Fehlerbericht",
+        "description": "Zusammenfassung, Schritte, erwartet und tatsächlich"
+      },
+      "headings": {
+        "attendees": "Teilnehmer",
+        "agenda": "Agenda",
+        "notes": "Notizen",
+        "actionItems": "Aufgaben",
+        "goals": "Ziele für heute",
+        "reflection": "Rückblick",
+        "summary": "Zusammenfassung",
+        "steps": "Schritte zum Nachstellen",
+        "expected": "Erwartetes Verhalten",
+        "actual": "Tatsächliches Verhalten",
+        "fix": "Lösung / Notizen"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Mehrfach genutzt",
         "noUrl": "Ohne URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle Tags"
+        "allTags": "Alle Tags",
+        "favorites": "Favoriten",
+        "old": "1 Jahr oder älter",
+        "breached": "Geleakt"
       },
       "searchPlaceholderMobile": "Tresor durchsuchen...",
       "searchPlaceholderDesktop": "Tresor durchsuchen...",
@@ -782,7 +949,20 @@
       "ageAging": "3M+",
       "ageOld": "6M+",
       "ageCritical": "1J+",
-      "clipboardClears": "Zwischenablage wird in {seconds}s geleert"
+      "clipboardClears": "Zwischenablage wird in {seconds}s geleert",
+      "sortName": "Name",
+      "sortDate": "Zuletzt geändert",
+      "sortStrength": "Stärke",
+      "sortAria": "Passwörter sortieren",
+      "breachCheck": "Leak-Prüfung",
+      "breachCheckTitle": "Passwörter mit bekannten Datenlecks abgleichen",
+      "more": "Weitere Aktionen",
+      "reset": "Zurücksetzen",
+      "shortcutsHint": "J/K bewegen · ⌘/Strg+C Passwort kopieren · O Seite öffnen · ? alle Kürzel",
+      "undecryptable": "Einträge, die nicht entschlüsselt werden konnten: {count}. Sie bleiben unverändert erhalten und werden nicht gelöscht.",
+      "emptyHint": "Füge dein erstes Passwort hinzu oder importiere aus einem anderen Passwortmanager.",
+      "deleteDialogUndo": "Du kannst das direkt danach rückgängig machen.",
+      "listAria": "Passwörter"
     },
     "toasts": {
       "copiedPassword": "Passwort in die Zwischenablage kopiert",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP-Code in die Zwischenablage kopiert",
       "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
       "wrongMasterPassword": "Falsches Master-Passwort",
-      "importedPartial": "{imported} importiert, {failed} fehlgeschlagen"
+      "importedPartial": "{imported} importiert, {failed} fehlgeschlagen",
+      "undo": "Rückgängig",
+      "restoreFailed": "Passwort konnte nicht wiederhergestellt werden"
     },
     "form": {
       "addTitle": "Neues Passwort",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Aktualisierung fehlgeschlagen",
       "totpTooShort": "TOTP-Geheimnis ist zu kurz (mindestens 8 Zeichen)",
       "totpNotBase32": "TOTP-Geheimnis muss Base32 sein (A–Z, 2–7)",
-      "removeTag": "Tag {tag} entfernen"
+      "removeTag": "Tag {tag} entfernen",
+      "totpLabel": "2FA-/TOTP-Geheimnis (optional)",
+      "totpHint": "Füge das Base32-Geheimnis von der 2FA-Einrichtungsseite des Dienstes ein. Wird verschlüsselt gespeichert.",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
     },
     "security": {
       "vaultHealth": "Tresor-Gesundheit",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Benutzername kopieren",
       "openUrl": "URL öffnen",
-      "strength": "Stärke"
+      "strength": "Stärke",
+      "passwordChanged": "Passwort geändert am {date}",
+      "showNotes": "Notizen anzeigen",
+      "hideNotes": "Notizen verbergen"
     },
     "swipeable": {
       "copy": "Kopieren",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Konnten nicht geprüft werden: {count}",
       "unknownBody": "Diese wurden nicht verifiziert, weil die Abfrage fehlschlug. Behandeln Sie sie als unbekannt, nicht als sicher.",
       "useGenerator": "Nutzen Sie den Passwortgenerator für starke Alternativen.",
-      "checkAgain": "Erneut prüfen"
+      "checkAgain": "Erneut prüfen",
+      "showEntry": "{service} anzeigen"
+    },
+    "detail": {
+      "copyTotp": "2FA-Code kopieren",
+      "copyUsername": "Benutzernamen kopieren",
+      "copyPassword": "Passwort kopieren",
+      "reveal": "Anzeigen",
+      "hide": "Verbergen",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "totp": "2FA-Code",
+      "website": "Website",
+      "openAndCopy": "Öffnen und Passwort kopieren",
+      "tags": "Tags",
+      "notes": "Notizen",
+      "history": "Passwortverlauf",
+      "historyReplaced": "Ersetzt am {date}",
+      "created": "Erstellt am {date}",
+      "updated": "Geändert am {date}",
+      "passwordChanged": "Passwort geändert am {date}",
+      "favorite": "Zu Favoriten hinzufügen",
+      "unfavorite": "Aus Favoriten entfernen",
+      "favoriteBadge": "Favorit",
+      "edit": "Bearbeiten",
+      "more": "Weitere Aktionen",
+      "breached": "In einem Leak gefunden",
+      "emptyTitle": "Kein Passwort ausgewählt",
+      "emptyHint": "Wähle eines aus der Liste oder drücke N, um eines hinzuzufügen."
+    },
+    "shortcuts": {
+      "title": "Tastenkürzel",
+      "navigate": "Navigieren",
+      "next": "Nächster Eintrag",
+      "previous": "Vorheriger Eintrag",
+      "search": "Suchen",
+      "clear": "Suche leeren oder Bearbeiten beenden",
+      "copy": "Kopieren",
+      "copyPassword": "Passwort kopieren",
+      "copyUsername": "Benutzernamen kopieren",
+      "copyTotp": "2FA-Code kopieren",
+      "openSite": "Seite öffnen und Passwort kopieren",
+      "actions": "Aktionen",
+      "newEntry": "Neues Passwort",
+      "edit": "Bearbeiten",
+      "favorite": "Favorit",
+      "delete": "Löschen",
+      "save": "Beim Bearbeiten speichern",
+      "lock": "Tresor sperren"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Sets werden geladen…",
       "emptyTitle": "Noch keine Umgebungssets",
       "emptyHint": "Legen Sie ein Set pro Projekt und Umgebung an (z. B. Produktions-API-Schlüssel). Alles wird vor dem Upload im Browser verschlüsselt.",
-      "searchPlaceholder": "Projekt, Umgebung, Tags, Notizen durchsuchen…",
+      "searchPlaceholder": "Projekte, Variablennamen, Tags, Notizen durchsuchen...",
       "tagFilterPlaceholder": "Nach Tag filtern",
       "allProjects": "Alle Projekte",
       "projectsHeading": "Projekte",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Nicht entschlüsselbare Sets: {count}. Sie sind hier ausgeblendet und bleiben unverändert."
     },
     "toasts": {
       "copiedDotEnv": ".env in die Zwischenablage kopiert",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Werte anzeigen",
+      "hideValues": "Werte ausblenden",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardDescription": "Dieses Umgebungsset hat ungespeicherte Änderungen. Ohne Speichern schließen?",
+      "discardConfirm": "Verwerfen",
+      "keepEditing": "Weiter bearbeiten",
+      "keyMissing": "Schlüssel eingeben oder Wert leeren",
+      "keyInvalid": "Buchstaben, Ziffern, _ . oder - verwenden, nicht mit einer Ziffer beginnen",
+      "keyDuplicate": "Dieser Schlüssel wird oben bereits verwendet",
+      "toastFixRows": "Markierte Variablen vor dem Speichern korrigieren",
+      "removeRow": "Variable entfernen",
+      "removeTag": "Tag {tag} entfernen"
+    }
+  },
+  "ApiKeys": {
+    "title": "API-Schlüssel",
+    "loadFailed": "API-Schlüssel konnten nicht geladen werden",
+    "unreadable": "Schlüssel, die nicht entschlüsselt werden konnten: {count}. Sie werden hier ausgeblendet und bleiben unverändert.",
+    "env": {
+      "development": "Entwicklung",
+      "staging": "Staging",
+      "production": "Produktion"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Alle Schlüssel",
+      "envHeading": "Umgebung",
+      "searchPlaceholder": "Name, Umgebung oder Notizen suchen…",
+      "sortLabel": "Sortieren nach",
+      "sortUpdated": "Zuletzt aktualisiert",
+      "sortName": "Name (A–Z)",
+      "sortEnv": "Umgebung",
+      "add": "API-Schlüssel hinzufügen",
+      "emptyTitle": "Noch keine API-Schlüssel",
+      "emptyHint": "Fügen Sie Ihren ersten Schlüssel hinzu: einen Namen, den Wert und seine Umgebung. Er wird in einem lokalen Tresor auf diesem Gerät verschlüsselt. Verwenden Sie ihn in API-Client-Anfragen als {example}.",
+      "noMatchesTitle": "Keine Treffer",
+      "noMatchesHint": "Versuchen Sie eine andere Suche oder einen anderen Umgebungsfilter.",
+      "untitled": "Ohne Titel",
+      "key": "Schlüssel",
+      "secret": "Secret",
+      "actions": "Aktionen",
+      "edit": "Bearbeiten",
+      "copyKey": "Schlüssel kopieren",
+      "copySecret": "Secret kopieren",
+      "copyReference": "Referenz kopieren",
+      "copySecretReference": "Secret-Referenz kopieren",
+      "delete": "Löschen",
+      "showKey": "Schlüssel anzeigen",
+      "hideKey": "Schlüssel ausblenden",
+      "showSecret": "Secret anzeigen",
+      "hideSecret": "Secret ausblenden",
+      "revealHint": "Anzeigen (wird nach {seconds} s wieder ausgeblendet)",
+      "deleteTitle": "Diesen API-Schlüssel löschen?",
+      "deleteDescription": "„{name}“ wird dauerhaft entfernt, und Anfragen, die {reference} verwenden, werden nicht mehr aufgelöst. Dies kann nicht rückgängig gemacht werden.",
+      "cancel": "Abbrechen",
+      "confirmDelete": "Löschen"
+    },
+    "toasts": {
+      "keyCopied": "Schlüssel kopiert",
+      "secretCopied": "Secret kopiert",
+      "referenceCopied": "Referenz kopiert",
+      "copyFailed": "Kopieren in die Zwischenablage fehlgeschlagen",
+      "clipboardClears": "Zwischenablage wird in {seconds} s geleert",
+      "deleted": "API-Schlüssel gelöscht",
+      "deleteFailed": "API-Schlüssel konnte nicht gelöscht werden",
+      "saved": "API-Schlüssel gespeichert",
+      "saveFailed": "API-Schlüssel konnte nicht gespeichert werden",
+      "updated": "API-Schlüssel aktualisiert",
+      "updateFailed": "API-Schlüssel konnte nicht aktualisiert werden",
+      "required": "Name und API-Schlüssel sind erforderlich",
+      "fixName": "Korrigieren Sie den Namen vor dem Speichern"
+    },
+    "form": {
+      "addTitle": "API-Schlüssel hinzufügen",
+      "addDescription": "Verschlüsselt und auf Ihrem Gerät gespeichert.",
+      "editTitle": "API-Schlüssel bearbeiten",
+      "editDescription": "Wird beim Speichern neu verschlüsselt.",
+      "name": "Name",
+      "namePlaceholder": "z. B. GitHub PAT, Stripe live",
+      "nameDuplicate": "Ein anderer Schlüssel verwendet bereits diesen Namen, daher wäre {reference} mehrdeutig.",
+      "nameBraces": "Namen dürfen keine geschweiften Klammern enthalten.",
+      "renameWarning": "Anfragen und Terminals, die {reference} verwenden, werden nicht mehr aufgelöst.",
+      "environment": "Umgebung",
+      "envHint": {
+        "development": "Sicher für lokale Tests",
+        "staging": "Vorproduktionsumgebung",
+        "production": "Live: mit Vorsicht behandeln"
+      },
+      "apiKey": "API-Schlüssel",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / usw.",
+      "secret": "Secret",
+      "optional": "(optional)",
+      "secretPlaceholder": "Signatur-Secret, Webhook-Secret…",
+      "notes": "Notizen",
+      "notesPlaceholder": "Scopes, Ablauf, Besitzer…",
+      "cancel": "Abbrechen",
+      "save": "API-Schlüssel speichern",
+      "saveChanges": "Änderungen speichern",
+      "saving": "Wird gespeichert…",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardDescription": "Dieser API-Schlüssel hat ungesicherte Änderungen. Ohne Speichern schließen?",
+      "discardConfirm": "Verwerfen",
+      "keepEditing": "Weiter bearbeiten"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "E-Mail-Validator",
-      "description": "E-Mail-Adressen auf Syntax, Domain und Zustellbarkeit prüfen."
+      "description": "Prüft das Format einer E-Mail-Adresse und ob ihre Domain E-Mails empfangen kann."
     },
     "tabs": {
       "single": "Einzelprüfung",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Einzelne E-Mail prüfen",
-      "cardDescription": "Eine Adresse eingeben, um Zustellbarkeit und Reputation zu prüfen.",
       "placeholder": "E-Mail-Adresse eingeben...",
       "clearAria": "E-Mail löschen",
       "validate": "Prüfen",
       "validating": "Wird geprüft...",
-      "formatError": "Bitte eine gültige E-Mail-Adresse eingeben"
+      "intro": "Prüft das Format und die Mailserver der Domain. Es wird kein Kontakt zum Mailserver aufgenommen, daher lässt sich nicht bestätigen, dass ein bestimmtes Postfach existiert."
     },
     "toasts": {
       "errorTitle": "Fehler",
-      "enterEmail": "Bitte eine E-Mail-Adresse eingeben",
-      "invalidFormatTitle": "Ungültiges E-Mail-Format",
-      "invalidFormatDescription": "Bitte eine gültige E-Mail-Adresse eingeben",
-      "validateFailedDescription": "Beim Prüfen der E-Mail ist ein Fehler aufgetreten",
       "noEmailsTitle": "Keine E-Mails gefunden",
-      "noEmailsDescription": "Die Excel-Datei sollte eine Spalte „email“ enthalten.",
-      "fileTooLargeTitle": "Datei zu groß",
-      "fileTooLargeDescription": "{total} E-Mails gefunden. Es werden nur die ersten 4000 geprüft.",
+      "noEmailsDescription": "Es wurden keine E-Mail-Adressen gefunden.",
       "successTitle": "Erfolg",
       "successValidated": "{count} E-Mails erfolgreich geprüft.",
       "batchFailedTitle": "Massenprüfung fehlgeschlagen",
       "batchFailedDescription": "Beim Verarbeiten der Massenprüfung ist ein Fehler aufgetreten.",
-      "noExportTitle": "Keine Daten zum Exportieren",
-      "noExportValidOnly": "Keine gültigen E-Mails zum Exportieren.",
       "noExportAll": "Keine Ergebnisse zum Exportieren.",
       "exportSuccessTitle": "Export erfolgreich",
       "exportSuccessExcelAll": "{count} E-Mails nach Excel exportiert.",
-      "exportSuccessExcelValid": "{count} gültige E-Mails nach Excel exportiert.",
       "exportSuccessCsvAll": "{count} E-Mails nach CSV exportiert.",
-      "exportSuccessCsvValid": "{count} gültige E-Mails nach CSV exportiert."
-    },
-    "disposableAlert": {
-      "title": "Wegwerf-E-Mail erkannt",
-      "description": "Diese Adresse stammt von einem Wegwerf-Anbieter. Sie kann temporär oder unsicher sein."
+      "cancelled": "Abgebrochen. Geprüfte Adressen: {count}",
+      "copied": "Kopierte Adressen: {count}"
     },
     "score": {
       "reliabilityTitle": "Zuverlässigkeitswert",
       "scoreLabel": "Wert"
-    },
-    "details": {
-      "sectionTitle": "Prüfdetails"
     },
     "validation": {
       "syntaxLabel": "Syntax gültig",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Prüft, ob die Domain in der Adresse existiert",
       "mxLabel": "MX-Einträge gefunden",
       "mxTooltip": "Prüft, ob für die Domain MX-Einträge zum Empfang von E-Mails existieren",
-      "mailboxLabel": "Postfach vorhanden",
-      "mailboxTooltip": "Prüft, ob das Postfach auf dem Mailserver existiert",
       "disposableLabel": "Wegwerf-E-Mail",
       "disposableTooltip": "Zeigt an, ob die Adresse zu einem temporären/Wegwerf-Dienst gehört (evtl. riskant)",
       "roleBasedLabel": "Rollen-Adresse",
-      "roleBasedTooltip": "Kennzeichnet Adressen wie support@ oder info@ statt persönlicher Postfächer"
+      "roleBasedTooltip": "Kennzeichnet Adressen wie support@ oder info@ statt persönlicher Postfächer",
+      "notChecked": "Nicht geprüft",
+      "freeProviderLabel": "Kostenloser E-Mail-Anbieter",
+      "freeProviderTooltip": "Zeigt, ob die Adresse bei einem kostenlosen Verbraucherdienst wie Gmail oder Outlook liegt statt bei einer Firmendomain"
     },
     "copy": {
       "emailCopied": "E-Mail kopiert!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Datei hier ablegen",
       "dragHere": "Datei per Drag & Drop hier ablegen",
-      "uploadHint": "Laden Sie eine .xlsx-, .xls- oder .csv-Datei mit einer Spalte „email“ hoch (bis 4000 Adressen).",
-      "filePrefix": "Datei:",
+      "uploadHint": "Lade eine .xlsx-, .xls-, .csv- oder .txt-Datei hoch. Adressen werden in jeder Spalte gefunden. Bis zu {max} werden geprüft.",
       "selectFile": "Datei wählen",
-      "downloadTemplate": "Vorlage herunterladen"
+      "cancel": "Abbrechen",
+      "pasteLabel": "Oder Adressen einfügen",
+      "pastePlaceholder": "Eine Adresse pro Zeile oder beliebiger Text mit Adressen",
+      "validateCount": "Prüfen ({count})"
     },
     "bulkLoading": {
       "title": "E-Mails werden geprüft...",
-      "batchProgress": "Batch {current} von {total}..."
+      "progress": "{done} von {total} geprüft"
     },
     "stats": {
-      "totalProcessed": "Gesamt verarbeitet",
-      "valid": "Gültig",
-      "risky": "Riskant",
-      "invalid": "Ungültig"
+      "totalProcessed": "Gesamt verarbeitet"
     },
     "results": {
-      "detailedTitle": "Detaillierte Ergebnisse",
       "searchPlaceholder": "E-Mails suchen...",
       "newVerification": "Neue Prüfung",
-      "exportAll": "Alles exportieren",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Gültige exportieren ({count})"
+      "duplicates": "Entfernte Duplikate: {count}",
+      "truncated": "Nur die ersten {max} von {total} Adressen wurden geprüft.",
+      "retryFailed": "Nicht geprüfte erneut versuchen ({count})",
+      "copyEmails": "Adressen kopieren",
+      "export": "Exportieren"
     },
     "showingResults": "{shown} von {total} Ergebnissen",
     "table": {
       "email": "E-Mail",
       "status": "Status",
       "score": "Wert",
-      "checks": "Prüfungen"
-    },
-    "noSearchResults": "Keine Treffer für „{query}“",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Postfach"
+      "reason": "Grund",
+      "provider": "Mailanbieter"
     },
     "exportColumns": {
       "email": "E-Mail",
@@ -1145,19 +1468,50 @@
       "syntax": "Syntax",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Postfach",
       "disposable": "Wegwerf",
       "roleBased": "Rollenadresse",
-      "valid": "Gültig",
-      "invalid": "Ungültig",
       "yes": "Ja",
-      "no": "Nein"
+      "no": "Nein",
+      "reason": "Grund",
+      "freeProvider": "Kostenloser Anbieter",
+      "provider": "Mailanbieter",
+      "suggestion": "Vorschlag"
     },
     "sheets": {
-      "validEmails": "Gültige E-Mails",
-      "results": "Ergebnisse",
-      "template": "Vorlage"
-    }
+      "results": "Ergebnisse"
+    },
+    "status": {
+      "VALID": "Gültig",
+      "RISKY": "Riskant",
+      "INVALID": "Ungültig",
+      "UNKNOWN": "Nicht geprüft"
+    },
+    "reason": {
+      "ok": "Das Format ist korrekt und die Domain nimmt E-Mails an.",
+      "syntax": "Die Adresse ist nicht korrekt geschrieben.",
+      "noDomain": "Die Domain existiert nicht.",
+      "noMail": "Die Domain gibt an, keine E-Mails anzunehmen.",
+      "implicitMx": "Die Domain existiert, führt aber keine Mailserver auf. E-Mails werden möglicherweise trotzdem an die Webadresse zugestellt.",
+      "disposable": "Temporäre Adresse eines Wegwerf-E-Mail-Dienstes.",
+      "roleBased": "Zustellbar, aber es ist eine gemeinsame Funktionsadresse und keine Person.",
+      "lookupFailed": "Die Domain konnte nicht abgefragt werden. Prüfe deine Internetverbindung und versuche es erneut."
+    },
+    "syntax": {
+      "missingAt": "Die Adresse enthält kein @-Zeichen.",
+      "emptyLocal": "Vor dem @-Zeichen steht nichts.",
+      "emptyDomain": "Nach dem @-Zeichen steht nichts.",
+      "tooLong": "Die Adresse ist länger als 254 Zeichen.",
+      "localTooLong": "Der Teil vor dem @ ist länger als 64 Zeichen.",
+      "localChars": "Der Teil vor dem @ enthält ein Leerzeichen oder ein nicht erlaubtes Zeichen.",
+      "localDots": "Der Teil vor dem @ darf nicht mit einem Punkt beginnen oder enden und keine zwei Punkte hintereinander enthalten.",
+      "domainTooLong": "Die Domain ist länger als 253 Zeichen.",
+      "domainLabel": "Die Domain hat einen leeren Teil oder ein nicht erlaubtes Zeichen.",
+      "noTld": "Die Domain braucht eine Endung wie .com."
+    },
+    "suggestion": "Meintest du {email}?",
+    "retry": "Erneut versuchen",
+    "mailServers": "Mailserver",
+    "noResults": "Keine Adressen stimmen überein."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Läuft ab: {value}",
       "scriptErrors": "Skriptfehler",
       "assertions": "Assertions",
-      "console": "Konsole"
+      "console": "Konsole",
+      "retry": "Erneut versuchen",
+      "failure": {
+        "noResponse": "Keine Antwort",
+        "failedAfter": "Fehlgeschlagen nach {ms} ms",
+        "details": "Details",
+        "copyError": "Fehler kopieren",
+        "kinds": {
+          "dns": {
+            "title": "Host nicht auflösbar",
+            "hint": "Der Hostname wurde nicht aufgelöst. Prüfe die URL auf Tippfehler oder dein DNS bzw. VPN."
+          },
+          "refused": {
+            "title": "Verbindung abgelehnt",
+            "hint": "Unter dieser Adresse lauscht nichts. Prüfe den Port und ob der Server läuft."
+          },
+          "timeout": {
+            "title": "Zeitüberschreitung",
+            "hint": "Der Server hat nicht rechtzeitig geantwortet. Erhöhe das Timeout oder prüfe den Server."
+          },
+          "tls": {
+            "title": "TLS- oder Zertifikatsfehler",
+            "hint": "Die sichere Verbindung ist fehlgeschlagen. Prüfe das Zertifikat oder deaktiviere die SSL-Prüfung für diese Anfrage, wenn du dem Server vertraust."
+          },
+          "proxy": {
+            "title": "Proxy-Fehler",
+            "hint": "Der konfigurierte Proxy ist fehlgeschlagen oder hat die Verbindung abgelehnt. Prüfe den Proxy in den Netzwerkeinstellungen."
+          },
+          "connection": {
+            "title": "Verbindung fehlgeschlagen",
+            "hint": "Die Verbindung wurde zurückgesetzt oder das Netzwerk ist nicht erreichbar."
+          },
+          "redirect": {
+            "title": "Weiterleitungsfehler",
+            "hint": "Zu viele Weiterleitungen oder eine Weiterleitung auf eine ungültige Adresse."
+          },
+          "body": {
+            "title": "Antwort unterbrochen",
+            "hint": "Die Verbindung brach ab, während die Antwort geladen wurde."
+          },
+          "tooLarge": {
+            "title": "Antwort zu groß",
+            "hint": "Die Antwort überschreitet die Größe, die die App laden kann."
+          },
+          "invalidRequest": {
+            "title": "Anfrage konnte nicht gesendet werden",
+            "hint": "Etwas an der Anfrage ist ungültig, etwa ein Header, die Methode, eine Zertifikatsdatei oder der Body."
+          },
+          "other": {
+            "title": "Anfrage fehlgeschlagen",
+            "hint": "Es wurde keine Antwort empfangen."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Neue Registerkarte",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-Formatierer",
-    "description": "JSON im Text- und Baum-Modus formatieren, validieren und bearbeiten.",
-    "documentNameText": "Textdokument {n}",
-    "documentNameTree": "Baumdokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Neu",
     "copy": "Kopieren",
     "save": "Speichern",
-    "load": "Laden",
     "saving": "Wird gespeichert...",
-    "leftDocNameLabel": "Name des linken Dokuments",
-    "rightDocNameLabel": "Name des rechten Dokuments",
-    "toastCopiedText": "Textbereich kopiert",
-    "toastCopiedTree": "Baumansicht kopiert",
     "toastCopyFailed": "JSON konnte nicht kopiert werden",
     "toastSaved": "Dokument gespeichert",
     "toastSaveFailed": "Dokument konnte nicht gespeichert werden",
@@ -2948,11 +3347,217 @@
     "compact": "Komprimieren",
     "sortKeys": "Schlüssel sortieren",
     "repair": "Reparieren",
-    "query": "Abfrage",
     "toastInvalidJson": "Ungültiges JSON",
     "toastAlreadyValid": "JSON ist bereits gültig",
     "toastRepaired": "JSON repariert",
-    "toastRepairFailed": "JSON konnte nicht repariert werden"
+    "toastRepairFailed": "JSON konnte nicht repariert werden",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Baum",
+      "convert": "Konvertieren",
+      "table": "Tabelle",
+      "chart": "Diagramm",
+      "query": "Abfrage",
+      "compare": "Vergleich",
+      "schema": "Schema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Gültiges JSON",
+      "invalid": "Ungültiges JSON",
+      "empty": "Leer",
+      "cursor": "Z. {line}, Sp. {column}",
+      "lines": "Zeilen: {count}",
+      "size": "Größe: {size}",
+      "minified": "Minifiziert: {size}",
+      "tokens": "Tokens (Schätzung): ~{count}",
+      "processing": "Wird verarbeitet…",
+      "nodes": "Werte: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Prüfen",
+      "expand": "Erweitern",
+      "collapse": "Reduzieren"
+    },
+    "description": "JSON formatieren, reparieren und als Text, Baum oder Graph erkunden.",
+    "documentName": "Unbenannt {n}",
+    "toastCopied": "Kopiert",
+    "openFile": "Datei öffnen",
+    "saveFile": "In Datei speichern",
+    "savedDocuments": "Gespeicherte Dokumente",
+    "savedEmpty": "Noch keine gespeicherten Dokumente.",
+    "loading": "Wird geladen…",
+    "closeDocument": "Schließen",
+    "closedToast": "{name} geschlossen",
+    "undo": "Rückgängig",
+    "rename": "Zum Umbenennen doppelklicken",
+    "indent": "Einzug",
+    "indent2": "2 Leerzeichen",
+    "indent4": "4 Leerzeichen",
+    "indentTab": "Tabulator",
+    "toastOpenFailed": "Dokument konnte nicht geöffnet werden",
+    "convert": {
+      "string": "Maskierte Zeichenfolge",
+      "jsObject": "JavaScript-Objekt",
+      "openAsDocument": "Als neues Dokument öffnen",
+      "exportExcel": "Nach Excel exportieren",
+      "notTabular": "CSV und Excel benötigen ein Objekt oder ein Array von Objekten.",
+      "detected": "Das sieht nach {format} aus.",
+      "toJson": "In JSON konvertieren",
+      "failed": "Konvertierung fehlgeschlagen",
+      "empty": "JSON einfügen, um es zu konvertieren.",
+      "lossyXml": "XML kennt weder Arrays noch Werttypen, daher lässt es sich eventuell nicht wieder in dasselbe JSON umwandeln.",
+      "lossyCsv": "Verschachtelte Werte werden zu Spaltennamen mit Punkten abgeflacht."
+    },
+    "generate": "Beispieldaten erzeugen",
+    "sampleKinds": {
+      "users": "Benutzer",
+      "products": "Produkte",
+      "orders": "Bestellungen"
+    },
+    "table": {
+      "field": "Feld",
+      "empty": "Nichts als Tabelle darstellbar.",
+      "source": "Datenquelle",
+      "search": "Zeilen durchsuchen",
+      "flatten": "Verflachen",
+      "transpose": "Transponieren",
+      "rows": "Zeilen: {count}",
+      "filter": "Filter",
+      "resize": "Spaltenbreite ändern"
+    },
+    "chart": {
+      "type": "Diagrammtyp",
+      "types": {
+        "bar": "Balken",
+        "hbar": "Horizontale Balken",
+        "line": "Linie",
+        "area": "Fläche",
+        "pie": "Kreis",
+        "donut": "Ring"
+      },
+      "label": "Beschriftungsspalte",
+      "rowNumber": "Zeilennummer",
+      "values": "Werte",
+      "sort": "Sortieren",
+      "sorts": {
+        "original": "Ursprüngliche Reihenfolge",
+        "desc": "Hoch nach niedrig",
+        "asc": "Niedrig nach hoch",
+        "label": "A bis Z"
+      },
+      "top": "Anzeigen",
+      "all": "Alle",
+      "topN": "Top {count}",
+      "legend": "Legende",
+      "grid": "Raster",
+      "sum": "Summe: {value}",
+      "avg": "Durchschnitt: {value}",
+      "min": "Min: {value}",
+      "max": "Max: {value}",
+      "noNumbers": "Keine numerischen Spalten für das Diagramm.",
+      "other": "Sonstige"
+    },
+    "query": {
+      "matches": "Treffer: {count}",
+      "recent": "Letzte Abfragen",
+      "examples": "Beispiele:",
+      "empty": "Gib eine Abfrage ein, um das Dokument zu filtern oder umzuformen."
+    },
+    "compare": {
+      "pick": "Vergleichen mit…",
+      "normalize": "Schlüssel sortieren und formatieren",
+      "ignoreOrder": "Array-Reihenfolge ignorieren",
+      "ignoreSpace": "Leerraum ignorieren",
+      "formatBoth": "Beide formatieren",
+      "swap": "Seiten tauschen",
+      "identical": "Die Dokumente sind identisch.",
+      "added": "Hinzugefügt: {count}",
+      "removed": "Entfernt: {count}",
+      "changed": "Geändert: {count}",
+      "needValid": "Zum Vergleichen müssen beide Seiten gültiges JSON sein.",
+      "hint": "Wähle ein anderes geöffnetes Dokument oder füge JSON auf der rechten Seite ein.",
+      "filter": "Diese Art von Änderung ein- oder ausblenden",
+      "previous": "Vorheriger Unterschied",
+      "next": "Nächster Unterschied",
+      "copySummary": "Zusammenfassung kopieren"
+    },
+    "schema": {
+      "pick": "Schema-Dokument…",
+      "generate": "Schema erzeugen",
+      "badSchema": "Dieses Dokument ist kein gültiges JSON Schema",
+      "hint": "Wähle ein geöffnetes Dokument mit einem JSON Schema oder erzeuge eines aus diesem Dokument.",
+      "valid": "Entspricht dem Schema.",
+      "errors": "Probleme: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Prüfen",
+      "search": "Suchen",
+      "close": "Bereich schließen",
+      "toggle": "Inspektor"
+    },
+    "inspect": {
+      "noDocument": "Das Dokument ist leer oder kein gültiges JSON.",
+      "empty": "Wählen Sie in einer beliebigen Ansicht einen Wert aus, um ihn zu prüfen.",
+      "parent": "Übergeordnet",
+      "key": "Schlüssel",
+      "type": "Typ",
+      "types": {
+        "object": "Objekt",
+        "array": "Array",
+        "string": "String",
+        "number": "Zahl",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Länge",
+      "children": "Untergeordnete",
+      "size": "Größe",
+      "validation": "Schema",
+      "value": "Wert",
+      "tooLarge": "Zu groß zum Bearbeiten an dieser Stelle. Bearbeiten Sie es im Quelleditor.",
+      "apply": "Anwenden",
+      "revert": "Zurücksetzen",
+      "addItem": "Element hinzufügen",
+      "addProperty": "Eigenschaft hinzufügen",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen",
+      "edited": "Dokument geändert"
+    },
+    "search": {
+      "placeholder": "Schlüssel, Werte oder $.path suchen",
+      "caseSensitive": "Groß-/Kleinschreibung",
+      "exact": "Gesamter Wert",
+      "regex": "Regulärer Ausdruck",
+      "results": "Ergebnisse: {count}",
+      "hint": "Durchsucht alle Schlüssel und Werte. Mit $ beginnen, um Pfade zu suchen.",
+      "capped": "Die ersten {count} Ergebnisse werden angezeigt."
+    },
+    "wordWrap": "Zeilenumbruch",
+    "readOnly": "Schreibgeschützt"
   },
   "SnippetManager": {
     "title": "Snippet-Manager",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Keine Zeile wurde geändert — sie wurde möglicherweise gelöscht oder hatte diesen Wert bereits.",
       "toastRowsMatched": "{count} Zeilen stimmten überein — es wurde nichts geändert, weil der Filter nicht eindeutig ist."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-Visualizer",
-    "subtitle": "JSON als interaktiven Knotengraphen erkunden",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-Tester",
@@ -3691,5 +4263,11 @@
     "committed": "{sha} committet",
     "nothingStaged": "Erst eine Datei vormerken",
     "diffView": "Unterschied"
+  },
+  "StarPrompt": {
+    "title": "Gefällt dir MyDevTools?",
+    "body": "MyDevTools ist kostenlos und Open Source. Ein Stern auf GitHub hilft anderen Entwicklern, es zu finden.",
+    "star": "Auf GitHub mit Stern markieren",
+    "later": "Vielleicht später"
   }
 }

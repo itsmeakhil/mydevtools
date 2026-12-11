@@ -5,7 +5,7 @@
     "apiClient": "API klient",
     "passwordManager": "Správce hesel",
     "environmentManager": "Správce prostředí",
-    "jsonFormatter": "Formátovač JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Validátor e-mailů",
     "nosqlExplorer": "Průzkumník databází",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Upravit",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Přidat fotku",
+      "changePhoto": "Změnit fotku",
+      "removePhoto": "Odebrat fotku",
+      "photoError": "Tento obrázek se nepodařilo načíst."
     },
     "tools": {
       "title": "Nástroje a funkce",
@@ -231,7 +230,9 @@
       "available": "Verze {version} je dostupná.",
       "install": "Stáhnout a nainstalovat",
       "upToDate": "Máte nejnovější verzi.",
-      "checkError": "Aktualizace se nepodařilo zkontrolovat. Jste online?"
+      "checkError": "Aktualizace se nepodařilo zkontrolovat. Jste online?",
+      "openSource": "MyDevTools je zdarma a open source (AGPL-3.0).",
+      "github": "Zobrazit na GitHubu"
     },
     "dangerZone": {
       "title": "Nebezpečná zóna",
@@ -240,11 +241,6 @@
       "dialogTitle": "Obnovení továrního nastavení",
       "dialogWarning": "Tímto trvale smažete vše, co je v aplikaci uloženo — položky trezoru, poznámky, úkoly, záložky a předvolby, včetně šifrovacího klíče. Tuto akci nelze vrátit zpět. Aplikace se restartuje a znovu vás provede úvodním nastavením.",
       "exportHint": "Volitelné: nejprve si stáhněte šifrovanou zálohu. Zvolte heslo zálohy o délce alespoň 8 znaků — budete ho potřebovat k obnovení.",
-      "passphrasePlaceholder": "Heslo zálohy",
-      "passphraseTooShort": "Heslo zálohy musí mít alespoň 8 znaků",
-      "exportButton": "Exportovat zálohu",
-      "exportSuccess": "Záloha stažena",
-      "exportError": "Export zálohy se nezdařil",
       "confirmCheckbox": "Rozumím, že všechna má data budou trvale smazána",
       "confirmButton": "Vymazat vše a restartovat",
       "resetting": "Mazání…",
@@ -265,7 +261,10 @@
       "restoreButton": "Obnovit zálohu",
       "restoring": "Obnovování…",
       "restoreSuccess": "Záloha obnovena",
-      "restoreError": "Obnovení se nezdařilo — špatné heslo nebo neplatný soubor zálohy"
+      "restoreError": "Obnovení se nezdařilo — špatné heslo nebo neplatný soubor zálohy",
+      "confirmPlaceholder": "Potvrďte heslo",
+      "passphraseMismatch": "Hesla se neshodují",
+      "exporting": "Exportuji…"
     },
     "backupCodes": {
       "title": "Záložní kódy",
@@ -338,9 +337,9 @@
         "title": "Validátor e-mailu",
         "description": "Ověřujte a validujte e-mailové adresy."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formátujte, opravujte a prozkoumávejte JSON jako text, strom nebo graf."
       },
       "snippetManager": {
         "title": "Úryvky kódu",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Vymazat hledání",
       "foundTasks": "Nalezeno {count} {count, plural, one {úkol} few {úkoly} many {úkolů} other {úkolů}}",
       "filterByAllAria": "Filtrovat: vše",
-      "filterByStatusAria": "Filtrovat podle {status}"
+      "filterByStatusAria": "Filtrovat podle {status}",
+      "showArchived": "Zobrazit archivované",
+      "hideArchived": "Skrýt archivované",
+      "archived": "Archivované",
+      "archive": "Archiv",
+      "shortcutsHint": "/ hledat · C přidat · J/K pohyb · ? všechny zkratky",
+      "filter": "Filtr",
+      "status": "Stav",
+      "priority": "Priorita",
+      "label": "Štítek",
+      "project": "Projekt",
+      "clear": "Vymazat",
+      "saveView": "Uložit zobrazení",
+      "deleteView": "Smazat zobrazení „{name}“",
+      "viewName": "Název zobrazení",
+      "viewsHeading": "Zobrazení",
+      "more": "Další akce",
+      "save": "Uložit",
+      "removeFilter": "Odebrat filtr {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Zkopírováno!",
       "deleteTask": "Smazat úkol",
       "statusHeading": "Stav",
-      "editTaskAria": "Upravit úkol"
+      "editTaskAria": "Upravit úkol",
+      "startTimer": "Spustit časovač",
+      "stopTimer": "Zastavit časovač",
+      "archive": "Archivovat",
+      "restore": "Obnovit",
+      "selectAria": "Vybrat {title}"
     },
     "editDialog": {
       "title": "Upravit úkol",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Přidat podúkol...",
       "cancel": "Zrušit",
       "saving": "Ukládání...",
-      "saveChanges": "Uložit změny"
+      "saveChanges": "Uložit změny",
+      "tagColorAria": "Barva štítku",
+      "lowContrast": "Nízký kontrast ({ratio}:1): bílý text štítku může být špatně čitelný. Cílem je 4.5:1 a více.",
+      "errors": {
+        "titleRequired": "Název je povinný",
+        "titleTooLong": "Max. 200 znaků",
+        "descriptionTooLong": "Max. 2000 znaků",
+        "wholeNumber": "Musí být celé číslo",
+        "positive": "Musí být kladné"
+      }
     },
     "export": {
       "title": "Export úkolů",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Projekt byl aktualizován",
       "projectUpdateFailedTitle": "Projekt se nepodařilo aktualizovat",
       "projectDeletedTitle": "Projekt byl smazán",
-      "projectDeleteFailedTitle": "Projekt se nepodařilo smazat"
+      "projectDeleteFailedTitle": "Projekt se nepodařilo smazat",
+      "tasksDeletedTitle": "Smazané úkoly: {count}"
+    },
+    "due": {
+      "overdue": "Po termínu",
+      "today": "Dnes",
+      "tomorrow": "Zítra",
+      "inDays": "{days} d",
+      "daysAgo": "před {days} d",
+      "tooltip": "Termín: {date}"
+    },
+    "palette": {
+      "clearFilters": "Vymazat všechny filtry",
+      "listView": "Přepnout na seznam",
+      "boardView": "Přepnout na nástěnku"
+    },
+    "projects": {
+      "manage": "Spravovat projekty",
+      "newName": "Název nového projektu",
+      "namePlaceholder": "např. Práce, Osobní",
+      "colorAria": "Barva projektu",
+      "add": "Přidat projekt",
+      "empty": "Zatím žádné projekty.",
+      "save": "Uložit",
+      "cancel": "Zrušit",
+      "editAria": "Upravit {name}",
+      "deleteAria": "Smazat {name}",
+      "deleteTitle": "Smazat „{name}“?",
+      "deleteBody": "Jeho úkoly zůstanou, bez projektu.",
+      "deleteConfirm": "Smazat projekt"
+    },
+    "shortcuts": {
+      "title": "Klávesové zkratky",
+      "navigate": "Navigace",
+      "next": "Další úkol",
+      "previous": "Předchozí úkol",
+      "open": "Otevřít úkol",
+      "search": "Hledat",
+      "clear": "Zrušit výběr nebo hledání",
+      "create": "Vytvořit",
+      "quickCreate": "Rychle přidat do seznamu",
+      "fullCreate": "Nový úkol se všemi poli",
+      "edit": "Úpravy",
+      "select": "Vybrat úkol",
+      "selectAll": "Vybrat vše",
+      "status": "Stav",
+      "priority": "Priorita",
+      "dueDate": "Termín",
+      "labels": "Štítky",
+      "delete": "Smazat",
+      "save": "Uložit v panelu"
+    },
+    "picker": {
+      "statusPlaceholder": "Změnit stav…",
+      "priorityPlaceholder": "Nastavit prioritu…",
+      "duePlaceholder": "Nastavit termín…",
+      "labelsPlaceholder": "Přidat nebo odebrat štítky…",
+      "noMatches": "Žádné shody.",
+      "nextWeek": "Příští týden",
+      "noDueDate": "Bez termínu",
+      "pickDate": "Vyberte datum",
+      "createLabel": "Vytvořit štítek „{name}“"
+    },
+    "bulk": {
+      "selected": "Vybráno: {count}",
+      "archive": "Archivovat / obnovit",
+      "clear": "Zrušit výběr",
+      "deleteTitle": "Smazat vybrané úkoly ({count})?",
+      "deleteBody": "Tuto akci nelze vrátit.",
+      "cancel": "Zrušit"
+    },
+    "quickCreate": {
+      "placeholder": "Název úkolu",
+      "hint": "Enter přidá · ⌘/Ctrl+Enter pro všechna pole · Esc zavře"
+    },
+    "assignee": {
+      "assign": "Přiřadit",
+      "assignedTo": "Přiřazeno: {name}",
+      "unassigned": "Nepřiřazeno",
+      "assignTo": "Přiřadit komu…",
+      "loading": "Načítání…",
+      "noMembers": "Žádní členové."
+    },
+    "lazy": {
+      "loadFailed": "Tuto část nelze načíst. Aplikace se možná od otevření aktualizovala.",
+      "reload": "Načíst znovu"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "v {parentTitle}",
       "untitled": "Bez názvu",
       "addSubPage": "Přidat podstránku",
-      "delete": "Smazat",
-      "deleteConfirmTitle": "Smazat poznámku?",
-      "deleteConfirmDescription": "Opravdu chcete smazat „{title}“? Tuto akci nelze vrátit.",
       "cancel": "Zrušit",
-      "confirmDelete": "Smazat",
       "noteOptionsAria": "Možnosti poznámky",
       "hideSidebarAria": "Skrýt boční panel",
       "expand": "Rozbalit",
@@ -661,7 +773,13 @@
       "newNote": "Nová poznámka",
       "importMd": "Importovat Markdown",
       "importTooLarge": "{name} je větší než 5 MB",
-      "deleteSubpages": "Podstránky, které budou také smazány: {count}"
+      "trash": "Koš",
+      "trashConfirmTitle": "Přesunout do koše?",
+      "trashConfirmDescription": "„{title}“ se přesune do koše. Odtud ji můžete obnovit.",
+      "subpagesToTrash": "Podstránky, které se přesunou s ní: {count}",
+      "moveToTrash": "Přesunout do koše",
+      "movedToTrash": "Přesunuto do koše",
+      "undo": "Zpět"
     },
     "editor": {
       "emptyState": "Vyberte poznámku nebo vytvořte novou.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Vyberte šablonu",
       "noSuchNote": "Žádná poznámka s názvem „{title}“",
       "placeholder": "Něco napište, / otevře příkazy, ⌘-klik na [[Název]] otevře poznámku",
-      "notSaved": "Neuloženo. Kliknutím na Uložit to zkuste znovu"
+      "notSaved": "Neuloženo. Kliknutím na Uložit to zkuste znovu",
+      "templateApplied": "Šablona použita",
+      "undo": "Zpět"
     },
     "context": {
       "defaultTitle": "Bez názvu",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Hledat cíl…",
       "root": "Nejvyšší úroveň",
       "noMatches": "Žádné výsledky"
+    },
+    "trash": {
+      "title": "Koš",
+      "description": "Smazané poznámky zůstávají zde, dokud je nesmažete natrvalo.",
+      "empty": "Koš je prázdný",
+      "deletedOn": "Smazáno {date}",
+      "subPages": "Podstránky: {count}",
+      "restore": "Obnovit",
+      "deleteForever": "Smazat natrvalo",
+      "confirmDeleteForever": "Smazat natrvalo",
+      "emptyTrash": "Vysypat koš",
+      "confirmEmpty": "Ano, vysypat koš",
+      "loadFailed": "Koš nelze načíst"
+    },
+    "templates": {
+      "blank": {
+        "label": "Prázdná",
+        "description": "Začít od nuly"
+      },
+      "meeting": {
+        "label": "Zápis z porady",
+        "description": "Účastníci, program, úkoly"
+      },
+      "daily": {
+        "label": "Deník",
+        "description": "Cíle, poznámky, reflexe"
+      },
+      "bug": {
+        "label": "Hlášení chyby",
+        "description": "Shrnutí, kroky, očekávané a skutečné"
+      },
+      "headings": {
+        "attendees": "Účastníci",
+        "agenda": "Program",
+        "notes": "Poznámky",
+        "actionItems": "Úkoly",
+        "goals": "Dnešní cíle",
+        "reflection": "Reflexe",
+        "summary": "Shrnutí",
+        "steps": "Kroky k reprodukci",
+        "expected": "Očekávané chování",
+        "actual": "Skutečné chování",
+        "fix": "Oprava / poznámky"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Opakovaná",
         "noUrl": "Bez URL",
         "tagsHeading": "Štítky",
-        "allTags": "Všechny štítky"
+        "allTags": "Všechny štítky",
+        "favorites": "Oblíbené",
+        "old": "Starší než 1 rok",
+        "breached": "Uniklá"
       },
       "searchPlaceholderMobile": "Hledat v trezoru...",
       "searchPlaceholderDesktop": "Hledat v trezoru...",
@@ -782,7 +949,20 @@
       "ageAging": "3měs+",
       "ageOld": "6měs+",
       "ageCritical": "1rok+",
-      "clipboardClears": "Schránka se vymaže za {seconds}s"
+      "clipboardClears": "Schránka se vymaže za {seconds}s",
+      "sortName": "Název",
+      "sortDate": "Naposledy upraveno",
+      "sortStrength": "Síla",
+      "sortAria": "Seřadit hesla",
+      "breachCheck": "Kontrola úniků",
+      "breachCheckTitle": "Zkontrolovat hesla proti známým únikům dat",
+      "more": "Další akce",
+      "reset": "Obnovit",
+      "shortcutsHint": "J/K pohyb · ⌘/Ctrl+C kopírovat heslo · O otevřít web · ? všechny zkratky",
+      "undecryptable": "Položky, které nešlo dešifrovat: {count}. Zůstávají beze změny, nejsou smazány.",
+      "emptyHint": "Přidejte první heslo nebo je importujte z jiného správce hesel.",
+      "deleteDialogUndo": "Hned poté to můžete vrátit.",
+      "listAria": "Hesla"
     },
     "toasts": {
       "copiedPassword": "Heslo zkopírováno do schránky",
@@ -794,7 +974,9 @@
       "copiedTotp": "Kód TOTP zkopírován do schránky",
       "copyFailed": "Nepodařilo se zkopírovat do schránky",
       "wrongMasterPassword": "Nesprávné hlavní heslo",
-      "importedPartial": "Importováno {imported}, selhalo {failed}"
+      "importedPartial": "Importováno {imported}, selhalo {failed}",
+      "undo": "Zpět",
+      "restoreFailed": "Heslo nelze obnovit"
     },
     "form": {
       "addTitle": "Nové heslo",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Aktualizace hesla se nezdařila",
       "totpTooShort": "Tajemství TOTP je příliš krátké (minimálně 8 znaků)",
       "totpNotBase32": "Tajemství TOTP musí být Base32 (A–Z, 2–7)",
-      "removeTag": "Odebrat štítek {tag}"
+      "removeTag": "Odebrat štítek {tag}",
+      "totpLabel": "Tajný klíč 2FA / TOTP (volitelné)",
+      "totpHint": "Vložte tajný klíč Base32 ze stránky nastavení 2FA dané služby. Ukládá se šifrovaně.",
+      "showPassword": "Zobrazit heslo",
+      "hidePassword": "Skrýt heslo"
     },
     "security": {
       "vaultHealth": "Stav trezoru",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Kopírovat uživatelské jméno",
       "openUrl": "Otevřít URL",
-      "strength": "Síla"
+      "strength": "Síla",
+      "passwordChanged": "Heslo změněno {date}",
+      "showNotes": "Zobrazit poznámky",
+      "hideNotes": "Skrýt poznámky"
     },
     "swipeable": {
       "copy": "Kopírovat",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Nepodařilo se zkontrolovat: {count}",
       "unknownBody": "Tato nebyla ověřena, protože dotaz selhal. Považujte je za neznámá, ne za bezpečná.",
       "useGenerator": "Použijte generátor hesel k vytvoření silných náhrad.",
-      "checkAgain": "Zkontrolovat znovu"
+      "checkAgain": "Zkontrolovat znovu",
+      "showEntry": "Zobrazit {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopírovat kód 2FA",
+      "copyUsername": "Kopírovat uživatelské jméno",
+      "copyPassword": "Kopírovat heslo",
+      "reveal": "Zobrazit",
+      "hide": "Skrýt",
+      "username": "Uživatelské jméno",
+      "password": "Heslo",
+      "totp": "Kód 2FA",
+      "website": "Web",
+      "openAndCopy": "Otevřít a zkopírovat heslo",
+      "tags": "Štítky",
+      "notes": "Poznámky",
+      "history": "Historie hesel",
+      "historyReplaced": "Nahrazeno {date}",
+      "created": "Vytvořeno {date}",
+      "updated": "Upraveno {date}",
+      "passwordChanged": "Heslo změněno {date}",
+      "favorite": "Přidat do oblíbených",
+      "unfavorite": "Odebrat z oblíbených",
+      "favoriteBadge": "Oblíbené",
+      "edit": "Upravit",
+      "more": "Další akce",
+      "breached": "Nalezeno v úniku",
+      "emptyTitle": "Není vybráno žádné heslo",
+      "emptyHint": "Vyberte ze seznamu, nebo stiskněte N a přidejte nové."
+    },
+    "shortcuts": {
+      "title": "Klávesové zkratky",
+      "navigate": "Navigace",
+      "next": "Další položka",
+      "previous": "Předchozí položka",
+      "search": "Hledat",
+      "clear": "Vymazat hledání nebo ukončit úpravy",
+      "copy": "Kopírování",
+      "copyPassword": "Kopírovat heslo",
+      "copyUsername": "Kopírovat uživatelské jméno",
+      "copyTotp": "Kopírovat kód 2FA",
+      "openSite": "Otevřít web a zkopírovat heslo",
+      "actions": "Akce",
+      "newEntry": "Nové heslo",
+      "edit": "Upravit",
+      "favorite": "Oblíbené",
+      "delete": "Smazat",
+      "save": "Uložit při úpravách",
+      "lock": "Zamknout trezor"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Načítání sad…",
       "emptyTitle": "Zatím žádné sady prostředí",
       "emptyHint": "Vytvořte sadu pro každý projekt a prostředí (např. produkční API klíče). Vše se před nahráním šifruje v prohlížeči.",
-      "searchPlaceholder": "Hledat projekt, prostředí, značky, poznámky…",
+      "searchPlaceholder": "Hledat projekty, názvy proměnných, štítky, poznámky...",
       "tagFilterPlaceholder": "Filtrovat podle značky",
       "allProjects": "Všechny projekty",
       "projectsHeading": "Projekty",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sady, které nešlo dešifrovat: {count}. Jsou zde skryté a zůstaly nedotčené."
     },
     "toasts": {
       "copiedDotEnv": ".env zkopírováno do schránky",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Zobrazit hodnoty",
+      "hideValues": "Skrýt hodnoty",
+      "discardTitle": "Zahodit změny?",
+      "discardDescription": "Tato sada prostředí má neuložené změny. Zavřít bez uložení?",
+      "discardConfirm": "Zahodit",
+      "keepEditing": "Pokračovat v úpravách",
+      "keyMissing": "Přidejte klíč, nebo vymažte hodnotu",
+      "keyInvalid": "Použijte písmena, číslice, _ . nebo - a nezačínejte číslicí",
+      "keyDuplicate": "Tento klíč je už použit výše",
+      "toastFixRows": "Před uložením opravte zvýrazněné proměnné",
+      "removeRow": "Odebrat proměnnou",
+      "removeTag": "Odebrat štítek {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "Klíče API",
+    "loadFailed": "Klíče API se nepodařilo načíst",
+    "unreadable": "Klíče, které se nepodařilo dešifrovat: {count}. Jsou zde skryté a zůstávají beze změny.",
+    "env": {
+      "development": "Vývoj",
+      "staging": "Staging",
+      "production": "Produkce"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Všechny klíče",
+      "envHeading": "Prostředí",
+      "searchPlaceholder": "Hledat podle názvu, prostředí nebo poznámek…",
+      "sortLabel": "Řadit podle",
+      "sortUpdated": "Naposledy aktualizované",
+      "sortName": "Název (A–Z)",
+      "sortEnv": "Prostředí",
+      "add": "Přidat klíč API",
+      "emptyTitle": "Zatím žádné klíče API",
+      "emptyHint": "Přidejte svůj první klíč: název, hodnotu a jeho prostředí. Je zašifrován v místním trezoru na tomto zařízení. V požadavcích klienta API ho použijte jako {example}.",
+      "noMatchesTitle": "Žádné výsledky",
+      "noMatchesHint": "Zkuste jiné hledání nebo filtr prostředí.",
+      "untitled": "Bez názvu",
+      "key": "Klíč",
+      "secret": "Secret",
+      "actions": "Akce",
+      "edit": "Upravit",
+      "copyKey": "Kopírovat klíč",
+      "copySecret": "Kopírovat secret",
+      "copyReference": "Kopírovat odkaz",
+      "copySecretReference": "Kopírovat odkaz na secret",
+      "delete": "Smazat",
+      "showKey": "Zobrazit klíč",
+      "hideKey": "Skrýt klíč",
+      "showSecret": "Zobrazit secret",
+      "hideSecret": "Skrýt secret",
+      "revealHint": "Zobrazit (po {seconds} s se znovu skryje)",
+      "deleteTitle": "Smazat tento klíč API?",
+      "deleteDescription": "„{name}“ bude trvale odstraněn a požadavky, které používají {reference}, se přestanou vyhodnocovat. Tuto akci nelze vrátit zpět.",
+      "cancel": "Zrušit",
+      "confirmDelete": "Smazat"
+    },
+    "toasts": {
+      "keyCopied": "Klíč zkopírován",
+      "secretCopied": "Secret zkopírován",
+      "referenceCopied": "Odkaz zkopírován",
+      "copyFailed": "Kopírování do schránky se nezdařilo",
+      "clipboardClears": "Schránka se vymaže za {seconds} s",
+      "deleted": "Klíč API smazán",
+      "deleteFailed": "Klíč API se nepodařilo smazat",
+      "saved": "Klíč API uložen",
+      "saveFailed": "Klíč API se nepodařilo uložit",
+      "updated": "Klíč API aktualizován",
+      "updateFailed": "Klíč API se nepodařilo aktualizovat",
+      "required": "Název a klíč API jsou povinné",
+      "fixName": "Před uložením opravte název"
+    },
+    "form": {
+      "addTitle": "Přidat klíč API",
+      "addDescription": "Zašifrováno a uloženo ve vašem zařízení.",
+      "editTitle": "Upravit klíč API",
+      "editDescription": "Při uložení se znovu zašifruje.",
+      "name": "Název",
+      "namePlaceholder": "např. GitHub PAT, Stripe live",
+      "nameDuplicate": "Tento název už používá jiný klíč, takže {reference} by bylo nejednoznačné.",
+      "nameBraces": "Názvy nesmí obsahovat složené závorky.",
+      "renameWarning": "Požadavky a terminály, které používají {reference}, se přestanou vyhodnocovat.",
+      "environment": "Prostředí",
+      "envHint": {
+        "development": "Bezpečné pro místní testování",
+        "staging": "Předprodukční prostředí",
+        "production": "Produkce: zacházejte opatrně"
+      },
+      "apiKey": "Klíč API",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / atd.",
+      "secret": "Secret",
+      "optional": "(volitelné)",
+      "secretPlaceholder": "Podpisový secret, secret webhooku…",
+      "notes": "Poznámky",
+      "notesPlaceholder": "Rozsahy, platnost, vlastník…",
+      "cancel": "Zrušit",
+      "save": "Uložit klíč API",
+      "saveChanges": "Uložit změny",
+      "saving": "Ukládání…",
+      "discardTitle": "Zahodit změny?",
+      "discardDescription": "Tento klíč API má neuložené změny. Zavřít bez uložení?",
+      "discardConfirm": "Zahodit",
+      "keepEditing": "Pokračovat v úpravách"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "Validátor e-mailů",
-      "description": "Ověřte e-mailové adresy: syntaxe, doména a doručitelnost."
+      "description": "Zkontrolujte formát e-mailové adresy a zda její doména může přijímat poštu."
     },
     "tabs": {
       "single": "Jednotlivě",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Ověření jednoho e-mailu",
-      "cardDescription": "Zadejte adresu pro kontrolu doručitelnosti a reputace.",
       "placeholder": "Zadejte e-mailovou adresu...",
       "clearAria": "Vymazat e-mail",
       "validate": "Ověřit",
       "validating": "Ověřování...",
-      "formatError": "Zadejte platnou e-mailovou adresu"
+      "intro": "Kontroluje formát a poštovní servery domény. S poštovním serverem nekomunikuje, takže nemůže potvrdit existenci konkrétní schránky."
     },
     "toasts": {
       "errorTitle": "Chyba",
-      "enterEmail": "Zadejte e-mailovou adresu",
-      "invalidFormatTitle": "Neplatný formát e-mailu",
-      "invalidFormatDescription": "Zadejte platnou e-mailovou adresu",
-      "validateFailedDescription": "Při ověřování došlo k chybě",
       "noEmailsTitle": "Žádné e-maily",
-      "noEmailsDescription": "Ujistěte se, že Excel obsahuje sloupec „email“.",
-      "fileTooLargeTitle": "Soubor je příliš velký",
-      "fileTooLargeDescription": "Nalezeno {total} e-mailů. Ověří se pouze prvních 4000.",
+      "noEmailsDescription": "Nebyly nalezeny žádné e-mailové adresy.",
       "successTitle": "Úspěch",
       "successValidated": "Úspěšně ověřeno {count} e-mailů.",
       "batchFailedTitle": "Hromadné ověření selhalo",
       "batchFailedDescription": "Při hromadném ověřování došlo k chybě.",
-      "noExportTitle": "Nic k exportu",
-      "noExportValidOnly": "Žádné platné e-maily k exportu.",
       "noExportAll": "Žádné výsledky k exportu.",
       "exportSuccessTitle": "Export dokončen",
       "exportSuccessExcelAll": "Exportováno {count} e-mailů do Excel.",
-      "exportSuccessExcelValid": "Exportováno {count} platných e-mailů do Excel.",
       "exportSuccessCsvAll": "Exportováno {count} e-mailů do CSV.",
-      "exportSuccessCsvValid": "Exportováno {count} platných e-mailů do CSV."
-    },
-    "disposableAlert": {
-      "title": "Jednorázový e-mail",
-      "description": "Tato adresa patří poskytovateli jednorázových e-mailů. Může být dočasná nebo riziková."
+      "cancelled": "Zrušeno. Zkontrolované adresy: {count}",
+      "copied": "Zkopírované adresy: {count}"
     },
     "score": {
       "reliabilityTitle": "Skóre spolehlivosti",
       "scoreLabel": "Skóre"
-    },
-    "details": {
-      "sectionTitle": "Podrobnosti ověření"
     },
     "validation": {
       "syntaxLabel": "Platná syntaxe",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Ověření, že doména v adrese skutečně existuje",
       "mxLabel": "Nalezeny MX záznamy",
       "mxTooltip": "Kontrola, zda má doména nakonfigurované MX záznamy pro příjem pošty",
-      "mailboxLabel": "Schránka existuje",
-      "mailboxTooltip": "Ověření existence konkrétní schránky na mailovém serveru",
       "disposableLabel": "Jednorázový e-mail",
       "disposableTooltip": "Zda jde o dočasnou/jednorázovou službu (může být rizikové)",
       "roleBasedLabel": "Roleová adresa",
-      "roleBasedTooltip": "Zda jde o sdílenou roli (např. podpora@, info@) místo osobní adresy"
+      "roleBasedTooltip": "Zda jde o sdílenou roli (např. podpora@, info@) místo osobní adresy",
+      "notChecked": "Nezkontrolováno",
+      "freeProviderLabel": "Bezplatný poskytovatel e-mailu",
+      "freeProviderTooltip": "Ukazuje, zda je adresa u bezplatné spotřebitelské služby, jako je Gmail nebo Outlook, a ne ve firemní doméně"
     },
     "copy": {
       "emailCopied": "E-mail zkopírován!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Přetáhněte soubor sem",
       "dragHere": "Přetáhněte soubor sem",
-      "uploadHint": "Nahrajte soubor .xlsx, .xls nebo .csv se sloupcem „email“ pro ověření až 4000 adres.",
-      "filePrefix": "Soubor:",
+      "uploadHint": "Nahrajte soubor .xlsx, .xls, .csv nebo .txt. Adresy se najdou v libovolném sloupci. Zkontroluje se nejvýše {max}.",
       "selectFile": "Vybrat soubor",
-      "downloadTemplate": "Stáhnout šablonu"
+      "cancel": "Zrušit",
+      "pasteLabel": "Nebo vložte adresy",
+      "pastePlaceholder": "Jedna adresa na řádek nebo libovolný text obsahující adresy",
+      "validateCount": "Ověřit ({count})"
     },
     "bulkLoading": {
       "title": "Ověřování e-mailů...",
-      "batchProgress": "Zpracovává se dávka {current} z {total}..."
+      "progress": "Zkontrolováno {done} z {total}"
     },
     "stats": {
-      "totalProcessed": "Celkem zpracováno",
-      "valid": "Platné",
-      "risky": "Rizikové",
-      "invalid": "Neplatné"
+      "totalProcessed": "Celkem zpracováno"
     },
     "results": {
-      "detailedTitle": "Podrobné výsledky",
       "searchPlaceholder": "Hledat e-maily...",
       "newVerification": "Nové ověření",
-      "exportAll": "Exportovat vše",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exportovat platné ({count})"
+      "duplicates": "Odstraněné duplicity: {count}",
+      "truncated": "Zkontrolováno pouze prvních {max} z {total} adres.",
+      "retryFailed": "Zkusit znovu nezkontrolované ({count})",
+      "copyEmails": "Kopírovat adresy",
+      "export": "Exportovat"
     },
     "showingResults": "Zobrazeno {shown} z {total} výsledků",
     "table": {
       "email": "E-mail",
       "status": "Stav",
       "score": "Skóre",
-      "checks": "Kontroly"
-    },
-    "noSearchResults": "Žádné výsledky pro „{query}“",
-    "checksTooltip": {
-      "syntax": "Syntaxe",
-      "domain": "Doména",
-      "mx": "MX",
-      "mailbox": "Schránka"
+      "reason": "Důvod",
+      "provider": "Poskytovatel pošty"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1145,19 +1468,50 @@
       "syntax": "Syntaxe",
       "domain": "Doména",
       "mx": "MX",
-      "mailbox": "Schránka",
       "disposable": "Jednorázový",
       "roleBased": "Roleová",
-      "valid": "Platný",
-      "invalid": "Neplatný",
       "yes": "Ano",
-      "no": "Ne"
+      "no": "Ne",
+      "reason": "Důvod",
+      "freeProvider": "Bezplatný poskytovatel",
+      "provider": "Poskytovatel pošty",
+      "suggestion": "Návrh"
     },
     "sheets": {
-      "validEmails": "Platné e-maily",
-      "results": "Výsledky",
-      "template": "Šablona"
-    }
+      "results": "Výsledky"
+    },
+    "status": {
+      "VALID": "Platná",
+      "RISKY": "Riziková",
+      "INVALID": "Neplatná",
+      "UNKNOWN": "Nezkontrolováno"
+    },
+    "reason": {
+      "ok": "Formát je správný a doména přijímá poštu.",
+      "syntax": "Adresa není napsána správně.",
+      "noDomain": "Doména neexistuje.",
+      "noMail": "Doména uvádí, že nepřijímá poštu.",
+      "implicitMx": "Doména existuje, ale neuvádí žádné poštovní servery. Pošta může být stále doručena na její webovou adresu.",
+      "disposable": "Dočasná adresa z jednorázové e-mailové služby.",
+      "roleBased": "Doručitelná, ale jde o sdílenou funkční adresu, ne o osobu.",
+      "lookupFailed": "Doménu se nepodařilo vyhledat. Zkontrolujte připojení k internetu a zkuste to znovu."
+    },
+    "syntax": {
+      "missingAt": "Adresa neobsahuje znak @.",
+      "emptyLocal": "Před znakem @ nic není.",
+      "emptyDomain": "Za znakem @ nic není.",
+      "tooLong": "Adresa je delší než 254 znaků.",
+      "localTooLong": "Část před @ je delší než 64 znaků.",
+      "localChars": "Část před @ obsahuje mezeru nebo nepovolený znak.",
+      "localDots": "Část před @ nesmí začínat ani končit tečkou ani obsahovat dvě tečky za sebou.",
+      "domainTooLong": "Doména je delší než 253 znaků.",
+      "domainLabel": "Doména obsahuje prázdnou část nebo nepovolený znak.",
+      "noTld": "Doména potřebuje koncovku, například .com."
+    },
+    "suggestion": "Mysleli jste {email}?",
+    "retry": "Zkusit znovu",
+    "mailServers": "Poštovní servery",
+    "noResults": "Žádné adresy neodpovídají."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Vyprší: {value}",
       "scriptErrors": "Chyby skriptu",
       "assertions": "Aserce",
-      "console": "Konzole"
+      "console": "Konzole",
+      "retry": "Zkusit znovu",
+      "failure": {
+        "noResponse": "Žádná odpověď",
+        "failedAfter": "Selhalo po {ms} ms",
+        "details": "Podrobnosti",
+        "copyError": "Kopírovat chybu",
+        "kinds": {
+          "dns": {
+            "title": "Hostitele nelze přeložit",
+            "hint": "Název hostitele se nepodařilo přeložit. Zkontrolujte URL, DNS nebo VPN."
+          },
+          "refused": {
+            "title": "Spojení odmítnuto",
+            "hint": "Na této adrese nic nenaslouchá. Zkontrolujte port a zda server běží."
+          },
+          "timeout": {
+            "title": "Vypršel časový limit",
+            "hint": "Server neodpověděl včas. Zvyšte časový limit nebo zkontrolujte server."
+          },
+          "tls": {
+            "title": "Chyba TLS nebo certifikátu",
+            "hint": "Zabezpečené spojení selhalo. Zkontrolujte certifikát, nebo vypněte ověření SSL pro tento požadavek, pokud serveru věříte."
+          },
+          "proxy": {
+            "title": "Chyba proxy",
+            "hint": "Nastavená proxy selhala nebo odmítla spojení. Zkontrolujte proxy v nastavení sítě."
+          },
+          "connection": {
+            "title": "Spojení selhalo",
+            "hint": "Spojení bylo resetováno nebo je síť nedostupná."
+          },
+          "redirect": {
+            "title": "Chyba přesměrování",
+            "hint": "Příliš mnoho přesměrování nebo přesměrování na neplatnou adresu."
+          },
+          "body": {
+            "title": "Odpověď přerušena",
+            "hint": "Spojení se přerušilo během stahování odpovědi."
+          },
+          "tooLarge": {
+            "title": "Odpověď je příliš velká",
+            "hint": "Odpověď přesahuje velikost, kterou aplikace dokáže načíst."
+          },
+          "invalidRequest": {
+            "title": "Požadavek nelze odeslat",
+            "hint": "Něco v požadavku je neplatné, např. hlavička, metoda, soubor certifikátu nebo tělo."
+          },
+          "other": {
+            "title": "Požadavek selhal",
+            "hint": "Nebyla přijata žádná odpověď."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nová karta",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Formátovač JSON",
-    "description": "Formátujte, validujte a upravujte JSON v textovém i stromovém zobrazení.",
-    "documentNameText": "Textový dokument {n}",
-    "documentNameTree": "Stromový dokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Nový",
     "copy": "Kopírovat",
     "save": "Uložit",
-    "load": "Načíst",
     "saving": "Ukládání...",
-    "leftDocNameLabel": "Název levého dokumentu",
-    "rightDocNameLabel": "Název pravého dokumentu",
-    "toastCopiedText": "Textový panel zkopírován",
-    "toastCopiedTree": "Stromový panel zkopírován",
     "toastCopyFailed": "Nepodařilo se zkopírovat JSON",
     "toastSaved": "Dokument uložen",
     "toastSaveFailed": "Nepodařilo se uložit dokument",
@@ -2948,11 +3347,217 @@
     "compact": "Zkomprimovat",
     "sortKeys": "Seřadit klíče",
     "repair": "Opravit",
-    "query": "Dotaz",
     "toastInvalidJson": "Neplatný JSON",
     "toastAlreadyValid": "JSON je již platný",
     "toastRepaired": "JSON opraven",
-    "toastRepairFailed": "JSON se nepodařilo opravit"
+    "toastRepairFailed": "JSON se nepodařilo opravit",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Strom",
+      "convert": "Převést",
+      "table": "Tabulka",
+      "chart": "Graf",
+      "query": "Dotaz",
+      "compare": "Porovnání",
+      "schema": "Schéma"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Platný JSON",
+      "invalid": "Neplatný JSON",
+      "empty": "Prázdné",
+      "cursor": "Ř. {line}, sl. {column}",
+      "lines": "Řádky: {count}",
+      "size": "Velikost: {size}",
+      "minified": "Minifikováno: {size}",
+      "tokens": "Tokeny (odhad): ~{count}",
+      "processing": "Zpracování…",
+      "nodes": "Hodnoty: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Zkontrolovat",
+      "expand": "Rozbalit",
+      "collapse": "Sbalit"
+    },
+    "description": "Formátujte, opravujte a prozkoumávejte JSON jako text, strom nebo graf.",
+    "documentName": "Bez názvu {n}",
+    "toastCopied": "Zkopírováno",
+    "openFile": "Otevřít soubor",
+    "saveFile": "Uložit do souboru",
+    "savedDocuments": "Uložené dokumenty",
+    "savedEmpty": "Zatím žádné uložené dokumenty.",
+    "loading": "Načítání…",
+    "closeDocument": "Zavřít",
+    "closedToast": "Zavřeno: {name}",
+    "undo": "Zpět",
+    "rename": "Dvojklikem přejmenujete",
+    "indent": "Odsazení",
+    "indent2": "2 mezery",
+    "indent4": "4 mezery",
+    "indentTab": "Tabulátor",
+    "toastOpenFailed": "Dokument se nepodařilo otevřít",
+    "convert": {
+      "string": "Escapovaný řetězec",
+      "jsObject": "Objekt JavaScriptu",
+      "openAsDocument": "Otevřít jako nový dokument",
+      "exportExcel": "Exportovat do Excelu",
+      "notTabular": "CSV a Excel potřebují objekt nebo pole objektů.",
+      "detected": "Tohle vypadá jako {format}.",
+      "toJson": "Převést na JSON",
+      "failed": "Převod se nezdařil",
+      "empty": "Vložte JSON, který chcete převést.",
+      "lossyXml": "XML nemá pole ani typy hodnot, proto nemusí jít převést zpět na stejný JSON.",
+      "lossyCsv": "Vnořené hodnoty se zploští do názvů sloupců s tečkami."
+    },
+    "generate": "Vygenerovat ukázková data",
+    "sampleKinds": {
+      "users": "Uživatelé",
+      "products": "Produkty",
+      "orders": "Objednávky"
+    },
+    "table": {
+      "field": "Pole",
+      "empty": "Není co zobrazit jako tabulku.",
+      "source": "Zdroj dat",
+      "search": "Hledat řádky",
+      "flatten": "Zploštit",
+      "transpose": "Transponovat",
+      "rows": "Řádky: {count}",
+      "filter": "Filtr",
+      "resize": "Změnit šířku sloupce"
+    },
+    "chart": {
+      "type": "Typ grafu",
+      "types": {
+        "bar": "Sloupcový",
+        "hbar": "Vodorovný sloupcový",
+        "line": "Spojnicový",
+        "area": "Plošný",
+        "pie": "Výsečový",
+        "donut": "Prstencový"
+      },
+      "label": "Sloupec popisků",
+      "rowNumber": "Číslo řádku",
+      "values": "Hodnoty",
+      "sort": "Řazení",
+      "sorts": {
+        "original": "Původní pořadí",
+        "desc": "Od nejvyšší",
+        "asc": "Od nejnižší",
+        "label": "A až Z"
+      },
+      "top": "Zobrazit",
+      "all": "Vše",
+      "topN": "Top {count}",
+      "legend": "Legenda",
+      "grid": "Mřížka",
+      "sum": "Součet: {value}",
+      "avg": "Průměr: {value}",
+      "min": "Min: {value}",
+      "max": "Max: {value}",
+      "noNumbers": "Žádné číselné sloupce pro graf.",
+      "other": "Ostatní"
+    },
+    "query": {
+      "matches": "Shody: {count}",
+      "recent": "Nedávné dotazy",
+      "examples": "Příklady:",
+      "empty": "Zadejte dotaz pro filtrování nebo přetvoření dokumentu."
+    },
+    "compare": {
+      "pick": "Porovnat s…",
+      "normalize": "Seřadit klíče a formátovat",
+      "ignoreOrder": "Ignorovat pořadí polí",
+      "ignoreSpace": "Ignorovat prázdné znaky",
+      "formatBoth": "Formátovat obě strany",
+      "swap": "Prohodit strany",
+      "identical": "Dokumenty jsou shodné.",
+      "added": "Přidáno: {count}",
+      "removed": "Odebráno: {count}",
+      "changed": "Změněno: {count}",
+      "needValid": "K porovnání musí být obě strany platný JSON.",
+      "hint": "Vyberte jiný otevřený dokument nebo vložte JSON na pravou stranu.",
+      "filter": "Zobrazit nebo skrýt tento druh změn",
+      "previous": "Předchozí rozdíl",
+      "next": "Další rozdíl",
+      "copySummary": "Kopírovat shrnutí"
+    },
+    "schema": {
+      "pick": "Dokument schématu…",
+      "generate": "Vygenerovat schéma",
+      "badSchema": "Tento dokument není platné JSON Schema",
+      "hint": "Vyberte otevřený dokument obsahující JSON Schema nebo ho vygenerujte z tohoto dokumentu.",
+      "valid": "Odpovídá schématu.",
+      "errors": "Problémy: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Zkontrolovat",
+      "search": "Hledat",
+      "close": "Zavřít panel",
+      "toggle": "Panel inspektoru"
+    },
+    "inspect": {
+      "noDocument": "Dokument je prázdný nebo není platný JSON.",
+      "empty": "Vyberte hodnotu v libovolném zobrazení a zkontrolujte ji.",
+      "parent": "Nadřazený",
+      "key": "Klíč",
+      "type": "Typ",
+      "types": {
+        "object": "Objekt",
+        "array": "Pole",
+        "string": "Řetězec",
+        "number": "Číslo",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Délka",
+      "children": "Potomci",
+      "size": "Velikost",
+      "validation": "Schéma",
+      "value": "Hodnota",
+      "tooLarge": "Příliš velké pro úpravu zde. Upravte to ve zdrojovém editoru.",
+      "apply": "Použít",
+      "revert": "Vrátit zpět",
+      "addItem": "Přidat položku",
+      "addProperty": "Přidat vlastnost",
+      "duplicate": "Duplikovat",
+      "delete": "Smazat",
+      "edited": "Dokument byl změněn"
+    },
+    "search": {
+      "placeholder": "Hledat klíče, hodnoty nebo $.path",
+      "caseSensitive": "Rozlišovat velikost písmen",
+      "exact": "Celá hodnota",
+      "regex": "Regulární výraz",
+      "results": "Výsledky: {count}",
+      "hint": "Prohledává všechny klíče a hodnoty. Začněte znakem $ pro hledání cest.",
+      "capped": "Zobrazeno prvních {count} výsledků."
+    },
+    "wordWrap": "Zalamování řádků",
+    "readOnly": "Jen pro čtení"
   },
   "SnippetManager": {
     "title": "Správce snippetů",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Nezměnil se žádný řádek — mohl být smazán nebo už tuto hodnotu měl.",
       "toastRowsMatched": "Odpovídá {count} řádků — nic se nezměnilo, protože filtr není jedinečný."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Vizualizace JSON",
-    "subtitle": "Prozkoumejte JSON jako interaktivní graf uzlů",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Tester webhooků",
@@ -3691,5 +4263,11 @@
     "committed": "Commitnuto {sha}",
     "nothingStaged": "Nejdřív přidejte soubor do indexu",
     "diffView": "Rozdíl"
+  },
+  "StarPrompt": {
+    "title": "Líbí se vám MyDevTools?",
+    "body": "MyDevTools je zdarma a open source. Hvězdička na GitHubu pomůže dalším vývojářům ho najít.",
+    "star": "Dát hvězdičku na GitHubu",
+    "later": "Možná později"
   }
 }

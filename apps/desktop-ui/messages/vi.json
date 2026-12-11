@@ -5,7 +5,7 @@
     "apiClient": "API Client",
     "passwordManager": "Quản lý mật khẩu",
     "environmentManager": "Trình quản lý môi trường",
-    "jsonFormatter": "Trình định dạng JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Xác thực email",
     "nosqlExplorer": "Trình khám phá cơ sở dữ liệu",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Chỉnh sửa",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Thêm ảnh",
+      "changePhoto": "Đổi ảnh",
+      "removePhoto": "Xóa ảnh",
+      "photoError": "Không thể đọc ảnh đó."
     },
     "tools": {
       "title": "Công cụ & Tính năng",
@@ -231,7 +230,9 @@
       "available": "Đã có phiên bản {version}.",
       "install": "Tải xuống và cài đặt",
       "upToDate": "Bạn đang dùng bản mới nhất.",
-      "checkError": "Không thể kiểm tra bản cập nhật. Bạn có đang trực tuyến không?"
+      "checkError": "Không thể kiểm tra bản cập nhật. Bạn có đang trực tuyến không?",
+      "openSource": "MyDevTools miễn phí và mã nguồn mở (AGPL-3.0).",
+      "github": "Xem trên GitHub"
     },
     "dangerZone": {
       "title": "Vùng nguy hiểm",
@@ -240,11 +241,6 @@
       "dialogTitle": "Khôi phục cài đặt gốc",
       "dialogWarning": "Thao tác này xóa vĩnh viễn mọi thứ được lưu trong ứng dụng — các mục trong kho lưu trữ, ghi chú, công việc, dấu trang và tùy chọn, cùng với khóa mã hóa. Không thể hoàn tác. Ứng dụng sẽ khởi động lại và đưa bạn qua quy trình thiết lập ban đầu một lần nữa.",
       "exportHint": "Tùy chọn: tải xuống bản sao lưu đã mã hóa trước. Chọn cụm mật khẩu sao lưu ít nhất 8 ký tự — bạn sẽ cần nó để khôi phục.",
-      "passphrasePlaceholder": "Cụm mật khẩu sao lưu",
-      "passphraseTooShort": "Cụm mật khẩu sao lưu phải có ít nhất 8 ký tự",
-      "exportButton": "Xuất bản sao lưu",
-      "exportSuccess": "Đã tải xuống bản sao lưu",
-      "exportError": "Xuất bản sao lưu thất bại",
       "confirmCheckbox": "Tôi hiểu rằng toàn bộ dữ liệu của tôi sẽ bị xóa vĩnh viễn",
       "confirmButton": "Xóa tất cả và khởi động lại",
       "resetting": "Đang xóa…",
@@ -265,7 +261,10 @@
       "restoreButton": "Khôi phục bản sao lưu",
       "restoring": "Đang khôi phục…",
       "restoreSuccess": "Đã khôi phục bản sao lưu",
-      "restoreError": "Khôi phục thất bại — sai cụm mật khẩu hoặc tệp sao lưu không hợp lệ"
+      "restoreError": "Khôi phục thất bại — sai cụm mật khẩu hoặc tệp sao lưu không hợp lệ",
+      "confirmPlaceholder": "Xác nhận cụm mật khẩu",
+      "passphraseMismatch": "Cụm mật khẩu không khớp",
+      "exporting": "Đang xuất…"
     },
     "backupCodes": {
       "title": "Mã dự phòng",
@@ -338,9 +337,9 @@
         "title": "Xác thực Email",
         "description": "Xác minh và kiểm tra địa chỉ email."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Định dạng, sửa và khám phá JSON dưới dạng văn bản, cây hoặc đồ thị."
       },
       "snippetManager": {
         "title": "Đoạn mã",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Xóa tìm kiếm",
       "foundTasks": "Tìm thấy {count} {count, plural, one {công việc} other {công việc}}",
       "filterByAllAria": "Lọc theo Tất cả",
-      "filterByStatusAria": "Lọc theo {status}"
+      "filterByStatusAria": "Lọc theo {status}",
+      "showArchived": "Hiện mục đã lưu trữ",
+      "hideArchived": "Ẩn mục đã lưu trữ",
+      "archived": "Đã lưu trữ",
+      "archive": "Lưu trữ",
+      "shortcutsHint": "/ tìm · C thêm · J/K di chuyển · ? mọi phím tắt",
+      "filter": "Lọc",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "label": "Nhãn",
+      "project": "Dự án",
+      "clear": "Xóa",
+      "saveView": "Lưu chế độ xem",
+      "deleteView": "Xóa chế độ xem “{name}”",
+      "viewName": "Tên chế độ xem",
+      "viewsHeading": "Chế độ xem",
+      "more": "Thao tác khác",
+      "save": "Lưu",
+      "removeFilter": "Bỏ bộ lọc {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Đã sao chép!",
       "deleteTask": "Xóa công việc",
       "statusHeading": "Trạng thái",
-      "editTaskAria": "Sửa công việc"
+      "editTaskAria": "Sửa công việc",
+      "startTimer": "Bắt đầu hẹn giờ",
+      "stopTimer": "Dừng hẹn giờ",
+      "archive": "Lưu trữ",
+      "restore": "Khôi phục",
+      "selectAria": "Chọn {title}"
     },
     "editDialog": {
       "title": "Sửa công việc",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Thêm công việc con...",
       "cancel": "Hủy",
       "saving": "Đang lưu...",
-      "saveChanges": "Lưu thay đổi"
+      "saveChanges": "Lưu thay đổi",
+      "tagColorAria": "Màu thẻ",
+      "lowContrast": "Độ tương phản thấp ({ratio}:1): chữ nhãn màu trắng có thể khó đọc. Nên đạt 4.5:1 trở lên.",
+      "errors": {
+        "titleRequired": "Bắt buộc có tiêu đề",
+        "titleTooLong": "Tối đa 200 ký tự",
+        "descriptionTooLong": "Tối đa 2000 ký tự",
+        "wholeNumber": "Phải là số nguyên",
+        "positive": "Phải là số dương"
+      }
     },
     "export": {
       "title": "Xuất công việc",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Đã cập nhật dự án thành công",
       "projectUpdateFailedTitle": "Không thể cập nhật dự án",
       "projectDeletedTitle": "Đã xóa dự án thành công",
-      "projectDeleteFailedTitle": "Không thể xóa dự án"
+      "projectDeleteFailedTitle": "Không thể xóa dự án",
+      "tasksDeletedTitle": "Công việc đã xóa: {count}"
+    },
+    "due": {
+      "overdue": "Quá hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "inDays": "{days} ng",
+      "daysAgo": "{days} ng trước",
+      "tooltip": "Hạn: {date}"
+    },
+    "palette": {
+      "clearFilters": "Xóa mọi bộ lọc",
+      "listView": "Chuyển sang dạng danh sách",
+      "boardView": "Chuyển sang dạng bảng"
+    },
+    "projects": {
+      "manage": "Quản lý dự án",
+      "newName": "Tên dự án mới",
+      "namePlaceholder": "vd: Công việc, Cá nhân",
+      "colorAria": "Màu dự án",
+      "add": "Thêm dự án",
+      "empty": "Chưa có dự án nào.",
+      "save": "Lưu",
+      "cancel": "Hủy",
+      "editAria": "Sửa {name}",
+      "deleteAria": "Xóa {name}",
+      "deleteTitle": "Xóa “{name}”?",
+      "deleteBody": "Các công việc của nó vẫn còn, không có dự án.",
+      "deleteConfirm": "Xóa dự án"
+    },
+    "shortcuts": {
+      "title": "Phím tắt",
+      "navigate": "Điều hướng",
+      "next": "Công việc tiếp theo",
+      "previous": "Công việc trước",
+      "open": "Mở công việc",
+      "search": "Tìm kiếm",
+      "clear": "Bỏ chọn hoặc xóa tìm kiếm",
+      "create": "Tạo",
+      "quickCreate": "Thêm nhanh vào danh sách",
+      "fullCreate": "Công việc mới với mọi trường",
+      "edit": "Chỉnh sửa",
+      "select": "Chọn công việc",
+      "selectAll": "Chọn tất cả",
+      "status": "Trạng thái",
+      "priority": "Ưu tiên",
+      "dueDate": "Hạn",
+      "labels": "Nhãn",
+      "delete": "Xóa",
+      "save": "Lưu trong bảng"
+    },
+    "picker": {
+      "statusPlaceholder": "Đổi trạng thái…",
+      "priorityPlaceholder": "Đặt ưu tiên…",
+      "duePlaceholder": "Đặt hạn…",
+      "labelsPlaceholder": "Thêm hoặc bỏ nhãn…",
+      "noMatches": "Không có kết quả.",
+      "nextWeek": "Tuần sau",
+      "noDueDate": "Không có hạn",
+      "pickDate": "Chọn ngày",
+      "createLabel": "Tạo nhãn “{name}”"
+    },
+    "bulk": {
+      "selected": "Đã chọn: {count}",
+      "archive": "Lưu trữ / khôi phục",
+      "clear": "Bỏ chọn",
+      "deleteTitle": "Xóa các công việc đã chọn ({count})?",
+      "deleteBody": "Không thể hoàn tác.",
+      "cancel": "Hủy"
+    },
+    "quickCreate": {
+      "placeholder": "Tên công việc",
+      "hint": "Enter để thêm · ⌘/Ctrl+Enter cho mọi trường · Esc để đóng"
+    },
+    "assignee": {
+      "assign": "Giao",
+      "assignedTo": "Đã giao cho {name}",
+      "unassigned": "Chưa giao",
+      "assignTo": "Giao cho…",
+      "loading": "Đang tải…",
+      "noMembers": "Không tìm thấy thành viên."
+    },
+    "lazy": {
+      "loadFailed": "Không tải được phần này. Có thể ứng dụng đã cập nhật kể từ khi bạn mở.",
+      "reload": "Tải lại"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "trong {parentTitle}",
       "untitled": "Không tiêu đề",
       "addSubPage": "Thêm trang con",
-      "delete": "Xóa",
-      "deleteConfirmTitle": "Xóa ghi chú?",
-      "deleteConfirmDescription": "Bạn có chắc muốn xóa \"{title}\"? Hành động này không thể hoàn tác.",
       "cancel": "Hủy",
-      "confirmDelete": "Xóa",
       "noteOptionsAria": "Tùy chọn ghi chú",
       "hideSidebarAria": "Ẩn thanh bên",
       "expand": "Mở rộng",
@@ -661,7 +773,13 @@
       "newNote": "Ghi chú mới",
       "importMd": "Nhập Markdown",
       "importTooLarge": "{name} lớn hơn 5 MB",
-      "deleteSubpages": "Trang con cũng sẽ bị xóa: {count}"
+      "trash": "Thùng rác",
+      "trashConfirmTitle": "Chuyển vào thùng rác?",
+      "trashConfirmDescription": "\"{title}\" sẽ vào thùng rác. Bạn có thể khôi phục từ đó.",
+      "subpagesToTrash": "Trang con đi cùng: {count}",
+      "moveToTrash": "Chuyển vào thùng rác",
+      "movedToTrash": "Đã chuyển vào thùng rác",
+      "undo": "Hoàn tác"
     },
     "editor": {
       "emptyState": "Chọn ghi chú hoặc tạo mới để bắt đầu.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Chọn mẫu",
       "noSuchNote": "Không có ghi chú tên “{title}”",
       "placeholder": "Viết gì đó, nhấn / để xem lệnh, ⌘-nhấp [[Tiêu đề]] để mở ghi chú",
-      "notSaved": "Chưa lưu. Nhấn Lưu để thử lại"
+      "notSaved": "Chưa lưu. Nhấn Lưu để thử lại",
+      "templateApplied": "Đã áp dụng mẫu",
+      "undo": "Hoàn tác"
     },
     "context": {
       "defaultTitle": "Không tiêu đề",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Tìm nơi đến…",
       "root": "Cấp cao nhất",
       "noMatches": "Không có kết quả"
+    },
+    "trash": {
+      "title": "Thùng rác",
+      "description": "Ghi chú đã xóa nằm ở đây cho đến khi bạn xóa vĩnh viễn.",
+      "empty": "Thùng rác trống",
+      "deletedOn": "Đã xóa {date}",
+      "subPages": "Trang con: {count}",
+      "restore": "Khôi phục",
+      "deleteForever": "Xóa vĩnh viễn",
+      "confirmDeleteForever": "Xóa vĩnh viễn",
+      "emptyTrash": "Dọn sạch thùng rác",
+      "confirmEmpty": "Có, dọn sạch",
+      "loadFailed": "Không thể tải thùng rác"
+    },
+    "templates": {
+      "blank": {
+        "label": "Trống",
+        "description": "Bắt đầu từ đầu"
+      },
+      "meeting": {
+        "label": "Biên bản họp",
+        "description": "Người tham dự, chương trình, việc cần làm"
+      },
+      "daily": {
+        "label": "Nhật ký",
+        "description": "Mục tiêu, ghi chú, suy ngẫm"
+      },
+      "bug": {
+        "label": "Báo cáo lỗi",
+        "description": "Tóm tắt, các bước, kỳ vọng và thực tế"
+      },
+      "headings": {
+        "attendees": "Người tham dự",
+        "agenda": "Chương trình",
+        "notes": "Ghi chú",
+        "actionItems": "Việc cần làm",
+        "goals": "Mục tiêu hôm nay",
+        "reflection": "Suy ngẫm",
+        "summary": "Tóm tắt",
+        "steps": "Các bước tái hiện",
+        "expected": "Hành vi mong đợi",
+        "actual": "Hành vi thực tế",
+        "fix": "Cách sửa / ghi chú"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Dùng lại",
         "noUrl": "Không có URL",
         "tagsHeading": "Thẻ",
-        "allTags": "Tất cả thẻ"
+        "allTags": "Tất cả thẻ",
+        "favorites": "Yêu thích",
+        "old": "Từ 1 năm trở lên",
+        "breached": "Bị rò rỉ"
       },
       "searchPlaceholderMobile": "Tìm trong kho...",
       "searchPlaceholderDesktop": "Tìm trong kho...",
@@ -782,7 +949,20 @@
       "ageAging": "3th+",
       "ageOld": "6th+",
       "ageCritical": "1năm+",
-      "clipboardClears": "Bảng nhớ tạm sẽ được xóa sau {seconds}s"
+      "clipboardClears": "Bảng nhớ tạm sẽ được xóa sau {seconds}s",
+      "sortName": "Tên",
+      "sortDate": "Cập nhật gần nhất",
+      "sortStrength": "Độ mạnh",
+      "sortAria": "Sắp xếp mật khẩu",
+      "breachCheck": "Kiểm tra rò rỉ",
+      "breachCheckTitle": "Đối chiếu mật khẩu với các vụ rò rỉ dữ liệu đã biết",
+      "more": "Thao tác khác",
+      "reset": "Đặt lại",
+      "shortcutsHint": "J/K di chuyển · ⌘/Ctrl+C sao chép mật khẩu · O mở trang · ? mọi phím tắt",
+      "undecryptable": "Mục không giải mã được: {count}. Chúng được giữ nguyên, không bị xóa.",
+      "emptyHint": "Thêm mật khẩu đầu tiên, hoặc nhập từ trình quản lý mật khẩu khác.",
+      "deleteDialogUndo": "Bạn có thể hoàn tác ngay sau đó.",
+      "listAria": "Mật khẩu"
     },
     "toasts": {
       "copiedPassword": "Đã sao chép mật khẩu vào bộ nhớ tạm",
@@ -794,7 +974,9 @@
       "copiedTotp": "Đã sao chép mã TOTP",
       "copyFailed": "Không thể sao chép vào bảng nhớ tạm",
       "wrongMasterPassword": "Mật khẩu chính không đúng",
-      "importedPartial": "Đã nhập {imported}, thất bại {failed}"
+      "importedPartial": "Đã nhập {imported}, thất bại {failed}",
+      "undo": "Hoàn tác",
+      "restoreFailed": "Không thể khôi phục mật khẩu"
     },
     "form": {
       "addTitle": "Thêm mật khẩu mới",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Không thể cập nhật mật khẩu",
       "totpTooShort": "Khóa bí mật TOTP quá ngắn (tối thiểu 8 ký tự)",
       "totpNotBase32": "Khóa bí mật TOTP phải ở dạng Base32 (A–Z, 2–7)",
-      "removeTag": "Xóa thẻ {tag}"
+      "removeTag": "Xóa thẻ {tag}",
+      "totpLabel": "Khóa bí mật 2FA / TOTP (tùy chọn)",
+      "totpHint": "Dán khóa bí mật Base32 từ trang thiết lập 2FA của dịch vụ. Được lưu dạng mã hóa.",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu"
     },
     "security": {
       "vaultHealth": "Sức khỏe kho",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Sao chép tên đăng nhập",
       "openUrl": "Mở URL",
-      "strength": "Độ mạnh"
+      "strength": "Độ mạnh",
+      "passwordChanged": "Đổi mật khẩu {date}",
+      "showNotes": "Hiện ghi chú",
+      "hideNotes": "Ẩn ghi chú"
     },
     "swipeable": {
       "copy": "Sao chép",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Không kiểm tra được: {count}",
       "unknownBody": "Chúng chưa được xác minh vì tra cứu thất bại. Hãy coi là chưa rõ, không phải an toàn.",
       "useGenerator": "Dùng trình tạo mật khẩu để tạo bản thay thế mạnh.",
-      "checkAgain": "Kiểm tra lại"
+      "checkAgain": "Kiểm tra lại",
+      "showEntry": "Hiện {service}"
+    },
+    "detail": {
+      "copyTotp": "Sao chép mã 2FA",
+      "copyUsername": "Sao chép tên người dùng",
+      "copyPassword": "Sao chép mật khẩu",
+      "reveal": "Hiện",
+      "hide": "Ẩn",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "totp": "Mã 2FA",
+      "website": "Trang web",
+      "openAndCopy": "Mở và sao chép mật khẩu",
+      "tags": "Thẻ",
+      "notes": "Ghi chú",
+      "history": "Lịch sử mật khẩu",
+      "historyReplaced": "Đã thay {date}",
+      "created": "Tạo {date}",
+      "updated": "Cập nhật {date}",
+      "passwordChanged": "Đổi mật khẩu {date}",
+      "favorite": "Thêm vào yêu thích",
+      "unfavorite": "Bỏ khỏi yêu thích",
+      "favoriteBadge": "Yêu thích",
+      "edit": "Sửa",
+      "more": "Thao tác khác",
+      "breached": "Có trong vụ rò rỉ",
+      "emptyTitle": "Chưa chọn mật khẩu",
+      "emptyHint": "Chọn một mục trong danh sách, hoặc nhấn N để thêm."
+    },
+    "shortcuts": {
+      "title": "Phím tắt",
+      "navigate": "Điều hướng",
+      "next": "Mục tiếp theo",
+      "previous": "Mục trước",
+      "search": "Tìm kiếm",
+      "clear": "Xóa tìm kiếm hoặc thôi sửa",
+      "copy": "Sao chép",
+      "copyPassword": "Sao chép mật khẩu",
+      "copyUsername": "Sao chép tên người dùng",
+      "copyTotp": "Sao chép mã 2FA",
+      "openSite": "Mở trang và sao chép mật khẩu",
+      "actions": "Thao tác",
+      "newEntry": "Mật khẩu mới",
+      "edit": "Sửa",
+      "favorite": "Yêu thích",
+      "delete": "Xóa",
+      "save": "Lưu khi đang sửa",
+      "lock": "Khóa kho"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Đang tải bộ của bạn…",
       "emptyTitle": "Chưa có bộ môi trường",
       "emptyHint": "Tạo một bộ cho mỗi dự án và môi trường (ví dụ khóa API production). Mọi thứ được mã hóa trong trình duyệt trước khi tải lên.",
-      "searchPlaceholder": "Tìm dự án, môi trường, thẻ, ghi chú…",
+      "searchPlaceholder": "Tìm dự án, tên biến, thẻ, ghi chú...",
       "tagFilterPlaceholder": "Lọc theo thẻ",
       "allProjects": "Tất cả dự án",
       "projectsHeading": "Dự án",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Số bộ không giải mã được: {count}. Chúng bị ẩn ở đây và không bị thay đổi."
     },
     "toasts": {
       "copiedDotEnv": "Đã sao chép .env vào clipboard",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Hiện giá trị",
+      "hideValues": "Ẩn giá trị",
+      "discardTitle": "Bỏ các thay đổi?",
+      "discardDescription": "Bộ môi trường này có thay đổi chưa lưu. Đóng mà không lưu?",
+      "discardConfirm": "Bỏ",
+      "keepEditing": "Tiếp tục chỉnh sửa",
+      "keyMissing": "Thêm khóa hoặc xóa giá trị",
+      "keyInvalid": "Dùng chữ cái, chữ số, _ . hoặc -, không bắt đầu bằng chữ số",
+      "keyDuplicate": "Khóa này đã được dùng ở trên",
+      "toastFixRows": "Sửa các biến được đánh dấu trước khi lưu",
+      "removeRow": "Xóa biến",
+      "removeTag": "Xóa thẻ {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "Khóa API",
+    "loadFailed": "Không tải được khóa API",
+    "unreadable": "Khóa không thể giải mã: {count}. Chúng được ẩn ở đây và giữ nguyên.",
+    "env": {
+      "development": "Phát triển",
+      "staging": "Staging",
+      "production": "Production"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Tất cả khóa",
+      "envHeading": "Môi trường",
+      "searchPlaceholder": "Tìm theo tên, môi trường hoặc ghi chú…",
+      "sortLabel": "Sắp xếp theo",
+      "sortUpdated": "Cập nhật gần đây",
+      "sortName": "Tên (A–Z)",
+      "sortEnv": "Môi trường",
+      "add": "Thêm khóa API",
+      "emptyTitle": "Chưa có khóa API nào",
+      "emptyHint": "Thêm khóa đầu tiên của bạn: tên, giá trị và môi trường. Khóa được mã hóa trong kho cục bộ trên thiết bị này. Dùng khóa trong các yêu cầu của trình khách API dưới dạng {example}.",
+      "noMatchesTitle": "Không có kết quả phù hợp",
+      "noMatchesHint": "Hãy thử tìm kiếm hoặc bộ lọc môi trường khác.",
+      "untitled": "Không có tiêu đề",
+      "key": "Khóa",
+      "secret": "Bí mật",
+      "actions": "Thao tác",
+      "edit": "Sửa",
+      "copyKey": "Sao chép khóa",
+      "copySecret": "Sao chép bí mật",
+      "copyReference": "Sao chép tham chiếu",
+      "copySecretReference": "Sao chép tham chiếu bí mật",
+      "delete": "Xóa",
+      "showKey": "Hiện khóa",
+      "hideKey": "Ẩn khóa",
+      "showSecret": "Hiện bí mật",
+      "hideSecret": "Ẩn bí mật",
+      "revealHint": "Hiện (tự ẩn lại sau {seconds} giây)",
+      "deleteTitle": "Xóa khóa API này?",
+      "deleteDescription": "“{name}” sẽ bị xóa vĩnh viễn và các yêu cầu dùng {reference} sẽ không còn phân giải được. Không thể hoàn tác thao tác này.",
+      "cancel": "Hủy",
+      "confirmDelete": "Xóa"
+    },
+    "toasts": {
+      "keyCopied": "Đã sao chép khóa",
+      "secretCopied": "Đã sao chép bí mật",
+      "referenceCopied": "Đã sao chép tham chiếu",
+      "copyFailed": "Không thể sao chép vào bộ nhớ tạm",
+      "clipboardClears": "Bộ nhớ tạm sẽ được xóa sau {seconds} giây",
+      "deleted": "Đã xóa khóa API",
+      "deleteFailed": "Không xóa được khóa API",
+      "saved": "Đã lưu khóa API",
+      "saveFailed": "Không lưu được khóa API",
+      "updated": "Đã cập nhật khóa API",
+      "updateFailed": "Không cập nhật được khóa API",
+      "required": "Cần có tên và khóa API",
+      "fixName": "Hãy sửa tên trước khi lưu"
+    },
+    "form": {
+      "addTitle": "Thêm khóa API",
+      "addDescription": "Được mã hóa và lưu trên thiết bị của bạn.",
+      "editTitle": "Sửa khóa API",
+      "editDescription": "Được mã hóa lại khi bạn lưu.",
+      "name": "Tên",
+      "namePlaceholder": "vd: GitHub PAT, Stripe live",
+      "nameDuplicate": "Một khóa khác đã dùng tên này, nên {reference} sẽ bị mơ hồ.",
+      "nameBraces": "Tên không được chứa dấu ngoặc nhọn.",
+      "renameWarning": "Các yêu cầu và terminal dùng {reference} sẽ không còn phân giải được.",
+      "environment": "Môi trường",
+      "envHint": {
+        "development": "An toàn để thử nghiệm cục bộ",
+        "staging": "Môi trường tiền triển khai",
+        "production": "Live: hãy cẩn thận"
+      },
+      "apiKey": "Khóa API",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / v.v.",
+      "secret": "Bí mật",
+      "optional": "(tùy chọn)",
+      "secretPlaceholder": "Bí mật ký, bí mật webhook…",
+      "notes": "Ghi chú",
+      "notesPlaceholder": "Phạm vi, hạn dùng, chủ sở hữu…",
+      "cancel": "Hủy",
+      "save": "Lưu khóa API",
+      "saveChanges": "Lưu thay đổi",
+      "saving": "Đang lưu…",
+      "discardTitle": "Bỏ các thay đổi?",
+      "discardDescription": "Khóa API này có thay đổi chưa lưu. Đóng mà không lưu?",
+      "discardConfirm": "Bỏ thay đổi",
+      "keepEditing": "Tiếp tục chỉnh sửa"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "Xác thực Email",
-      "description": "Xác minh và kiểm tra địa chỉ email về cú pháp, tên miền và khả năng gửi."
+      "description": "Kiểm tra định dạng địa chỉ email và xem tên miền có nhận được thư hay không."
     },
     "tabs": {
       "single": "Xác minh đơn lẻ",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Xác minh Email đơn lẻ",
-      "cardDescription": "Nhập địa chỉ email để kiểm tra khả năng gửi và uy tín.",
       "placeholder": "Nhập địa chỉ email...",
       "clearAria": "Xóa email",
       "validate": "Xác thực",
       "validating": "Đang xác thực...",
-      "formatError": "Vui lòng nhập địa chỉ email hợp lệ"
+      "intro": "Kiểm tra định dạng và máy chủ thư của tên miền. Công cụ không liên hệ với máy chủ thư nên không thể xác nhận một hộp thư cụ thể có tồn tại."
     },
     "toasts": {
       "errorTitle": "Lỗi",
-      "enterEmail": "Vui lòng nhập địa chỉ email",
-      "invalidFormatTitle": "Định dạng email không hợp lệ",
-      "invalidFormatDescription": "Vui lòng nhập địa chỉ email hợp lệ",
-      "validateFailedDescription": "Đã xảy ra lỗi khi xác thực email",
       "noEmailsTitle": "Không tìm thấy email",
-      "noEmailsDescription": "Vui lòng đảm bảo tệp Excel có cột 'email'.",
-      "fileTooLargeTitle": "Tệp quá lớn",
-      "fileTooLargeDescription": "Tìm thấy {total} email. Chỉ 4000 email đầu tiên sẽ được xác thực.",
+      "noEmailsDescription": "Không tìm thấy địa chỉ email nào.",
       "successTitle": "Thành công",
       "successValidated": "Đã xác thực {count} email thành công.",
       "batchFailedTitle": "Xác thực hàng loạt thất bại",
       "batchFailedDescription": "Đã xảy ra lỗi khi xử lý xác thực hàng loạt.",
-      "noExportTitle": "Không có dữ liệu để xuất",
-      "noExportValidOnly": "Không tìm thấy email hợp lệ để xuất.",
       "noExportAll": "Không có kết quả để xuất.",
       "exportSuccessTitle": "Xuất thành công",
       "exportSuccessExcelAll": "Đã xuất {count} email sang Excel.",
-      "exportSuccessExcelValid": "Đã xuất {count} email hợp lệ sang Excel.",
       "exportSuccessCsvAll": "Đã xuất {count} email sang CSV.",
-      "exportSuccessCsvValid": "Đã xuất {count} email hợp lệ sang CSV."
-    },
-    "disposableAlert": {
-      "title": "Phát hiện email dùng một lần",
-      "description": "Địa chỉ email này thuộc nhà cung cấp email dùng một lần. Có thể là tạm thời hoặc không an toàn."
+      "cancelled": "Đã hủy. Số địa chỉ đã kiểm tra: {count}",
+      "copied": "Đã sao chép địa chỉ: {count}"
     },
     "score": {
       "reliabilityTitle": "Điểm tin cậy",
       "scoreLabel": "Điểm"
-    },
-    "details": {
-      "sectionTitle": "Chi tiết xác thực"
     },
     "validation": {
       "syntaxLabel": "Cú pháp hợp lệ",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Xác minh rằng tên miền trong địa chỉ email thực sự tồn tại",
       "mxLabel": "Tìm thấy bản ghi MX",
       "mxTooltip": "Kiểm tra xem tên miền có bản ghi trao đổi thư (MX) được cấu hình để nhận email không",
-      "mailboxLabel": "Hộp thư tồn tại",
-      "mailboxTooltip": "Xác minh rằng hộp thư/tài khoản cụ thể tồn tại trên máy chủ thư",
       "disposableLabel": "Email dùng một lần",
       "disposableTooltip": "Cho biết email này có thuộc dịch vụ email tạm thời/dùng một lần không (có thể rủi ro)",
       "roleBasedLabel": "Email theo vai trò",
-      "roleBasedTooltip": "Xác định đây có phải email theo vai trò (vd: support@, info@) thay vì địa chỉ cá nhân"
+      "roleBasedTooltip": "Xác định đây có phải email theo vai trò (vd: support@, info@) thay vì địa chỉ cá nhân",
+      "notChecked": "Chưa kiểm tra",
+      "freeProviderLabel": "Nhà cung cấp email miễn phí",
+      "freeProviderTooltip": "Cho biết địa chỉ thuộc dịch vụ miễn phí cho người dùng như Gmail hoặc Outlook thay vì tên miền công ty"
     },
     "copy": {
       "emailCopied": "Đã sao chép email!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Thả tệp vào đây",
       "dragHere": "Kéo và thả tệp vào đây",
-      "uploadHint": "Tải lên tệp .xlsx, .xls hoặc .csv chứa cột 'email' để xác thực tối đa 4000 email.",
-      "filePrefix": "Tệp:",
+      "uploadHint": "Tải lên tệp .xlsx, .xls, .csv hoặc .txt. Địa chỉ được tìm trong mọi cột. Kiểm tra tối đa {max}.",
       "selectFile": "Chọn tệp",
-      "downloadTemplate": "Tải mẫu"
+      "cancel": "Hủy",
+      "pasteLabel": "Hoặc dán địa chỉ",
+      "pastePlaceholder": "Mỗi dòng một địa chỉ, hoặc bất kỳ văn bản nào chứa địa chỉ",
+      "validateCount": "Xác thực ({count})"
     },
     "bulkLoading": {
       "title": "Đang xác thực email...",
-      "batchProgress": "Đang xử lý lô {current} / {total}..."
+      "progress": "Đã kiểm tra {done}/{total}"
     },
     "stats": {
-      "totalProcessed": "Tổng đã xử lý",
-      "valid": "Hợp lệ",
-      "risky": "Rủi ro",
-      "invalid": "Không hợp lệ"
+      "totalProcessed": "Tổng đã xử lý"
     },
     "results": {
-      "detailedTitle": "Kết quả chi tiết",
       "searchPlaceholder": "Tìm kiếm email...",
       "newVerification": "Xác minh mới",
-      "exportAll": "Xuất tất cả",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Xuất hợp lệ ({count})"
+      "duplicates": "Đã xóa trùng lặp: {count}",
+      "truncated": "Chỉ {max} địa chỉ đầu tiên trong {total} được kiểm tra.",
+      "retryFailed": "Thử lại mục chưa kiểm tra ({count})",
+      "copyEmails": "Sao chép địa chỉ",
+      "export": "Xuất"
     },
     "showingResults": "Hiển thị {shown} / {total} kết quả",
     "table": {
       "email": "Email",
       "status": "Trạng thái",
       "score": "Điểm",
-      "checks": "Kiểm tra"
-    },
-    "noSearchResults": "Không tìm thấy kết quả phù hợp \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Cú pháp",
-      "domain": "Tên miền",
-      "mx": "MX",
-      "mailbox": "Hộp thư"
+      "reason": "Lý do",
+      "provider": "Nhà cung cấp thư"
     },
     "exportColumns": {
       "email": "Email",
@@ -1145,19 +1468,50 @@
       "syntax": "Cú pháp",
       "domain": "Tên miền",
       "mx": "MX",
-      "mailbox": "Hộp thư",
       "disposable": "Dùng một lần",
       "roleBased": "Theo vai trò",
-      "valid": "Hợp lệ",
-      "invalid": "Không hợp lệ",
       "yes": "Có",
-      "no": "Không"
+      "no": "Không",
+      "reason": "Lý do",
+      "freeProvider": "Nhà cung cấp miễn phí",
+      "provider": "Nhà cung cấp thư",
+      "suggestion": "Gợi ý"
     },
     "sheets": {
-      "validEmails": "Email hợp lệ",
-      "results": "Kết quả",
-      "template": "Mẫu"
-    }
+      "results": "Kết quả"
+    },
+    "status": {
+      "VALID": "Hợp lệ",
+      "RISKY": "Rủi ro",
+      "INVALID": "Không hợp lệ",
+      "UNKNOWN": "Chưa kiểm tra"
+    },
+    "reason": {
+      "ok": "Định dạng đúng và tên miền nhận thư.",
+      "syntax": "Địa chỉ viết không đúng.",
+      "noDomain": "Tên miền không tồn tại.",
+      "noMail": "Tên miền cho biết không nhận thư.",
+      "implicitMx": "Tên miền tồn tại nhưng không có máy chủ thư. Thư vẫn có thể được gửi đến địa chỉ web của nó.",
+      "disposable": "Địa chỉ tạm thời từ dịch vụ email dùng một lần.",
+      "roleBased": "Có thể gửi được, nhưng đây là địa chỉ vai trò dùng chung, không phải của một người.",
+      "lookupFailed": "Không thể tra cứu tên miền. Hãy kiểm tra kết nối internet và thử lại."
+    },
+    "syntax": {
+      "missingAt": "Địa chỉ không có dấu @.",
+      "emptyLocal": "Không có gì phía trước dấu @.",
+      "emptyDomain": "Không có gì phía sau dấu @.",
+      "tooLong": "Địa chỉ dài hơn 254 ký tự.",
+      "localTooLong": "Phần trước @ dài hơn 64 ký tự.",
+      "localChars": "Phần trước @ có khoảng trắng hoặc ký tự không được phép.",
+      "localDots": "Phần trước @ không được bắt đầu hoặc kết thúc bằng dấu chấm, hoặc có hai dấu chấm liên tiếp.",
+      "domainTooLong": "Tên miền dài hơn 253 ký tự.",
+      "domainLabel": "Tên miền có phần trống hoặc ký tự không được phép.",
+      "noTld": "Tên miền cần phần đuôi như .com."
+    },
+    "suggestion": "Ý bạn là {email}?",
+    "retry": "Thử lại",
+    "mailServers": "Máy chủ thư",
+    "noResults": "Không có địa chỉ nào khớp."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Hết hạn: {value}",
       "scriptErrors": "Lỗi script",
       "assertions": "Khẳng định",
-      "console": "Bảng điều khiển"
+      "console": "Bảng điều khiển",
+      "retry": "Thử lại",
+      "failure": {
+        "noResponse": "Không có phản hồi",
+        "failedAfter": "Thất bại sau {ms} ms",
+        "details": "Chi tiết",
+        "copyError": "Sao chép lỗi",
+        "kinds": {
+          "dns": {
+            "title": "Không thể phân giải máy chủ",
+            "hint": "Không phân giải được tên máy chủ. Kiểm tra URL, DNS hoặc VPN."
+          },
+          "refused": {
+            "title": "Kết nối bị từ chối",
+            "hint": "Không có gì đang lắng nghe tại địa chỉ này. Kiểm tra cổng và máy chủ có đang chạy không."
+          },
+          "timeout": {
+            "title": "Yêu cầu hết thời gian chờ",
+            "hint": "Máy chủ không trả lời kịp thời. Tăng thời gian chờ hoặc kiểm tra máy chủ."
+          },
+          "tls": {
+            "title": "Lỗi TLS hoặc chứng chỉ",
+            "hint": "Kết nối bảo mật thất bại. Kiểm tra chứng chỉ, hoặc tắt xác minh SSL cho yêu cầu này nếu bạn tin tưởng máy chủ."
+          },
+          "proxy": {
+            "title": "Lỗi proxy",
+            "hint": "Proxy đã cấu hình bị lỗi hoặc từ chối kết nối. Kiểm tra proxy trong cài đặt mạng."
+          },
+          "connection": {
+            "title": "Kết nối thất bại",
+            "hint": "Kết nối bị đặt lại hoặc không thể truy cập mạng."
+          },
+          "redirect": {
+            "title": "Lỗi chuyển hướng",
+            "hint": "Quá nhiều lần chuyển hướng, hoặc chuyển hướng đến địa chỉ không hợp lệ."
+          },
+          "body": {
+            "title": "Phản hồi bị gián đoạn",
+            "hint": "Kết nối bị ngắt khi đang tải phản hồi."
+          },
+          "tooLarge": {
+            "title": "Phản hồi quá lớn",
+            "hint": "Phản hồi vượt quá kích thước ứng dụng có thể tải."
+          },
+          "invalidRequest": {
+            "title": "Không thể gửi yêu cầu",
+            "hint": "Có gì đó trong yêu cầu không hợp lệ, như header, phương thức, tệp chứng chỉ hoặc nội dung."
+          },
+          "other": {
+            "title": "Yêu cầu thất bại",
+            "hint": "Không nhận được phản hồi nào."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Tab mới",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Trình định dạng JSON",
-    "description": "Định dạng, kiểm tra và chỉnh sửa JSON ở chế độ văn bản và cây.",
-    "documentNameText": "Tài liệu văn bản {n}",
-    "documentNameTree": "Tài liệu dạng cây {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Mới",
     "copy": "Sao chép",
     "save": "Lưu",
-    "load": "Tải",
     "saving": "Đang lưu...",
-    "leftDocNameLabel": "Tên tài liệu bên trái",
-    "rightDocNameLabel": "Tên tài liệu bên phải",
-    "toastCopiedText": "Đã sao chép bảng văn bản",
-    "toastCopiedTree": "Đã sao chép bảng cây",
     "toastCopyFailed": "Không thể sao chép JSON",
     "toastSaved": "Đã lưu tài liệu",
     "toastSaveFailed": "Không thể lưu tài liệu",
@@ -2948,11 +3347,217 @@
     "compact": "Nén gọn",
     "sortKeys": "Sắp xếp khóa",
     "repair": "Sửa chữa",
-    "query": "Truy vấn",
     "toastInvalidJson": "JSON không hợp lệ",
     "toastAlreadyValid": "JSON đã hợp lệ",
     "toastRepaired": "Đã sửa JSON",
-    "toastRepairFailed": "Không thể sửa JSON"
+    "toastRepairFailed": "Không thể sửa JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Cây",
+      "convert": "Chuyển đổi",
+      "table": "Bảng",
+      "chart": "Biểu đồ",
+      "query": "Truy vấn",
+      "compare": "So sánh",
+      "schema": "Lược đồ"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON hợp lệ",
+      "invalid": "JSON không hợp lệ",
+      "empty": "Trống",
+      "cursor": "Dòng {line}, cột {column}",
+      "lines": "Số dòng: {count}",
+      "size": "Kích thước: {size}",
+      "minified": "Thu gọn: {size}",
+      "tokens": "Token (ước tính): ~{count}",
+      "processing": "Đang xử lý…",
+      "nodes": "Giá trị: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Kiểm tra",
+      "expand": "Mở rộng",
+      "collapse": "Thu gọn"
+    },
+    "description": "Định dạng, sửa và khám phá JSON dưới dạng văn bản, cây hoặc đồ thị.",
+    "documentName": "Chưa đặt tên {n}",
+    "toastCopied": "Đã sao chép",
+    "openFile": "Mở tệp",
+    "saveFile": "Lưu vào tệp",
+    "savedDocuments": "Tài liệu đã lưu",
+    "savedEmpty": "Chưa có tài liệu nào được lưu.",
+    "loading": "Đang tải…",
+    "closeDocument": "Đóng",
+    "closedToast": "Đã đóng {name}",
+    "undo": "Hoàn tác",
+    "rename": "Nhấp đúp để đổi tên",
+    "indent": "Thụt lề",
+    "indent2": "2 dấu cách",
+    "indent4": "4 dấu cách",
+    "indentTab": "Tab",
+    "toastOpenFailed": "Không thể mở tài liệu",
+    "convert": {
+      "string": "Chuỗi đã escape",
+      "jsObject": "Đối tượng JavaScript",
+      "openAsDocument": "Mở thành tài liệu mới",
+      "exportExcel": "Xuất sang Excel",
+      "notTabular": "CSV và Excel cần một đối tượng hoặc một mảng đối tượng.",
+      "detected": "Có vẻ đây là {format}.",
+      "toJson": "Chuyển sang JSON",
+      "failed": "Không thể chuyển đổi",
+      "empty": "Dán JSON để chuyển đổi.",
+      "lossyXml": "XML không có mảng hay kiểu giá trị, nên có thể không chuyển ngược lại thành cùng JSON được.",
+      "lossyCsv": "Các giá trị lồng nhau được làm phẳng thành tên cột có dấu chấm."
+    },
+    "generate": "Tạo dữ liệu mẫu",
+    "sampleKinds": {
+      "users": "Người dùng",
+      "products": "Sản phẩm",
+      "orders": "Đơn hàng"
+    },
+    "table": {
+      "field": "Trường",
+      "empty": "Không có gì để hiển thị dưới dạng bảng.",
+      "source": "Nguồn dữ liệu",
+      "search": "Tìm hàng",
+      "flatten": "Làm phẳng",
+      "transpose": "Chuyển vị",
+      "rows": "Hàng: {count}",
+      "filter": "Lọc",
+      "resize": "Đổi kích thước cột"
+    },
+    "chart": {
+      "type": "Loại biểu đồ",
+      "types": {
+        "bar": "Cột",
+        "hbar": "Cột ngang",
+        "line": "Đường",
+        "area": "Vùng",
+        "pie": "Tròn",
+        "donut": "Vành khuyên"
+      },
+      "label": "Cột nhãn",
+      "rowNumber": "Số hàng",
+      "values": "Giá trị",
+      "sort": "Sắp xếp",
+      "sorts": {
+        "original": "Thứ tự gốc",
+        "desc": "Cao đến thấp",
+        "asc": "Thấp đến cao",
+        "label": "A đến Z"
+      },
+      "top": "Hiển thị",
+      "all": "Tất cả",
+      "topN": "{count} đầu",
+      "legend": "Chú giải",
+      "grid": "Lưới",
+      "sum": "Tổng: {value}",
+      "avg": "Trung bình: {value}",
+      "min": "Nhỏ nhất: {value}",
+      "max": "Lớn nhất: {value}",
+      "noNumbers": "Không có cột số để vẽ biểu đồ.",
+      "other": "Khác"
+    },
+    "query": {
+      "matches": "Khớp: {count}",
+      "recent": "Truy vấn gần đây",
+      "examples": "Ví dụ:",
+      "empty": "Nhập truy vấn để lọc hoặc định hình lại tài liệu."
+    },
+    "compare": {
+      "pick": "So sánh với…",
+      "normalize": "Sắp xếp khóa và định dạng",
+      "ignoreOrder": "Bỏ qua thứ tự mảng",
+      "ignoreSpace": "Bỏ qua khoảng trắng",
+      "formatBoth": "Định dạng cả hai",
+      "swap": "Đổi bên",
+      "identical": "Hai tài liệu giống hệt nhau.",
+      "added": "Đã thêm: {count}",
+      "removed": "Đã xóa: {count}",
+      "changed": "Đã thay đổi: {count}",
+      "needValid": "Cả hai bên phải là JSON hợp lệ để so sánh.",
+      "hint": "Chọn một tài liệu đang mở khác hoặc dán JSON vào bên phải.",
+      "filter": "Hiện hoặc ẩn loại thay đổi này",
+      "previous": "Khác biệt trước",
+      "next": "Khác biệt tiếp theo",
+      "copySummary": "Sao chép tóm tắt"
+    },
+    "schema": {
+      "pick": "Tài liệu lược đồ…",
+      "generate": "Tạo lược đồ",
+      "badSchema": "Tài liệu này không phải là JSON Schema hợp lệ",
+      "hint": "Chọn một tài liệu đang mở chứa JSON Schema, hoặc tạo lược đồ từ tài liệu này.",
+      "valid": "Hợp lệ theo lược đồ.",
+      "errors": "Vấn đề: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Kiểm tra",
+      "search": "Tìm kiếm",
+      "close": "Đóng bảng",
+      "toggle": "Bảng kiểm tra"
+    },
+    "inspect": {
+      "noDocument": "Tài liệu trống hoặc không phải JSON hợp lệ.",
+      "empty": "Chọn một giá trị trong bất kỳ chế độ xem nào để kiểm tra.",
+      "parent": "Cha",
+      "key": "Khóa",
+      "type": "Kiểu",
+      "types": {
+        "object": "Đối tượng",
+        "array": "Mảng",
+        "string": "Chuỗi",
+        "number": "Số",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Độ dài",
+      "children": "Con",
+      "size": "Kích thước",
+      "validation": "Lược đồ",
+      "value": "Giá trị",
+      "tooLarge": "Quá lớn để chỉnh sửa tại đây. Hãy chỉnh sửa trong trình soạn thảo nguồn.",
+      "apply": "Áp dụng",
+      "revert": "Hoàn nguyên",
+      "addItem": "Thêm mục",
+      "addProperty": "Thêm thuộc tính",
+      "duplicate": "Nhân bản",
+      "delete": "Xóa",
+      "edited": "Tài liệu đã thay đổi"
+    },
+    "search": {
+      "placeholder": "Tìm khóa, giá trị hoặc $.path",
+      "caseSensitive": "Phân biệt hoa thường",
+      "exact": "Toàn bộ giá trị",
+      "regex": "Biểu thức chính quy",
+      "results": "Kết quả: {count}",
+      "hint": "Tìm trong mọi khóa và giá trị. Bắt đầu bằng $ để tìm đường dẫn.",
+      "capped": "Đang hiển thị {count} kết quả đầu tiên."
+    },
+    "wordWrap": "Ngắt dòng",
+    "readOnly": "Chỉ đọc"
   },
   "SnippetManager": {
     "title": "Quản lý Snippet",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Không có hàng nào thay đổi — có thể nó đã bị xóa, hoặc vốn đã mang giá trị đó.",
       "toastRowsMatched": "{count} hàng khớp — không có gì được thay đổi, vì bộ lọc không duy nhất."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Trực quan hóa JSON",
-    "subtitle": "Khám phá JSON dưới dạng đồ thị nút tương tác",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Kiểm tra Webhook",
@@ -3691,5 +4263,11 @@
     "committed": "Đã commit {sha}",
     "nothingStaged": "Hãy stage một tệp trước",
     "diffView": "Khác biệt"
+  },
+  "StarPrompt": {
+    "title": "Bạn thích MyDevTools chứ?",
+    "body": "MyDevTools miễn phí và mã nguồn mở. Một ngôi sao trên GitHub giúp các lập trình viên khác tìm thấy nó.",
+    "star": "Gắn sao trên GitHub",
+    "later": "Để sau"
   }
 }

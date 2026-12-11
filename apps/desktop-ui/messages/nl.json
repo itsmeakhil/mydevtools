@@ -5,7 +5,7 @@
     "apiClient": "API-client",
     "passwordManager": "Wachtwoordbeheer",
     "environmentManager": "Omgevingsbeheer",
-    "jsonFormatter": "JSON-formatter",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-mailvalidator",
     "nosqlExplorer": "Databaseverkenner",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Bewerken",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Foto toevoegen",
+      "changePhoto": "Foto wijzigen",
+      "removePhoto": "Foto verwijderen",
+      "photoError": "Die afbeelding kon niet worden gelezen."
     },
     "tools": {
       "title": "Tools & functies",
@@ -231,7 +230,9 @@
       "available": "Versie {version} is beschikbaar.",
       "install": "Downloaden en installeren",
       "upToDate": "Je bent up-to-date.",
-      "checkError": "Kon niet op updates controleren. Ben je online?"
+      "checkError": "Kon niet op updates controleren. Ben je online?",
+      "openSource": "MyDevTools is gratis en open source (AGPL-3.0).",
+      "github": "Bekijken op GitHub"
     },
     "dangerZone": {
       "title": "Gevarenzone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabrieksinstellingen herstellen",
       "dialogWarning": "Hiermee wordt alles wat in de app is opgeslagen permanent verwijderd — kluisitems, notities, taken, bladwijzers en voorkeuren, samen met de versleutelingssleutel. Dit kan niet ongedaan worden gemaakt. De app start opnieuw op en doorloopt de eerste installatie opnieuw.",
       "exportHint": "Optioneel: download eerst een versleutelde back-up. Kies een back-upwachtwoordzin van minimaal 8 tekens — je hebt deze nodig om te herstellen.",
-      "passphrasePlaceholder": "Back-upwachtwoordzin",
-      "passphraseTooShort": "De back-upwachtwoordzin moet minimaal 8 tekens bevatten",
-      "exportButton": "Back-up exporteren",
-      "exportSuccess": "Back-up gedownload",
-      "exportError": "Exporteren van back-up mislukt",
       "confirmCheckbox": "Ik begrijp dat al mijn gegevens permanent worden verwijderd",
       "confirmButton": "Alles wissen en opnieuw starten",
       "resetting": "Wissen…",
@@ -265,7 +261,10 @@
       "restoreButton": "Back-up herstellen",
       "restoring": "Herstellen…",
       "restoreSuccess": "Back-up hersteld",
-      "restoreError": "Herstellen mislukt — verkeerde wachtwoordzin of ongeldig back-upbestand"
+      "restoreError": "Herstellen mislukt — verkeerde wachtwoordzin of ongeldig back-upbestand",
+      "confirmPlaceholder": "Wachtzin bevestigen",
+      "passphraseMismatch": "Wachtzinnen komen niet overeen",
+      "exporting": "Exporteren…"
     },
     "backupCodes": {
       "title": "Back-upcodes",
@@ -338,9 +337,9 @@
         "title": "E-mailvalidator",
         "description": "Verifieer en valideer e-mailadressen."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formatteer, repareer en verken JSON als tekst, boom of graaf."
       },
       "snippetManager": {
         "title": "Codefragmenten",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Zoekopdracht wissen",
       "foundTasks": "{count} {count, plural, one {taak} other {taken}} gevonden",
       "filterByAllAria": "Filteren op alles",
-      "filterByStatusAria": "Filteren op {status}"
+      "filterByStatusAria": "Filteren op {status}",
+      "showArchived": "Gearchiveerde tonen",
+      "hideArchived": "Gearchiveerde verbergen",
+      "archived": "Gearchiveerd",
+      "archive": "Archief",
+      "shortcutsHint": "/ zoeken · C toevoegen · J/K bewegen · ? alle sneltoetsen",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "label": "Label",
+      "project": "Project",
+      "clear": "Wissen",
+      "saveView": "Weergave opslaan",
+      "deleteView": "Weergave ‘{name}’ verwijderen",
+      "viewName": "Naam weergave",
+      "viewsHeading": "Weergaven",
+      "more": "Meer acties",
+      "save": "Opslaan",
+      "removeFilter": "Filter {filter} verwijderen"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Gekopieerd!",
       "deleteTask": "Taak verwijderen",
       "statusHeading": "Status",
-      "editTaskAria": "Taak bewerken"
+      "editTaskAria": "Taak bewerken",
+      "startTimer": "Timer starten",
+      "stopTimer": "Timer stoppen",
+      "archive": "Archiveren",
+      "restore": "Herstellen",
+      "selectAria": "{title} selecteren"
     },
     "editDialog": {
       "title": "Taak bewerken",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Voeg een subtaak toe...",
       "cancel": "Annuleren",
       "saving": "Opslaan...",
-      "saveChanges": "Wijzigingen opslaan"
+      "saveChanges": "Wijzigingen opslaan",
+      "tagColorAria": "Labelkleur",
+      "lowContrast": "Laag contrast ({ratio}:1): witte labeltekst is mogelijk slecht leesbaar. Streef naar 4.5:1 of meer.",
+      "errors": {
+        "titleRequired": "Titel is verplicht",
+        "titleTooLong": "Max. 200 tekens",
+        "descriptionTooLong": "Max. 2000 tekens",
+        "wholeNumber": "Moet een geheel getal zijn",
+        "positive": "Moet positief zijn"
+      }
     },
     "export": {
       "title": "Taken exporteren",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Project succesvol bijgewerkt",
       "projectUpdateFailedTitle": "Project bijwerken mislukt",
       "projectDeletedTitle": "Project succesvol verwijderd",
-      "projectDeleteFailedTitle": "Project verwijderen mislukt"
+      "projectDeleteFailedTitle": "Project verwijderen mislukt",
+      "tasksDeletedTitle": "Verwijderde taken: {count}"
+    },
+    "due": {
+      "overdue": "Te laat",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "inDays": "{days} d",
+      "daysAgo": "{days} d geleden",
+      "tooltip": "Deadline: {date}"
+    },
+    "palette": {
+      "clearFilters": "Alle filters wissen",
+      "listView": "Naar lijstweergave",
+      "boardView": "Naar bordweergave"
+    },
+    "projects": {
+      "manage": "Projecten beheren",
+      "newName": "Naam nieuw project",
+      "namePlaceholder": "bijv. Werk, Privé",
+      "colorAria": "Projectkleur",
+      "add": "Project toevoegen",
+      "empty": "Nog geen projecten.",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "editAria": "{name} bewerken",
+      "deleteAria": "{name} verwijderen",
+      "deleteTitle": "‘{name}’ verwijderen?",
+      "deleteBody": "De taken blijven, zonder project.",
+      "deleteConfirm": "Project verwijderen"
+    },
+    "shortcuts": {
+      "title": "Sneltoetsen",
+      "navigate": "Navigeren",
+      "next": "Volgende taak",
+      "previous": "Vorige taak",
+      "open": "Taak openen",
+      "search": "Zoeken",
+      "clear": "Selectie of zoekopdracht wissen",
+      "create": "Maken",
+      "quickCreate": "Snel toevoegen in de lijst",
+      "fullCreate": "Nieuwe taak met alle velden",
+      "edit": "Bewerken",
+      "select": "Taak selecteren",
+      "selectAll": "Alles selecteren",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "dueDate": "Deadline",
+      "labels": "Labels",
+      "delete": "Verwijderen",
+      "save": "Opslaan in het paneel"
+    },
+    "picker": {
+      "statusPlaceholder": "Status wijzigen…",
+      "priorityPlaceholder": "Prioriteit instellen…",
+      "duePlaceholder": "Deadline instellen…",
+      "labelsPlaceholder": "Labels toevoegen of verwijderen…",
+      "noMatches": "Geen resultaten.",
+      "nextWeek": "Volgende week",
+      "noDueDate": "Geen deadline",
+      "pickDate": "Kies een datum",
+      "createLabel": "Label ‘{name}’ maken"
+    },
+    "bulk": {
+      "selected": "Geselecteerd: {count}",
+      "archive": "Archiveren / herstellen",
+      "clear": "Selectie wissen",
+      "deleteTitle": "Geselecteerde taken ({count}) verwijderen?",
+      "deleteBody": "Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren"
+    },
+    "quickCreate": {
+      "placeholder": "Taaktitel",
+      "hint": "Enter om toe te voegen · ⌘/Ctrl+Enter voor alle velden · Esc om te sluiten"
+    },
+    "assignee": {
+      "assign": "Toewijzen",
+      "assignedTo": "Toegewezen aan {name}",
+      "unassigned": "Niet toegewezen",
+      "assignTo": "Toewijzen aan…",
+      "loading": "Laden…",
+      "noMembers": "Geen leden gevonden."
+    },
+    "lazy": {
+      "loadFailed": "Dit onderdeel kon niet worden geladen. De app is mogelijk bijgewerkt sinds je hem opende.",
+      "reload": "Opnieuw laden"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Naamloos",
       "addSubPage": "Subpagina toevoegen",
-      "delete": "Verwijderen",
-      "deleteConfirmTitle": "Notitie verwijderen?",
-      "deleteConfirmDescription": "Weet je zeker dat je \"{title}\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "cancel": "Annuleren",
-      "confirmDelete": "Verwijderen",
       "noteOptionsAria": "Notitieopties",
       "hideSidebarAria": "Zijbalk verbergen",
       "expand": "Uitvouwen",
@@ -661,7 +773,13 @@
       "newNote": "Nieuwe notitie",
       "importMd": "Markdown importeren",
       "importTooLarge": "{name} is groter dan 5 MB",
-      "deleteSubpages": "Subpagina's die ook worden verwijderd: {count}"
+      "trash": "Prullenbak",
+      "trashConfirmTitle": "Naar de prullenbak verplaatsen?",
+      "trashConfirmDescription": "\"{title}\" gaat naar de prullenbak. Je kunt hem daar herstellen.",
+      "subpagesToTrash": "Subpagina's die meegaan: {count}",
+      "moveToTrash": "Naar prullenbak",
+      "movedToTrash": "Naar de prullenbak verplaatst",
+      "undo": "Ongedaan maken"
     },
     "editor": {
       "emptyState": "Selecteer een notitie of maak een nieuwe aan om te beginnen.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Kies een sjabloon",
       "noSuchNote": "Geen notitie met de titel “{title}”",
       "placeholder": "Schrijf iets, druk op / voor opdrachten, ⌘-klik op [[Titel]] om een notitie te openen",
-      "notSaved": "Niet opgeslagen. Klik op Opslaan om het opnieuw te proberen"
+      "notSaved": "Niet opgeslagen. Klik op Opslaan om het opnieuw te proberen",
+      "templateApplied": "Sjabloon toegepast",
+      "undo": "Ongedaan maken"
     },
     "context": {
       "defaultTitle": "Naamloos",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Bestemming zoeken…",
       "root": "Hoogste niveau",
       "noMatches": "Geen resultaten"
+    },
+    "trash": {
+      "title": "Prullenbak",
+      "description": "Verwijderde notities blijven hier tot je ze definitief verwijdert.",
+      "empty": "De prullenbak is leeg",
+      "deletedOn": "Verwijderd op {date}",
+      "subPages": "Subpagina's: {count}",
+      "restore": "Herstellen",
+      "deleteForever": "Definitief verwijderen",
+      "confirmDeleteForever": "Definitief verwijderen",
+      "emptyTrash": "Prullenbak legen",
+      "confirmEmpty": "Ja, prullenbak legen",
+      "loadFailed": "Kan de prullenbak niet laden"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leeg",
+        "description": "Begin bij nul"
+      },
+      "meeting": {
+        "label": "Vergadernotities",
+        "description": "Deelnemers, agenda, actiepunten"
+      },
+      "daily": {
+        "label": "Dagboek",
+        "description": "Doelen, notities, reflectie"
+      },
+      "bug": {
+        "label": "Bugrapport",
+        "description": "Samenvatting, stappen, verwacht en werkelijk"
+      },
+      "headings": {
+        "attendees": "Deelnemers",
+        "agenda": "Agenda",
+        "notes": "Notities",
+        "actionItems": "Actiepunten",
+        "goals": "Doelen voor vandaag",
+        "reflection": "Reflectie",
+        "summary": "Samenvatting",
+        "steps": "Stappen om te reproduceren",
+        "expected": "Verwacht gedrag",
+        "actual": "Werkelijk gedrag",
+        "fix": "Oplossing / notities"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Hergebruikt",
         "noUrl": "Geen URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle tags"
+        "allTags": "Alle tags",
+        "favorites": "Favorieten",
+        "old": "1 jaar of ouder",
+        "breached": "Gelekt"
       },
       "searchPlaceholderMobile": "Doorzoek je kluis...",
       "searchPlaceholderDesktop": "Kluis doorzoeken...",
@@ -782,7 +949,20 @@
       "ageAging": "3mnd+",
       "ageOld": "6mnd+",
       "ageCritical": "1jr+",
-      "clipboardClears": "Klembord wordt over {seconds}s gewist"
+      "clipboardClears": "Klembord wordt over {seconds}s gewist",
+      "sortName": "Naam",
+      "sortDate": "Laatst bijgewerkt",
+      "sortStrength": "Sterkte",
+      "sortAria": "Wachtwoorden sorteren",
+      "breachCheck": "Lekcontrole",
+      "breachCheckTitle": "Wachtwoorden controleren op bekende datalekken",
+      "more": "Meer acties",
+      "reset": "Herstellen",
+      "shortcutsHint": "J/K bewegen · ⌘/Ctrl+C wachtwoord kopiëren · O site openen · ? alle sneltoetsen",
+      "undecryptable": "Items die niet ontsleuteld konden worden: {count}. Ze blijven ongewijzigd bewaard en worden niet verwijderd.",
+      "emptyHint": "Voeg je eerste wachtwoord toe of importeer uit een andere wachtwoordmanager.",
+      "deleteDialogUndo": "Je kunt dit direct daarna ongedaan maken.",
+      "listAria": "Wachtwoorden"
     },
     "toasts": {
       "copiedPassword": "Wachtwoord gekopieerd naar klembord",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP-code naar klembord gekopieerd",
       "copyFailed": "Kon niet naar het klembord kopiëren",
       "wrongMasterPassword": "Onjuist hoofdwachtwoord",
-      "importedPartial": "{imported} geïmporteerd, {failed} mislukt"
+      "importedPartial": "{imported} geïmporteerd, {failed} mislukt",
+      "undo": "Ongedaan maken",
+      "restoreFailed": "Kan het wachtwoord niet herstellen"
     },
     "form": {
       "addTitle": "Nieuw wachtwoord toevoegen",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Wachtwoord bijwerken mislukt",
       "totpTooShort": "TOTP-geheim is te kort (minimaal 8 tekens)",
       "totpNotBase32": "TOTP-geheim moet Base32 zijn (A–Z, 2–7)",
-      "removeTag": "Tag {tag} verwijderen"
+      "removeTag": "Tag {tag} verwijderen",
+      "totpLabel": "2FA-/TOTP-geheim (optioneel)",
+      "totpHint": "Plak het Base32-geheim van de 2FA-instelpagina van de dienst. Wordt versleuteld opgeslagen.",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen"
     },
     "security": {
       "vaultHealth": "Kluisgezondheid",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Gebruikersnaam kopiëren",
       "openUrl": "URL openen",
-      "strength": "Sterkte"
+      "strength": "Sterkte",
+      "passwordChanged": "Wachtwoord gewijzigd op {date}",
+      "showNotes": "Notities tonen",
+      "hideNotes": "Notities verbergen"
     },
     "swipeable": {
       "copy": "Kopiëren",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Kon niet worden gecontroleerd: {count}",
       "unknownBody": "Deze zijn niet geverifieerd omdat de opvraging mislukte. Beschouw ze als onbekend, niet als veilig.",
       "useGenerator": "Gebruik de wachtwoordgenerator voor sterke vervangers.",
-      "checkAgain": "Opnieuw controleren"
+      "checkAgain": "Opnieuw controleren",
+      "showEntry": "{service} tonen"
+    },
+    "detail": {
+      "copyTotp": "2FA-code kopiëren",
+      "copyUsername": "Gebruikersnaam kopiëren",
+      "copyPassword": "Wachtwoord kopiëren",
+      "reveal": "Tonen",
+      "hide": "Verbergen",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "totp": "2FA-code",
+      "website": "Website",
+      "openAndCopy": "Openen en wachtwoord kopiëren",
+      "tags": "Labels",
+      "notes": "Notities",
+      "history": "Wachtwoordgeschiedenis",
+      "historyReplaced": "Vervangen op {date}",
+      "created": "Gemaakt op {date}",
+      "updated": "Bijgewerkt op {date}",
+      "passwordChanged": "Wachtwoord gewijzigd op {date}",
+      "favorite": "Toevoegen aan favorieten",
+      "unfavorite": "Verwijderen uit favorieten",
+      "favoriteBadge": "Favoriet",
+      "edit": "Bewerken",
+      "more": "Meer acties",
+      "breached": "Gevonden in een lek",
+      "emptyTitle": "Geen wachtwoord geselecteerd",
+      "emptyHint": "Kies er een uit de lijst, of druk op N om er een toe te voegen."
+    },
+    "shortcuts": {
+      "title": "Sneltoetsen",
+      "navigate": "Navigeren",
+      "next": "Volgend item",
+      "previous": "Vorig item",
+      "search": "Zoeken",
+      "clear": "Zoekopdracht wissen of bewerken stoppen",
+      "copy": "Kopiëren",
+      "copyPassword": "Wachtwoord kopiëren",
+      "copyUsername": "Gebruikersnaam kopiëren",
+      "copyTotp": "2FA-code kopiëren",
+      "openSite": "Site openen en wachtwoord kopiëren",
+      "actions": "Acties",
+      "newEntry": "Nieuw wachtwoord",
+      "edit": "Bewerken",
+      "favorite": "Favoriet",
+      "delete": "Verwijderen",
+      "save": "Opslaan tijdens bewerken",
+      "lock": "Kluis vergrendelen"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Uw sets laden…",
       "emptyTitle": "Nog geen omgevingssets",
       "emptyHint": "Maak een set per project en omgeving (bijv. productie-API-sleutels). Alles wordt in uw browser versleuteld vóór upload.",
-      "searchPlaceholder": "Zoek project, omgeving, tags, notities…",
+      "searchPlaceholder": "Zoek projecten, variabelenamen, tags, notities...",
       "tagFilterPlaceholder": "Filter op tag",
       "allProjects": "Alle projecten",
       "projectsHeading": "Projecten",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sets die niet ontsleuteld konden worden: {count}. Ze zijn hier verborgen en blijven onaangeroerd."
     },
     "toasts": {
       "copiedDotEnv": ".env naar klembord gekopieerd",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Waarden tonen",
+      "hideValues": "Waarden verbergen",
+      "discardTitle": "Wijzigingen verwerpen?",
+      "discardDescription": "Deze omgevingsset heeft niet-opgeslagen wijzigingen. Sluiten zonder opslaan?",
+      "discardConfirm": "Verwerpen",
+      "keepEditing": "Verder bewerken",
+      "keyMissing": "Voeg een sleutel toe of maak de waarde leeg",
+      "keyInvalid": "Gebruik letters, cijfers, _ . of -, en begin niet met een cijfer",
+      "keyDuplicate": "Deze sleutel wordt hierboven al gebruikt",
+      "toastFixRows": "Herstel de gemarkeerde variabelen voordat je opslaat",
+      "removeRow": "Variabele verwijderen",
+      "removeTag": "Tag {tag} verwijderen"
+    }
+  },
+  "ApiKeys": {
+    "title": "API-sleutels",
+    "loadFailed": "Kan API-sleutels niet laden",
+    "unreadable": "Sleutels die niet konden worden ontsleuteld: {count}. Ze worden hier verborgen en blijven ongewijzigd.",
+    "env": {
+      "development": "Ontwikkeling",
+      "staging": "Staging",
+      "production": "Productie"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Alle sleutels",
+      "envHeading": "Omgeving",
+      "searchPlaceholder": "Zoek op naam, omgeving of notities…",
+      "sortLabel": "Sorteren op",
+      "sortUpdated": "Recent bijgewerkt",
+      "sortName": "Naam (A–Z)",
+      "sortEnv": "Omgeving",
+      "add": "API-sleutel toevoegen",
+      "emptyTitle": "Nog geen API-sleutels",
+      "emptyHint": "Voeg je eerste sleutel toe: een naam, de waarde en de omgeving. Hij wordt versleuteld in een lokale kluis op dit apparaat. Gebruik hem in verzoeken van de API-client als {example}.",
+      "noMatchesTitle": "Geen resultaten",
+      "noMatchesHint": "Probeer een andere zoekopdracht of omgevingsfilter.",
+      "untitled": "Naamloos",
+      "key": "Sleutel",
+      "secret": "Secret",
+      "actions": "Acties",
+      "edit": "Bewerken",
+      "copyKey": "Sleutel kopiëren",
+      "copySecret": "Secret kopiëren",
+      "copyReference": "Verwijzing kopiëren",
+      "copySecretReference": "Secret-verwijzing kopiëren",
+      "delete": "Verwijderen",
+      "showKey": "Sleutel tonen",
+      "hideKey": "Sleutel verbergen",
+      "showSecret": "Secret tonen",
+      "hideSecret": "Secret verbergen",
+      "revealHint": "Tonen (wordt na {seconds} s weer verborgen)",
+      "deleteTitle": "Deze API-sleutel verwijderen?",
+      "deleteDescription": "‘{name}’ wordt permanent verwijderd en verzoeken die {reference} gebruiken, worden niet meer opgelost. Dit kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirmDelete": "Verwijderen"
+    },
+    "toasts": {
+      "keyCopied": "Sleutel gekopieerd",
+      "secretCopied": "Secret gekopieerd",
+      "referenceCopied": "Verwijzing gekopieerd",
+      "copyFailed": "Kan niet naar het klembord kopiëren",
+      "clipboardClears": "Klembord wordt over {seconds} s gewist",
+      "deleted": "API-sleutel verwijderd",
+      "deleteFailed": "Kan API-sleutel niet verwijderen",
+      "saved": "API-sleutel opgeslagen",
+      "saveFailed": "Kan API-sleutel niet opslaan",
+      "updated": "API-sleutel bijgewerkt",
+      "updateFailed": "Kan API-sleutel niet bijwerken",
+      "required": "Naam en API-sleutel zijn verplicht",
+      "fixName": "Corrigeer de naam voordat je opslaat"
+    },
+    "form": {
+      "addTitle": "API-sleutel toevoegen",
+      "addDescription": "Versleuteld en opgeslagen op je apparaat.",
+      "editTitle": "API-sleutel bewerken",
+      "editDescription": "Wordt opnieuw versleuteld bij het opslaan.",
+      "name": "Naam",
+      "namePlaceholder": "bijv. GitHub PAT, Stripe live",
+      "nameDuplicate": "Een andere sleutel gebruikt deze naam al, waardoor {reference} dubbelzinnig zou zijn.",
+      "nameBraces": "Namen mogen geen accolades bevatten.",
+      "renameWarning": "Verzoeken en terminals die {reference} gebruiken, worden niet meer opgelost.",
+      "environment": "Omgeving",
+      "envHint": {
+        "development": "Veilig voor lokaal testen",
+        "staging": "Pre-productieomgeving",
+        "production": "Live: wees voorzichtig"
+      },
+      "apiKey": "API-sleutel",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / enz.",
+      "secret": "Secret",
+      "optional": "(optioneel)",
+      "secretPlaceholder": "Ondertekeningssecret, webhooksecret…",
+      "notes": "Notities",
+      "notesPlaceholder": "Scopes, vervaldatum, eigenaar…",
+      "cancel": "Annuleren",
+      "save": "API-sleutel opslaan",
+      "saveChanges": "Wijzigingen opslaan",
+      "saving": "Opslaan…",
+      "discardTitle": "Wijzigingen verwerpen?",
+      "discardDescription": "Deze API-sleutel heeft niet-opgeslagen wijzigingen. Sluiten zonder op te slaan?",
+      "discardConfirm": "Verwerpen",
+      "keepEditing": "Verder bewerken"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "E-mailvalidator",
-      "description": "Verifieer en valideer e-mailadressen op syntaxis, domein en bezorgbaarheid."
+      "description": "Controleer het formaat van een e-mailadres en of het domein e-mail kan ontvangen."
     },
     "tabs": {
       "single": "Enkele verificatie",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Enkele e-mailverificatie",
-      "cardDescription": "Voer een e-mailadres in om de bezorgbaarheid en reputatie te controleren.",
       "placeholder": "Voer e-mailadres in...",
       "clearAria": "E-mail wissen",
       "validate": "Valideren",
       "validating": "Valideren...",
-      "formatError": "Voer een geldig e-mailadres in"
+      "intro": "Controleert het formaat en de mailservers van het domein. Er wordt geen contact gemaakt met de mailserver, dus het kan niet bevestigen dat een specifieke mailbox bestaat."
     },
     "toasts": {
       "errorTitle": "Fout",
-      "enterEmail": "Voer een e-mailadres in",
-      "invalidFormatTitle": "Ongeldig e-mailformaat",
-      "invalidFormatDescription": "Voer een geldig e-mailadres in",
-      "validateFailedDescription": "Er is een fout opgetreden bij het valideren van het e-mailadres",
       "noEmailsTitle": "Geen e-mailadressen gevonden",
-      "noEmailsDescription": "Zorg ervoor dat je Excel een 'email'-kolom heeft.",
-      "fileTooLargeTitle": "Bestand te groot",
-      "fileTooLargeDescription": "{total} e-mailadressen gevonden. Alleen de eerste 4000 worden gevalideerd.",
+      "noEmailsDescription": "Er zijn geen e-mailadressen gevonden.",
       "successTitle": "Succes",
       "successValidated": "{count} e-mailadressen succesvol gevalideerd.",
       "batchFailedTitle": "Batchvalidatie mislukt",
       "batchFailedDescription": "Er is een fout opgetreden bij het verwerken van de bulkvalidatie.",
-      "noExportTitle": "Geen gegevens om te exporteren",
-      "noExportValidOnly": "Geen geldige e-mailadressen gevonden om te exporteren.",
       "noExportAll": "Geen resultaten om te exporteren.",
       "exportSuccessTitle": "Export geslaagd",
       "exportSuccessExcelAll": "{count} e-mailadressen geëxporteerd naar Excel.",
-      "exportSuccessExcelValid": "{count} geldige e-mailadressen geëxporteerd naar Excel.",
       "exportSuccessCsvAll": "{count} e-mailadressen geëxporteerd naar CSV.",
-      "exportSuccessCsvValid": "{count} geldige e-mailadressen geëxporteerd naar CSV."
-    },
-    "disposableAlert": {
-      "title": "Wegwerp-e-mail gedetecteerd",
-      "description": "Dit e-mailadres behoort tot een wegwerp-e-mailprovider. Het kan tijdelijk of onveilig zijn."
+      "cancelled": "Geannuleerd. Gecontroleerde adressen: {count}",
+      "copied": "Adressen gekopieerd: {count}"
     },
     "score": {
       "reliabilityTitle": "Betrouwbaarheidsscore",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Validatiedetails"
     },
     "validation": {
       "syntaxLabel": "Syntaxis geldig",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Verifieert dat de domeinnaam in het e-mailadres daadwerkelijk bestaat",
       "mxLabel": "MX-records gevonden",
       "mxTooltip": "Controleert of het domein mail exchange (MX) records heeft geconfigureerd om e-mails te ontvangen",
-      "mailboxLabel": "Mailbox bestaat",
-      "mailboxTooltip": "Verifieert dat de specifieke mailbox/account bestaat op de mailserver",
       "disposableLabel": "Wegwerp-e-mail",
       "disposableTooltip": "Geeft aan of dit e-mailadres behoort tot een tijdelijke/wegwerp e-mailservice (kan riskant zijn)",
       "roleBasedLabel": "Rolgebaseerd e-mailadres",
-      "roleBasedTooltip": "Identificeert of dit een rolgebaseerd e-mailadres is (bijv. support@, info@) in plaats van een persoonlijk adres"
+      "roleBasedTooltip": "Identificeert of dit een rolgebaseerd e-mailadres is (bijv. support@, info@) in plaats van een persoonlijk adres",
+      "notChecked": "Niet gecontroleerd",
+      "freeProviderLabel": "Gratis e-mailprovider",
+      "freeProviderTooltip": "Toont of het adres bij een gratis consumentendienst zoals Gmail of Outlook hoort in plaats van bij een bedrijfsdomein"
     },
     "copy": {
       "emailCopied": "E-mailadres gekopieerd!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Sleep je bestand hierheen",
       "dragHere": "Sleep je bestand hierheen",
-      "uploadHint": "Upload een .xlsx-, .xls- of .csv-bestand met een 'email'-kolom om tot 4000 e-mailadressen te valideren.",
-      "filePrefix": "Bestand:",
+      "uploadHint": "Upload een .xlsx-, .xls-, .csv- of .txt-bestand. Adressen worden in elke kolom gevonden. Maximaal {max} worden gecontroleerd.",
       "selectFile": "Bestand selecteren",
-      "downloadTemplate": "Sjabloon downloaden"
+      "cancel": "Annuleren",
+      "pasteLabel": "Of plak adressen",
+      "pastePlaceholder": "Één adres per regel, of tekst die adressen bevat",
+      "validateCount": "Valideren ({count})"
     },
     "bulkLoading": {
       "title": "E-mailadressen valideren...",
-      "batchProgress": "Batch {current} van {total} verwerken..."
+      "progress": "{done} van {total} gecontroleerd"
     },
     "stats": {
-      "totalProcessed": "Totaal verwerkt",
-      "valid": "Geldig",
-      "risky": "Riskant",
-      "invalid": "Ongeldig"
+      "totalProcessed": "Totaal verwerkt"
     },
     "results": {
-      "detailedTitle": "Gedetailleerde resultaten",
       "searchPlaceholder": "E-mailadressen zoeken...",
       "newVerification": "Nieuwe verificatie",
-      "exportAll": "Alles exporteren",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Geldige exporteren ({count})"
+      "duplicates": "Duplicaten verwijderd: {count}",
+      "truncated": "Alleen de eerste {max} van {total} adressen zijn gecontroleerd.",
+      "retryFailed": "Niet-gecontroleerde opnieuw proberen ({count})",
+      "copyEmails": "Adressen kopiëren",
+      "export": "Exporteren"
     },
     "showingResults": "{shown} van {total} resultaten weergegeven",
     "table": {
       "email": "E-mail",
       "status": "Status",
       "score": "Score",
-      "checks": "Controles"
-    },
-    "noSearchResults": "Geen resultaten gevonden voor \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntaxis",
-      "domain": "Domein",
-      "mx": "MX",
-      "mailbox": "Mailbox"
+      "reason": "Reden",
+      "provider": "Mailprovider"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1145,19 +1468,50 @@
       "syntax": "Syntaxis",
       "domain": "Domein",
       "mx": "MX",
-      "mailbox": "Mailbox",
       "disposable": "Wegwerp",
       "roleBased": "Rolgebaseerd",
-      "valid": "Geldig",
-      "invalid": "Ongeldig",
       "yes": "Ja",
-      "no": "Nee"
+      "no": "Nee",
+      "reason": "Reden",
+      "freeProvider": "Gratis provider",
+      "provider": "Mailprovider",
+      "suggestion": "Suggestie"
     },
     "sheets": {
-      "validEmails": "Geldige e-mails",
-      "results": "Resultaten",
-      "template": "Sjabloon"
-    }
+      "results": "Resultaten"
+    },
+    "status": {
+      "VALID": "Geldig",
+      "RISKY": "Riskant",
+      "INVALID": "Ongeldig",
+      "UNKNOWN": "Niet gecontroleerd"
+    },
+    "reason": {
+      "ok": "Het formaat is correct en het domein accepteert e-mail.",
+      "syntax": "Het adres is niet correct geschreven.",
+      "noDomain": "Het domein bestaat niet.",
+      "noMail": "Het domein geeft aan dat het geen e-mail accepteert.",
+      "implicitMx": "Het domein bestaat, maar heeft geen mailservers. E-mail kan nog steeds naar het webadres worden bezorgd.",
+      "disposable": "Tijdelijk adres van een wegwerp-e-mailservice.",
+      "roleBased": "Bezorgbaar, maar het is een gedeeld functieadres, geen persoon.",
+      "lookupFailed": "Het domein kon niet worden opgezocht. Controleer je internetverbinding en probeer het opnieuw."
+    },
+    "syntax": {
+      "missingAt": "Het adres bevat geen @-teken.",
+      "emptyLocal": "Er staat niets voor het @-teken.",
+      "emptyDomain": "Er staat niets na het @-teken.",
+      "tooLong": "Het adres is langer dan 254 tekens.",
+      "localTooLong": "Het deel voor de @ is langer dan 64 tekens.",
+      "localChars": "Het deel voor de @ bevat een spatie of een niet-toegestaan teken.",
+      "localDots": "Het deel voor de @ mag niet beginnen of eindigen met een punt of twee punten achter elkaar bevatten.",
+      "domainTooLong": "Het domein is langer dan 253 tekens.",
+      "domainLabel": "Het domein heeft een leeg deel of een niet-toegestaan teken.",
+      "noTld": "Het domein heeft een extensie nodig zoals .com."
+    },
+    "suggestion": "Bedoelde je {email}?",
+    "retry": "Opnieuw proberen",
+    "mailServers": "Mailservers",
+    "noResults": "Geen adressen gevonden."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Verloopt: {value}",
       "scriptErrors": "Scriptfouten",
       "assertions": "Asserties",
-      "console": "Console"
+      "console": "Console",
+      "retry": "Opnieuw proberen",
+      "failure": {
+        "noResponse": "Geen antwoord",
+        "failedAfter": "Mislukt na {ms} ms",
+        "details": "Details",
+        "copyError": "Fout kopiëren",
+        "kinds": {
+          "dns": {
+            "title": "Host niet gevonden",
+            "hint": "De hostnaam kon niet worden omgezet. Controleer de URL, je DNS of VPN."
+          },
+          "refused": {
+            "title": "Verbinding geweigerd",
+            "hint": "Er luistert niets op dit adres. Controleer de poort en of de server draait."
+          },
+          "timeout": {
+            "title": "Time-out",
+            "hint": "De server antwoordde niet op tijd. Verhoog de time-out of controleer de server."
+          },
+          "tls": {
+            "title": "TLS- of certificaatfout",
+            "hint": "De beveiligde verbinding is mislukt. Controleer het certificaat of zet SSL-verificatie uit voor dit verzoek als je de server vertrouwt."
+          },
+          "proxy": {
+            "title": "Proxyfout",
+            "hint": "De ingestelde proxy faalde of weigerde de verbinding. Controleer de proxy in de netwerkinstellingen."
+          },
+          "connection": {
+            "title": "Verbinding mislukt",
+            "hint": "De verbinding is verbroken of het netwerk is onbereikbaar."
+          },
+          "redirect": {
+            "title": "Omleidingsfout",
+            "hint": "Te veel omleidingen, of een omleiding naar een ongeldig adres."
+          },
+          "body": {
+            "title": "Antwoord onderbroken",
+            "hint": "De verbinding viel weg tijdens het downloaden van het antwoord."
+          },
+          "tooLarge": {
+            "title": "Antwoord te groot",
+            "hint": "Het antwoord is groter dan de app kan laden."
+          },
+          "invalidRequest": {
+            "title": "Verzoek kon niet worden verzonden",
+            "hint": "Iets in het verzoek is ongeldig, zoals een header, de methode, een certificaatbestand of de body."
+          },
+          "other": {
+            "title": "Verzoek mislukt",
+            "hint": "Er is geen antwoord ontvangen."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nieuw tabblad",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-formatter",
-    "description": "Formatteer, valideer en bewerk JSON in tekst- en boomweergave.",
-    "documentNameText": "Tekstdocument {n}",
-    "documentNameTree": "Boomdocument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Nieuw",
     "copy": "Kopiëren",
     "save": "Opslaan",
-    "load": "Laden",
     "saving": "Opslaan...",
-    "leftDocNameLabel": "Naam linkerdocument",
-    "rightDocNameLabel": "Naam rechterdocument",
-    "toastCopiedText": "Tekstpaneel gekopieerd",
-    "toastCopiedTree": "Boompaneel gekopieerd",
     "toastCopyFailed": "Kan JSON niet kopiëren",
     "toastSaved": "Document opgeslagen",
     "toastSaveFailed": "Document opslaan mislukt",
@@ -2948,11 +3347,217 @@
     "compact": "Compact maken",
     "sortKeys": "Sleutels sorteren",
     "repair": "Repareren",
-    "query": "Query",
     "toastInvalidJson": "Ongeldige JSON",
     "toastAlreadyValid": "JSON is al geldig",
     "toastRepaired": "JSON gerepareerd",
-    "toastRepairFailed": "Kan JSON niet repareren"
+    "toastRepairFailed": "Kan JSON niet repareren",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Boom",
+      "convert": "Converteren",
+      "table": "Tabel",
+      "chart": "Grafiek",
+      "query": "Query",
+      "compare": "Vergelijken",
+      "schema": "Schema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Geldige JSON",
+      "invalid": "Ongeldige JSON",
+      "empty": "Leeg",
+      "cursor": "Rg {line}, kol {column}",
+      "lines": "Regels: {count}",
+      "size": "Grootte: {size}",
+      "minified": "Geminificeerd: {size}",
+      "tokens": "Tokens (schatting): ~{count}",
+      "processing": "Bezig met verwerken…",
+      "nodes": "Waarden: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspecteren",
+      "expand": "Uitvouwen",
+      "collapse": "Samenvouwen"
+    },
+    "description": "Formatteer, repareer en verken JSON als tekst, boom of graaf.",
+    "documentName": "Naamloos {n}",
+    "toastCopied": "Gekopieerd",
+    "openFile": "Bestand openen",
+    "saveFile": "Opslaan als bestand",
+    "savedDocuments": "Opgeslagen documenten",
+    "savedEmpty": "Nog geen opgeslagen documenten.",
+    "loading": "Laden…",
+    "closeDocument": "Sluiten",
+    "closedToast": "{name} gesloten",
+    "undo": "Ongedaan maken",
+    "rename": "Dubbelklik om de naam te wijzigen",
+    "indent": "Inspringing",
+    "indent2": "2 spaties",
+    "indent4": "4 spaties",
+    "indentTab": "Tab",
+    "toastOpenFailed": "Kan het document niet openen",
+    "convert": {
+      "string": "Ge-escapete string",
+      "jsObject": "JavaScript-object",
+      "openAsDocument": "Openen als nieuw document",
+      "exportExcel": "Exporteren naar Excel",
+      "notTabular": "CSV en Excel hebben een object of een array van objecten nodig.",
+      "detected": "Dit lijkt op {format}.",
+      "toJson": "Converteren naar JSON",
+      "failed": "Kan niet converteren",
+      "empty": "Plak JSON om het te converteren.",
+      "lossyXml": "XML kent geen arrays of waardetypen, dus dit kan mogelijk niet terug worden geconverteerd naar dezelfde JSON.",
+      "lossyCsv": "Geneste waarden worden afgevlakt tot kolomnamen met punten."
+    },
+    "generate": "Voorbeeldgegevens genereren",
+    "sampleKinds": {
+      "users": "Gebruikers",
+      "products": "Producten",
+      "orders": "Bestellingen"
+    },
+    "table": {
+      "field": "Veld",
+      "empty": "Niets om als tabel weer te geven.",
+      "source": "Gegevensbron",
+      "search": "Rijen zoeken",
+      "flatten": "Afvlakken",
+      "transpose": "Transponeren",
+      "rows": "Rijen: {count}",
+      "filter": "Filteren",
+      "resize": "Kolombreedte aanpassen"
+    },
+    "chart": {
+      "type": "Grafiektype",
+      "types": {
+        "bar": "Staaf",
+        "hbar": "Liggende staaf",
+        "line": "Lijn",
+        "area": "Vlak",
+        "pie": "Cirkel",
+        "donut": "Donut"
+      },
+      "label": "Labelkolom",
+      "rowNumber": "Rijnummer",
+      "values": "Waarden",
+      "sort": "Sorteren",
+      "sorts": {
+        "original": "Oorspronkelijke volgorde",
+        "desc": "Hoog naar laag",
+        "asc": "Laag naar hoog",
+        "label": "A tot Z"
+      },
+      "top": "Tonen",
+      "all": "Alles",
+      "topN": "Top {count}",
+      "legend": "Legenda",
+      "grid": "Raster",
+      "sum": "Som: {value}",
+      "avg": "Gemiddelde: {value}",
+      "min": "Min: {value}",
+      "max": "Max: {value}",
+      "noNumbers": "Geen numerieke kolommen om weer te geven in een grafiek.",
+      "other": "Overig"
+    },
+    "query": {
+      "matches": "Overeenkomsten: {count}",
+      "recent": "Recente query's",
+      "examples": "Voorbeelden:",
+      "empty": "Typ een query om het document te filteren of te hervormen."
+    },
+    "compare": {
+      "pick": "Vergelijken met…",
+      "normalize": "Sleutels sorteren en opmaken",
+      "ignoreOrder": "Volgorde van arrays negeren",
+      "ignoreSpace": "Witruimte negeren",
+      "formatBoth": "Beide opmaken",
+      "swap": "Zijden omwisselen",
+      "identical": "De documenten zijn identiek.",
+      "added": "Toegevoegd: {count}",
+      "removed": "Verwijderd: {count}",
+      "changed": "Gewijzigd: {count}",
+      "needValid": "Beide kanten moeten geldige JSON bevatten om te vergelijken.",
+      "hint": "Kies een ander geopend document of plak JSON aan de rechterkant.",
+      "filter": "Dit soort wijziging tonen of verbergen",
+      "previous": "Vorig verschil",
+      "next": "Volgend verschil",
+      "copySummary": "Samenvatting kopiëren"
+    },
+    "schema": {
+      "pick": "Schemadocument…",
+      "generate": "Schema genereren",
+      "badSchema": "Dit document is geen geldig JSON Schema",
+      "hint": "Kies een geopend document met een JSON Schema, of genereer er een op basis van dit document.",
+      "valid": "Geldig volgens het schema.",
+      "errors": "Problemen: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspecteren",
+      "search": "Zoeken",
+      "close": "Paneel sluiten",
+      "toggle": "Inspectiepaneel"
+    },
+    "inspect": {
+      "noDocument": "Het document is leeg of bevat geen geldige JSON.",
+      "empty": "Selecteer een waarde in een weergave om die te inspecteren.",
+      "parent": "Bovenliggend",
+      "key": "Sleutel",
+      "type": "Type",
+      "types": {
+        "object": "Object",
+        "array": "Array",
+        "string": "Tekenreeks",
+        "number": "Getal",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Lengte",
+      "children": "Onderliggend",
+      "size": "Grootte",
+      "validation": "Schema",
+      "value": "Waarde",
+      "tooLarge": "Te groot om hier te bewerken. Bewerk het in de broneditor.",
+      "apply": "Toepassen",
+      "revert": "Herstellen",
+      "addItem": "Item toevoegen",
+      "addProperty": "Eigenschap toevoegen",
+      "duplicate": "Dupliceren",
+      "delete": "Verwijderen",
+      "edited": "Document gewijzigd"
+    },
+    "search": {
+      "placeholder": "Zoek sleutels, waarden of $.path",
+      "caseSensitive": "Hoofdlettergevoelig",
+      "exact": "Hele waarde",
+      "regex": "Reguliere expressie",
+      "results": "Resultaten: {count}",
+      "hint": "Doorzoekt alle sleutels en waarden. Begin met $ om paden te zoeken.",
+      "capped": "De eerste {count} resultaten worden getoond."
+    },
+    "wordWrap": "Regelafbreking",
+    "readOnly": "Alleen-lezen"
   },
   "SnippetManager": {
     "title": "Snippetbeheer",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Er is geen rij gewijzigd — deze is mogelijk verwijderd of had die waarde al.",
       "toastRowsMatched": "{count} rijen kwamen overeen — er is niets gewijzigd, omdat het filter niet uniek is."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-visualizer",
-    "subtitle": "Verken JSON als interactieve node-graaf",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-tester",
@@ -3691,5 +4263,11 @@
     "committed": "{sha} gecommit",
     "nothingStaged": "Stage eerst een bestand",
     "diffView": "Verschil"
+  },
+  "StarPrompt": {
+    "title": "Bevalt MyDevTools?",
+    "body": "MyDevTools is gratis en open source. Een ster op GitHub helpt andere ontwikkelaars het te vinden.",
+    "star": "Geef een ster op GitHub",
+    "later": "Misschien later"
   }
 }

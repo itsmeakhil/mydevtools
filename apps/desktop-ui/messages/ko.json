@@ -5,7 +5,7 @@
     "apiClient": "API 클라이언트",
     "passwordManager": "비밀번호 관리자",
     "environmentManager": "환경 변수 관리자",
-    "jsonFormatter": "JSON 포맷터",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "이메일 검증기",
     "nosqlExplorer": "데이터베이스 탐색기",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "편집",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "사진 추가",
+      "changePhoto": "사진 변경",
+      "removePhoto": "사진 제거",
+      "photoError": "해당 이미지를 읽을 수 없습니다."
     },
     "tools": {
       "title": "도구 및 기능",
@@ -231,7 +230,9 @@
       "available": "버전 {version}을(를) 사용할 수 있습니다.",
       "install": "다운로드 및 설치",
       "upToDate": "최신 버전입니다.",
-      "checkError": "업데이트를 확인할 수 없습니다. 인터넷에 연결되어 있나요?"
+      "checkError": "업데이트를 확인할 수 없습니다. 인터넷에 연결되어 있나요?",
+      "openSource": "MyDevTools는 무료 오픈 소스입니다(AGPL-3.0).",
+      "github": "GitHub에서 보기"
     },
     "dangerZone": {
       "title": "위험 구역",
@@ -240,11 +241,6 @@
       "dialogTitle": "공장 초기화",
       "dialogWarning": "앱에 저장된 모든 것 — 금고 항목, 메모, 작업, 북마크, 환경설정과 암호화 키 — 이 영구적으로 삭제됩니다. 되돌릴 수 없습니다. 앱이 다시 시작되며 온보딩 과정을 처음부터 다시 진행하게 됩니다.",
       "exportHint": "선택 사항: 먼저 암호화된 백업을 다운로드하세요. 8자 이상의 백업 암호 문구를 정하세요 — 복원할 때 필요합니다.",
-      "passphrasePlaceholder": "백업 암호 문구",
-      "passphraseTooShort": "백업 암호 문구는 8자 이상이어야 합니다",
-      "exportButton": "백업 내보내기",
-      "exportSuccess": "백업이 다운로드되었습니다",
-      "exportError": "백업 내보내기에 실패했습니다",
       "confirmCheckbox": "모든 데이터가 영구적으로 삭제된다는 것을 이해합니다",
       "confirmButton": "모두 지우고 다시 시작",
       "resetting": "지우는 중…",
@@ -265,7 +261,10 @@
       "restoreButton": "백업 복원",
       "restoring": "복원 중…",
       "restoreSuccess": "백업이 복원되었습니다",
-      "restoreError": "복원에 실패했습니다 — 잘못된 암호 문구이거나 유효하지 않은 백업 파일입니다"
+      "restoreError": "복원에 실패했습니다 — 잘못된 암호 문구이거나 유효하지 않은 백업 파일입니다",
+      "confirmPlaceholder": "암호 확인",
+      "passphraseMismatch": "암호가 일치하지 않습니다",
+      "exporting": "내보내는 중…"
     },
     "backupCodes": {
       "title": "백업 코드",
@@ -338,9 +337,9 @@
         "title": "이메일 검증기",
         "description": "이메일 주소를 검증하세요."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "JSON을 정리하고 복구하며 텍스트, 트리, 그래프로 살펴보세요."
       },
       "snippetManager": {
         "title": "코드 스니펫",
@@ -454,7 +453,25 @@
       "clearSearchAria": "검색 지우기",
       "foundTasks": "{count}개의 할 일을 찾았습니다",
       "filterByAllAria": "전체로 필터",
-      "filterByStatusAria": "{status}로 필터"
+      "filterByStatusAria": "{status}로 필터",
+      "showArchived": "보관된 항목 표시",
+      "hideArchived": "보관된 항목 숨기기",
+      "archived": "보관됨",
+      "archive": "보관함",
+      "shortcutsHint": "/ 검색 · C 추가 · J/K 이동 · ? 모든 단축키",
+      "filter": "필터",
+      "status": "상태",
+      "priority": "우선순위",
+      "label": "레이블",
+      "project": "프로젝트",
+      "clear": "지우기",
+      "saveView": "보기 저장",
+      "deleteView": "보기 “{name}” 삭제",
+      "viewName": "보기 이름",
+      "viewsHeading": "보기",
+      "more": "기타 작업",
+      "save": "저장",
+      "removeFilter": "필터 {filter} 제거"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "복사됨!",
       "deleteTask": "할 일 삭제",
       "statusHeading": "상태",
-      "editTaskAria": "할 일 수정"
+      "editTaskAria": "할 일 수정",
+      "startTimer": "타이머 시작",
+      "stopTimer": "타이머 중지",
+      "archive": "보관",
+      "restore": "복원",
+      "selectAria": "{title} 선택"
     },
     "editDialog": {
       "title": "할 일 수정",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "하위 작업 추가...",
       "cancel": "취소",
       "saving": "저장 중...",
-      "saveChanges": "변경 사항 저장"
+      "saveChanges": "변경 사항 저장",
+      "tagColorAria": "태그 색상",
+      "lowContrast": "대비가 낮음({ratio}:1): 흰색 레이블 글자가 읽기 어려울 수 있습니다. 4.5:1 이상을 권장합니다.",
+      "errors": {
+        "titleRequired": "제목은 필수입니다",
+        "titleTooLong": "최대 200자",
+        "descriptionTooLong": "최대 2000자",
+        "wholeNumber": "정수여야 합니다",
+        "positive": "양수여야 합니다"
+      }
     },
     "export": {
       "title": "할 일 내보내기",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "프로젝트가 업데이트되었습니다",
       "projectUpdateFailedTitle": "프로젝트 업데이트에 실패했습니다",
       "projectDeletedTitle": "프로젝트가 삭제되었습니다",
-      "projectDeleteFailedTitle": "프로젝트 삭제에 실패했습니다"
+      "projectDeleteFailedTitle": "프로젝트 삭제에 실패했습니다",
+      "tasksDeletedTitle": "삭제된 작업: {count}"
+    },
+    "due": {
+      "overdue": "기한 지남",
+      "today": "오늘",
+      "tomorrow": "내일",
+      "inDays": "{days}일",
+      "daysAgo": "{days}일 전",
+      "tooltip": "마감: {date}"
+    },
+    "palette": {
+      "clearFilters": "모든 필터 지우기",
+      "listView": "목록 보기로 전환",
+      "boardView": "보드 보기로 전환"
+    },
+    "projects": {
+      "manage": "프로젝트 관리",
+      "newName": "새 프로젝트 이름",
+      "namePlaceholder": "예: 업무, 개인",
+      "colorAria": "프로젝트 색상",
+      "add": "프로젝트 추가",
+      "empty": "아직 프로젝트가 없습니다.",
+      "save": "저장",
+      "cancel": "취소",
+      "editAria": "{name} 편집",
+      "deleteAria": "{name} 삭제",
+      "deleteTitle": "“{name}”을(를) 삭제할까요?",
+      "deleteBody": "작업은 프로젝트 없이 남습니다.",
+      "deleteConfirm": "프로젝트 삭제"
+    },
+    "shortcuts": {
+      "title": "키보드 단축키",
+      "navigate": "이동",
+      "next": "다음 작업",
+      "previous": "이전 작업",
+      "open": "작업 열기",
+      "search": "검색",
+      "clear": "선택 또는 검색 지우기",
+      "create": "만들기",
+      "quickCreate": "목록에 빠르게 추가",
+      "fullCreate": "모든 항목으로 새 작업",
+      "edit": "편집",
+      "select": "작업 선택",
+      "selectAll": "모두 선택",
+      "status": "상태",
+      "priority": "우선순위",
+      "dueDate": "마감일",
+      "labels": "레이블",
+      "delete": "삭제",
+      "save": "패널에서 저장"
+    },
+    "picker": {
+      "statusPlaceholder": "상태 변경…",
+      "priorityPlaceholder": "우선순위 설정…",
+      "duePlaceholder": "마감일 설정…",
+      "labelsPlaceholder": "레이블 추가 또는 제거…",
+      "noMatches": "일치하는 항목 없음.",
+      "nextWeek": "다음 주",
+      "noDueDate": "마감일 없음",
+      "pickDate": "날짜 선택",
+      "createLabel": "레이블 “{name}” 만들기"
+    },
+    "bulk": {
+      "selected": "{count}개 선택됨",
+      "archive": "보관 / 복원",
+      "clear": "선택 해제",
+      "deleteTitle": "선택한 작업({count})을 삭제할까요?",
+      "deleteBody": "되돌릴 수 없습니다.",
+      "cancel": "취소"
+    },
+    "quickCreate": {
+      "placeholder": "작업 제목",
+      "hint": "Enter로 추가 · ⌘/Ctrl+Enter로 모든 항목 · Esc로 닫기"
+    },
+    "assignee": {
+      "assign": "할당",
+      "assignedTo": "{name}에게 할당됨",
+      "unassigned": "할당 안 됨",
+      "assignTo": "할당 대상…",
+      "loading": "불러오는 중…",
+      "noMembers": "구성원이 없습니다."
+    },
+    "lazy": {
+      "loadFailed": "이 섹션을 불러오지 못했습니다. 연 이후 앱이 업데이트되었을 수 있습니다.",
+      "reload": "새로고침"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "{parentTitle} 안에",
       "untitled": "제목 없음",
       "addSubPage": "하위 페이지 추가",
-      "delete": "삭제",
-      "deleteConfirmTitle": "메모를 삭제하시겠습니까?",
-      "deleteConfirmDescription": "\"{title}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
       "cancel": "취소",
-      "confirmDelete": "삭제",
       "noteOptionsAria": "메모 옵션",
       "hideSidebarAria": "사이드바 숨기기",
       "expand": "펼치기",
@@ -661,7 +773,13 @@
       "newNote": "새 노트",
       "importMd": "Markdown 가져오기",
       "importTooLarge": "{name}이(가) 5MB를 초과합니다",
-      "deleteSubpages": "함께 삭제되는 하위 페이지: {count}"
+      "trash": "휴지통",
+      "trashConfirmTitle": "휴지통으로 이동할까요?",
+      "trashConfirmDescription": "\"{title}\"이(가) 휴지통으로 이동합니다. 휴지통에서 복원할 수 있습니다.",
+      "subpagesToTrash": "함께 이동하는 하위 페이지: {count}",
+      "moveToTrash": "휴지통으로 이동",
+      "movedToTrash": "휴지통으로 이동됨",
+      "undo": "실행 취소"
     },
     "editor": {
       "emptyState": "메모를 선택하거나 새로 만들어 시작하세요.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "템플릿 선택",
       "noSuchNote": "“{title}” 제목의 노트가 없습니다",
       "placeholder": "내용을 입력하세요. / 로 명령, [[제목]]을 ⌘-클릭하면 노트가 열립니다",
-      "notSaved": "저장되지 않았습니다. 저장을 눌러 다시 시도하세요"
+      "notSaved": "저장되지 않았습니다. 저장을 눌러 다시 시도하세요",
+      "templateApplied": "템플릿 적용됨",
+      "undo": "실행 취소"
     },
     "context": {
       "defaultTitle": "제목 없음",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "대상 검색…",
       "root": "최상위",
       "noMatches": "결과 없음"
+    },
+    "trash": {
+      "title": "휴지통",
+      "description": "삭제한 노트는 영구 삭제할 때까지 여기에 남아 있습니다.",
+      "empty": "휴지통이 비어 있습니다",
+      "deletedOn": "{date}에 삭제됨",
+      "subPages": "하위 페이지: {count}",
+      "restore": "복원",
+      "deleteForever": "영구 삭제",
+      "confirmDeleteForever": "영구 삭제",
+      "emptyTrash": "휴지통 비우기",
+      "confirmEmpty": "예, 휴지통 비우기",
+      "loadFailed": "휴지통을 불러오지 못했습니다"
+    },
+    "templates": {
+      "blank": {
+        "label": "빈 페이지",
+        "description": "처음부터 시작"
+      },
+      "meeting": {
+        "label": "회의록",
+        "description": "참석자, 안건, 할 일"
+      },
+      "daily": {
+        "label": "일기",
+        "description": "목표, 메모, 회고"
+      },
+      "bug": {
+        "label": "버그 보고",
+        "description": "요약, 단계, 예상 및 실제"
+      },
+      "headings": {
+        "attendees": "참석자",
+        "agenda": "안건",
+        "notes": "메모",
+        "actionItems": "할 일",
+        "goals": "오늘의 목표",
+        "reflection": "회고",
+        "summary": "요약",
+        "steps": "재현 단계",
+        "expected": "예상 동작",
+        "actual": "실제 동작",
+        "fix": "수정 / 메모"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "재사용",
         "noUrl": "URL 없음",
         "tagsHeading": "태그",
-        "allTags": "모든 태그"
+        "allTags": "모든 태그",
+        "favorites": "즐겨찾기",
+        "old": "1년 이상",
+        "breached": "유출됨"
       },
       "searchPlaceholderMobile": "볼트 검색...",
       "searchPlaceholderDesktop": "볼트 검색...",
@@ -782,7 +949,20 @@
       "ageAging": "3개월+",
       "ageOld": "6개월+",
       "ageCritical": "1년+",
-      "clipboardClears": "클립보드는 {seconds}초 후 지워집니다"
+      "clipboardClears": "클립보드는 {seconds}초 후 지워집니다",
+      "sortName": "이름",
+      "sortDate": "최근 수정",
+      "sortStrength": "강도",
+      "sortAria": "비밀번호 정렬",
+      "breachCheck": "유출 확인",
+      "breachCheckTitle": "알려진 데이터 유출과 비밀번호 대조",
+      "more": "기타 작업",
+      "reset": "초기화",
+      "shortcutsHint": "J/K 이동 · ⌘/Ctrl+C 비밀번호 복사 · O 사이트 열기 · ? 모든 단축키",
+      "undecryptable": "복호화하지 못한 항목: {count}. 삭제하지 않고 그대로 보관합니다.",
+      "emptyHint": "첫 비밀번호를 추가하거나 다른 비밀번호 관리자에서 가져오세요.",
+      "deleteDialogUndo": "바로 직후에 되돌릴 수 있습니다.",
+      "listAria": "비밀번호"
     },
     "toasts": {
       "copiedPassword": "비밀번호가 클립보드에 복사되었습니다",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP 코드를 클립보드에 복사했습니다",
       "copyFailed": "클립보드에 복사하지 못했습니다",
       "wrongMasterPassword": "마스터 비밀번호가 올바르지 않습니다",
-      "importedPartial": "{imported}개 가져옴, {failed}개 실패"
+      "importedPartial": "{imported}개 가져옴, {failed}개 실패",
+      "undo": "실행 취소",
+      "restoreFailed": "비밀번호를 복원하지 못했습니다"
     },
     "form": {
       "addTitle": "새 비밀번호 추가",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "비밀번호 업데이트에 실패했습니다",
       "totpTooShort": "TOTP 비밀키가 너무 짧습니다(최소 8자)",
       "totpNotBase32": "TOTP 비밀키는 Base32(A–Z, 2–7)여야 합니다",
-      "removeTag": "태그 {tag} 제거"
+      "removeTag": "태그 {tag} 제거",
+      "totpLabel": "2FA / TOTP 시크릿(선택)",
+      "totpHint": "서비스의 2FA 설정 페이지에서 Base32 시크릿을 붙여넣으세요. 암호화되어 저장됩니다.",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기"
     },
     "security": {
       "vaultHealth": "볼트 상태",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "사용자 이름 복사",
       "openUrl": "URL 열기",
-      "strength": "강도"
+      "strength": "강도",
+      "passwordChanged": "비밀번호 변경 {date}",
+      "showNotes": "메모 표시",
+      "hideNotes": "메모 숨기기"
     },
     "swipeable": {
       "copy": "복사",
@@ -937,7 +1126,55 @@
       "unknownHeading": "검사할 수 없음: {count}개",
       "unknownBody": "조회 실패로 확인되지 않았습니다. 안전이 아니라 알 수 없음으로 취급하세요.",
       "useGenerator": "비밀번호 생성기로 강력한 것으로 교체하세요.",
-      "checkAgain": "다시 검사"
+      "checkAgain": "다시 검사",
+      "showEntry": "{service} 보기"
+    },
+    "detail": {
+      "copyTotp": "2FA 코드 복사",
+      "copyUsername": "사용자 이름 복사",
+      "copyPassword": "비밀번호 복사",
+      "reveal": "표시",
+      "hide": "숨기기",
+      "username": "사용자 이름",
+      "password": "비밀번호",
+      "totp": "2FA 코드",
+      "website": "웹사이트",
+      "openAndCopy": "열고 비밀번호 복사",
+      "tags": "태그",
+      "notes": "메모",
+      "history": "비밀번호 기록",
+      "historyReplaced": "{date}에 교체됨",
+      "created": "생성 {date}",
+      "updated": "수정 {date}",
+      "passwordChanged": "비밀번호 변경 {date}",
+      "favorite": "즐겨찾기에 추가",
+      "unfavorite": "즐겨찾기에서 제거",
+      "favoriteBadge": "즐겨찾기",
+      "edit": "편집",
+      "more": "기타 작업",
+      "breached": "유출에서 발견됨",
+      "emptyTitle": "선택한 비밀번호 없음",
+      "emptyHint": "목록에서 하나를 고르거나 N을 눌러 추가하세요."
+    },
+    "shortcuts": {
+      "title": "키보드 단축키",
+      "navigate": "이동",
+      "next": "다음 항목",
+      "previous": "이전 항목",
+      "search": "검색",
+      "clear": "검색 지우기 또는 편집 종료",
+      "copy": "복사",
+      "copyPassword": "비밀번호 복사",
+      "copyUsername": "사용자 이름 복사",
+      "copyTotp": "2FA 코드 복사",
+      "openSite": "사이트 열고 비밀번호 복사",
+      "actions": "작업",
+      "newEntry": "새 비밀번호",
+      "edit": "편집",
+      "favorite": "즐겨찾기",
+      "delete": "삭제",
+      "save": "편집 중 저장",
+      "lock": "보관함 잠금"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "세트 불러오는 중…",
       "emptyTitle": "환경 세트가 없습니다",
       "emptyHint": "프로젝트와 환경마다 세트를 만드세요(예: 프로덕션 API 키). 업로드 전 브라우저에서 암호화됩니다.",
-      "searchPlaceholder": "프로젝트, 환경, 태그, 메모 검색…",
+      "searchPlaceholder": "프로젝트, 변수 이름, 태그, 메모 검색...",
       "tagFilterPlaceholder": "태그로 필터",
       "allProjects": "모든 프로젝트",
       "projectsHeading": "프로젝트",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "복호화할 수 없는 세트: {count}개. 여기서는 숨겨지며 변경되지 않습니다."
     },
     "toasts": {
       "copiedDotEnv": ".env가 클립보드에 복사됨",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "값 표시",
+      "hideValues": "값 숨기기",
+      "discardTitle": "변경 사항을 버릴까요?",
+      "discardDescription": "이 환경 세트에 저장하지 않은 변경 사항이 있습니다. 저장하지 않고 닫을까요?",
+      "discardConfirm": "버리기",
+      "keepEditing": "계속 편집",
+      "keyMissing": "키를 입력하거나 값을 지우세요",
+      "keyInvalid": "문자, 숫자, _ . - 를 사용하고 숫자로 시작하지 마세요",
+      "keyDuplicate": "이 키는 위에서 이미 사용 중입니다",
+      "toastFixRows": "저장하기 전에 표시된 변수를 수정하세요",
+      "removeRow": "변수 제거",
+      "removeTag": "태그 {tag} 제거"
+    }
+  },
+  "ApiKeys": {
+    "title": "API 키",
+    "loadFailed": "API 키를 불러오지 못했습니다",
+    "unreadable": "복호화할 수 없는 키: {count}개. 여기에서는 숨겨지며 변경되지 않습니다.",
+    "env": {
+      "development": "개발",
+      "staging": "스테이징",
+      "production": "프로덕션"
+    },
+    "envShort": {
+      "development": "개발",
+      "staging": "스테이징",
+      "production": "운영"
+    },
+    "list": {
+      "allKeys": "모든 키",
+      "envHeading": "환경",
+      "searchPlaceholder": "이름, 환경 또는 메모 검색…",
+      "sortLabel": "정렬 기준",
+      "sortUpdated": "최근 업데이트순",
+      "sortName": "이름(A–Z)",
+      "sortEnv": "환경",
+      "add": "API 키 추가",
+      "emptyTitle": "아직 API 키가 없습니다",
+      "emptyHint": "첫 번째 키를 추가하세요. 이름, 값, 환경을 입력하면 이 기기의 로컬 보관함에 암호화되어 저장됩니다. API 클라이언트 요청에서 {example}(으)로 사용할 수 있습니다.",
+      "noMatchesTitle": "일치하는 항목 없음",
+      "noMatchesHint": "다른 검색어나 환경 필터를 사용해 보세요.",
+      "untitled": "제목 없음",
+      "key": "키",
+      "secret": "시크릿",
+      "actions": "작업",
+      "edit": "편집",
+      "copyKey": "키 복사",
+      "copySecret": "시크릿 복사",
+      "copyReference": "참조 복사",
+      "copySecretReference": "시크릿 참조 복사",
+      "delete": "삭제",
+      "showKey": "키 표시",
+      "hideKey": "키 숨기기",
+      "showSecret": "시크릿 표시",
+      "hideSecret": "시크릿 숨기기",
+      "revealHint": "표시({seconds}초 후 다시 숨겨짐)",
+      "deleteTitle": "이 API 키를 삭제하시겠습니까?",
+      "deleteDescription": "‘{name}’이(가) 영구적으로 삭제되며, {reference}을(를) 사용하는 요청은 더 이상 해석되지 않습니다. 이 작업은 실행 취소할 수 없습니다.",
+      "cancel": "취소",
+      "confirmDelete": "삭제"
+    },
+    "toasts": {
+      "keyCopied": "키를 복사했습니다",
+      "secretCopied": "시크릿을 복사했습니다",
+      "referenceCopied": "참조를 복사했습니다",
+      "copyFailed": "클립보드에 복사하지 못했습니다",
+      "clipboardClears": "{seconds}초 후 클립보드가 지워집니다",
+      "deleted": "API 키를 삭제했습니다",
+      "deleteFailed": "API 키를 삭제하지 못했습니다",
+      "saved": "API 키를 저장했습니다",
+      "saveFailed": "API 키를 저장하지 못했습니다",
+      "updated": "API 키를 업데이트했습니다",
+      "updateFailed": "API 키를 업데이트하지 못했습니다",
+      "required": "이름과 API 키는 필수입니다",
+      "fixName": "저장하기 전에 이름을 수정하세요"
+    },
+    "form": {
+      "addTitle": "API 키 추가",
+      "addDescription": "암호화되어 기기에 저장됩니다.",
+      "editTitle": "API 키 편집",
+      "editDescription": "저장할 때 다시 암호화됩니다.",
+      "name": "이름",
+      "namePlaceholder": "예: GitHub PAT, Stripe live",
+      "nameDuplicate": "다른 키가 이미 이 이름을 사용하고 있어 {reference}이(가) 모호해집니다.",
+      "nameBraces": "이름에는 중괄호를 사용할 수 없습니다.",
+      "renameWarning": "{reference}을(를) 사용하는 요청과 터미널은 더 이상 해석되지 않습니다.",
+      "environment": "환경",
+      "envHint": {
+        "development": "로컬 테스트에 안전",
+        "staging": "프로덕션 전 단계 환경",
+        "production": "운영: 주의해서 다루세요"
+      },
+      "apiKey": "API 키",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / 등",
+      "secret": "시크릿",
+      "optional": "(선택 사항)",
+      "secretPlaceholder": "서명 시크릿, 웹훅 시크릿…",
+      "notes": "메모",
+      "notesPlaceholder": "범위, 만료일, 소유자…",
+      "cancel": "취소",
+      "save": "API 키 저장",
+      "saveChanges": "변경 사항 저장",
+      "saving": "저장 중…",
+      "discardTitle": "변경 사항을 버리시겠습니까?",
+      "discardDescription": "이 API 키에 저장되지 않은 변경 사항이 있습니다. 저장하지 않고 닫으시겠습니까?",
+      "discardConfirm": "버리기",
+      "keepEditing": "계속 편집"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "이메일 검증기",
-      "description": "이메일 주소의 구문, 도메인 및 전달 가능 여부를 검증하세요."
+      "description": "이메일 주소의 형식과 도메인이 메일을 받을 수 있는지 확인합니다."
     },
     "tabs": {
       "single": "단일 검증",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "단일 이메일 검증",
-      "cardDescription": "이메일 주소를 입력하여 전달 가능 여부와 평판을 확인하세요.",
       "placeholder": "이메일 주소 입력...",
       "clearAria": "이메일 지우기",
       "validate": "검증",
       "validating": "검증 중...",
-      "formatError": "유효한 이메일 주소를 입력해 주세요"
+      "intro": "형식과 도메인의 메일 서버를 확인합니다. 메일 서버에 연결하지 않으므로 개별 사서함이 존재하는지는 확인할 수 없습니다."
     },
     "toasts": {
       "errorTitle": "오류",
-      "enterEmail": "이메일 주소를 입력해 주세요",
-      "invalidFormatTitle": "잘못된 이메일 형식",
-      "invalidFormatDescription": "유효한 이메일 주소를 입력해 주세요",
-      "validateFailedDescription": "이메일 검증 중 오류가 발생했습니다",
       "noEmailsTitle": "이메일을 찾을 수 없습니다",
-      "noEmailsDescription": "Excel에 'email' 열이 있는지 확인해 주세요.",
-      "fileTooLargeTitle": "파일이 너무 큽니다",
-      "fileTooLargeDescription": "{total}개의 이메일이 발견되었습니다. 처음 4000개만 검증됩니다.",
+      "noEmailsDescription": "이메일 주소를 찾지 못했습니다.",
       "successTitle": "성공",
       "successValidated": "{count}개의 이메일을 검증했습니다.",
       "batchFailedTitle": "대량 검증 실패",
       "batchFailedDescription": "대량 검증 처리 중 오류가 발생했습니다.",
-      "noExportTitle": "내보낼 데이터가 없습니다",
-      "noExportValidOnly": "내보낼 유효한 이메일이 없습니다.",
       "noExportAll": "내보낼 결과가 없습니다.",
       "exportSuccessTitle": "내보내기 성공",
       "exportSuccessExcelAll": "{count}개의 이메일을 Excel로 내보냈습니다.",
-      "exportSuccessExcelValid": "{count}개의 유효한 이메일을 Excel로 내보냈습니다.",
       "exportSuccessCsvAll": "{count}개의 이메일을 CSV로 내보냈습니다.",
-      "exportSuccessCsvValid": "{count}개의 유효한 이메일을 CSV로 내보냈습니다."
-    },
-    "disposableAlert": {
-      "title": "일회용 이메일 감지됨",
-      "description": "이 이메일 주소는 일회용 이메일 제공업체에 속합니다. 임시이거나 안전하지 않을 수 있습니다."
+      "cancelled": "취소됨. 확인한 주소: {count}",
+      "copied": "주소 복사됨: {count}"
     },
     "score": {
       "reliabilityTitle": "신뢰도 점수",
       "scoreLabel": "점수"
-    },
-    "details": {
-      "sectionTitle": "검증 세부 사항"
     },
     "validation": {
       "syntaxLabel": "구문 유효",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "이메일 주소의 도메인 이름이 실제로 존재하는지 확인합니다",
       "mxLabel": "MX 레코드 존재",
       "mxTooltip": "도메인에 이메일을 수신하도록 구성된 메일 교환(MX) 레코드가 있는지 확인합니다",
-      "mailboxLabel": "메일함 존재",
-      "mailboxTooltip": "메일 서버에 특정 메일함/계정이 존재하는지 확인합니다",
       "disposableLabel": "일회용 이메일",
       "disposableTooltip": "이 이메일이 임시/일회용 이메일 서비스에 속하는지 나타냅니다 (위험할 수 있음)",
       "roleBasedLabel": "역할 기반 이메일",
-      "roleBasedTooltip": "이것이 개인 주소가 아닌 역할 기반 이메일(예: support@, info@)인지 식별합니다"
+      "roleBasedTooltip": "이것이 개인 주소가 아닌 역할 기반 이메일(예: support@, info@)인지 식별합니다",
+      "notChecked": "확인 안 됨",
+      "freeProviderLabel": "무료 이메일 제공업체",
+      "freeProviderTooltip": "회사 도메인이 아니라 Gmail이나 Outlook 같은 무료 일반 서비스의 주소인지 표시합니다"
     },
     "copy": {
       "emailCopied": "이메일이 복사되었습니다!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "여기에 파일을 드롭하세요",
       "dragHere": "파일을 여기에 드래그 앤 드롭하세요",
-      "uploadHint": "최대 4000개의 이메일을 검증하려면 'email' 열이 포함된 .xlsx, .xls 또는 .csv 파일을 업로드하세요.",
-      "filePrefix": "파일:",
+      "uploadHint": ".xlsx, .xls, .csv 또는 .txt 파일을 업로드하세요. 주소는 모든 열에서 찾습니다. 최대 {max}개까지 확인합니다.",
       "selectFile": "파일 선택",
-      "downloadTemplate": "템플릿 다운로드"
+      "cancel": "취소",
+      "pasteLabel": "또는 주소 붙여넣기",
+      "pastePlaceholder": "한 줄에 주소 하나, 또는 주소가 포함된 아무 텍스트",
+      "validateCount": "검증 ({count})"
     },
     "bulkLoading": {
       "title": "이메일 검증 중...",
-      "batchProgress": "배치 {current}/{total} 처리 중..."
+      "progress": "{total}개 중 {done}개 확인됨"
     },
     "stats": {
-      "totalProcessed": "총 처리",
-      "valid": "유효",
-      "risky": "위험",
-      "invalid": "무효"
+      "totalProcessed": "총 처리"
     },
     "results": {
-      "detailedTitle": "상세 결과",
       "searchPlaceholder": "이메일 검색...",
       "newVerification": "새 검증",
-      "exportAll": "전체 내보내기",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "유효한 항목 내보내기 ({count})"
+      "duplicates": "중복 제거됨: {count}",
+      "truncated": "{total}개 중 처음 {max}개 주소만 확인했습니다.",
+      "retryFailed": "확인 안 된 항목 재시도 ({count})",
+      "copyEmails": "주소 복사",
+      "export": "내보내기"
     },
     "showingResults": "{total}개 중 {shown}개 표시",
     "table": {
       "email": "이메일",
       "status": "상태",
       "score": "점수",
-      "checks": "검사"
-    },
-    "noSearchResults": "\"{query}\"와(과) 일치하는 결과가 없습니다",
-    "checksTooltip": {
-      "syntax": "구문",
-      "domain": "도메인",
-      "mx": "MX",
-      "mailbox": "메일함"
+      "reason": "사유",
+      "provider": "메일 제공업체"
     },
     "exportColumns": {
       "email": "이메일",
@@ -1145,19 +1468,50 @@
       "syntax": "구문",
       "domain": "도메인",
       "mx": "MX",
-      "mailbox": "메일함",
       "disposable": "일회용",
       "roleBased": "역할 기반",
-      "valid": "유효",
-      "invalid": "무효",
       "yes": "예",
-      "no": "아니오"
+      "no": "아니오",
+      "reason": "사유",
+      "freeProvider": "무료 제공업체",
+      "provider": "메일 제공업체",
+      "suggestion": "제안"
     },
     "sheets": {
-      "validEmails": "유효한 이메일",
-      "results": "결과",
-      "template": "템플릿"
-    }
+      "results": "결과"
+    },
+    "status": {
+      "VALID": "유효",
+      "RISKY": "위험",
+      "INVALID": "유효하지 않음",
+      "UNKNOWN": "확인 안 됨"
+    },
+    "reason": {
+      "ok": "형식이 올바르고 도메인이 메일을 받습니다.",
+      "syntax": "주소가 올바르게 작성되지 않았습니다.",
+      "noDomain": "도메인이 존재하지 않습니다.",
+      "noMail": "도메인이 메일을 받지 않는다고 표시되어 있습니다.",
+      "implicitMx": "도메인은 존재하지만 메일 서버가 등록되어 있지 않습니다. 웹 주소로 메일이 전달될 수도 있습니다.",
+      "disposable": "일회용 이메일 서비스의 임시 주소입니다.",
+      "roleBased": "전달은 가능하지만 개인이 아닌 공용 역할 주소입니다.",
+      "lookupFailed": "도메인을 조회할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+    },
+    "syntax": {
+      "missingAt": "주소에 @ 기호가 없습니다.",
+      "emptyLocal": "@ 앞에 아무것도 없습니다.",
+      "emptyDomain": "@ 뒤에 아무것도 없습니다.",
+      "tooLong": "주소가 254자를 초과합니다.",
+      "localTooLong": "@ 앞부분이 64자를 초과합니다.",
+      "localChars": "@ 앞부분에 공백 또는 허용되지 않는 문자가 있습니다.",
+      "localDots": "@ 앞부분은 마침표로 시작하거나 끝날 수 없고 마침표를 연속으로 쓸 수 없습니다.",
+      "domainTooLong": "도메인이 253자를 초과합니다.",
+      "domainLabel": "도메인에 빈 부분 또는 허용되지 않는 문자가 있습니다.",
+      "noTld": "도메인에 .com 같은 끝부분이 필요합니다."
+    },
+    "suggestion": "{email}을(를) 말씀하신 건가요?",
+    "retry": "다시 시도",
+    "mailServers": "메일 서버",
+    "noResults": "일치하는 주소가 없습니다."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "만료: {value}",
       "scriptErrors": "스크립트 오류",
       "assertions": "어설션",
-      "console": "콘솔"
+      "console": "콘솔",
+      "retry": "다시 시도",
+      "failure": {
+        "noResponse": "응답 없음",
+        "failedAfter": "{ms} ms 후 실패",
+        "details": "세부 정보",
+        "copyError": "오류 복사",
+        "kinds": {
+          "dns": {
+            "title": "호스트를 확인할 수 없음",
+            "hint": "호스트 이름을 확인하지 못했습니다. URL, DNS 또는 VPN을 확인하세요."
+          },
+          "refused": {
+            "title": "연결 거부됨",
+            "hint": "이 주소에서 수신 대기 중인 것이 없습니다. 포트와 서버 실행 여부를 확인하세요."
+          },
+          "timeout": {
+            "title": "요청 시간 초과",
+            "hint": "서버가 제시간에 응답하지 않았습니다. 시간 제한을 늘리거나 서버를 확인하세요."
+          },
+          "tls": {
+            "title": "TLS 또는 인증서 오류",
+            "hint": "보안 연결에 실패했습니다. 인증서를 확인하거나, 서버를 신뢰한다면 이 요청의 SSL 검증을 끄세요."
+          },
+          "proxy": {
+            "title": "프록시 오류",
+            "hint": "설정된 프록시가 실패했거나 연결을 거부했습니다. 네트워크 설정에서 프록시를 확인하세요."
+          },
+          "connection": {
+            "title": "연결 실패",
+            "hint": "연결이 재설정되었거나 네트워크에 연결할 수 없습니다."
+          },
+          "redirect": {
+            "title": "리디렉션 오류",
+            "hint": "리디렉션이 너무 많거나 잘못된 주소로 리디렉션되었습니다."
+          },
+          "body": {
+            "title": "응답 중단됨",
+            "hint": "응답을 다운로드하는 중 연결이 끊어졌습니다."
+          },
+          "tooLarge": {
+            "title": "응답이 너무 큼",
+            "hint": "응답이 앱에서 불러올 수 있는 크기를 초과합니다."
+          },
+          "invalidRequest": {
+            "title": "요청을 보낼 수 없음",
+            "hint": "헤더, 메서드, 인증서 파일, 본문 등 요청에 잘못된 부분이 있습니다."
+          },
+          "other": {
+            "title": "요청 실패",
+            "hint": "응답을 받지 못했습니다."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "새 탭",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON 포맷터",
-    "description": "텍스트 및 트리 보기에서 JSON을 포맷, 검증, 편집하세요.",
-    "documentNameText": "텍스트 문서 {n}",
-    "documentNameTree": "트리 문서 {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "새로 만들기",
     "copy": "복사",
     "save": "저장",
-    "load": "불러오기",
     "saving": "저장 중...",
-    "leftDocNameLabel": "왼쪽 문서 이름",
-    "rightDocNameLabel": "오른쪽 문서 이름",
-    "toastCopiedText": "텍스트 패널 복사됨",
-    "toastCopiedTree": "트리 패널 복사됨",
     "toastCopyFailed": "JSON 복사 실패",
     "toastSaved": "문서가 저장되었습니다",
     "toastSaveFailed": "문서 저장에 실패했습니다",
@@ -2948,11 +3347,217 @@
     "compact": "압축",
     "sortKeys": "키 정렬",
     "repair": "복구",
-    "query": "쿼리",
     "toastInvalidJson": "잘못된 JSON",
     "toastAlreadyValid": "JSON이 이미 유효합니다",
     "toastRepaired": "JSON 복구됨",
-    "toastRepairFailed": "JSON을 복구할 수 없습니다"
+    "toastRepairFailed": "JSON을 복구할 수 없습니다",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "트리",
+      "convert": "변환",
+      "table": "테이블",
+      "chart": "차트",
+      "query": "쿼리",
+      "compare": "비교",
+      "schema": "스키마"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "유효한 JSON",
+      "invalid": "잘못된 JSON",
+      "empty": "비어 있음",
+      "cursor": "{line}행 {column}열",
+      "lines": "줄: {count}",
+      "size": "크기: {size}",
+      "minified": "압축 시: {size}",
+      "tokens": "토큰(추정): ~{count}",
+      "processing": "처리 중…",
+      "nodes": "값: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "검사",
+      "expand": "펼치기",
+      "collapse": "접기"
+    },
+    "description": "JSON을 정리하고 복구하며 텍스트, 트리, 그래프로 살펴보세요.",
+    "documentName": "제목 없음 {n}",
+    "toastCopied": "복사됨",
+    "openFile": "파일 열기",
+    "saveFile": "파일로 저장",
+    "savedDocuments": "저장된 문서",
+    "savedEmpty": "아직 저장된 문서가 없습니다.",
+    "loading": "불러오는 중…",
+    "closeDocument": "닫기",
+    "closedToast": "{name} 닫음",
+    "undo": "실행 취소",
+    "rename": "두 번 클릭하여 이름 변경",
+    "indent": "들여쓰기",
+    "indent2": "공백 2칸",
+    "indent4": "공백 4칸",
+    "indentTab": "탭",
+    "toastOpenFailed": "문서를 열 수 없습니다",
+    "convert": {
+      "string": "이스케이프된 문자열",
+      "jsObject": "JavaScript 객체",
+      "openAsDocument": "새 문서로 열기",
+      "exportExcel": "Excel로 내보내기",
+      "notTabular": "CSV와 Excel에는 객체 또는 객체 배열이 필요합니다.",
+      "detected": "{format} 형식으로 보입니다.",
+      "toJson": "JSON으로 변환",
+      "failed": "변환할 수 없습니다",
+      "empty": "변환할 JSON을 붙여 넣으세요.",
+      "lossyXml": "XML에는 배열과 값 유형이 없어 변환 결과가 원래 JSON과 다를 수 있습니다.",
+      "lossyCsv": "중첩된 값은 점으로 구분된 열 이름으로 평면화됩니다."
+    },
+    "generate": "샘플 데이터 생성",
+    "sampleKinds": {
+      "users": "사용자",
+      "products": "제품",
+      "orders": "주문"
+    },
+    "table": {
+      "field": "필드",
+      "empty": "테이블로 표시할 내용이 없습니다.",
+      "source": "데이터 소스",
+      "search": "행 검색",
+      "flatten": "평탄화",
+      "transpose": "행/열 전환",
+      "rows": "행: {count}",
+      "filter": "필터",
+      "resize": "열 크기 조정"
+    },
+    "chart": {
+      "type": "차트 유형",
+      "types": {
+        "bar": "막대",
+        "hbar": "가로 막대",
+        "line": "선",
+        "area": "영역",
+        "pie": "원형",
+        "donut": "도넛"
+      },
+      "label": "레이블 열",
+      "rowNumber": "행 번호",
+      "values": "값",
+      "sort": "정렬",
+      "sorts": {
+        "original": "원래 순서",
+        "desc": "높은 순",
+        "asc": "낮은 순",
+        "label": "가나다순"
+      },
+      "top": "표시",
+      "all": "전체",
+      "topN": "상위 {count}개",
+      "legend": "범례",
+      "grid": "격자",
+      "sum": "합계: {value}",
+      "avg": "평균: {value}",
+      "min": "최소: {value}",
+      "max": "최대: {value}",
+      "noNumbers": "차트로 만들 숫자 열이 없습니다.",
+      "other": "기타"
+    },
+    "query": {
+      "matches": "일치: {count}",
+      "recent": "최근 쿼리",
+      "examples": "예시:",
+      "empty": "쿼리를 입력하여 문서를 필터링하거나 재구성하세요."
+    },
+    "compare": {
+      "pick": "비교 대상…",
+      "normalize": "키 정렬 및 서식 적용",
+      "ignoreOrder": "배열 순서 무시",
+      "ignoreSpace": "공백 무시",
+      "formatBoth": "양쪽 서식 적용",
+      "swap": "양쪽 바꾸기",
+      "identical": "문서가 동일합니다.",
+      "added": "추가됨: {count}",
+      "removed": "삭제됨: {count}",
+      "changed": "변경됨: {count}",
+      "needValid": "비교하려면 양쪽 모두 올바른 JSON이어야 합니다.",
+      "hint": "열려 있는 다른 문서를 선택하거나 오른쪽에 JSON을 붙여넣으세요.",
+      "filter": "이 종류의 변경 사항 표시 또는 숨기기",
+      "previous": "이전 차이점",
+      "next": "다음 차이점",
+      "copySummary": "요약 복사"
+    },
+    "schema": {
+      "pick": "스키마 문서…",
+      "generate": "스키마 생성",
+      "badSchema": "이 문서는 올바른 JSON Schema가 아닙니다",
+      "hint": "JSON Schema가 들어 있는 열린 문서를 선택하거나, 이 문서에서 스키마를 생성하세요.",
+      "valid": "스키마에 유효합니다.",
+      "errors": "문제: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "검사",
+      "search": "검색",
+      "close": "패널 닫기",
+      "toggle": "검사 패널"
+    },
+    "inspect": {
+      "noDocument": "문서가 비어 있거나 올바른 JSON이 아닙니다.",
+      "empty": "검사할 값을 아무 보기에서 선택하세요.",
+      "parent": "상위 항목",
+      "key": "키",
+      "type": "유형",
+      "types": {
+        "object": "객체",
+        "array": "배열",
+        "string": "문자열",
+        "number": "숫자",
+        "boolean": "불리언",
+        "null": "Null"
+      },
+      "length": "길이",
+      "children": "하위 항목",
+      "size": "크기",
+      "validation": "스키마",
+      "value": "값",
+      "tooLarge": "너무 커서 여기서 편집할 수 없습니다. 소스 편집기에서 편집하세요.",
+      "apply": "적용",
+      "revert": "되돌리기",
+      "addItem": "항목 추가",
+      "addProperty": "속성 추가",
+      "duplicate": "복제",
+      "delete": "삭제",
+      "edited": "문서가 변경됨"
+    },
+    "search": {
+      "placeholder": "키, 값 또는 $.path 검색",
+      "caseSensitive": "대소문자 구분",
+      "exact": "전체 값 일치",
+      "regex": "정규식",
+      "results": "결과: {count}",
+      "hint": "모든 키와 값을 검색합니다. $로 시작하면 경로를 검색합니다.",
+      "capped": "처음 {count}개 결과만 표시합니다."
+    },
+    "wordWrap": "자동 줄 바꿈",
+    "readOnly": "읽기 전용"
   },
   "SnippetManager": {
     "title": "스니펫 관리자",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "변경된 행이 없습니다 — 삭제되었거나 이미 같은 값이었을 수 있습니다.",
       "toastRowsMatched": "{count}개 행이 일치했습니다 — 필터가 고유하지 않아 아무것도 변경하지 않았습니다."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON 시각화",
-    "subtitle": "JSON을 인터랙티브 노드 그래프로 탐색",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "웹훅 테스터",
@@ -3691,5 +4263,11 @@
     "committed": "{sha} 커밋함",
     "nothingStaged": "먼저 파일을 스테이징하세요",
     "diffView": "변경 내용"
+  },
+  "StarPrompt": {
+    "title": "MyDevTools가 마음에 드시나요?",
+    "body": "MyDevTools는 무료 오픈 소스입니다. GitHub 스타는 다른 개발자들이 찾는 데 도움이 됩니다.",
+    "star": "GitHub에서 스타 주기",
+    "later": "나중에"
   }
 }

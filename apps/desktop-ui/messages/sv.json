@@ -5,7 +5,7 @@
     "apiClient": "API-klient",
     "passwordManager": "Lösenordshanterare",
     "environmentManager": "Miljöhanterare",
-    "jsonFormatter": "JSON-formaterare",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-postvalidering",
     "nosqlExplorer": "Databasutforskare",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Redigera",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Lägg till foto",
+      "changePhoto": "Byt foto",
+      "removePhoto": "Ta bort foto",
+      "photoError": "Det gick inte att läsa bilden."
     },
     "tools": {
       "title": "Verktyg och funktioner",
@@ -231,7 +230,9 @@
       "available": "Version {version} är tillgänglig.",
       "install": "Ladda ner och installera",
       "upToDate": "Du är uppdaterad.",
-      "checkError": "Kunde inte söka efter uppdateringar. Är du online?"
+      "checkError": "Kunde inte söka efter uppdateringar. Är du online?",
+      "openSource": "MyDevTools är gratis och öppen källkod (AGPL-3.0).",
+      "github": "Visa på GitHub"
     },
     "dangerZone": {
       "title": "Riskzon",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabriksåterställning",
       "dialogWarning": "Detta raderar permanent allt som är lagrat i appen — valvposter, anteckningar, uppgifter, bokmärken och inställningar, tillsammans med krypteringsnyckeln. Det kan inte ångras. Appen startar om och tar dig genom introduktionen igen.",
       "exportHint": "Valfritt: ladda först ner en krypterad säkerhetskopia. Välj en lösenfras på minst 8 tecken — du behöver den för att återställa.",
-      "passphrasePlaceholder": "Lösenfras för säkerhetskopia",
-      "passphraseTooShort": "Lösenfrasen måste vara minst 8 tecken",
-      "exportButton": "Exportera säkerhetskopia",
-      "exportSuccess": "Säkerhetskopia nedladdad",
-      "exportError": "Export av säkerhetskopia misslyckades",
       "confirmCheckbox": "Jag förstår att alla mina data raderas permanent",
       "confirmButton": "Radera allt och starta om",
       "resetting": "Raderar…",
@@ -265,7 +261,10 @@
       "restoreButton": "Återställ säkerhetskopia",
       "restoring": "Återställer…",
       "restoreSuccess": "Säkerhetskopia återställd",
-      "restoreError": "Återställningen misslyckades — fel lösenfras eller ogiltig fil"
+      "restoreError": "Återställningen misslyckades — fel lösenfras eller ogiltig fil",
+      "confirmPlaceholder": "Bekräfta lösenfras",
+      "passphraseMismatch": "Lösenfraserna matchar inte",
+      "exporting": "Exporterar…"
     },
     "backupCodes": {
       "title": "Reservkoder",
@@ -338,9 +337,9 @@
         "title": "E-postvalidering",
         "description": "Verifiera och validera e-postadresser."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formatera, reparera och utforska JSON som text, träd eller graf."
       },
       "snippetManager": {
         "title": "Kodutdrag",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Rensa sökning",
       "foundTasks": "Hittade {count} {count, plural, one {uppgift} other {uppgifter}}",
       "filterByAllAria": "Filtrera efter alla",
-      "filterByStatusAria": "Filtrera efter {status}"
+      "filterByStatusAria": "Filtrera efter {status}",
+      "showArchived": "Visa arkiverade",
+      "hideArchived": "Dölj arkiverade",
+      "archived": "Arkiverade",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ sök · C lägg till · J/K flytta · ? alla kortkommandon",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Etikett",
+      "project": "Projekt",
+      "clear": "Rensa",
+      "saveView": "Spara vy",
+      "deleteView": "Ta bort vyn ”{name}”",
+      "viewName": "Vyns namn",
+      "viewsHeading": "Vyer",
+      "more": "Fler åtgärder",
+      "save": "Spara",
+      "removeFilter": "Ta bort filtret {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Kopierat!",
       "deleteTask": "Ta bort uppgift",
       "statusHeading": "Status",
-      "editTaskAria": "Redigera uppgift"
+      "editTaskAria": "Redigera uppgift",
+      "startTimer": "Starta timer",
+      "stopTimer": "Stoppa timer",
+      "archive": "Arkivera",
+      "restore": "Återställ",
+      "selectAria": "Markera {title}"
     },
     "editDialog": {
       "title": "Redigera uppgift",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Lägg till en deluppgift...",
       "cancel": "Avbryt",
       "saving": "Sparar...",
-      "saveChanges": "Spara ändringar"
+      "saveChanges": "Spara ändringar",
+      "tagColorAria": "Etikettfärg",
+      "lowContrast": "Låg kontrast ({ratio}:1): vit etikettext kan vara svår att läsa. Sikta på 4.5:1 eller mer.",
+      "errors": {
+        "titleRequired": "Titel krävs",
+        "titleTooLong": "Max 200 tecken",
+        "descriptionTooLong": "Max 2000 tecken",
+        "wholeNumber": "Måste vara ett heltal",
+        "positive": "Måste vara positivt"
+      }
     },
     "export": {
       "title": "Exportera uppgifter",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Projekt uppdaterat",
       "projectUpdateFailedTitle": "Misslyckades att uppdatera projekt",
       "projectDeletedTitle": "Projekt borttaget",
-      "projectDeleteFailedTitle": "Misslyckades att ta bort projekt"
+      "projectDeleteFailedTitle": "Misslyckades att ta bort projekt",
+      "tasksDeletedTitle": "Borttagna uppgifter: {count}"
+    },
+    "due": {
+      "overdue": "Försenad",
+      "today": "Idag",
+      "tomorrow": "Imorgon",
+      "inDays": "{days} d",
+      "daysAgo": "för {days} d sedan",
+      "tooltip": "Förfaller: {date}"
+    },
+    "palette": {
+      "clearFilters": "Rensa alla filter",
+      "listView": "Byt till listvy",
+      "boardView": "Byt till tavelvy"
+    },
+    "projects": {
+      "manage": "Hantera projekt",
+      "newName": "Namn på nytt projekt",
+      "namePlaceholder": "t.ex. Jobb, Privat",
+      "colorAria": "Projektfärg",
+      "add": "Lägg till projekt",
+      "empty": "Inga projekt ännu.",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "editAria": "Redigera {name}",
+      "deleteAria": "Ta bort {name}",
+      "deleteTitle": "Ta bort ”{name}”?",
+      "deleteBody": "Dess uppgifter finns kvar, utan projekt.",
+      "deleteConfirm": "Ta bort projekt"
+    },
+    "shortcuts": {
+      "title": "Kortkommandon",
+      "navigate": "Navigera",
+      "next": "Nästa uppgift",
+      "previous": "Föregående uppgift",
+      "open": "Öppna uppgift",
+      "search": "Sök",
+      "clear": "Rensa markering eller sökning",
+      "create": "Skapa",
+      "quickCreate": "Snabbtillägg i listan",
+      "fullCreate": "Ny uppgift med alla fält",
+      "edit": "Redigera",
+      "select": "Markera uppgift",
+      "selectAll": "Markera alla",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Förfallodatum",
+      "labels": "Etiketter",
+      "delete": "Ta bort",
+      "save": "Spara i panelen"
+    },
+    "picker": {
+      "statusPlaceholder": "Ändra status…",
+      "priorityPlaceholder": "Ange prioritet…",
+      "duePlaceholder": "Ange förfallodatum…",
+      "labelsPlaceholder": "Lägg till eller ta bort etiketter…",
+      "noMatches": "Inga träffar.",
+      "nextWeek": "Nästa vecka",
+      "noDueDate": "Inget förfallodatum",
+      "pickDate": "Välj ett datum",
+      "createLabel": "Skapa etiketten ”{name}”"
+    },
+    "bulk": {
+      "selected": "Markerade: {count}",
+      "archive": "Arkivera / återställ",
+      "clear": "Rensa markering",
+      "deleteTitle": "Ta bort markerade uppgifter ({count})?",
+      "deleteBody": "Det går inte att ångra.",
+      "cancel": "Avbryt"
+    },
+    "quickCreate": {
+      "placeholder": "Uppgiftens titel",
+      "hint": "Enter lägger till · ⌘/Ctrl+Enter för alla fält · Esc stänger"
+    },
+    "assignee": {
+      "assign": "Tilldela",
+      "assignedTo": "Tilldelad {name}",
+      "unassigned": "Ej tilldelad",
+      "assignTo": "Tilldela till…",
+      "loading": "Läser in…",
+      "noMembers": "Inga medlemmar hittades."
+    },
+    "lazy": {
+      "loadFailed": "Det gick inte att läsa in den här delen. Appen kan ha uppdaterats sedan du öppnade den.",
+      "reload": "Läs in igen"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "i {parentTitle}",
       "untitled": "Namnlös",
       "addSubPage": "Lägg till undersida",
-      "delete": "Ta bort",
-      "deleteConfirmTitle": "Ta bort anteckning?",
-      "deleteConfirmDescription": "Är du säker på att du vill ta bort \"{title}\"? Denna åtgärd kan inte ångras.",
       "cancel": "Avbryt",
-      "confirmDelete": "Ta bort",
       "noteOptionsAria": "Anteckningsalternativ",
       "hideSidebarAria": "Dölj sidopanel",
       "expand": "Expandera",
@@ -661,7 +773,13 @@
       "newNote": "Ny anteckning",
       "importMd": "Importera Markdown",
       "importTooLarge": "{name} är större än 5 MB",
-      "deleteSubpages": "Undersidor som också tas bort: {count}"
+      "trash": "Papperskorg",
+      "trashConfirmTitle": "Flytta till papperskorgen?",
+      "trashConfirmDescription": "”{title}” flyttas till papperskorgen. Du kan återställa den därifrån.",
+      "subpagesToTrash": "Undersidor som följer med: {count}",
+      "moveToTrash": "Flytta till papperskorgen",
+      "movedToTrash": "Flyttad till papperskorgen",
+      "undo": "Ångra"
     },
     "editor": {
       "emptyState": "Välj en anteckning eller skapa en ny för att komma igång.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Välj en mall",
       "noSuchNote": "Ingen anteckning med titeln ”{title}”",
       "placeholder": "Skriv något, tryck / för kommandon, ⌘-klicka på [[Titel]] för att öppna en anteckning",
-      "notSaved": "Inte sparat. Klicka på Spara för att försöka igen"
+      "notSaved": "Inte sparat. Klicka på Spara för att försöka igen",
+      "templateApplied": "Mall tillämpad",
+      "undo": "Ångra"
     },
     "context": {
       "defaultTitle": "Namnlös",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Sök mål…",
       "root": "Översta nivån",
       "noMatches": "Inga träffar"
+    },
+    "trash": {
+      "title": "Papperskorg",
+      "description": "Raderade anteckningar ligger kvar här tills du raderar dem permanent.",
+      "empty": "Papperskorgen är tom",
+      "deletedOn": "Raderad {date}",
+      "subPages": "Undersidor: {count}",
+      "restore": "Återställ",
+      "deleteForever": "Radera permanent",
+      "confirmDeleteForever": "Radera permanent",
+      "emptyTrash": "Töm papperskorgen",
+      "confirmEmpty": "Ja, töm papperskorgen",
+      "loadFailed": "Det gick inte att läsa in papperskorgen"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Börja från noll"
+      },
+      "meeting": {
+        "label": "Mötesanteckningar",
+        "description": "Deltagare, agenda, åtgärder"
+      },
+      "daily": {
+        "label": "Dagbok",
+        "description": "Mål, anteckningar, reflektion"
+      },
+      "bug": {
+        "label": "Felrapport",
+        "description": "Sammanfattning, steg, förväntat och faktiskt"
+      },
+      "headings": {
+        "attendees": "Deltagare",
+        "agenda": "Agenda",
+        "notes": "Anteckningar",
+        "actionItems": "Åtgärder",
+        "goals": "Dagens mål",
+        "reflection": "Reflektion",
+        "summary": "Sammanfattning",
+        "steps": "Steg för att återskapa",
+        "expected": "Förväntat beteende",
+        "actual": "Faktiskt beteende",
+        "fix": "Lösning / anteckningar"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Återanvända",
         "noUrl": "Ingen URL",
         "tagsHeading": "Taggar",
-        "allTags": "Alla taggar"
+        "allTags": "Alla taggar",
+        "favorites": "Favoriter",
+        "old": "1 år eller äldre",
+        "breached": "Läckta"
       },
       "searchPlaceholderMobile": "Sök i ditt valv...",
       "searchPlaceholderDesktop": "Sök i valvet...",
@@ -782,7 +949,20 @@
       "ageAging": "3mån+",
       "ageOld": "6mån+",
       "ageCritical": "1år+",
-      "clipboardClears": "Urklipp töms om {seconds}s"
+      "clipboardClears": "Urklipp töms om {seconds}s",
+      "sortName": "Namn",
+      "sortDate": "Senast uppdaterad",
+      "sortStrength": "Styrka",
+      "sortAria": "Sortera lösenord",
+      "breachCheck": "Läckagekontroll",
+      "breachCheckTitle": "Kontrollera lösenord mot kända dataläckor",
+      "more": "Fler åtgärder",
+      "reset": "Återställ",
+      "shortcutsHint": "J/K flytta · ⌘/Ctrl+C kopiera lösenord · O öppna webbplats · ? alla kortkommandon",
+      "undecryptable": "Poster som inte kunde dekrypteras: {count}. De behålls som de är och raderas inte.",
+      "emptyHint": "Lägg till ditt första lösenord eller importera från en annan lösenordshanterare.",
+      "deleteDialogUndo": "Du kan ångra direkt efteråt.",
+      "listAria": "Lösenord"
     },
     "toasts": {
       "copiedPassword": "Lösenord kopierat till urklipp",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP-kod kopierad till urklipp",
       "copyFailed": "Kunde inte kopiera till urklipp",
       "wrongMasterPassword": "Fel huvudlösenord",
-      "importedPartial": "{imported} importerade, {failed} misslyckades"
+      "importedPartial": "{imported} importerade, {failed} misslyckades",
+      "undo": "Ångra",
+      "restoreFailed": "Det gick inte att återställa lösenordet"
     },
     "form": {
       "addTitle": "Lägg till nytt lösenord",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Misslyckades att uppdatera lösenord",
       "totpTooShort": "TOTP-hemligheten är för kort (minst 8 tecken)",
       "totpNotBase32": "TOTP-hemligheten måste vara Base32 (A–Z, 2–7)",
-      "removeTag": "Ta bort tagg {tag}"
+      "removeTag": "Ta bort tagg {tag}",
+      "totpLabel": "2FA-/TOTP-hemlighet (valfritt)",
+      "totpHint": "Klistra in Base32-hemligheten från tjänstens 2FA-inställningssida. Lagras krypterad.",
+      "showPassword": "Visa lösenord",
+      "hidePassword": "Dölj lösenord"
     },
     "security": {
       "vaultHealth": "Valvhälsa",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Kopiera användarnamn",
       "openUrl": "Öppna URL",
-      "strength": "Styrka"
+      "strength": "Styrka",
+      "passwordChanged": "Lösenord ändrat {date}",
+      "showNotes": "Visa anteckningar",
+      "hideNotes": "Dölj anteckningar"
     },
     "swipeable": {
       "copy": "Kopiera",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Kunde inte kontrolleras: {count}",
       "unknownBody": "Dessa verifierades inte eftersom uppslagningen misslyckades. Betrakta dem som okända, inte som säkra.",
       "useGenerator": "Använd lösenordsgeneratorn för att skapa starka ersättare.",
-      "checkAgain": "Kontrollera igen"
+      "checkAgain": "Kontrollera igen",
+      "showEntry": "Visa {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopiera 2FA-kod",
+      "copyUsername": "Kopiera användarnamn",
+      "copyPassword": "Kopiera lösenord",
+      "reveal": "Visa",
+      "hide": "Dölj",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "totp": "2FA-kod",
+      "website": "Webbplats",
+      "openAndCopy": "Öppna och kopiera lösenord",
+      "tags": "Taggar",
+      "notes": "Anteckningar",
+      "history": "Lösenordshistorik",
+      "historyReplaced": "Ersatt {date}",
+      "created": "Skapad {date}",
+      "updated": "Uppdaterad {date}",
+      "passwordChanged": "Lösenord ändrat {date}",
+      "favorite": "Lägg till i favoriter",
+      "unfavorite": "Ta bort från favoriter",
+      "favoriteBadge": "Favorit",
+      "edit": "Redigera",
+      "more": "Fler åtgärder",
+      "breached": "Hittad i en läcka",
+      "emptyTitle": "Inget lösenord valt",
+      "emptyHint": "Välj ett i listan eller tryck N för att lägga till."
+    },
+    "shortcuts": {
+      "title": "Kortkommandon",
+      "navigate": "Navigera",
+      "next": "Nästa post",
+      "previous": "Föregående post",
+      "search": "Sök",
+      "clear": "Rensa sökning eller sluta redigera",
+      "copy": "Kopiera",
+      "copyPassword": "Kopiera lösenord",
+      "copyUsername": "Kopiera användarnamn",
+      "copyTotp": "Kopiera 2FA-kod",
+      "openSite": "Öppna webbplats och kopiera lösenord",
+      "actions": "Åtgärder",
+      "newEntry": "Nytt lösenord",
+      "edit": "Redigera",
+      "favorite": "Favorit",
+      "delete": "Ta bort",
+      "save": "Spara under redigering",
+      "lock": "Lås valvet"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Laddar dina uppsättningar…",
       "emptyTitle": "Inga miljöuppsättningar ännu",
       "emptyHint": "Skapa en uppsättning för varje projekt och miljö (t.ex. produktions-API-nycklar). Allt krypteras i webbläsaren före uppladdning.",
-      "searchPlaceholder": "Sök projekt, miljö, taggar, anteckningar…",
+      "searchPlaceholder": "Sök projekt, variabelnamn, taggar, anteckningar...",
       "tagFilterPlaceholder": "Filtrera på tagg",
       "allProjects": "Alla projekt",
       "projectsHeading": "Projekt",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Uppsättningar som inte kunde dekrypteras: {count}. De döljs här och lämnas orörda."
     },
     "toasts": {
       "copiedDotEnv": ".env kopierat till urklipp",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Visa värden",
+      "hideValues": "Dölj värden",
+      "discardTitle": "Ignorera ändringar?",
+      "discardDescription": "Den här miljöuppsättningen har osparade ändringar. Stäng utan att spara?",
+      "discardConfirm": "Ignorera",
+      "keepEditing": "Fortsätt redigera",
+      "keyMissing": "Lägg till en nyckel eller rensa värdet",
+      "keyInvalid": "Använd bokstäver, siffror, _ . eller - och börja inte med en siffra",
+      "keyDuplicate": "Den här nyckeln används redan ovan",
+      "toastFixRows": "Rätta de markerade variablerna innan du sparar",
+      "removeRow": "Ta bort variabel",
+      "removeTag": "Ta bort tagg {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "API-nycklar",
+    "loadFailed": "Det gick inte att läsa in API-nycklar",
+    "unreadable": "Nycklar som inte kunde dekrypteras: {count}. De döljs här och lämnas orörda.",
+    "env": {
+      "development": "Utveckling",
+      "staging": "Staging",
+      "production": "Produktion"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Alla nycklar",
+      "envHeading": "Miljö",
+      "searchPlaceholder": "Sök efter namn, miljö eller anteckningar…",
+      "sortLabel": "Sortera efter",
+      "sortUpdated": "Senast uppdaterade",
+      "sortName": "Namn (A–Ö)",
+      "sortEnv": "Miljö",
+      "add": "Lägg till API-nyckel",
+      "emptyTitle": "Inga API-nycklar än",
+      "emptyHint": "Lägg till din första nyckel: ett namn, värdet och dess miljö. Den krypteras i ett lokalt valv på den här enheten. Använd den i API-klientens förfrågningar som {example}.",
+      "noMatchesTitle": "Inga träffar",
+      "noMatchesHint": "Prova en annan sökning eller ett annat miljöfilter.",
+      "untitled": "Namnlös",
+      "key": "Nyckel",
+      "secret": "Hemlighet",
+      "actions": "Åtgärder",
+      "edit": "Redigera",
+      "copyKey": "Kopiera nyckel",
+      "copySecret": "Kopiera hemlighet",
+      "copyReference": "Kopiera referens",
+      "copySecretReference": "Kopiera hemlighetsreferens",
+      "delete": "Radera",
+      "showKey": "Visa nyckel",
+      "hideKey": "Dölj nyckel",
+      "showSecret": "Visa hemlighet",
+      "hideSecret": "Dölj hemlighet",
+      "revealHint": "Visa (döljs igen efter {seconds} s)",
+      "deleteTitle": "Radera den här API-nyckeln?",
+      "deleteDescription": "”{name}” tas bort permanent, och förfrågningar som använder {reference} kommer inte längre att lösas upp. Det går inte att ångra.",
+      "cancel": "Avbryt",
+      "confirmDelete": "Radera"
+    },
+    "toasts": {
+      "keyCopied": "Nyckeln har kopierats",
+      "secretCopied": "Hemligheten har kopierats",
+      "referenceCopied": "Referensen har kopierats",
+      "copyFailed": "Det gick inte att kopiera till urklipp",
+      "clipboardClears": "Urklipp rensas om {seconds} s",
+      "deleted": "API-nyckeln har raderats",
+      "deleteFailed": "Det gick inte att radera API-nyckeln",
+      "saved": "API-nyckeln har sparats",
+      "saveFailed": "Det gick inte att spara API-nyckeln",
+      "updated": "API-nyckeln har uppdaterats",
+      "updateFailed": "Det gick inte att uppdatera API-nyckeln",
+      "required": "Namn och API-nyckel krävs",
+      "fixName": "Rätta namnet innan du sparar"
+    },
+    "form": {
+      "addTitle": "Lägg till API-nyckel",
+      "addDescription": "Krypterad och lagrad på din enhet.",
+      "editTitle": "Redigera API-nyckel",
+      "editDescription": "Krypteras om när du sparar.",
+      "name": "Namn",
+      "namePlaceholder": "t.ex. GitHub PAT, Stripe live",
+      "nameDuplicate": "En annan nyckel använder redan det här namnet, så {reference} skulle bli tvetydig.",
+      "nameBraces": "Namn får inte innehålla klammerparenteser.",
+      "renameWarning": "Förfrågningar och terminaler som använder {reference} kommer inte längre att lösas upp.",
+      "environment": "Miljö",
+      "envHint": {
+        "development": "Säker för lokal testning",
+        "staging": "Förproduktionsmiljö",
+        "production": "Live: hantera varsamt"
+      },
+      "apiKey": "API-nyckel",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / osv.",
+      "secret": "Hemlighet",
+      "optional": "(valfritt)",
+      "secretPlaceholder": "Signeringshemlighet, webhook-hemlighet…",
+      "notes": "Anteckningar",
+      "notesPlaceholder": "Behörigheter, utgångsdatum, ägare…",
+      "cancel": "Avbryt",
+      "save": "Spara API-nyckel",
+      "saveChanges": "Spara ändringar",
+      "saving": "Sparar…",
+      "discardTitle": "Ignorera ändringar?",
+      "discardDescription": "Den här API-nyckeln har osparade ändringar. Stäng utan att spara?",
+      "discardConfirm": "Ignorera",
+      "keepEditing": "Fortsätt redigera"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "E-postvalidering",
-      "description": "Verifiera och validera e-postadresser för syntax, domän och leveransbarhet."
+      "description": "Kontrollera formatet på en e-postadress och om domänen kan ta emot e-post."
     },
     "tabs": {
       "single": "Enskild verifiering",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Enskild e-postverifiering",
-      "cardDescription": "Ange en e-postadress för att kontrollera leveransbarhet och rykte.",
       "placeholder": "Ange e-postadress...",
       "clearAria": "Rensa e-post",
       "validate": "Validera",
       "validating": "Validerar...",
-      "formatError": "Ange en giltig e-postadress"
+      "intro": "Kontrollerar formatet och domänens e-postservrar. Den kontaktar inte e-postservern, så den kan inte bekräfta att en viss brevlåda finns."
     },
     "toasts": {
       "errorTitle": "Fel",
-      "enterEmail": "Ange en e-postadress",
-      "invalidFormatTitle": "Ogiltigt e-postformat",
-      "invalidFormatDescription": "Ange en giltig e-postadress",
-      "validateFailedDescription": "Ett fel uppstod vid validering av e-postadressen",
       "noEmailsTitle": "Inga e-postadresser hittades",
-      "noEmailsDescription": "Kontrollera att din Excel-fil har en 'email'-kolumn.",
-      "fileTooLargeTitle": "Filen är för stor",
-      "fileTooLargeDescription": "Hittade {total} e-postadresser. Bara de första 4000 kommer att valideras.",
+      "noEmailsDescription": "Inga e-postadresser hittades.",
       "successTitle": "Lyckades",
       "successValidated": "Validerade {count} e-postadresser.",
       "batchFailedTitle": "Massvalidering misslyckades",
       "batchFailedDescription": "Ett fel uppstod vid bearbetning av massvalidering.",
-      "noExportTitle": "Ingen data att exportera",
-      "noExportValidOnly": "Inga giltiga e-postadresser hittades att exportera.",
       "noExportAll": "Inga resultat att exportera.",
       "exportSuccessTitle": "Export lyckades",
       "exportSuccessExcelAll": "Exporterade {count} e-postadresser till Excel.",
-      "exportSuccessExcelValid": "Exporterade {count} giltiga e-postadresser till Excel.",
       "exportSuccessCsvAll": "Exporterade {count} e-postadresser till CSV.",
-      "exportSuccessCsvValid": "Exporterade {count} giltiga e-postadresser till CSV."
-    },
-    "disposableAlert": {
-      "title": "Engångs-e-post upptäckt",
-      "description": "Denna e-postadress tillhör en engångs-e-postleverantör. Den kan vara tillfällig eller osäker."
+      "cancelled": "Avbrutet. Kontrollerade adresser: {count}",
+      "copied": "Kopierade adresser: {count}"
     },
     "score": {
       "reliabilityTitle": "Tillförlitlighetspoäng",
       "scoreLabel": "Poäng"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntax giltig",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Verifierar att domännamnet i e-postadressen faktiskt finns",
       "mxLabel": "MX-poster hittade",
       "mxTooltip": "Kontrollerar om domänen har MX-poster (mail exchange) konfigurerade för att ta emot e-post",
-      "mailboxLabel": "Brevlåda finns",
-      "mailboxTooltip": "Verifierar att den specifika brevlådan/kontot finns på e-postservern",
       "disposableLabel": "Engångs-e-post",
       "disposableTooltip": "Indikerar om denna e-post tillhör en tillfällig/engångs-e-posttjänst (kan vara riskabel)",
       "roleBasedLabel": "Rollbaserad e-post",
-      "roleBasedTooltip": "Identifierar om detta är en rollbaserad e-post (t.ex. support@, info@) snarare än en personlig adress"
+      "roleBasedTooltip": "Identifierar om detta är en rollbaserad e-post (t.ex. support@, info@) snarare än en personlig adress",
+      "notChecked": "Inte kontrollerad",
+      "freeProviderLabel": "Gratis e-postleverantör",
+      "freeProviderTooltip": "Visar om adressen tillhör en gratis konsumenttjänst som Gmail eller Outlook i stället för en företagsdomän"
     },
     "copy": {
       "emailCopied": "E-post kopierad!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Släpp din fil här",
       "dragHere": "Dra och släpp din fil här",
-      "uploadHint": "Ladda upp en .xlsx-, .xls- eller .csv-fil med en 'email'-kolumn för att validera upp till 4000 e-postadresser.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Ladda upp en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser hittas i alla kolumner. Upp till {max} kontrolleras.",
       "selectFile": "Välj fil",
-      "downloadTemplate": "Ladda ner mall"
+      "cancel": "Avbryt",
+      "pasteLabel": "Eller klistra in adresser",
+      "pastePlaceholder": "En adress per rad, eller valfri text som innehåller adresser",
+      "validateCount": "Validera ({count})"
     },
     "bulkLoading": {
       "title": "Validerar e-postadresser...",
-      "batchProgress": "Bearbetar batch {current} av {total}..."
+      "progress": "{done} av {total} kontrollerade"
     },
     "stats": {
-      "totalProcessed": "Totalt bearbetade",
-      "valid": "Giltiga",
-      "risky": "Riskfyllda",
-      "invalid": "Ogiltiga"
+      "totalProcessed": "Totalt bearbetade"
     },
     "results": {
-      "detailedTitle": "Detaljerade resultat",
       "searchPlaceholder": "Sök e-postadresser...",
       "newVerification": "Ny verifiering",
-      "exportAll": "Exportera alla",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exportera giltiga ({count})"
+      "duplicates": "Dubbletter borttagna: {count}",
+      "truncated": "Endast de första {max} av {total} adresser kontrollerades.",
+      "retryFailed": "Försök igen med ej kontrollerade ({count})",
+      "copyEmails": "Kopiera adresser",
+      "export": "Exportera"
     },
     "showingResults": "Visar {shown} av {total} resultat",
     "table": {
       "email": "E-post",
       "status": "Status",
       "score": "Poäng",
-      "checks": "Kontroller"
-    },
-    "noSearchResults": "Inga resultat hittades som matchar \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domän",
-      "mx": "MX",
-      "mailbox": "Brevlåda"
+      "reason": "Orsak",
+      "provider": "E-postleverantör"
     },
     "exportColumns": {
       "email": "E-post",
@@ -1145,19 +1468,50 @@
       "syntax": "Syntax",
       "domain": "Domän",
       "mx": "MX",
-      "mailbox": "Brevlåda",
       "disposable": "Engångs",
       "roleBased": "Rollbaserad",
-      "valid": "Giltig",
-      "invalid": "Ogiltig",
       "yes": "Ja",
-      "no": "Nej"
+      "no": "Nej",
+      "reason": "Orsak",
+      "freeProvider": "Gratis leverantör",
+      "provider": "E-postleverantör",
+      "suggestion": "Förslag"
     },
     "sheets": {
-      "validEmails": "Giltiga e-postadresser",
-      "results": "Resultat",
-      "template": "Mall"
-    }
+      "results": "Resultat"
+    },
+    "status": {
+      "VALID": "Giltig",
+      "RISKY": "Riskabel",
+      "INVALID": "Ogiltig",
+      "UNKNOWN": "Inte kontrollerad"
+    },
+    "reason": {
+      "ok": "Formatet är korrekt och domänen tar emot e-post.",
+      "syntax": "Adressen är inte rätt skriven.",
+      "noDomain": "Domänen finns inte.",
+      "noMail": "Domänen uppger att den inte tar emot e-post.",
+      "implicitMx": "Domänen finns men har inga e-postservrar. E-post kan ändå levereras till dess webbadress.",
+      "disposable": "Tillfällig adress från en engångstjänst för e-post.",
+      "roleBased": "Går att leverera till, men är en delad rolladress, inte en person.",
+      "lookupFailed": "Domänen kunde inte slås upp. Kontrollera din internetanslutning och försök igen."
+    },
+    "syntax": {
+      "missingAt": "Adressen saknar @-tecken.",
+      "emptyLocal": "Det står inget före @-tecknet.",
+      "emptyDomain": "Det står inget efter @-tecknet.",
+      "tooLong": "Adressen är längre än 254 tecken.",
+      "localTooLong": "Delen före @ är längre än 64 tecken.",
+      "localChars": "Delen före @ har ett mellanslag eller ett tecken som inte är tillåtet.",
+      "localDots": "Delen före @ får inte börja eller sluta med punkt, eller ha två punkter i rad.",
+      "domainTooLong": "Domänen är längre än 253 tecken.",
+      "domainLabel": "Domänen har en tom del eller ett tecken som inte är tillåtet.",
+      "noTld": "Domänen behöver en ändelse som .com."
+    },
+    "suggestion": "Menade du {email}?",
+    "retry": "Försök igen",
+    "mailServers": "E-postservrar",
+    "noResults": "Inga adresser matchar."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Upphör: {value}",
       "scriptErrors": "Skriptfel",
       "assertions": "Påståenden",
-      "console": "Konsol"
+      "console": "Konsol",
+      "retry": "Försök igen",
+      "failure": {
+        "noResponse": "Inget svar",
+        "failedAfter": "Misslyckades efter {ms} ms",
+        "details": "Detaljer",
+        "copyError": "Kopiera fel",
+        "kinds": {
+          "dns": {
+            "title": "Kunde inte slå upp värden",
+            "hint": "Värdnamnet kunde inte slås upp. Kontrollera URL:en, din DNS eller VPN."
+          },
+          "refused": {
+            "title": "Anslutning nekad",
+            "hint": "Inget lyssnar på den här adressen. Kontrollera porten och att servern körs."
+          },
+          "timeout": {
+            "title": "Tidsgränsen överskreds",
+            "hint": "Servern svarade inte i tid. Höj tidsgränsen eller kontrollera servern."
+          },
+          "tls": {
+            "title": "TLS- eller certifikatfel",
+            "hint": "Den säkra anslutningen misslyckades. Kontrollera certifikatet, eller stäng av SSL-verifiering för den här begäran om du litar på servern."
+          },
+          "proxy": {
+            "title": "Proxyfel",
+            "hint": "Den konfigurerade proxyn misslyckades eller nekade anslutningen. Kontrollera proxyn i nätverksinställningarna."
+          },
+          "connection": {
+            "title": "Anslutningen misslyckades",
+            "hint": "Anslutningen återställdes eller nätverket går inte att nå."
+          },
+          "redirect": {
+            "title": "Omdirigeringsfel",
+            "hint": "För många omdirigeringar, eller en omdirigering till en ogiltig adress."
+          },
+          "body": {
+            "title": "Svaret avbröts",
+            "hint": "Anslutningen bröts medan svaret laddades ned."
+          },
+          "tooLarge": {
+            "title": "Svaret är för stort",
+            "hint": "Svaret är större än appen kan läsa in."
+          },
+          "invalidRequest": {
+            "title": "Begäran kunde inte skickas",
+            "hint": "Något i begäran är ogiltigt, till exempel en header, metoden, en certifikatfil eller innehållet."
+          },
+          "other": {
+            "title": "Begäran misslyckades",
+            "hint": "Inget svar togs emot."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Ny flik",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-formaterare",
-    "description": "Formatera, validera och redigera JSON i text- och trädvy.",
-    "documentNameText": "Textdokument {n}",
-    "documentNameTree": "Träddokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Ny",
     "copy": "Kopiera",
     "save": "Spara",
-    "load": "Ladda",
     "saving": "Sparar...",
-    "leftDocNameLabel": "Namn på vänstra dokumentet",
-    "rightDocNameLabel": "Namn på högra dokumentet",
-    "toastCopiedText": "Textpanelen kopierad",
-    "toastCopiedTree": "Trädpanelen kopierad",
     "toastCopyFailed": "Kunde inte kopiera JSON",
     "toastSaved": "Dokument sparat",
     "toastSaveFailed": "Kunde inte spara dokument",
@@ -2948,11 +3347,217 @@
     "compact": "Komprimera",
     "sortKeys": "Sortera nycklar",
     "repair": "Reparera",
-    "query": "Fråga",
     "toastInvalidJson": "Ogiltig JSON",
     "toastAlreadyValid": "JSON är redan giltig",
     "toastRepaired": "JSON reparerad",
-    "toastRepairFailed": "Kunde inte reparera JSON"
+    "toastRepairFailed": "Kunde inte reparera JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Träd",
+      "convert": "Konvertera",
+      "table": "Tabell",
+      "chart": "Diagram",
+      "query": "Fråga",
+      "compare": "Jämför",
+      "schema": "Schema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Giltig JSON",
+      "invalid": "Ogiltig JSON",
+      "empty": "Tom",
+      "cursor": "Rad {line}, kol {column}",
+      "lines": "Rader: {count}",
+      "size": "Storlek: {size}",
+      "minified": "Minifierad: {size}",
+      "tokens": "Tokens (uppskattning): ~{count}",
+      "processing": "Bearbetar…",
+      "nodes": "Värden: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspektera",
+      "expand": "Expandera",
+      "collapse": "Dölj"
+    },
+    "description": "Formatera, reparera och utforska JSON som text, träd eller graf.",
+    "documentName": "Namnlös {n}",
+    "toastCopied": "Kopierat",
+    "openFile": "Öppna fil",
+    "saveFile": "Spara till fil",
+    "savedDocuments": "Sparade dokument",
+    "savedEmpty": "Inga sparade dokument ännu.",
+    "loading": "Läser in…",
+    "closeDocument": "Stäng",
+    "closedToast": "Stängde {name}",
+    "undo": "Ångra",
+    "rename": "Dubbelklicka för att byta namn",
+    "indent": "Indrag",
+    "indent2": "2 blanksteg",
+    "indent4": "4 blanksteg",
+    "indentTab": "Tabb",
+    "toastOpenFailed": "Det gick inte att öppna dokumentet",
+    "convert": {
+      "string": "Escapad sträng",
+      "jsObject": "JavaScript-objekt",
+      "openAsDocument": "Öppna som nytt dokument",
+      "exportExcel": "Exportera till Excel",
+      "notTabular": "CSV och Excel kräver ett objekt eller en array av objekt.",
+      "detected": "Det här ser ut som {format}.",
+      "toJson": "Konvertera till JSON",
+      "failed": "Det gick inte att konvertera",
+      "empty": "Klistra in JSON för att konvertera det.",
+      "lossyXml": "XML saknar arrayer och värdetyper, så det går kanske inte att konvertera tillbaka till samma JSON.",
+      "lossyCsv": "Nästlade värden plattas ut till kolumnnamn med punkter."
+    },
+    "generate": "Generera exempeldata",
+    "sampleKinds": {
+      "users": "Användare",
+      "products": "Produkter",
+      "orders": "Beställningar"
+    },
+    "table": {
+      "field": "Fält",
+      "empty": "Inget att visa som tabell.",
+      "source": "Datakälla",
+      "search": "Sök rader",
+      "flatten": "Platta ut",
+      "transpose": "Transponera",
+      "rows": "Rader: {count}",
+      "filter": "Filter",
+      "resize": "Ändra kolumnbredd"
+    },
+    "chart": {
+      "type": "Diagramtyp",
+      "types": {
+        "bar": "Stapel",
+        "hbar": "Liggande stapel",
+        "line": "Linje",
+        "area": "Yta",
+        "pie": "Cirkel",
+        "donut": "Munk"
+      },
+      "label": "Etikettkolumn",
+      "rowNumber": "Radnummer",
+      "values": "Värden",
+      "sort": "Sortera",
+      "sorts": {
+        "original": "Ursprunglig ordning",
+        "desc": "Hög till låg",
+        "asc": "Låg till hög",
+        "label": "A till Ö"
+      },
+      "top": "Visa",
+      "all": "Alla",
+      "topN": "Topp {count}",
+      "legend": "Förklaring",
+      "grid": "Rutnät",
+      "sum": "Summa: {value}",
+      "avg": "Medelvärde: {value}",
+      "min": "Min: {value}",
+      "max": "Max: {value}",
+      "noNumbers": "Inga numeriska kolumner att visa i diagram.",
+      "other": "Övrigt"
+    },
+    "query": {
+      "matches": "Träffar: {count}",
+      "recent": "Senaste frågor",
+      "examples": "Exempel:",
+      "empty": "Skriv en fråga för att filtrera eller omforma dokumentet."
+    },
+    "compare": {
+      "pick": "Jämför med…",
+      "normalize": "Sortera nycklar och formatera",
+      "ignoreOrder": "Ignorera ordning i arrayer",
+      "ignoreSpace": "Ignorera blanksteg",
+      "formatBoth": "Formatera båda",
+      "swap": "Byt sida",
+      "identical": "Dokumenten är identiska.",
+      "added": "Tillagda: {count}",
+      "removed": "Borttagna: {count}",
+      "changed": "Ändrade: {count}",
+      "needValid": "Båda sidor måste vara giltig JSON för att jämföras.",
+      "hint": "Välj ett annat öppet dokument eller klistra in JSON på högra sidan.",
+      "filter": "Visa eller dölj den här typen av ändring",
+      "previous": "Föregående skillnad",
+      "next": "Nästa skillnad",
+      "copySummary": "Kopiera sammanfattning"
+    },
+    "schema": {
+      "pick": "Schemadokument…",
+      "generate": "Generera schema",
+      "badSchema": "Det här dokumentet är inte ett giltigt JSON Schema",
+      "hint": "Välj ett öppet dokument som innehåller ett JSON Schema, eller generera ett från det här dokumentet.",
+      "valid": "Giltigt enligt schemat.",
+      "errors": "Problem: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspektera",
+      "search": "Sök",
+      "close": "Stäng panelen",
+      "toggle": "Inspektionspanel"
+    },
+    "inspect": {
+      "noDocument": "Dokumentet är tomt eller är inte giltig JSON.",
+      "empty": "Markera ett värde i valfri vy för att inspektera det.",
+      "parent": "Överordnad",
+      "key": "Nyckel",
+      "type": "Typ",
+      "types": {
+        "object": "Objekt",
+        "array": "Array",
+        "string": "Sträng",
+        "number": "Tal",
+        "boolean": "Boolesk",
+        "null": "Null"
+      },
+      "length": "Längd",
+      "children": "Underordnade",
+      "size": "Storlek",
+      "validation": "Schema",
+      "value": "Värde",
+      "tooLarge": "För stort för att redigeras här. Redigera i källkodsredigeraren.",
+      "apply": "Använd",
+      "revert": "Återställ",
+      "addItem": "Lägg till objekt",
+      "addProperty": "Lägg till egenskap",
+      "duplicate": "Duplicera",
+      "delete": "Ta bort",
+      "edited": "Dokumentet har ändrats"
+    },
+    "search": {
+      "placeholder": "Sök efter nycklar, värden eller $.path",
+      "caseSensitive": "Skilj på versaler och gemener",
+      "exact": "Hela värdet",
+      "regex": "Reguljärt uttryck",
+      "results": "Resultat: {count}",
+      "hint": "Söker i alla nycklar och värden. Börja med $ för att söka i sökvägar.",
+      "capped": "Visar de första {count} resultaten."
+    },
+    "wordWrap": "Radbrytning",
+    "readOnly": "Skrivskyddad"
   },
   "SnippetManager": {
     "title": "Snippethanterare",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Ingen rad ändrades — den kan ha tagits bort, eller hade redan det värdet.",
       "toastRowsMatched": "{count} rader matchade — inget ändrades, eftersom filtret inte är unikt."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-visualiserare",
-    "subtitle": "Utforska JSON som en interaktiv nodgraf",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-testare",
@@ -3691,5 +4263,11 @@
     "committed": "Commit:ade {sha}",
     "nothingStaged": "Köa en fil först",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Gillar du MyDevTools?",
+    "body": "MyDevTools är gratis och öppen källkod. En stjärna på GitHub hjälper andra utvecklare att hitta det.",
+    "star": "Ge en stjärna på GitHub",
+    "later": "Kanske senare"
   }
 }

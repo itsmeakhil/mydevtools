@@ -5,7 +5,7 @@
     "apiClient": "API-клиент",
     "passwordManager": "Менеджер паролей",
     "environmentManager": "Менеджер окружений",
-    "jsonFormatter": "Форматировщик JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Валидатор email",
     "nosqlExplorer": "Обозреватель баз данных",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Изменить",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Добавить фото",
+      "changePhoto": "Изменить фото",
+      "removePhoto": "Удалить фото",
+      "photoError": "Не удалось прочитать это изображение."
     },
     "tools": {
       "title": "Инструменты и функции",
@@ -231,7 +230,9 @@
       "available": "Доступна версия {version}.",
       "install": "Скачать и установить",
       "upToDate": "У вас последняя версия.",
-      "checkError": "Не удалось проверить обновления. Вы онлайн?"
+      "checkError": "Не удалось проверить обновления. Вы онлайн?",
+      "openSource": "MyDevTools бесплатен и имеет открытый исходный код (AGPL-3.0).",
+      "github": "Открыть на GitHub"
     },
     "dangerZone": {
       "title": "Опасная зона",
@@ -240,11 +241,6 @@
       "dialogTitle": "Сброс к заводским настройкам",
       "dialogWarning": "Это навсегда удалит всё, что хранится в приложении — записи хранилища, заметки, задачи, закладки и настройки, а также ключ шифрования. Действие нельзя отменить. Приложение перезапустится, и вы снова пройдёте начальную настройку.",
       "exportHint": "Необязательно: сначала скачайте зашифрованную резервную копию. Придумайте парольную фразу не короче 8 символов — она понадобится для восстановления.",
-      "passphrasePlaceholder": "Парольная фраза резервной копии",
-      "passphraseTooShort": "Парольная фраза должна содержать не менее 8 символов",
-      "exportButton": "Экспортировать резервную копию",
-      "exportSuccess": "Резервная копия скачана",
-      "exportError": "Не удалось экспортировать резервную копию",
       "confirmCheckbox": "Я понимаю, что все мои данные будут удалены безвозвратно",
       "confirmButton": "Стереть всё и перезапустить",
       "resetting": "Удаление…",
@@ -265,7 +261,10 @@
       "restoreButton": "Восстановить резервную копию",
       "restoring": "Восстановление…",
       "restoreSuccess": "Резервная копия восстановлена",
-      "restoreError": "Восстановление не удалось — неверная фраза или повреждённый файл копии"
+      "restoreError": "Восстановление не удалось — неверная фраза или повреждённый файл копии",
+      "confirmPlaceholder": "Подтвердите парольную фразу",
+      "passphraseMismatch": "Парольные фразы не совпадают",
+      "exporting": "Экспорт…"
     },
     "backupCodes": {
       "title": "Резервные коды",
@@ -338,9 +337,9 @@
         "title": "Валидатор email",
         "description": "Проверяйте и валидируйте адреса электронной почты."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Форматируйте, исправляйте и изучайте JSON как текст, дерево или граф."
       },
       "snippetManager": {
         "title": "Фрагменты кода",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Очистить поиск",
       "foundTasks": "Найдено {count} {count, plural, one {задача} few {задачи} other {задач}}",
       "filterByAllAria": "Фильтр: Все",
-      "filterByStatusAria": "Фильтр по статусу: {status}"
+      "filterByStatusAria": "Фильтр по статусу: {status}",
+      "showArchived": "Показать архивные",
+      "hideArchived": "Скрыть архивные",
+      "archived": "В архиве",
+      "archive": "Архив",
+      "shortcutsHint": "/ поиск · C добавить · J/K перемещение · ? все сочетания",
+      "filter": "Фильтр",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "label": "Метка",
+      "project": "Проект",
+      "clear": "Сбросить",
+      "saveView": "Сохранить вид",
+      "deleteView": "Удалить вид «{name}»",
+      "viewName": "Название вида",
+      "viewsHeading": "Виды",
+      "more": "Другие действия",
+      "save": "Сохранить",
+      "removeFilter": "Убрать фильтр {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Скопировано!",
       "deleteTask": "Удалить задачу",
       "statusHeading": "Статус",
-      "editTaskAria": "Редактировать задачу"
+      "editTaskAria": "Редактировать задачу",
+      "startTimer": "Запустить таймер",
+      "stopTimer": "Остановить таймер",
+      "archive": "В архив",
+      "restore": "Восстановить",
+      "selectAria": "Выбрать {title}"
     },
     "editDialog": {
       "title": "Редактировать задачу",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Добавить подзадачу...",
       "cancel": "Отмена",
       "saving": "Сохранение...",
-      "saveChanges": "Сохранить изменения"
+      "saveChanges": "Сохранить изменения",
+      "tagColorAria": "Цвет метки",
+      "lowContrast": "Низкий контраст ({ratio}:1): белый текст метки может плохо читаться. Стремитесь к 4.5:1 и выше.",
+      "errors": {
+        "titleRequired": "Название обязательно",
+        "titleTooLong": "Не более 200 символов",
+        "descriptionTooLong": "Не более 2000 символов",
+        "wholeNumber": "Должно быть целым числом",
+        "positive": "Должно быть положительным"
+      }
     },
     "export": {
       "title": "Экспорт задач",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Проект успешно обновлён",
       "projectUpdateFailedTitle": "Не удалось обновить проект",
       "projectDeletedTitle": "Проект успешно удалён",
-      "projectDeleteFailedTitle": "Не удалось удалить проект"
+      "projectDeleteFailedTitle": "Не удалось удалить проект",
+      "tasksDeletedTitle": "Удалено задач: {count}"
+    },
+    "due": {
+      "overdue": "Просрочено",
+      "today": "Сегодня",
+      "tomorrow": "Завтра",
+      "inDays": "{days} дн.",
+      "daysAgo": "{days} дн. назад",
+      "tooltip": "Срок: {date}"
+    },
+    "palette": {
+      "clearFilters": "Сбросить все фильтры",
+      "listView": "Перейти к списку",
+      "boardView": "Перейти к доске"
+    },
+    "projects": {
+      "manage": "Управление проектами",
+      "newName": "Название нового проекта",
+      "namePlaceholder": "напр. Работа, Личное",
+      "colorAria": "Цвет проекта",
+      "add": "Добавить проект",
+      "empty": "Проектов пока нет.",
+      "save": "Сохранить",
+      "cancel": "Отмена",
+      "editAria": "Изменить {name}",
+      "deleteAria": "Удалить {name}",
+      "deleteTitle": "Удалить «{name}»?",
+      "deleteBody": "Его задачи останутся, без проекта.",
+      "deleteConfirm": "Удалить проект"
+    },
+    "shortcuts": {
+      "title": "Сочетания клавиш",
+      "navigate": "Навигация",
+      "next": "Следующая задача",
+      "previous": "Предыдущая задача",
+      "open": "Открыть задачу",
+      "search": "Поиск",
+      "clear": "Сбросить выбор или поиск",
+      "create": "Создание",
+      "quickCreate": "Быстро добавить в список",
+      "fullCreate": "Новая задача со всеми полями",
+      "edit": "Правка",
+      "select": "Выбрать задачу",
+      "selectAll": "Выбрать все",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "dueDate": "Срок",
+      "labels": "Метки",
+      "delete": "Удалить",
+      "save": "Сохранить в панели"
+    },
+    "picker": {
+      "statusPlaceholder": "Изменить статус…",
+      "priorityPlaceholder": "Задать приоритет…",
+      "duePlaceholder": "Задать срок…",
+      "labelsPlaceholder": "Добавить или убрать метки…",
+      "noMatches": "Нет совпадений.",
+      "nextWeek": "На следующей неделе",
+      "noDueDate": "Без срока",
+      "pickDate": "Выберите дату",
+      "createLabel": "Создать метку «{name}»"
+    },
+    "bulk": {
+      "selected": "Выбрано: {count}",
+      "archive": "В архив / восстановить",
+      "clear": "Снять выбор",
+      "deleteTitle": "Удалить выбранные задачи ({count})?",
+      "deleteBody": "Это действие нельзя отменить.",
+      "cancel": "Отмена"
+    },
+    "quickCreate": {
+      "placeholder": "Название задачи",
+      "hint": "Enter — добавить · ⌘/Ctrl+Enter — все поля · Esc — закрыть"
+    },
+    "assignee": {
+      "assign": "Назначить",
+      "assignedTo": "Назначено: {name}",
+      "unassigned": "Не назначено",
+      "assignTo": "Назначить…",
+      "loading": "Загрузка…",
+      "noMembers": "Участники не найдены."
+    },
+    "lazy": {
+      "loadFailed": "Не удалось загрузить этот раздел. Возможно, приложение обновилось после открытия.",
+      "reload": "Перезагрузить"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "в {parentTitle}",
       "untitled": "Без названия",
       "addSubPage": "Добавить подстраницу",
-      "delete": "Удалить",
-      "deleteConfirmTitle": "Удалить заметку?",
-      "deleteConfirmDescription": "Вы уверены, что хотите удалить «{title}»? Это действие нельзя отменить.",
       "cancel": "Отмена",
-      "confirmDelete": "Удалить",
       "noteOptionsAria": "Параметры заметки",
       "hideSidebarAria": "Скрыть боковую панель",
       "expand": "Развернуть",
@@ -661,7 +773,13 @@
       "newNote": "Новая заметка",
       "importMd": "Импорт Markdown",
       "importTooLarge": "{name} больше 5 МБ",
-      "deleteSubpages": "Подстраницы, которые тоже будут удалены: {count}"
+      "trash": "Корзина",
+      "trashConfirmTitle": "Переместить в корзину?",
+      "trashConfirmDescription": "«{title}» попадёт в корзину. Оттуда её можно восстановить.",
+      "subpagesToTrash": "Подстраницы, которые уйдут вместе с ней: {count}",
+      "moveToTrash": "В корзину",
+      "movedToTrash": "Перемещено в корзину",
+      "undo": "Отменить"
     },
     "editor": {
       "emptyState": "Выберите заметку или создайте новую, чтобы начать.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Выберите шаблон",
       "noSuchNote": "Нет заметки с названием «{title}»",
       "placeholder": "Напишите что-нибудь, / — команды, ⌘-клик по [[Название]] открывает заметку",
-      "notSaved": "Не сохранено. Нажмите «Сохранить», чтобы повторить"
+      "notSaved": "Не сохранено. Нажмите «Сохранить», чтобы повторить",
+      "templateApplied": "Шаблон применён",
+      "undo": "Отменить"
     },
     "context": {
       "defaultTitle": "Без названия",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Поиск назначения…",
       "root": "Верхний уровень",
       "noMatches": "Нет совпадений"
+    },
+    "trash": {
+      "title": "Корзина",
+      "description": "Удалённые заметки хранятся здесь, пока вы не удалите их навсегда.",
+      "empty": "Корзина пуста",
+      "deletedOn": "Удалено {date}",
+      "subPages": "Подстраницы: {count}",
+      "restore": "Восстановить",
+      "deleteForever": "Удалить навсегда",
+      "confirmDeleteForever": "Удалить навсегда",
+      "emptyTrash": "Очистить корзину",
+      "confirmEmpty": "Да, очистить корзину",
+      "loadFailed": "Не удалось загрузить корзину"
+    },
+    "templates": {
+      "blank": {
+        "label": "Пустая",
+        "description": "Начать с нуля"
+      },
+      "meeting": {
+        "label": "Протокол встречи",
+        "description": "Участники, повестка, задачи"
+      },
+      "daily": {
+        "label": "Дневник",
+        "description": "Цели, заметки, итоги дня"
+      },
+      "bug": {
+        "label": "Отчёт об ошибке",
+        "description": "Описание, шаги, ожидаемое и фактическое"
+      },
+      "headings": {
+        "attendees": "Участники",
+        "agenda": "Повестка",
+        "notes": "Заметки",
+        "actionItems": "Задачи",
+        "goals": "Цели на сегодня",
+        "reflection": "Итоги дня",
+        "summary": "Описание",
+        "steps": "Шаги воспроизведения",
+        "expected": "Ожидаемое поведение",
+        "actual": "Фактическое поведение",
+        "fix": "Исправление / заметки"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Повторяющиеся",
         "noUrl": "Без URL",
         "tagsHeading": "Теги",
-        "allTags": "Все теги"
+        "allTags": "Все теги",
+        "favorites": "Избранное",
+        "old": "Старше года",
+        "breached": "Утёкшие"
       },
       "searchPlaceholderMobile": "Поиск по хранилищу...",
       "searchPlaceholderDesktop": "Поиск по хранилищу...",
@@ -782,7 +949,20 @@
       "ageAging": "3мес+",
       "ageOld": "6мес+",
       "ageCritical": "1год+",
-      "clipboardClears": "Буфер обмена очистится через {seconds} с"
+      "clipboardClears": "Буфер обмена очистится через {seconds} с",
+      "sortName": "Название",
+      "sortDate": "Последнее изменение",
+      "sortStrength": "Надёжность",
+      "sortAria": "Сортировка паролей",
+      "breachCheck": "Проверка утечек",
+      "breachCheckTitle": "Проверить пароли по известным утечкам данных",
+      "more": "Другие действия",
+      "reset": "Сбросить",
+      "shortcutsHint": "J/K перемещение · ⌘/Ctrl+C копировать пароль · O открыть сайт · ? все сочетания",
+      "undecryptable": "Записей не удалось расшифровать: {count}. Они сохранены как есть и не удалены.",
+      "emptyHint": "Добавьте первый пароль или импортируйте из другого менеджера паролей.",
+      "deleteDialogUndo": "Это можно отменить сразу после.",
+      "listAria": "Пароли"
     },
     "toasts": {
       "copiedPassword": "Пароль скопирован в буфер обмена",
@@ -794,7 +974,9 @@
       "copiedTotp": "Код TOTP скопирован в буфер обмена",
       "copyFailed": "Не удалось скопировать в буфер обмена",
       "wrongMasterPassword": "Неверный мастер-пароль",
-      "importedPartial": "Импортировано: {imported}, с ошибкой: {failed}"
+      "importedPartial": "Импортировано: {imported}, с ошибкой: {failed}",
+      "undo": "Отменить",
+      "restoreFailed": "Не удалось восстановить пароль"
     },
     "form": {
       "addTitle": "Добавить новый пароль",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Не удалось обновить пароль",
       "totpTooShort": "Секрет TOTP слишком короткий (минимум 8 символов)",
       "totpNotBase32": "Секрет TOTP должен быть в Base32 (A–Z, 2–7)",
-      "removeTag": "Удалить тег {tag}"
+      "removeTag": "Удалить тег {tag}",
+      "totpLabel": "Секрет 2FA / TOTP (необязательно)",
+      "totpHint": "Вставьте секрет Base32 со страницы настройки 2FA сервиса. Хранится в зашифрованном виде.",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль"
     },
     "security": {
       "vaultHealth": "Состояние хранилища",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Копировать имя пользователя",
       "openUrl": "Открыть URL",
-      "strength": "Надёжность"
+      "strength": "Надёжность",
+      "passwordChanged": "Пароль изменён {date}",
+      "showNotes": "Показать заметки",
+      "hideNotes": "Скрыть заметки"
     },
     "swipeable": {
       "copy": "Копировать",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Не удалось проверить: {count}",
       "unknownBody": "Они не подтверждены, так как запрос не удался. Считайте их неизвестными, а не безопасными.",
       "useGenerator": "Используйте генератор, чтобы создать надёжные замены.",
-      "checkAgain": "Проверить снова"
+      "checkAgain": "Проверить снова",
+      "showEntry": "Показать {service}"
+    },
+    "detail": {
+      "copyTotp": "Копировать код 2FA",
+      "copyUsername": "Копировать имя пользователя",
+      "copyPassword": "Копировать пароль",
+      "reveal": "Показать",
+      "hide": "Скрыть",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "totp": "Код 2FA",
+      "website": "Сайт",
+      "openAndCopy": "Открыть и скопировать пароль",
+      "tags": "Теги",
+      "notes": "Заметки",
+      "history": "История паролей",
+      "historyReplaced": "Заменён {date}",
+      "created": "Создан {date}",
+      "updated": "Изменён {date}",
+      "passwordChanged": "Пароль изменён {date}",
+      "favorite": "Добавить в избранное",
+      "unfavorite": "Убрать из избранного",
+      "favoriteBadge": "Избранное",
+      "edit": "Изменить",
+      "more": "Другие действия",
+      "breached": "Найден в утечке",
+      "emptyTitle": "Пароль не выбран",
+      "emptyHint": "Выберите запись в списке или нажмите N, чтобы добавить."
+    },
+    "shortcuts": {
+      "title": "Сочетания клавиш",
+      "navigate": "Навигация",
+      "next": "Следующая запись",
+      "previous": "Предыдущая запись",
+      "search": "Поиск",
+      "clear": "Очистить поиск или завершить правку",
+      "copy": "Копирование",
+      "copyPassword": "Копировать пароль",
+      "copyUsername": "Копировать имя пользователя",
+      "copyTotp": "Копировать код 2FA",
+      "openSite": "Открыть сайт и скопировать пароль",
+      "actions": "Действия",
+      "newEntry": "Новый пароль",
+      "edit": "Изменить",
+      "favorite": "Избранное",
+      "delete": "Удалить",
+      "save": "Сохранить при правке",
+      "lock": "Заблокировать хранилище"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Загрузка наборов…",
       "emptyTitle": "Пока нет наборов окружений",
       "emptyHint": "Создайте набор для каждого проекта и среды (например, ключи API продакшена). Всё шифруется в браузере перед загрузкой.",
-      "searchPlaceholder": "Поиск по проекту, среде, тегам, заметкам…",
+      "searchPlaceholder": "Поиск по проектам, именам переменных, тегам, заметкам...",
       "tagFilterPlaceholder": "Фильтр по тегу",
       "allProjects": "Все проекты",
       "projectsHeading": "Проекты",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Наборы, которые не удалось расшифровать: {count}. Они скрыты здесь и не изменены."
     },
     "toasts": {
       "copiedDotEnv": ".env скопирован в буфер обмена",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Показать значения",
+      "hideValues": "Скрыть значения",
+      "discardTitle": "Отменить изменения?",
+      "discardDescription": "В этом наборе окружения есть несохранённые изменения. Закрыть без сохранения?",
+      "discardConfirm": "Отменить",
+      "keepEditing": "Продолжить",
+      "keyMissing": "Добавьте ключ или очистите значение",
+      "keyInvalid": "Используйте буквы, цифры, _ . или - и не начинайте с цифры",
+      "keyDuplicate": "Этот ключ уже используется выше",
+      "toastFixRows": "Исправьте отмеченные переменные перед сохранением",
+      "removeRow": "Удалить переменную",
+      "removeTag": "Удалить тег {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "API-ключи",
+    "loadFailed": "Не удалось загрузить API-ключи",
+    "unreadable": "Ключи, которые не удалось расшифровать: {count}. Они скрыты здесь и остаются без изменений.",
+    "env": {
+      "development": "Разработка",
+      "staging": "Стейджинг",
+      "production": "Продакшен"
+    },
+    "envShort": {
+      "development": "Дев",
+      "staging": "Стейдж",
+      "production": "Прод"
+    },
+    "list": {
+      "allKeys": "Все ключи",
+      "envHeading": "Окружение",
+      "searchPlaceholder": "Поиск по названию, окружению или заметкам…",
+      "sortLabel": "Сортировать по",
+      "sortUpdated": "Недавно обновлённые",
+      "sortName": "Название (А–Я)",
+      "sortEnv": "Окружение",
+      "add": "Добавить API-ключ",
+      "emptyTitle": "API-ключей пока нет",
+      "emptyHint": "Добавьте первый ключ: название, значение и окружение. Он шифруется в локальном хранилище на этом устройстве. Используйте его в запросах API-клиента как {example}.",
+      "noMatchesTitle": "Ничего не найдено",
+      "noMatchesHint": "Попробуйте другой запрос или фильтр окружения.",
+      "untitled": "Без названия",
+      "key": "Ключ",
+      "secret": "Секрет",
+      "actions": "Действия",
+      "edit": "Изменить",
+      "copyKey": "Копировать ключ",
+      "copySecret": "Копировать секрет",
+      "copyReference": "Копировать ссылку",
+      "copySecretReference": "Копировать ссылку на секрет",
+      "delete": "Удалить",
+      "showKey": "Показать ключ",
+      "hideKey": "Скрыть ключ",
+      "showSecret": "Показать секрет",
+      "hideSecret": "Скрыть секрет",
+      "revealHint": "Показать (скроется через {seconds} с)",
+      "deleteTitle": "Удалить этот API-ключ?",
+      "deleteDescription": "«{name}» будет удалён навсегда, и запросы, использующие {reference}, перестанут разрешаться. Это действие нельзя отменить.",
+      "cancel": "Отмена",
+      "confirmDelete": "Удалить"
+    },
+    "toasts": {
+      "keyCopied": "Ключ скопирован",
+      "secretCopied": "Секрет скопирован",
+      "referenceCopied": "Ссылка скопирована",
+      "copyFailed": "Не удалось скопировать в буфер обмена",
+      "clipboardClears": "Буфер обмена будет очищен через {seconds} с",
+      "deleted": "API-ключ удалён",
+      "deleteFailed": "Не удалось удалить API-ключ",
+      "saved": "API-ключ сохранён",
+      "saveFailed": "Не удалось сохранить API-ключ",
+      "updated": "API-ключ обновлён",
+      "updateFailed": "Не удалось обновить API-ключ",
+      "required": "Требуются название и API-ключ",
+      "fixName": "Исправьте название перед сохранением"
+    },
+    "form": {
+      "addTitle": "Добавить API-ключ",
+      "addDescription": "Зашифрован и хранится на вашем устройстве.",
+      "editTitle": "Изменить API-ключ",
+      "editDescription": "Будет повторно зашифрован при сохранении.",
+      "name": "Название",
+      "namePlaceholder": "например, GitHub PAT, Stripe live",
+      "nameDuplicate": "Это название уже использует другой ключ, поэтому ссылка {reference} будет неоднозначной.",
+      "nameBraces": "Названия не могут содержать фигурные скобки.",
+      "renameWarning": "Запросы и терминалы, использующие {reference}, перестанут разрешаться.",
+      "environment": "Окружение",
+      "envHint": {
+        "development": "Безопасно для локального тестирования",
+        "staging": "Предпродакшен-окружение",
+        "production": "Продакшен: соблюдайте осторожность"
+      },
+      "apiKey": "API-ключ",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / и т. д.",
+      "secret": "Секрет",
+      "optional": "(необязательно)",
+      "secretPlaceholder": "Секрет подписи, секрет вебхука…",
+      "notes": "Заметки",
+      "notesPlaceholder": "Области доступа, срок действия, владелец…",
+      "cancel": "Отмена",
+      "save": "Сохранить API-ключ",
+      "saveChanges": "Сохранить изменения",
+      "saving": "Сохранение…",
+      "discardTitle": "Отменить изменения?",
+      "discardDescription": "В этом API-ключе есть несохранённые изменения. Закрыть без сохранения?",
+      "discardConfirm": "Не сохранять",
+      "keepEditing": "Продолжить редактирование"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "Валидатор email",
-      "description": "Проверяйте и валидируйте адреса электронной почты по синтаксису, домену и доставляемости."
+      "description": "Проверьте формат адреса электронной почты и может ли домен принимать почту."
     },
     "tabs": {
       "single": "Одиночная проверка",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Проверка одного email",
-      "cardDescription": "Введите адрес электронной почты для проверки доставляемости и репутации.",
       "placeholder": "Введите адрес электронной почты...",
       "clearAria": "Очистить email",
       "validate": "Проверить",
       "validating": "Проверка...",
-      "formatError": "Пожалуйста, введите корректный адрес электронной почты"
+      "intro": "Проверяет формат и почтовые серверы домена. Не обращается к почтовому серверу, поэтому не может подтвердить, что конкретный ящик существует."
     },
     "toasts": {
       "errorTitle": "Ошибка",
-      "enterEmail": "Пожалуйста, введите адрес электронной почты",
-      "invalidFormatTitle": "Неверный формат email",
-      "invalidFormatDescription": "Пожалуйста, введите корректный адрес электронной почты",
-      "validateFailedDescription": "Произошла ошибка при проверке электронной почты",
       "noEmailsTitle": "Email не найдены",
-      "noEmailsDescription": "Убедитесь, что в вашем Excel есть столбец «email».",
-      "fileTooLargeTitle": "Файл слишком большой",
-      "fileTooLargeDescription": "Найдено {total} email. Будут проверены только первые 4000.",
+      "noEmailsDescription": "Адреса электронной почты не найдены.",
       "successTitle": "Успех",
       "successValidated": "Успешно проверено {count} email.",
       "batchFailedTitle": "Массовая проверка не удалась",
       "batchFailedDescription": "Произошла ошибка при массовой проверке.",
-      "noExportTitle": "Нет данных для экспорта",
-      "noExportValidOnly": "Не найдено действительных email для экспорта.",
       "noExportAll": "Нет результатов для экспорта.",
       "exportSuccessTitle": "Экспорт выполнен",
       "exportSuccessExcelAll": "Экспортировано {count} email в Excel.",
-      "exportSuccessExcelValid": "Экспортировано {count} действительных email в Excel.",
       "exportSuccessCsvAll": "Экспортировано {count} email в CSV.",
-      "exportSuccessCsvValid": "Экспортировано {count} действительных email в CSV."
-    },
-    "disposableAlert": {
-      "title": "Обнаружен одноразовый email",
-      "description": "Этот адрес электронной почты принадлежит одноразовому сервису. Он может быть временным или ненадёжным."
+      "cancelled": "Отменено. Проверено адресов: {count}",
+      "copied": "Скопировано адресов: {count}"
     },
     "score": {
       "reliabilityTitle": "Оценка надёжности",
       "scoreLabel": "Оценка"
-    },
-    "details": {
-      "sectionTitle": "Детали проверки"
     },
     "validation": {
       "syntaxLabel": "Синтаксис корректен",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Проверяет, что доменное имя в адресе электронной почты действительно существует",
       "mxLabel": "MX-записи найдены",
       "mxTooltip": "Проверяет, настроены ли MX-записи домена для приёма электронной почты",
-      "mailboxLabel": "Почтовый ящик существует",
-      "mailboxTooltip": "Проверяет, что конкретный почтовый ящик/учётная запись существует на почтовом сервере",
       "disposableLabel": "Одноразовый email",
       "disposableTooltip": "Указывает, принадлежит ли email одноразовому сервису (может быть рискованным)",
       "roleBasedLabel": "Ролевой email",
-      "roleBasedTooltip": "Определяет, является ли email ролевым (напр. support@, info@), а не персональным"
+      "roleBasedTooltip": "Определяет, является ли email ролевым (напр. support@, info@), а не персональным",
+      "notChecked": "Не проверено",
+      "freeProviderLabel": "Бесплатный почтовый сервис",
+      "freeProviderTooltip": "Показывает, относится ли адрес к бесплатному потребительскому сервису, например Gmail или Outlook, а не к корпоративному домену"
     },
     "copy": {
       "emailCopied": "Email скопирован!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Перетащите файл сюда",
       "dragHere": "Перетащите файл сюда",
-      "uploadHint": "Загрузите файл .xlsx, .xls или .csv со столбцом «email» для проверки до 4000 адресов.",
-      "filePrefix": "Файл:",
+      "uploadHint": "Загрузите файл .xlsx, .xls, .csv или .txt. Адреса ищутся в любом столбце. Проверяется до {max}.",
       "selectFile": "Выбрать файл",
-      "downloadTemplate": "Скачать шаблон"
+      "cancel": "Отмена",
+      "pasteLabel": "Или вставьте адреса",
+      "pastePlaceholder": "Один адрес на строку или любой текст с адресами",
+      "validateCount": "Проверить ({count})"
     },
     "bulkLoading": {
       "title": "Проверка email...",
-      "batchProgress": "Обработка пакета {current} из {total}..."
+      "progress": "Проверено {done} из {total}"
     },
     "stats": {
-      "totalProcessed": "Всего обработано",
-      "valid": "Действительные",
-      "risky": "Рискованные",
-      "invalid": "Недействительные"
+      "totalProcessed": "Всего обработано"
     },
     "results": {
-      "detailedTitle": "Подробные результаты",
       "searchPlaceholder": "Поиск email...",
       "newVerification": "Новая проверка",
-      "exportAll": "Экспортировать всё",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Экспортировать действительные ({count})"
+      "duplicates": "Удалено дубликатов: {count}",
+      "truncated": "Проверены только первые {max} из {total} адресов.",
+      "retryFailed": "Повторить непроверенные ({count})",
+      "copyEmails": "Копировать адреса",
+      "export": "Экспорт"
     },
     "showingResults": "Показано {shown} из {total} результатов",
     "table": {
       "email": "Email",
       "status": "Статус",
       "score": "Оценка",
-      "checks": "Проверки"
-    },
-    "noSearchResults": "Результаты по запросу «{query}» не найдены",
-    "checksTooltip": {
-      "syntax": "Синтаксис",
-      "domain": "Домен",
-      "mx": "MX",
-      "mailbox": "Почтовый ящик"
+      "reason": "Причина",
+      "provider": "Почтовый сервис"
     },
     "exportColumns": {
       "email": "Email",
@@ -1145,19 +1468,50 @@
       "syntax": "Синтаксис",
       "domain": "Домен",
       "mx": "MX",
-      "mailbox": "Почтовый ящик",
       "disposable": "Одноразовый",
       "roleBased": "Ролевой",
-      "valid": "Действительный",
-      "invalid": "Недействительный",
       "yes": "Да",
-      "no": "Нет"
+      "no": "Нет",
+      "reason": "Причина",
+      "freeProvider": "Бесплатный сервис",
+      "provider": "Почтовый сервис",
+      "suggestion": "Подсказка"
     },
     "sheets": {
-      "validEmails": "Действительные email",
-      "results": "Результаты",
-      "template": "Шаблон"
-    }
+      "results": "Результаты"
+    },
+    "status": {
+      "VALID": "Действителен",
+      "RISKY": "Рискованный",
+      "INVALID": "Недействителен",
+      "UNKNOWN": "Не проверено"
+    },
+    "reason": {
+      "ok": "Формат верный, домен принимает почту.",
+      "syntax": "Адрес написан неправильно.",
+      "noDomain": "Домен не существует.",
+      "noMail": "Домен сообщает, что не принимает почту.",
+      "implicitMx": "Домен существует, но почтовые серверы не указаны. Почта всё равно может доставляться на его веб-адрес.",
+      "disposable": "Временный адрес одноразового почтового сервиса.",
+      "roleBased": "Доставка возможна, но это общий служебный адрес, а не личный.",
+      "lookupFailed": "Не удалось найти домен. Проверьте подключение к интернету и повторите попытку."
+    },
+    "syntax": {
+      "missingAt": "В адресе нет знака @.",
+      "emptyLocal": "Перед знаком @ ничего нет.",
+      "emptyDomain": "После знака @ ничего нет.",
+      "tooLong": "Адрес длиннее 254 символов.",
+      "localTooLong": "Часть перед @ длиннее 64 символов.",
+      "localChars": "В части перед @ есть пробел или недопустимый символ.",
+      "localDots": "Часть перед @ не может начинаться или заканчиваться точкой и содержать две точки подряд.",
+      "domainTooLong": "Домен длиннее 253 символов.",
+      "domainLabel": "В домене есть пустая часть или недопустимый символ.",
+      "noTld": "Домену нужно окончание, например .com."
+    },
+    "suggestion": "Вы имели в виду {email}?",
+    "retry": "Повторить",
+    "mailServers": "Почтовые серверы",
+    "noResults": "Подходящих адресов нет."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Истекает: {value}",
       "scriptErrors": "Ошибки скрипта",
       "assertions": "Проверки",
-      "console": "Консоль"
+      "console": "Консоль",
+      "retry": "Повторить",
+      "failure": {
+        "noResponse": "Нет ответа",
+        "failedAfter": "Ошибка через {ms} мс",
+        "details": "Подробности",
+        "copyError": "Копировать ошибку",
+        "kinds": {
+          "dns": {
+            "title": "Не удалось разрешить хост",
+            "hint": "Имя хоста не разрешилось. Проверьте URL, DNS или VPN."
+          },
+          "refused": {
+            "title": "Соединение отклонено",
+            "hint": "По этому адресу ничего не слушает. Проверьте порт и что сервер запущен."
+          },
+          "timeout": {
+            "title": "Превышено время ожидания",
+            "hint": "Сервер не ответил вовремя. Увеличьте тайм-аут или проверьте сервер."
+          },
+          "tls": {
+            "title": "Ошибка TLS или сертификата",
+            "hint": "Не удалось установить защищённое соединение. Проверьте сертификат или отключите проверку SSL для этого запроса, если доверяете серверу."
+          },
+          "proxy": {
+            "title": "Ошибка прокси",
+            "hint": "Настроенный прокси не сработал или отклонил соединение. Проверьте прокси в настройках сети."
+          },
+          "connection": {
+            "title": "Ошибка соединения",
+            "hint": "Соединение было сброшено или сеть недоступна."
+          },
+          "redirect": {
+            "title": "Ошибка перенаправления",
+            "hint": "Слишком много перенаправлений или перенаправление на недопустимый адрес."
+          },
+          "body": {
+            "title": "Ответ прерван",
+            "hint": "Соединение оборвалось во время загрузки ответа."
+          },
+          "tooLarge": {
+            "title": "Ответ слишком большой",
+            "hint": "Ответ превышает размер, который может загрузить приложение."
+          },
+          "invalidRequest": {
+            "title": "Не удалось отправить запрос",
+            "hint": "Что-то в запросе недопустимо: заголовок, метод, файл сертификата или тело."
+          },
+          "other": {
+            "title": "Запрос не выполнен",
+            "hint": "Ответ не получен."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Новая вкладка",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Форматировщик JSON",
-    "description": "Форматируйте, проверяйте и редактируйте JSON в текстовом и древовидном режимах.",
-    "documentNameText": "Текстовый документ {n}",
-    "documentNameTree": "Древовидный документ {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Новый",
     "copy": "Копировать",
     "save": "Сохранить",
-    "load": "Загрузить",
     "saving": "Сохранение...",
-    "leftDocNameLabel": "Название левого документа",
-    "rightDocNameLabel": "Название правого документа",
-    "toastCopiedText": "Текстовая панель скопирована",
-    "toastCopiedTree": "Панель дерева скопирована",
     "toastCopyFailed": "Не удалось скопировать JSON",
     "toastSaved": "Документ сохранён",
     "toastSaveFailed": "Не удалось сохранить документ",
@@ -2948,11 +3347,217 @@
     "compact": "Сжать",
     "sortKeys": "Сортировать ключи",
     "repair": "Исправить",
-    "query": "Запрос",
     "toastInvalidJson": "Недопустимый JSON",
     "toastAlreadyValid": "JSON уже корректен",
     "toastRepaired": "JSON исправлен",
-    "toastRepairFailed": "Не удалось исправить JSON"
+    "toastRepairFailed": "Не удалось исправить JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Дерево",
+      "convert": "Конвертировать",
+      "table": "Таблица",
+      "chart": "График",
+      "query": "Запрос",
+      "compare": "Сравнение",
+      "schema": "Схема"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Корректный JSON",
+      "invalid": "Некорректный JSON",
+      "empty": "Пусто",
+      "cursor": "Стр {line}, стлб {column}",
+      "lines": "Строки: {count}",
+      "size": "Размер: {size}",
+      "minified": "После сжатия: {size}",
+      "tokens": "Токены (оценка): ~{count}",
+      "processing": "Обработка…",
+      "nodes": "Значений: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Проверить",
+      "expand": "Развернуть",
+      "collapse": "Свернуть"
+    },
+    "description": "Форматируйте, исправляйте и изучайте JSON как текст, дерево или граф.",
+    "documentName": "Без названия {n}",
+    "toastCopied": "Скопировано",
+    "openFile": "Открыть файл",
+    "saveFile": "Сохранить в файл",
+    "savedDocuments": "Сохранённые документы",
+    "savedEmpty": "Сохранённых документов пока нет.",
+    "loading": "Загрузка…",
+    "closeDocument": "Закрыть",
+    "closedToast": "Закрыто: {name}",
+    "undo": "Отменить",
+    "rename": "Дважды щёлкните, чтобы переименовать",
+    "indent": "Отступ",
+    "indent2": "2 пробела",
+    "indent4": "4 пробела",
+    "indentTab": "Табуляция",
+    "toastOpenFailed": "Не удалось открыть документ",
+    "convert": {
+      "string": "Экранированная строка",
+      "jsObject": "Объект JavaScript",
+      "openAsDocument": "Открыть как новый документ",
+      "exportExcel": "Экспорт в Excel",
+      "notTabular": "Для CSV и Excel нужен объект или массив объектов.",
+      "detected": "Похоже, это {format}.",
+      "toJson": "Преобразовать в JSON",
+      "failed": "Не удалось преобразовать",
+      "empty": "Вставьте JSON, чтобы преобразовать его.",
+      "lossyXml": "В XML нет массивов и типов значений, поэтому обратное преобразование может дать другой JSON.",
+      "lossyCsv": "Вложенные значения преобразуются в плоские имена столбцов через точку."
+    },
+    "generate": "Создать тестовые данные",
+    "sampleKinds": {
+      "users": "Пользователи",
+      "products": "Товары",
+      "orders": "Заказы"
+    },
+    "table": {
+      "field": "Поле",
+      "empty": "Нечего показывать в виде таблицы.",
+      "source": "Источник данных",
+      "search": "Поиск по строкам",
+      "flatten": "Развернуть вложенные",
+      "transpose": "Транспонировать",
+      "rows": "Строк: {count}",
+      "filter": "Фильтр",
+      "resize": "Изменить ширину столбца"
+    },
+    "chart": {
+      "type": "Тип диаграммы",
+      "types": {
+        "bar": "Столбчатая",
+        "hbar": "Горизонтальная столбчатая",
+        "line": "Линейная",
+        "area": "С областями",
+        "pie": "Круговая",
+        "donut": "Кольцевая"
+      },
+      "label": "Столбец подписей",
+      "rowNumber": "Номер строки",
+      "values": "Значения",
+      "sort": "Сортировка",
+      "sorts": {
+        "original": "Исходный порядок",
+        "desc": "По убыванию",
+        "asc": "По возрастанию",
+        "label": "От А до Я"
+      },
+      "top": "Показать",
+      "all": "Все",
+      "topN": "Первые {count}",
+      "legend": "Легенда",
+      "grid": "Сетка",
+      "sum": "Сумма: {value}",
+      "avg": "Среднее: {value}",
+      "min": "Мин.: {value}",
+      "max": "Макс.: {value}",
+      "noNumbers": "Нет числовых столбцов для диаграммы.",
+      "other": "Другое"
+    },
+    "query": {
+      "matches": "Совпадений: {count}",
+      "recent": "Недавние запросы",
+      "examples": "Примеры:",
+      "empty": "Введите запрос, чтобы отфильтровать или преобразовать документ."
+    },
+    "compare": {
+      "pick": "Сравнить с…",
+      "normalize": "Сортировать ключи и форматировать",
+      "ignoreOrder": "Игнорировать порядок в массивах",
+      "ignoreSpace": "Игнорировать пробелы",
+      "formatBoth": "Форматировать оба",
+      "swap": "Поменять стороны",
+      "identical": "Документы идентичны.",
+      "added": "Добавлено: {count}",
+      "removed": "Удалено: {count}",
+      "changed": "Изменено: {count}",
+      "needValid": "Для сравнения обе стороны должны быть корректным JSON.",
+      "hint": "Выберите другой открытый документ или вставьте JSON справа.",
+      "filter": "Показать или скрыть этот тип изменений",
+      "previous": "Предыдущее различие",
+      "next": "Следующее различие",
+      "copySummary": "Копировать сводку"
+    },
+    "schema": {
+      "pick": "Документ схемы…",
+      "generate": "Создать схему",
+      "badSchema": "Этот документ не является корректной JSON Schema",
+      "hint": "Выберите открытый документ с JSON Schema или создайте схему из этого документа.",
+      "valid": "Соответствует схеме.",
+      "errors": "Проблем: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Проверить",
+      "search": "Поиск",
+      "close": "Закрыть панель",
+      "toggle": "Панель инспектора"
+    },
+    "inspect": {
+      "noDocument": "Документ пуст или не является допустимым JSON.",
+      "empty": "Выберите значение в любом представлении, чтобы проверить его.",
+      "parent": "Родитель",
+      "key": "Ключ",
+      "type": "Тип",
+      "types": {
+        "object": "Объект",
+        "array": "Массив",
+        "string": "Строка",
+        "number": "Число",
+        "boolean": "Логический",
+        "null": "Null"
+      },
+      "length": "Длина",
+      "children": "Потомки",
+      "size": "Размер",
+      "validation": "Схема",
+      "value": "Значение",
+      "tooLarge": "Слишком большое для редактирования здесь. Измените его в редакторе исходного кода.",
+      "apply": "Применить",
+      "revert": "Отменить",
+      "addItem": "Добавить элемент",
+      "addProperty": "Добавить свойство",
+      "duplicate": "Дублировать",
+      "delete": "Удалить",
+      "edited": "Документ изменён"
+    },
+    "search": {
+      "placeholder": "Поиск по ключам, значениям или $.path",
+      "caseSensitive": "Учитывать регистр",
+      "exact": "Значение целиком",
+      "regex": "Регулярное выражение",
+      "results": "Результатов: {count}",
+      "hint": "Ищет по всем ключам и значениям. Начните с $, чтобы искать пути.",
+      "capped": "Показаны первые результаты: {count}."
+    },
+    "wordWrap": "Перенос строк",
+    "readOnly": "Только чтение"
   },
   "SnippetManager": {
     "title": "Менеджер сниппетов",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Ни одна строка не изменена — возможно, она удалена или уже содержала это значение.",
       "toastRowsMatched": "Совпало строк: {count} — ничего не изменено, потому что фильтр не уникален."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Визуализатор JSON",
-    "subtitle": "Изучайте JSON как интерактивный граф узлов",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Тестер вебхуков",
@@ -3691,5 +4263,11 @@
     "committed": "Закоммичено {sha}",
     "nothingStaged": "Сначала добавьте файл в индекс",
     "diffView": "Различия"
+  },
+  "StarPrompt": {
+    "title": "Нравится MyDevTools?",
+    "body": "MyDevTools бесплатен и имеет открытый исходный код. Звезда на GitHub помогает другим разработчикам его найти.",
+    "star": "Поставить звезду на GitHub",
+    "later": "Может, позже"
   }
 }

@@ -324,6 +324,57 @@ mod tests {
     }
 
     #[test]
+    fn notes_trash_restore_and_purge() {
+        let state = AppState::in_memory();
+        let make = |title: &str, parent: &str| {
+            let body = format!(r#"{{"title":"{title}","parentId":{parent}}}"#);
+            body_json(&route(&state, "POST", "/api/v1/notes", Some(&body)).unwrap())["id"]
+                .as_str().unwrap().to_string()
+        };
+        let root = make("root", "null");
+        let child = make("child", &format!("\"{root}\""));
+        let other = make("other", "null");
+        let count = |path: &str| body_json(&route(&state, "GET", path, None).unwrap()).as_array().unwrap().len();
+
+        route(&state, "DELETE", &format!("/api/v1/notes/{root}?recursive=true"), None).unwrap();
+        route(&state, "DELETE", &format!("/api/v1/notes/{other}"), None).unwrap();
+        // The child is listed under its parent, not on its own.
+        let trash = body_json(&route(&state, "GET", "/api/v1/notes/trash", None).unwrap());
+        assert_eq!(trash.as_array().unwrap().len(), 2);
+        let root_item = trash.as_array().unwrap().iter().find(|n| n["id"] == root.as_str()).unwrap();
+        assert_eq!(root_item["subPages"], 1);
+        assert!(root_item["deletedAt"].as_str().unwrap().contains('T'));
+
+        // Restore brings the sub-page back with it, still under its parent.
+        let r = route(&state, "POST", &format!("/api/v1/notes/{root}/restore"), None).unwrap();
+        assert_eq!(r.status, 200);
+        assert_eq!(count("/api/v1/notes"), 2);
+        let c = body_json(&route(&state, "GET", &format!("/api/v1/notes/{child}"), None).unwrap());
+        assert_eq!(c["parentId"], root.as_str());
+
+        // Purge one, then empty the rest.
+        route(&state, "DELETE", &format!("/api/v1/notes/{root}?recursive=true"), None).unwrap();
+        assert_eq!(route(&state, "DELETE", &format!("/api/v1/notes/trash/{other}"), None).unwrap().status, 204);
+        assert_eq!(count("/api/v1/notes/trash"), 1);
+        route(&state, "DELETE", "/api/v1/notes/trash", None).unwrap();
+        assert_eq!(count("/api/v1/notes/trash"), 0);
+        assert_eq!(route(&state, "POST", &format!("/api/v1/notes/{root}/restore"), None).unwrap().status, 404);
+    }
+
+    #[test]
+    fn notes_restore_without_parent_goes_to_top_level() {
+        let state = AppState::in_memory();
+        let id = |r: ApiResponse| body_json(&r)["id"].as_str().unwrap().to_string();
+        let root = id(route(&state, "POST", "/api/v1/notes", Some(r#"{"title":"root"}"#)).unwrap());
+        let child = id(route(&state, "POST", "/api/v1/notes", Some(&format!(r#"{{"title":"c","parentId":"{root}"}}"#))).unwrap());
+        route(&state, "DELETE", &format!("/api/v1/notes/{child}"), None).unwrap();
+        route(&state, "DELETE", &format!("/api/v1/notes/{root}?recursive=true"), None).unwrap();
+        route(&state, "DELETE", &format!("/api/v1/notes/trash/{root}"), None).unwrap();
+        let r = route(&state, "POST", &format!("/api/v1/notes/{child}/restore"), None).unwrap();
+        assert_eq!(body_json(&r)["parentId"], serde_json::Value::Null);
+    }
+
+    #[test]
     fn tasks_wrapped_list_stats_and_filters() {
         let state = AppState::in_memory();
         let r = route(&state, "POST", "/api/v1/tasks", Some(r#"{"text":"do it","projectId":"p1"}"#)).unwrap();
@@ -341,6 +392,25 @@ mod tests {
         let stats = body_json(&r);
         assert_eq!(stats["completed"], 1);
         assert_eq!(stats["total"], 1);
+    }
+
+    #[test]
+    fn tasks_get_short_numbers_that_imports_and_patches_cannot_take() {
+        let state = AppState::in_memory();
+        let num = |r: &ApiResponse| body_json(r)["number"].as_u64().unwrap();
+        let a = route(&state, "POST", "/api/v1/tasks", Some(r#"{"text":"a","number":99}"#)).unwrap();
+        assert_eq!(num(&a), 1);
+        let b = route(&state, "POST", "/api/v1/tasks", Some(r#"{"text":"b"}"#)).unwrap();
+        assert_eq!(num(&b), 2);
+        let id = body_json(&b)["id"].as_str().unwrap().to_string();
+        let r = route(&state, "PATCH", &format!("/api/v1/tasks/{id}"), Some(r#"{"number":7}"#)).unwrap();
+        assert_eq!(num(&r), 2);
+        route(&state, "POST", "/api/v1/tasks/import", Some(r#"{"tasks":[{"text":"c","number":1}]}"#)).unwrap();
+        let r = route(&state, "GET", "/api/v1/tasks", None).unwrap();
+        let mut nums: Vec<u64> = body_json(&r)["items"].as_array().unwrap()
+            .iter().map(|t| t["number"].as_u64().unwrap()).collect();
+        nums.sort();
+        assert_eq!(nums, vec![1, 2, 3]);
     }
 
     #[test]

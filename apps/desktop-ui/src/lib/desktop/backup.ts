@@ -12,7 +12,7 @@
  * reuse it) and is NOT recoverable — losing it means losing the backup.
  */
 import { localApi } from "./bridge";
-import { downloadFile } from "./save-file";
+import { saveFile } from "./save-file";
 
 const MAGIC = "MDTBACKUP";
 const FORMAT_VERSION = 1;
@@ -90,9 +90,10 @@ export async function exportBackup(passphrase: string): Promise<Blob> {
 }
 
 /** Export and hand the encrypted backup to the browser as a file download. */
-export async function downloadBackup(passphrase: string): Promise<void> {
+/** False when the user cancels the save dialog; throws when the export or the write fails. */
+export async function downloadBackup(passphrase: string): Promise<boolean> {
   const blob = await exportBackup(passphrase);
-  downloadFile(blob, `mydevtools-backup-${new Date().toISOString().split("T")[0]}.json`);
+  return saveFile(blob, `mydevtools-backup-${new Date().toISOString().split("T")[0]}.json`);
 }
 
 /** True if the local vault already has a configured master password. */

@@ -15,9 +15,12 @@ export interface ApiKeyEntry {
 
 interface ApiKeyVaultStore {
     entries: ApiKeyEntry[]
+    /** Starts true so the list shows nothing, not the empty state, before the first load. */
     isLoading: boolean
+    /** Stored entries that could not be decrypted on the last load (hidden, left untouched). */
+    unreadable: number
 
-    setEntries: (entries: ApiKeyEntry[]) => void
+    setEntries: (entries: ApiKeyEntry[], unreadable?: number) => void
     addEntry: (entry: ApiKeyEntry) => void
     updateEntry: (entry: ApiKeyEntry) => void
     deleteEntry: (id: string) => void
@@ -27,9 +30,10 @@ interface ApiKeyVaultStore {
 
 export const useApiKeyVaultStore = create<ApiKeyVaultStore>((set) => ({
     entries: [],
-    isLoading: false,
+    isLoading: true,
+    unreadable: 0,
 
-    setEntries: (entries) => set({ entries }),
+    setEntries: (entries, unreadable = 0) => set({ entries, unreadable }),
     addEntry: (entry) => set((state) => ({ entries: [entry, ...state.entries] })),
     updateEntry: (entry) =>
         set((state) => ({
@@ -40,5 +44,5 @@ export const useApiKeyVaultStore = create<ApiKeyVaultStore>((set) => ({
             entries: state.entries.filter((e) => e.id !== id),
         })),
     setLoading: (loading) => set({ isLoading: loading }),
-    clearEntries: () => set({ entries: [] }),
+    clearEntries: () => set({ entries: [], unreadable: 0 }),
 }))

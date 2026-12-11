@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { z } from "zod";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Drawer, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerClose } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,10 +19,11 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/components/hooks/use-mobile";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { Folder, UserRound } from "lucide-react";
+import { Folder } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { useWorkspaceMembers, memberLabel } from "@/app/app/to-do/hooks/useWorkspaceMembers";
 import { useStatuses } from "./hooks/useStatuses";
+import { PRESET_TAGS } from "./config/constants";
+import { taskKey } from "./utils/taskView";
 
 interface TaskEditDialogProps {
   task: Task;
@@ -62,31 +64,18 @@ function contrastVsWhite(hex: string): number | null {
   return (1.0 + 0.05) / (l + 0.05);
 }
 
+// Messages are i18n keys under Tasks.editDialog.errors.
 const taskEditSchema = z.object({
-  text: z.string().trim().min(1, "Title is required").max(200, "Max 200 characters"),
-  description: z.string().max(2000, "Max 2000 characters").optional(),
-  timeEstimate: z
-    .number()
-    .int("Must be a whole number")
-    .positive("Must be positive")
-    .optional(),
+  text: z.string().trim().min(1, "titleRequired").max(200, "titleTooLong"),
+  description: z.string().max(2000, "descriptionTooLong").optional(),
+  timeEstimate: z.number().int("wholeNumber").positive("positive").optional(),
 });
 
 type TaskEditErrors = Partial<Record<"text" | "description" | "timeEstimate", string>>;
 
-const predefinedTags = [
-  { name: "Work", color: "#3b82f6" },
-  { name: "Personal", color: "#10b981" },
-  { name: "Urgent", color: "#ef4444" },
-  { name: "Important", color: "#f59e0b" },
-  { name: "Bug", color: "#dc2626" },
-  { name: "Feature", color: "#8b5cf6" },
-  { name: "Review", color: "#ec4899" },
-  { name: "Meeting", color: "#06b6d4" },
-];
-
 export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode = "edit" }: TaskEditDialogProps) {
   const t = useTranslations("Tasks.editDialog");
+  const tErr = useTranslations("Tasks.editDialog.errors");
   const tDrawer = useTranslations("Tasks.mobileDrawer");
   const tForm = useTranslations("Tasks.form");
   const { statuses } = useStatuses();
@@ -104,7 +93,6 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
   const [errors, setErrors] = useState<TaskEditErrors>({});
   const isMobile = useIsMobile();
   const { projects } = useProjectContext();
-  const { members, isShared } = useWorkspaceMembers();
 
   useEffect(() => {
     if (open && task) {
@@ -148,7 +136,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
       for (const issue of result.error.issues) {
         const path = issue.path[0] as keyof TaskEditErrors | undefined;
         if (path && !fieldErrors[path]) {
-          fieldErrors[path] = issue.message;
+          fieldErrors[path] = tErr(issue.message as "titleRequired");
         }
       }
       setErrors(fieldErrors);
@@ -213,12 +201,22 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
     setEditedTask({ ...editedTask, tags });
   };
 
+  // ⌘/Ctrl+Enter saves from any field.
+  const onFormKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      void handleSave();
+    }
+  };
+
   const FormContent = (
-    <div className="space-y-6 py-4">
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- only listens for the save chord bubbling up from the fields inside
+    <div className="space-y-6 py-4" onKeyDown={onFormKeyDown}>
       {/* Task Title */}
       <div className="space-y-2">
         <Label htmlFor="task-title">
-          {t("taskTitleLabel")} <span className="text-destructive">*</span>
+          {/* The label text already carries its "*". */}
+          {t("taskTitleLabel")}
         </Label>
         <Input
           id="task-title"
@@ -227,6 +225,13 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
           onChange={(e) => {
             setEditedTask({ ...editedTask, text: e.target.value });
             clearError("text");
+          }}
+          // Enter in the title saves, as in every one-line form.
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.nativeEvent.isComposing && !(e.metaKey || e.ctrlKey)) {
+              e.preventDefault();
+              void handleSave();
+            }
           }}
           placeholder={t("taskTitlePlaceholder")}
           className={cn("text-base", errors.text && "border-destructive focus-visible:ring-destructive/30")}
@@ -249,7 +254,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
             clearError("description");
           }}
           placeholder={t("descriptionPlaceholder")}
-          className={cn("min-h-[100px]", errors.description && "border-destructive focus-visible:ring-destructive/30")}
+          className={cn("min-h-[160px]", errors.description && "border-destructive focus-visible:ring-destructive/30")}
           aria-invalid={!!errors.description}
           aria-describedby={errors.description ? "task-description-error" : undefined}
         />
@@ -331,7 +336,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
                 selected={selectedDate}
                 onSelect={(date) => {
                   setSelectedDate(date);
-                  setEditedTask({ ...editedTask, dueDate: date ? date.toISOString() : undefined });
+                  setEditedTask({ ...editedTask, dueDate: date ? date.toISOString() : null });
                 }}
                 initialFocus
               />
@@ -342,7 +347,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
                     className="w-full"
                     onClick={() => {
                       setSelectedDate(undefined);
-                      setEditedTask({ ...editedTask, dueDate: undefined });
+                      setEditedTask({ ...editedTask, dueDate: null });
                     }}
                   >
                     {t("clearDate")}
@@ -354,7 +359,8 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         </div>
       </div>
 
-      {/* Project Selection */}
+      {/* Project and Time Estimate Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="space-y-2">
         <Label>{t("projectLabel")}</Label>
         <Select
@@ -383,36 +389,6 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         </Select>
       </div>
 
-      {/* Assignee — shared workspaces only */}
-      {isShared && (
-        <div className="space-y-2">
-          <Label>Assignee</Label>
-          <Select
-            value={editedTask.assigneeUid || "unassigned"}
-            onValueChange={(value) =>
-              setEditedTask({ ...editedTask, assigneeUid: value === "unassigned" ? null : value })
-            }
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Unassigned" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="unassigned">
-                <div className="flex items-center gap-2">
-                  <UserRound className="h-4 w-4 text-muted-foreground" />
-                  Unassigned
-                </div>
-              </SelectItem>
-              {members.map((m) => (
-                <SelectItem key={m.uid} value={m.uid}>
-                  {memberLabel(m)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-      )}
-
       {/* Time Estimate */}
       <div className="space-y-2">
         <Label htmlFor="time-estimate">{t("timeEstimateLabel")}</Label>
@@ -433,6 +409,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         {errors.timeEstimate && (
           <p id="time-estimate-error" className="text-xs text-destructive">{errors.timeEstimate}</p>
         )}
+      </div>
       </div>
 
       {/* Tags */}
@@ -455,7 +432,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         </div>
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
-            {predefinedTags.map((tag) => (
+            {PRESET_TAGS.map((tag) => (
               <Button
                 key={tag.name}
                 variant="outline"
@@ -481,18 +458,19 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
               value={customTagColor}
               onChange={(e) => setCustomTagColor(e.target.value)}
               className="w-20"
-              aria-label="Tag color"
+              aria-label={t("tagColorAria")}
             />
             <Button onClick={addCustomTag} disabled={!customTagName.trim()}>
               <Plus className="h-4 w-4" />
             </Button>
           </div>
           {(() => {
-            const ratio = contrastVsWhite(customTagColor);
+            // Only while a custom tag is being made: the default colour alone is not a problem yet.
+            const ratio = customTagName.trim() ? contrastVsWhite(customTagColor) : null;
             if (ratio !== null && ratio < 4.5) {
               return (
                 <p className="text-xs text-warning" role="status">
-                  Low contrast ({ratio.toFixed(2)}:1) — white tag label may be hard to read. WCAG AA needs ≥ 4.5:1.
+                  {t("lowContrast", { ratio: ratio.toFixed(2) })}
                 </p>
               );
             }
@@ -548,18 +526,48 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
     </div>
   );
 
+  const key = isCreate ? "" : taskKey(task);
+
+  // Editing on desktop: a side panel, so the list stays in view.
+  if (!isMobile && !isCreate) {
+    return (
+      <Sheet open={open} onOpenChange={onOpenChange}>
+        <SheetContent side="right" className="flex w-full flex-col gap-0 overflow-y-auto sm:max-w-xl">
+          <SheetHeader>
+            <SheetTitle className="flex items-center gap-2">
+              {key && <span className="font-mono text-sm font-normal text-muted-foreground">{key}</span>}
+              {titleText}
+            </SheetTitle>
+            <SheetDescription>{descriptionText}</SheetDescription>
+          </SheetHeader>
+          <div className="flex-1">{FormContent}</div>
+          <SheetFooter className="sticky bottom-0 -mx-6 -mb-6 border-t border-border bg-background px-6 py-3">
+            <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSaving}>
+              {t("cancel")}
+            </Button>
+            <Button onClick={handleSave} disabled={isSaving}>
+              {isSaving ? t("saving") : saveText}
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+    );
+  }
+
   if (!isMobile) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
+        {/* A work surface, not an alert: wide, panel radius, header and
+            actions fixed while only the fields scroll. */}
+        <DialogContent className="flex h-[min(88vh,56rem)] w-[calc(100%-4rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-lg p-0 sm:rounded-lg">
+          <DialogHeader className="border-b border-border px-6 pb-4 pt-6">
             <DialogTitle>{titleText}</DialogTitle>
             <DialogDescription>
               {descriptionText}
             </DialogDescription>
           </DialogHeader>
-          {FormContent}
-          <DialogFooter>
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{FormContent}</div>
+          <DialogFooter className="border-t border-border px-6 py-3">
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSaving}>
               {t("cancel")}
             </Button>

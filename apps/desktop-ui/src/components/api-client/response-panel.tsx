@@ -32,6 +32,8 @@ import { ResponsePanelSkeleton } from "./skeletons"
 import { downloadFile } from "@/lib/desktop/save-file"
 import { isNdjsonContentType } from "@/lib/api-client/ndjson"
 import { StreamEventsView, NdjsonView } from "./response-streams"
+import { RequestFailureView } from "./request-failure-view"
+import { requestFailure } from "@/lib/api-client/request-failure"
 
 const MAX_INLINE_BYTES = 2 * 1024 * 1024 // 2MB
 
@@ -128,9 +130,11 @@ interface ResponsePanelProps {
     onSaveExample?: () => void
     /** When set, the toolbar offers handing this response to an agent. */
     onAskAgent?: () => void
+    /** Re-sends the request; offered when it failed without a response. */
+    onRetry?: () => void
 }
 
-function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, onAskAgent }: ResponsePanelProps) {
+function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, onAskAgent, onRetry }: ResponsePanelProps) {
     const t = useTranslations("ApiClient.responsePanel")
     const tTimeline = useTranslations("ApiClient.timeline")
     const tApi = useTranslations("ApiClient")
@@ -188,6 +192,12 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, 
                 </div>
             </div>
         )
+    }
+    // No HTTP response at all (DNS, refused, timeout, TLS…): an error state,
+    // not a "0 · 0ms · 0.00 KB" response. Streams keep their event log.
+    const failure = response.streamEvents ? null : requestFailure(response)
+    if (failure) {
+        return <RequestFailureView failure={failure} onRetry={onRetry} retrying={isLoading} />
     }
 
     const isSuccess = response.status >= 200 && response.status < 300

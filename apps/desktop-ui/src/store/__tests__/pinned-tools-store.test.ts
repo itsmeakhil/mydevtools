@@ -13,16 +13,16 @@ describe("pinned-tools-store v2 shape", () => {
   })
 
   it("toggle adds and removes a pin under the workspace key", () => {
-    usePinnedToolsStore.getState().togglePin("w1", "/app/json-formatter")
-    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toEqual(["/app/json-formatter"])
-    usePinnedToolsStore.getState().togglePin("w1", "/app/json-formatter")
+    usePinnedToolsStore.getState().togglePin("w1", "/app/json-studio")
+    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toEqual(["/app/json-studio"])
+    usePinnedToolsStore.getState().togglePin("w1", "/app/json-studio")
     expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toEqual([])
   })
 
   it("setPinnedTools normalizes paths", () => {
-    usePinnedToolsStore.getState().setPinnedTools("w1", ["json-formatter", "/app/passwords/"])
+    usePinnedToolsStore.getState().setPinnedTools("w1", ["json-studio", "/app/passwords/"])
     expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toEqual([
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/passwords",
     ])
   })

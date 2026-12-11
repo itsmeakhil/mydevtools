@@ -1,81 +1,52 @@
-// Note templates. `content` is a markdown string applied into the editor.
+// Note templates. The words live in `Notes.templates` (translated); only the
+// shape is here: `body` lists heading keys, with list stubs where useful.
+
+export type TemplateId = "blank" | "meeting" | "daily" | "bug";
 
 export interface NoteTemplate {
-  id: string;
-  label: string;
+  id: TemplateId;
   icon: string;
-  description: string;
-  content: string;
-  defaultTitle: string;
+  /** `## heading` keys under Notes.templates.headings, each with an optional stub line. */
+  body: { heading: string; stub?: string }[];
 }
 
 export const NOTE_TEMPLATES: NoteTemplate[] = [
-  {
-    id: "blank",
-    label: "Blank",
-    icon: "📄",
-    description: "Start from scratch",
-    defaultTitle: "Untitled",
-    content: "",
-  },
+  { id: "blank", icon: "📄", body: [] },
   {
     id: "meeting",
-    label: "Meeting Notes",
     icon: "🤝",
-    description: "Attendees, agenda, action items",
-    defaultTitle: "Meeting Notes",
-    content: [
-      "## Attendees",
-      "- ",
-      "",
-      "## Agenda",
-      "- ",
-      "",
-      "## Notes",
-      "",
-      "## Action Items",
-      "- ",
-      "",
-    ].join("\n"),
+    body: [
+      { heading: "attendees", stub: "- " },
+      { heading: "agenda", stub: "- " },
+      { heading: "notes" },
+      { heading: "actionItems", stub: "- " },
+    ],
   },
   {
     id: "daily",
-    label: "Daily Journal",
     icon: "📅",
-    description: "Goals, notes, reflection",
-    defaultTitle: "Daily Journal",
-    content: [
-      "## Today's Goals",
-      "- ",
-      "- ",
-      "",
-      "## Notes",
-      "",
-      "---",
-      "",
-      "## Reflection",
-      "",
-    ].join("\n"),
+    body: [
+      { heading: "goals", stub: "- " },
+      { heading: "notes" },
+      { heading: "reflection" },
+    ],
   },
   {
     id: "bug",
-    label: "Bug Report",
     icon: "🐛",
-    description: "Summary, steps, expected/actual",
-    defaultTitle: "Bug Report",
-    content: [
-      "## Summary",
-      "",
-      "## Steps to Reproduce",
-      "1. ",
-      "2. ",
-      "",
-      "## Expected Behaviour",
-      "",
-      "## Actual Behaviour",
-      "",
-      "## Fix / Notes",
-      "",
-    ].join("\n"),
+    body: [
+      { heading: "summary" },
+      { heading: "steps", stub: "1. " },
+      { heading: "expected" },
+      { heading: "actual" },
+      { heading: "fix" },
+    ],
   },
 ];
+
+/** The template's Markdown, with headings in the user's language. */
+export function templateMarkdown(tpl: NoteTemplate, heading: (key: string) => string): string {
+  return tpl.body
+    .map((s) => (s.stub ? `## ${heading(s.heading)}\n${s.stub}\n` : `## ${heading(s.heading)}\n`))
+    .join("\n");
+}

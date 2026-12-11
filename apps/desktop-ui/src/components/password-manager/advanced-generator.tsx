@@ -1,7 +1,8 @@
 "use client"
 
 import { useState, useEffect, useCallback } from "react"
-import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { copyWithAutoClear } from "@/lib/clipboard-autoclear"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 import { Label } from "@/components/ui/label"
@@ -15,6 +16,18 @@ import { cn } from "@/lib/utils"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { WORDLIST } from "@/lib/wordlists"
 import { useTranslations } from "use-intl"
+
+/**
+ * Uniform index in [0, n). Rejection sampling: `byte % n` favours the first
+ * `256 % n` characters, which a password generator must not do.
+ */
+function randomIndex(n: number): number {
+    const limit = Math.floor(0x1_0000_0000 / n) * n
+    const buf = new Uint32Array(1)
+    do crypto.getRandomValues(buf)
+    while (buf[0] >= limit)
+    return buf[0] % n
+}
 
 interface AdvancedGeneratorProps {
     onPasswordChange?: (password: string) => void
@@ -30,7 +43,8 @@ export function AdvancedGenerator({ onPasswordChange, initialLength = 16, classN
     const [mode, setMode] = useState<"password" | "passphrase">("password")
     const [length, setLength] = useState(initialLength)
     const [password, setPassword] = useState("")
-    const { isCopied: copied, copyToClipboard } = useCopyToClipboard()
+    const tToast = useTranslations("PasswordManager.toasts")
+    const [copied, setCopied] = useState(false)
 
     // Password Options
     const [options, setOptions] = useState({
@@ -82,11 +96,8 @@ export function AdvancedGenerator({ onPasswordChange, initialLength = 16, classN
             }
 
             let newPassword = ""
-            const array = new Uint8Array(length)
-            crypto.getRandomValues(array)
-
             for (let i = 0; i < length; i++) {
-                newPassword += availableChars[array[i] % availableChars.length]
+                newPassword += availableChars[randomIndex(availableChars.length)]
             }
 
             setPassword(newPassword)
@@ -94,14 +105,11 @@ export function AdvancedGenerator({ onPasswordChange, initialLength = 16, classN
         } else {
             // Passphrase Generation
             const words: string[] = []
-            const array = new Uint32Array(passphraseOptions.wordCount)
-            crypto.getRandomValues(array)
-
             for (let i = 0; i < passphraseOptions.wordCount; i++) {
-                words.push(WORDLIST[array[i] % WORDLIST.length])
+                words.push(WORDLIST[randomIndex(WORDLIST.length)])
             }
 
-            let finalWords = words.map(word => {
+            const finalWords = words.map(word => {
                 if (passphraseOptions.capitalize === "first") {
                     return word.charAt(0).toUpperCase() + word.slice(1)
                 } else if (passphraseOptions.capitalize === "all") {
@@ -111,7 +119,7 @@ export function AdvancedGenerator({ onPasswordChange, initialLength = 16, classN
             })
 
             if (passphraseOptions.includeNumber) {
-                const randomNum = Math.floor(Math.random() * 1000)
+                const randomNum = randomIndex(1000)
                 finalWords.push(randomNum.toString())
             }
 
@@ -125,8 +133,14 @@ export function AdvancedGenerator({ onPasswordChange, initialLength = 16, classN
         generatePassword()
     }, [generatePassword])
 
-    const handleCopy = () => {
-        void copyToClipboard(password, { silent: true })
+    // Same 30-second clear as every other copied secret in the vault.
+    const handleCopy = async () => {
+        try {
+            await copyWithAutoClear(password, () => setCopied(false))
+            setCopied(true)
+        } catch {
+            toast.error(tToast("copyFailed"))
+        }
     }
 
     const strengthScore = calculatePasswordStrength(password)

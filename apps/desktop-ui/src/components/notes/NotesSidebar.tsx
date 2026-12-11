@@ -66,6 +66,8 @@ import { parseMarkdownFile } from "@/lib/notes/text";
 const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 import { EmojiPicker } from "./emoji-picker";
 import { MoveDialog } from "./move-dialog";
+import { TrashDialog } from "./trash-dialog";
+import { useTabStore } from "@/store/tab-store";
 
 interface NoteItemProps {
     note: Note;
@@ -255,7 +257,7 @@ const NoteItem = React.memo(({
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={handleDeleteClick} className="text-destructive focus:text-destructive focus:bg-destructive/10">
                                 <Trash2 className="h-4 w-4 mr-2" />
-                                {t("delete")}
+                                {t("moveToTrash")}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -289,7 +291,9 @@ export default function NotesSidebar() {
     const t = useTranslations("Notes.sidebar");
     const { notes, noteById, isLoading, searchIndexReady } = useNotesData();
     const { activeNoteId, setActiveNoteId } = useNotesUI();
-    const { createNote, deleteNote, moveNote, warmSearchIndex } = useNotesActions();
+    const { createNote, deleteNote, moveNote, restoreNote, warmSearchIndex } = useNotesActions();
+    const toolActive = useTabStore((s) => s.activeTabPath === "/app/notes");
+    const [trashOpen, setTrashOpen] = useState(false);
     const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
     const [noteToMove, setNoteToMove] = useState<Note | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
@@ -363,9 +367,12 @@ export default function NotesSidebar() {
         const trimmed = debouncedQuery.trim();
         if (!trimmed) return null;
         const q = trimmed.toLowerCase();
+        // "#tag" or "tag" both find tagged notes.
+        const tagQ = q.replace(/^#/, "");
         const out: { note: Note; snippet?: string; parent?: Note }[] = [];
         for (const n of sortedNotes) {
-            const titleHit = (n.title || "").toLowerCase().includes(q);
+            const titleHit = (n.title || "").toLowerCase().includes(q)
+                || (!!tagQ && !!n.tags?.some((tag) => tag.includes(tagQ)));
             // Body text comes from the plain-text cache, which only holds every
             // note once warmSearchIndex has run.
             const text = searchIndexReady ? getCachedPlainText(n) : "";
@@ -419,27 +426,38 @@ export default function NotesSidebar() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [activeNoteId, notes]);
 
+    // "/" jumps to search. ⌘K is the app palette's, which already finds notes by title.
     useEffect(() => {
+        if (!toolActive) return;
         const handleKeyDown = (event: KeyboardEvent) => {
-            // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
-            if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return;
-            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-                event.preventDefault();
-                searchInputRef.current?.focus();
-            }
+            if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+            const el = event.target as HTMLElement | null;
+            if (el?.closest("input, textarea, select, [contenteditable='true']")) return;
+            if (document.querySelector("[role='dialog']")) return;
+            event.preventDefault();
+            searchInputRef.current?.focus();
         };
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, []);
+    }, [toolActive]);
 
     // Counted from the stored tree, which is what the recursive delete walks.
     const subPageCount = noteToDelete ? descendantIds(notes, noteToDelete.id).size : 0;
 
     const handleDeleteConfirm = async () => {
-        if (noteToDelete) {
-            await deleteNote(noteToDelete.id).catch(toastActionError);
-            setNoteToDelete(null);
+        const note = noteToDelete;
+        if (!note) return;
+        setNoteToDelete(null);
+        try {
+            await deleteNote(note.id);
+        } catch (err) {
+            return toastActionError(err);
         }
+        toast(t("movedToTrash"), {
+            description: note.title || t("untitled"),
+            duration: 10_000,
+            action: { label: t("undo"), onClick: () => void restoreNote(note.id).catch(toastActionError) },
+        });
     };
 
     const handleMove = async (newParentId: string | null) => {
@@ -542,7 +560,7 @@ export default function NotesSidebar() {
                             </Button>
                         ) : (
                             <kbd className="hidden sm:flex pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 items-center gap-0.5 rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] text-muted-foreground">
-                                <span className="text-xs">⌘</span>K
+                                /
                             </kbd>
                         )}
                     </div>
@@ -646,24 +664,37 @@ export default function NotesSidebar() {
             <AlertDialog open={!!noteToDelete} onOpenChange={(open) => !open && setNoteToDelete(null)}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>{t("deleteConfirmTitle")}</AlertDialogTitle>
+                        <AlertDialogTitle>{t("trashConfirmTitle")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            {t("deleteConfirmDescription", { title: noteToDelete?.title || t("untitled") })}
+                            {t("trashConfirmDescription", { title: noteToDelete?.title || t("untitled") })}
                             {subPageCount > 0 && (
-                                <span className="mt-2 block font-medium text-destructive">
-                                    {t("deleteSubpages", { count: subPageCount })}
+                                <span className="mt-2 block font-medium text-foreground">
+                                    {t("subpagesToTrash", { count: subPageCount })}
                                 </span>
                             )}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive hover:bg-destructive/90">
-                            {t("confirmDelete")}
+                        <AlertDialogAction onClick={handleDeleteConfirm}>
+                            {t("moveToTrash")}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+
+            <div className="shrink-0 border-t border-border p-2">
+                <button
+                    type="button"
+                    onClick={() => setTrashOpen(true)}
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+                >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    {t("trash")}
+                </button>
+            </div>
+
+            <TrashDialog open={trashOpen} onOpenChange={setTrashOpen} />
 
             {noteToMove && (
                 <MoveDialog

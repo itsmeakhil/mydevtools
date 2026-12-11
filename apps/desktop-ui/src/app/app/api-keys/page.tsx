@@ -1,14 +1,13 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { AddApiKeyDialog } from "@/components/api-key-vault/add-api-key-dialog"
 import { ApiKeyList } from "@/components/api-key-vault/api-key-list"
 import { useApiKeyVaultStore, type ApiKeyEntry } from "@/store/api-key-vault-store"
 import { useVaultGuard } from "@/hooks/use-vault-guard"
 import { VaultLockedPlaceholder } from "@/components/vault-locked-placeholder"
 import { VaultRestoringSkeleton } from "@/components/vault-restoring-skeleton"
 import useAuth from "@/utils/useAuth"
-import { useIsMobile } from "@/components/hooks/use-mobile"
+import { useTranslations } from "use-intl"
 import { listApiKeyEntries } from "@/lib/api-key-vault-api"
 import { decryptData } from "@/lib/encryption"
 import { toast } from "sonner"
@@ -26,7 +25,7 @@ export default function ApiKeyVaultPage() {
     const encryptionKey = useCipherKey()
     const { isUnlocked, isRestoring } = useVaultGuard()
     const { setEntries, setLoading, clearEntries } = useApiKeyVaultStore()
-    const isMobile = useIsMobile()
+    const t = useTranslations("ApiKeys")
     const loadedRef = useRef(false)
 
     // Regular async helper — not a hook, safe to define before useEffect.
@@ -53,9 +52,11 @@ export default function ApiKeyVaultPage() {
                 })
             )
             if (isCancelled()) return
-            setEntries(decrypted.filter((x): x is ApiKeyEntry => x !== null))
+            const readable = decrypted.filter((x): x is ApiKeyEntry => x !== null)
+            // Entries that fail to decrypt are hidden but counted, so the list can say so.
+            setEntries(readable, decrypted.length - readable.length)
         } catch {
-            if (!isCancelled()) toast.error("Failed to load API keys")
+            if (!isCancelled()) toast.error(t("loadFailed"))
         } finally {
             if (!isCancelled()) setLoading(false)
         }
@@ -70,6 +71,8 @@ export default function ApiKeyVaultPage() {
         return () => {
             cancelled = true
             clearEntries()
+            // The next mount waits for its own load instead of flashing the empty state.
+            setLoading(true)
             loadedRef.current = false
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,11 +82,11 @@ export default function ApiKeyVaultPage() {
     // Forward-compat: when activeWs.settings?.encryption is set AND a wrappedDek
     // exists the normal flow runs (C-T9 will land the toggle UI).
     if (activeWs && !activeWs.is_personal && !hasWorkspaceEncryption(activeWs)) {
-        return <EncryptedToolPlaceholder toolName="API Key Vault" />
+        return <EncryptedToolPlaceholder toolName={t("title")} />
     }
 
     if (isRestoring) return <VaultRestoringSkeleton />
-    if (!isUnlocked) return <VaultLockedPlaceholder appName="API Keys" />
+    if (!isUnlocked) return <VaultLockedPlaceholder appName={t("title")} />
 
     if (loading) {
         return (
@@ -103,12 +106,10 @@ export default function ApiKeyVaultPage() {
 
     if (!user) return null
 
-    // Tool identity and the add action live in the ToolSidebarLayout header
-    // that ApiKeyList renders — no separate page header row.
+    // Tool identity and the add actions live in ApiKeyList (ToolSidebarLayout).
     return (
         <div className="h-full min-h-0 bg-background">
             <ApiKeyList />
-            {isMobile && <AddApiKeyDialog />}
         </div>
     )
 }

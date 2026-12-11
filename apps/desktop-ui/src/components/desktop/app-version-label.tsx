@@ -6,10 +6,14 @@ import { useTranslations } from "use-intl";
 import { SettingsGroup, SettingsRow } from "@/components/settings/settings-group";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 import { DesktopUpdateDialog } from "@/components/desktop/desktop-update-dialog";
+import { REPO_URL } from "@/components/star-prompt";
+import { Button } from "@/components/ui/button";
+import { openExternal } from "@/lib/desktop/external-links";
 
 /**
  * About card for the settings page: shows the running app version (baked into
- * tauri.conf.json) with the Check for updates button + modal. Desktop-only —
+ * tauri.conf.json) with the Check for updates button + modal, and a link to
+ * the source on GitHub. Desktop-only —
  * renders nothing on web.
  */
 export function AppVersionLabel() {
@@ -39,6 +43,15 @@ export function AppVersionLabel() {
         }
       >
         <DesktopUpdateDialog />
+      </SettingsRow>
+      <SettingsRow label={<span className="font-normal text-muted-foreground">{t("openSource")}</span>}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => void openExternal(REPO_URL).catch((e) => console.error("open link failed", e))}
+        >
+          {t("github")}
+        </Button>
       </SettingsRow>
     </SettingsGroup>
   );

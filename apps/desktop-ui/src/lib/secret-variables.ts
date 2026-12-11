@@ -56,14 +56,15 @@ export function buildSecretMap(
         if (token.startsWith("vault.")) {
             const raw = token.slice("vault.".length)
             // An entry literally named "<raw>" wins over the ".secret" reading.
-            const literal = vaultKeys.find((e) => e.name === raw)
+            // Names are compared trimmed: entries saved before names were trimmed on save still resolve.
+            const literal = vaultKeys.find((e) => e.name.trim() === raw)
             if (literal) {
                 map[token] = literal.apiKey
                 continue
             }
             if (raw.endsWith(".secret")) {
                 const name = raw.slice(0, -".secret".length)
-                const entry = vaultKeys.find((e) => e.name === name)
+                const entry = vaultKeys.find((e) => e.name.trim() === name)
                 if (entry) map[token] = entry.secret
             }
         } else {

@@ -7,11 +7,9 @@ import { Textarea } from "@/components/ui/textarea"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Upload, Download, FileJson, AlertTriangle, ShieldCheck } from "lucide-react"
-import { usePasswordStore, PasswordEntry } from "@/store/password-store"
-import { useMasterKeyStore } from "@/store/master-key-store"
+import { usePasswordStore } from "@/store/password-store"
+import { useVaultActions } from "./use-vault-actions"
 import { toast } from "sonner"
-import { createPasswordEntry } from "@/lib/password-manager-api"
-import { encryptData } from "@/lib/encryption"
 import { reauthenticate } from "@/lib/verify-master-password"
 import {
     NeedsPassphraseError,
@@ -27,17 +25,24 @@ import { downloadFile } from "@/lib/desktop/save-file"
 
 interface ImportExportDialogProps {
     children?: React.ReactNode
+    /** Controlled: opened from a menu or shortcut, with no trigger of its own. */
+    open?: boolean
+    onOpenChange?: (open: boolean) => void
 }
 
 type ExportMode = "encrypted" | "plaintext"
 
-export function ImportExportDialog({ children }: ImportExportDialogProps) {
+export function ImportExportDialog({ children, open: openProp, onOpenChange }: ImportExportDialogProps) {
     const t = useTranslations("PasswordManager.importExport")
     const tToast = useTranslations("PasswordManager.toasts")
     const pastePlaceholder = String(t.raw("pastePlaceholder"))
-    const { encryptionKey } = useMasterKeyStore()
-    const { passwords, addPassword } = usePasswordStore()
-    const [open, setOpen] = useState(false)
+    // Writes through the vault's own path, so imports use the active
+    // workspace's key rather than always the master key.
+    const { insert, ready } = useVaultActions()
+    const { passwords } = usePasswordStore()
+    const [openState, setOpenState] = useState(false)
+    const open = openProp ?? openState
+    const setOpen = onOpenChange ?? setOpenState
     const [importData, setImportData] = useState("")
     const [loading, setLoading] = useState(false)
     const fileInputRef = useRef<HTMLInputElement>(null)
@@ -147,7 +152,7 @@ export function ImportExportDialog({ children }: ImportExportDialogProps) {
      */
     const handleImport = async () => {
         if (!preview || preview.entries.length === 0) return
-        if (!encryptionKey) return
+        if (!ready) return
 
         setLoading(true)
         let imported = 0
@@ -156,20 +161,10 @@ export function ImportExportDialog({ children }: ImportExportDialogProps) {
             for (const entry of preview.entries) {
                 const timestamp = Date.now()
                 try {
-                    const { encrypted, iv } = await encryptData(encryptionKey, JSON.stringify(entry))
-                    const created = await createPasswordEntry({
-                        encryptedData: encrypted,
-                        iv,
-                        createdAt: timestamp,
-                        updatedAt: timestamp,
+                    await insert({
+                        id: "", ...entry, passwordChangedAt: timestamp, history: [],
+                        createdAt: timestamp, updatedAt: timestamp,
                     })
-                    const newEntry: PasswordEntry = {
-                        id: created.id,
-                        ...entry,
-                        createdAt: timestamp,
-                        updatedAt: timestamp,
-                    }
-                    addPassword(newEntry)
                     imported++
                 } catch {
                     // One bad row must not abandon the rest half-written.
@@ -193,13 +188,15 @@ export function ImportExportDialog({ children }: ImportExportDialogProps) {
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-                {children || (
-                    <Button variant="outline" className="gap-2">
-                        <FileJson className="h-4 w-4" /> {t("trigger")}
-                    </Button>
-                )}
-            </DialogTrigger>
+            {openProp === undefined && (
+                <DialogTrigger asChild>
+                    {children || (
+                        <Button variant="outline" className="gap-2">
+                            <FileJson className="h-4 w-4" /> {t("trigger")}
+                        </Button>
+                    )}
+                </DialogTrigger>
+            )}
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
                     <DialogTitle>{t("title")}</DialogTitle>

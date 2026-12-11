@@ -5,7 +5,7 @@
     "apiClient": "API-klient",
     "passwordManager": "Adgangskodeadministration",
     "environmentManager": "Miljøadministration",
-    "jsonFormatter": "JSON-formatering",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-mailvalidering",
     "nosqlExplorer": "Databaseudforsker",
     "dataExplorer": "Data Explorer",
@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Rediger",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Tilføj foto",
+      "changePhoto": "Skift foto",
+      "removePhoto": "Fjern foto",
+      "photoError": "Kunne ikke læse det billede."
     },
     "tools": {
       "title": "Værktøjer og funktioner",
@@ -231,7 +230,9 @@
       "available": "Version {version} er tilgængelig.",
       "install": "Download og installer",
       "upToDate": "Du er opdateret.",
-      "checkError": "Kunne ikke søge efter opdateringer. Er du online?"
+      "checkError": "Kunne ikke søge efter opdateringer. Er du online?",
+      "openSource": "MyDevTools er gratis og open source (AGPL-3.0).",
+      "github": "Se på GitHub"
     },
     "dangerZone": {
       "title": "Farezone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabriksnulstilling",
       "dialogWarning": "Dette sletter permanent alt, der er gemt i appen — boksposter, noter, opgaver, bogmærker og præferencer samt krypteringsnøglen. Det kan ikke fortrydes. Appen genstarter og fører dig gennem opsætningen igen.",
       "exportHint": "Valgfrit: download først en krypteret sikkerhedskopi. Vælg en adgangssætning på mindst 8 tegn — du skal bruge den til at gendanne.",
-      "passphrasePlaceholder": "Adgangssætning til sikkerhedskopi",
-      "passphraseTooShort": "Adgangssætningen til sikkerhedskopien skal være på mindst 8 tegn",
-      "exportButton": "Eksportér sikkerhedskopi",
-      "exportSuccess": "Sikkerhedskopi downloadet",
-      "exportError": "Eksport af sikkerhedskopi mislykkedes",
       "confirmCheckbox": "Jeg forstår, at alle mine data slettes permanent",
       "confirmButton": "Slet alt og genstart",
       "resetting": "Sletter…",
@@ -265,7 +261,10 @@
       "restoreButton": "Gendan sikkerhedskopi",
       "restoring": "Gendanner…",
       "restoreSuccess": "Sikkerhedskopi gendannet",
-      "restoreError": "Gendannelse mislykkedes — forkert adgangssætning eller ugyldig fil"
+      "restoreError": "Gendannelse mislykkedes — forkert adgangssætning eller ugyldig fil",
+      "confirmPlaceholder": "Bekræft adgangssætning",
+      "passphraseMismatch": "Adgangssætningerne er ikke ens",
+      "exporting": "Eksporterer…"
     },
     "backupCodes": {
       "title": "Sikkerhedskoder",
@@ -338,9 +337,9 @@
         "title": "E-mail-validator",
         "description": "Bekræft og valider e-mailadresser."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formatér, reparér og udforsk JSON som tekst, træ eller graf."
       },
       "snippetManager": {
         "title": "Kodestykker",
@@ -454,7 +453,25 @@
       "clearSearchAria": "Ryd søgning",
       "foundTasks": "Fundet {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filtrer efter alle",
-      "filterByStatusAria": "Filtrer efter {status}"
+      "filterByStatusAria": "Filtrer efter {status}",
+      "showArchived": "Vis arkiverede",
+      "hideArchived": "Skjul arkiverede",
+      "archived": "Arkiveret",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ søg · C tilføj · J/K flyt · ? alle genveje",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Mærke",
+      "project": "Projekt",
+      "clear": "Ryd",
+      "saveView": "Gem visning",
+      "deleteView": "Slet visningen “{name}”",
+      "viewName": "Navn på visning",
+      "viewsHeading": "Visninger",
+      "more": "Flere handlinger",
+      "save": "Gem",
+      "removeFilter": "Fjern filteret {filter}"
     },
     "status": {
       "not-started": {
@@ -539,7 +556,12 @@
       "copied": "Kopieret!",
       "deleteTask": "Slet opgave",
       "statusHeading": "Status",
-      "editTaskAria": "Rediger opgave"
+      "editTaskAria": "Rediger opgave",
+      "startTimer": "Start timer",
+      "stopTimer": "Stop timer",
+      "archive": "Arkivér",
+      "restore": "Gendan",
+      "selectAria": "Markér {title}"
     },
     "editDialog": {
       "title": "Rediger opgave",
@@ -564,7 +586,16 @@
       "addSubtaskPlaceholder": "Tilføj en underopgave...",
       "cancel": "Ophæve",
       "saving": "Gemmer...",
-      "saveChanges": "Gem ændringer"
+      "saveChanges": "Gem ændringer",
+      "tagColorAria": "Mærkefarve",
+      "lowContrast": "Lav kontrast ({ratio}:1): hvid mærketekst kan være svær at læse. Sigt efter 4.5:1 eller mere.",
+      "errors": {
+        "titleRequired": "Titel er påkrævet",
+        "titleTooLong": "Maks. 200 tegn",
+        "descriptionTooLong": "Maks. 2000 tegn",
+        "wholeNumber": "Skal være et heltal",
+        "positive": "Skal være positivt"
+      }
     },
     "export": {
       "title": "Eksporter opgaver",
@@ -614,7 +645,92 @@
       "projectUpdatedTitle": "Projektet blev opdateret",
       "projectUpdateFailedTitle": "Projektet kunne ikke opdateres",
       "projectDeletedTitle": "Projektet blev slettet",
-      "projectDeleteFailedTitle": "Projektet kunne ikke slettes"
+      "projectDeleteFailedTitle": "Projektet kunne ikke slettes",
+      "tasksDeletedTitle": "Slettede opgaver: {count}"
+    },
+    "due": {
+      "overdue": "Forfalden",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": "{days} d",
+      "daysAgo": "for {days} d siden",
+      "tooltip": "Forfald: {date}"
+    },
+    "palette": {
+      "clearFilters": "Ryd alle filtre",
+      "listView": "Skift til listevisning",
+      "boardView": "Skift til tavlevisning"
+    },
+    "projects": {
+      "manage": "Administrer projekter",
+      "newName": "Navn på nyt projekt",
+      "namePlaceholder": "f.eks. Arbejde, Privat",
+      "colorAria": "Projektfarve",
+      "add": "Tilføj projekt",
+      "empty": "Ingen projekter endnu.",
+      "save": "Gem",
+      "cancel": "Annuller",
+      "editAria": "Redigér {name}",
+      "deleteAria": "Slet {name}",
+      "deleteTitle": "Slet “{name}”?",
+      "deleteBody": "Dets opgaver bliver, uden projekt.",
+      "deleteConfirm": "Slet projekt"
+    },
+    "shortcuts": {
+      "title": "Tastaturgenveje",
+      "navigate": "Navigér",
+      "next": "Næste opgave",
+      "previous": "Forrige opgave",
+      "open": "Åbn opgave",
+      "search": "Søg",
+      "clear": "Ryd markering eller søgning",
+      "create": "Opret",
+      "quickCreate": "Hurtig tilføjelse i listen",
+      "fullCreate": "Ny opgave med alle felter",
+      "edit": "Redigér",
+      "select": "Markér opgave",
+      "selectAll": "Markér alle",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Forfaldsdato",
+      "labels": "Mærker",
+      "delete": "Slet",
+      "save": "Gem i panelet"
+    },
+    "picker": {
+      "statusPlaceholder": "Skift status…",
+      "priorityPlaceholder": "Angiv prioritet…",
+      "duePlaceholder": "Angiv forfaldsdato…",
+      "labelsPlaceholder": "Tilføj eller fjern mærker…",
+      "noMatches": "Ingen resultater.",
+      "nextWeek": "Næste uge",
+      "noDueDate": "Ingen forfaldsdato",
+      "pickDate": "Vælg en dato",
+      "createLabel": "Opret mærket “{name}”"
+    },
+    "bulk": {
+      "selected": "Markeret: {count}",
+      "archive": "Arkivér / gendan",
+      "clear": "Ryd markering",
+      "deleteTitle": "Slet markerede opgaver ({count})?",
+      "deleteBody": "Dette kan ikke fortrydes.",
+      "cancel": "Annuller"
+    },
+    "quickCreate": {
+      "placeholder": "Opgavetitel",
+      "hint": "Enter tilføjer · ⌘/Ctrl+Enter for alle felter · Esc lukker"
+    },
+    "assignee": {
+      "assign": "Tildel",
+      "assignedTo": "Tildelt {name}",
+      "unassigned": "Ikke tildelt",
+      "assignTo": "Tildel til…",
+      "loading": "Indlæser…",
+      "noMembers": "Ingen medlemmer fundet."
+    },
+    "lazy": {
+      "loadFailed": "Kunne ikke indlæse denne sektion. Appen er måske blevet opdateret, siden du åbnede den.",
+      "reload": "Genindlæs"
     }
   },
   "Notes": {
@@ -636,11 +752,7 @@
       "inParent": "i {parentTitle}",
       "untitled": "Uden titel",
       "addSubPage": "Tilføj underside",
-      "delete": "Slet",
-      "deleteConfirmTitle": "Slet note?",
-      "deleteConfirmDescription": "Er du sikker på, at du vil slette \"{title}\"? Denne handling kan ikke fortrydes.",
       "cancel": "Ophæve",
-      "confirmDelete": "Slet",
       "noteOptionsAria": "Bemærk muligheder",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Udvid",
@@ -661,7 +773,13 @@
       "newNote": "Ny note",
       "importMd": "Importér Markdown",
       "importTooLarge": "{name} er større end 5 MB",
-      "deleteSubpages": "Undersider, der også slettes: {count}"
+      "trash": "Papirkurv",
+      "trashConfirmTitle": "Flyt til papirkurven?",
+      "trashConfirmDescription": "\"{title}\" flyttes til papirkurven. Du kan gendanne den derfra.",
+      "subpagesToTrash": "Undersider der følger med: {count}",
+      "moveToTrash": "Flyt til papirkurven",
+      "movedToTrash": "Flyttet til papirkurven",
+      "undo": "Fortryd"
     },
     "editor": {
       "emptyState": "Vælg en note, eller opret en ny for at komme i gang.",
@@ -689,7 +807,9 @@
       "chooseTemplate": "Vælg en skabelon",
       "noSuchNote": "Ingen note med titlen “{title}”",
       "placeholder": "Skriv noget, tryk / for kommandoer, ⌘-klik på [[Titel]] for at åbne en note",
-      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen"
+      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen",
+      "templateApplied": "Skabelon anvendt",
+      "undo": "Fortryd"
     },
     "context": {
       "defaultTitle": "Uden titel",
@@ -701,6 +821,50 @@
       "searchPlaceholder": "Søg efter destination…",
       "root": "Øverste niveau",
       "noMatches": "Ingen resultater"
+    },
+    "trash": {
+      "title": "Papirkurv",
+      "description": "Slettede noter bliver her, til du sletter dem permanent.",
+      "empty": "Papirkurven er tom",
+      "deletedOn": "Slettet {date}",
+      "subPages": "Undersider: {count}",
+      "restore": "Gendan",
+      "deleteForever": "Slet permanent",
+      "confirmDeleteForever": "Slet permanent",
+      "emptyTrash": "Tøm papirkurven",
+      "confirmEmpty": "Ja, tøm papirkurven",
+      "loadFailed": "Papirkurven kunne ikke indlæses"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Start fra bunden"
+      },
+      "meeting": {
+        "label": "Mødenoter",
+        "description": "Deltagere, dagsorden, opgaver"
+      },
+      "daily": {
+        "label": "Dagbog",
+        "description": "Mål, noter, refleksion"
+      },
+      "bug": {
+        "label": "Fejlrapport",
+        "description": "Resumé, trin, forventet og faktisk"
+      },
+      "headings": {
+        "attendees": "Deltagere",
+        "agenda": "Dagsorden",
+        "notes": "Noter",
+        "actionItems": "Opgaver",
+        "goals": "Dagens mål",
+        "reflection": "Refleksion",
+        "summary": "Resumé",
+        "steps": "Trin til genskabelse",
+        "expected": "Forventet adfærd",
+        "actual": "Faktisk adfærd",
+        "fix": "Rettelse / noter"
+      }
     }
   },
   "PasswordManager": {
@@ -756,7 +920,10 @@
         "reused": "Genbrugte",
         "noUrl": "Ingen URL",
         "tagsHeading": "Tags",
-        "allTags": "Alle tags"
+        "allTags": "Alle tags",
+        "favorites": "Favoritter",
+        "old": "1 år eller ældre",
+        "breached": "Lækket"
       },
       "searchPlaceholderMobile": "Søg i din boks...",
       "searchPlaceholderDesktop": "Søg i boksen...",
@@ -782,7 +949,20 @@
       "ageAging": "3md+",
       "ageOld": "6md+",
       "ageCritical": "1år+",
-      "clipboardClears": "Udklipsholderen ryddes om {seconds}s"
+      "clipboardClears": "Udklipsholderen ryddes om {seconds}s",
+      "sortName": "Navn",
+      "sortDate": "Senest opdateret",
+      "sortStrength": "Styrke",
+      "sortAria": "Sortér adgangskoder",
+      "breachCheck": "Lækagetjek",
+      "breachCheckTitle": "Tjek adgangskoder mod kendte datalæk",
+      "more": "Flere handlinger",
+      "reset": "Nulstil",
+      "shortcutsHint": "J/K flyt · ⌘/Ctrl+C kopiér adgangskode · O åbn side · ? alle genveje",
+      "undecryptable": "Poster, der ikke kunne dekrypteres: {count}. De bevares uændret og slettes ikke.",
+      "emptyHint": "Tilføj din første adgangskode, eller importér fra en anden adgangskodemanager.",
+      "deleteDialogUndo": "Du kan fortryde det lige bagefter.",
+      "listAria": "Adgangskoder"
     },
     "toasts": {
       "copiedPassword": "Adgangskode kopieret til udklipsholder",
@@ -794,7 +974,9 @@
       "copiedTotp": "TOTP-kode kopieret til udklipsholderen",
       "copyFailed": "Kunne ikke kopiere til udklipsholderen",
       "wrongMasterPassword": "Forkert hovedadgangskode",
-      "importedPartial": "Importeret {imported}, mislykkedes {failed}"
+      "importedPartial": "Importeret {imported}, mislykkedes {failed}",
+      "undo": "Fortryd",
+      "restoreFailed": "Adgangskoden kunne ikke gendannes"
     },
     "form": {
       "addTitle": "Tilføj ny adgangskode",
@@ -829,7 +1011,11 @@
       "toastUpdateFailed": "Kunne ikke opdatere adgangskoden",
       "totpTooShort": "TOTP-hemmeligheden er for kort (mindst 8 tegn)",
       "totpNotBase32": "TOTP-hemmeligheden skal være Base32 (A–Z, 2–7)",
-      "removeTag": "Fjern tag {tag}"
+      "removeTag": "Fjern tag {tag}",
+      "totpLabel": "2FA / TOTP-hemmelighed (valgfri)",
+      "totpHint": "Indsæt Base32-hemmeligheden fra tjenestens 2FA-opsætningsside. Gemmes krypteret.",
+      "showPassword": "Vis adgangskode",
+      "hidePassword": "Skjul adgangskode"
     },
     "security": {
       "vaultHealth": "Vault sundhed",
@@ -888,7 +1074,10 @@
     "card": {
       "copyUsername": "Kopiér brugernavn",
       "openUrl": "Åbn URL",
-      "strength": "Styrke"
+      "strength": "Styrke",
+      "passwordChanged": "Adgangskode ændret {date}",
+      "showNotes": "Vis noter",
+      "hideNotes": "Skjul noter"
     },
     "swipeable": {
       "copy": "Kopi",
@@ -937,7 +1126,55 @@
       "unknownHeading": "Kunne ikke kontrolleres: {count}",
       "unknownBody": "Disse blev ikke bekræftet, fordi opslaget mislykkedes. Betragt dem som ukendte, ikke som sikre.",
       "useGenerator": "Brug adgangskodegeneratoren til at lave stærke erstatninger.",
-      "checkAgain": "Kontrollér igen"
+      "checkAgain": "Kontrollér igen",
+      "showEntry": "Vis {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopiér 2FA-kode",
+      "copyUsername": "Kopiér brugernavn",
+      "copyPassword": "Kopiér adgangskode",
+      "reveal": "Vis",
+      "hide": "Skjul",
+      "username": "Brugernavn",
+      "password": "Adgangskode",
+      "totp": "2FA-kode",
+      "website": "Websted",
+      "openAndCopy": "Åbn og kopiér adgangskode",
+      "tags": "Mærker",
+      "notes": "Noter",
+      "history": "Adgangskodehistorik",
+      "historyReplaced": "Erstattet {date}",
+      "created": "Oprettet {date}",
+      "updated": "Opdateret {date}",
+      "passwordChanged": "Adgangskode ændret {date}",
+      "favorite": "Tilføj til favoritter",
+      "unfavorite": "Fjern fra favoritter",
+      "favoriteBadge": "Favorit",
+      "edit": "Redigér",
+      "more": "Flere handlinger",
+      "breached": "Fundet i et læk",
+      "emptyTitle": "Ingen adgangskode valgt",
+      "emptyHint": "Vælg en på listen, eller tryk N for at tilføje en."
+    },
+    "shortcuts": {
+      "title": "Tastaturgenveje",
+      "navigate": "Navigér",
+      "next": "Næste post",
+      "previous": "Forrige post",
+      "search": "Søg",
+      "clear": "Ryd søgning eller stop redigering",
+      "copy": "Kopiér",
+      "copyPassword": "Kopiér adgangskode",
+      "copyUsername": "Kopiér brugernavn",
+      "copyTotp": "Kopiér 2FA-kode",
+      "openSite": "Åbn side og kopiér adgangskode",
+      "actions": "Handlinger",
+      "newEntry": "Ny adgangskode",
+      "edit": "Redigér",
+      "favorite": "Favorit",
+      "delete": "Slet",
+      "save": "Gem under redigering",
+      "lock": "Lås boksen"
     }
   },
   "EnvironmentManager": {
@@ -952,7 +1189,7 @@
       "loading": "Indlæser dine sæt…",
       "emptyTitle": "Ingen miljøsæt endnu",
       "emptyHint": "Opret et sæt for hvert projekt og miljø (f.eks. produktions-API-nøgler). Alt krypteres i din browser før upload.",
-      "searchPlaceholder": "Søg projekt, miljø, tags, noter…",
+      "searchPlaceholder": "Søg i projekter, variabelnavne, tags, noter...",
       "tagFilterPlaceholder": "Filtrér efter tag",
       "allProjects": "Alle projekter",
       "projectsHeading": "Projekter",
@@ -976,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sæt, der ikke kunne dekrypteres: {count}. De er skjult her og efterladt urørt."
     },
     "toasts": {
       "copiedDotEnv": ".env kopieret til udklipsholder",
@@ -1023,14 +1261,119 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Vis værdier",
+      "hideValues": "Skjul værdier",
+      "discardTitle": "Kassér ændringer?",
+      "discardDescription": "Dette miljøsæt har ugemte ændringer. Luk uden at gemme?",
+      "discardConfirm": "Kassér",
+      "keepEditing": "Fortsæt redigering",
+      "keyMissing": "Tilføj en nøgle, eller ryd værdien",
+      "keyInvalid": "Brug bogstaver, cifre, _ . eller -, og start ikke med et ciffer",
+      "keyDuplicate": "Denne nøgle bruges allerede ovenfor",
+      "toastFixRows": "Ret de markerede variabler, før du gemmer",
+      "removeRow": "Fjern variabel",
+      "removeTag": "Fjern tag {tag}"
+    }
+  },
+  "ApiKeys": {
+    "title": "API-nøgler",
+    "loadFailed": "Kunne ikke indlæse API-nøgler",
+    "unreadable": "Nøgler, der ikke kunne dekrypteres: {count}. De er skjult her og forbliver uændrede.",
+    "env": {
+      "development": "Udvikling",
+      "staging": "Staging",
+      "production": "Produktion"
+    },
+    "envShort": {
+      "development": "Dev",
+      "staging": "Staging",
+      "production": "Prod"
+    },
+    "list": {
+      "allKeys": "Alle nøgler",
+      "envHeading": "Miljø",
+      "searchPlaceholder": "Søg efter navn, miljø eller noter…",
+      "sortLabel": "Sortér efter",
+      "sortUpdated": "Senest opdateret",
+      "sortName": "Navn (A–Å)",
+      "sortEnv": "Miljø",
+      "add": "Tilføj API-nøgle",
+      "emptyTitle": "Ingen API-nøgler endnu",
+      "emptyHint": "Tilføj din første nøgle: et navn, værdien og dens miljø. Den krypteres i en lokal boks på denne enhed. Brug den i API-klientens anmodninger som {example}.",
+      "noMatchesTitle": "Ingen resultater",
+      "noMatchesHint": "Prøv en anden søgning eller et andet miljøfilter.",
+      "untitled": "Uden titel",
+      "key": "Nøgle",
+      "secret": "Hemmelighed",
+      "actions": "Handlinger",
+      "edit": "Rediger",
+      "copyKey": "Kopiér nøgle",
+      "copySecret": "Kopiér hemmelighed",
+      "copyReference": "Kopiér reference",
+      "copySecretReference": "Kopiér hemmelighedsreference",
+      "delete": "Slet",
+      "showKey": "Vis nøgle",
+      "hideKey": "Skjul nøgle",
+      "showSecret": "Vis hemmelighed",
+      "hideSecret": "Skjul hemmelighed",
+      "revealHint": "Vis (skjules igen efter {seconds} s)",
+      "deleteTitle": "Slet denne API-nøgle?",
+      "deleteDescription": "“{name}” fjernes permanent, og anmodninger, der bruger {reference}, kan ikke længere opløses. Dette kan ikke fortrydes.",
+      "cancel": "Annuller",
+      "confirmDelete": "Slet"
+    },
+    "toasts": {
+      "keyCopied": "Nøgle kopieret",
+      "secretCopied": "Hemmelighed kopieret",
+      "referenceCopied": "Reference kopieret",
+      "copyFailed": "Kunne ikke kopiere til udklipsholderen",
+      "clipboardClears": "Udklipsholderen ryddes om {seconds} s",
+      "deleted": "API-nøgle slettet",
+      "deleteFailed": "Kunne ikke slette API-nøgle",
+      "saved": "API-nøgle gemt",
+      "saveFailed": "Kunne ikke gemme API-nøgle",
+      "updated": "API-nøgle opdateret",
+      "updateFailed": "Kunne ikke opdatere API-nøgle",
+      "required": "Navn og API-nøgle er påkrævet",
+      "fixName": "Ret navnet, før du gemmer"
+    },
+    "form": {
+      "addTitle": "Tilføj API-nøgle",
+      "addDescription": "Krypteret og gemt på din enhed.",
+      "editTitle": "Rediger API-nøgle",
+      "editDescription": "Krypteres igen, når du gemmer.",
+      "name": "Navn",
+      "namePlaceholder": "f.eks. GitHub PAT, Stripe live",
+      "nameDuplicate": "En anden nøgle bruger allerede dette navn, så {reference} ville være tvetydig.",
+      "nameBraces": "Navne må ikke indeholde krøllede parenteser.",
+      "renameWarning": "Anmodninger og terminaler, der bruger {reference}, kan ikke længere opløses.",
+      "environment": "Miljø",
+      "envHint": {
+        "development": "Sikkert til lokal test",
+        "staging": "Præproduktionsmiljø",
+        "production": "Live: håndter med forsigtighed"
+      },
+      "apiKey": "API-nøgle",
+      "apiKeyPlaceholder": "ghp_… / sk_live_… / osv.",
+      "secret": "Hemmelighed",
+      "optional": "(valgfri)",
+      "secretPlaceholder": "Signeringshemmelighed, webhook-hemmelighed…",
+      "notes": "Noter",
+      "notesPlaceholder": "Scopes, udløb, ejer…",
+      "cancel": "Annuller",
+      "save": "Gem API-nøgle",
+      "saveChanges": "Gem ændringer",
+      "saving": "Gemmer…",
+      "discardTitle": "Kassér ændringer?",
+      "discardDescription": "Denne API-nøgle har ændringer, der ikke er gemt. Luk uden at gemme?",
+      "discardConfirm": "Kassér",
+      "keepEditing": "Fortsæt redigering"
     }
   },
   "EmailValidator": {
     "header": {
       "title": "E-mail validator",
-      "description": "Bekræft og valider e-mailadresser for syntaks, domæne og leveringsevne."
+      "description": "Kontrollér formatet på en e-mailadresse, og om dens domæne kan modtage post."
     },
     "tabs": {
       "single": "Enkelt verifikation",
@@ -1038,46 +1381,30 @@
     },
     "single": {
       "cardTitle": "Enkel e-mailbekræftelse",
-      "cardDescription": "Indtast en e-mailadresse for at kontrollere dens leveringsdygtighed og omdømme.",
       "placeholder": "Indtast e-mailadresse...",
       "clearAria": "Ryd e-mail",
       "validate": "Valider",
       "validating": "Validerer...",
-      "formatError": "Indtast venligst en gyldig e-mailadresse"
+      "intro": "Kontrollerer formatet og domænets mailservere. Den kontakter ikke mailserveren, så den kan ikke bekræfte, at en bestemt postkasse findes."
     },
     "toasts": {
       "errorTitle": "Fejl",
-      "enterEmail": "Indtast venligst en e-mailadresse",
-      "invalidFormatTitle": "Ugyldigt e-mail-format",
-      "invalidFormatDescription": "Indtast venligst en gyldig e-mailadresse",
-      "validateFailedDescription": "Der opstod en fejl under validering af e-mailen",
       "noEmailsTitle": "Ingen e-mails fundet",
-      "noEmailsDescription": "Sørg for, at din Excel har en 'e-mail'-kolonne.",
-      "fileTooLargeTitle": "Filen er for stor",
-      "fileTooLargeDescription": "Fandt {total} e-mails. Kun de første 4000 vil blive valideret.",
+      "noEmailsDescription": "Der blev ikke fundet nogen e-mailadresser.",
       "successTitle": "Succes",
       "successValidated": "Valideret {count} e-mails med succes.",
       "batchFailedTitle": "Batchvalidering mislykkedes",
       "batchFailedDescription": "Der opstod en fejl under behandling af massevalidering.",
-      "noExportTitle": "Ingen data at eksportere",
-      "noExportValidOnly": "Der blev ikke fundet nogen gyldige e-mails til eksport.",
       "noExportAll": "Ingen resultater at eksportere.",
       "exportSuccessTitle": "Eksporten lykkedes",
       "exportSuccessExcelAll": "Eksporterede {count} e-mails til Excel.",
-      "exportSuccessExcelValid": "Eksporterede {count} gyldige e-mails til Excel.",
       "exportSuccessCsvAll": "Eksporterede {count} e-mails til CSV.",
-      "exportSuccessCsvValid": "Eksporterede {count} gyldige e-mails til CSV."
-    },
-    "disposableAlert": {
-      "title": "Engangs-e-mail fundet",
-      "description": "Denne e-mail-adresse tilhører en engangs-e-mail-udbyder. Det kan være midlertidigt eller usikkert."
+      "cancelled": "Annulleret. Kontrollerede adresser: {count}",
+      "copied": "Kopierede adresser: {count}"
     },
     "score": {
       "reliabilityTitle": "Pålidelighedsscore",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntaks gyldig",
@@ -1086,12 +1413,13 @@
       "domainTooltip": "Bekræfter, at domænenavnet i e-mailadressen faktisk eksisterer",
       "mxLabel": "MX-poster fundet",
       "mxTooltip": "Kontrollerer, om domænet har MX-poster (mail exchange) konfigureret til at modtage e-mails",
-      "mailboxLabel": "Postkasse findes",
-      "mailboxTooltip": "Bekræfter, at den specifikke postkasse/konto findes på mailserveren",
       "disposableLabel": "Engangs-e-mail",
       "disposableTooltip": "Angiver, om denne e-mail tilhører en midlertidig/engangs-e-mail-tjeneste (kan være risikabelt)",
       "roleBasedLabel": "Rollebaseret e-mail",
-      "roleBasedTooltip": "Identificerer, om dette er en rollebaseret e-mail (f.eks. support@, info@) i stedet for en personlig adresse"
+      "roleBasedTooltip": "Identificerer, om dette er en rollebaseret e-mail (f.eks. support@, info@) i stedet for en personlig adresse",
+      "notChecked": "Ikke kontrolleret",
+      "freeProviderLabel": "Gratis e-mailudbyder",
+      "freeProviderTooltip": "Viser, om adressen er hos en gratis forbrugertjeneste som Gmail eller Outlook frem for et firmadomæne"
     },
     "copy": {
       "emailCopied": "E-mail kopieret!",
@@ -1100,43 +1428,38 @@
     "bulk": {
       "dropHere": "Slip din fil her",
       "dragHere": "Træk og slip din fil her",
-      "uploadHint": "Upload en .xlsx-, .xls- eller .csv-fil, der indeholder en \"e-mail\"-kolonne for at validere op til 4000 e-mails.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Upload en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser findes i enhver kolonne. Op til {max} kontrolleres.",
       "selectFile": "Vælg Fil",
-      "downloadTemplate": "Download skabelon"
+      "cancel": "Annuller",
+      "pasteLabel": "Eller indsæt adresser",
+      "pastePlaceholder": "Én adresse pr. linje, eller en vilkårlig tekst, der indeholder adresser",
+      "validateCount": "Validér ({count})"
     },
     "bulkLoading": {
       "title": "Validerer e-mails...",
-      "batchProgress": "Behandler batch {current} af {total}..."
+      "progress": "{done} af {total} kontrolleret"
     },
     "stats": {
-      "totalProcessed": "Samlet behandlet",
-      "valid": "Gyldig",
-      "risky": "Risikabel",
-      "invalid": "Ugyldig"
+      "totalProcessed": "Samlet behandlet"
     },
     "results": {
-      "detailedTitle": "Detaljerede resultater",
       "searchPlaceholder": "Søg i e-mails...",
       "newVerification": "Ny bekræftelse",
-      "exportAll": "Eksporter alle",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksport gyldig ({count})"
+      "duplicates": "Fjernede dubletter: {count}",
+      "truncated": "Kun de første {max} af {total} adresser blev kontrolleret.",
+      "retryFailed": "Prøv ikke-kontrollerede igen ({count})",
+      "copyEmails": "Kopiér adresser",
+      "export": "Eksportér"
     },
     "showingResults": "Viser {shown} af {total} resultater",
     "table": {
       "email": "E-mail",
       "status": "Status",
       "score": "Score",
-      "checks": "Checks"
-    },
-    "noSearchResults": "Ingen resultater fundet matchende \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntaks",
-      "domain": "Domæne",
-      "mx": "MX",
-      "mailbox": "Postkasse"
+      "reason": "Årsag",
+      "provider": "Mailudbyder"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1145,19 +1468,50 @@
       "syntax": "Syntaks",
       "domain": "Domæne",
       "mx": "MX",
-      "mailbox": "Postkasse",
       "disposable": "Engangs",
       "roleBased": "Rollebaseret",
-      "valid": "Gyldig",
-      "invalid": "Ugyldig",
       "yes": "Ja",
-      "no": "Ingen"
+      "no": "Ingen",
+      "reason": "Årsag",
+      "freeProvider": "Gratis udbyder",
+      "provider": "Mailudbyder",
+      "suggestion": "Forslag"
     },
     "sheets": {
-      "validEmails": "Gyldige e-mails",
-      "results": "Resultater",
-      "template": "Skabelon"
-    }
+      "results": "Resultater"
+    },
+    "status": {
+      "VALID": "Gyldig",
+      "RISKY": "Risikabel",
+      "INVALID": "Ugyldig",
+      "UNKNOWN": "Ikke kontrolleret"
+    },
+    "reason": {
+      "ok": "Formatet er korrekt, og domænet accepterer post.",
+      "syntax": "Adressen er ikke skrevet korrekt.",
+      "noDomain": "Domænet findes ikke.",
+      "noMail": "Domænet oplyser, at det ikke accepterer post.",
+      "implicitMx": "Domænet findes, men angiver ingen mailservere. Post kan stadig blive leveret til dets webadresse.",
+      "disposable": "Midlertidig adresse fra en engangs-e-mailtjeneste.",
+      "roleBased": "Kan leveres, men det er en delt rolleadresse og ikke en person.",
+      "lookupFailed": "Domænet kunne ikke slås op. Tjek din internetforbindelse, og prøv igen."
+    },
+    "syntax": {
+      "missingAt": "Adressen har intet @-tegn.",
+      "emptyLocal": "Der står intet før @-tegnet.",
+      "emptyDomain": "Der står intet efter @-tegnet.",
+      "tooLong": "Adressen er længere end 254 tegn.",
+      "localTooLong": "Delen før @ er længere end 64 tegn.",
+      "localChars": "Delen før @ indeholder et mellemrum eller et tegn, der ikke er tilladt.",
+      "localDots": "Delen før @ må ikke starte eller slutte med et punktum eller have to punktummer i træk.",
+      "domainTooLong": "Domænet er længere end 253 tegn.",
+      "domainLabel": "Domænet har en tom del eller et tegn, der ikke er tilladt.",
+      "noTld": "Domænet skal have en endelse som .com."
+    },
+    "suggestion": "Mente du {email}?",
+    "retry": "Prøv igen",
+    "mailServers": "Mailservere",
+    "noResults": "Ingen adresser matcher."
   },
   "NoSqlExplorer": {
     "page": {
@@ -2004,7 +2358,60 @@
       "cookieExpires": "Udløber: {value}",
       "scriptErrors": "Scriptfejl",
       "assertions": "Assertions",
-      "console": "Konsol"
+      "console": "Konsol",
+      "retry": "Prøv igen",
+      "failure": {
+        "noResponse": "Intet svar",
+        "failedAfter": "Mislykkedes efter {ms} ms",
+        "details": "Detaljer",
+        "copyError": "Kopiér fejl",
+        "kinds": {
+          "dns": {
+            "title": "Kunne ikke slå værten op",
+            "hint": "Værtsnavnet kunne ikke slås op. Tjek URL'en, din DNS eller VPN."
+          },
+          "refused": {
+            "title": "Forbindelse afvist",
+            "hint": "Intet lytter på denne adresse. Tjek porten, og at serveren kører."
+          },
+          "timeout": {
+            "title": "Anmodningen fik timeout",
+            "hint": "Serveren svarede ikke i tide. Hæv timeout eller tjek serveren."
+          },
+          "tls": {
+            "title": "TLS- eller certifikatfejl",
+            "hint": "Den sikre forbindelse mislykkedes. Tjek certifikatet, eller slå SSL-verifikation fra for denne anmodning, hvis du stoler på serveren."
+          },
+          "proxy": {
+            "title": "Proxyfejl",
+            "hint": "Den konfigurerede proxy fejlede eller afviste forbindelsen. Tjek proxyen i netværksindstillingerne."
+          },
+          "connection": {
+            "title": "Forbindelsen mislykkedes",
+            "hint": "Forbindelsen blev nulstillet, eller netværket kan ikke nås."
+          },
+          "redirect": {
+            "title": "Omdirigeringsfejl",
+            "hint": "For mange omdirigeringer, eller en omdirigering til en ugyldig adresse."
+          },
+          "body": {
+            "title": "Svar afbrudt",
+            "hint": "Forbindelsen blev afbrudt, mens svaret blev hentet."
+          },
+          "tooLarge": {
+            "title": "Svaret er for stort",
+            "hint": "Svaret overstiger den størrelse, appen kan indlæse."
+          },
+          "invalidRequest": {
+            "title": "Anmodningen kunne ikke sendes",
+            "hint": "Noget i anmodningen er ugyldigt, fx en header, metoden, en certifikatfil eller brødteksten."
+          },
+          "other": {
+            "title": "Anmodningen mislykkedes",
+            "hint": "Der blev ikke modtaget noget svar."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Ny fane",
@@ -2927,20 +3334,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-formatering",
-    "description": "Formater, valider og rediger JSON i tekst- og trævisning.",
-    "documentNameText": "Tekstdokument {n}",
-    "documentNameTree": "Trædokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Ny",
     "copy": "Kopiér",
     "save": "Gem",
-    "load": "Indlæs",
     "saving": "Gemmer...",
-    "leftDocNameLabel": "Venstre dokumentnavn",
-    "rightDocNameLabel": "Højre dokumentnavn",
-    "toastCopiedText": "Tekstpanel kopieret",
-    "toastCopiedTree": "Træpanel kopieret",
     "toastCopyFailed": "Kunne ikke kopiere JSON",
     "toastSaved": "Dokument gemt",
     "toastSaveFailed": "Kunne ikke gemme dokument",
@@ -2948,11 +3347,217 @@
     "compact": "Komprimer",
     "sortKeys": "Sortér nøgler",
     "repair": "Reparér",
-    "query": "Forespørgsel",
     "toastInvalidJson": "Ugyldig JSON",
     "toastAlreadyValid": "JSON er allerede gyldig",
     "toastRepaired": "JSON repareret",
-    "toastRepairFailed": "Kunne ikke reparere JSON"
+    "toastRepairFailed": "Kunne ikke reparere JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Træ",
+      "convert": "Konvertér",
+      "table": "Tabel",
+      "chart": "Diagram",
+      "query": "Forespørgsel",
+      "compare": "Sammenlign",
+      "schema": "Skema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Gyldig JSON",
+      "invalid": "Ugyldig JSON",
+      "empty": "Tom",
+      "cursor": "Lin. {line}, kol. {column}",
+      "lines": "Linjer: {count}",
+      "size": "Størrelse: {size}",
+      "minified": "Minificeret: {size}",
+      "tokens": "Tokens (estimat): ~{count}",
+      "processing": "Behandler…",
+      "nodes": "Værdier: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspicér",
+      "expand": "Udvid",
+      "collapse": "Skjul"
+    },
+    "description": "Formatér, reparér og udforsk JSON som tekst, træ eller graf.",
+    "documentName": "Unavngivet {n}",
+    "toastCopied": "Kopieret",
+    "openFile": "Åbn fil",
+    "saveFile": "Gem til fil",
+    "savedDocuments": "Gemte dokumenter",
+    "savedEmpty": "Ingen gemte dokumenter endnu.",
+    "loading": "Indlæser…",
+    "closeDocument": "Luk",
+    "closedToast": "Lukkede {name}",
+    "undo": "Fortryd",
+    "rename": "Dobbeltklik for at omdøbe",
+    "indent": "Indrykning",
+    "indent2": "2 mellemrum",
+    "indent4": "4 mellemrum",
+    "indentTab": "Tabulator",
+    "toastOpenFailed": "Dokumentet kunne ikke åbnes",
+    "convert": {
+      "string": "Escaped streng",
+      "jsObject": "JavaScript-objekt",
+      "openAsDocument": "Åbn som nyt dokument",
+      "exportExcel": "Eksportér til Excel",
+      "notTabular": "CSV og Excel kræver et objekt eller et array af objekter.",
+      "detected": "Dette ligner {format}.",
+      "toJson": "Konvertér til JSON",
+      "failed": "Kunne ikke konvertere",
+      "empty": "Indsæt JSON for at konvertere det.",
+      "lossyXml": "XML har ingen arrays eller værdityper, så det kan muligvis ikke konverteres tilbage til den samme JSON.",
+      "lossyCsv": "Indlejrede værdier flades ud til kolonnenavne med punktummer."
+    },
+    "generate": "Generer eksempeldata",
+    "sampleKinds": {
+      "users": "Brugere",
+      "products": "Produkter",
+      "orders": "Ordrer"
+    },
+    "table": {
+      "field": "Felt",
+      "empty": "Intet at vise som tabel.",
+      "source": "Datakilde",
+      "search": "Søg i rækker",
+      "flatten": "Fladgør",
+      "transpose": "Transponér",
+      "rows": "Rækker: {count}",
+      "filter": "Filter",
+      "resize": "Ændr kolonnebredde"
+    },
+    "chart": {
+      "type": "Diagramtype",
+      "types": {
+        "bar": "Søjle",
+        "hbar": "Vandret søjle",
+        "line": "Linje",
+        "area": "Område",
+        "pie": "Cirkel",
+        "donut": "Doughnut"
+      },
+      "label": "Etiketkolonne",
+      "rowNumber": "Rækkenummer",
+      "values": "Værdier",
+      "sort": "Sortér",
+      "sorts": {
+        "original": "Oprindelig rækkefølge",
+        "desc": "Høj til lav",
+        "asc": "Lav til høj",
+        "label": "A til Å"
+      },
+      "top": "Vis",
+      "all": "Alle",
+      "topN": "Top {count}",
+      "legend": "Signaturforklaring",
+      "grid": "Gitter",
+      "sum": "Sum: {value}",
+      "avg": "Gennemsnit: {value}",
+      "min": "Min: {value}",
+      "max": "Maks: {value}",
+      "noNumbers": "Ingen numeriske kolonner at vise i diagram.",
+      "other": "Andre"
+    },
+    "query": {
+      "matches": "Match: {count}",
+      "recent": "Seneste forespørgsler",
+      "examples": "Eksempler:",
+      "empty": "Skriv en forespørgsel for at filtrere eller omforme dokumentet."
+    },
+    "compare": {
+      "pick": "Sammenlign med…",
+      "normalize": "Sortér nøgler og formatér",
+      "ignoreOrder": "Ignorér rækkefølge i arrays",
+      "ignoreSpace": "Ignorér mellemrum",
+      "formatBoth": "Formatér begge",
+      "swap": "Byt sider",
+      "identical": "Dokumenterne er identiske.",
+      "added": "Tilføjet: {count}",
+      "removed": "Fjernet: {count}",
+      "changed": "Ændret: {count}",
+      "needValid": "Begge sider skal være gyldig JSON for at sammenligne.",
+      "hint": "Vælg et andet åbent dokument, eller indsæt JSON i højre side.",
+      "filter": "Vis eller skjul denne type ændring",
+      "previous": "Forrige forskel",
+      "next": "Næste forskel",
+      "copySummary": "Kopiér oversigt"
+    },
+    "schema": {
+      "pick": "Skemadokument…",
+      "generate": "Generer skema",
+      "badSchema": "Dette dokument er ikke et gyldigt JSON Schema",
+      "hint": "Vælg et åbent dokument med et JSON Schema, eller generer et fra dette dokument.",
+      "valid": "Gyldigt i forhold til skemaet.",
+      "errors": "Problemer: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspicér",
+      "search": "Søg",
+      "close": "Luk panel",
+      "toggle": "Inspektørpanel"
+    },
+    "inspect": {
+      "noDocument": "Dokumentet er tomt eller er ikke gyldig JSON.",
+      "empty": "Vælg en værdi i en visning for at inspicere den.",
+      "parent": "Overordnet",
+      "key": "Nøgle",
+      "type": "Type",
+      "types": {
+        "object": "Objekt",
+        "array": "Array",
+        "string": "Streng",
+        "number": "Tal",
+        "boolean": "Boolesk",
+        "null": "Null"
+      },
+      "length": "Længde",
+      "children": "Underelementer",
+      "size": "Størrelse",
+      "validation": "Skema",
+      "value": "Værdi",
+      "tooLarge": "For stor til at redigere her. Rediger den i kildeeditoren.",
+      "apply": "Anvend",
+      "revert": "Fortryd",
+      "addItem": "Tilføj element",
+      "addProperty": "Tilføj egenskab",
+      "duplicate": "Dupliker",
+      "delete": "Slet",
+      "edited": "Dokumentet er ændret"
+    },
+    "search": {
+      "placeholder": "Søg i nøgler, værdier eller $.path",
+      "caseSensitive": "Skeln mellem store og små bogstaver",
+      "exact": "Hele værdien",
+      "regex": "Regulært udtryk",
+      "results": "Resultater: {count}",
+      "hint": "Søger i alle nøgler og værdier. Start med $ for at søge i stier.",
+      "capped": "Viser de første {count} resultater."
+    },
+    "wordWrap": "Ombrydning af linjer",
+    "readOnly": "Skrivebeskyttet"
   },
   "SnippetManager": {
     "title": "Snippet-manager",
@@ -3098,39 +3703,6 @@
       "toastRowNotFound": "Ingen række blev ændret — den kan være slettet, eller den havde allerede den værdi.",
       "toastRowsMatched": "{count} rækker matchede — intet blev ændret, fordi filteret ikke er entydigt."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-visualisering",
-    "subtitle": "Udforsk JSON som en interaktiv nodegraf",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-tester",
@@ -3691,5 +4263,11 @@
     "committed": "Committede {sha}",
     "nothingStaged": "Klargør en fil først",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Kan du lide MyDevTools?",
+    "body": "MyDevTools er gratis og open source. En stjerne på GitHub hjælper andre udviklere med at finde det.",
+    "star": "Giv en stjerne på GitHub",
+    "later": "Måske senere"
   }
 }

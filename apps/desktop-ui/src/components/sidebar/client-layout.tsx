@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect } from 'react';
-import { usePathname } from "@/lib/nav";
+import { usePathname, useRouter, useSearchParams } from "@/lib/nav";
+import { renamedToolUrl } from '@/lib/renamed-tool-paths';
 import { NavBar } from '@/components/nav-bar';
 import { MobileNav } from '@/components/mobile-nav';
 import { TopBar } from '@/components/shell/top-bar';
@@ -52,12 +53,21 @@ function TabSyncer() {
   const pathname = usePathname();
   const { openTab, setActiveTab } = useTabStore();
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   useEffect(() => {
+    // A renamed tool's old URL has no tab of its own: send it to the new one.
+    const renamed = renamedToolUrl(pathname, searchParams.toString());
+    if (renamed) {
+      router.replace(renamed);
+      return;
+    }
     if (isTabRoute(pathname) && isRegisteredTab(pathname)) {
       openTab(pathname);
       setActiveTab(pathname);
     }
-  }, [pathname, openTab, setActiveTab]);
+  }, [pathname, searchParams, router, openTab, setActiveTab]);
 
   return null;
 }
