@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Editar",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Adicionar foto",
+      "changePhoto": "Alterar foto",
+      "removePhoto": "Remover foto",
+      "photoError": "Não foi possível ler essa imagem."
     },
     "tools": {
       "title": "Ferramentas e Recursos",
@@ -231,7 +230,9 @@
       "available": "A versão {version} está disponível.",
       "install": "Baixar e instalar",
       "upToDate": "Você está atualizado.",
-      "checkError": "Não foi possível verificar atualizações. Você está online?"
+      "checkError": "Não foi possível verificar atualizações. Você está online?",
+      "openSource": "O MyDevTools é gratuito e de código aberto (AGPL-3.0).",
+      "github": "Ver no GitHub"
     },
     "dangerZone": {
       "title": "Zona de perigo",
@@ -240,11 +241,6 @@
       "dialogTitle": "Restauração de fábrica",
       "dialogWarning": "Isso exclui permanentemente tudo o que está armazenado no aplicativo — itens do cofre, notas, tarefas, favoritos e preferências, junto com a chave de criptografia. Não é possível desfazer. O aplicativo será reiniciado e você passará pela configuração inicial novamente.",
       "exportHint": "Opcional: baixe primeiro um backup criptografado. Escolha uma senha de backup com pelo menos 8 caracteres — você precisará dela para restaurar.",
-      "passphrasePlaceholder": "Senha do backup",
-      "passphraseTooShort": "A senha do backup deve ter pelo menos 8 caracteres",
-      "exportButton": "Exportar backup",
-      "exportSuccess": "Backup baixado",
-      "exportError": "Falha ao exportar o backup",
       "confirmCheckbox": "Entendo que todos os meus dados serão excluídos permanentemente",
       "confirmButton": "Apagar tudo e reiniciar",
       "resetting": "Apagando…",
@@ -265,7 +261,10 @@
       "restoreButton": "Restaurar backup",
       "restoring": "Restaurando…",
       "restoreSuccess": "Backup restaurado",
-      "restoreError": "A restauração falhou — senha incorreta ou arquivo de backup inválido"
+      "restoreError": "A restauração falhou — senha incorreta ou arquivo de backup inválido",
+      "confirmPlaceholder": "Confirmar frase secreta",
+      "passphraseMismatch": "As frases secretas não coincidem",
+      "exporting": "Exportando…"
     },
     "backupCodes": {
       "title": "Códigos de backup",
@@ -4105,5 +4104,11 @@
     "committed": "Commit {sha} feito",
     "nothingStaged": "Prepare um arquivo primeiro",
     "diffView": "Diferenças"
+  },
+  "StarPrompt": {
+    "title": "Gostando do MyDevTools?",
+    "body": "O MyDevTools é gratuito e de código aberto. Uma estrela no GitHub ajuda outros desenvolvedores a encontrá-lo.",
+    "star": "Dar estrela no GitHub",
+    "later": "Talvez depois"
   }
 }

@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "تعديل",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "إضافة صورة",
+      "changePhoto": "تغيير الصورة",
+      "removePhoto": "إزالة الصورة",
+      "photoError": "تعذّرت قراءة تلك الصورة."
     },
     "tools": {
       "title": "الأدوات والميزات",
@@ -231,7 +230,9 @@
       "available": "الإصدار {version} متوفر.",
       "install": "التنزيل والتثبيت",
       "upToDate": "أنت على أحدث إصدار.",
-      "checkError": "تعذّر التحقق من التحديثات. هل أنت متصل بالإنترنت؟"
+      "checkError": "تعذّر التحقق من التحديثات. هل أنت متصل بالإنترنت؟",
+      "openSource": "MyDevTools مجاني ومفتوح المصدر (AGPL-3.0).",
+      "github": "عرض على GitHub"
     },
     "dangerZone": {
       "title": "منطقة الخطر",
@@ -240,11 +241,6 @@
       "dialogTitle": "إعادة ضبط المصنع",
       "dialogWarning": "سيؤدي هذا إلى حذف كل ما هو مخزَّن في التطبيق نهائيًا — عناصر الخزنة والملاحظات والمهام والإشارات المرجعية والتفضيلات، إضافة إلى مفتاح التشفير. لا يمكن التراجع عن هذا الإجراء. سيُعاد تشغيل التطبيق وستمر بخطوات الإعداد من جديد.",
       "exportHint": "اختياري: نزِّل نسخة احتياطية مشفّرة أولًا. اختر عبارة مرور للنسخة الاحتياطية من 8 أحرف على الأقل — ستحتاجها للاستعادة.",
-      "passphrasePlaceholder": "عبارة مرور النسخة الاحتياطية",
-      "passphraseTooShort": "يجب أن تتكوّن عبارة مرور النسخة الاحتياطية من 8 أحرف على الأقل",
-      "exportButton": "تصدير نسخة احتياطية",
-      "exportSuccess": "تم تنزيل النسخة الاحتياطية",
-      "exportError": "فشل تصدير النسخة الاحتياطية",
       "confirmCheckbox": "أفهم أن جميع بياناتي ستُحذف نهائيًا",
       "confirmButton": "امحُ كل شيء وأعد التشغيل",
       "resetting": "جارٍ المحو…",
@@ -265,7 +261,10 @@
       "restoreButton": "استعادة النسخة الاحتياطية",
       "restoring": "جارٍ الاستعادة…",
       "restoreSuccess": "تمت استعادة النسخة الاحتياطية",
-      "restoreError": "فشلت الاستعادة — عبارة مرور خاطئة أو ملف نسخة احتياطية غير صالح"
+      "restoreError": "فشلت الاستعادة — عبارة مرور خاطئة أو ملف نسخة احتياطية غير صالح",
+      "confirmPlaceholder": "تأكيد عبارة المرور",
+      "passphraseMismatch": "عبارتا المرور غير متطابقتين",
+      "exporting": "جارٍ التصدير…"
     },
     "backupCodes": {
       "title": "رموز النسخ الاحتياطي",
@@ -4105,5 +4104,11 @@
     "committed": "تم الالتزام {sha}",
     "nothingStaged": "جهّز ملفًا أولًا",
     "diffView": "الفرق"
+  },
+  "StarPrompt": {
+    "title": "هل يعجبك MyDevTools؟",
+    "body": "MyDevTools مجاني ومفتوح المصدر. نجمة على GitHub تساعد مطورين آخرين في العثور عليه.",
+    "star": "أضف نجمة على GitHub",
+    "later": "ربما لاحقًا"
   }
 }

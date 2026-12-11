@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Redigera",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Lägg till foto",
+      "changePhoto": "Byt foto",
+      "removePhoto": "Ta bort foto",
+      "photoError": "Det gick inte att läsa bilden."
     },
     "tools": {
       "title": "Verktyg och funktioner",
@@ -231,7 +230,9 @@
       "available": "Version {version} är tillgänglig.",
       "install": "Ladda ner och installera",
       "upToDate": "Du är uppdaterad.",
-      "checkError": "Kunde inte söka efter uppdateringar. Är du online?"
+      "checkError": "Kunde inte söka efter uppdateringar. Är du online?",
+      "openSource": "MyDevTools är gratis och öppen källkod (AGPL-3.0).",
+      "github": "Visa på GitHub"
     },
     "dangerZone": {
       "title": "Riskzon",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabriksåterställning",
       "dialogWarning": "Detta raderar permanent allt som är lagrat i appen — valvposter, anteckningar, uppgifter, bokmärken och inställningar, tillsammans med krypteringsnyckeln. Det kan inte ångras. Appen startar om och tar dig genom introduktionen igen.",
       "exportHint": "Valfritt: ladda först ner en krypterad säkerhetskopia. Välj en lösenfras på minst 8 tecken — du behöver den för att återställa.",
-      "passphrasePlaceholder": "Lösenfras för säkerhetskopia",
-      "passphraseTooShort": "Lösenfrasen måste vara minst 8 tecken",
-      "exportButton": "Exportera säkerhetskopia",
-      "exportSuccess": "Säkerhetskopia nedladdad",
-      "exportError": "Export av säkerhetskopia misslyckades",
       "confirmCheckbox": "Jag förstår att alla mina data raderas permanent",
       "confirmButton": "Radera allt och starta om",
       "resetting": "Raderar…",
@@ -265,7 +261,10 @@
       "restoreButton": "Återställ säkerhetskopia",
       "restoring": "Återställer…",
       "restoreSuccess": "Säkerhetskopia återställd",
-      "restoreError": "Återställningen misslyckades — fel lösenfras eller ogiltig fil"
+      "restoreError": "Återställningen misslyckades — fel lösenfras eller ogiltig fil",
+      "confirmPlaceholder": "Bekräfta lösenfras",
+      "passphraseMismatch": "Lösenfraserna matchar inte",
+      "exporting": "Exporterar…"
     },
     "backupCodes": {
       "title": "Reservkoder",
@@ -4105,5 +4104,11 @@
     "committed": "Commit:ade {sha}",
     "nothingStaged": "Köa en fil först",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Gillar du MyDevTools?",
+    "body": "MyDevTools är gratis och öppen källkod. En stjärna på GitHub hjälper andra utvecklare att hitta det.",
+    "star": "Ge en stjärna på GitHub",
+    "later": "Kanske senare"
   }
 }

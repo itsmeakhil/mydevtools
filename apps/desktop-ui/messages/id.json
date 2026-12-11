@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Ubah",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Tambah foto",
+      "changePhoto": "Ubah foto",
+      "removePhoto": "Hapus foto",
+      "photoError": "Tidak dapat membaca gambar itu."
     },
     "tools": {
       "title": "Alat & Fitur",
@@ -231,7 +230,9 @@
       "available": "Versi {version} tersedia.",
       "install": "Unduh dan pasang",
       "upToDate": "Anda sudah menggunakan versi terbaru.",
-      "checkError": "Tidak dapat memeriksa pembaruan. Apakah Anda online?"
+      "checkError": "Tidak dapat memeriksa pembaruan. Apakah Anda online?",
+      "openSource": "MyDevTools gratis dan open source (AGPL-3.0).",
+      "github": "Lihat di GitHub"
     },
     "dangerZone": {
       "title": "Zona berbahaya",
@@ -240,11 +241,6 @@
       "dialogTitle": "Reset data pabrik",
       "dialogWarning": "Tindakan ini menghapus secara permanen semua yang tersimpan di aplikasi — entri brankas, catatan, tugas, markah, dan preferensi, beserta kunci enkripsi. Tidak dapat dibatalkan. Aplikasi akan dimulai ulang dan membawa Anda melalui proses orientasi lagi.",
       "exportHint": "Opsional: unduh cadangan terenkripsi terlebih dahulu. Pilih frasa sandi cadangan minimal 8 karakter — Anda akan membutuhkannya untuk memulihkan.",
-      "passphrasePlaceholder": "Frasa sandi cadangan",
-      "passphraseTooShort": "Frasa sandi cadangan minimal 8 karakter",
-      "exportButton": "Ekspor cadangan",
-      "exportSuccess": "Cadangan diunduh",
-      "exportError": "Ekspor cadangan gagal",
       "confirmCheckbox": "Saya mengerti semua data saya akan dihapus secara permanen",
       "confirmButton": "Hapus semua dan mulai ulang",
       "resetting": "Menghapus…",
@@ -265,7 +261,10 @@
       "restoreButton": "Pulihkan cadangan",
       "restoring": "Memulihkan…",
       "restoreSuccess": "Cadangan dipulihkan",
-      "restoreError": "Pemulihan gagal — frasa sandi salah atau file cadangan tidak valid"
+      "restoreError": "Pemulihan gagal — frasa sandi salah atau file cadangan tidak valid",
+      "confirmPlaceholder": "Konfirmasi frasa sandi",
+      "passphraseMismatch": "Frasa sandi tidak cocok",
+      "exporting": "Mengekspor…"
     },
     "backupCodes": {
       "title": "Kode cadangan",
@@ -4105,5 +4104,11 @@
     "committed": "Di-commit {sha}",
     "nothingStaged": "Siapkan sebuah file dulu",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Suka MyDevTools?",
+    "body": "MyDevTools gratis dan open source. Bintang di GitHub membantu developer lain menemukannya.",
+    "star": "Beri bintang di GitHub",
+    "later": "Mungkin nanti"
   }
 }

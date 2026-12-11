@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "編集",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "写真を追加",
+      "changePhoto": "写真を変更",
+      "removePhoto": "写真を削除",
+      "photoError": "その画像を読み込めませんでした。"
     },
     "tools": {
       "title": "ツールと機能",
@@ -231,7 +230,9 @@
       "available": "バージョン {version} が利用可能です。",
       "install": "ダウンロードしてインストール",
       "upToDate": "最新の状態です。",
-      "checkError": "更新を確認できませんでした。オンラインですか？"
+      "checkError": "更新を確認できませんでした。オンラインですか？",
+      "openSource": "MyDevToolsは無料のオープンソースです（AGPL-3.0）。",
+      "github": "GitHubで見る"
     },
     "dangerZone": {
       "title": "危険ゾーン",
@@ -240,11 +241,6 @@
       "dialogTitle": "工場出荷時リセット",
       "dialogWarning": "アプリに保存されているすべてのデータ — 保管庫の項目、メモ、タスク、ブックマーク、設定、そして暗号化キー — が完全に削除されます。この操作は取り消せません。アプリが再起動し、初期セットアップを最初からやり直します。",
       "exportHint": "任意: 先に暗号化バックアップをダウンロードしてください。8文字以上のバックアップ用パスフレーズを設定します — 復元時に必要です。",
-      "passphrasePlaceholder": "バックアップ用パスフレーズ",
-      "passphraseTooShort": "バックアップ用パスフレーズは8文字以上にしてください",
-      "exportButton": "バックアップを書き出す",
-      "exportSuccess": "バックアップをダウンロードしました",
-      "exportError": "バックアップの書き出しに失敗しました",
       "confirmCheckbox": "すべてのデータが完全に削除されることを理解しました",
       "confirmButton": "すべて消去して再起動",
       "resetting": "消去中…",
@@ -265,7 +261,10 @@
       "restoreButton": "バックアップを復元",
       "restoring": "復元中…",
       "restoreSuccess": "バックアップを復元しました",
-      "restoreError": "復元に失敗しました — パスフレーズが違うか、無効なバックアップファイルです"
+      "restoreError": "復元に失敗しました — パスフレーズが違うか、無効なバックアップファイルです",
+      "confirmPlaceholder": "パスフレーズを確認",
+      "passphraseMismatch": "パスフレーズが一致しません",
+      "exporting": "エクスポート中…"
     },
     "backupCodes": {
       "title": "バックアップコード",
@@ -4105,5 +4104,11 @@
     "committed": "{sha} をコミットしました",
     "nothingStaged": "先にファイルをステージしてください",
     "diffView": "差分"
+  },
+  "StarPrompt": {
+    "title": "MyDevTools を気に入っていただけましたか？",
+    "body": "MyDevTools は無料のオープンソースです。GitHub のスターは、他の開発者に見つけてもらう助けになります。",
+    "star": "GitHub でスターを付ける",
+    "later": "あとで"
   }
 }

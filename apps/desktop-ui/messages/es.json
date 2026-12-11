@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Editar",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Añadir foto",
+      "changePhoto": "Cambiar foto",
+      "removePhoto": "Quitar foto",
+      "photoError": "No se pudo leer esa imagen."
     },
     "tools": {
       "title": "Herramientas y funciones",
@@ -231,7 +230,9 @@
       "available": "La versión {version} está disponible.",
       "install": "Descargar e instalar",
       "upToDate": "Estás al día.",
-      "checkError": "No se pudieron buscar actualizaciones. ¿Estás conectado?"
+      "checkError": "No se pudieron buscar actualizaciones. ¿Estás conectado?",
+      "openSource": "MyDevTools es gratuito y de código abierto (AGPL-3.0).",
+      "github": "Ver en GitHub"
     },
     "dangerZone": {
       "title": "Zona de peligro",
@@ -240,11 +241,6 @@
       "dialogTitle": "Restablecimiento de fábrica",
       "dialogWarning": "Esto elimina permanentemente todo lo almacenado en la aplicación — entradas de la bóveda, notas, tareas, marcadores y preferencias, junto con la clave de cifrado. No se puede deshacer. La aplicación se reiniciará y volverás a pasar por la configuración inicial.",
       "exportHint": "Opcional: descarga primero una copia de seguridad cifrada. Elige una frase de contraseña de al menos 8 caracteres — la necesitarás para restaurar.",
-      "passphrasePlaceholder": "Frase de contraseña de la copia",
-      "passphraseTooShort": "La frase de contraseña debe tener al menos 8 caracteres",
-      "exportButton": "Exportar copia de seguridad",
-      "exportSuccess": "Copia de seguridad descargada",
-      "exportError": "Error al exportar la copia de seguridad",
       "confirmCheckbox": "Entiendo que todos mis datos se eliminarán permanentemente",
       "confirmButton": "Borrar todo y reiniciar",
       "resetting": "Borrando…",
@@ -265,7 +261,10 @@
       "restoreButton": "Restaurar copia de seguridad",
       "restoring": "Restaurando…",
       "restoreSuccess": "Copia de seguridad restaurada",
-      "restoreError": "La restauración falló — frase incorrecta o archivo de copia no válido"
+      "restoreError": "La restauración falló — frase incorrecta o archivo de copia no válido",
+      "confirmPlaceholder": "Confirmar frase de contraseña",
+      "passphraseMismatch": "Las frases de contraseña no coinciden",
+      "exporting": "Exportando…"
     },
     "backupCodes": {
       "title": "Códigos de respaldo",
@@ -4105,5 +4104,11 @@
     "committed": "Confirmado {sha}",
     "nothingStaged": "Prepara antes un archivo",
     "diffView": "Diferencias"
+  },
+  "StarPrompt": {
+    "title": "¿Te gusta MyDevTools?",
+    "body": "MyDevTools es gratis y de código abierto. Una estrella en GitHub ayuda a otros desarrolladores a encontrarlo.",
+    "star": "Dar estrella en GitHub",
+    "later": "Quizás más tarde"
   }
 }

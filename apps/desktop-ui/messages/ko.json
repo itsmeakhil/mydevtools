@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "편집",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "사진 추가",
+      "changePhoto": "사진 변경",
+      "removePhoto": "사진 제거",
+      "photoError": "해당 이미지를 읽을 수 없습니다."
     },
     "tools": {
       "title": "도구 및 기능",
@@ -231,7 +230,9 @@
       "available": "버전 {version}을(를) 사용할 수 있습니다.",
       "install": "다운로드 및 설치",
       "upToDate": "최신 버전입니다.",
-      "checkError": "업데이트를 확인할 수 없습니다. 인터넷에 연결되어 있나요?"
+      "checkError": "업데이트를 확인할 수 없습니다. 인터넷에 연결되어 있나요?",
+      "openSource": "MyDevTools는 무료 오픈 소스입니다(AGPL-3.0).",
+      "github": "GitHub에서 보기"
     },
     "dangerZone": {
       "title": "위험 구역",
@@ -240,11 +241,6 @@
       "dialogTitle": "공장 초기화",
       "dialogWarning": "앱에 저장된 모든 것 — 금고 항목, 메모, 작업, 북마크, 환경설정과 암호화 키 — 이 영구적으로 삭제됩니다. 되돌릴 수 없습니다. 앱이 다시 시작되며 온보딩 과정을 처음부터 다시 진행하게 됩니다.",
       "exportHint": "선택 사항: 먼저 암호화된 백업을 다운로드하세요. 8자 이상의 백업 암호 문구를 정하세요 — 복원할 때 필요합니다.",
-      "passphrasePlaceholder": "백업 암호 문구",
-      "passphraseTooShort": "백업 암호 문구는 8자 이상이어야 합니다",
-      "exportButton": "백업 내보내기",
-      "exportSuccess": "백업이 다운로드되었습니다",
-      "exportError": "백업 내보내기에 실패했습니다",
       "confirmCheckbox": "모든 데이터가 영구적으로 삭제된다는 것을 이해합니다",
       "confirmButton": "모두 지우고 다시 시작",
       "resetting": "지우는 중…",
@@ -265,7 +261,10 @@
       "restoreButton": "백업 복원",
       "restoring": "복원 중…",
       "restoreSuccess": "백업이 복원되었습니다",
-      "restoreError": "복원에 실패했습니다 — 잘못된 암호 문구이거나 유효하지 않은 백업 파일입니다"
+      "restoreError": "복원에 실패했습니다 — 잘못된 암호 문구이거나 유효하지 않은 백업 파일입니다",
+      "confirmPlaceholder": "암호 확인",
+      "passphraseMismatch": "암호가 일치하지 않습니다",
+      "exporting": "내보내는 중…"
     },
     "backupCodes": {
       "title": "백업 코드",
@@ -4105,5 +4104,11 @@
     "committed": "{sha} 커밋함",
     "nothingStaged": "먼저 파일을 스테이징하세요",
     "diffView": "변경 내용"
+  },
+  "StarPrompt": {
+    "title": "MyDevTools가 마음에 드시나요?",
+    "body": "MyDevTools는 무료 오픈 소스입니다. GitHub 스타는 다른 개발자들이 찾는 데 도움이 됩니다.",
+    "star": "GitHub에서 스타 주기",
+    "later": "나중에"
   }
 }

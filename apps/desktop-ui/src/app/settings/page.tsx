@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Sun, Moon, Monitor, Globe, Palette, Lock, User, Archive } from 'lucide-react'
@@ -10,11 +10,11 @@ import { IDLE_TIMEOUT_KEY, getIdleTimeoutMinutes } from '@/lib/use-idle-lock'
 import { Switch } from '@/components/ui/switch'
 import { getVaultIconsEnabled, setVaultIconsEnabled } from '@/lib/vault-icon-pref'
 import { getReduceTransparency, setReduceTransparency } from '@/lib/reduce-transparency'
-import { getConsent, setConsent } from '@/lib/telemetry'
+import { getConsent, setConsent, initTelemetry } from '@/lib/telemetry'
 import { useTheme } from 'next-themes'
 import { useLocale, useTranslations } from 'use-intl'
 import { useSetLocale } from '@/i18n/i18n-provider'
-import { resolveLocale } from '@/i18n/locales'
+import { LOCALES, resolveLocale } from '@/i18n/locales'
 import { useColorTheme } from '@/hooks/use-color-theme'
 import { ACCENT_PRESETS, accentHex, isCustomAccent } from '@/lib/accent-color'
 import { ProfileCard } from '@/components/settings/profile-card'
@@ -24,8 +24,12 @@ import { FactoryResetCard } from '@/components/desktop/factory-reset-card'
 import { BackupRestoreCard } from '@/components/desktop/backup-restore-card'
 import { BackupCodesCard } from '@/components/settings/backup-codes-card'
 import { SettingsGroup, SettingsRow } from '@/components/settings/settings-group'
-import { useActiveWorkspace } from '@/store/workspace-store'
-import { Briefcase } from 'lucide-react'
+import { useRouter, useSearchParams } from '@/lib/nav'
+
+const TABS = ['profile', 'appearance', 'security', 'data'] as const
+type Tab = (typeof TABS)[number]
+// English first, the rest by code; each shows in its own language.
+const LANGUAGE_ORDER = ['en', ...LOCALES.filter((l) => l !== 'en').sort()] as const
 
 // Segmented-control item for the theme picker (matches the TabsList look).
 const THEME_ITEM =
@@ -38,28 +42,19 @@ export default function SettingsPage() {
   const { theme, setTheme } = useTheme()
   const { colorTheme, setColorTheme } = useColorTheme()
   const tShell = useTranslations('Shell')
-  const [reduceTransparency, setReduceTransparencyState] = useState(false)
-  useEffect(() => setReduceTransparencyState(getReduceTransparency()), [])
-  const activeWorkspace = useActiveWorkspace()
-  const [mounted, setMounted] = useState(false)
-  const [idleTimeout, setIdleTimeout] = useState('15')
-  const [vaultIcons, setVaultIcons] = useState(false)
-  const [telemetry, setTelemetry] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-    setIdleTimeout(String(getIdleTimeoutMinutes()))
-    setVaultIcons(getVaultIconsEnabled())
-    setTelemetry(getConsent() === 'granted')
-  }, [])
+  // A client-only SPA: local settings can be read on the first render.
+  const [reduceTransparency, setReduceTransparencyState] = useState(getReduceTransparency)
+  const router = useRouter()
+  // `/settings?tab=security` opens that tab, so other screens can link straight to it.
+  const tabParam = useSearchParams().get('tab')
+  const tab: Tab = TABS.includes(tabParam as Tab) ? (tabParam as Tab) : 'profile'
+  const [idleTimeout, setIdleTimeout] = useState(() => String(getIdleTimeoutMinutes()))
+  const [vaultIcons, setVaultIcons] = useState(getVaultIconsEnabled)
+  const [telemetry, setTelemetry] = useState(() => getConsent() === 'granted')
 
   const handleIdleTimeoutChange = (value: string) => {
     window.localStorage.setItem(IDLE_TIMEOUT_KEY, value)
     setIdleTimeout(value)
-  }
-
-  if (!mounted) {
-    return null // Avoid hydration mismatch
   }
 
   const customAccent = isCustomAccent(colorTheme)
@@ -71,19 +66,15 @@ export default function SettingsPage() {
   return (
     <div className="flex-1 w-full max-w-[720px] mx-auto space-y-6 p-6 md:p-8 pt-20 lg:pt-8">
       <div className="space-y-1">
-        {activeWorkspace ? (
-          <p className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground">
-            <Briefcase className="h-3.5 w-3.5" />
-            <span className="truncate max-w-[160px] sm:max-w-none">{activeWorkspace.name}</span>
-          </p>
-        ) : (
-          <p className="text-[13px] text-muted-foreground">Workspace</p>
-        )}
         <h2 className="text-2xl font-semibold tracking-[-0.01em]">{t('title')}</h2>
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
 
-      <Tabs defaultValue="profile" className="w-full">
+      <Tabs
+        value={tab}
+        onValueChange={(next) => router.replace(next === 'profile' ? '/settings' : `/settings?tab=${next}`)}
+        className="w-full"
+      >
         <TabsList className="mb-6 h-auto flex-wrap justify-start">
           <TabsTrigger value="profile" className="gap-1.5">
             <User className="h-3.5 w-3.5" />
@@ -207,33 +198,11 @@ export default function SettingsPage() {
                     <SelectValue placeholder={t('language.selectPlaceholder')} />
                   </SelectTrigger>
                   <SelectContent className="rounded-lg">
-                    <SelectItem value="en">{t('language.languages.en')}</SelectItem>
-                    <SelectItem value="af">{t('language.languages.af')}</SelectItem>
-                    <SelectItem value="ar">{t('language.languages.ar')}</SelectItem>
-                    <SelectItem value="ca">{t('language.languages.ca')}</SelectItem>
-                    <SelectItem value="cs">{t('language.languages.cs')}</SelectItem>
-                    <SelectItem value="da">{t('language.languages.da')}</SelectItem>
-                    <SelectItem value="de">{t('language.languages.de')}</SelectItem>
-                    <SelectItem value="el">{t('language.languages.el')}</SelectItem>
-                    <SelectItem value="es">{t('language.languages.es')}</SelectItem>
-                    <SelectItem value="fa">{t('language.languages.fa')}</SelectItem>
-                    <SelectItem value="fr">{t('language.languages.fr')}</SelectItem>
-                    <SelectItem value="id">{t('language.languages.id')}</SelectItem>
-                    <SelectItem value="it">{t('language.languages.it')}</SelectItem>
-                    <SelectItem value="ja">{t('language.languages.ja')}</SelectItem>
-                    <SelectItem value="ko">{t('language.languages.ko')}</SelectItem>
-                    <SelectItem value="ms">{t('language.languages.ms')}</SelectItem>
-                    <SelectItem value="nb">{t('language.languages.nb')}</SelectItem>
-                    <SelectItem value="nl">{t('language.languages.nl')}</SelectItem>
-                    <SelectItem value="pl">{t('language.languages.pl')}</SelectItem>
-                    <SelectItem value="pt">{t('language.languages.pt')}</SelectItem>
-                    <SelectItem value="pt-BR">{t('language.languages.pt-BR')}</SelectItem>
-                    <SelectItem value="ru">{t('language.languages.ru')}</SelectItem>
-                    <SelectItem value="sv">{t('language.languages.sv')}</SelectItem>
-                    <SelectItem value="tr">{t('language.languages.tr')}</SelectItem>
-                    <SelectItem value="uk">{t('language.languages.uk')}</SelectItem>
-                    <SelectItem value="vi">{t('language.languages.vi')}</SelectItem>
-                    <SelectItem value="zh">{t('language.languages.zh')}</SelectItem>
+                    {LANGUAGE_ORDER.map((code) => (
+                      <SelectItem key={code} value={code}>
+                        {t(`language.languages.${code}`)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -289,6 +258,7 @@ export default function SettingsPage() {
                 onCheckedChange={(next) => {
                   setConsent(next ? 'granted' : 'denied')
                   setTelemetry(next)
+                  if (next) void initTelemetry()
                 }}
               />
             </SettingsRow>

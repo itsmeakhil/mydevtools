@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Modifica",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Aggiungi foto",
+      "changePhoto": "Cambia foto",
+      "removePhoto": "Rimuovi foto",
+      "photoError": "Impossibile leggere l'immagine."
     },
     "tools": {
       "title": "Strumenti e funzionalità",
@@ -231,7 +230,9 @@
       "available": "La versione {version} è disponibile.",
       "install": "Scarica e installa",
       "upToDate": "Sei aggiornato.",
-      "checkError": "Impossibile controllare gli aggiornamenti. Sei online?"
+      "checkError": "Impossibile controllare gli aggiornamenti. Sei online?",
+      "openSource": "MyDevTools è gratuito e open source (AGPL-3.0).",
+      "github": "Vedi su GitHub"
     },
     "dangerZone": {
       "title": "Zona di pericolo",
@@ -240,11 +241,6 @@
       "dialogTitle": "Ripristino dati di fabbrica",
       "dialogWarning": "Questa operazione elimina definitivamente tutto ciò che è memorizzato nell'app — voci della cassaforte, note, attività, segnalibri e preferenze, insieme alla chiave di crittografia. Non può essere annullata. L'app si riavvierà e ripeterai la configurazione iniziale.",
       "exportHint": "Facoltativo: scarica prima un backup crittografato. Scegli una passphrase di backup di almeno 8 caratteri — ti servirà per il ripristino.",
-      "passphrasePlaceholder": "Passphrase del backup",
-      "passphraseTooShort": "La passphrase del backup deve avere almeno 8 caratteri",
-      "exportButton": "Esporta backup",
-      "exportSuccess": "Backup scaricato",
-      "exportError": "Esportazione del backup non riuscita",
       "confirmCheckbox": "Capisco che tutti i miei dati verranno eliminati definitivamente",
       "confirmButton": "Cancella tutto e riavvia",
       "resetting": "Cancellazione…",
@@ -265,7 +261,10 @@
       "restoreButton": "Ripristina backup",
       "restoring": "Ripristino…",
       "restoreSuccess": "Backup ripristinato",
-      "restoreError": "Ripristino non riuscito — passphrase errata o file di backup non valido"
+      "restoreError": "Ripristino non riuscito — passphrase errata o file di backup non valido",
+      "confirmPlaceholder": "Conferma passphrase",
+      "passphraseMismatch": "Le passphrase non corrispondono",
+      "exporting": "Esportazione…"
     },
     "backupCodes": {
       "title": "Codici di backup",
@@ -4105,5 +4104,11 @@
     "committed": "Commit {sha} eseguito",
     "nothingStaged": "Prima metti un file in stage",
     "diffView": "Differenze"
+  },
+  "StarPrompt": {
+    "title": "Ti piace MyDevTools?",
+    "body": "MyDevTools è gratuito e open source. Una stella su GitHub aiuta altri sviluppatori a trovarlo.",
+    "star": "Metti una stella su GitHub",
+    "later": "Magari più tardi"
   }
 }

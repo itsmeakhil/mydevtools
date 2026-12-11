@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "编辑",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "添加照片",
+      "changePhoto": "更换照片",
+      "removePhoto": "移除照片",
+      "photoError": "无法读取该图片。"
     },
     "tools": {
       "title": "工具与功能",
@@ -231,7 +230,9 @@
       "available": "版本 {version} 可用。",
       "install": "下载并安装",
       "upToDate": "已是最新版本。",
-      "checkError": "无法检查更新。你是否已联网？"
+      "checkError": "无法检查更新。你是否已联网？",
+      "openSource": "MyDevTools 免费且开源（AGPL-3.0）。",
+      "github": "在 GitHub 上查看"
     },
     "dangerZone": {
       "title": "危险区域",
@@ -240,11 +241,6 @@
       "dialogTitle": "恢复出厂设置",
       "dialogWarning": "此操作将永久删除应用中存储的所有内容 — 保险库条目、笔记、任务、书签和偏好设置，以及加密密钥。此操作无法撤销。应用将重新启动，并再次引导你完成初始设置。",
       "exportHint": "可选：请先下载加密备份。设置一个至少 8 个字符的备份口令 — 恢复时需要用到它。",
-      "passphrasePlaceholder": "备份口令",
-      "passphraseTooShort": "备份口令至少需要 8 个字符",
-      "exportButton": "导出备份",
-      "exportSuccess": "备份已下载",
-      "exportError": "备份导出失败",
       "confirmCheckbox": "我了解我的所有数据将被永久删除",
       "confirmButton": "抹掉所有内容并重启",
       "resetting": "正在抹除…",
@@ -265,7 +261,10 @@
       "restoreButton": "恢复备份",
       "restoring": "正在恢复…",
       "restoreSuccess": "备份已恢复",
-      "restoreError": "恢复失败 — 口令错误或备份文件无效"
+      "restoreError": "恢复失败 — 口令错误或备份文件无效",
+      "confirmPlaceholder": "确认密码短语",
+      "passphraseMismatch": "密码短语不匹配",
+      "exporting": "正在导出…"
     },
     "backupCodes": {
       "title": "备用代码",
@@ -4105,5 +4104,11 @@
     "committed": "已提交 {sha}",
     "nothingStaged": "请先暂存一个文件",
     "diffView": "差异"
+  },
+  "StarPrompt": {
+    "title": "喜欢 MyDevTools 吗？",
+    "body": "MyDevTools 免费且开源。在 GitHub 上点一颗星，能帮助其他开发者发现它。",
+    "star": "在 GitHub 上点星",
+    "later": "以后再说"
   }
 }

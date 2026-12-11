@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Modifier",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Ajouter une photo",
+      "changePhoto": "Changer la photo",
+      "removePhoto": "Supprimer la photo",
+      "photoError": "Impossible de lire cette image."
     },
     "tools": {
       "title": "Outils et fonctionnalités",
@@ -231,7 +230,9 @@
       "available": "La version {version} est disponible.",
       "install": "Télécharger et installer",
       "upToDate": "Vous êtes à jour.",
-      "checkError": "Impossible de rechercher des mises à jour. Êtes-vous en ligne ?"
+      "checkError": "Impossible de rechercher des mises à jour. Êtes-vous en ligne ?",
+      "openSource": "MyDevTools est gratuit et open source (AGPL-3.0).",
+      "github": "Voir sur GitHub"
     },
     "dangerZone": {
       "title": "Zone de danger",
@@ -240,11 +241,6 @@
       "dialogTitle": "Réinitialisation d'usine",
       "dialogWarning": "Cette action supprime définitivement tout ce qui est stocké dans l'application — entrées du coffre-fort, notes, tâches, favoris et préférences, ainsi que la clé de chiffrement. Elle est irréversible. L'application redémarrera et vous repasserez par la configuration initiale.",
       "exportHint": "Facultatif : téléchargez d'abord une sauvegarde chiffrée. Choisissez une phrase secrète d'au moins 8 caractères — elle sera nécessaire pour la restauration.",
-      "passphrasePlaceholder": "Phrase secrète de sauvegarde",
-      "passphraseTooShort": "La phrase secrète doit comporter au moins 8 caractères",
-      "exportButton": "Exporter la sauvegarde",
-      "exportSuccess": "Sauvegarde téléchargée",
-      "exportError": "Échec de l'export de la sauvegarde",
       "confirmCheckbox": "Je comprends que toutes mes données seront définitivement supprimées",
       "confirmButton": "Tout effacer et redémarrer",
       "resetting": "Effacement…",
@@ -265,7 +261,10 @@
       "restoreButton": "Restaurer la sauvegarde",
       "restoring": "Restauration…",
       "restoreSuccess": "Sauvegarde restaurée",
-      "restoreError": "Échec de la restauration — phrase secrète incorrecte ou fichier non valide"
+      "restoreError": "Échec de la restauration — phrase secrète incorrecte ou fichier non valide",
+      "confirmPlaceholder": "Confirmer la phrase secrète",
+      "passphraseMismatch": "Les phrases secrètes ne correspondent pas",
+      "exporting": "Exportation…"
     },
     "backupCodes": {
       "title": "Codes de secours",
@@ -4105,5 +4104,11 @@
     "committed": "{sha} commité",
     "nothingStaged": "Indexez d'abord un fichier",
     "diffView": "Différences"
+  },
+  "StarPrompt": {
+    "title": "Vous aimez MyDevTools ?",
+    "body": "MyDevTools est gratuit et open source. Une étoile sur GitHub aide d'autres développeurs à le découvrir.",
+    "star": "Ajouter une étoile sur GitHub",
+    "later": "Plus tard"
   }
 }

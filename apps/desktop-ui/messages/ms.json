@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Edit",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Tambah foto",
+      "changePhoto": "Tukar foto",
+      "removePhoto": "Alih keluar foto",
+      "photoError": "Tidak dapat membaca imej itu."
     },
     "tools": {
       "title": "Alat & Ciri",
@@ -231,7 +230,9 @@
       "available": "Versi {version} tersedia.",
       "install": "Muat turun dan pasang",
       "upToDate": "Anda sudah terkini.",
-      "checkError": "Tidak dapat memeriksa kemas kini. Adakah anda dalam talian?"
+      "checkError": "Tidak dapat memeriksa kemas kini. Adakah anda dalam talian?",
+      "openSource": "MyDevTools percuma dan sumber terbuka (AGPL-3.0).",
+      "github": "Lihat di GitHub"
     },
     "dangerZone": {
       "title": "Zon bahaya",
@@ -240,11 +241,6 @@
       "dialogTitle": "Tetapan semula kilang",
       "dialogWarning": "Tindakan ini memadamkan secara kekal semua yang disimpan dalam aplikasi — entri bilik kebal, nota, tugasan, penanda halaman dan keutamaan, bersama kunci penyulitan. Ia tidak boleh dibuat asal. Aplikasi akan dimulakan semula dan membawa anda melalui proses permulaan sekali lagi.",
       "exportHint": "Pilihan: muat turun sandaran tersulit dahulu. Pilih frasa laluan sandaran sekurang-kurangnya 8 aksara — anda memerlukannya untuk memulihkan.",
-      "passphrasePlaceholder": "Frasa laluan sandaran",
-      "passphraseTooShort": "Frasa laluan sandaran mestilah sekurang-kurangnya 8 aksara",
-      "exportButton": "Eksport sandaran",
-      "exportSuccess": "Sandaran dimuat turun",
-      "exportError": "Eksport sandaran gagal",
       "confirmCheckbox": "Saya faham semua data saya akan dipadamkan secara kekal",
       "confirmButton": "Padam semuanya dan mulakan semula",
       "resetting": "Memadam…",
@@ -265,7 +261,10 @@
       "restoreButton": "Pulihkan sandaran",
       "restoring": "Memulihkan…",
       "restoreSuccess": "Sandaran dipulihkan",
-      "restoreError": "Pemulihan gagal — frasa laluan salah atau fail sandaran tidak sah"
+      "restoreError": "Pemulihan gagal — frasa laluan salah atau fail sandaran tidak sah",
+      "confirmPlaceholder": "Sahkan frasa laluan",
+      "passphraseMismatch": "Frasa laluan tidak sepadan",
+      "exporting": "Mengeksport…"
     },
     "backupCodes": {
       "title": "Kod sandaran",
@@ -4105,5 +4104,11 @@
     "committed": "Di-commit {sha}",
     "nothingStaged": "Sediakan satu fail dahulu",
     "diffView": "Beza"
+  },
+  "StarPrompt": {
+    "title": "Suka MyDevTools?",
+    "body": "MyDevTools percuma dan sumber terbuka. Bintang di GitHub membantu pembangun lain menemuinya.",
+    "star": "Beri bintang di GitHub",
+    "later": "Mungkin nanti"
   }
 }

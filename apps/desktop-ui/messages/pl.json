@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Edytuj",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Dodaj zdjęcie",
+      "changePhoto": "Zmień zdjęcie",
+      "removePhoto": "Usuń zdjęcie",
+      "photoError": "Nie udało się odczytać tego obrazu."
     },
     "tools": {
       "title": "Tools & Features",
@@ -231,7 +230,9 @@
       "available": "Wersja {version} jest dostępna.",
       "install": "Pobierz i zainstaluj",
       "upToDate": "Masz najnowszą wersję.",
-      "checkError": "Nie udało się sprawdzić aktualizacji. Czy jesteś online?"
+      "checkError": "Nie udało się sprawdzić aktualizacji. Czy jesteś online?",
+      "openSource": "MyDevTools jest darmowy i open source (AGPL-3.0).",
+      "github": "Zobacz na GitHubie"
     },
     "dangerZone": {
       "title": "Strefa niebezpieczna",
@@ -240,11 +241,6 @@
       "dialogTitle": "Przywracanie ustawień fabrycznych",
       "dialogWarning": "Ta operacja trwale usuwa wszystko, co jest zapisane w aplikacji — wpisy sejfu, notatki, zadania, zakładki i preferencje, wraz z kluczem szyfrowania. Nie można jej cofnąć. Aplikacja uruchomi się ponownie i przeprowadzi Cię przez konfigurację od nowa.",
       "exportHint": "Opcjonalnie: najpierw pobierz zaszyfrowaną kopię zapasową. Wybierz hasło kopii zapasowej o długości co najmniej 8 znaków — będzie potrzebne do przywrócenia.",
-      "passphrasePlaceholder": "Hasło kopii zapasowej",
-      "passphraseTooShort": "Hasło kopii zapasowej musi mieć co najmniej 8 znaków",
-      "exportButton": "Eksportuj kopię zapasową",
-      "exportSuccess": "Kopia zapasowa pobrana",
-      "exportError": "Eksport kopii zapasowej nie powiódł się",
       "confirmCheckbox": "Rozumiem, że wszystkie moje dane zostaną trwale usunięte",
       "confirmButton": "Usuń wszystko i uruchom ponownie",
       "resetting": "Usuwanie…",
@@ -265,7 +261,10 @@
       "restoreButton": "Przywróć kopię zapasową",
       "restoring": "Przywracanie…",
       "restoreSuccess": "Kopia zapasowa przywrócona",
-      "restoreError": "Przywracanie nie powiodło się — błędne hasło lub nieprawidłowy plik kopii"
+      "restoreError": "Przywracanie nie powiodło się — błędne hasło lub nieprawidłowy plik kopii",
+      "confirmPlaceholder": "Potwierdź hasło",
+      "passphraseMismatch": "Hasła nie pasują do siebie",
+      "exporting": "Eksportowanie…"
     },
     "backupCodes": {
       "title": "Kody zapasowe",
@@ -4105,5 +4104,11 @@
     "committed": "Scommitowano {sha}",
     "nothingStaged": "Najpierw dodaj plik do przechowalni",
     "diffView": "Różnice"
+  },
+  "StarPrompt": {
+    "title": "Podoba Ci się MyDevTools?",
+    "body": "MyDevTools jest darmowy i open source. Gwiazdka na GitHubie pomaga innym programistom go znaleźć.",
+    "star": "Daj gwiazdkę na GitHubie",
+    "later": "Może później"
   }
 }

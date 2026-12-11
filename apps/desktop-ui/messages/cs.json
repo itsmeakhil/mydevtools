@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Upravit",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Přidat fotku",
+      "changePhoto": "Změnit fotku",
+      "removePhoto": "Odebrat fotku",
+      "photoError": "Tento obrázek se nepodařilo načíst."
     },
     "tools": {
       "title": "Nástroje a funkce",
@@ -231,7 +230,9 @@
       "available": "Verze {version} je dostupná.",
       "install": "Stáhnout a nainstalovat",
       "upToDate": "Máte nejnovější verzi.",
-      "checkError": "Aktualizace se nepodařilo zkontrolovat. Jste online?"
+      "checkError": "Aktualizace se nepodařilo zkontrolovat. Jste online?",
+      "openSource": "MyDevTools je zdarma a open source (AGPL-3.0).",
+      "github": "Zobrazit na GitHubu"
     },
     "dangerZone": {
       "title": "Nebezpečná zóna",
@@ -240,11 +241,6 @@
       "dialogTitle": "Obnovení továrního nastavení",
       "dialogWarning": "Tímto trvale smažete vše, co je v aplikaci uloženo — položky trezoru, poznámky, úkoly, záložky a předvolby, včetně šifrovacího klíče. Tuto akci nelze vrátit zpět. Aplikace se restartuje a znovu vás provede úvodním nastavením.",
       "exportHint": "Volitelné: nejprve si stáhněte šifrovanou zálohu. Zvolte heslo zálohy o délce alespoň 8 znaků — budete ho potřebovat k obnovení.",
-      "passphrasePlaceholder": "Heslo zálohy",
-      "passphraseTooShort": "Heslo zálohy musí mít alespoň 8 znaků",
-      "exportButton": "Exportovat zálohu",
-      "exportSuccess": "Záloha stažena",
-      "exportError": "Export zálohy se nezdařil",
       "confirmCheckbox": "Rozumím, že všechna má data budou trvale smazána",
       "confirmButton": "Vymazat vše a restartovat",
       "resetting": "Mazání…",
@@ -265,7 +261,10 @@
       "restoreButton": "Obnovit zálohu",
       "restoring": "Obnovování…",
       "restoreSuccess": "Záloha obnovena",
-      "restoreError": "Obnovení se nezdařilo — špatné heslo nebo neplatný soubor zálohy"
+      "restoreError": "Obnovení se nezdařilo — špatné heslo nebo neplatný soubor zálohy",
+      "confirmPlaceholder": "Potvrďte heslo",
+      "passphraseMismatch": "Hesla se neshodují",
+      "exporting": "Exportuji…"
     },
     "backupCodes": {
       "title": "Záložní kódy",
@@ -4105,5 +4104,11 @@
     "committed": "Commitnuto {sha}",
     "nothingStaged": "Nejdřív přidejte soubor do indexu",
     "diffView": "Rozdíl"
+  },
+  "StarPrompt": {
+    "title": "Líbí se vám MyDevTools?",
+    "body": "MyDevTools je zdarma a open source. Hvězdička na GitHubu pomůže dalším vývojářům ho najít.",
+    "star": "Dát hvězdičku na GitHubu",
+    "later": "Možná později"
   }
 }

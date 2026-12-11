@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "ویرایش",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "افزودن عکس",
+      "changePhoto": "تغییر عکس",
+      "removePhoto": "حذف عکس",
+      "photoError": "خواندن آن تصویر ممکن نشد."
     },
     "tools": {
       "title": "ابزارها و ویژگی ها",
@@ -231,7 +230,9 @@
       "available": "نسخه {version} در دسترس است.",
       "install": "دانلود و نصب",
       "upToDate": "شما به‌روز هستید.",
-      "checkError": "بررسی به‌روزرسانی‌ها ممکن نشد. آیا به اینترنت متصل هستید؟"
+      "checkError": "بررسی به‌روزرسانی‌ها ممکن نشد. آیا به اینترنت متصل هستید؟",
+      "openSource": "MyDevTools رایگان و متن‌باز است (AGPL-3.0).",
+      "github": "مشاهده در GitHub"
     },
     "dangerZone": {
       "title": "منطقه خطر",
@@ -240,11 +241,6 @@
       "dialogTitle": "بازنشانی کارخانه‌ای",
       "dialogWarning": "این کار همه چیزهایی را که در برنامه ذخیره شده برای همیشه حذف می‌کند — موارد گاوصندوق، یادداشت‌ها، وظایف، نشانک‌ها و تنظیمات برگزیده، همراه با کلید رمزنگاری. این کار قابل بازگشت نیست. برنامه دوباره راه‌اندازی می‌شود و شما را دوباره از مراحل راه‌اندازی اولیه عبور می‌دهد.",
       "exportHint": "اختیاری: ابتدا یک نسخه پشتیبان رمزنگاری‌شده دانلود کنید. یک عبارت عبور پشتیبان با حداقل ۸ نویسه انتخاب کنید — برای بازیابی به آن نیاز خواهید داشت.",
-      "passphrasePlaceholder": "عبارت عبور نسخه پشتیبان",
-      "passphraseTooShort": "عبارت عبور نسخه پشتیبان باید حداقل ۸ نویسه باشد",
-      "exportButton": "برون‌بری نسخه پشتیبان",
-      "exportSuccess": "نسخه پشتیبان دانلود شد",
-      "exportError": "برون‌بری نسخه پشتیبان ناموفق بود",
       "confirmCheckbox": "می‌دانم که همه داده‌های من برای همیشه حذف خواهند شد",
       "confirmButton": "پاک کردن همه چیز و راه‌اندازی مجدد",
       "resetting": "در حال پاک کردن…",
@@ -265,7 +261,10 @@
       "restoreButton": "بازیابی نسخه پشتیبان",
       "restoring": "در حال بازیابی…",
       "restoreSuccess": "نسخه پشتیبان بازیابی شد",
-      "restoreError": "بازیابی ناموفق بود — عبارت عبور اشتباه یا فایل پشتیبان نامعتبر"
+      "restoreError": "بازیابی ناموفق بود — عبارت عبور اشتباه یا فایل پشتیبان نامعتبر",
+      "confirmPlaceholder": "تأیید عبارت عبور",
+      "passphraseMismatch": "عبارت‌های عبور مطابقت ندارند",
+      "exporting": "در حال صدور…"
     },
     "backupCodes": {
       "title": "کدهای پشتیبان",
@@ -4105,5 +4104,11 @@
     "committed": "کامیت شد {sha}",
     "nothingStaged": "اول یک پرونده را آماده کنید",
     "diffView": "تفاوت"
+  },
+  "StarPrompt": {
+    "title": "از MyDevTools لذت می‌برید؟",
+    "body": "MyDevTools رایگان و متن‌باز است. یک ستاره در GitHub به توسعه‌دهندگان دیگر کمک می‌کند آن را پیدا کنند.",
+    "star": "ستاره دادن در GitHub",
+    "later": "شاید بعداً"
   }
 }

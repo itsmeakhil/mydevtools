@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Chỉnh sửa",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Thêm ảnh",
+      "changePhoto": "Đổi ảnh",
+      "removePhoto": "Xóa ảnh",
+      "photoError": "Không thể đọc ảnh đó."
     },
     "tools": {
       "title": "Công cụ & Tính năng",
@@ -231,7 +230,9 @@
       "available": "Đã có phiên bản {version}.",
       "install": "Tải xuống và cài đặt",
       "upToDate": "Bạn đang dùng bản mới nhất.",
-      "checkError": "Không thể kiểm tra bản cập nhật. Bạn có đang trực tuyến không?"
+      "checkError": "Không thể kiểm tra bản cập nhật. Bạn có đang trực tuyến không?",
+      "openSource": "MyDevTools miễn phí và mã nguồn mở (AGPL-3.0).",
+      "github": "Xem trên GitHub"
     },
     "dangerZone": {
       "title": "Vùng nguy hiểm",
@@ -240,11 +241,6 @@
       "dialogTitle": "Khôi phục cài đặt gốc",
       "dialogWarning": "Thao tác này xóa vĩnh viễn mọi thứ được lưu trong ứng dụng — các mục trong kho lưu trữ, ghi chú, công việc, dấu trang và tùy chọn, cùng với khóa mã hóa. Không thể hoàn tác. Ứng dụng sẽ khởi động lại và đưa bạn qua quy trình thiết lập ban đầu một lần nữa.",
       "exportHint": "Tùy chọn: tải xuống bản sao lưu đã mã hóa trước. Chọn cụm mật khẩu sao lưu ít nhất 8 ký tự — bạn sẽ cần nó để khôi phục.",
-      "passphrasePlaceholder": "Cụm mật khẩu sao lưu",
-      "passphraseTooShort": "Cụm mật khẩu sao lưu phải có ít nhất 8 ký tự",
-      "exportButton": "Xuất bản sao lưu",
-      "exportSuccess": "Đã tải xuống bản sao lưu",
-      "exportError": "Xuất bản sao lưu thất bại",
       "confirmCheckbox": "Tôi hiểu rằng toàn bộ dữ liệu của tôi sẽ bị xóa vĩnh viễn",
       "confirmButton": "Xóa tất cả và khởi động lại",
       "resetting": "Đang xóa…",
@@ -265,7 +261,10 @@
       "restoreButton": "Khôi phục bản sao lưu",
       "restoring": "Đang khôi phục…",
       "restoreSuccess": "Đã khôi phục bản sao lưu",
-      "restoreError": "Khôi phục thất bại — sai cụm mật khẩu hoặc tệp sao lưu không hợp lệ"
+      "restoreError": "Khôi phục thất bại — sai cụm mật khẩu hoặc tệp sao lưu không hợp lệ",
+      "confirmPlaceholder": "Xác nhận cụm mật khẩu",
+      "passphraseMismatch": "Cụm mật khẩu không khớp",
+      "exporting": "Đang xuất…"
     },
     "backupCodes": {
       "title": "Mã dự phòng",
@@ -4105,5 +4104,11 @@
     "committed": "Đã commit {sha}",
     "nothingStaged": "Hãy stage một tệp trước",
     "diffView": "Khác biệt"
+  },
+  "StarPrompt": {
+    "title": "Bạn thích MyDevTools chứ?",
+    "body": "MyDevTools miễn phí và mã nguồn mở. Một ngôi sao trên GitHub giúp các lập trình viên khác tìm thấy nó.",
+    "star": "Gắn sao trên GitHub",
+    "later": "Để sau"
   }
 }

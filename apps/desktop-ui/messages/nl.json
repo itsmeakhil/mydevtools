@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Bewerken",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Foto toevoegen",
+      "changePhoto": "Foto wijzigen",
+      "removePhoto": "Foto verwijderen",
+      "photoError": "Die afbeelding kon niet worden gelezen."
     },
     "tools": {
       "title": "Tools & functies",
@@ -231,7 +230,9 @@
       "available": "Versie {version} is beschikbaar.",
       "install": "Downloaden en installeren",
       "upToDate": "Je bent up-to-date.",
-      "checkError": "Kon niet op updates controleren. Ben je online?"
+      "checkError": "Kon niet op updates controleren. Ben je online?",
+      "openSource": "MyDevTools is gratis en open source (AGPL-3.0).",
+      "github": "Bekijken op GitHub"
     },
     "dangerZone": {
       "title": "Gevarenzone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabrieksinstellingen herstellen",
       "dialogWarning": "Hiermee wordt alles wat in de app is opgeslagen permanent verwijderd — kluisitems, notities, taken, bladwijzers en voorkeuren, samen met de versleutelingssleutel. Dit kan niet ongedaan worden gemaakt. De app start opnieuw op en doorloopt de eerste installatie opnieuw.",
       "exportHint": "Optioneel: download eerst een versleutelde back-up. Kies een back-upwachtwoordzin van minimaal 8 tekens — je hebt deze nodig om te herstellen.",
-      "passphrasePlaceholder": "Back-upwachtwoordzin",
-      "passphraseTooShort": "De back-upwachtwoordzin moet minimaal 8 tekens bevatten",
-      "exportButton": "Back-up exporteren",
-      "exportSuccess": "Back-up gedownload",
-      "exportError": "Exporteren van back-up mislukt",
       "confirmCheckbox": "Ik begrijp dat al mijn gegevens permanent worden verwijderd",
       "confirmButton": "Alles wissen en opnieuw starten",
       "resetting": "Wissen…",
@@ -265,7 +261,10 @@
       "restoreButton": "Back-up herstellen",
       "restoring": "Herstellen…",
       "restoreSuccess": "Back-up hersteld",
-      "restoreError": "Herstellen mislukt — verkeerde wachtwoordzin of ongeldig back-upbestand"
+      "restoreError": "Herstellen mislukt — verkeerde wachtwoordzin of ongeldig back-upbestand",
+      "confirmPlaceholder": "Wachtzin bevestigen",
+      "passphraseMismatch": "Wachtzinnen komen niet overeen",
+      "exporting": "Exporteren…"
     },
     "backupCodes": {
       "title": "Back-upcodes",
@@ -4105,5 +4104,11 @@
     "committed": "{sha} gecommit",
     "nothingStaged": "Stage eerst een bestand",
     "diffView": "Verschil"
+  },
+  "StarPrompt": {
+    "title": "Bevalt MyDevTools?",
+    "body": "MyDevTools is gratis en open source. Een ster op GitHub helpt andere ontwikkelaars het te vinden.",
+    "star": "Geef een ster op GitHub",
+    "later": "Misschien later"
   }
 }

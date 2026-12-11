@@ -15,9 +15,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
 import { SettingsGroup, SettingsRow } from "@/components/settings/settings-group";
-import { downloadBackup } from "@/lib/desktop/backup";
+import { BackupExportForm } from "@/components/desktop/backup-export-form";
 import { localApi } from "@/lib/desktop/bridge";
 import { isDesktop } from "@/lib/desktop/is-desktop";
 
@@ -71,28 +70,10 @@ async function clearWebviewStorage(): Promise<void> {
 export function FactoryResetCard() {
   const t = useTranslations("SettingsPage.dangerZone");
   const [open, setOpen] = useState(false);
-  const [passphrase, setPassphrase] = useState("");
   const [acknowledged, setAcknowledged] = useState(false);
-  const [exporting, setExporting] = useState(false);
   const [busy, setBusy] = useState(false);
 
   if (!isDesktop()) return null;
-
-  const handleExport = async () => {
-    if (passphrase.length < 8) {
-      toast.error(t("passphraseTooShort"));
-      return;
-    }
-    setExporting(true);
-    try {
-      await downloadBackup(passphrase);
-      toast.success(t("exportSuccess"));
-    } catch {
-      toast.error(t("exportError"));
-    } finally {
-      setExporting(false);
-    }
-  };
 
   const handleReset = async () => {
     setBusy(true);
@@ -112,7 +93,6 @@ export function FactoryResetCard() {
     if (busy) return;
     setOpen(next);
     if (!next) {
-      setPassphrase("");
       setAcknowledged(false);
     }
   };
@@ -135,23 +115,7 @@ export function FactoryResetCard() {
             <div className="space-y-4">
               <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-3">
                 <p className="text-xs text-muted-foreground">{t("exportHint")}</p>
-                <div className="flex gap-2">
-                  <Input
-                    type="password"
-                    value={passphrase}
-                    onChange={(e) => setPassphrase(e.target.value)}
-                    placeholder={t("passphrasePlaceholder")}
-                    disabled={exporting || busy}
-                  />
-                  <Button
-                    variant="secondary"
-                    onClick={handleExport}
-                    disabled={exporting || busy}
-                    className="shrink-0"
-                  >
-                    {t("exportButton")}
-                  </Button>
-                </div>
+                <BackupExportForm disabled={busy} />
               </div>
 
               <label className="flex items-start gap-2.5 text-sm">

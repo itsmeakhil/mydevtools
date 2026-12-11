@@ -123,12 +123,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Edit",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Add photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove photo",
+      "photoError": "Could not read that image."
     },
     "tools": {
       "title": "Tools & Features",
@@ -236,7 +235,9 @@
       "available": "Version {version} is available.",
       "install": "Download & install",
       "upToDate": "You're up to date.",
-      "checkError": "Couldn't check for updates. Are you online?"
+      "checkError": "Couldn't check for updates. Are you online?",
+      "openSource": "MyDevTools is free and open source (AGPL-3.0).",
+      "github": "View on GitHub"
     },
     "dangerZone": {
       "title": "Danger zone",
@@ -245,11 +246,6 @@
       "dialogTitle": "Factory data reset",
       "dialogWarning": "This permanently deletes everything stored in the app — vault entries, notes, tasks, bookmarks, and preferences, along with the encryption key. This cannot be undone. The app will restart and take you through onboarding again.",
       "exportHint": "Optional: download an encrypted backup first. Choose a backup passphrase of at least 8 characters — you will need it to restore.",
-      "passphrasePlaceholder": "Backup passphrase",
-      "passphraseTooShort": "Backup passphrase must be at least 8 characters",
-      "exportButton": "Export backup",
-      "exportSuccess": "Backup downloaded",
-      "exportError": "Backup export failed",
       "confirmCheckbox": "I understand all my data will be permanently deleted",
       "confirmButton": "Erase everything and restart",
       "resetting": "Erasing…",
@@ -270,7 +266,10 @@
       "restoreButton": "Restore backup",
       "restoring": "Restoring…",
       "restoreSuccess": "Backup restored",
-      "restoreError": "Restore failed — wrong passphrase or invalid backup file"
+      "restoreError": "Restore failed — wrong passphrase or invalid backup file",
+      "confirmPlaceholder": "Confirm passphrase",
+      "passphraseMismatch": "Passphrases do not match",
+      "exporting": "Exporting…"
     },
     "backupCodes": {
       "title": "Backup codes",
@@ -4105,5 +4104,11 @@
     "committed": "Committed {sha}",
     "nothingStaged": "Stage a file first",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Enjoying MyDevTools?",
+    "body": "MyDevTools is free and open source. A star on GitHub helps other developers find it.",
+    "star": "Star on GitHub",
+    "later": "Maybe later"
   }
 }

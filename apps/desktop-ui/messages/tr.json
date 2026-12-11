@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Düzenle",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Fotoğraf ekle",
+      "changePhoto": "Fotoğrafı değiştir",
+      "removePhoto": "Fotoğrafı kaldır",
+      "photoError": "Bu görsel okunamadı."
     },
     "tools": {
       "title": "Araçlar ve Özellikler",
@@ -231,7 +230,9 @@
       "available": "{version} sürümü kullanılabilir.",
       "install": "İndir ve kur",
       "upToDate": "En son sürümü kullanıyorsunuz.",
-      "checkError": "Güncellemeler denetlenemedi. Çevrimiçi misiniz?"
+      "checkError": "Güncellemeler denetlenemedi. Çevrimiçi misiniz?",
+      "openSource": "MyDevTools ücretsiz ve açık kaynaklıdır (AGPL-3.0).",
+      "github": "GitHub'da görüntüle"
     },
     "dangerZone": {
       "title": "Tehlikeli bölge",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabrika verilerine sıfırlama",
       "dialogWarning": "Bu işlem, uygulamada saklanan her şeyi — kasa kayıtları, notlar, görevler, yer imleri ve tercihlerle birlikte şifreleme anahtarını — kalıcı olarak siler. Geri alınamaz. Uygulama yeniden başlayacak ve kurulum sürecini yeniden geçireceksiniz.",
       "exportHint": "İsteğe bağlı: önce şifreli bir yedek indirin. En az 8 karakterlik bir yedek parolası seçin — geri yüklemek için gerekecek.",
-      "passphrasePlaceholder": "Yedek parolası",
-      "passphraseTooShort": "Yedek parolası en az 8 karakter olmalıdır",
-      "exportButton": "Yedeği dışa aktar",
-      "exportSuccess": "Yedek indirildi",
-      "exportError": "Yedek dışa aktarımı başarısız oldu",
       "confirmCheckbox": "Tüm verilerimin kalıcı olarak silineceğini anlıyorum",
       "confirmButton": "Her şeyi sil ve yeniden başlat",
       "resetting": "Siliniyor…",
@@ -265,7 +261,10 @@
       "restoreButton": "Yedeği geri yükle",
       "restoring": "Geri yükleniyor…",
       "restoreSuccess": "Yedek geri yüklendi",
-      "restoreError": "Geri yükleme başarısız — yanlış parola veya geçersiz yedek dosyası"
+      "restoreError": "Geri yükleme başarısız — yanlış parola veya geçersiz yedek dosyası",
+      "confirmPlaceholder": "Parolayı onayla",
+      "passphraseMismatch": "Parolalar eşleşmiyor",
+      "exporting": "Dışa aktarılıyor…"
     },
     "backupCodes": {
       "title": "Yedek kodlar",
@@ -4105,5 +4104,11 @@
     "committed": "{sha} commit'lendi",
     "nothingStaged": "Önce bir dosya hazırlayın",
     "diffView": "Fark"
+  },
+  "StarPrompt": {
+    "title": "MyDevTools'u beğendiniz mi?",
+    "body": "MyDevTools ücretsiz ve açık kaynaklıdır. GitHub'da bir yıldız, diğer geliştiricilerin onu bulmasına yardımcı olur.",
+    "star": "GitHub'da yıldız ver",
+    "later": "Belki sonra"
   }
 }

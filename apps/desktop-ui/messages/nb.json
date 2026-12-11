@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Rediger",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Legg til bilde",
+      "changePhoto": "Endre bilde",
+      "removePhoto": "Fjern bilde",
+      "photoError": "Kunne ikke lese det bildet."
     },
     "tools": {
       "title": "Verktøy og funksjoner",
@@ -231,7 +230,9 @@
       "available": "Versjon {version} er tilgjengelig.",
       "install": "Last ned og installer",
       "upToDate": "Du er oppdatert.",
-      "checkError": "Kunne ikke se etter oppdateringer. Er du på nett?"
+      "checkError": "Kunne ikke se etter oppdateringer. Er du på nett?",
+      "openSource": "MyDevTools er gratis og åpen kildekode (AGPL-3.0).",
+      "github": "Se på GitHub"
     },
     "dangerZone": {
       "title": "Faresone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Tilbakestilling til fabrikkinnstillinger",
       "dialogWarning": "Dette sletter permanent alt som er lagret i appen — hvelvoppføringer, notater, oppgaver, bokmerker og innstillinger, sammen med krypteringsnøkkelen. Det kan ikke angres. Appen starter på nytt og tar deg gjennom oppsettet igjen.",
       "exportHint": "Valgfritt: last ned en kryptert sikkerhetskopi først. Velg en passfrase på minst 8 tegn — du trenger den for å gjenopprette.",
-      "passphrasePlaceholder": "Passfrase for sikkerhetskopi",
-      "passphraseTooShort": "Passfrasen for sikkerhetskopien må være på minst 8 tegn",
-      "exportButton": "Eksporter sikkerhetskopi",
-      "exportSuccess": "Sikkerhetskopi lastet ned",
-      "exportError": "Eksport av sikkerhetskopi mislyktes",
       "confirmCheckbox": "Jeg forstår at alle dataene mine blir slettet permanent",
       "confirmButton": "Slett alt og start på nytt",
       "resetting": "Sletter…",
@@ -265,7 +261,10 @@
       "restoreButton": "Gjenopprett sikkerhetskopi",
       "restoring": "Gjenoppretter…",
       "restoreSuccess": "Sikkerhetskopi gjenopprettet",
-      "restoreError": "Gjenoppretting mislyktes — feil passfrase eller ugyldig fil"
+      "restoreError": "Gjenoppretting mislyktes — feil passfrase eller ugyldig fil",
+      "confirmPlaceholder": "Bekreft passfrase",
+      "passphraseMismatch": "Passfrasene stemmer ikke overens",
+      "exporting": "Eksporterer…"
     },
     "backupCodes": {
       "title": "Sikkerhetskoder",
@@ -4105,5 +4104,11 @@
     "committed": "Committet {sha}",
     "nothingStaged": "Klargjør en fil først",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Liker du MyDevTools?",
+    "body": "MyDevTools er gratis og åpen kildekode. En stjerne på GitHub hjelper andre utviklere med å finne det.",
+    "star": "Gi en stjerne på GitHub",
+    "later": "Kanskje senere"
   }
 }

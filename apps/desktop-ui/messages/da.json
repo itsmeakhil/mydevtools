@@ -118,12 +118,11 @@
       "anonymousUser": "You",
       "nameLabel": "Display name",
       "namePlaceholder": "e.g. Alex",
-      "avatarLabel": "Avatar URL",
-      "avatarPlaceholder": "https://…",
-      "edit": "Rediger",
-      "save": "Save",
-      "saved": "Profile saved",
-      "saveError": "Could not save your profile"
+      "saveError": "Could not save your profile",
+      "addPhoto": "Tilføj foto",
+      "changePhoto": "Skift foto",
+      "removePhoto": "Fjern foto",
+      "photoError": "Kunne ikke læse det billede."
     },
     "tools": {
       "title": "Værktøjer og funktioner",
@@ -231,7 +230,9 @@
       "available": "Version {version} er tilgængelig.",
       "install": "Download og installer",
       "upToDate": "Du er opdateret.",
-      "checkError": "Kunne ikke søge efter opdateringer. Er du online?"
+      "checkError": "Kunne ikke søge efter opdateringer. Er du online?",
+      "openSource": "MyDevTools er gratis og open source (AGPL-3.0).",
+      "github": "Se på GitHub"
     },
     "dangerZone": {
       "title": "Farezone",
@@ -240,11 +241,6 @@
       "dialogTitle": "Fabriksnulstilling",
       "dialogWarning": "Dette sletter permanent alt, der er gemt i appen — boksposter, noter, opgaver, bogmærker og præferencer samt krypteringsnøglen. Det kan ikke fortrydes. Appen genstarter og fører dig gennem opsætningen igen.",
       "exportHint": "Valgfrit: download først en krypteret sikkerhedskopi. Vælg en adgangssætning på mindst 8 tegn — du skal bruge den til at gendanne.",
-      "passphrasePlaceholder": "Adgangssætning til sikkerhedskopi",
-      "passphraseTooShort": "Adgangssætningen til sikkerhedskopien skal være på mindst 8 tegn",
-      "exportButton": "Eksportér sikkerhedskopi",
-      "exportSuccess": "Sikkerhedskopi downloadet",
-      "exportError": "Eksport af sikkerhedskopi mislykkedes",
       "confirmCheckbox": "Jeg forstår, at alle mine data slettes permanent",
       "confirmButton": "Slet alt og genstart",
       "resetting": "Sletter…",
@@ -265,7 +261,10 @@
       "restoreButton": "Gendan sikkerhedskopi",
       "restoring": "Gendanner…",
       "restoreSuccess": "Sikkerhedskopi gendannet",
-      "restoreError": "Gendannelse mislykkedes — forkert adgangssætning eller ugyldig fil"
+      "restoreError": "Gendannelse mislykkedes — forkert adgangssætning eller ugyldig fil",
+      "confirmPlaceholder": "Bekræft adgangssætning",
+      "passphraseMismatch": "Adgangssætningerne er ikke ens",
+      "exporting": "Eksporterer…"
     },
     "backupCodes": {
       "title": "Sikkerhedskoder",
@@ -4105,5 +4104,11 @@
     "committed": "Committede {sha}",
     "nothingStaged": "Klargør en fil først",
     "diffView": "Diff"
+  },
+  "StarPrompt": {
+    "title": "Kan du lide MyDevTools?",
+    "body": "MyDevTools er gratis og open source. En stjerne på GitHub hjælper andre udviklere med at finde det.",
+    "star": "Giv en stjerne på GitHub",
+    "later": "Måske senere"
   }
 }
