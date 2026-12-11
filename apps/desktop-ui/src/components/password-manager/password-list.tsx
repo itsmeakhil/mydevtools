@@ -1,130 +1,154 @@
 "use client"
 
-import { useEffect, useMemo, useState, useRef } from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll"
-import { usePasswordStore } from "@/store/password-store"
+import { usePasswordStore, type PasswordEntry } from "@/store/password-store"
 import { useMasterKeyStore } from "@/store/master-key-store"
-import { clearMasterKey } from "@/lib/key-storage"
+import { useTabStore } from "@/store/tab-store"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Search, Copy, Eye, EyeOff, Trash2, ExternalLink, LayoutGrid, List, Lock, Pencil, MoreVertical, FileJson, Plus, ShieldCheck, AlertTriangle, Repeat, Link2Off, X, ShieldX, Clock, ArrowUpDown } from "lucide-react"
+import {
+    Search, Lock, MoreVertical, MoreHorizontal, FileJson, Plus, ShieldCheck, ShieldX, AlertTriangle, Repeat,
+    Link2Off, X, ArrowUpDown, LayoutGrid, List, Star, Clock, Keyboard, Copy, FilterX,
+} from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { toast } from "sonner"
-import { deletePasswordEntry } from "@/lib/password-manager-api"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
-import { EditPasswordDialog } from "./edit-password-dialog"
-import { AddPasswordDialog } from "./add-password-dialog"
-import { PasswordEntry } from "@/store/password-store"
+import {
+    AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+    AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+import { IconShieldLock } from "@tabler/icons-react"
+import { ToolSidebarFilterList, ToolSidebarLayout, type ToolSidebarFilterItem } from "@/components/tools/tool-sidebar"
 import { CLIPBOARD_CLEAR_SECONDS, copyWithAutoClear } from "@/lib/clipboard-autoclear"
-import { calculatePasswordStrength, getStrengthColor, getFaviconUrl, getPasswordAgeStatus, getPasswordAgeBadge, getPasswordAgeDateColor } from "@/lib/password-utils"
+import { calculatePasswordStrength, getPasswordAgeStatus } from "@/lib/password-utils"
 import { usePasswordStrengthReady } from "@/lib/use-password-strength"
 import { useVaultIconsEnabled } from "@/lib/vault-icon-pref"
-import { FaviconImg } from "@/components/favicon-img"
-import { IconShieldLock } from "@tabler/icons-react"
-import {
-    ToolSidebarFilterList,
-    ToolSidebarLayout,
-    type ToolSidebarFilterItem,
-} from "@/components/tools/tool-sidebar"
-import { Badge } from "@/components/ui/badge"
-import { formatDistanceToNow } from "date-fns"
-import { ImportExportDialog } from "./import-export-dialog"
+import { passwordAge, reusedIds, sortEntries, type PasswordFields, type VaultSort } from "@/lib/password-entry"
+import { computeTotp, decodeBase32Secret } from "@/lib/totp-compute"
+import { openExternal } from "@/lib/desktop/external-links"
+import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { useIsMobile } from "@/components/hooks/use-mobile"
+import { MOD_KEY, ShortcutSheet, type ShortcutGroup } from "@/components/shortcut-sheet"
+import { useTranslations } from "use-intl"
+import { EditPasswordDialog } from "./edit-password-dialog"
+import { AddPasswordDialog } from "./add-password-dialog"
+import { ImportExportDialog } from "./import-export-dialog"
 import { PasswordItemSwipeable } from "./password-item-swipeable"
 import { PasswordCard } from "./password-card"
 import { SecurityDashboard } from "./security-dashboard"
 import { BreachCheckDialog } from "./breach-check-dialog"
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
-import { useTranslations } from "next-intl"
-import { checkPasswordsBreached } from "@/lib/hibp"
+import { PasswordDetail, PasswordDetailEmpty } from "./password-detail"
+import { PasswordRow, type CopyKind } from "./password-row"
+import { useVaultActions } from "./use-vault-actions"
+
+type QuickFilter = "all" | "favorites" | "weak" | "reused" | "old" | "no-url" | "breached"
+
+const TOOL_PATH = "/app/password-manager"
+const SORT_KEY = "password-manager-sort"
+
+const overlayOpen = () =>
+    !!document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]:not([data-vault-list])')
+
+async function currentTotp(secret: string): Promise<string> {
+    return computeTotp(decodeBase32Secret(secret), Date.now(), 30, 6)
+}
 
 export function PasswordList() {
     const t = useTranslations("PasswordManager.list")
     const tToast = useTranslations("PasswordManager.toasts")
+    const tShort = useTranslations("PasswordManager.shortcuts")
+    const tPage = useTranslations("PasswordManager.page")
     const strengthReady = usePasswordStrengthReady()
     // Opt-in: fetching a site icon discloses the domain to a third-party
     // service, and for a vault that set of domains is the user's account list.
     const showIcons = useVaultIconsEnabled()
-    const { passwords, deletePassword, clearPasswords, isLoading, breachResults, breachStatus, setBreachResults, setBreachStatus, setBreachProgress, clearBreachResults } = usePasswordStore()
-    const { clearKey: clearMasterKeyStore } = useMasterKeyStore()
-    const [searchTerm, setSearchTerm] = useState("")
-    const [breachDialogOpen, setBreachDialogOpen] = useState(false)
-    const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set())
-    const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
-    const [quickFilter, setQuickFilter] = useState<"all" | "weak" | "reused" | "no-url">("all")
-    const [tagFilter, setTagFilter] = useState("all")
-    const [sortBy, setSortBy] = useState<"name" | "date" | "strength">("name")
-    const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false)
-    const [passwordToDelete, setPasswordToDelete] = useState<string | null>(null)
-    const [editingPassword, setEditingPassword] = useState<PasswordEntry | null>(null)
+    const { passwords, clearPasswords, isLoading, breachResults, breachStatus, undecryptable } = usePasswordStore()
+    const lockVault = useMasterKeyStore((s) => s.lock)
+    const actions = useVaultActions()
     const isMobile = useIsMobile()
+    const toolActive = useTabStore((s) => s.activeTabPath === TOOL_PATH)
     const searchInputRef = useRef<HTMLInputElement>(null)
 
-    const reusedPasswordIds = useMemo(() => {
-        const passwordToIds = new Map<string, string[]>()
-        passwords.forEach((entry) => {
-            const list = passwordToIds.get(entry.password) || []
-            list.push(entry.id)
-            passwordToIds.set(entry.password, list)
-        })
+    const [searchTerm, setSearchTerm] = useState("")
+    const [quickFilter, setQuickFilter] = useState<QuickFilter>("all")
+    const [tagFilter, setTagFilter] = useState("all")
+    const [sortBy, setSortByState] = useState<VaultSort>(() => {
+        const saved = typeof window !== "undefined" ? window.localStorage.getItem(SORT_KEY) : null
+        return saved === "date" || saved === "strength" ? saved : "name"
+    })
+    const setSortBy = (v: VaultSort) => {
+        setSortByState(v)
+        window.localStorage.setItem(SORT_KEY, v)
+    }
+    const [viewMode, setViewMode] = useState<"grid" | "list">("grid") // mobile only
+    const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set()) // mobile only
+    const [selectedId, setSelectedId] = useState<string | null>(null)
+    const [editingId, setEditingId] = useState<string | null>(null)
+    const [addOpen, setAddOpen] = useState(false)
+    const [importOpen, setImportOpen] = useState(false)
+    const [breachDialogOpen, setBreachDialogOpen] = useState(false)
+    const [shortcutsOpen, setShortcutsOpen] = useState(false)
+    const [pendingDelete, setPendingDelete] = useState<PasswordEntry | null>(null)
+    const [mobileEditing, setMobileEditing] = useState<PasswordEntry | null>(null)
 
-        const reusedIds = new Set<string>()
-        passwordToIds.forEach((ids) => {
-            if (ids.length > 1) {
-                ids.forEach((id) => reusedIds.add(id))
-            }
-        })
-        return reusedIds
-    }, [passwords])
-
-    const filteredPasswords = useMemo(() => {
-        const bySearch = passwords.filter(p =>
-            p.service.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.username.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            p.tags?.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()))
-        )
-
-        let filtered = bySearch
-        if (quickFilter === "weak") {
-            filtered = bySearch.filter((entry) => calculatePasswordStrength(entry.password) <= 2)
-        } else if (quickFilter === "reused") {
-            filtered = bySearch.filter((entry) => reusedPasswordIds.has(entry.id))
-        } else if (quickFilter === "no-url") {
-            filtered = bySearch.filter((entry) => !entry.url?.trim())
-        }
-        if (tagFilter !== "all") {
-            filtered = filtered.filter((entry) => entry.tags?.includes(tagFilter))
-        }
-
-        return [...filtered].sort((a, b) => {
-            if (sortBy === "date") return b.updatedAt - a.updatedAt
-            if (sortBy === "strength") return calculatePasswordStrength(b.password) - calculatePasswordStrength(a.password)
-            return a.service.localeCompare(b.service)
-        })
-    }, [passwords, searchTerm, quickFilter, tagFilter, reusedPasswordIds, sortBy, strengthReady])
-
-    const weakCount = useMemo(
-        () => passwords.filter((entry) => calculatePasswordStrength(entry.password) <= 2).length,
+    // ----- Derived: one strength score per entry, computed once per change -----
+    const scores = useMemo(() => {
+        const m = new Map<string, number>()
+        for (const p of passwords) m.set(p.id, calculatePasswordStrength(p.password))
+        return m
         // strengthReady: scores come from the fallback until the dictionaries land.
-        [passwords, strengthReady]
-    )
-    const noUrlCount = useMemo(
-        () => passwords.filter((entry) => !entry.url?.trim()).length,
-        [passwords]
-    )
-    const reusedCount = reusedPasswordIds.size
-    const hasActiveQuickFilter = quickFilter !== "all"
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [passwords, strengthReady])
+    const score = useCallback((e: PasswordEntry) => scores.get(e.id) ?? 0, [scores])
+    const reused = useMemo(() => reusedIds(passwords), [passwords])
+    const breached = useMemo(() => {
+        const ids = new Set<string>()
+        if (breachStatus === "done") breachResults.forEach((r, id) => r.status === "breached" && ids.add(id))
+        return ids
+    }, [breachResults, breachStatus])
+    const isWeak = useCallback((e: PasswordEntry) => score(e) <= 2, [score])
+    const isOld = (e: PasswordEntry) => getPasswordAgeStatus(passwordAge(e)) === "critical"
 
+    const matches: Record<QuickFilter, (e: PasswordEntry) => boolean> = {
+        all: () => true,
+        favorites: (e) => !!e.favorite,
+        weak: isWeak,
+        reused: (e) => reused.has(e.id),
+        old: isOld,
+        "no-url": (e) => !e.url?.trim(),
+        breached: (e) => breached.has(e.id),
+    }
+
+    const filtered = useMemo(() => {
+        const q = searchTerm.trim().toLowerCase()
+        const hits = passwords.filter((p) =>
+            (!q ||
+                p.service.toLowerCase().includes(q) ||
+                p.username.toLowerCase().includes(q) ||
+                !!p.url?.toLowerCase().includes(q) ||
+                !!p.tags?.some((tag) => tag.toLowerCase().includes(q))) &&
+            matches[quickFilter](p) &&
+            (tagFilter === "all" || !!p.tags?.includes(tagFilter))
+        )
+        return sortEntries(hits, sortBy, score)
+        // `matches` is rebuilt each render from the deps listed here.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [passwords, searchTerm, quickFilter, tagFilter, sortBy, score, reused, breached])
+
+    const count = (f: QuickFilter) => passwords.filter(matches[f]).length
     const securityFilters: ToolSidebarFilterItem[] = [
         { id: "all", label: t("filters.all"), count: passwords.length },
-        { id: "weak", label: t("filters.weak"), count: weakCount, icon: AlertTriangle },
-        { id: "reused", label: t("filters.reused"), count: reusedCount, icon: Repeat },
-        { id: "no-url", label: t("filters.noUrl"), count: noUrlCount, icon: Link2Off },
+        { id: "favorites", label: t("filters.favorites"), count: count("favorites"), icon: Star },
+        { id: "weak", label: t("filters.weak"), count: count("weak"), icon: AlertTriangle },
+        { id: "reused", label: t("filters.reused"), count: count("reused"), icon: Repeat },
+        { id: "old", label: t("filters.old"), count: count("old"), icon: Clock },
+        { id: "no-url", label: t("filters.noUrl"), count: count("no-url"), icon: Link2Off },
+        ...(breachStatus === "done"
+            ? [{ id: "breached", label: t("filters.breached"), count: breached.size, icon: ShieldX }]
+            : []),
     ]
 
     const tagFilters: ToolSidebarFilterItem[] = useMemo(() => {
@@ -132,84 +156,18 @@ export function PasswordList() {
         passwords.forEach((p) => p.tags?.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1)))
         return [...counts.entries()]
             .sort((a, b) => a[0].localeCompare(b[0]))
-            .map(([tag, count]) => ({ id: tag, label: tag, count }))
+            .map(([tag, n]) => ({ id: tag, label: tag, count: n }))
     }, [passwords])
 
-    const runBreachCheck = async () => {
-        if (breachStatus === "checking") return
-        setBreachStatus("checking")
-        try {
-            const results = await checkPasswordsBreached(
-                passwords.map((p) => ({ id: p.id, password: p.password })),
-                (checked, total) => setBreachProgress(checked, total)
-            )
-            setBreachResults(results)
-            setBreachStatus("done")
-        } catch {
-            setBreachStatus("error")
-        }
-    }
+    // Desktop always shows something on the right: the selection, else the first row.
+    const current = filtered.find((e) => e.id === selectedId) ?? (isMobile ? null : filtered[0] ?? null)
+    const editing = !!current && editingId === current.id
+    const filtersActive = quickFilter !== "all" || tagFilter !== "all" || !!searchTerm
 
-    // Only entries that actually resolved as breached. An entry whose lookup
-    // failed is `unknown` and is deliberately not counted either way.
-    const breachedCount = breachStatus === "done"
-        ? passwords.filter((p) => breachResults.get(p.id)?.status === "breached").length
-        : 0
-
-    // Each scroll context has its own container ref + infinite scroll hook instance.
-    // This is required because app-content.tsx uses overflow-hidden on the outer wrapper,
-    // so IntersectionObserver needs to use each list's own scrollable div as the root.
-    const mobileScrollerRef = useRef<HTMLDivElement>(null)
-    const desktopScrollerRef = useRef<HTMLDivElement>(null)
-
-    const {
-        displayCount: mobileDisplayCount,
-        sentinelRef: mobileSentinelRef,
-        hasMore: mobileHasMore,
-    } = useInfiniteScroll({
-        totalCount: filteredPasswords.length,
-        resetKey: `${searchTerm}-${quickFilter}`,
-        scrollContainerRef: mobileScrollerRef,
-    })
-
-    const {
-        displayCount: desktopDisplayCount,
-        sentinelRef: desktopSentinelRef,
-        hasMore: desktopHasMore,
-    } = useInfiniteScroll({
-        totalCount: filteredPasswords.length,
-        resetKey: `${searchTerm}-${quickFilter}`,
-        scrollContainerRef: desktopScrollerRef,
-    })
-
-    const mobilePasswords = filteredPasswords.slice(0, mobileDisplayCount)
-    const desktopPasswords = filteredPasswords.slice(0, desktopDisplayCount)
-
-    const toggleVisibility = (id: string) => {
-        const newVisible = new Set(visiblePasswords)
-        if (newVisible.has(id)) {
-            newVisible.delete(id)
-        } else {
-            newVisible.add(id)
-        }
-        setVisiblePasswords(newVisible)
-    }
-
-    const showAllVisible = () => {
-        setVisiblePasswords(new Set(filteredPasswords.map((entry) => entry.id)))
-    }
-
-    const hideAllVisible = () => {
-        setVisiblePasswords(new Set())
-    }
-
-    const copyToClipboard = async (text: string, type: "Password" | "Username" | "TOTP" = "Password") => {
+    // ----- Actions -----
+    const copy = useCallback(async (text: string, kind: CopyKind = "Password") => {
         const label =
-            type === "Username"
-                ? tToast("copiedUsername")
-                : type === "TOTP"
-                  ? tToast("copiedTotp")
-                  : tToast("copiedPassword")
+            kind === "Username" ? tToast("copiedUsername") : kind === "TOTP" ? tToast("copiedTotp") : tToast("copiedPassword")
         // Held in an object because the callback below reads it before it is
         // assigned: it fires either when the clear runs or when a later copy
         // supersedes this one, and the "clears in 30s" notice is stale in both.
@@ -227,107 +185,322 @@ export function PasswordList() {
             description: t("clipboardClears", { seconds: CLIPBOARD_CLEAR_SECONDS }),
             duration: CLIPBOARD_CLEAR_SECONDS * 1000,
         })
-    }
+    }, [t, tToast])
 
-    const handleDeleteClick = (id: string) => {
-        setPasswordToDelete(id)
-        setDeleteConfirmOpen(true)
-    }
-
-    const handleDeleteConfirm = async () => {
-        if (!passwordToDelete) return
-
+    const copyTotp = useCallback(async (entry: PasswordEntry) => {
+        if (!entry.totpSecret) return
         try {
-            await deletePasswordEntry(passwordToDelete)
-            deletePassword(passwordToDelete)
-            toast.success(tToast("passwordDeleted"))
-        } catch (error) {
-            console.error("Error deleting password:", error)
-            toast.error(tToast("deleteFailed"))
-        } finally {
-            setDeleteConfirmOpen(false)
-            setPasswordToDelete(null)
+            await copy(await currentTotp(entry.totpSecret), "TOTP")
+        } catch {
+            toast.error(tToast("copyFailed"))
         }
-    }
+    }, [copy, tToast])
 
-    const handleLock = async () => {
-        clearPasswords()           // wipe decrypted passwords from memory
-        clearMasterKeyStore()      // clear global key from Zustand
-        await clearMasterKey()     // clear global key from IndexedDB
+    // Copy first: opening the browser takes focus, and a clipboard write
+    // without focus is refused.
+    const openSite = useCallback(async (entry: PasswordEntry) => {
+        if (!entry.url) return
+        await copy(entry.password, "Password")
+        void openExternal(entry.url).catch((e) => console.error("open link failed", e))
+    }, [copy])
+
+    const lock = useCallback(() => {
+        clearPasswords()
+        lockVault()
         toast.success(tToast("vaultLocked"))
-    }
+    }, [clearPasswords, lockVault, tToast])
 
-    const clearFilters = () => {
+    const clearFilters = useCallback(() => {
         setSearchTerm("")
         setQuickFilter("all")
         setTagFilter("all")
+    }, [])
+
+    const select = useCallback((id: string) => {
+        setSelectedId(id)
+        setEditingId(null)
+        requestAnimationFrame(() =>
+            document.querySelector(`[data-entry-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" })
+        )
+    }, [])
+
+    // From the breach dialog: make sure the entry is visible, then show it.
+    const reveal = useCallback((id: string) => {
+        clearFilters()
+        select(id)
+    }, [clearFilters, select])
+
+    const saveEdit = useCallback(
+        (entry: PasswordEntry, fields: PasswordFields) => actions.update(entry, fields),
+        [actions],
+    )
+
+    const confirmDelete = async () => {
+        if (!pendingDelete) return
+        const entry = pendingDelete
+        setPendingDelete(null)
+        // Keep the panel on a neighbour rather than jumping to the top.
+        const i = filtered.findIndex((e) => e.id === entry.id)
+        const next = filtered[i + 1] ?? filtered[i - 1]
+        if (await actions.remove(entry)) setSelectedId(next?.id ?? null)
     }
 
+    // ----- Keyboard (desktop list) -----
+    const keys = useRef({ filtered, current, editing, searchTerm, isMobile, toolActive })
+    const acts = useRef({ copy, copyTotp, openSite, lock, select, toggleFavorite: actions.toggleFavorite })
+    useLayoutEffect(() => {
+        keys.current = { filtered, current, editing, searchTerm, isMobile, toolActive }
+        acts.current = { copy, copyTotp, openSite, lock, select, toggleFavorite: actions.toggleFavorite }
+    })
+
     useEffect(() => {
-        const handleKeyDown = (event: KeyboardEvent) => {
-            // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
-            if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return
-            const target = event.target as HTMLElement | null
-            const isTyping =
-                target?.tagName === "INPUT" ||
-                target?.tagName === "TEXTAREA" ||
-                target?.isContentEditable
+        const move = (delta: number) => {
+            const { filtered, current } = keys.current
+            if (filtered.length === 0) return
+            const i = current ? filtered.findIndex((e) => e.id === current.id) : -1
+            const next = Math.min(filtered.length - 1, Math.max(0, i + delta))
+            acts.current.select(filtered[next].id)
+        }
 
-            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-                event.preventDefault()
-                searchInputRef.current?.focus()
+        const onKeyDown = (e: KeyboardEvent) => {
+            // `key` is undefined for IME composition / autofill events.
+            if (!e.key) return
+            const k = keys.current
+            const a = acts.current
+            // Inactive tool tabs stay mounted under display:none.
+            if (!k.toolActive || !searchInputRef.current || searchInputRef.current.offsetParent === null) return
+            const el = e.target as HTMLElement | null
+            const typing = el?.tagName === "INPUT" || el?.tagName === "TEXTAREA" || el?.tagName === "SELECT" || el?.isContentEditable
+            const mod = e.metaKey || e.ctrlKey
+            const handled = () => e.preventDefault()
+
+            if (mod && e.shiftKey && e.code === "KeyL") return handled(), a.lock()
+
+            if (el === searchInputRef.current && (e.key === "Escape" || e.key === "ArrowDown" || e.key === "Enter")) {
+                handled()
+                if (e.key === "Escape") setSearchTerm("")
+                searchInputRef.current?.blur()
+                if (e.key !== "Escape") move(e.key === "Enter" ? 0 : 1)
+                return
             }
+            if (typing || overlayOpen() || k.isMobile) return
 
-            if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "l") {
-                event.preventDefault()
-                void handleLock()
+            if (e.key === "Escape" && k.editing) return setEditingId(null)
+            if (k.editing) return
+            const cur = k.current
+
+            if (mod && e.code === "KeyC") {
+                // Leave a real text selection to the native copy.
+                if (!cur || window.getSelection()?.toString()) return
+                handled()
+                if (e.altKey) return void a.copyTotp(cur)
+                if (e.shiftKey) return void a.copy(cur.username, "Username")
+                return void a.copy(cur.password, "Password")
             }
+            if (mod && (e.key === "Backspace" || e.key === "Delete")) {
+                if (!cur) return
+                handled()
+                return setPendingDelete(cur)
+            }
+            if (mod || e.altKey) return
 
-            if (event.key === "/" && !isTyping) {
-                event.preventDefault()
-                searchInputRef.current?.focus()
+            if (e.key === "/") return handled(), searchInputRef.current?.focus()
+            if (e.key === "?") return handled(), setShortcutsOpen(true)
+            if (e.key === "Escape" && k.searchTerm) return setSearchTerm("")
+
+            switch (e.key.toLowerCase()) {
+                case "j":
+                case "arrowdown":
+                    return handled(), move(1)
+                case "k":
+                case "arrowup":
+                    return handled(), move(-1)
+                case "n":
+                    return handled(), setAddOpen(true)
+                case "e":
+                case "enter":
+                    if (!cur) return
+                    handled()
+                    return setEditingId(cur.id)
+                case "f":
+                    if (!cur) return
+                    handled()
+                    return void a.toggleFavorite(cur)
+                case "o":
+                    if (!cur?.url) return
+                    handled()
+                    return void a.openSite(cur)
             }
         }
 
-        window.addEventListener("keydown", handleKeyDown)
-        return () => window.removeEventListener("keydown", handleKeyDown)
-    }, [handleLock])
+        window.addEventListener("keydown", onKeyDown)
+        return () => window.removeEventListener("keydown", onKeyDown)
+    }, [])
+
+    // ----- ⌘K palette (while the vault is in front) -----
+    const paletteGroup = useMemo((): PaletteActionGroup | null => {
+        if (!toolActive) return null
+        const filterAction = (f: QuickFilter, label: string, Icon: React.ElementType) => ({
+            id: `pm-filter-${f}`, title: label, keywords: [t("filters.heading")], Icon,
+            run: () => { setTagFilter("all"); setQuickFilter(f) },
+        })
+        return {
+            heading: tPage("title"),
+            actions: [
+                { id: "pm-new", title: t("addPassword"), hint: "N", Icon: Plus, run: () => setAddOpen(true) },
+                ...(current ? [{
+                    id: "pm-copy", title: `${tShort("copyPassword")}: ${current.service}`, hint: `${MOD_KEY}C`, Icon: Copy,
+                    run: () => void copy(current.password, "Password"),
+                }] : []),
+                { id: "pm-breach", title: t("breachCheck"), Icon: ShieldX, run: () => setBreachDialogOpen(true) },
+                { id: "pm-import", title: t("importExport"), Icon: FileJson, run: () => setImportOpen(true) },
+                { id: "pm-lock", title: t("lockVault"), hint: `${MOD_KEY}⇧L`, Icon: Lock, run: lock },
+                { id: "pm-shortcuts", title: tShort("title"), hint: "?", Icon: Keyboard, run: () => setShortcutsOpen(true) },
+                ...(filtersActive ? [{ id: "pm-clear", title: t("reset"), Icon: FilterX, run: clearFilters }] : []),
+                filterAction("favorites", t("filters.favorites"), Star),
+                filterAction("weak", t("filters.weak"), AlertTriangle),
+                filterAction("reused", t("filters.reused"), Repeat),
+                filterAction("old", t("filters.old"), Clock),
+                ...(breachStatus === "done" ? [filterAction("breached", t("filters.breached"), ShieldX)] : []),
+            ],
+        }
+    }, [toolActive, t, tPage, tShort, current, copy, lock, filtersActive, clearFilters, breachStatus])
+    usePaletteActions("password-manager", paletteGroup)
+
+    const shortcutGroups: ShortcutGroup[] = [
+        {
+            heading: tShort("navigate"),
+            rows: [
+                [["J", "↓"], tShort("next")],
+                [["K", "↑"], tShort("previous")],
+                [["/"], tShort("search")],
+                [["Esc"], tShort("clear")],
+            ],
+        },
+        {
+            heading: tShort("copy"),
+            rows: [
+                [[MOD_KEY, "C"], tShort("copyPassword")],
+                [[MOD_KEY, "⇧", "C"], tShort("copyUsername")],
+                [[MOD_KEY, "⌥", "C"], tShort("copyTotp")],
+                [["O"], tShort("openSite")],
+            ],
+        },
+        {
+            heading: tShort("actions"),
+            rows: [
+                [["N"], tShort("newEntry")],
+                [["E", "Enter"], tShort("edit")],
+                [["F"], tShort("favorite")],
+                [[MOD_KEY, "⌫"], tShort("delete")],
+                [[MOD_KEY, "Enter"], tShort("save")],
+                [[MOD_KEY, "⇧", "L"], tShort("lock")],
+            ],
+        },
+    ]
+
+    // ----- Mobile paging -----
+    const mobileScrollerRef = useRef<HTMLDivElement>(null)
+    const { displayCount: mobileDisplayCount, sentinelRef: mobileSentinelRef, hasMore: mobileHasMore } = useInfiniteScroll({
+        totalCount: filtered.length,
+        resetKey: `${searchTerm}-${quickFilter}-${tagFilter}-${sortBy}`,
+        scrollContainerRef: mobileScrollerRef,
+    })
+    const mobilePasswords = filtered.slice(0, mobileDisplayCount)
+    const toggleVisibility = (id: string) =>
+        setVisiblePasswords((prev) => {
+            const next = new Set(prev)
+            if (next.has(id)) next.delete(id)
+            else next.add(id)
+            return next
+        })
+
+    // ----- Shared overlays -----
+    const overlays = (
+        <>
+            <AddPasswordDialog open={addOpen} onOpenChange={setAddOpen} onCreated={(e) => select(e.id)} />
+            <ImportExportDialog open={importOpen} onOpenChange={setImportOpen} />
+            <BreachCheckDialog open={breachDialogOpen} onOpenChange={setBreachDialogOpen} onSelectEntry={isMobile ? undefined : reveal} />
+            <ShortcutSheet title={tShort("title")} groups={shortcutGroups} open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+            <AlertDialog open={!!pendingDelete} onOpenChange={(open) => !open && setPendingDelete(null)}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>{t("deleteDialogTitle")}</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            {pendingDelete?.service} · {t("deleteDialogUndo")}
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
+                        <AlertDialogAction onClick={confirmDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                            {t("delete")}
+                        </AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
+            {mobileEditing && (
+                <EditPasswordDialog entry={mobileEditing} open onOpenChange={(open) => !open && setMobileEditing(null)} />
+            )}
+        </>
+    )
 
     if (isLoading) {
         return (
-            <div className={cn(
-                "flex flex-col items-center justify-center text-center space-y-4",
-                isMobile ? "min-h-[60vh]" : "py-16"
-            )}>
+            <div className={cn("flex flex-col items-center justify-center text-center space-y-4", isMobile ? "min-h-[60vh]" : "py-16")}>
                 <div className="animate-spin rounded-full h-6 w-6 border-2 border-muted-foreground/30 border-t-muted-foreground"></div>
                 <p className="text-sm text-muted-foreground">{t("loading")}</p>
             </div>
         )
     }
 
-    if (passwords.length === 0 && !searchTerm) {
+    const undecryptableNotice = undecryptable > 0 && (
+        <div role="status" className="mb-3 flex items-start gap-2 rounded-lg border border-warning/30 bg-warning/[0.08] px-3 py-2 text-xs text-warning">
+            <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+            <span>{t("undecryptable", { count: undecryptable })}</span>
+        </div>
+    )
+
+    if (passwords.length === 0) {
         return (
-            <div className={cn(
-                "workbench-empty",
-                isMobile ? "min-h-[50vh]" : "h-full"
-            )}>
-                <Lock strokeWidth={1.65} aria-hidden />
-                <h1 className="foundation-title text-foreground">{t("emptyTitle")}</h1>
-                <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
-                    <AddPasswordDialog>
-                        <Button>
-                            <Plus className="size-4" aria-hidden /> {t("addPassword")}
-                        </Button>
-                    </AddPasswordDialog>
-                    <ImportExportDialog>
-                        <Button variant="outline">
-                            <FileJson className="mr-2 h-4 w-4" /> {t("importExport")}
-                        </Button>
-                    </ImportExportDialog>
+            <div className={cn("workbench-empty", isMobile ? "min-h-[50vh]" : "h-full")}>
+                {undecryptableNotice}
+                <Lock className="size-6" strokeWidth={1.65} aria-hidden />
+                <div className="space-y-1">
+                    <h3 className="text-sm font-medium">{t("emptyTitle")}</h3>
+                    <p className="text-muted-foreground text-[13px] max-w-[280px]">{t("emptyHint")}</p>
                 </div>
+                <div className={cn("flex flex-col items-center gap-2", isMobile && "mt-4")}>
+                    <Button size={isMobile ? "lg" : "default"} onClick={() => setAddOpen(true)}>
+                        <Plus className="mr-2 h-4 w-4" /> {t("addPassword")}
+                    </Button>
+                    <Button variant="outline" size={isMobile ? "lg" : "default"} onClick={() => setImportOpen(true)}>
+                        <FileJson className="mr-2 h-4 w-4" /> {t("importExport")}
+                    </Button>
+                </div>
+                {overlays}
             </div>
         )
     }
+
+    const sortSelect = (
+        <Select value={sortBy} onValueChange={(v) => setSortBy(v as VaultSort)}>
+            <SelectTrigger className="h-8 w-[140px] text-xs gap-1.5" aria-label={t("sortAria")}>
+                <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="name">{t("sortName")}</SelectItem>
+                <SelectItem value="date">{t("sortDate")}</SelectItem>
+                <SelectItem value="strength">{t("sortStrength")}</SelectItem>
+            </SelectContent>
+        </Select>
+    )
+
+    const breachBadge = breached.size > 0 && (
+        <span className="ml-auto h-5 min-w-5 rounded-full bg-destructive/[0.12] text-destructive text-[10px] tabular-nums flex items-center justify-center font-semibold px-1">
+            {breached.size}
+        </span>
+    )
 
     return (
         <ToolSidebarLayout
@@ -335,18 +508,16 @@ export function PasswordList() {
             icon={IconShieldLock}
             title={t("title")}
             actions={
-                <AddPasswordDialog>
-                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={t("addPassword")}>
-                        <Plus className="h-4 w-4" />
-                    </Button>
-                </AddPasswordDialog>
+                <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={t("addPassword")} title={`${t("addPassword")} (N)`} onClick={() => setAddOpen(true)}>
+                    <Plus className="h-4 w-4" />
+                </Button>
             }
             sidebar={
                 <div className="min-h-0 flex-1 overflow-y-auto">
                     <ToolSidebarFilterList
                         items={securityFilters}
                         value={quickFilter}
-                        onChange={(id) => setQuickFilter(id as typeof quickFilter)}
+                        onChange={(id) => setQuickFilter(id as QuickFilter)}
                         heading={t("filters.heading")}
                         railGroupId="security"
                     />
@@ -362,447 +533,264 @@ export function PasswordList() {
                 </div>
             }
         >
-        <div className={cn(
-            isMobile ? "flex flex-col h-full" : "flex-1 flex flex-col min-h-0 px-4 py-4"
-        )}>
-            {/* Mobile Header */}
-            {isMobile && (
-                <div className="sticky top-0 z-50 shrink-0 border-b border-border bg-background pb-3 pt-2">
-                    <div className="flex items-center gap-2 px-4 py-2">
-                        <div className="relative flex-1 h-10">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-muted-foreground" />
+            <div className={cn(isMobile ? "flex flex-col h-full" : "flex-1 flex flex-col min-h-0 px-4 py-4")}>
+                {isMobile ? (
+                    <div className="sticky top-0 z-50 glass-bar border-b border-border pb-4 pt-2 shrink-0">
+                        <div className="flex items-center gap-2 px-4 py-2">
+                            <div className="relative flex-1 h-10">
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-muted-foreground" />
+                                <Input
+                                    ref={searchInputRef}
+                                    placeholder={t("searchPlaceholderMobile")}
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    className="pl-10 h-10 bg-foreground/[0.04] border-transparent text-sm"
+                                />
+                                {searchTerm && (
+                                    <Button variant="ghost" size="icon" className="absolute right-1 top-1 h-8 w-8" onClick={() => setSearchTerm("")} aria-label={t("reset")}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                )}
+                            </div>
+                            <div className="flex items-center gap-0.5 rounded-lg p-0.5 bg-foreground/[0.05]">
+                                {(["grid", "list"] as const).map((mode) => (
+                                    <Button
+                                        key={mode}
+                                        variant="ghost"
+                                        size="icon"
+                                        className={cn(
+                                            "h-8 w-8 rounded-md",
+                                            viewMode === mode ? "bg-card text-foreground shadow-elev-1 hover:bg-card" : "text-muted-foreground hover:text-foreground"
+                                        )}
+                                        onClick={() => setViewMode(mode)}
+                                        aria-label={mode === "grid" ? t("gridViewAria") : t("listViewAria")}
+                                    >
+                                        {mode === "grid" ? <LayoutGrid className="h-4.5 w-4.5" /> : <List className="h-4.5 w-4.5" />}
+                                    </Button>
+                                ))}
+                            </div>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground/80" aria-label={t("more")}>
+                                        <MoreVertical className="h-5 w-5" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end" className="w-56">
+                                    <DropdownMenuItem onClick={() => setImportOpen(true)} className="gap-2">
+                                        <FileJson className="h-4 w-4" /> {t("importExport")}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => setBreachDialogOpen(true)} className="gap-2">
+                                        <ShieldX className="h-4 w-4" /> <span>{t("breachCheck")}</span> {breachBadge}
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onClick={lock} className="gap-2">
+                                        <Lock className="h-4 w-4" /> {t("lockVault")}
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+
+                        <div className="px-4 mt-2 mb-1 flex items-center gap-2">
+                            <div className="flex-1">
+                                <h1 className="text-2xl font-semibold tracking-[-0.01em] text-foreground">{t("allPasswordsTitle")}</h1>
+                                <p className="text-sm text-muted-foreground mt-0.5">{t("passwordCount", { count: passwords.length })}</p>
+                            </div>
+                            <Drawer>
+                                <DrawerTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full shrink-0 text-muted-foreground" aria-label={t("vaultHealthDrawerTitle")}>
+                                        <ShieldCheck className="h-5 w-5" />
+                                    </Button>
+                                </DrawerTrigger>
+                                <DrawerContent className="max-h-[85vh]">
+                                    <DrawerHeader className="border-b border-border pb-4 mb-4">
+                                        <DrawerTitle className="text-center font-semibold text-[17px]">{t("vaultHealthDrawerTitle")}</DrawerTitle>
+                                    </DrawerHeader>
+                                    <div className="px-4 pb-8 overflow-y-auto">
+                                        <SecurityDashboard minimal={false} />
+                                    </div>
+                                </DrawerContent>
+                            </Drawer>
+                        </div>
+                        <div className="px-4 pb-2 flex items-center gap-2 overflow-x-auto scrollbar-hide">
+                            {securityFilters.map((f) => (
+                                <Button
+                                    key={f.id}
+                                    size="sm"
+                                    variant={quickFilter === f.id ? "default" : "outline"}
+                                    className="h-7 rounded-full text-xs gap-1.5 shrink-0"
+                                    onClick={() => setQuickFilter(f.id as QuickFilter)}
+                                >
+                                    {f.icon && <f.icon className="h-3 w-3" />} {f.label}
+                                    {f.id !== "all" && !!f.count && <span className="font-semibold tabular-nums">({f.count})</span>}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+                ) : (
+                    <div className="flex gap-2 items-center shrink-0 pb-3">
+                        <div className="relative flex-1">
+                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
                             <Input
                                 ref={searchInputRef}
-                                placeholder={t("searchPlaceholderMobile")}
+                                placeholder={t("searchPlaceholderDesktop")}
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="pl-10 h-10 bg-foreground/[0.04] border-transparent text-sm"
+                                className="pl-8 h-8 text-[13px]"
                             />
                             {searchTerm && (
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="absolute right-1 top-1 h-8 w-8"
-                                    onClick={() => setSearchTerm("")}
-                                >
+                                <Button variant="ghost" size="icon" className="absolute right-0.5 top-0.5 h-7 w-7" onClick={() => setSearchTerm("")} aria-label={t("reset")}>
                                     <X className="h-4 w-4" />
                                 </Button>
                             )}
                         </div>
-
-                        <div className="flex items-center gap-0.5 rounded-lg p-0.5 bg-foreground/[0.05]">
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className={cn(
-                                    "h-8 w-8 rounded-md",
-                                    viewMode === "grid"
-                                        ? "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle"
-                                        : "text-muted-foreground hover:text-foreground"
-                                )}
-                                onClick={() => setViewMode("grid")}
-                                aria-label={t("gridViewAria")}
-                            >
-                                <LayoutGrid className="h-4.5 w-4.5" />
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className={cn(
-                                    "h-8 w-8 rounded-md",
-                                    viewMode === "list"
-                                        ? "bg-primary-subtle text-sidebar-accent-foreground hover:bg-primary-subtle"
-                                        : "text-muted-foreground hover:text-foreground"
-                                )}
-                                onClick={() => setViewMode("list")}
-                                aria-label={t("listViewAria")}
-                            >
-                                <List className="h-4.5 w-4.5" />
-                            </Button>
-                        </div>
-
+                        {sortSelect}
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setBreachDialogOpen(true)}
+                            title={t("breachCheckTitle")}
+                            className={cn("h-8 text-xs gap-1.5", breached.size > 0 && "text-destructive")}
+                        >
+                            <ShieldX className="h-3.5 w-3.5" /> {t("breachCheck")}
+                            {breached.size > 0 && (
+                                <span className="h-4 min-w-4 px-1 rounded-full bg-destructive/[0.12] text-destructive text-[10px] font-semibold tabular-nums flex items-center justify-center">
+                                    {breached.size}
+                                </span>
+                            )}
+                        </Button>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground/80">
-                                    <MoreVertical className="h-5 w-5" />
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" aria-label={t("more")}>
+                                    <MoreHorizontal className="h-4 w-4" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" className="w-56">
-                                <ImportExportDialog>
-                                    <Button variant="ghost" className="w-full justify-start h-9 px-2 font-normal">
-                                        <FileJson className="mr-2 h-4 w-4" /> {t("importExport")}
-                                    </Button>
-                                </ImportExportDialog>
-                                <DropdownMenuItem onClick={() => { setBreachDialogOpen(true); void runBreachCheck() }} className="gap-2">
-                                    <ShieldX className="h-4 w-4" />
-                                    <span>Breach Check</span>
-                                    {breachedCount > 0 && (
-                                        <span className="ml-auto h-5 min-w-5 rounded-full bg-destructive/[0.12] text-destructive text-[10px] tabular-nums flex items-center justify-center font-semibold px-1">
-                                            {breachedCount}
-                                        </span>
-                                    )}
+                            <DropdownMenuContent align="end" className="w-52">
+                                <DropdownMenuItem onClick={() => setImportOpen(true)} className="gap-2">
+                                    <FileJson className="h-4 w-4" /> {t("importExport")}
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={handleLock}>
-                                    <Lock className="mr-2 h-4 w-4" /> {t("lockVault")}
+                                <DropdownMenuItem onClick={() => setShortcutsOpen(true)} className="gap-2">
+                                    <Keyboard className="h-4 w-4" /> {tShort("title")}
+                                    <span className="ml-auto text-[11px] text-muted-foreground">?</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem onClick={lock} className="gap-2">
+                                    <Lock className="h-4 w-4" /> {t("lockVault")}
+                                    <span className="ml-auto text-[11px] text-muted-foreground">{MOD_KEY}⇧L</span>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
                     </div>
+                )}
 
-                    <div className="px-4 mt-2 mb-1 flex items-center gap-2">
-                        <div className="flex-1">
-                            <h1 className="text-2xl font-semibold tracking-[-0.01em] text-foreground">{t("allPasswordsTitle")}</h1>
-                            <p className="text-sm text-muted-foreground mt-0.5">{t("passwordCount", { count: passwords.length })}</p>
-                        </div>
-                        <Drawer>
-                            <DrawerTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-9 w-9 rounded-full shrink-0 text-muted-foreground">
-                                    <ShieldCheck className="h-5 w-5" />
-                                </Button>
-                            </DrawerTrigger>
-                            <DrawerContent className="max-h-[85vh]">
-                                <DrawerHeader className="border-b border-border pb-4 mb-4">
-                                    <DrawerTitle className="text-center font-semibold text-[17px]">{t("vaultHealthDrawerTitle")}</DrawerTitle>
-                                </DrawerHeader>
-                                <div className="px-4 pb-8 overflow-y-auto">
-                                    <SecurityDashboard minimal={false} />
-                                </div>
-                            </DrawerContent>
-                        </Drawer>
-                    </div>
-                    <div className="px-4 pb-2 flex items-center gap-2 overflow-x-auto scrollbar-hide">
-                        <Button size="sm" variant={quickFilter === "all" ? "default" : "outline"} className="h-7 rounded-full text-xs shrink-0" onClick={() => setQuickFilter("all")}>
-                            All
-                        </Button>
-                        <Button size="sm" variant={quickFilter === "weak" ? "default" : "outline"} className="h-7 rounded-full text-xs gap-1.5 shrink-0" onClick={() => setQuickFilter("weak")}>
-                            <AlertTriangle className="h-3 w-3" /> Weak {weakCount > 0 && <span className="font-semibold tabular-nums">({weakCount})</span>}
-                        </Button>
-                        <Button size="sm" variant={quickFilter === "reused" ? "default" : "outline"} className="h-7 rounded-full text-xs gap-1.5 shrink-0" onClick={() => setQuickFilter("reused")}>
-                            <Repeat className="h-3 w-3" /> Reused {reusedCount > 0 && <span className="font-semibold tabular-nums">({reusedCount})</span>}
-                        </Button>
-                        <Button size="sm" variant={quickFilter === "no-url" ? "default" : "outline"} className="h-7 rounded-full text-xs gap-1.5 shrink-0" onClick={() => setQuickFilter("no-url")}>
-                            <Link2Off className="h-3 w-3" /> No URL {noUrlCount > 0 && <span className="font-semibold tabular-nums">({noUrlCount})</span>}
-                        </Button>
-                    </div>
-                </div>
-            )}
-
-            {/* Desktop Search Bar */}
-            {!isMobile && (
-                <div className="workbench-bar workbench-bar--flush z-40 mb-3">
-                    <div className="relative flex-1">
-                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                        <Input
-                            ref={searchInputRef}
-                            placeholder={t("searchPlaceholderDesktop")}
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-8 h-8 text-[13px]"
-                        />
-                        {searchTerm && (
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="absolute right-0.5 top-0.5 h-7 w-7"
-                                onClick={() => setSearchTerm("")}
-                            >
-                                <X className="h-4 w-4" />
+                {!isMobile && (
+                    <div className="mb-3 flex items-center gap-2 min-h-7">
+                        {filtersActive && (
+                            <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={clearFilters}>
+                                <X className="h-3.5 w-3.5 mr-1" /> {t("reset")}
                             </Button>
                         )}
+                        <div className="ml-auto text-[11px] text-muted-foreground/70 hidden lg:block">{t("shortcutsHint")}</div>
                     </div>
-                    <div className="flex items-center rounded-lg p-0.5 bg-foreground/[0.05]">
-                        <ToggleGroup type="single" value={viewMode} onValueChange={(value) => value && setViewMode(value as "grid" | "list")} className="gap-0.5">
-                            <ToggleGroupItem
-                                value="grid"
-                                size="sm"
-                                aria-label={t("gridViewAria")}
-                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-primary-subtle data-[state=on]:text-sidebar-accent-foreground text-muted-foreground"
-                            >
-                                <LayoutGrid className="h-4 w-4" />
-                            </ToggleGroupItem>
-                            <ToggleGroupItem
-                                value="list"
-                                size="sm"
-                                aria-label={t("listViewAria")}
-                                className="h-7 w-7 min-w-7 px-0 rounded-md data-[state=on]:bg-primary-subtle data-[state=on]:text-sidebar-accent-foreground text-muted-foreground"
-                            >
-                                <List className="h-4 w-4" />
-                            </ToggleGroupItem>
-                        </ToggleGroup>
-                    </div>
-                    <Select value={sortBy} onValueChange={(v) => setSortBy(v as typeof sortBy)}>
-                        <SelectTrigger className="h-8 w-[130px] text-xs gap-1.5">
-                            <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                            <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="name">Name</SelectItem>
-                            <SelectItem value="date">Last updated</SelectItem>
-                            <SelectItem value="strength">Strength</SelectItem>
-                        </SelectContent>
-                    </Select>
-                    <ImportExportDialog />
-                    <Button variant="ghost" size="sm" onClick={visiblePasswords.size > 0 ? hideAllVisible : showAllVisible} className="h-8 text-xs">
-                        {visiblePasswords.size > 0 ? <><EyeOff className="h-3.5 w-3.5 mr-1.5" /> Hide all</> : <><Eye className="h-3.5 w-3.5 mr-1.5" /> Show all</>}
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => { setBreachDialogOpen(true); void runBreachCheck() }}
-                        title="Check passwords against data breaches"
-                        className={cn(
-                            "h-8 text-xs gap-1.5",
-                            breachedCount > 0 && "text-destructive"
-                        )}
-                    >
-                        <ShieldX className="h-3.5 w-3.5" /> Breach Check
-                        {breachedCount > 0 && (
-                            <span className="h-4 min-w-4 px-1 rounded-full bg-destructive/[0.12] text-destructive text-[10px] font-semibold tabular-nums flex items-center justify-center">
-                                {breachedCount}
-                            </span>
-                        )}
-                    </Button>
-                    <div className="h-5 w-px bg-border shrink-0" />
-                    <Button variant="ghost" size="icon" onClick={handleLock} title={t("lockVault")} className="h-8 w-8 text-muted-foreground">
-                        <Lock className="h-4 w-4" />
-                    </Button>
-                </div>
-            )}
+                )}
 
-            {/* Security and tag facets moved to the ToolSidebarLayout panel; the
-                reset shortcut stays here next to the search it also clears. */}
-            {!isMobile && (hasActiveQuickFilter || tagFilter !== "all" || searchTerm) && (
-                <div className="mb-4 flex items-center gap-2 flex-wrap">
-                    <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={clearFilters}>
-                        <X className="h-3.5 w-3.5 mr-1" /> Reset
-                    </Button>
-                    <div className="ml-auto text-[11px] text-muted-foreground/70 hidden lg:block">
-                        Cmd/Ctrl+K search • Cmd/Ctrl+Shift+L lock
-                    </div>
-                </div>
-            )}
+                {!isMobile && undecryptableNotice}
+                {isMobile && undecryptable > 0 && <div className="px-4 pt-3">{undecryptableNotice}</div>}
 
-            {filteredPasswords.length === 0 ? (
-                <div className={cn(
-                    "text-center text-muted-foreground",
-                    isMobile ? "py-16 px-8" : "py-12"
-                )}>
-                    <p className="text-sm">{t("noResults", { query: searchTerm })}</p>
-                </div>
-            ) : isMobile ? (
-                /* ── Mobile: single scrollable container as IntersectionObserver root ── */
-                <div
-                    ref={mobileScrollerRef}
-                    className="flex-1 overflow-y-auto pb-24"
-                >
-                    {viewMode === "grid" ? (
-                        <div className="grid grid-cols-2 gap-3 px-4 pt-2">
-                            {mobilePasswords.map(entry => (
-                                <PasswordCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    isVisible={visiblePasswords.has(entry.id)}
-                                    isReused={reusedPasswordIds.has(entry.id)}
-                                    onToggleVisibility={toggleVisibility}
-                                    onCopy={copyToClipboard}
-                                    onDelete={handleDeleteClick}
-                                    onEdit={setEditingPassword}
-                                />
-                            ))}
-                            {/* sentinel — callback ref re-attaches when view mode changes */}
-                            <div ref={mobileSentinelRef} className="col-span-2" />
-                            {mobileHasMore && (
-                                <div className="col-span-2 flex justify-center py-4">
-                                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                {isMobile ? (
+                    filtered.length === 0 ? (
+                        <p className="py-16 px-8 text-center text-sm text-muted-foreground">{t("noResults", { query: searchTerm })}</p>
+                    ) : (
+                        <div ref={mobileScrollerRef} className="flex-1 overflow-y-auto pb-24">
+                            {viewMode === "grid" ? (
+                                <div className="grid grid-cols-2 gap-3 px-4 pt-2">
+                                    {mobilePasswords.map((entry) => (
+                                        <PasswordCard
+                                            key={entry.id}
+                                            entry={entry}
+                                            isVisible={visiblePasswords.has(entry.id)}
+                                            isReused={reused.has(entry.id)}
+                                            onToggleVisibility={toggleVisibility}
+                                            onCopy={copy}
+                                            onDelete={(id) => setPendingDelete(passwords.find((p) => p.id === id) ?? null)}
+                                            onEdit={setMobileEditing}
+                                        />
+                                    ))}
+                                    {/* sentinel — callback ref re-attaches when view mode changes */}
+                                    <div ref={mobileSentinelRef} className="col-span-2" />
+                                </div>
+                            ) : (
+                                <div className="px-4 pt-2 space-y-3">
+                                    {mobilePasswords.map((entry) => (
+                                        <PasswordItemSwipeable
+                                            key={entry.id}
+                                            entry={entry}
+                                            onCopy={(text) => copy(text)}
+                                            onDelete={(id) => setPendingDelete(passwords.find((p) => p.id === id) ?? null)}
+                                            onEdit={setMobileEditing}
+                                            onToggleVisibility={toggleVisibility}
+                                            isVisible={visiblePasswords.has(entry.id)}
+                                        />
+                                    ))}
+                                    <div ref={mobileSentinelRef} />
                                 </div>
                             )}
-                        </div>
-                    ) : (
-                        <div className="px-4 pt-2 space-y-3">
-                            {mobilePasswords.map((entry) => (
-                                <PasswordItemSwipeable
-                                    key={entry.id}
-                                    entry={entry}
-                                    onCopy={(text) => copyToClipboard(text)}
-                                    onDelete={(id) => handleDeleteClick(id)}
-                                    onEdit={(entry) => setEditingPassword(entry)}
-                                    onToggleVisibility={(id) => toggleVisibility(id)}
-                                    isVisible={visiblePasswords.has(entry.id)}
-                                />
-                            ))}
-                            <div ref={mobileSentinelRef} />
                             {mobileHasMore && (
                                 <div className="flex justify-center py-4">
                                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                                 </div>
                             )}
                         </div>
-                    )}
-                </div>
-            ) : (
-                /* ── Desktop: own scrollable container as IntersectionObserver root ── */
-                <div ref={desktopScrollerRef} className="flex-1 overflow-y-auto min-h-0">
-                    {viewMode === "grid" ? (
-                        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                            {desktopPasswords.map((entry) => (
-                                <PasswordCard
-                                    key={entry.id}
-                                    entry={entry}
-                                    isVisible={visiblePasswords.has(entry.id)}
-                                    isReused={reusedPasswordIds.has(entry.id)}
-                                    onToggleVisibility={toggleVisibility}
-                                    onCopy={copyToClipboard}
-                                    onDelete={handleDeleteClick}
-                                    onEdit={setEditingPassword}
+                    )
+                ) : (
+                    <div className="flex-1 min-h-0 grid grid-cols-[minmax(240px,340px)_1fr] gap-3">
+                        {/* ponytail: renders every row; fine to a few thousand entries, virtualise past that. */}
+                        <div
+                            role="listbox"
+                            data-vault-list
+                            aria-label={t("listAria")}
+                            className="min-h-0 overflow-y-auto rounded-xl border border-border bg-card shadow-elev-1 p-1"
+                        >
+                            {filtered.length === 0 ? (
+                                <p className="py-12 px-4 text-center text-sm text-muted-foreground">{t("noResults", { query: searchTerm })}</p>
+                            ) : (
+                                filtered.map((entry) => (
+                                    <PasswordRow
+                                        key={entry.id}
+                                        entry={entry}
+                                        selected={entry.id === current?.id}
+                                        weak={isWeak(entry)}
+                                        reused={reused.has(entry.id)}
+                                        breached={breached.has(entry.id)}
+                                        showIcon={showIcons}
+                                        onSelect={select}
+                                    />
+                                ))
+                            )}
+                        </div>
+                        <div className="min-h-0 rounded-xl border border-border bg-card shadow-elev-1 overflow-hidden">
+                            {current ? (
+                                <PasswordDetail
+                                    key={current.id}
+                                    entry={current}
+                                    score={score(current)}
+                                    isReused={reused.has(current.id)}
+                                    breach={breachStatus === "done" ? breachResults.get(current.id) : undefined}
+                                    editing={editing}
+                                    onEditingChange={(on) => setEditingId(on ? current.id : null)}
+                                    onSave={saveEdit}
+                                    onCopy={copy}
+                                    onToggleFavorite={actions.toggleFavorite}
+                                    onOpenSite={openSite}
+                                    onDelete={setPendingDelete}
                                 />
-                            ))}
-                            <div ref={desktopSentinelRef} className="col-span-full" />
-                            {desktopHasMore && (
-                                <div className="col-span-full flex justify-center py-6">
-                                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                                </div>
+                            ) : (
+                                <PasswordDetailEmpty />
                             )}
                         </div>
-                    ) : (
-                        <div className="workbench-frame overflow-hidden">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow className="hover:bg-transparent">
-                                        <TableHead className="w-[250px]">{t("tableService")}</TableHead>
-                                        <TableHead className="w-[200px]">{t("tableUsername")}</TableHead>
-                                        <TableHead className="w-[250px]">{t("tablePassword")}</TableHead>
-                                        <TableHead>{t("tableUrl")}</TableHead>
-                                        <TableHead className="text-right">{t("tableActions")}</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {desktopPasswords.map((entry) => (
-                                        <TableRow key={entry.id} className="group hover:bg-foreground/[0.03] transition-colors">
-                                            <TableCell className="font-medium">
-                                                <div className="flex items-center gap-3">
-                                                    <div className="h-7 w-7 rounded-lg bg-muted flex items-center justify-center text-muted-foreground font-medium text-xs select-none overflow-hidden">
-                                                        <FaviconImg
-                                                            serviceUrl={showIcons && entry.url ? getFaviconUrl(entry.url) : null}
-                                                            className="h-5 w-5 object-contain"
-                                                            fallback={<span>{entry.service.charAt(0).toUpperCase()}</span>}
-                                                        />
-                                                    </div>
-                                                    <div className="flex flex-col">
-                                                        <span className="truncate font-medium">{entry.service}</span>
-                                                        <div className="flex gap-1 mt-0.5 flex-wrap">
-                                                            {entry.tags && entry.tags.slice(0, 2).map(tag => (
-                                                                <span key={tag} className="text-[11px] text-muted-foreground bg-foreground/[0.06] px-1.5 rounded-full">
-                                                                    {tag}
-                                                                </span>
-                                                            ))}
-                                                            {(() => {
-                                                                const badge = getPasswordAgeBadge(getPasswordAgeStatus(entry.updatedAt))
-                                                                if (!badge) return null
-                                                                return (
-                                                                    <span className={cn("text-[11px] px-1.5 rounded-full flex items-center gap-0.5", badge.className)} title={`Last updated: ${new Date(entry.updatedAt).toLocaleDateString()}`}>
-                                                                        <Clock className="h-2.5 w-2.5" />{t(badge.labelKey)}
-                                                                    </span>
-                                                                )
-                                                            })()}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell className="font-mono text-xs text-muted-foreground">
-                                                <div className="flex items-center gap-2 group/username">
-                                                    {entry.username}
-                                                    <Button variant="ghost" size="icon" className="h-4 w-4 opacity-0 group-hover/username:opacity-100 transition-opacity" onClick={() => copyToClipboard(entry.username, "Username")}>
-                                                        <Copy className="h-3 w-3" />
-                                                    </Button>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>
-                                                <div className="flex items-center gap-2 max-w-[200px]">
-                                                    <div className="font-mono text-xs truncate flex-1 bg-muted/40 px-2 py-1 rounded-md border border-border">
-                                                        {/* threatcrush-disable-next-line secret-generic-credential */}
-                                                        {visiblePasswords.has(entry.id) ? entry.password : "••••••••••••"}
-                                                    </div>
-                                                    <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => toggleVisibility(entry.id)}>
-                                                        {visiblePasswords.has(entry.id) ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                                                    </Button>
-                                                    <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0" onClick={() => copyToClipboard(entry.password)}>
-                                                        <Copy className="h-3 w-3" />
-                                                    </Button>
-                                                    <div className={cn("w-1.5 h-1.5 rounded-full", getStrengthColor(calculatePasswordStrength(entry.password)))} title={t("passwordStrengthTitle")} />
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>
-                                                {entry.url ? (
-                                                    <a href={entry.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline truncate max-w-[150px] block">
-                                                        {entry.url.replace(/^https?:\/\//, '')}
-                                                    </a>
-                                                ) : (
-                                                    <span className="text-xs text-muted-foreground">-</span>
-                                                )}
-                                            </TableCell>
-                                            <TableCell className="text-right">
-                                                <DropdownMenu>
-                                                    <DropdownMenuTrigger asChild>
-                                                        <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground">
-                                                            <MoreVertical className="h-4 w-4" />
-                                                        </Button>
-                                                    </DropdownMenuTrigger>
-                                                    <DropdownMenuContent align="end">
-                                                        <DropdownMenuItem onClick={() => setEditingPassword(entry)}>
-                                                            <Pencil className="mr-2 h-4 w-4" />
-                                                            {t("edit")}
-                                                        </DropdownMenuItem>
-                                                        <DropdownMenuSeparator />
-                                                        <DropdownMenuItem onClick={() => handleDeleteClick(entry.id)} className="text-destructive focus:text-destructive">
-                                                            <Trash2 className="mr-2 h-4 w-4" />
-                                                            {t("delete")}
-                                                        </DropdownMenuItem>
-                                                    </DropdownMenuContent>
-                                                </DropdownMenu>
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                            {/* Infinite scroll sentinel for table view */}
-                            <div ref={desktopSentinelRef} />
-                            {desktopHasMore && (
-                                <div className="flex justify-center py-4 border-t border-border">
-                                    <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-                                </div>
-                            )}
-                        </div>
-                    )}
-                </div>
-            )}
+                    </div>
+                )}
 
-            <AlertDialog open={deleteConfirmOpen} onOpenChange={setDeleteConfirmOpen}>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                        <AlertDialogTitle>{t("deleteDialogTitle")}</AlertDialogTitle>
-                        <AlertDialogDescription>
-                            {t("deleteDialogDescription")}
-                        </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                        <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                            {t("delete")}
-                        </AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
-
-            {editingPassword && (
-                <EditPasswordDialog
-                    entry={editingPassword}
-                    open={!!editingPassword}
-                    onOpenChange={(open) => !open && setEditingPassword(null)}
-                />
-            )}
-
-            <BreachCheckDialog open={breachDialogOpen} onOpenChange={setBreachDialogOpen} />
-        </div>
+                {overlays}
+            </div>
         </ToolSidebarLayout>
     )
 }

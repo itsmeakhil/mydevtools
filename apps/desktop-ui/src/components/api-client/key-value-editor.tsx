@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { KeyValueItem } from "./types"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 /** 2rem checkbox · key · value · 2rem delete button (size-8). */

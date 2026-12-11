@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
-import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
 import { useNotesData, useNotesUI, useNotesActions } from "@/app/app/notes/context/NotesContext";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -30,6 +29,7 @@ import {
     ArrowUpDown,
     NotebookPen,
     FileText,
+    FileUp,
     ArrowUp,
     ArrowDown,
 } from "lucide-react";
@@ -57,11 +57,17 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Note } from "@/app/app/notes/types/Note";
 import { ToolSidebarActions, useToolSidebarPanel, useToolSidebarRail } from "@/components/tools/tool-sidebar";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
+import { activateProps } from "@/lib/a11y";
 import { extractSnippet } from "@/app/app/notes/utils/noteContentUtils";
-import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, getCachedPlainText } from "./notes-helpers";
+import { type ChildrenMap, type SortDir, type SortKey, buildChildrenMap, descendantIds, detachCycles, getCachedPlainText, readPref, writePref } from "./notes-helpers";
+import { parseMarkdownFile } from "@/lib/notes/text";
+
+const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 import { EmojiPicker } from "./emoji-picker";
 import { MoveDialog } from "./move-dialog";
+import { TrashDialog } from "./trash-dialog";
+import { useTabStore } from "@/store/tab-store";
 
 interface NoteItemProps {
     note: Note;
@@ -130,7 +136,7 @@ const NoteItem = React.memo(({
     };
 
     const handleEmojiSelect = async (emoji: string) => {
-        await updateNote(note.id, { icon: emoji });
+        await updateNote(note.id, { icon: emoji }).catch(toastActionError);
     };
 
     return (
@@ -141,31 +147,41 @@ const NoteItem = React.memo(({
                     isActive ? "bg-primary/[0.12] text-foreground" : "hover:bg-foreground/[0.05] text-foreground/80 hover:text-foreground"
                 )}
                 style={{ paddingLeft: `${level * 12 + 8}px` }}
-                onClick={handleSelect}
+                // Not a <button>: the row contains its own controls, which
+                // cannot be nested inside one. Its text supplies the name.
+                {...activateProps(handleSelect)}
             >
-                <div
+                <button
+                    type="button"
                     className={cn(
                         "h-5 w-5 flex items-center justify-center rounded-sm hover:bg-muted-foreground/20 transition-colors mt-0.5 flex-shrink-0",
                         !hasChildren && "opacity-0 group-hover:opacity-100"
                     )}
+                    aria-label={isExpanded ? t("collapse") : t("expand")}
+                    aria-expanded={hasChildren ? isExpanded : undefined}
+                    tabIndex={hasChildren ? 0 : -1}
                     onClick={hasChildren ? handleExpand : undefined}
                 >
                     {hasChildren && (
                         isExpanded ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />
                     )}
-                </div>
+                </button>
 
                 <DropdownMenu open={emojiPickerOpen} onOpenChange={setEmojiPickerOpen}>
                     <DropdownMenuTrigger asChild>
-                        <span
+                        {/* A button, so Radix's asChild gives it real trigger
+                            semantics and keyboard handling instead of layering
+                            them onto a bare span. */}
+                        <button
+                            type="button"
                             className="mr-1 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center text-sm cursor-pointer hover:opacity-70"
                             onClick={(e) => { e.stopPropagation(); setEmojiPickerOpen(true); }}
-                            title="Change icon"
+                            title={t("changeIcon")}
                         >
                             {note.icon
                                 ? note.icon
                                 : <FileText className="h-3.5 w-3.5 text-muted-foreground" />}
-                        </span>
+                        </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent className="p-0">
                         <EmojiPicker onSelect={handleEmojiSelect} onClose={() => setEmojiPickerOpen(false)} />
@@ -224,24 +240,24 @@ const NoteItem = React.memo(({
                         </DropdownMenuTrigger>
                         <DropdownMenuContent side="right" align="start" className="w-48">
                             <DropdownMenuItem
-                                onClick={(e) => { e.stopPropagation(); pinNote(note.id, !note.pinned); }}
+                                onClick={(e) => { e.stopPropagation(); pinNote(note.id, !note.pinned).catch(toastActionError); }}
                             >
                                 {note.pinned ? (
-                                    <><PinOff className="h-4 w-4 mr-2" />Unpin</>
+                                    <><PinOff className="h-4 w-4 mr-2" />{t("unpin")}</>
                                 ) : (
-                                    <><Pin className="h-4 w-4 mr-2" />Pin to top</>
+                                    <><Pin className="h-4 w-4 mr-2" />{t("pinToTop")}</>
                                 )}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={handleDuplicate}>
-                                <Copy className="h-4 w-4 mr-2" />Duplicate
+                                <Copy className="h-4 w-4 mr-2" />{t("duplicate")}
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onMoveClick(note); }}>
-                                <FolderInput className="h-4 w-4 mr-2" />Move to…
+                                <FolderInput className="h-4 w-4 mr-2" />{t("moveTo")}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem onClick={handleDeleteClick} className="text-destructive focus:text-destructive focus:bg-destructive/10">
                                 <Trash2 className="h-4 w-4 mr-2" />
-                                {t("delete")}
+                                {t("moveToTrash")}
                             </DropdownMenuItem>
                         </DropdownMenuContent>
                     </DropdownMenu>
@@ -272,19 +288,37 @@ const NoteItem = React.memo(({
 NoteItem.displayName = "NoteItem";
 
 export default function NotesSidebar() {
-    const { openPalette } = useShellShortcuts();
     const t = useTranslations("Notes.sidebar");
     const { notes, noteById, isLoading, searchIndexReady } = useNotesData();
     const { activeNoteId, setActiveNoteId } = useNotesUI();
-    const { createNote, deleteNote, moveNote, warmSearchIndex } = useNotesActions();
+    const { createNote, deleteNote, moveNote, restoreNote, warmSearchIndex } = useNotesActions();
+    const toolActive = useTabStore((s) => s.activeTabPath === "/app/notes");
+    const [trashOpen, setTrashOpen] = useState(false);
     const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
     const [noteToMove, setNoteToMove] = useState<Note | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [debouncedQuery] = useDebounce(searchQuery, 200);
-    const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-    const [sortKey, setSortKey] = useState<SortKey>("createdAt");
-    const [sortDir, setSortDir] = useState<SortDir>("desc");
+    const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(readPref<string[]>("expanded", [])));
+    const [sortKey, setSortKey] = useState<SortKey>(() => readPref<SortKey>("sort-key", "createdAt"));
+    const [sortDir, setSortDir] = useState<SortDir>(() => readPref<SortDir>("sort-dir", "desc"));
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const importInputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => { writePref("expanded", [...expandedIds]); }, [expandedIds]);
+    useEffect(() => { writePref("sort-key", sortKey); writePref("sort-dir", sortDir); }, [sortKey, sortDir]);
+
+    const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = Array.from(e.target.files ?? []);
+        e.target.value = ""; // so the same file can be picked again
+        for (const file of files) {
+            try {
+                if (file.size > MAX_IMPORT_BYTES) throw new Error(t("importTooLarge", { name: file.name }));
+                await createNote(null, parseMarkdownFile(file.name, await file.text()));
+            } catch (err) {
+                toastActionError(err);
+            }
+        }
+    };
 
     // Bodies aren't in memory after the metadata/body split — decrypt them once,
     // on the first search of the session. Until then, matching is title/tag only.
@@ -293,10 +327,8 @@ export default function NotesSidebar() {
         void warmSearchIndex().catch(() => { /* locked vault: titles still match */ });
     }, [debouncedQuery, searchIndexReady, warmSearchIndex]);
 
-    const childrenMap = useMemo(() => buildChildrenMap(notes), [notes]);
-
     const sortedNotes = useMemo(() => {
-        const arr = [...notes];
+        const arr = [...detachCycles(notes)];
         arr.sort((a, b) => {
             let cmp = 0;
             if (sortKey === "title") cmp = (a.title || "").localeCompare(b.title || "");
@@ -306,6 +338,9 @@ export default function NotesSidebar() {
         });
         return arr;
     }, [notes, sortKey, sortDir]);
+
+    // From the sorted list, so sub-pages follow the chosen order too.
+    const childrenMap = useMemo(() => buildChildrenMap(sortedNotes), [sortedNotes]);
 
     const rootNotes = useMemo(() => sortedNotes.filter(n => !n.parentId), [sortedNotes]);
     const pinnedNotes = useMemo(() => rootNotes.filter(n => n.pinned), [rootNotes]);
@@ -332,9 +367,12 @@ export default function NotesSidebar() {
         const trimmed = debouncedQuery.trim();
         if (!trimmed) return null;
         const q = trimmed.toLowerCase();
+        // "#tag" or "tag" both find tagged notes.
+        const tagQ = q.replace(/^#/, "");
         const out: { note: Note; snippet?: string; parent?: Note }[] = [];
         for (const n of sortedNotes) {
-            const titleHit = (n.title || "").toLowerCase().includes(q);
+            const titleHit = (n.title || "").toLowerCase().includes(q)
+                || (!!tagQ && !!n.tags?.some((tag) => tag.includes(tagQ)));
             // Body text comes from the plain-text cache, which only holds every
             // note once warmSearchIndex has run.
             const text = searchIndexReady ? getCachedPlainText(n) : "";
@@ -388,29 +426,43 @@ export default function NotesSidebar() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [activeNoteId, notes]);
 
+    // "/" jumps to search. ⌘K is the app palette's, which already finds notes by title.
     useEffect(() => {
+        if (!toolActive) return;
         const handleKeyDown = (event: KeyboardEvent) => {
-            // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
-            if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return;
-            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-                event.preventDefault();
-                searchInputRef.current?.focus();
-            }
+            if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+            const el = event.target as HTMLElement | null;
+            if (el?.closest("input, textarea, select, [contenteditable='true']")) return;
+            if (document.querySelector("[role='dialog']")) return;
+            event.preventDefault();
+            searchInputRef.current?.focus();
         };
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, []);
+    }, [toolActive]);
+
+    // Counted from the stored tree, which is what the recursive delete walks.
+    const subPageCount = noteToDelete ? descendantIds(notes, noteToDelete.id).size : 0;
 
     const handleDeleteConfirm = async () => {
-        if (noteToDelete) {
-            await deleteNote(noteToDelete.id);
-            setNoteToDelete(null);
+        const note = noteToDelete;
+        if (!note) return;
+        setNoteToDelete(null);
+        try {
+            await deleteNote(note.id);
+        } catch (err) {
+            return toastActionError(err);
         }
+        toast(t("movedToTrash"), {
+            description: note.title || t("untitled"),
+            duration: 10_000,
+            action: { label: t("undo"), onClick: () => void restoreNote(note.id).catch(toastActionError) },
+        });
     };
 
     const handleMove = async (newParentId: string | null) => {
         if (noteToMove) {
-            await moveNote(noteToMove.id, newParentId);
+            await moveNote(noteToMove.id, newParentId).catch(toastActionError);
             setNoteToMove(null);
         }
     };
@@ -420,9 +472,9 @@ export default function NotesSidebar() {
     const handleSetNoteToMove = useCallback((n: Note) => setNoteToMove(n), []);
 
     const sortLabel: Record<SortKey, string> = {
-        createdAt: "Date created",
-        updatedAt: "Last modified",
-        title: "Title",
+        createdAt: t("sortCreated"),
+        updatedAt: t("sortUpdated"),
+        title: t("sortTitle"),
     };
 
     return (
@@ -433,7 +485,7 @@ export default function NotesSidebar() {
             <ToolSidebarActions>
                 <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 cursor-pointer" title="Sort notes">
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 cursor-pointer" title={t("sortNotes")}>
                                         <ArrowUpDown className="h-3.5 w-3.5" />
                                     </Button>
                                 </DropdownMenuTrigger>
@@ -451,11 +503,29 @@ export default function NotesSidebar() {
                                         className="cursor-pointer"
                                     >
                                         {sortDir === "asc"
-                                            ? <><ArrowUp className="h-3.5 w-3.5 mr-2" />Ascending</>
-                                            : <><ArrowDown className="h-3.5 w-3.5 mr-2" />Descending</>}
+                                            ? <><ArrowUp className="h-3.5 w-3.5 mr-2" />{t("ascending")}</>
+                                            : <><ArrowDown className="h-3.5 w-3.5 mr-2" />{t("descending")}</>}
                                     </DropdownMenuItem>
                                 </DropdownMenuContent>
                 </DropdownMenu>
+                <input
+                    ref={importInputRef}
+                    type="file"
+                    accept=".md,.markdown,.txt"
+                    multiple
+                    className="hidden"
+                    onChange={handleImport}
+                />
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => importInputRef.current?.click()}
+                    className="h-8 w-8 cursor-pointer"
+                    title={t("importMd")}
+                    aria-label={t("importMd")}
+                >
+                    <FileUp className="h-3.5 w-3.5" />
+                </Button>
                 <Button
                     variant="ghost"
                     size="icon"
@@ -484,13 +554,13 @@ export default function NotesSidebar() {
                                 size="icon"
                                 className="absolute right-0.5 top-1/2 -translate-y-1/2 h-7 w-7"
                                 onClick={() => setSearchQuery("")}
-                                aria-label="Clear search"
+                                aria-label={t("clearSearch")}
                             >
                                 <X className="h-3.5 w-3.5" />
                             </Button>
                         ) : (
                             <kbd className="hidden sm:flex pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 items-center gap-0.5 rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] text-muted-foreground">
-                                {openPalette}
+                                /
                             </kbd>
                         )}
                     </div>
@@ -528,7 +598,7 @@ export default function NotesSidebar() {
                                 {pinnedNotes.length > 0 && (
                                     <>
                                         <div className="px-2.5 pt-1 pb-0.5 text-[11px] font-semibold text-muted-foreground/70">
-                                            Pinned
+                                            {t("pinnedHeading")}
                                         </div>
                                         {pinnedNotes.map(note => (
                                             <NoteItem
@@ -546,7 +616,7 @@ export default function NotesSidebar() {
                                         ))}
                                         {unpinnedNotes.length > 0 && (
                                             <div className="px-2.5 pt-2 pb-0.5 text-[11px] font-semibold text-muted-foreground/70">
-                                                Notes
+                                                {t("title")}
                                             </div>
                                         )}
                                     </>
@@ -562,7 +632,7 @@ export default function NotesSidebar() {
                                             className="h-8 text-xs cursor-pointer"
                                         >
                                             <Plus className="h-3.5 w-3.5 mr-1.5" />
-                                            New note
+                                            {t("newNote")}
                                         </Button>
                                     </div>
                                 ) : (
@@ -594,19 +664,37 @@ export default function NotesSidebar() {
             <AlertDialog open={!!noteToDelete} onOpenChange={(open) => !open && setNoteToDelete(null)}>
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle>{t("deleteConfirmTitle")}</AlertDialogTitle>
+                        <AlertDialogTitle>{t("trashConfirmTitle")}</AlertDialogTitle>
                         <AlertDialogDescription>
-                            {t("deleteConfirmDescription", { title: noteToDelete?.title || t("untitled") })}
+                            {t("trashConfirmDescription", { title: noteToDelete?.title || t("untitled") })}
+                            {subPageCount > 0 && (
+                                <span className="mt-2 block font-medium text-foreground">
+                                    {t("subpagesToTrash", { count: subPageCount })}
+                                </span>
+                            )}
                         </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
                         <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-                        <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive hover:bg-destructive/90">
-                            {t("confirmDelete")}
+                        <AlertDialogAction onClick={handleDeleteConfirm}>
+                            {t("moveToTrash")}
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+
+            <div className="shrink-0 border-t border-border p-2">
+                <button
+                    type="button"
+                    onClick={() => setTrashOpen(true)}
+                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+                >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    {t("trash")}
+                </button>
+            </div>
+
+            <TrashDialog open={trashOpen} onOpenChange={setTrashOpen} />
 
             {noteToMove && (
                 <MoveDialog

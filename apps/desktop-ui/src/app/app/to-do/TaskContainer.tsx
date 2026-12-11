@@ -1,20 +1,13 @@
 "use client";
 
-import { useState, useMemo, useRef, useEffect, useCallback, lazy, Suspense } from "react";
-import { CardContent, CardHeader } from "@/components/ui/card";
+import { useState, useMemo, useRef, useEffect, useLayoutEffect, useCallback, lazy, Suspense } from "react";
 import { Input } from "@/components/ui/input";
 import TaskList from "@/app/app/to-do/TaskList";
-import type { Task } from "@/app/app/to-do/types/Task";
-import PaginationDemo from "@/app/app/to-do/PaginationS";
+import type { Task, TaskPriority } from "@/app/app/to-do/types/Task";
 import { LazyBoundary } from "@/app/app/to-do/components/LazyBoundary";
 
 const KanbanBoard = lazy(() => import("@/app/app/to-do/KanbanBoard"));
 const ExportImportDialog = lazy(() => import("@/app/app/to-do/ExportImportDialog"));
-const TaskCommandPalette = lazy(() =>
-  import("@/app/app/to-do/components/TaskCommandPalette").then((m) => ({
-    default: m.TaskCommandPalette,
-  }))
-);
 const ManageStatusesDialog = lazy(() => import("@/app/app/to-do/ManageStatusesDialog"));
 const TaskEditDialog = lazy(() => import("@/app/app/to-do/TaskEditDialog"));
 const ProjectManagerDialog = lazy(() =>
@@ -23,10 +16,12 @@ const ProjectManagerDialog = lazy(() =>
   }))
 );
 import { useTaskContext } from "@/app/app/to-do/context/TaskContext";
-import { useWorkspaceMembers, memberLabel } from "@/app/app/to-do/hooks/useWorkspaceMembers";
 import { useProjectContext } from "@/app/app/to-do/context/ProjectContext";
-import { ListTodo, LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, UserRound, Palette } from "lucide-react";
-import { IconCheck, IconProgress, IconSquareDashed } from "@tabler/icons-react";
+import {
+  LayoutGrid, List, Search, X, Plus, Folder, Archive, ArchiveRestore, Palette, MoreHorizontal, Keyboard, Bookmark,
+} from "lucide-react";
+import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions";
+import { useTabStore } from "@/store/tab-store";
 import {
   ToolSidebarFilterList,
   ToolSidebarLayout,
@@ -34,142 +29,231 @@ import {
 } from "@/components/tools/tool-sidebar";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useStatuses } from "./hooks/useStatuses";
-import type { BuiltInStatus } from "./utils/statusSettings";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/components/hooks/use-mobile";
-import { useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
+import { useTranslations } from "use-intl";
+import { OpenTaskContext } from "./context/OpenTask";
+import { PropertyPicker, type PickerKind } from "./components/PropertyPicker";
+import { ShortcutsDialog } from "./components/ShortcutsDialog";
+import { BulkBar } from "./components/BulkBar";
+import { QuickCreate } from "./components/QuickCreate";
+import { FilterChips, FilterMenu, type Chip } from "./components/FilterBar";
+import { PRESET_TAGS, PRIORITY_CONFIG } from "./config/constants";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-  SelectSeparator,
-} from "@/components/ui/select";
+  NO_FILTERS,
+  filterTasks,
+  groupByStatus,
+  knownTags,
+  parseViews,
+  sameView,
+  type SavedView,
+  type TaskFilters,
+  type ViewState,
+} from "./utils/taskView";
 
-const summaryIcons: Record<BuiltInStatus, typeof IconCheck> = {
-  "not-started": IconSquareDashed,
-  ongoing: IconProgress,
-  completed: IconCheck,
+type ViewMode = "list" | "kanban";
+const VIEW_KEY = "tasks-view";
+const VIEWS_KEY = "tasks-saved-views";
+
+const readPref = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 };
+const writePref = (key: string, value: string) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private mode / quota: the choice just isn't remembered.
+  }
+};
+
+/** Anything modal open (dialog, menu, picker): list shortcuts stand down. */
+const overlayOpen = () =>
+  !!document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]');
 
 export const TaskContainer = () => {
   const tPage = useTranslations("Tasks.page");
   const tFilters = useTranslations("Tasks.filters");
   const tManage = useTranslations("Tasks.manageStatuses");
   const tDrawer = useTranslations("Tasks.mobileDrawer");
+  const tStatus = useTranslations("Tasks.status");
+  const tPalette = useTranslations("Tasks.palette");
+  const tPriorities = useTranslations("Tasks.priorities");
+  const tShort = useTranslations("Tasks.shortcuts");
+  const tNav = useTranslations("Navigation");
   const { statuses } = useStatuses();
-  const [isManageStatusesOpen, setIsManageStatusesOpen] = useState(false);
   const isMobile = useIsMobile();
-  const [viewMode, setViewMode] = useState<"list" | "kanban">("kanban");
 
-  // Force list view on mobile when it mounts or changes
-  useEffect(() => {
-    if (isMobile) {
-      setViewMode("list");
-    }
-  }, [isMobile]);
+  const [viewMode, setViewModeState] = useState<ViewMode>(() =>
+    readPref(VIEW_KEY) === "kanban" ? "kanban" : "list"
+  );
+  const setViewMode = useCallback((mode: ViewMode) => {
+    setViewModeState(mode);
+    writePref(VIEW_KEY, mode);
+  }, []);
+  // The board needs room: phones always get the list (not remembered).
+  const view: ViewMode = isMobile ? "list" : viewMode;
 
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
-  const [addTaskStatus, setAddTaskStatus] = useState<string | null>(null);
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
   const {
     tasks,
     isLoading,
-    currentPage,
-    totalPages,
     filterStatus,
     setFilterStatus,
     allTaskStats,
-    fetchNextPage,
-    fetchPreviousPage,
-    handlePageChange,
     addTask,
     updateTask,
     updateTaskStatus,
+    updateTasks,
     deleteTask,
+    deleteTasks,
     filterProject,
     setFilterProject,
-    filterAssignee,
-    setFilterAssignee,
     showArchived,
     setShowArchived,
   } = useTaskContext();
   const { projects } = useProjectContext();
-  const { members, isShared } = useWorkspaceMembers();
 
-  // The stats endpoint only counts the built-in trio; custom statuses show no count.
-  const statusCounts: Record<string, number | undefined> = {
-    "not-started": allTaskStats.notStarted,
-    ongoing: allTaskStats.ongoing,
-    completed: allTaskStats.completed,
-  };
+  // ----- Filters -----
+  const [search, setSearch] = useState("");
+  const [priority, setPriority] = useState<TaskPriority | "all">("all");
+  const [tag, setTag] = useState("all");
+  const filters: TaskFilters = useMemo(
+    () => ({ status: filterStatus, priority, tag, search }),
+    [filterStatus, priority, tag, search]
+  );
+  const setFilters = useCallback(
+    (next: Partial<TaskFilters>) => {
+      if (next.status !== undefined) setFilterStatus(next.status);
+      if (next.priority !== undefined) setPriority(next.priority);
+      if (next.tag !== undefined) setTag(next.tag);
+      if (next.search !== undefined) setSearch(next.search);
+    },
+    [setFilterStatus]
+  );
+  const clearAllFilters = useCallback(() => {
+    setFilters(NO_FILTERS);
+    setFilterProject("all");
+    setShowArchived(false);
+  }, [setFilters, setFilterProject, setShowArchived]);
 
-  // Filter tasks based on search query + archive state
-  const searchFilteredTasks = useMemo(() => {
-    const archiveFiltered = tasks.filter(task =>
-      showArchived ? task.archived === true : !task.archived
-    );
-    if (!searchQuery.trim()) return archiveFiltered;
-
-    const query = searchQuery.toLowerCase();
-    return archiveFiltered.filter(task => {
-      if (task.text.toLowerCase().includes(query)) return true;
-      if (task.description?.toLowerCase().includes(query)) return true;
-      if (task.tags?.some(tag => tag.name.toLowerCase().includes(query))) return true;
-      if (task.subTasks?.some(st => st.text.toLowerCase().includes(query))) return true;
-      return false;
-    });
-  }, [tasks, searchQuery, showArchived]);
-
-  // Filter tasks based on filterStatus for list view
-  // For kanban view, always show all tasks (filtering is handled by columns)
-  const filteredTasks = useMemo(
+  const visibleTasks = useMemo(
     () =>
-      viewMode === "kanban" || filterStatus === "all"
-        ? searchFilteredTasks
-        : searchFilteredTasks.filter((task) => task.status === filterStatus),
-    [searchFilteredTasks, viewMode, filterStatus]
+      filterTasks(
+        tasks.filter((task) => (showArchived ? task.archived === true : !task.archived)),
+        // Board columns are the statuses, so it ignores the status filter.
+        view === "kanban" ? { ...filters, status: "all" } : filters
+      ),
+    [tasks, showArchived, filters, view]
+  );
+  const groups = useMemo(() => groupByStatus(visibleTasks, statuses), [visibleTasks, statuses]);
+  const order = useMemo(() => groups.flatMap((g) => g.items), [groups]);
+  const labels = useMemo(() => knownTags(tasks, PRESET_TAGS), [tasks]);
+
+  // ----- Saved views -----
+  const [views, setViews] = useState<SavedView[]>(() => parseViews(readPref(VIEWS_KEY)));
+  const storeViews = (next: SavedView[]) => {
+    setViews(next);
+    writePref(VIEWS_KEY, JSON.stringify(next));
+  };
+  const current: ViewState = { filters, projectId: filterProject, archived: showArchived, view: viewMode };
+  const activeView = views.find((v) => sameView(v, current)) ?? null;
+  const applyView = useCallback(
+    (v: SavedView) => {
+      setFilters(v.filters);
+      setFilterProject(v.projectId);
+      setShowArchived(v.archived);
+      setViewMode(v.view);
+    },
+    [setFilters, setFilterProject, setShowArchived, setViewMode]
+  );
+  const saveView = (name: string) =>
+    storeViews([...views, { id: `v${Date.now()}`, name, ...current, filters: { ...filters, search: search.trim() } }]);
+  const deleteView = () => activeView && storeViews(views.filter((v) => v.id !== activeView.id));
+
+  // ----- Focus, selection, panels -----
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const anchorRef = useRef<string | null>(null);
+  const focused = focusedId && order.some((t) => t.id === focusedId) ? focusedId : null;
+  const selectedTasks = useMemo(() => order.filter((t) => selected.has(t.id)), [order, selected]);
+
+  const [openedTask, setOpenedTask] = useState<Task | null>(null);
+  const [picker, setPicker] = useState<{ kind: PickerKind; targets: Task[] } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [quickCreate, setQuickCreate] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
+  const [isManageStatusesOpen, setIsManageStatusesOpen] = useState(false);
+  const [createDraft, setCreateDraft] = useState<{ status: string | null; text: string } | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Snapshot on open: a refetch while the panel is open must not reset edits in it.
+  const openTask = useCallback(
+    (id: string) => {
+      const task = tasks.find((t) => t.id === id);
+      if (!task) return;
+      setFocusedId(id);
+      setOpenedTask(task);
+    },
+    [tasks]
   );
 
-  const sortedTasks = useMemo(() => {
-    const statusOrder: Record<string, number> = {
-      ongoing: 1,
-      "not-started": 2,
-      completed: 3,
-    };
-    // Custom statuses sort after the built-ins.
-    return [...filteredTasks].sort((a, b) => (statusOrder[a.status] ?? 4) - (statusOrder[b.status] ?? 4));
-  }, [filteredTasks]);
+  const toggleSelect = useCallback(
+    (id: string, range: boolean) => {
+      setSelected((prev) => {
+        const next = new Set(prev);
+        const anchor = anchorRef.current;
+        if (range && anchor) {
+          const a = order.findIndex((t) => t.id === anchor);
+          const b = order.findIndex((t) => t.id === id);
+          if (a >= 0 && b >= 0) {
+            for (const t of order.slice(Math.min(a, b), Math.max(a, b) + 1)) next.add(t.id);
+            return next;
+          }
+        }
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        anchorRef.current = id;
+        return next;
+      });
+    },
+    [order]
+  );
+  const clearSelection = useCallback(() => setSelected(new Set()), []);
 
-  // Calculate statistics using all tasks stats
-  const completionRate = allTaskStats.total > 0 ? Math.round((allTaskStats.completed / allTaskStats.total) * 100) : 0;
+  const openAddTask = useCallback((statusId?: string, text = "") => {
+    setCreateDraft({ status: statusId ?? null, text });
+  }, []);
 
-  // Template for the create dialog — preselects the centrally selected project
-  // and, when opened from a status group's "+", that status.
+  // Template for the create dialog: the selected project, the group's status,
+  // and whatever was already typed into quick create.
   const blankTask = useMemo<Task>(
     () => ({
       id: "",
-      text: "",
-      status: addTaskStatus ?? "not-started",
+      text: createDraft?.text ?? "",
+      status: createDraft?.status ?? (filterStatus !== "all" ? filterStatus : "not-started"),
       statusOrder: 0,
       createdAt: "",
       created_by: "",
       tags: [],
       subTasks: [],
+      priority: priority !== "all" ? priority : undefined,
       projectId: filterProject !== "all" ? filterProject : undefined,
     }),
-    [filterProject, addTaskStatus]
+    [createDraft, filterProject, filterStatus, priority]
   );
-
-  const openAddTask = useCallback((statusId?: string) => {
-    setAddTaskStatus(statusId ?? null);
-    setIsAddTaskOpen(true);
-  }, []);
 
   const handleCreateTask = useCallback(
     async (updates: Partial<Task>) => {
@@ -179,74 +263,270 @@ export const TaskContainer = () => {
     [addTask]
   );
 
-  const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
-  const hasStatusFilter = filterStatus !== "all";
-  const hasProjectFilter = filterProject !== "all";
-  const hasAssigneeFilter = filterAssignee !== "all";
-  const hasSearchFilter = searchQuery.trim().length > 0;
-  const hasActiveFilters = hasStatusFilter || hasProjectFilter || hasAssigneeFilter || hasSearchFilter;
-  const activeProject = useMemo(
-    () => projects.find((project) => project.id === filterProject),
-    [projects, filterProject]
+  const quickAdd = useCallback(
+    async (text: string) => {
+      const created = await addTask(text, filterProject !== "all" ? filterProject : undefined, {
+        status: filterStatus !== "all" ? filterStatus : "not-started",
+        ...(priority !== "all" ? { priority } : {}),
+        ...(tag !== "all" ? { tags: labels.filter((l) => l.name === tag).map((l) => ({ id: `${Date.now()}`, ...l })) } : {}),
+      });
+      if (created) setFocusedId(created.id);
+    },
+    [addTask, filterProject, filterStatus, priority, tag, labels]
   );
 
-  const liveStatsMessage = useMemo(() => {
-    const { total, completed, ongoing, notStarted } = allTaskStats;
-    return `${total} task${total === 1 ? "" : "s"}: ${notStarted} not started, ${ongoing} ongoing, ${completed} completed`;
-  }, [allTaskStats]);
+  const targets = useCallback((): Task[] => {
+    if (selectedTasks.length > 0) return selectedTasks;
+    const task = order.find((t) => t.id === focused);
+    return task ? [task] : [];
+  }, [selectedTasks, order, focused]);
 
-  const clearAllFilters = useCallback(() => {
-    setSearchQuery("");
-    setFilterStatus("all");
-    setFilterProject("all");
-    setFilterAssignee("all");
-  }, [setFilterStatus, setFilterProject, setFilterAssignee]);
+  const pick = useCallback(
+    (kind: PickerKind) => {
+      const list = targets();
+      if (list.length > 0) setPicker({ kind, targets: list });
+    },
+    [targets]
+  );
+
+  const archiveSelected = () => {
+    void updateTasks(
+      selectedTasks.map((t) => t.id),
+      (t) => ({ archived: !t.archived })
+    );
+    clearSelection();
+  };
+  const deleteSelected = () => {
+    void deleteTasks(selectedTasks.map((t) => t.id));
+    setConfirmDelete(false);
+    clearSelection();
+  };
+
+  // ----- Keyboard -----
+  const toolActive = useTabStore((s) => s.activeTabPath === "/app/to-do");
+  // Latest state for the one keydown listener below.
+  const keys = useRef({ order, focused, view, search, selected, isMobile, toolActive });
+  const actions = useRef({ openTask, toggleSelect, clearSelection, pick, openAddTask, deleteTask });
+  useLayoutEffect(() => {
+    keys.current = { order, focused, view, search, selected, isMobile, toolActive };
+    actions.current = { openTask, toggleSelect, clearSelection, pick, openAddTask, deleteTask };
+  });
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      // `event.key` is undefined for IME composition / autofill events — bail early.
-      if (!event.key) return;
-      // Inactive tool tabs stay mounted under display:none — ignore global shortcuts there.
-      if (!searchInputRef.current || searchInputRef.current.offsetParent === null) return;
-      const target = event.target as HTMLElement | null;
-      const isTypingInField =
-        target?.tagName === "INPUT" ||
-        target?.tagName === "TEXTAREA" ||
-        target?.isContentEditable;
+    const move = (delta: number) => {
+      const { order, focused } = keys.current;
+      if (order.length === 0) return;
+      const i = order.findIndex((t) => t.id === focused);
+      const next = i < 0 ? (delta > 0 ? 0 : order.length - 1) : Math.min(order.length - 1, Math.max(0, i + delta));
+      const id = order[next].id;
+      setFocusedId(id);
+      requestAnimationFrame(() =>
+        document.querySelector(`[data-task-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest" })
+      );
+    };
 
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setIsPaletteOpen((open) => !open);
+    const onKeyDown = (e: KeyboardEvent) => {
+      // `key` is undefined for IME composition / autofill events.
+      if (!e.key) return;
+      const k = keys.current;
+      const a = actions.current;
+      // Inactive tool tabs stay mounted under display:none.
+      if (!k.toolActive || !searchInputRef.current || searchInputRef.current.offsetParent === null) return;
+      const el = e.target as HTMLElement | null;
+      const typing = el?.tagName === "INPUT" || el?.tagName === "TEXTAREA" || el?.tagName === "SELECT" || el?.isContentEditable;
+
+      if (el === searchInputRef.current && (e.key === "Escape" || e.key === "ArrowDown")) {
+        if (e.key === "Escape") setSearch("");
+        searchInputRef.current?.blur();
+        if (e.key === "ArrowDown") move(1);
+        e.preventDefault();
         return;
       }
+      if (typing || overlayOpen()) return;
 
-      if (event.key === "/" && !isTypingInField) {
-        event.preventDefault();
-        searchInputRef.current?.focus();
+      const mod = e.metaKey || e.ctrlKey;
+      const list = k.view === "list" && !k.isMobile;
+      const handled = () => e.preventDefault();
+
+      if (e.key === "/") return handled(), searchInputRef.current?.focus();
+      if (e.key === "?") return handled(), setShortcutsOpen(true);
+      if (e.key === "Escape") {
+        if (k.selected.size > 0) return a.clearSelection();
+        if (k.search) return setSearch("");
+        return setFocusedId(null);
+      }
+      if (mod && e.key.toLowerCase() === "a" && list) {
+        handled();
+        return setSelected(new Set(k.order.map((t) => t.id)));
+      }
+      if (mod && (e.key === "Backspace" || e.key === "Delete")) {
+        handled();
+        if (k.selected.size > 0) return setConfirmDelete(true);
+        if (k.focused) return void a.deleteTask(k.focused);
         return;
       }
+      if (mod || e.altKey || k.isMobile) return;
 
-      if (event.key === "Escape" && hasSearchFilter) {
-        setSearchQuery("");
-        return;
-      }
-
-      if (!isMobile && event.key?.toLowerCase() === "n" && !isTypingInField) {
-        event.preventDefault();
-        openAddTask();
+      switch (e.key.toLowerCase()) {
+        case "j":
+        case "arrowdown":
+          if (list) return handled(), move(1);
+          return;
+        case "k":
+        case "arrowup":
+          if (list) return handled(), move(-1);
+          return;
+        case "enter":
+        case "o":
+          if (k.focused) return handled(), a.openTask(k.focused);
+          return;
+        case "x":
+          if (k.focused) return handled(), a.toggleSelect(k.focused, e.shiftKey);
+          return;
+        case "s":
+          return handled(), a.pick("status");
+        case "p":
+          return handled(), a.pick("priority");
+        case "d":
+          return handled(), a.pick("due");
+        case "l":
+          return handled(), a.pick("labels");
+        case "c":
+          handled();
+          if (list) return setQuickCreate(true);
+          return a.openAddTask();
+        case "n":
+          return handled(), a.openAddTask();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [hasSearchFilter, isMobile]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // ----- ⌘K palette (while Tasks is in front) -----
+  const paletteGroup = useMemo((): PaletteActionGroup | null => {
+    if (!toolActive) return null;
+    return {
+      heading: tNav("toDo"),
+      actions: [
+        { id: "tasks-new", title: tDrawer("addTaskSrOnly"), hint: "C", Icon: Plus, run: () => openAddTask() },
+        { id: "tasks-clear", title: tPalette("clearFilters"), Icon: X, run: clearAllFilters },
+        viewMode === "list"
+          ? { id: "tasks-board", title: tPalette("boardView"), Icon: LayoutGrid, run: () => setViewMode("kanban") }
+          : { id: "tasks-list", title: tPalette("listView"), Icon: List, run: () => setViewMode("list") },
+        {
+          id: "tasks-archived",
+          title: showArchived ? tFilters("hideArchived") : tFilters("showArchived"),
+          Icon: showArchived ? ArchiveRestore : Archive,
+          run: () => setShowArchived(!showArchived),
+        },
+        { id: "tasks-shortcuts", title: tShort("title"), hint: "?", Icon: Keyboard, run: () => setShortcutsOpen(true) },
+        ...views.map((v) => ({
+          id: `tasks-view-${v.id}`,
+          title: v.name,
+          keywords: [tFilters("viewsHeading")],
+          Icon: Bookmark,
+          run: () => applyView(v),
+        })),
+        ...statuses.map((cfg) => ({
+          id: `tasks-status-${cfg.id}`,
+          title: tFilters("filterByStatusAria", { status: cfg.label }),
+          Icon: cfg.icon,
+          run: () => {
+            setViewMode("list");
+            setFilterStatus(cfg.id);
+          },
+        })),
+        ...projects.map((p) => ({
+          id: `tasks-project-${p.id}`,
+          title: tFilters("filterByStatusAria", { status: p.name }),
+          keywords: [tFilters("projectsHeading")],
+          Icon: Folder,
+          run: () => setFilterProject(p.id),
+        })),
+      ],
+    };
+  }, [toolActive, tNav, tPalette, tFilters, tDrawer, tShort, openAddTask, clearAllFilters, viewMode, setViewMode,
+      showArchived, setShowArchived, views, applyView, statuses, setFilterStatus, projects, setFilterProject]);
+  usePaletteActions("tasks", paletteGroup);
+
+  // ----- Chips -----
+  const activeProject = projects.find((p) => p.id === filterProject);
+  const statusLabel = statuses.find((s) => s.id === filterStatus);
+  const chips: Chip[] = [
+    ...(view === "list" && filterStatus !== "all"
+      ? [{ id: "status", label: statusLabel?.label ?? filterStatus, icon: statusLabel?.icon, onRemove: () => setFilterStatus("all") }]
+      : []),
+    ...(priority !== "all"
+      ? [{ id: "priority", label: tPriorities(priority), icon: PRIORITY_CONFIG[priority].icon, onRemove: () => setPriority("all") }]
+      : []),
+    ...(tag !== "all"
+      ? [{ id: "tag", label: tag, dot: labels.find((l) => l.name === tag)?.color ?? "bg-muted-foreground", onRemove: () => setTag("all") }]
+      : []),
+    ...(activeProject
+      ? [{ id: "project", label: activeProject.name, dot: activeProject.color, onRemove: () => setFilterProject("all") }]
+      : []),
+    ...(search.trim() ? [{ id: "search", label: `“${search.trim()}”`, icon: Search, onRemove: () => setSearch("") }] : []),
+    ...(showArchived ? [{ id: "archived", label: tFilters("archived"), icon: Archive, onRemove: () => setShowArchived(false) }] : []),
+  ];
+  const hasFilters = chips.length > 0;
+
+  const liveStatsMessage = useMemo(() => {
+    const { total, completed, ongoing, notStarted } = allTaskStats;
+    return [
+      `${tFilters("total")}: ${total}`,
+      `${tStatus("not-started.label")}: ${notStarted}`,
+      `${tStatus("ongoing.label")}: ${ongoing}`,
+      `${tStatus("completed.label")}: ${completed}`,
+    ].join(", ");
+  }, [allTaskStats, tFilters, tStatus]);
+  const completionRate = allTaskStats.total > 0 ? Math.round((allTaskStats.completed / allTaskStats.total) * 100) : 0;
 
   const projectFilters: ToolSidebarFilterItem[] = [
     { id: "all", label: tFilters("allProjects") },
     ...projects.map((project) => ({ id: project.id, label: project.name, dot: project.color })),
   ];
+  const viewItems: ToolSidebarFilterItem[] = views.map((v) => ({ id: v.id, label: v.name, icon: Bookmark }));
+
+  const searchBox = (
+    <div className="relative flex-1">
+      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        ref={searchInputRef}
+        type="text"
+        placeholder={tFilters("searchPlaceholder")}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className={cn("w-full pl-9 pr-9 text-sm", isMobile ? "h-10 rounded-lg border-transparent bg-muted/50" : "h-9")}
+        aria-label={tFilters("searchAria")}
+      />
+      {search && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 p-0"
+          onClick={() => setSearch("")}
+          aria-label={tFilters("clearSearchAria")}
+        >
+          <X className="h-4 w-4" />
+        </Button>
+      )}
+    </div>
+  );
+
+  const filterChips = (
+    <FilterChips
+      chips={chips}
+      onClear={clearAllFilters}
+      activeViewName={activeView?.name ?? null}
+      onSaveView={saveView}
+      onDeleteView={deleteView}
+    />
+  );
 
   return (
+    <OpenTaskContext.Provider value={openTask}>
     <ToolSidebarLayout
       toolId="to-do"
       icon={Folder}
@@ -266,386 +546,142 @@ export const TaskContainer = () => {
               </Suspense>
             </LazyBoundary>
           </div>
+          {viewItems.length > 0 && (
+            <ToolSidebarFilterList
+              items={viewItems}
+              value={activeView?.id ?? ""}
+              onChange={(id) => {
+                const v = views.find((x) => x.id === id);
+                if (v) applyView(v);
+              }}
+              heading={tFilters("viewsHeading")}
+            />
+          )}
         </div>
       }
     >
     {/* `todo-app` scopes the Tasks CSS (status dots, tokens). The tab registry
         mounts page.tsx without layout.tsx, so the wrapper there never applies. */}
-    <div className="todo-app h-full min-h-0 w-full flex flex-col overflow-hidden relative mobile-nav-offset">
+    <div className="todo-app h-full min-h-0 w-full flex flex-col overflow-hidden relative mobile-nav-offset paper-grain">
       <div role="status" aria-live="polite" className="sr-only">
         {liveStatsMessage}
       </div>
-      {/* Mobile-specific Header */}
-      {isMobile && (
+
+      {isMobile ? (
         <div
           className="sticky top-0 z-50 border-b border-border bg-background pb-2"
           style={{ paddingTop: "calc(env(safe-area-inset-top, 0px) + 0.5rem)" }}
         >
-          <div className="flex items-center gap-2 px-4 py-2">
-            <div className="relative flex-1 h-10">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-muted-foreground" />
-              <Input
-                ref={searchInputRef}
-                placeholder={tFilters("searchPlaceholder")}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10 bg-muted/50 border-transparent rounded-lg focus-visible:ring-1 text-sm placeholder:text-muted-foreground/70"
-              />
-              {searchQuery && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted/50 rounded-full"
-                  onClick={() => setSearchQuery("")}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              )}
-            </div>
-          </div>
-
-          {/* Title & Stats */}
+          <div className="flex items-center gap-2 px-4 py-2">{searchBox}</div>
           <div className="px-4 mt-1 mb-2">
             <h1 className="text-2xl font-semibold tracking-[-0.01em] text-foreground">{tPage("myTasksTitle")}</h1>
             <p className="text-[13px] tabular-nums text-muted-foreground mt-0.5">
               {tPage("statsLine", { total: allTaskStats.total, percent: completionRate })}
             </p>
           </div>
-
-          {/* Scrollable Filters */}
           <div className="flex items-center gap-2 px-4 overflow-x-auto pb-2 scrollbar-hide">
-            <Button
-              variant={filterStatus === "all" ? "default" : "outline"}
-              size="sm"
-              onClick={() => setFilterStatus("all")}
-              className="h-8 rounded-full px-4 text-xs font-medium whitespace-nowrap flex-shrink-0"
-            >
-              {tFilters("all")}
-            </Button>
-            {statuses.map((config) => (
+            {[{ id: "all", label: tFilters("all") }, ...statuses].map((s) => (
               <Button
-                key={config.id}
-                variant={filterStatus === config.id ? "default" : "outline"}
+                key={s.id}
+                variant={filterStatus === s.id ? "default" : "outline"}
                 size="sm"
-                onClick={() => setFilterStatus(config.id)}
-                className={cn(
-                  "h-8 rounded-full px-4 text-xs font-medium whitespace-nowrap flex-shrink-0 gap-1.5",
-                  filterStatus === config.id ? config.bgColor + " " + config.color : ""
-                )}
+                onClick={() => setFilterStatus(s.id)}
+                className="h-8 flex-shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-medium"
               >
-                {/* Only show icon if active or if we want icons in chips */}
-                {filterStatus === config.id && <config.icon className="h-3 w-3" />}
-                {config.label}
-                {statusCounts[config.id] !== undefined && (
-                  <span className={cn(
-                    "ml-1 text-[10px] opacity-70",
-                  )}>
-                    {statusCounts[config.id]}
-                  </span>
-                )}
+                {s.label}
               </Button>
             ))}
           </div>
-          {hasActiveFilters && (
-            <div className="flex items-center gap-2 px-4 pb-2 overflow-x-auto scrollbar-hide">
-              {hasStatusFilter && (
-                <Badge variant="secondary" className="whitespace-nowrap">
-                  {statuses.find((s) => s.id === filterStatus)?.label ?? filterStatus}
-                </Badge>
-              )}
-              {hasProjectFilter && activeProject && (
-                <Badge variant="secondary" className="whitespace-nowrap gap-1.5">
-                  <span className={cn("h-2 w-2 rounded-full", activeProject.color)} />
-                  {activeProject.name}
-                </Badge>
-              )}
-              {hasSearchFilter && (
-                <Badge variant="secondary" className="whitespace-nowrap">
-                  {searchQuery}
-                </Badge>
-              )}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={clearAllFilters}
-                className="h-7 px-2"
-                aria-label={tFilters("clearSearchAria")}
-              >
-                <X className="h-3.5 w-3.5" />
-              </Button>
-            </div>
-          )}
+          {hasFilters && <div className="px-4 pb-1">{filterChips}</div>}
         </div>
-      )}
+      ) : null}
 
       <div className={cn(
         "flex flex-col flex-1 overflow-hidden",
         isMobile ? "px-0 pb-20" : "gap-3 px-2 md:px-4 lg:px-6 py-2 md:py-4"
       )}>
-        {/* Desktop Header */}
         {!isMobile && (
-          <div className="shrink-0 border-b border-border">
-            <CardHeader className="px-0 pb-3 pt-0">
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-                <p className="text-[13px] font-medium tabular-nums text-foreground">
-                  {tPage("statsLineDesktop", { total: allTaskStats.total, percent: completionRate })}
-                </p>
-
-                <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                  {statuses.filter((config) => config.builtIn).map((config) => {
-                    const Icon = summaryIcons[config.id as BuiltInStatus];
-                    const count = statusCounts[config.id] ?? 0;
-                    return (
-                      <div key={config.id} className="flex items-center gap-1.5">
-                        <dt className="flex items-center gap-1.5 text-muted-foreground">
-                          <Icon
-                            aria-hidden
-                            className={cn("h-3.5 w-3.5 shrink-0", count > 0 && config.color)}
-                            stroke={1.8}
-                          />
-                          {config.label}
-                        </dt>
-                        <dd className="font-medium tabular-nums text-foreground">{count}</dd>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </div>
-
-              {/* Enhanced Toolbar */}
-              <div className="flex flex-wrap items-center gap-2">
-                {/* Enhanced Search */}
-                <div className="relative min-w-32 flex-1">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    ref={searchInputRef}
-                    type="text"
-                    placeholder={tFilters("searchPlaceholder")}
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-9 pr-9 h-9 text-sm border focus-visible:ring-2 focus-visible:ring-primary/20 transition-all w-full"
-                    aria-label={tFilters("searchAria")}
-                  />
-                  {searchQuery && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="absolute right-1 top-1/2 transform -translate-y-1/2 h-8 w-8 p-0 hover:bg-muted"
-                      onClick={() => setSearchQuery("")}
-                      aria-label={tFilters("clearSearchAria")}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
-
-                {/* Add Task */}
-                <Button
+          <div className="shrink-0 space-y-2 border-b border-border pb-3">
+            <div className="flex items-center gap-2">
+              {searchBox}
+              <FilterMenu
+                filters={filters}
+                onFilters={setFilters}
+                statuses={statuses}
+                showStatus={view === "list"}
+                labels={labels}
+                projects={projects}
+                projectId={filterProject}
+                onProject={setFilterProject}
+              />
+              <ToggleGroup
+                type="single"
+                value={viewMode}
+                onValueChange={(value) => value && setViewMode(value as ViewMode)}
+                className="rounded-lg bg-foreground/[0.05] p-0.5"
+              >
+                <ToggleGroupItem
+                  value="list"
+                  aria-label={tFilters("list")}
                   size="sm"
-                  onClick={() => openAddTask()}
-                  className="h-9 px-3 gap-2"
+                  className="h-8 px-2.5 data-[state=on]:bg-card data-[state=on]:shadow-elev-1"
                 >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span className="text-xs font-medium">{tDrawer("addTaskSrOnly")}</span>
-                </Button>
-
-                {/* Project filter lives in the ToolSidebarLayout panel. */}
-
-                {/* Assignee Filter — only meaningful in a shared workspace */}
-                {isShared && (
-                  <Select value={filterAssignee} onValueChange={setFilterAssignee}>
-                    <SelectTrigger className="w-[140px] h-9 text-xs">
-                      <div className="flex items-center gap-2 truncate">
-                        <UserRound className="h-3.5 w-3.5 text-muted-foreground" />
-                        <SelectValue placeholder="Anyone" />
-                      </div>
-                    </SelectTrigger>
-                    <SelectContent align="end">
-                      <SelectItem value="all" className="text-xs">Anyone</SelectItem>
-                      <SelectItem value="me" className="text-xs">Assigned to me</SelectItem>
-                      <SelectItem value="unassigned" className="text-xs">Unassigned</SelectItem>
-                      {members.length > 0 && <SelectSeparator />}
-                      {members.map((m) => (
-                        <SelectItem key={m.uid} value={m.uid} className="text-xs">
-                          {memberLabel(m)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                )}
-
-                {/* Archive Toggle */}
-                <Button
-                  variant={showArchived ? "default" : "outline"}
+                  <List className="h-3.5 w-3.5" />
+                </ToggleGroupItem>
+                <ToggleGroupItem
+                  value="kanban"
+                  aria-label={tFilters("kanban")}
                   size="sm"
-                  onClick={() => setShowArchived(!showArchived)}
-                  className="h-9 px-3 gap-2"
-                  title={showArchived ? "Hide archived" : "Show archived"}
+                  className="h-8 px-2.5 data-[state=on]:bg-card data-[state=on]:shadow-elev-1"
                 >
-                  {showArchived ? <ArchiveRestore className="h-3.5 w-3.5" /> : <Archive className="h-3.5 w-3.5" />}
-                  <span className="hidden sm:inline text-xs font-medium">
-                    {showArchived ? "Archived" : "Archive"}
-                  </span>
-                </Button>
-
-                {/* Export Button */}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsExportDialogOpen(true)}
-                  className="h-9 px-3 gap-2"
-                >
-                  <Folder className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline text-xs font-medium">{tFilters("export")}</span>
-                </Button>
-
-                {/* Manage Statuses Button */}
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsManageStatusesOpen(true)}
-                  className="h-9 px-3 gap-2"
-                >
-                  <Palette className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline text-xs font-medium">{tManage("manageButton")}</span>
-                </Button>
-
-                {/* Enhanced View Toggle - Hidden on mobile since we force list view */}
-                <div className="hidden md:block">
-                  <ToggleGroup
-                    type="single"
-                    value={viewMode}
-                    onValueChange={(value) => {
-                      if (value) setViewMode(value as "list" | "kanban");
-                    }}
-                    className="rounded-lg bg-foreground/[0.05] p-0.5 self-end sm:self-auto"
-                  >
-                    <ToggleGroupItem
-                      value="kanban"
-                      aria-label={tFilters("kanban")}
-                      size="sm"
-                      className="h-8 px-3 data-[state=on]:bg-primary-subtle transition-colors"
-                    >
-                      <LayoutGrid className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline ml-1.5 text-xs font-medium">{tFilters("kanban")}</span>
-                    </ToggleGroupItem>
-                    <ToggleGroupItem
-                      value="list"
-                      aria-label={tFilters("list")}
-                      size="sm"
-                      className="h-8 px-3 data-[state=on]:bg-primary-subtle transition-colors"
-                    >
-                      <List className="h-3.5 w-3.5" />
-                      <span className="hidden sm:inline ml-1.5 text-xs font-medium">{tFilters("list")}</span>
-                    </ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
-              </div>
-              {hasActiveFilters && (
-                <div className="flex items-center gap-2 mt-2 flex-wrap">
-                  {hasStatusFilter && (
-                    <Badge variant="secondary" className="gap-1.5">
-                      {statuses.find((s) => s.id === filterStatus)?.label ?? filterStatus}
-                    </Badge>
-                  )}
-                  {hasProjectFilter && activeProject && (
-                    <Badge variant="secondary" className="gap-1.5">
-                      <span className={cn("h-2 w-2 rounded-full", activeProject.color)} />
-                      {activeProject.name}
-                    </Badge>
-                  )}
-                  {hasSearchFilter && (
-                    <Badge variant="secondary">
-                      {searchQuery}
-                    </Badge>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={clearAllFilters}
-                    className="h-7 px-2 text-xs"
-                    aria-label={tFilters("clearSearchAria")}
-                  >
-                    <X className="h-3.5 w-3.5 mr-1" />
-                    {tFilters("all")}
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                </ToggleGroupItem>
+              </ToggleGroup>
+              <Button size="sm" onClick={() => openAddTask()} className="h-9 gap-2 px-3">
+                <Plus className="h-3.5 w-3.5" />
+                <span className="text-xs font-medium">{tDrawer("addTaskSrOnly")}</span>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="size-9" aria-label={tFilters("more")}>
+                    <MoreHorizontal className="h-4 w-4" />
                   </Button>
-                  <span className="ml-auto hidden lg:inline-flex items-center rounded-sm bg-foreground/[0.06] px-1.5 py-0.5 text-[11px] text-muted-foreground">
-                    / search, N add, Esc clear
-                  </span>
-                </div>
-              )}
-
-              {/* Mobile Filter - Enhanced scrollable container */}
-              {viewMode === "list" && (
-                <div className="flex items-center gap-2 mt-2 overflow-x-auto pb-2 -mx-3 px-3 sm:mx-0 sm:px-0 scrollbar-hide">
-                  <Button
-                    variant={filterStatus === "all" ? "default" : "outline"}
-                    size="sm"
-                    onClick={() => setFilterStatus("all")}
-                    className="h-7 px-2.5 text-xs whitespace-nowrap flex-shrink-0"
-                    aria-label={tFilters("filterByAllAria")}
-                  >
-                    <ListTodo className="h-3 w-3 mr-1" />
-                    {tFilters("all")}
-                    <span className={cn(
-                      "ml-1 px-1.5 py-0.5 rounded text-[9px]",
-                      filterStatus === "all" ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"
-                    )}>
-                      {allTaskStats.total}
-                    </span>
-                  </Button>
-
-                  {statuses.map((config) => (
-                    <Button
-                      key={config.id}
-                      variant={filterStatus === config.id ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => setFilterStatus(config.id)}
-                      className="h-7 px-2.5 text-xs whitespace-nowrap flex-shrink-0"
-                      aria-label={tFilters("filterByStatusAria", { status: config.label })}
-                    >
-                      <config.icon className={cn("h-3 w-3 mr-1", config.color)} />
-                      {config.label}
-                      {statusCounts[config.id] !== undefined && (
-                        <span className={cn(
-                          "ml-1 px-1.5 py-0.5 rounded text-[9px]",
-                          filterStatus === config.id ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"
-                        )}>
-                          {statusCounts[config.id]}
-                        </span>
-                      )}
-                    </Button>
-                  ))}
-                </div>
-              )}
-
-              {/* Search Results Indicator */}
-              {searchQuery && (
-                <div className="flex items-center gap-2 mt-2 p-1.5 rounded-lg bg-muted/50 border">
-                  <Search className="h-3.5 w-3.5 text-muted-foreground" />
-                  <p className="text-xs text-muted-foreground">
-                    {tFilters("foundTasks", { count: filteredTasks.length }).split(String(filteredTasks.length)).map((part, idx) =>
-                      idx === 0 ? (
-                        <span key={idx}>
-                          {part}
-                          <span className="font-semibold text-foreground">{filteredTasks.length}</span>
-                        </span>
-                      ) : (
-                        <span key={idx}>{part}</span>
-                      )
-                    )}
-                  </p>
-                </div>
-              )}
-            </CardHeader>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  <DropdownMenuItem onSelect={() => setShowArchived(!showArchived)}>
+                    {showArchived ? <ArchiveRestore className="mr-2 h-4 w-4" /> : <Archive className="mr-2 h-4 w-4" />}
+                    {showArchived ? tFilters("hideArchived") : tFilters("showArchived")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => setIsManageStatusesOpen(true)}>
+                    <Palette className="mr-2 h-4 w-4" />
+                    {tManage("manageButton")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => setIsExportDialogOpen(true)}>
+                    <Folder className="mr-2 h-4 w-4" />
+                    {tFilters("export")}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onSelect={() => setShortcutsOpen(true)}>
+                    <Keyboard className="mr-2 h-4 w-4" />
+                    {tShort("title")}
+                    <DropdownMenuShortcut>?</DropdownMenuShortcut>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+            {hasFilters ? (
+              filterChips
+            ) : (
+              <p className="hidden text-[11px] text-muted-foreground lg:block">{tFilters("shortcutsHint")}</p>
+            )}
           </div>
         )}
 
         {/* Task View */}
         <div className="flex-1 overflow-hidden flex flex-col">
-          {viewMode === "kanban" ? (
+          {view === "kanban" ? (
             /* No board card: the columns are the glass cards, straight on the pane */
-            <div className={cn("flex flex-1 min-h-0 flex-col overflow-y-auto", isMobile && "px-2")}>
+            <div className="flex flex-1 min-h-0 flex-col overflow-y-auto">
               <LazyBoundary>
                 <Suspense
                   fallback={
@@ -655,7 +691,7 @@ export const TaskContainer = () => {
                   }
                 >
                   <KanbanBoard
-                    tasks={sortedTasks}
+                    tasks={visibleTasks}
                     isLoading={isLoading}
                     onUpdateStatus={updateTaskStatus}
                     onUpdateTask={updateTask}
@@ -665,51 +701,51 @@ export const TaskContainer = () => {
               </LazyBoundary>
             </div>
           ) : (
-            <>
-              {isMobile ? (
-                /* Mobile List View - No Card Wrapper */
-                <div className="flex-1 overflow-y-auto px-4 pt-2">
-                  <TaskList
-                    tasks={sortedTasks}
-                    isLoading={isLoading}
-                    onUpdateStatus={updateTaskStatus}
-                    onUpdateTask={updateTask}
-                    onDeleteTask={deleteTask}
-                    onAddInStatus={openAddTask}
-                  />
-                </div>
-              ) : (
-                /* Desktop List View - With Card Wrapper */
-                <div className="workbench-frame flex flex-1 flex-col overflow-hidden">
-                  <CardContent className="flex-1 overflow-y-auto p-2">
-                    <TaskList
-                      tasks={sortedTasks}
-                      isLoading={isLoading}
-                      onUpdateStatus={updateTaskStatus}
-                      onUpdateTask={updateTask}
-                      onDeleteTask={deleteTask}
-                      onAddInStatus={openAddTask}
+            <div
+              className={cn(
+                "flex-1 overflow-y-auto",
+                isMobile ? "px-4 pt-2" : "workbench-frame p-2 md:p-4"
+              )}
+            >
+              <TaskList
+                groups={groups}
+                isLoading={isLoading}
+                onUpdateStatus={updateTaskStatus}
+                onUpdateTask={updateTask}
+                onDeleteTask={deleteTask}
+                onAddInStatus={openAddTask}
+                focusedId={focused}
+                selectedIds={selected}
+                onToggleSelect={isMobile ? undefined : toggleSelect}
+                onFocusRow={setFocusedId}
+                filtered={hasFilters}
+                header={
+                  quickCreate ? (
+                    <QuickCreate
+                      onCreate={quickAdd}
+                      onFullForm={(text) => {
+                        setQuickCreate(false);
+                        openAddTask(undefined, text);
+                      }}
+                      onClose={() => setQuickCreate(false)}
                     />
-                  </CardContent>
-                </div>
-              )}
-
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex justify-center mt-4 mb-2">
-                  <PaginationDemo
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onNextPage={fetchNextPage}
-                    onPreviousPage={fetchPreviousPage}
-                    onPageChange={handlePageChange}
-                  />
-                </div>
-              )}
-            </>
+                  ) : null
+                }
+              />
+            </div>
           )}
         </div>
       </div>
+
+      <BulkBar
+        count={selectedTasks.length}
+        onPick={pick}
+        onArchive={archiveSelected}
+        onDelete={deleteSelected}
+        onClear={clearSelection}
+        confirmDelete={confirmDelete}
+        onConfirmDeleteChange={setConfirmDelete}
+      />
 
       {/* Floating Action Button (FAB) - Mobile Only */}
       <div className="md:hidden">
@@ -723,15 +759,31 @@ export const TaskContainer = () => {
         </Button>
       </div>
 
-      {isAddTaskOpen && (
+      <PropertyPicker kind={picker?.kind ?? null} targets={picker?.targets ?? []} onClose={() => setPicker(null)} />
+      <ShortcutsDialog open={shortcutsOpen} onOpenChange={setShortcutsOpen} />
+
+      {createDraft && (
         <LazyBoundary fallback={null}>
           <Suspense fallback={null}>
             <TaskEditDialog
               task={blankTask}
               mode="create"
-              open={isAddTaskOpen}
-              onOpenChange={setIsAddTaskOpen}
+              open
+              onOpenChange={(open) => !open && setCreateDraft(null)}
               onSave={handleCreateTask}
+            />
+          </Suspense>
+        </LazyBoundary>
+      )}
+
+      {openedTask && (
+        <LazyBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <TaskEditDialog
+              task={openedTask}
+              open
+              onOpenChange={(open) => !open && setOpenedTask(null)}
+              onSave={(updates) => updateTask(openedTask.id, updates)}
             />
           </Suspense>
         </LazyBoundary>
@@ -760,21 +812,8 @@ export const TaskContainer = () => {
           </Suspense>
         </LazyBoundary>
       )}
-
-      {isPaletteOpen && (
-        <LazyBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <TaskCommandPalette
-              open={isPaletteOpen}
-              onOpenChange={setIsPaletteOpen}
-              viewMode={viewMode}
-              onViewModeChange={setViewMode}
-              onNewTask={() => openAddTask()}
-            />
-          </Suspense>
-        </LazyBoundary>
-      )}
     </div>
     </ToolSidebarLayout>
+    </OpenTaskContext.Provider>
   );
 };

@@ -5,7 +5,7 @@
     "apiClient": "Πελάτης API",
     "passwordManager": "Διαχειριστής κωδικών πρόσβασης",
     "environmentManager": "Διαχειριστής περιβάλλοντος",
-    "jsonFormatter": "Μορφοποιητής JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Email Validator",
     "nosqlExplorer": "Εξερευνητής βάσεων δεδομένων",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Αποσπάσματα κώδικα",
     "secureFiles": "Αρχεία",
-    "terminal": "Τερματικό"
+    "workspaces": "Χώροι εργασίας"
   },
   "Help": {
     "title": "Βοήθεια και τεκμηρίωση",
@@ -299,16 +299,7 @@
       "evening": "Καλησπέρα"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Καλώς ήρθατε πίσω",
-    "welcomeBackNamed": "Καλώς ήρθατε πίσω, {name}",
-    "tagline": "Τι θα θέλατε να δημιουργήσετε σήμερα;",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Εργαλεία",
-      "favorites": "Αγαπημένα",
-      "pinned": "Καρφιτσωμένα",
-      "recent": "Πρόσφατα"
-    },
     "sections": {
       "recentlyUsed": "Πρόσφατα",
       "favorites": "Αγαπημένα",
@@ -362,9 +353,9 @@
         "title": "Επικύρωση email",
         "description": "Επαληθεύστε και επικυρώστε διευθύνσεις email."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Μορφοποιήστε, επιδιορθώστε και εξερευνήστε JSON ως κείμενο, δέντρο ή γράφημα."
       },
       "snippetManager": {
         "title": "Αποσπάσματα κώδικα",
@@ -374,8 +365,8 @@
         "title": "Αρχεία",
         "description": "Κρυπτογραφήστε αρχεία και φακέλους σε μεταμφιεσμένα αντικείμενα .mydt· περιηγηθείτε και δείτε τα μετά το ξεκλείδωμα."
       },
-      "terminal": {
-        "title": "Τερματικό",
+      "workspaces": {
+        "title": "Χώροι εργασίας",
         "description": "Τερματικά ανά έργο με καρτέλες, χωρισμένα πάνελ και λίστα «Σε χρειάζονται» για το Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Αγαπημένα εργαλεία",
       "toolsWithUsage": "Εργαλεία με παρακολούθηση χρήσης"
     },
-    "noResults": "Κανένα εργαλείο δεν ταιριάζει με την αναζήτησή σας",
-    "noResultsHint": "Δοκιμάστε διαφορετική λέξη-κλειδί ή καθαρίστε το φίλτρο.",
-    "filterAll": "Όλα",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Περιήγηση σε όλα τα εργαλεία",
+    "browseAllHint": "Εξερευνήστε όλη την εργαλειοθήκη ανά κατηγορία",
+    "backToHome": "Επιστροφή στην αρχική",
+    "startHere": "Ξεκινήστε εδώ",
+    "continue": {
+      "title": "Συνεχίστε από εκεί που σταματήσατε",
+      "request": "Αίτημα",
+      "note": "Σημείωση",
+      "task": "Εργασία",
+      "connection": "Σύνδεση"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Εκκαθάριση αναζήτησης",
       "foundTasks": "Βρέθηκε {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Φιλτράρισμα κατά όλα",
-      "filterByStatusAria": "Φιλτράρισμα κατά {status}"
+      "filterByStatusAria": "Φιλτράρισμα κατά {status}",
+      "showArchived": "Εμφάνιση αρχειοθετημένων",
+      "hideArchived": "Απόκρυψη αρχειοθετημένων",
+      "archived": "Αρχειοθετημένες",
+      "archive": "Αρχείο",
+      "shortcutsHint": "/ αναζήτηση · C προσθήκη · J/K μετακίνηση · ? όλες οι συντομεύσεις",
+      "filter": "Φίλτρο",
+      "status": "Κατάσταση",
+      "priority": "Προτεραιότητα",
+      "label": "Ετικέτα",
+      "project": "Έργο",
+      "clear": "Εκκαθάριση",
+      "saveView": "Αποθήκευση προβολής",
+      "deleteView": "Διαγραφή προβολής «{name}»",
+      "viewName": "Όνομα προβολής",
+      "viewsHeading": "Προβολές",
+      "more": "Περισσότερες ενέργειες",
+      "save": "Αποθήκευση",
+      "removeFilter": "Αφαίρεση φίλτρου {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Αντιγράφηκε!",
       "deleteTask": "Διαγραφή Εργασίας",
       "statusHeading": "Κατάσταση",
-      "editTaskAria": "Επεξεργασία εργασίας"
+      "editTaskAria": "Επεξεργασία εργασίας",
+      "startTimer": "Έναρξη χρονομέτρου",
+      "stopTimer": "Διακοπή χρονομέτρου",
+      "archive": "Αρχειοθέτηση",
+      "restore": "Επαναφορά",
+      "selectAria": "Επιλογή {title}"
     },
     "editDialog": {
       "title": "Επεξεργασία εργασίας",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Προσθήκη δευτερεύουσας εργασίας...",
       "cancel": "Ματαίωση",
       "saving": "Οικονομία...",
-      "saveChanges": "Αποθήκευση αλλαγών"
+      "saveChanges": "Αποθήκευση αλλαγών",
+      "tagColorAria": "Χρώμα ετικέτας",
+      "lowContrast": "Χαμηλή αντίθεση ({ratio}:1): το λευκό κείμενο ετικέτας ίσως διαβάζεται δύσκολα. Στόχος 4.5:1 ή περισσότερο.",
+      "errors": {
+        "titleRequired": "Ο τίτλος είναι υποχρεωτικός",
+        "titleTooLong": "Έως 200 χαρακτήρες",
+        "descriptionTooLong": "Έως 2000 χαρακτήρες",
+        "wholeNumber": "Πρέπει να είναι ακέραιος",
+        "positive": "Πρέπει να είναι θετικός"
+      }
     },
     "export": {
       "title": "Εξαγωγή εργασιών",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Το έργο ενημερώθηκε με επιτυχία",
       "projectUpdateFailedTitle": "Η ενημέρωση του έργου απέτυχε",
       "projectDeletedTitle": "Το έργο διαγράφηκε με επιτυχία",
-      "projectDeleteFailedTitle": "Αποτυχία διαγραφής έργου"
+      "projectDeleteFailedTitle": "Αποτυχία διαγραφής έργου",
+      "tasksDeletedTitle": "Διαγραμμένες εργασίες: {count}"
+    },
+    "due": {
+      "overdue": "Εκπρόθεσμη",
+      "today": "Σήμερα",
+      "tomorrow": "Αύριο",
+      "inDays": "{days} ημ.",
+      "daysAgo": "πριν {days} ημ.",
+      "tooltip": "Λήξη: {date}"
+    },
+    "palette": {
+      "clearFilters": "Εκκαθάριση όλων των φίλτρων",
+      "listView": "Μετάβαση σε προβολή λίστας",
+      "boardView": "Μετάβαση σε προβολή πίνακα"
+    },
+    "projects": {
+      "manage": "Διαχείριση έργων",
+      "newName": "Όνομα νέου έργου",
+      "namePlaceholder": "π.χ. Εργασία, Προσωπικά",
+      "colorAria": "Χρώμα έργου",
+      "add": "Προσθήκη έργου",
+      "empty": "Δεν υπάρχουν έργα ακόμη.",
+      "save": "Αποθήκευση",
+      "cancel": "Ακύρωση",
+      "editAria": "Επεξεργασία {name}",
+      "deleteAria": "Διαγραφή {name}",
+      "deleteTitle": "Διαγραφή «{name}»;",
+      "deleteBody": "Οι εργασίες του μένουν, χωρίς έργο.",
+      "deleteConfirm": "Διαγραφή έργου"
+    },
+    "shortcuts": {
+      "title": "Συντομεύσεις πληκτρολογίου",
+      "navigate": "Πλοήγηση",
+      "next": "Επόμενη εργασία",
+      "previous": "Προηγούμενη εργασία",
+      "open": "Άνοιγμα εργασίας",
+      "search": "Αναζήτηση",
+      "clear": "Εκκαθάριση επιλογής ή αναζήτησης",
+      "create": "Δημιουργία",
+      "quickCreate": "Γρήγορη προσθήκη στη λίστα",
+      "fullCreate": "Νέα εργασία με όλα τα πεδία",
+      "edit": "Επεξεργασία",
+      "select": "Επιλογή εργασίας",
+      "selectAll": "Επιλογή όλων",
+      "status": "Κατάσταση",
+      "priority": "Προτεραιότητα",
+      "dueDate": "Προθεσμία",
+      "labels": "Ετικέτες",
+      "delete": "Διαγραφή",
+      "save": "Αποθήκευση στο πλαίσιο"
+    },
+    "picker": {
+      "statusPlaceholder": "Αλλαγή κατάστασης…",
+      "priorityPlaceholder": "Ορισμός προτεραιότητας…",
+      "duePlaceholder": "Ορισμός προθεσμίας…",
+      "labelsPlaceholder": "Προσθήκη ή αφαίρεση ετικετών…",
+      "noMatches": "Κανένα αποτέλεσμα.",
+      "nextWeek": "Την επόμενη εβδομάδα",
+      "noDueDate": "Χωρίς προθεσμία",
+      "pickDate": "Επιλέξτε ημερομηνία",
+      "createLabel": "Δημιουργία ετικέτας «{name}»"
+    },
+    "bulk": {
+      "selected": "Επιλεγμένες: {count}",
+      "archive": "Αρχειοθέτηση / επαναφορά",
+      "clear": "Εκκαθάριση επιλογής",
+      "deleteTitle": "Διαγραφή επιλεγμένων εργασιών ({count});",
+      "deleteBody": "Αυτό δεν αναιρείται.",
+      "cancel": "Ακύρωση"
+    },
+    "quickCreate": {
+      "placeholder": "Τίτλος εργασίας",
+      "hint": "Enter για προσθήκη · ⌘/Ctrl+Enter για όλα τα πεδία · Esc για κλείσιμο"
+    },
+    "assignee": {
+      "assign": "Ανάθεση",
+      "assignedTo": "Ανατέθηκε σε {name}",
+      "unassigned": "Χωρίς ανάθεση",
+      "assignTo": "Ανάθεση σε…",
+      "loading": "Φόρτωση…",
+      "noMembers": "Δεν βρέθηκαν μέλη."
+    },
+    "lazy": {
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση αυτής της ενότητας. Η εφαρμογή ίσως ενημερώθηκε από τότε που την ανοίξατε.",
+      "reload": "Επαναφόρτωση"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "στο {parentTitle}",
       "untitled": "Χωρίς τίτλο",
       "addSubPage": "Προσθήκη υποσελίδας",
-      "delete": "Διαγράφω",
-      "deleteConfirmTitle": "Διαγραφή σημείωσης;",
-      "deleteConfirmDescription": "Είστε βέβαιοι ότι θέλετε να διαγράψετε το \"{title}\"; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
       "cancel": "Ματαίωση",
-      "confirmDelete": "Διαγράφω",
       "noteOptionsAria": "Επιλογές σημειώσεων",
-      "hideSidebarAria": "Απόκρυψη πλευρικής στήλης"
+      "hideSidebarAria": "Απόκρυψη πλευρικής στήλης",
+      "expand": "Ανάπτυξη",
+      "collapse": "Σύμπτυξη",
+      "changeIcon": "Αλλαγή εικονιδίου",
+      "unpin": "Ξεκαρφίτσωμα",
+      "pinToTop": "Καρφίτσωμα στην κορυφή",
+      "duplicate": "Δημιουργία αντιγράφου",
+      "moveTo": "Μετακίνηση σε…",
+      "sortNotes": "Ταξινόμηση σημειώσεων",
+      "sortCreated": "Ημερομηνία δημιουργίας",
+      "sortUpdated": "Τελευταία τροποποίηση",
+      "sortTitle": "Τίτλος",
+      "ascending": "Αύξουσα",
+      "descending": "Φθίνουσα",
+      "clearSearch": "Καθαρισμός αναζήτησης",
+      "pinnedHeading": "Καρφιτσωμένες",
+      "newNote": "Νέα σημείωση",
+      "importMd": "Εισαγωγή Markdown",
+      "importTooLarge": "Το {name} υπερβαίνει τα 5 MB",
+      "trash": "Κάδος",
+      "trashConfirmTitle": "Μετακίνηση στον κάδο;",
+      "trashConfirmDescription": "Το «{title}» πηγαίνει στον κάδο. Μπορείτε να το επαναφέρετε από εκεί.",
+      "subpagesToTrash": "Υποσελίδες που πηγαίνουν μαζί: {count}",
+      "moveToTrash": "Μετακίνηση στον κάδο",
+      "movedToTrash": "Μετακινήθηκε στον κάδο",
+      "undo": "Αναίρεση"
     },
     "editor": {
       "emptyState": "Επιλέξτε μια σημείωση ή δημιουργήστε μια νέα για να ξεκινήσετε.",
@@ -683,11 +819,68 @@
       "searchHint": "για αναζήτηση",
       "focusHint": "λειτουργία εστίασης",
       "notePath": "Διαδρομή σημείωσης",
-      "export": "Εξαγωγή"
+      "export": "Εξαγωγή",
+      "chooseTemplate": "Επιλέξτε πρότυπο",
+      "noSuchNote": "Δεν υπάρχει σημείωση με τίτλο «{title}»",
+      "placeholder": "Γράψτε κάτι, πατήστε / για εντολές, ⌘-κλικ στο [[Τίτλος]] για άνοιγμα σημείωσης",
+      "notSaved": "Δεν αποθηκεύτηκε. Πατήστε Αποθήκευση για νέα προσπάθεια",
+      "templateApplied": "Εφαρμόστηκε πρότυπο",
+      "undo": "Αναίρεση"
     },
     "context": {
       "defaultTitle": "Χωρίς τίτλο",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (αντίγραφο)"
+    },
+    "move": {
+      "title": "Μετακίνηση σημείωσης",
+      "searchPlaceholder": "Αναζήτηση προορισμού…",
+      "root": "Ανώτατο επίπεδο",
+      "noMatches": "Κανένα αποτέλεσμα"
+    },
+    "trash": {
+      "title": "Κάδος",
+      "description": "Οι διαγραμμένες σημειώσεις μένουν εδώ μέχρι να τις διαγράψετε οριστικά.",
+      "empty": "Ο κάδος είναι άδειος",
+      "deletedOn": "Διαγράφηκε {date}",
+      "subPages": "Υποσελίδες: {count}",
+      "restore": "Επαναφορά",
+      "deleteForever": "Οριστική διαγραφή",
+      "confirmDeleteForever": "Οριστική διαγραφή",
+      "emptyTrash": "Άδειασμα κάδου",
+      "confirmEmpty": "Ναι, άδειασμα κάδου",
+      "loadFailed": "Δεν ήταν δυνατή η φόρτωση του κάδου"
+    },
+    "templates": {
+      "blank": {
+        "label": "Κενό",
+        "description": "Από την αρχή"
+      },
+      "meeting": {
+        "label": "Σημειώσεις σύσκεψης",
+        "description": "Συμμετέχοντες, ατζέντα, ενέργειες"
+      },
+      "daily": {
+        "label": "Ημερολόγιο",
+        "description": "Στόχοι, σημειώσεις, αναστοχασμός"
+      },
+      "bug": {
+        "label": "Αναφορά σφάλματος",
+        "description": "Σύνοψη, βήματα, αναμενόμενο και πραγματικό"
+      },
+      "headings": {
+        "attendees": "Συμμετέχοντες",
+        "agenda": "Ατζέντα",
+        "notes": "Σημειώσεις",
+        "actionItems": "Ενέργειες",
+        "goals": "Στόχοι σήμερα",
+        "reflection": "Αναστοχασμός",
+        "summary": "Σύνοψη",
+        "steps": "Βήματα αναπαραγωγής",
+        "expected": "Αναμενόμενη συμπεριφορά",
+        "actual": "Πραγματική συμπεριφορά",
+        "fix": "Διόρθωση / σημειώσεις"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Επαναχρησιμοποιημένοι",
         "noUrl": "Χωρίς URL",
         "tagsHeading": "Ετικέτες",
-        "allTags": "Όλες οι ετικέτες"
+        "allTags": "Όλες οι ετικέτες",
+        "favorites": "Αγαπημένα",
+        "old": "1 έτους ή παλαιότεροι",
+        "breached": "Διαρρεύσαντες"
       },
       "searchPlaceholderMobile": "Αναζητήστε το θησαυροφυλάκιό σας...",
       "searchPlaceholderDesktop": "Θησαυροφυλάκιο αναζήτησης...",
@@ -769,7 +965,20 @@
       "ageAging": "3μ+",
       "ageOld": "6μ+",
       "ageCritical": "1έ+",
-      "clipboardClears": "Το πρόχειρο θα καθαριστεί σε {seconds}δ"
+      "clipboardClears": "Το πρόχειρο θα καθαριστεί σε {seconds}δ",
+      "sortName": "Όνομα",
+      "sortDate": "Τελευταία ενημέρωση",
+      "sortStrength": "Ισχύς",
+      "sortAria": "Ταξινόμηση κωδικών",
+      "breachCheck": "Έλεγχος διαρροών",
+      "breachCheckTitle": "Έλεγχος κωδικών έναντι γνωστών διαρροών δεδομένων",
+      "more": "Περισσότερες ενέργειες",
+      "reset": "Επαναφορά",
+      "shortcutsHint": "J/K μετακίνηση · ⌘/Ctrl+C αντιγραφή κωδικού · O άνοιγμα ιστότοπου · ? όλες οι συντομεύσεις",
+      "undecryptable": "Εγγραφές που δεν αποκρυπτογραφήθηκαν: {count}. Διατηρούνται ως έχουν, δεν διαγράφονται.",
+      "emptyHint": "Προσθέστε τον πρώτο σας κωδικό ή εισαγάγετε από άλλον διαχειριστή κωδικών.",
+      "deleteDialogUndo": "Μπορείτε να το αναιρέσετε αμέσως μετά.",
+      "listAria": "Κωδικοί"
     },
     "toasts": {
       "copiedPassword": "Ο κωδικός πρόσβασης αντιγράφηκε στο πρόχειρο",
@@ -781,7 +990,9 @@
       "copiedTotp": "Ο κωδικός TOTP αντιγράφηκε",
       "copyFailed": "Δεν ήταν δυνατή η αντιγραφή στο πρόχειρο",
       "wrongMasterPassword": "Λανθασμένος κύριος κωδικός",
-      "importedPartial": "Εισήχθησαν {imported}, απέτυχαν {failed}"
+      "importedPartial": "Εισήχθησαν {imported}, απέτυχαν {failed}",
+      "undo": "Αναίρεση",
+      "restoreFailed": "Δεν ήταν δυνατή η επαναφορά του κωδικού"
     },
     "form": {
       "addTitle": "Προσθήκη νέου κωδικού πρόσβασης",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Ο κωδικός πρόσβασης ενημερώθηκε με επιτυχία",
       "toastUpdateFailed": "Αποτυχία ενημέρωσης κωδικού πρόσβασης",
       "totpTooShort": "Το μυστικό TOTP είναι πολύ σύντομο (τουλάχιστον 8 χαρακτήρες)",
-      "totpNotBase32": "Το μυστικό TOTP πρέπει να είναι Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Το μυστικό TOTP πρέπει να είναι Base32 (A–Z, 2–7)",
+      "removeTag": "Αφαίρεση ετικέτας {tag}",
+      "totpLabel": "Μυστικό 2FA / TOTP (προαιρετικό)",
+      "totpHint": "Επικολλήστε το μυστικό Base32 από τη σελίδα ρύθμισης 2FA της υπηρεσίας. Αποθηκεύεται κρυπτογραφημένο.",
+      "showPassword": "Εμφάνιση κωδικού",
+      "hidePassword": "Απόκρυψη κωδικού"
     },
     "security": {
       "vaultHealth": "Υγεία θησαυροφυλάκιο",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Αντιγραφή ονόματος χρήστη",
       "openUrl": "Ανοίξτε τη διεύθυνση URL",
-      "strength": "Δύναμη"
+      "strength": "Δύναμη",
+      "passwordChanged": "Ο κωδικός άλλαξε {date}",
+      "showNotes": "Εμφάνιση σημειώσεων",
+      "hideNotes": "Απόκρυψη σημειώσεων"
     },
     "swipeable": {
       "copy": "Αντίγραφο",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Δεν ήταν δυνατός ο έλεγχος: {count}",
       "unknownBody": "Δεν επαληθεύτηκαν επειδή η αναζήτηση απέτυχε. Θεωρήστε τους άγνωστους, όχι ασφαλείς.",
       "useGenerator": "Χρησιμοποιήστε τη γεννήτρια για ισχυρές αντικαταστάσεις.",
-      "checkAgain": "Έλεγχος ξανά"
+      "checkAgain": "Έλεγχος ξανά",
+      "showEntry": "Εμφάνιση {service}"
+    },
+    "detail": {
+      "copyTotp": "Αντιγραφή κωδικού 2FA",
+      "copyUsername": "Αντιγραφή ονόματος χρήστη",
+      "copyPassword": "Αντιγραφή κωδικού",
+      "reveal": "Εμφάνιση",
+      "hide": "Απόκρυψη",
+      "username": "Όνομα χρήστη",
+      "password": "Κωδικός",
+      "totp": "Κωδικός 2FA",
+      "website": "Ιστότοπος",
+      "openAndCopy": "Άνοιγμα και αντιγραφή κωδικού",
+      "tags": "Ετικέτες",
+      "notes": "Σημειώσεις",
+      "history": "Ιστορικό κωδικών",
+      "historyReplaced": "Αντικαταστάθηκε {date}",
+      "created": "Δημιουργήθηκε {date}",
+      "updated": "Ενημερώθηκε {date}",
+      "passwordChanged": "Ο κωδικός άλλαξε {date}",
+      "favorite": "Προσθήκη στα αγαπημένα",
+      "unfavorite": "Αφαίρεση από τα αγαπημένα",
+      "favoriteBadge": "Αγαπημένο",
+      "edit": "Επεξεργασία",
+      "more": "Περισσότερες ενέργειες",
+      "breached": "Βρέθηκε σε διαρροή",
+      "emptyTitle": "Δεν έχει επιλεγεί κωδικός",
+      "emptyHint": "Επιλέξτε έναν από τη λίστα ή πατήστε N για προσθήκη."
+    },
+    "shortcuts": {
+      "title": "Συντομεύσεις πληκτρολογίου",
+      "navigate": "Πλοήγηση",
+      "next": "Επόμενη εγγραφή",
+      "previous": "Προηγούμενη εγγραφή",
+      "search": "Αναζήτηση",
+      "clear": "Εκκαθάριση αναζήτησης ή τέλος επεξεργασίας",
+      "copy": "Αντιγραφή",
+      "copyPassword": "Αντιγραφή κωδικού",
+      "copyUsername": "Αντιγραφή ονόματος χρήστη",
+      "copyTotp": "Αντιγραφή κωδικού 2FA",
+      "openSite": "Άνοιγμα ιστότοπου και αντιγραφή κωδικού",
+      "actions": "Ενέργειες",
+      "newEntry": "Νέος κωδικός",
+      "edit": "Επεξεργασία",
+      "favorite": "Αγαπημένο",
+      "delete": "Διαγραφή",
+      "save": "Αποθήκευση κατά την επεξεργασία",
+      "lock": "Κλείδωμα θησαυροφυλακίου"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "Email Validator",
-      "description": "Επαληθεύστε και επικυρώστε διευθύνσεις email για σύνταξη, τομέα και δυνατότητα παράδοσης."
+      "description": "Ελέγξτε τη μορφή μιας διεύθυνσης email και αν ο τομέας της μπορεί να λάβει αλληλογραφία."
     },
     "tabs": {
       "single": "Ενιαία επαλήθευση",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Ενιαία επαλήθευση ηλεκτρονικού ταχυδρομείου",
-      "cardDescription": "Εισαγάγετε μια διεύθυνση email για να ελέγξετε την παράδοση και τη φήμη της.",
       "placeholder": "Εισαγάγετε τη διεύθυνση email...",
       "clearAria": "Εκκαθάριση email",
       "validate": "Επικυρώνω",
       "validating": "Επικύρωση...",
-      "formatError": "Εισαγάγετε μια έγκυρη διεύθυνση email"
+      "intro": "Ελέγχει τη μορφή και τους διακομιστές αλληλογραφίας του τομέα. Δεν επικοινωνεί με τον διακομιστή αλληλογραφίας, επομένως δεν μπορεί να επιβεβαιώσει ότι υπάρχει ένα συγκεκριμένο γραμματοκιβώτιο."
     },
     "toasts": {
       "errorTitle": "Σφάλμα",
-      "enterEmail": "Εισαγάγετε μια διεύθυνση email",
-      "invalidFormatTitle": "Μη έγκυρη μορφή email",
-      "invalidFormatDescription": "Εισαγάγετε μια έγκυρη διεύθυνση email",
-      "validateFailedDescription": "Παρουσιάστηκε σφάλμα κατά την επικύρωση του email",
       "noEmailsTitle": "Δεν βρέθηκαν μηνύματα ηλεκτρονικού ταχυδρομείου",
-      "noEmailsDescription": "Βεβαιωθείτε ότι το Excel σας έχει μια στήλη \"email\".",
-      "fileTooLargeTitle": "Το αρχείο είναι πολύ μεγάλο",
-      "fileTooLargeDescription": "Βρέθηκαν {total} μηνύματα ηλεκτρονικού ταχυδρομείου. Μόνο τα πρώτα 4000 θα επικυρωθούν.",
+      "noEmailsDescription": "Δεν βρέθηκαν διευθύνσεις email.",
       "successTitle": "Επιτυχία",
       "successValidated": "Επικυρώθηκαν με επιτυχία {count} email.",
       "batchFailedTitle": "Η επικύρωση παρτίδας απέτυχε",
       "batchFailedDescription": "Παρουσιάστηκε σφάλμα κατά την επεξεργασία της μαζικής επικύρωσης.",
-      "noExportTitle": "Δεν υπάρχουν δεδομένα για εξαγωγή",
-      "noExportValidOnly": "Δεν βρέθηκαν έγκυρα μηνύματα ηλεκτρονικού ταχυδρομείου για εξαγωγή.",
       "noExportAll": "Δεν υπάρχουν αποτελέσματα για εξαγωγή.",
       "exportSuccessTitle": "Η εξαγωγή ολοκληρώθηκε με επιτυχία",
       "exportSuccessExcelAll": "Έγινε εξαγωγή {count} μηνυμάτων ηλεκτρονικού ταχυδρομείου στο Excel.",
-      "exportSuccessExcelValid": "Εξήχθησαν {count} έγκυρα μηνύματα ηλεκτρονικού ταχυδρομείου στο Excel.",
       "exportSuccessCsvAll": "Έγινε εξαγωγή {count} μηνυμάτων ηλεκτρονικού ταχυδρομείου σε CSV.",
-      "exportSuccessCsvValid": "Εξήχθησαν {count} έγκυρα μηνύματα ηλεκτρονικού ταχυδρομείου σε CSV."
-    },
-    "disposableAlert": {
-      "title": "Εντοπίστηκε email μιας χρήσης",
-      "description": "Αυτή η διεύθυνση email ανήκει σε πάροχο email μιας χρήσης. Μπορεί να είναι προσωρινό ή μη ασφαλές."
+      "cancelled": "Ακυρώθηκε. Διευθύνσεις που ελέγχθηκαν: {count}",
+      "copied": "Διευθύνσεις που αντιγράφηκαν: {count}"
     },
     "score": {
       "reliabilityTitle": "Βαθμολογία αξιοπιστίας",
       "scoreLabel": "Σκορ"
-    },
-    "details": {
-      "sectionTitle": "Λεπτομέρειες επικύρωσης"
     },
     "validation": {
       "syntaxLabel": "Έγκυρη σύνταξη",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Επαληθεύει ότι το όνομα τομέα στη διεύθυνση email υπάρχει πράγματι",
       "mxLabel": "Βρέθηκαν εγγραφές MX",
       "mxTooltip": "Ελέγχει εάν ο τομέας έχει εγγραφές ανταλλαγής αλληλογραφίας (MX) διαμορφωμένες για λήψη email",
-      "mailboxLabel": "Το γραμματοκιβώτιο υπάρχει",
-      "mailboxTooltip": "Επαληθεύει ότι το συγκεκριμένο γραμματοκιβώτιο/λογαριασμός υπάρχει στον διακομιστή αλληλογραφίας",
       "disposableLabel": "Email μιας χρήσης",
       "disposableTooltip": "Υποδεικνύει εάν αυτό το μήνυμα ηλεκτρονικού ταχυδρομείου ανήκει σε μια προσωρινή/μιας χρήσης υπηρεσία email (μπορεί να είναι επικίνδυνο)",
       "roleBasedLabel": "Email με βάση ρόλους",
-      "roleBasedTooltip": "Προσδιορίζει εάν πρόκειται για email βασισμένο σε ρόλους (π.χ. support@, info@) αντί για προσωπική διεύθυνση"
+      "roleBasedTooltip": "Προσδιορίζει εάν πρόκειται για email βασισμένο σε ρόλους (π.χ. support@, info@) αντί για προσωπική διεύθυνση",
+      "notChecked": "Δεν ελέγχθηκε",
+      "freeProviderLabel": "Δωρεάν πάροχος email",
+      "freeProviderTooltip": "Δείχνει αν η διεύθυνση ανήκει σε δωρεάν υπηρεσία για καταναλωτές, όπως το Gmail ή το Outlook, και όχι σε εταιρικό τομέα"
     },
     "copy": {
       "emailCopied": "Το email αντιγράφηκε!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Ρίξτε το αρχείο σας εδώ",
       "dragHere": "Σύρετε και αποθέστε το αρχείο σας εδώ",
-      "uploadHint": "Ανεβάστε ένα αρχείο .xlsx, .xls ή .csv που περιέχει μια στήλη \"email\" για επικύρωση έως και 4000 μηνυμάτων ηλεκτρονικού ταχυδρομείου.",
-      "filePrefix": "Αρχείο:",
+      "uploadHint": "Ανεβάστε αρχείο .xlsx, .xls, .csv ή .txt. Οι διευθύνσεις βρίσκονται σε οποιαδήποτε στήλη. Ελέγχονται έως {max}.",
       "selectFile": "Επιλέξτε Αρχείο",
-      "downloadTemplate": "Λήψη προτύπου"
+      "cancel": "Ακύρωση",
+      "pasteLabel": "Ή επικολλήστε διευθύνσεις",
+      "pastePlaceholder": "Μία διεύθυνση ανά γραμμή ή οποιοδήποτε κείμενο που περιέχει διευθύνσεις",
+      "validateCount": "Επικύρωση ({count})"
     },
     "bulkLoading": {
       "title": "Επικύρωση μηνυμάτων ηλεκτρονικού ταχυδρομείου...",
-      "batchProgress": "Επεξεργασία παρτίδας {current} από {total}..."
+      "progress": "Ελέγχθηκαν {done} από {total}"
     },
     "stats": {
-      "totalProcessed": "Σύνολο επεξεργασίας",
-      "valid": "Εγκυρος",
-      "risky": "Επικίνδυνος",
-      "invalid": "Ακυρος"
+      "totalProcessed": "Σύνολο επεξεργασίας"
     },
     "results": {
-      "detailedTitle": "Αναλυτικά Αποτελέσματα",
       "searchPlaceholder": "Αναζήτηση email...",
       "newVerification": "Νέα επαλήθευση",
-      "exportAll": "Εξαγωγή όλων",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Έγκυρη εξαγωγή ({count})"
+      "duplicates": "Διπλότυπα που αφαιρέθηκαν: {count}",
+      "truncated": "Ελέγχθηκαν μόνο οι πρώτες {max} από {total} διευθύνσεις.",
+      "retryFailed": "Επανάληψη όσων δεν ελέγχθηκαν ({count})",
+      "copyEmails": "Αντιγραφή διευθύνσεων",
+      "export": "Εξαγωγή"
     },
     "showingResults": "Εμφάνιση {shown} από {total} αποτελέσματα",
     "table": {
       "email": "E-mail",
       "status": "Κατάσταση",
       "score": "Σκορ",
-      "checks": "Έλεγχοι"
-    },
-    "noSearchResults": "Δεν βρέθηκαν αποτελέσματα που να ταιριάζουν με το \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Σύνταξη",
-      "domain": "Πεδίο ορισμού",
-      "mx": "MX",
-      "mailbox": "Γραμματοκιβώτιο"
+      "reason": "Αιτία",
+      "provider": "Πάροχος αλληλογραφίας"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1131,19 +1378,50 @@
       "syntax": "Σύνταξη",
       "domain": "Πεδίο ορισμού",
       "mx": "MX",
-      "mailbox": "Γραμματοκιβώτιο",
       "disposable": "Διαθέσιμος",
       "roleBased": "RoleBased",
-      "valid": "Εγκυρος",
-      "invalid": "Ακυρος",
       "yes": "Ναί",
-      "no": "Οχι"
+      "no": "Οχι",
+      "reason": "Αιτία",
+      "freeProvider": "Δωρεάν πάροχος",
+      "provider": "Πάροχος αλληλογραφίας",
+      "suggestion": "Πρόταση"
     },
     "sheets": {
-      "validEmails": "Έγκυρα email",
-      "results": "Αποτελέσματα",
-      "template": "Περίγραμμα"
-    }
+      "results": "Αποτελέσματα"
+    },
+    "status": {
+      "VALID": "Έγκυρη",
+      "RISKY": "Επικίνδυνη",
+      "INVALID": "Μη έγκυρη",
+      "UNKNOWN": "Δεν ελέγχθηκε"
+    },
+    "reason": {
+      "ok": "Η μορφή είναι σωστή και ο τομέας δέχεται αλληλογραφία.",
+      "syntax": "Η διεύθυνση δεν είναι γραμμένη σωστά.",
+      "noDomain": "Ο τομέας δεν υπάρχει.",
+      "noMail": "Ο τομέας δηλώνει ότι δεν δέχεται αλληλογραφία.",
+      "implicitMx": "Ο τομέας υπάρχει αλλά δεν αναφέρει διακομιστές αλληλογραφίας. Η αλληλογραφία μπορεί να παραδοθεί στη διεύθυνση ιστού του.",
+      "disposable": "Προσωρινή διεύθυνση από υπηρεσία email μίας χρήσης.",
+      "roleBased": "Παραδίδεται, αλλά είναι κοινόχρηστη διεύθυνση ρόλου, όχι προσώπου.",
+      "lookupFailed": "Δεν ήταν δυνατή η αναζήτηση του τομέα. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά."
+    },
+    "syntax": {
+      "missingAt": "Η διεύθυνση δεν έχει σύμβολο @.",
+      "emptyLocal": "Δεν υπάρχει τίποτα πριν από το σύμβολο @.",
+      "emptyDomain": "Δεν υπάρχει τίποτα μετά το σύμβολο @.",
+      "tooLong": "Η διεύθυνση είναι μεγαλύτερη από 254 χαρακτήρες.",
+      "localTooLong": "Το τμήμα πριν από το @ είναι μεγαλύτερο από 64 χαρακτήρες.",
+      "localChars": "Το τμήμα πριν από το @ έχει κενό ή μη επιτρεπτό χαρακτήρα.",
+      "localDots": "Το τμήμα πριν από το @ δεν μπορεί να ξεκινά ή να τελειώνει με τελεία, ούτε να έχει δύο τελείες στη σειρά.",
+      "domainTooLong": "Ο τομέας είναι μεγαλύτερος από 253 χαρακτήρες.",
+      "domainLabel": "Ο τομέας έχει κενό τμήμα ή μη επιτρεπτό χαρακτήρα.",
+      "noTld": "Ο τομέας χρειάζεται κατάληξη όπως .com."
+    },
+    "suggestion": "Εννοούσατε {email};",
+    "retry": "Δοκιμάστε ξανά",
+    "mailServers": "Διακομιστές αλληλογραφίας",
+    "noResults": "Καμία διεύθυνση δεν ταιριάζει."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Διαγραφή...",
       "bulkDeleteConfirm": "Διαγραφή όλων",
       "queryErrorTitle": "Αποτυχία φόρτωσης εγγράφων",
-      "retry": "Επανάληψη"
+      "retry": "Επανάληψη",
+      "resizeColumn": "Αλλαγή μεγέθους στήλης {name}"
     },
     "tabs": {
       "filterActive": "Εφαρμόστηκε ενεργό φίλτρο",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "από agent",
+    "fromAgentHint": "Ένας agent αποθήκευσε αυτό το αίτημα. Ανοίξτε και αποθηκεύστε το για να το εγκρίνετε· έως τότε δεν μπορεί να χρησιμοποιήσει τα μυστικά του θησαυροφυλακίου ή του περιβάλλοντος.",
     "defaults": {
       "newRequest": "Νέο αίτημα",
       "importedRequest": "Εισαγόμενο αίτημα",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Μορφοποιητής JSON",
-    "description": "Μορφοποιήστε, επικυρώστε και επεξεργαστείτε JSON σε προβολή κειμένου και δέντρου.",
-    "documentNameText": "Έγγραφο κειμένου {n}",
-    "documentNameTree": "Δενδρικό έγγραφο {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Νέο",
     "copy": "Αντιγραφή",
     "save": "Αποθήκευση",
-    "load": "Φόρτωση",
     "saving": "Αποθήκευση...",
-    "leftDocNameLabel": "Όνομα αριστερού εγγράφου",
-    "rightDocNameLabel": "Όνομα δεξιού εγγράφου",
-    "toastCopiedText": "Το πάνελ κειμένου αντιγράφηκε",
-    "toastCopiedTree": "Το πάνελ δέντρου αντιγράφηκε",
     "toastCopyFailed": "Αποτυχία αντιγραφής JSON",
     "toastSaved": "Το έγγραφο αποθηκεύτηκε",
     "toastSaveFailed": "Αποτυχία αποθήκευσης εγγράφου",
@@ -2931,11 +3204,217 @@
     "compact": "Συμπίεση",
     "sortKeys": "Ταξινόμηση κλειδιών",
     "repair": "Επιδιόρθωση",
-    "query": "Ερώτημα",
     "toastInvalidJson": "Μη έγκυρο JSON",
     "toastAlreadyValid": "Το JSON είναι ήδη έγκυρο",
     "toastRepaired": "Το JSON επιδιορθώθηκε",
-    "toastRepairFailed": "Δεν ήταν δυνατή η επιδιόρθωση του JSON"
+    "toastRepairFailed": "Δεν ήταν δυνατή η επιδιόρθωση του JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Δέντρο",
+      "convert": "Μετατροπή",
+      "table": "Πίνακας",
+      "chart": "Γράφημα",
+      "query": "Ερώτημα",
+      "compare": "Σύγκριση",
+      "schema": "Σχήμα"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Έγκυρο JSON",
+      "invalid": "Μη έγκυρο JSON",
+      "empty": "Κενό",
+      "cursor": "Γρ. {line}, Στ. {column}",
+      "lines": "Γραμμές: {count}",
+      "size": "Μέγεθος: {size}",
+      "minified": "Συμπιεσμένο: {size}",
+      "tokens": "Tokens (εκτίμηση): ~{count}",
+      "processing": "Επεξεργασία…",
+      "nodes": "Τιμές: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Επιθεώρηση",
+      "expand": "Ανάπτυξη",
+      "collapse": "Σύμπτυξη"
+    },
+    "description": "Μορφοποιήστε, επιδιορθώστε και εξερευνήστε JSON ως κείμενο, δέντρο ή γράφημα.",
+    "documentName": "Χωρίς τίτλο {n}",
+    "toastCopied": "Αντιγράφηκε",
+    "openFile": "Άνοιγμα αρχείου",
+    "saveFile": "Αποθήκευση σε αρχείο",
+    "savedDocuments": "Αποθηκευμένα έγγραφα",
+    "savedEmpty": "Δεν υπάρχουν ακόμη αποθηκευμένα έγγραφα.",
+    "loading": "Φόρτωση…",
+    "closeDocument": "Κλείσιμο",
+    "closedToast": "Έκλεισε: {name}",
+    "undo": "Αναίρεση",
+    "rename": "Διπλό κλικ για μετονομασία",
+    "indent": "Εσοχή",
+    "indent2": "2 κενά",
+    "indent4": "4 κενά",
+    "indentTab": "Tab",
+    "toastOpenFailed": "Δεν ήταν δυνατό το άνοιγμα του εγγράφου",
+    "convert": {
+      "string": "Συμβολοσειρά με διαφυγή",
+      "jsObject": "Αντικείμενο JavaScript",
+      "openAsDocument": "Άνοιγμα ως νέο έγγραφο",
+      "exportExcel": "Εξαγωγή σε Excel",
+      "notTabular": "Τα CSV και Excel χρειάζονται αντικείμενο ή πίνακα αντικειμένων.",
+      "detected": "Αυτό μοιάζει με {format}.",
+      "toJson": "Μετατροπή σε JSON",
+      "failed": "Η μετατροπή απέτυχε",
+      "empty": "Επικολλήστε JSON για μετατροπή.",
+      "lossyXml": "Η XML δεν έχει πίνακες ή τύπους τιμών, επομένως μπορεί να μην επιστρέφει στο ίδιο JSON.",
+      "lossyCsv": "Οι εμφωλευμένες τιμές ισοπεδώνονται σε ονόματα στηλών με τελείες."
+    },
+    "generate": "Δημιουργία δειγματικών δεδομένων",
+    "sampleKinds": {
+      "users": "Χρήστες",
+      "products": "Προϊόντα",
+      "orders": "Παραγγελίες"
+    },
+    "table": {
+      "field": "Πεδίο",
+      "empty": "Δεν υπάρχει τίποτα για εμφάνιση ως πίνακας.",
+      "source": "Πηγή δεδομένων",
+      "search": "Αναζήτηση γραμμών",
+      "flatten": "Ισοπέδωση",
+      "transpose": "Αντιμετάθεση",
+      "rows": "Γραμμές: {count}",
+      "filter": "Φίλτρο",
+      "resize": "Αλλαγή μεγέθους στήλης"
+    },
+    "chart": {
+      "type": "Τύπος γραφήματος",
+      "types": {
+        "bar": "Ράβδοι",
+        "hbar": "Οριζόντιες ράβδοι",
+        "line": "Γραμμή",
+        "area": "Περιοχή",
+        "pie": "Πίτα",
+        "donut": "Ντόνατ"
+      },
+      "label": "Στήλη ετικετών",
+      "rowNumber": "Αριθμός γραμμής",
+      "values": "Τιμές",
+      "sort": "Ταξινόμηση",
+      "sorts": {
+        "original": "Αρχική σειρά",
+        "desc": "Από υψηλό σε χαμηλό",
+        "asc": "Από χαμηλό σε υψηλό",
+        "label": "Α έως Ω"
+      },
+      "top": "Εμφάνιση",
+      "all": "Όλα",
+      "topN": "Κορυφαία {count}",
+      "legend": "Υπόμνημα",
+      "grid": "Πλέγμα",
+      "sum": "Άθροισμα: {value}",
+      "avg": "Μέσος όρος: {value}",
+      "min": "Ελάχ.: {value}",
+      "max": "Μέγ.: {value}",
+      "noNumbers": "Δεν υπάρχουν αριθμητικές στήλες για γράφημα.",
+      "other": "Άλλα"
+    },
+    "query": {
+      "matches": "Αντιστοιχίες: {count}",
+      "recent": "Πρόσφατα ερωτήματα",
+      "examples": "Παραδείγματα:",
+      "empty": "Πληκτρολογήστε ένα ερώτημα για να φιλτράρετε ή να αναδιαμορφώσετε το έγγραφο."
+    },
+    "compare": {
+      "pick": "Σύγκριση με…",
+      "normalize": "Ταξινόμηση κλειδιών και μορφοποίηση",
+      "ignoreOrder": "Παράβλεψη σειράς πινάκων",
+      "ignoreSpace": "Παράβλεψη κενών",
+      "formatBoth": "Μορφοποίηση και των δύο",
+      "swap": "Εναλλαγή πλευρών",
+      "identical": "Τα έγγραφα είναι πανομοιότυπα.",
+      "added": "Προστέθηκαν: {count}",
+      "removed": "Αφαιρέθηκαν: {count}",
+      "changed": "Άλλαξαν: {count}",
+      "needValid": "Και οι δύο πλευρές πρέπει να είναι έγκυρο JSON για σύγκριση.",
+      "hint": "Επιλέξτε άλλο ανοιχτό έγγραφο ή επικολλήστε JSON στη δεξιά πλευρά.",
+      "filter": "Εμφάνιση ή απόκρυψη αυτού του είδους αλλαγής",
+      "previous": "Προηγούμενη διαφορά",
+      "next": "Επόμενη διαφορά",
+      "copySummary": "Αντιγραφή σύνοψης"
+    },
+    "schema": {
+      "pick": "Έγγραφο σχήματος…",
+      "generate": "Δημιουργία σχήματος",
+      "badSchema": "Αυτό το έγγραφο δεν είναι έγκυρο JSON Schema",
+      "hint": "Επιλέξτε ένα ανοιχτό έγγραφο που περιέχει JSON Schema ή δημιουργήστε ένα από αυτό το έγγραφο.",
+      "valid": "Έγκυρο σύμφωνα με το σχήμα.",
+      "errors": "Προβλήματα: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Επιθεώρηση",
+      "search": "Αναζήτηση",
+      "close": "Κλείσιμο πάνελ",
+      "toggle": "Πάνελ επιθεώρησης"
+    },
+    "inspect": {
+      "noDocument": "Το έγγραφο είναι κενό ή δεν είναι έγκυρο JSON.",
+      "empty": "Επιλέξτε μια τιμή σε οποιαδήποτε προβολή για να την επιθεωρήσετε.",
+      "parent": "Γονέας",
+      "key": "Κλειδί",
+      "type": "Τύπος",
+      "types": {
+        "object": "Αντικείμενο",
+        "array": "Πίνακας",
+        "string": "Συμβολοσειρά",
+        "number": "Αριθμός",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Μήκος",
+      "children": "Παιδιά",
+      "size": "Μέγεθος",
+      "validation": "Σχήμα",
+      "value": "Τιμή",
+      "tooLarge": "Πολύ μεγάλο για επεξεργασία εδώ. Επεξεργαστείτε το στον επεξεργαστή πηγαίου κώδικα.",
+      "apply": "Εφαρμογή",
+      "revert": "Επαναφορά",
+      "addItem": "Προσθήκη στοιχείου",
+      "addProperty": "Προσθήκη ιδιότητας",
+      "duplicate": "Αντιγραφή",
+      "delete": "Διαγραφή",
+      "edited": "Το έγγραφο άλλαξε"
+    },
+    "search": {
+      "placeholder": "Αναζήτηση κλειδιών, τιμών ή $.path",
+      "caseSensitive": "Διάκριση πεζών-κεφαλαίων",
+      "exact": "Ολόκληρη τιμή",
+      "regex": "Κανονική έκφραση",
+      "results": "Αποτελέσματα: {count}",
+      "hint": "Αναζητά σε όλα τα κλειδιά και τις τιμές. Ξεκινήστε με $ για αναζήτηση διαδρομών.",
+      "capped": "Εμφάνιση των πρώτων {count} αποτελεσμάτων."
+    },
+    "wordWrap": "Αναδίπλωση γραμμών",
+    "readOnly": "Μόνο ανάγνωση"
   },
   "SnippetManager": {
     "title": "Διαχειριστής Snippet",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Καμία γραμμή δεν άλλαξε — ίσως διαγράφηκε ή είχε ήδη αυτή την τιμή.",
       "toastRowsMatched": "Βρέθηκαν {count} γραμμές — δεν άλλαξε τίποτα, επειδή το φίλτρο δεν είναι μοναδικό."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Οπτικοποιητής JSON",
-    "subtitle": "Εξερεύνηση JSON ως διαδραστικό γράφημα κόμβων",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Δοκιμαστής Webhook",
@@ -3296,15 +3742,25 @@
     "closeTab": "Κλείσιμο {title}",
     "status": "Κατάσταση",
     "vaultLocked": "Το θησαυροφυλάκιο κλειδώθηκε",
+    "unlockVault": "Ξεκλείδωμα θησαυροφυλακίου",
     "vaultUnlocked": "Το θησαυροφυλάκιο ξεκλειδώθηκε",
     "reduceTransparency": "Μείωση διαφάνειας",
     "reduceTransparencyHint": "Αντικατάσταση γυαλιού με συμπαγείς επιφάνειες.",
     "goToDashboard": "Μετάβαση στον πίνακα ελέγχου"
   },
-  "Terminal": {
-    "title": "Τερματικό",
+  "Workspaces": {
+    "searchTranscripts": "Συνέχιση συνομιλίας",
+    "installSkills": "Εγκατάσταση skills σε αυτό το έργο",
+    "installSkillsHint": "Σύντομα έγγραφα που διδάσκουν σε έναν agent να χρησιμοποιεί το mdt-term, γραμμένα στο ίδιο το έργο.",
+    "installSkillsBody": "Θα γραφτούν εδώ τρία αρχεία SKILL.md, αντικαθιστώντας τα δικά μας που υπάρχουν ήδη:",
+    "installedSkills": "Τα skills γράφτηκαν στο έργο",
+    "title": "Χώροι εργασίας",
     "desktopOnly": "Το τερματικό είναι διαθέσιμο στην εφαρμογή υπολογιστή.",
     "needsYou": "Σε χρειάζονται · {count}",
+    "readyToReview": "Έτοιμο για έλεγχο · {count}",
+    "markReviewed": "Σήμανση ως ελεγμένο",
+    "pinTask": "Καρφίτσωμα αυτής της εργασίας",
+    "unpinTask": "Ξεκαρφίτσωμα αυτής της εργασίας",
     "projects": "Έργα",
     "addProject": "Προσθήκη έργου",
     "noProjects": "Προσθέστε έναν φάκελο έργου για να ανοίγετε τερματικά μέσα σε αυτόν.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Δεν υπάρχουν ακόμη περιβάλλοντα. Δημιουργήστε ένα στη Διαχείριση περιβαλλόντων.",
     "envVarsCount": "{count, plural, one {# μεταβλητή} other {# μεταβλητές}}",
     "envSkipped": "Παραλείφθηκαν: {names} (δεν επιτρέπονται ως μεταβλητές περιβάλλοντος)",
+    "newSecretsTab": "Νέα καρτέλα με μυστικά…",
+    "secretsTitle": "Νέα καρτέλα με μυστικά από το θησαυροφυλάκιο",
+    "secretsBody": "Οι κωδικοί πρόσβασης και τα κλειδιά API που επιλέγετε ορίζονται ως μεταβλητές περιβάλλοντος μόνο για το κέλυφος αυτής της καρτέλας. Οι τιμές τους αποκρύπτονται σε ό,τι εμφανίζει ή κρατά η καρτέλα και δεν αποθηκεύονται με το τερματικό.",
+    "secretsLocked": "Ξεκλειδώστε το θησαυροφυλάκιο για να χρησιμοποιήσετε αποθηκευμένα μυστικά.",
+    "unlockVault": "Ξεκλείδωμα θησαυροφυλακίου",
+    "noSecrets": "Δεν υπάρχουν ακόμη κωδικοί ή κλειδιά API. Προσθέστε ένα στη Διαχείριση κωδικών ή στο Θησαυροφυλάκιο κλειδιών API.",
+    "secretFieldPassword": "Κωδικός πρόσβασης",
+    "secretFieldUsername": "Όνομα χρήστη",
+    "secretFieldApiKey": "Κλειδί API",
+    "secretFieldSecret": "Μυστικό",
+    "secretVarName": "Όνομα μεταβλητής για {field} του {name}",
+    "secretVarInvalid": "Κάθε μεταβλητή χρειάζεται δικό της όνομα: γράμματα, ψηφία και _, χωρίς να ξεκινά με ψηφίο.",
+    "openWithSecrets": "Άνοιγμα καρτέλας",
+    "secretsTabName": "Μυστικά ({count})",
+    "secretsNotMasked": "Δεν είναι δυνατή η απόκρυψη των {names}· αυτές οι τιμές μπορεί να εμφανιστούν στην καρτέλα.",
+    "secretsMasked": "{count, plural, one {# μυστικό αποκρυμμένο} other {# μυστικά αποκρυμμένα}}: {names}",
     "agents": "Πράκτορες",
+    "noAgentCli": "Δεν βρέθηκε CLI πράκτορα",
+    "answerYes": "Να επιτραπεί",
+    "answerNo": "Άρνηση",
+    "promptChanged": "Το ερώτημα άλλαξε. Ανοίξτε το παράθυρο και απαντήστε εκεί.",
+    "undoTurn": "Αναίρεση τελευταίου κύκλου",
+    "noCheckpoint": "Δεν υπάρχει ακόμη στιγμιότυπο για αναίρεση.",
+    "checkpointTooBig": "Αυτός ο φάκελος είναι πολύ μεγάλος για στιγμιότυπο μέσα στον χρόνο, άρα δεν έχει αναίρεση.",
+    "undoTurnBody": "Επαναφέρει τα αρχεία όπως ήταν όταν ξεκίνησε ο τελευταίος κύκλος του agent: {changed} επαναφέρθηκαν, {deleted} διαγράφηκαν. Δεν καλύπτονται: αρχεία που αγνοούνται, οτιδήποτε εκτός του repo και ό,τι έκανε ο κύκλος αλλού (commits, pushes, βάσεις δεδομένων).",
+    "taskTitle": "Νέα εργασία",
+    "taskBody": "Η εργασία είναι δική της καρτέλα: πού εκτελείται, ποιος agent ξεκινά σε αυτήν και τι ζητείται πρώτο.",
+    "taskWhere": "Πού",
+    "whereFolder": "Φάκελος έργου",
+    "whereNewBranch": "Νέος κλάδος",
+    "whereExistingBranch": "Υπάρχων κλάδος",
+    "wherePr": "Pull request",
+    "taskBase": "Βάση",
+    "taskBaseCurrent": "Τρέχων κλάδος ({branch})",
+    "taskBranch": "Κλάδος",
+    "taskBranchPick": "Επιλέξτε κλάδο",
+    "taskPr": "Αριθμός pull request",
+    "taskAgent": "Agent",
+    "taskNone": "Κανένας",
+    "taskEnv": "Περιβάλλον",
+    "taskLayout": "Διάταξη",
+    "layoutSingle": "Ένα πλαίσιο",
+    "taskPrompt": "Πρώτη εντολή",
+    "taskPromptPlaceholder": "Τι να κάνει πρώτα ο agent;",
+    "taskEnvHint": "Τα πλαίσια παίρνουν $TASK_PROMPT και $TASK_PORT. Η θύρα είναι ελεύθερη όταν ανοίγει η εργασία, δεν δεσμεύεται.",
+    "agentToolTasks": "Οι agents μπορούν να διαβάζουν τις εργασίες αυτού του έργου",
+    "agentToolsHint": "Ανενεργό: στους agents των πλαισίων αυτού του έργου δεν προσφέρεται κανένα εργαλείο. Ενεργό: μπορούν να απαριθμούν τις εργασίες του έργου, τίποτε άλλο.",
+    "copyMcpConfig": "Αντιγραφή ρύθμισης MCP",
+    "copiedMcpConfig": "Η ρύθμιση MCP αντιγράφηκε",
+    "agentToolData": "Βάσεις δεδομένων που μπορούν να διαβάζουν οι agents",
+    "agentToolApi": "Οι agents μπορούν να χρησιμοποιούν τον API client",
+    "agentToolApiHint": "Μπορούν να απαριθμούν αποθηκευμένα αιτήματα, να στέλνουν ένα και να αποθηκεύουν νέο. Ένα αίτημα που αποθήκευσε agent δεν μπορεί να χρησιμοποιήσει τα μυστικά του θησαυροφυλακίου ή του περιβάλλοντός σας μέχρι να το ανοίξετε και να το αποθηκεύσετε εσείς.",
+    "agentToolNotes": "Σημειώσεις και εκκρεμότητες",
+    "agentToolNotesHint": "Μπορούν να διαβάσουν τις σημειώσεις και τις εκκρεμότητές σας, να προσθέσουν κείμενο στο τέλος μιας σημείωσης και να προσθέσουν ή να αλλάξουν μια εκκρεμότητα. Τίποτα εδώ δεν αντικαθιστά ούτε διαγράφει· ό,τι προσθέτει ένας πράκτορας επισημαίνεται για να το βρίσκετε.",
+    "agentToolDataHint": "Οι γραμμές από μια σύνδεση που ενεργοποιείτε πηγαίνουν στον agent, και άρα στον πάροχο του μοντέλου του. Μόνο ανάγνωση: η συνεδρία ανοίγει μόνο για ανάγνωση, ώστε να μην γράφεται τίποτα.",
+    "agentToolDataNone": "Δεν έχουν αποθηκευτεί ακόμη συνδέσεις SQL.",
+    "activityTab": "Δραστηριότητα",
+    "noActivity": "Καμία κλήση εργαλείου από agent ακόμη",
+    "activityAllTools": "Όλα τα εργαλεία",
+    "activityOk": "εντάξει",
+    "activityError": "απέτυχε",
+    "activityRefused": "απορρίφθηκε",
+    "clearActivity": "Εκκαθάριση αρχείου",
+    "clearActivityBody": "Θα διαγραφεί η δραστηριότητα πρακτόρων όλων των έργων, όχι μόνο αυτού. Δεν μπορεί να αναιρεθεί.",
     "projectCommands": "Εντολές έργου",
     "editCommands": "Επεξεργασία εντολών…",
     "commandsTitle": "Εντολές για {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "Το {path} προέρχεται από το αποθετήριο. Όποιος κι αν το έγραψε, οι εντολές εκτελούνται με τα δικά σας δικαιώματα. Εμπιστεύεστε μόνο το τωρινό περιεχόμενο· κάθε αλλαγή θα ρωτήσει ξανά.",
     "trustAndRun": "Εμπιστοσύνη και εκτέλεση",
     "trustWorktree": "Ανοίγει στο worktree {name}",
+    "trustWorktreeHooks": "Εργασίες worktree",
+    "trustSetup": "Πριν τον agent:",
+    "trustTeardown": "Όταν αφαιρείται το worktree:",
+    "taskSetupHint": "Εκτελείται πρώτο σε αυτή την εργασία:",
+    "removeWorktreeTeardown": "Εκτελεί πρώτα το {command}.",
+    "teardownFailed": "Η αποσυναρμολόγηση απέτυχε (κωδικός εξόδου {code}). Το worktree διατηρείται.",
+    "teardownTimedOut": "Η αποσυναρμολόγηση δεν πρόλαβε. Το worktree διατηρείται.",
     "trustEnv": "περιβάλλον {name}",
     "envSetMissing": "Δεν υπάρχει περιβάλλον {name}· το παράθυρο ξεκινά χωρίς αυτό.",
     "newWorktreeTask": "Νέα εργασία σε worktree…",
-    "worktreeTitle": "Νέα εργασία σε worktree",
-    "worktreeBody": "Δημιουργεί κλάδο και ξεχωριστό αντίγραφο δίπλα στο αποθετήριο, ώστε οι πράκτορες που δουλεύουν παράλληλα να μην αγγίζουν τα αρχεία ο ένας του άλλου.",
     "taskName": "Όνομα εργασίας",
     "taskNamePlaceholder": "fix-login",
     "createTask": "Δημιουργία",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Αδρανές",
     "statusVia": "Αναφέρθηκε {source, select, program {από το πρόγραμμα} screen {από την οθόνη} other {από το κέλυφος}}",
     "shortcutsTitle": "Συντομεύσεις πληκτρολογίου",
-    "board": "Πίνακας διαλογής",
-    "boardBlocked": "Σας περιμένει",
-    "boardDone": "Έτοιμα για έλεγχο",
-    "boardRunning": "Σε εξέλιξη",
-    "boardIdle": "Αδρανή",
-    "boardEmpty": "Δεν υπάρχουν ακόμη τερματικά.",
     "quickReply": "Απάντηση…",
     "markSeen": "Σήμανση ως προβεβλημένο",
     "scFocusPane": "Μετακίνηση εστίασης μεταξύ παραθύρων",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Προηγούμενη / επόμενη εντολή",
     "scFontSize": "Μεγαλύτερο / μικρότερο / επαναφορά κειμένου",
     "runningFor": "εκτελείται {duration}",
+    "alsoChangedIn": "άλλαξε και στο {task}",
+    "checks": "Έλεγχοι",
+    "runChecks": "Εκτέλεση ελέγχων",
+    "checksPassed": "όλοι πέρασαν",
+    "checksFailedCount": "απέτυχαν: {count}",
+    "checkTimedOut": "έληξε ο χρόνος",
+    "checkNoOutput": "δεν τύπωσε τίποτα",
+    "runChecksOnDone": "Εκτέλεση ελέγχων όταν τελειώνει μια εργασία",
+    "runChecksOnDoneHint": "Μόλις τελειώσει ένα τμήμα μιας εργασίας, εκτελούνται οι εντολές που το έργο σημειώνει ως ελέγχους στον φάκελο της εργασίας. Εκτελούνται έξω από τμήμα, χωρίς σύνολο περιβάλλοντος.",
     "changedFiles": "{count, plural, one {# τροποποιημένο} other {# τροποποιημένα}}",
     "folderMissing": "Ο φάκελος δεν βρέθηκε: {path}. Άνοιξε στη θέση του ο αρχικός σας φάκελος.",
     "processExited": "Η διεργασία τερματίστηκε",
@@ -3448,6 +3975,151 @@
     "openHome": "Άνοιγμα αρχικού φακέλου",
     "nextWaitingHint": "Μετάβαση στο επόμενο τερματικό που σε χρειάζεται",
     "palettePanes": "Παράθυρα τερματικού",
-    "startAgent": "Εκκίνηση {agent}"
+    "startAgent": "Εκκίνηση {agent}",
+    "blockExit": "Κωδικός εξόδου {code}",
+    "blockOk": "Επιτυχία",
+    "blockCopyCommand": "Αντιγραφή εντολής",
+    "blockCopyOutput": "Αντιγραφή εξόδου",
+    "blockRerun": "Εκτέλεση ξανά",
+    "rerunBusy": "Περιμένετε να τελειώσει η τρέχουσα εντολή",
+    "rerunMultiline": "Οι εντολές πολλών γραμμών δεν μπορούν να εκτελεστούν ξανά από εδώ",
+    "rerunNoCommand": "Αυτό το κέλυφος δεν αναφέρει το κείμενο της εντολής",
+    "copyLastOutput": "Αντιγραφή τελευταίας εξόδου",
+    "outputCopied": "Η έξοδος αντιγράφηκε",
+    "commandCopied": "Η εντολή αντιγράφηκε",
+    "noOutputYet": "Δεν υπάρχει ακόμη έξοδος ολοκληρωμένης εντολής",
+    "scFailedJump": "Προηγούμενη / επόμενη αποτυχημένη εντολή",
+    "openFilesIn": "Άνοιγμα αρχείων σε",
+    "openFilesInHint": "Κάντε κλικ σε μια αναφορά αρχείου στην έξοδο (src/app.ts:12) για να ανοίξει σε εκείνη τη γραμμή.",
+    "editorSystem": "Προεπιλογή συστήματος",
+    "portOpenBrowser": "Άνοιγμα στο πρόγραμμα περιήγησης",
+    "portOpenApiClient": "Άνοιγμα στο πρόγραμμα-πελάτη API",
+    "portCopyUrl": "Αντιγραφή URL",
+    "portUrlCopied": "Η διεύθυνση URL αντιγράφηκε",
+    "portsMore": "+{count}",
+    "changesPanel": "Αλλαγές αποθετηρίου",
+    "changesTab": "Αλλαγές",
+    "commitsTab": "Commits",
+    "hideChanges": "Απόκρυψη αλλαγών",
+    "noChanges": "Καμία αλλαγή σε αυτό το αποθετήριο.",
+    "noCommits": "Δεν υπάρχουν ακόμη commits.",
+    "notARepo": "Αυτός ο φάκελος έργου δεν είναι αποθετήριο git.",
+    "refresh": "Ανανέωση",
+    "expandAll": "Ανάπτυξη όλων των φακέλων",
+    "collapseAll": "Σύμπτυξη όλων των φακέλων",
+    "staged": "Σε στάδιο",
+    "moreFiles": "και {count} ακόμη",
+    "switchBranchHint": "Γράφει git switch στο ενεργό τερματικό",
+    "linesAdded": "Προστέθηκαν",
+    "linesDeleted": "Διαγράφηκαν",
+    "statusModified": "Τροποποιημένο",
+    "statusAdded": "Προστέθηκε",
+    "statusDeleted": "Διαγράφηκε",
+    "statusRenamed": "Μετονομάστηκε",
+    "statusUntracked": "Χωρίς παρακολούθηση",
+    "statusConflict": "Διένεξη",
+    "openInFinder": "Εμφάνιση στο Finder",
+    "openIn": "Άνοιγμα στο {app}",
+    "openInPick": "Άνοιγμα σε…",
+    "prTab": "Αίτημα ενσωμάτωσης",
+    "prOpen": "Ανοιχτό",
+    "prMerged": "Ενσωματωμένο",
+    "prClosed": "Κλειστό",
+    "prChecks": "{passed} πέρασαν · {failed} απέτυχαν · {pending} σε εκκρεμότητα",
+    "prConflicting": "Συγκρούεται με τον βασικό κλάδο",
+    "prOpenPage": "Άνοιγμα της σελίδας του αιτήματος",
+    "createPr": "Δημιουργία PR",
+    "mergePr": "Ενσωμάτωση PR",
+    "mergeCommit": "Commit ενσωμάτωσης",
+    "squashMerge": "Squash και ενσωμάτωση",
+    "rebaseMerge": "Rebase και ενσωμάτωση",
+    "prCommandHint": "Γράφει την εντολή gh στο εστιασμένο τερματικό",
+    "gitActions": "Ενέργειες Git",
+    "pull": "Λήψη",
+    "push": "Αποστολή",
+    "pullAndPush": "Λήψη και αποστολή",
+    "updateFrom": "Ενημέρωση από {branch}",
+    "mergeLocally": "Τοπική ενσωμάτωση",
+    "viewPr": "Προβολή PR",
+    "archiveWorkspace": "Αρχειοθέτηση εργασίας",
+    "searchTitle": "Αναζήτηση",
+    "promptTitle": "Αποστολή οδηγίας",
+    "promptHint": "Γράψτε μια οδηγία για έναν πράκτορα χωρίς να κάνετε κλικ στο παράθυρό του. Ένα απασχολημένο παράθυρο τη λαμβάνει όταν τελειώσει τη σειρά του.",
+    "promptTarget": "Παράθυρο πράκτορα",
+    "promptPlaceholder": "Τι να κάνει;",
+    "promptSend": "Αποστολή",
+    "promptSendWhenIdle": "Αποστολή όταν είναι ελεύθερο",
+    "promptQueued": "Κρατείται ώσπου να ελευθερωθεί το παράθυρο",
+    "promptWaiting": "Μια οδηγία περιμένει ήδη αυτό το παράθυρο.",
+    "promptCancelQueued": "Άκυρο",
+    "promptNoAgents": "Κανένα παράθυρο δεν εκτελεί ακόμη πράκτορα.",
+    "mentionHint": "Γράψτε @ για αρχείο, την τελευταία εντολή που απέτυχε, αποθηκευμένο αίτημα ή πίνακα.",
+    "mentionFailed": "η εντολή που μόλις απέτυχε",
+    "mentionNone": "Καμία αντιστοιχία.",
+    "askAgent": "Ρωτήστε έναν πράκτορα",
+    "commentToAgent": "Σχολιάστε σε έναν πράκτορα",
+    "blockFixWithAgent": "Διορθώστε το με έναν πράκτορα",
+    "searchBody": "Βρείτε μια ανοιχτή καρτέλα, ανοίξτε ξανά μια κλειστή ή αναζητήστε στα αρχεία αυτού του έργου.",
+    "searchPlaceholder": "Πληκτρολογήστε για αναζήτηση",
+    "searchWorkspaces": "Καρτέλες",
+    "schedules": "Προγραμματισμοί",
+    "schedulesTitle": "Προγραμματισμοί για {name}",
+    "schedulesBody": "Ένας προγραμματισμός ανοίγει μια καρτέλα και εκτελεί την εντολή του σε μια ώρα της ημέρας, όσο είναι ανοιχτοί οι Χώροι εργασίας. Μετά την έξοδο δεν εκτελείται τίποτα.",
+    "schedulesEmpty": "Δεν υπάρχουν προγραμματισμοί.",
+    "scheduleTime": "Ώρα",
+    "scheduleEveryDay": "Κάθε μέρα",
+    "scheduleEvery": "Κάθε, σε λεπτά",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Κάθε {minutes} λεπτά",
+    "scheduleWorktree": "Σε δικό του worktree",
+    "scheduleRunNow": "Εκτέλεση τώρα",
+    "repeatPrompt": "Επανάληψη προτροπής…",
+    "repeatPromptBody": "Στείλε την ίδια προτροπή σε αυτό το φάτνωμα κάθε λίγα λεπτά. Ο παλμός φτάνει μόνο ανάμεσα σε γύρους και σταματά όταν κλείσει το φάτνωμα.",
+    "repeatUntil": "Σταμάτημα μετά, σε ώρες",
+    "scheduleRanAt": "Έτρεξε {when}",
+    "scheduleRanOk": "Έτρεξε {when} · εντάξει",
+    "scheduleRanFailed": "Έτρεξε {when} · κωδικός εξόδου {code}",
+    "scheduleToggle": "Εκτέλεση του {name} βάσει προγράμματος",
+    "usageTitle": "Χρήση πράκτορα",
+    "usageTooltip": "{agent}: χρησιμοποιήθηκε {percent} του ορίου {window}, μηδενίζεται σε {when}",
+    "searchIgnoreCase": "Αγνόηση πεζών-κεφαλαίων",
+    "searchRegex": "Κανονική έκφραση",
+    "prState": "Pull request: {state}",
+    "searchFiles": "Στα αρχεία",
+    "historySection": "Έκλεισαν πρόσφατα",
+    "searchNoResults": "Δεν βρέθηκε τίποτα",
+    "searchHint": "Οι καρτέλες που έκλεισαν πρόσφατα εμφανίζονται εδώ.",
+    "clearHistory": "Εκκαθάριση ιστορικού",
+    "filesTab": "Αρχεία",
+    "sortBy": "Ταξινόμηση κατά",
+    "sortName": "Όνομα",
+    "sortModified": "Τροποποίηση",
+    "newFile": "Νέο αρχείο",
+    "newFolder": "Νέος φάκελος",
+    "showHidden": "Εμφάνιση κρυφών αρχείων",
+    "hideHidden": "Απόκρυψη κρυφών αρχείων",
+    "emptyFolder": "Κενός φάκελος",
+    "unsaved": "Μη αποθηκευμένο",
+    "save": "Αποθήκευση",
+    "lineCount": "{count, plural, one {# γραμμή} other {# γραμμές}}",
+    "lineCol": "Γρ {line}, Στ {col}",
+    "fileLoading": "Φόρτωση…",
+    "fileTooLarge": "Αυτό το αρχείο είναι πολύ μεγάλο για να ανοίξει εδώ.",
+    "fileBinary": "Αυτό το αρχείο είναι δυαδικό.",
+    "openExternally": "Άνοιγμα στην προεπιλεγμένη εφαρμογή",
+    "fileChangedOnDisk": "Το αρχείο άλλαξε στον δίσκο. Αποθηκεύστε ξανά για να το αντικαταστήσετε.",
+    "closeUnsavedBody": "Αυτό το αρχείο έχει μη αποθηκευμένες αλλαγές. Με το κλείσιμο θα χαθούν.",
+    "stage": "Σε στάδιο",
+    "unstage": "Αφαίρεση από στάδιο",
+    "discardFile": "Απόρριψη αλλαγών",
+    "discardBody": "Απόρριψη των αλλαγών σας στο {file}; Δεν αναιρείται.",
+    "discardUntrackedBody": "Διαγραφή του {file}; Το git δεν το παρακολουθεί, οπότε δεν αναιρείται.",
+    "stagedSection": "Σε στάδιο ({count})",
+    "unstagedSection": "Εκτός σταδίου ({count})",
+    "commitMessage": "Μήνυμα commit",
+    "commitStaged": "{count, plural, one {Commit # αρχείου} other {Commit # αρχείων}}",
+    "committed": "Έγινε commit {sha}",
+    "nothingStaged": "Βάλτε πρώτα ένα αρχείο σε στάδιο",
+    "diffView": "Διαφορά"
   }
 }

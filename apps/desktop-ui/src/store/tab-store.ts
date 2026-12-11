@@ -3,6 +3,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { getRouteConfig } from '@/lib/route-config'
+import { currentToolPath } from '@/lib/renamed-tool-paths'
 
 export interface AppTab {
   path: string
@@ -13,10 +14,15 @@ export interface AppTab {
 // rehydrate (covers every future removal, not a hand-kept list).
 const isLiveTab = (path: string) => !!getRouteConfig(path)
 
+// A renamed tool's old path is rewritten before that filter runs, so a tab left
+// open across the rename reopens on the new path instead of being dropped.
 export function dropDeadTabs<T extends Pick<TabStore, 'tabs' | 'activeTabPath'>>(state: T): T {
-  const tabs = (state.tabs ?? []).filter(t => isLiveTab(t.path))
-  const activeTabPath =
-    state.activeTabPath && !isLiveTab(state.activeTabPath) ? tabs[0]?.path ?? null : state.activeTabPath
+  const seen = new Set<string>()
+  const tabs = (state.tabs ?? [])
+    .map(t => ({ ...t, path: currentToolPath(t.path) }))
+    .filter(t => isLiveTab(t.path) && !seen.has(t.path) && (seen.add(t.path), true))
+  const active = state.activeTabPath ? currentToolPath(state.activeTabPath) : null
+  const activeTabPath = !active ? active : isLiveTab(active) ? active : tabs[0]?.path ?? null
   return { ...state, tabs, activeTabPath }
 }
 
@@ -24,6 +30,8 @@ interface TabStore {
   tabs: AppTab[]
   activeTabPath: string | null
   openTab: (path: string) => void
+  /** Open `path` behind the current tool, without switching to it. */
+  ensureTab: (path: string) => void
   closeTab: (path: string) => void
   setActiveTab: (path: string) => void
   closeAllTabs: () => void
@@ -44,6 +52,11 @@ export const useTabStore = create<TabStore>()(
         } else {
           set({ activeTabPath: path })
         }
+      },
+
+      ensureTab: (path: string) => {
+        const { tabs } = get()
+        if (!tabs.some(t => t.path === path)) set({ tabs: [...tabs, { path }] })
       },
 
       closeTab: (path: string) => {

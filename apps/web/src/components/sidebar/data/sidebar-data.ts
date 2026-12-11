@@ -86,16 +86,16 @@ export const sidebarData: SidebarData = {
       icon: IconBraces,
       items: [
         {
-          title: 'JSON Formatter',
+          title: 'JSON Studio',
           url: '/app/json-formatter',
           icon: IconJson,
-          description: 'Format, validate, and edit JSON data.',
+          description: 'Format, query, convert, chart, and compare JSON.',
         },
         {
           title: 'JSON Visualizer',
           url: '/app/json-visualizer',
           icon: IconChartDots3,
-          description: 'Visualize JSON as an interactive node graph with search and image export.',
+          description: 'The graph view of JSON Studio: an interactive node graph with search and image export.',
         },
       ],
     },

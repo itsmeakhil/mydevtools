@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useTheme } from "next-themes";
 import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
 import { defineMdtThemes, mdtThemeName } from "@/lib/monaco-theme";
@@ -15,6 +15,7 @@ import {
     IconLock,
     IconPlayerPlay,
     IconPlayerStop,
+    IconSparkles,
     IconTrash,
 } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -31,6 +32,8 @@ import MonacoEditor from "@/components/lazy/LazyMonaco";
 import type { editor } from "monaco-editor";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { sqlBody } from "@/lib/sql-request";
+import { askAboutQuery } from "@/lib/terminal/ask-agent";
+import { openPromptBox } from "@/lib/terminal/prompt-open";
 import { sanitizeSqlError, sqlDisplayName, type AnySqlConfig } from "@/lib/data-explorer/sql-api";
 import {
     getSqlQueryHistory,
@@ -71,6 +74,8 @@ export function SqlQueryPane({
 }: PaneProps<AnySqlConfig, SqlTabState>) {
     const t = useTranslations("DataExplorer.sql");
     const { submit: runShortcut } = useShellShortcuts();
+    // The button belongs to the workstation, so its label lives with the prompt box.
+    const tAsk = useTranslations("Workspaces");
     const { resolvedTheme } = useTheme();
     const readOnly = !!connection.readOnly;
 
@@ -444,6 +449,30 @@ export function SqlQueryPane({
                                     : undefined
                             }
                         />
+                    )}
+
+                    {!running && (error || result) && (
+                        <div className="px-4 pb-2">
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() =>
+                                    openPromptBox({
+                                        text: askAboutQuery({
+                                            connection: connection.name,
+                                            sql: state.query,
+                                            error: error ?? undefined,
+                                            columns: error ? undefined : result?.columns,
+                                            rows: error ? undefined : result?.rows,
+                                        }),
+                                    })
+                                }
+                            >
+                                <IconSparkles className="size-3.5" aria-hidden />
+                                {tAsk("askAgent")}
+                            </Button>
+                        </div>
                     )}
 
                     {!running && !result && !error && (

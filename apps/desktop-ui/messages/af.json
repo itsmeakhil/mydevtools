@@ -5,7 +5,7 @@
     "apiClient": "API-kliënt",
     "passwordManager": "Wagwoordbestuurder",
     "environmentManager": "Omgewingbestuurder",
-    "jsonFormatter": "JSON-formateerder",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-posvalidasie",
     "nosqlExplorer": "Databasis Verkenner",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kodesnippette",
     "secureFiles": "Lêers",
-    "terminal": "Terminaal"
+    "workspaces": "Werkruimtes"
   },
   "Help": {
     "title": "Hulp en dokumentasie",
@@ -299,16 +299,7 @@
       "evening": "Goeie aand"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Welkom terug",
-    "welcomeBackNamed": "Welkom terug, {name}",
-    "tagline": "Wat wil jy vandag bou?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Nutsgoed",
-      "favorites": "Gunstelinge",
-      "pinned": "Vasgespeld",
-      "recent": "Onlangs gebruik"
-    },
     "sections": {
       "recentlyUsed": "Onlangs gebruik",
       "favorites": "Gunstelinge",
@@ -362,9 +353,9 @@
         "title": "E-posvalidator",
         "description": "Verifieer en valideer e-posadresse."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formateer, herstel en verken JSON as teks, boom of grafiek."
       },
       "snippetManager": {
         "title": "Kodesnippette",
@@ -374,8 +365,8 @@
         "title": "Lêers",
         "description": "Enkripteer lêers en vouers na gemaskerde .mydt-objekte; blaai en voorskou hulle nadat jy ontsluit het."
       },
-      "terminal": {
-        "title": "Terminaal",
+      "workspaces": {
+        "title": "Werkruimtes",
         "description": "Terminale per projek met oortjies, gesplete panele en 'n Het jou nodig-lys vir Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Gunsteling-gereedskap",
       "toolsWithUsage": "Gereedskap met gebruikstatistiek"
     },
-    "noResults": "Geen gereedskap stem ooreen met jou soektog nie",
-    "noResultsHint": "Probeer 'n ander sleutelwoord of maak die filter skoon.",
-    "filterAll": "Alles",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Blaai deur alle nutsgoed",
+    "browseAllHint": "Verken die volledige gereedskapstel per kategorie",
+    "backToHome": "Terug na tuis",
+    "startHere": "Begin hier",
+    "continue": {
+      "title": "Gaan voort waar jy opgehou het",
+      "request": "Versoek",
+      "note": "Nota",
+      "task": "Taak",
+      "connection": "Verbinding"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Maak soektog skoon",
       "foundTasks": "{count} {count, plural, one {taak} other {take}} gevind",
       "filterByAllAria": "Filter volgens alles",
-      "filterByStatusAria": "Filter volgens {status}"
+      "filterByStatusAria": "Filter volgens {status}",
+      "showArchived": "Wys geargiveerde",
+      "hideArchived": "Versteek geargiveerde",
+      "archived": "Geargiveer",
+      "archive": "Argief",
+      "shortcutsHint": "/ soek · C voeg by · J/K beweeg · ? alle kortpaaie",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "label": "Etiket",
+      "project": "Projek",
+      "clear": "Vee uit",
+      "saveView": "Stoor aansig",
+      "deleteView": "Skrap aansig “{name}”",
+      "viewName": "Aansignaam",
+      "viewsHeading": "Aansigte",
+      "more": "Meer aksies",
+      "save": "Stoor",
+      "removeFilter": "Verwyder filter {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Gekopieer!",
       "deleteTask": "Vee taak uit",
       "statusHeading": "Status",
-      "editTaskAria": "Wysig taak"
+      "editTaskAria": "Wysig taak",
+      "startTimer": "Begin tydhouer",
+      "stopTimer": "Stop tydhouer",
+      "archive": "Argiveer",
+      "restore": "Herstel",
+      "selectAria": "Kies {title}"
     },
     "editDialog": {
       "title": "Wysig taak",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Voeg 'n subtaak by...",
       "cancel": "Kanselleer",
       "saving": "Stoor...",
-      "saveChanges": "Stoor veranderinge"
+      "saveChanges": "Stoor veranderinge",
+      "tagColorAria": "Etiketkleur",
+      "lowContrast": "Lae kontras ({ratio}:1): wit etiketteks kan moeilik leesbaar wees. Mik vir 4.5:1 of meer.",
+      "errors": {
+        "titleRequired": "Titel word vereis",
+        "titleTooLong": "Maks. 200 karakters",
+        "descriptionTooLong": "Maks. 2000 karakters",
+        "wholeNumber": "Moet 'n heelgetal wees",
+        "positive": "Moet positief wees"
+      }
     },
     "export": {
       "title": "Voer take uit",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Projek suksesvol bygewerk",
       "projectUpdateFailedTitle": "Kon nie projek bywerk nie",
       "projectDeletedTitle": "Projek suksesvol uitgevee",
-      "projectDeleteFailedTitle": "Kon nie projek uitvee nie"
+      "projectDeleteFailedTitle": "Kon nie projek uitvee nie",
+      "tasksDeletedTitle": "Take geskrap: {count}"
+    },
+    "due": {
+      "overdue": "Agterstallig",
+      "today": "Vandag",
+      "tomorrow": "Môre",
+      "inDays": "{days}d",
+      "daysAgo": "{days}d gelede",
+      "tooltip": "Sperdatum: {date}"
+    },
+    "palette": {
+      "clearFilters": "Vee alle filters uit",
+      "listView": "Wissel na lysaansig",
+      "boardView": "Wissel na bordaansig"
+    },
+    "projects": {
+      "manage": "Bestuur projekte",
+      "newName": "Nuwe projeknaam",
+      "namePlaceholder": "bv. Werk, Persoonlik",
+      "colorAria": "Projekkleur",
+      "add": "Voeg projek by",
+      "empty": "Nog geen projekte nie.",
+      "save": "Stoor",
+      "cancel": "Kanselleer",
+      "editAria": "Wysig {name}",
+      "deleteAria": "Skrap {name}",
+      "deleteTitle": "Skrap “{name}”?",
+      "deleteBody": "Sy take bly, sonder 'n projek.",
+      "deleteConfirm": "Skrap projek"
+    },
+    "shortcuts": {
+      "title": "Sleutelbordkortpaaie",
+      "navigate": "Navigeer",
+      "next": "Volgende taak",
+      "previous": "Vorige taak",
+      "open": "Maak taak oop",
+      "search": "Soek",
+      "clear": "Vee keuse of soektog uit",
+      "create": "Skep",
+      "quickCreate": "Voeg vinnig by in die lys",
+      "fullCreate": "Nuwe taak met alle velde",
+      "edit": "Wysig",
+      "select": "Kies taak",
+      "selectAll": "Kies alles",
+      "status": "Status",
+      "priority": "Prioriteit",
+      "dueDate": "Sperdatum",
+      "labels": "Etikette",
+      "delete": "Skrap",
+      "save": "Stoor in die paneel"
+    },
+    "picker": {
+      "statusPlaceholder": "Verander status…",
+      "priorityPlaceholder": "Stel prioriteit…",
+      "duePlaceholder": "Stel sperdatum…",
+      "labelsPlaceholder": "Voeg etikette by of verwyder…",
+      "noMatches": "Geen resultate nie.",
+      "nextWeek": "Volgende week",
+      "noDueDate": "Geen sperdatum",
+      "pickDate": "Kies 'n datum",
+      "createLabel": "Skep etiket “{name}”"
+    },
+    "bulk": {
+      "selected": "{count} gekies",
+      "archive": "Argiveer / herstel",
+      "clear": "Vee keuse uit",
+      "deleteTitle": "Skrap gekose take ({count})?",
+      "deleteBody": "Dit kan nie ontdoen word nie.",
+      "cancel": "Kanselleer"
+    },
+    "quickCreate": {
+      "placeholder": "Taaktitel",
+      "hint": "Enter om by te voeg · ⌘/Ctrl+Enter vir alle velde · Esc om te sluit"
+    },
+    "assignee": {
+      "assign": "Ken toe",
+      "assignedTo": "Toegeken aan {name}",
+      "unassigned": "Nie toegeken nie",
+      "assignTo": "Ken toe aan…",
+      "loading": "Laai tans…",
+      "noMembers": "Geen lede gevind nie."
+    },
+    "lazy": {
+      "loadFailed": "Kon nie hierdie afdeling laai nie. Die toep is dalk opgedateer sedert jy dit oopgemaak het.",
+      "reload": "Herlaai"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "in {parentTitle}",
       "untitled": "Sonder titel",
       "addSubPage": "Voeg subbladsy by",
-      "delete": "Vee uit",
-      "deleteConfirmTitle": "Vee nota uit?",
-      "deleteConfirmDescription": "Is jy seker jy wil \"{title}\" uitvee? Hierdie aksie kan nie ongedaan gemaak word nie.",
       "cancel": "Kanselleer",
-      "confirmDelete": "Vee uit",
       "noteOptionsAria": "Nota-opsies",
-      "hideSidebarAria": "Versteek sypaneel"
+      "hideSidebarAria": "Versteek sypaneel",
+      "expand": "Vou oop",
+      "collapse": "Vou toe",
+      "changeIcon": "Verander ikoon",
+      "unpin": "Ontspeld",
+      "pinToTop": "Speld bo vas",
+      "duplicate": "Dupliseer",
+      "moveTo": "Skuif na…",
+      "sortNotes": "Sorteer notas",
+      "sortCreated": "Datum geskep",
+      "sortUpdated": "Laas gewysig",
+      "sortTitle": "Titel",
+      "ascending": "Stygend",
+      "descending": "Dalend",
+      "clearSearch": "Vee soektog uit",
+      "pinnedHeading": "Vasgespeld",
+      "newNote": "Nuwe nota",
+      "importMd": "Voer Markdown in",
+      "importTooLarge": "{name} is groter as 5 MB",
+      "trash": "Asblik",
+      "trashConfirmTitle": "Skuif na asblik?",
+      "trashConfirmDescription": "\"{title}\" gaan na die asblik. Jy kan dit daarvandaan herstel.",
+      "subpagesToTrash": "Subbladsye wat saamgaan: {count}",
+      "moveToTrash": "Skuif na asblik",
+      "movedToTrash": "Na asblik geskuif",
+      "undo": "Ontdoen"
     },
     "editor": {
       "emptyState": "Kies 'n nota of skep 'n nuwe een om te begin.",
@@ -683,11 +819,68 @@
       "searchHint": "om te soek",
       "focusHint": "fokusmodus",
       "notePath": "Notapad",
-      "export": "Voer uit"
+      "export": "Voer uit",
+      "chooseTemplate": "Kies 'n sjabloon",
+      "noSuchNote": "Geen nota getiteld “{title}” nie",
+      "placeholder": "Skryf iets, druk / vir opdragte, ⌘-klik [[Titel]] om 'n nota oop te maak",
+      "notSaved": "Nie gestoor nie. Klik Stoor om weer te probeer",
+      "templateApplied": "Sjabloon toegepas",
+      "undo": "Ontdoen"
     },
     "context": {
       "defaultTitle": "Sonder titel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopie)"
+    },
+    "move": {
+      "title": "Skuif nota",
+      "searchPlaceholder": "Soek bestemming…",
+      "root": "Boonste vlak",
+      "noMatches": "Geen resultate"
+    },
+    "trash": {
+      "title": "Asblik",
+      "description": "Geskrapte notas bly hier totdat jy hulle permanent skrap.",
+      "empty": "Asblik is leeg",
+      "deletedOn": "Geskrap {date}",
+      "subPages": "Subbladsye: {count}",
+      "restore": "Herstel",
+      "deleteForever": "Skrap permanent",
+      "confirmDeleteForever": "Skrap permanent",
+      "emptyTrash": "Maak asblik leeg",
+      "confirmEmpty": "Ja, maak asblik leeg",
+      "loadFailed": "Kon nie die asblik laai nie"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leeg",
+        "description": "Begin van voor af"
+      },
+      "meeting": {
+        "label": "Vergadernotas",
+        "description": "Deelnemers, agenda, aksiepunte"
+      },
+      "daily": {
+        "label": "Daaglikse joernaal",
+        "description": "Doelwitte, notas, nadenke"
+      },
+      "bug": {
+        "label": "Foutverslag",
+        "description": "Opsomming, stappe, verwag en werklik"
+      },
+      "headings": {
+        "attendees": "Deelnemers",
+        "agenda": "Agenda",
+        "notes": "Notas",
+        "actionItems": "Aksiepunte",
+        "goals": "Vandag se doelwitte",
+        "reflection": "Nadenke",
+        "summary": "Opsomming",
+        "steps": "Stappe om te herhaal",
+        "expected": "Verwagte gedrag",
+        "actual": "Werklike gedrag",
+        "fix": "Oplossing / notas"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Hergebruik",
         "noUrl": "Geen URL",
         "tagsHeading": "Etikette",
-        "allTags": "Alle etikette"
+        "allTags": "Alle etikette",
+        "favorites": "Gunstelinge",
+        "old": "1 jaar of ouer",
+        "breached": "Gelek"
       },
       "searchPlaceholderMobile": "Soek in jou kluis...",
       "searchPlaceholderDesktop": "Soek kluis...",
@@ -769,7 +965,20 @@
       "ageAging": "3md+",
       "ageOld": "6md+",
       "ageCritical": "1jr+",
-      "clipboardClears": "Knipbord vee oor {seconds}s uit"
+      "clipboardClears": "Knipbord vee oor {seconds}s uit",
+      "sortName": "Naam",
+      "sortDate": "Laas opgedateer",
+      "sortStrength": "Sterkte",
+      "sortAria": "Sorteer wagwoorde",
+      "breachCheck": "Lekkasietoets",
+      "breachCheckTitle": "Toets wagwoorde teen bekende datalekkasies",
+      "more": "Meer aksies",
+      "reset": "Herstel",
+      "shortcutsHint": "J/K beweeg · ⌘/Ctrl+C kopieer wagwoord · O maak werf oop · ? alle kortpaaie",
+      "undecryptable": "Inskrywings wat nie ontsleutel kon word nie: {count}. Hulle word gehou soos hulle is, nie geskrap nie.",
+      "emptyHint": "Voeg jou eerste wagwoord by, of voer in uit 'n ander wagwoordbestuurder.",
+      "deleteDialogUndo": "Jy kan dit dadelik daarna ontdoen.",
+      "listAria": "Wagwoorde"
     },
     "toasts": {
       "copiedPassword": "Wagwoord na knipbord gekopieer",
@@ -781,7 +990,9 @@
       "copiedTotp": "TOTP-kode na knipbord gekopieer",
       "copyFailed": "Kon nie na die knipbord kopieer nie",
       "wrongMasterPassword": "Verkeerde meesterwagwoord",
-      "importedPartial": "{imported} ingevoer, {failed} het misluk"
+      "importedPartial": "{imported} ingevoer, {failed} het misluk",
+      "undo": "Ontdoen",
+      "restoreFailed": "Kon nie die wagwoord herstel nie"
     },
     "form": {
       "addTitle": "Voeg nuwe wagwoord by",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Wagwoord suksesvol bygewerk",
       "toastUpdateFailed": "Kon nie wagwoord bywerk nie",
       "totpTooShort": "TOTP-geheim is te kort (minstens 8 karakters)",
-      "totpNotBase32": "TOTP-geheim moet Base32 wees (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-geheim moet Base32 wees (A–Z, 2–7)",
+      "removeTag": "Verwyder etiket {tag}",
+      "totpLabel": "2FA / TOTP-geheim (opsioneel)",
+      "totpHint": "Plak die Base32-geheim van die diens se 2FA-opstelblad. Word geënkripteer gestoor.",
+      "showPassword": "Wys wagwoord",
+      "hidePassword": "Versteek wagwoord"
     },
     "security": {
       "vaultHealth": "Kluisgesondheid",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Kopieer gebruikersnaam",
       "openUrl": "Maak URL oop",
-      "strength": "Sterkte"
+      "strength": "Sterkte",
+      "passwordChanged": "Wagwoord verander {date}",
+      "showNotes": "Wys notas",
+      "hideNotes": "Versteek notas"
     },
     "swipeable": {
       "copy": "Kopieer",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Kon nie gekontroleer word nie: {count}",
       "unknownBody": "Hierdie is nie geverifieer nie omdat die opsoek misluk het. Behandel hulle as onbekend, nie as veilig nie.",
       "useGenerator": "Gebruik die wagwoordgenerator om sterk vervangings te skep.",
-      "checkAgain": "Kontroleer weer"
+      "checkAgain": "Kontroleer weer",
+      "showEntry": "Wys {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopieer 2FA-kode",
+      "copyUsername": "Kopieer gebruikersnaam",
+      "copyPassword": "Kopieer wagwoord",
+      "reveal": "Wys",
+      "hide": "Versteek",
+      "username": "Gebruikersnaam",
+      "password": "Wagwoord",
+      "totp": "2FA-kode",
+      "website": "Webwerf",
+      "openAndCopy": "Maak oop en kopieer wagwoord",
+      "tags": "Etikette",
+      "notes": "Notas",
+      "history": "Wagwoordgeskiedenis",
+      "historyReplaced": "Vervang {date}",
+      "created": "Geskep {date}",
+      "updated": "Opgedateer {date}",
+      "passwordChanged": "Wagwoord verander {date}",
+      "favorite": "Voeg by gunstelinge",
+      "unfavorite": "Verwyder uit gunstelinge",
+      "favoriteBadge": "Gunsteling",
+      "edit": "Wysig",
+      "more": "Meer aksies",
+      "breached": "In 'n lekkasie gevind",
+      "emptyTitle": "Geen wagwoord gekies nie",
+      "emptyHint": "Kies een uit die lys, of druk N om een by te voeg."
+    },
+    "shortcuts": {
+      "title": "Sleutelbordkortpaaie",
+      "navigate": "Navigeer",
+      "next": "Volgende inskrywing",
+      "previous": "Vorige inskrywing",
+      "search": "Soek",
+      "clear": "Vee soektog uit of stop wysiging",
+      "copy": "Kopieer",
+      "copyPassword": "Kopieer wagwoord",
+      "copyUsername": "Kopieer gebruikersnaam",
+      "copyTotp": "Kopieer 2FA-kode",
+      "openSite": "Maak werf oop en kopieer wagwoord",
+      "actions": "Aksies",
+      "newEntry": "Nuwe wagwoord",
+      "edit": "Wysig",
+      "favorite": "Gunsteling",
+      "delete": "Skrap",
+      "save": "Stoor tydens wysiging",
+      "lock": "Sluit kluis"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-posvalidasie",
-      "description": "Verifieer en valideer e-posadresse vir sintaksis, domein en aflewerbaarheid."
+      "description": "Kontroleer die formaat van 'n e-posadres en of sy domein pos kan ontvang."
     },
     "tabs": {
       "single": "Enkel verifikasie",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Enkel e-posverifikasie",
-      "cardDescription": "Voer 'n e-posadres in om aflewerbaarheid en reputasie te kontroleer.",
       "placeholder": "Voer e-posadres in...",
       "clearAria": "Maak e-pos skoon",
       "validate": "Valideer",
       "validating": "Besig om te valideer...",
-      "formatError": "Voer asseblief 'n geldige e-posadres in"
+      "intro": "Kontroleer die formaat en die domein se posbedieners. Dit kontak nie die posbediener nie, so dit kan nie bevestig dat 'n spesifieke posbus bestaan nie."
     },
     "toasts": {
       "errorTitle": "Fout",
-      "enterEmail": "Voer asseblief 'n e-posadres in",
-      "invalidFormatTitle": "Ongeldige e-posformaat",
-      "invalidFormatDescription": "Voer asseblief 'n geldige e-posadres in",
-      "validateFailedDescription": "'n Fout het voorgekom tydens validasie van die e-pos",
       "noEmailsTitle": "Geen e-posse gevind nie",
-      "noEmailsDescription": "Maak seker jou Excel het 'n 'email'-kolom.",
-      "fileTooLargeTitle": "Lêer te groot",
-      "fileTooLargeDescription": "{total} e-posse gevind. Slegs die eerste 4000 sal gevalideer word.",
+      "noEmailsDescription": "Geen e-posadresse is gevind nie.",
       "successTitle": "Sukses",
       "successValidated": "{count} e-posse suksesvol gevalideer.",
       "batchFailedTitle": "Grootmaatvalidasie het misluk",
       "batchFailedDescription": "'n Fout het voorgekom tydens grootmaatvalidasie.",
-      "noExportTitle": "Geen data om uit te voer nie",
-      "noExportValidOnly": "Geen geldige e-posse om uit te voer nie.",
       "noExportAll": "Geen resultate om uit te voer nie.",
       "exportSuccessTitle": "Uitvoer suksesvol",
       "exportSuccessExcelAll": "{count} e-posse na Excel uitgevoer.",
-      "exportSuccessExcelValid": "{count} geldige e-posse na Excel uitgevoer.",
       "exportSuccessCsvAll": "{count} e-posse na CSV uitgevoer.",
-      "exportSuccessCsvValid": "{count} geldige e-posse na CSV uitgevoer."
-    },
-    "disposableAlert": {
-      "title": "Wegwerp-e-pos bespeur",
-      "description": "Hierdie e-posadres behoort aan 'n wegwerp-e-posverskaffer. Dit kan tydelik of onveilig wees."
+      "cancelled": "Gekanselleer. Adresse nagegaan: {count}",
+      "copied": "Adresse gekopieer: {count}"
     },
     "score": {
       "reliabilityTitle": "Betroubaarheidtelling",
       "scoreLabel": "Telling"
-    },
-    "details": {
-      "sectionTitle": "Valideringsbesonderhede"
     },
     "validation": {
       "syntaxLabel": "Sintaksis geldig",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Verifieer dat die domeinnaam in die e-posadres werklik bestaan",
       "mxLabel": "MX-rekords gevind",
       "mxTooltip": "Kontroleer of die domein posuitruil (MX)-rekords het om e-pos te ontvang",
-      "mailboxLabel": "Posbus bestaan",
-      "mailboxTooltip": "Verifieer dat die spesifieke posbus/rekening op die posbediener bestaan",
       "disposableLabel": "Wegwerp-e-pos",
       "disposableTooltip": "Dui aan of hierdie e-pos by 'n tydelike/wegwerpdienste behoort (kan riskant wees)",
       "roleBasedLabel": "Rolgebaseerde e-pos",
-      "roleBasedTooltip": "Identifiseer of dit 'n rolgebaseerde e-pos is (bv. support@, info@) eerder as 'n persoonlike adres"
+      "roleBasedTooltip": "Identifiseer of dit 'n rolgebaseerde e-pos is (bv. support@, info@) eerder as 'n persoonlike adres",
+      "notChecked": "Nie nagegaan nie",
+      "freeProviderLabel": "Gratis e-posverskaffer",
+      "freeProviderTooltip": "Wys of die adres by 'n gratis verbruikersdiens soos Gmail of Outlook is eerder as by 'n maatskappydomein"
     },
     "copy": {
       "emailCopied": "E-pos gekopieer!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Los jou lêer hier",
       "dragHere": "Sleep jou lêer hierheen",
-      "uploadHint": "Laai 'n .xlsx-, .xls- of .csv-lêer met 'n 'email'-kolom op om tot 4000 e-posse te valideer.",
-      "filePrefix": "Lêer:",
+      "uploadHint": "Laai 'n .xlsx-, .xls-, .csv- of .txt-lêer op. Adresse word in enige kolom gevind. Tot {max} word nagegaan.",
       "selectFile": "Kies lêer",
-      "downloadTemplate": "Laai sjabloon af"
+      "cancel": "Kanselleer",
+      "pasteLabel": "Of plak adresse",
+      "pastePlaceholder": "Een adres per reël, of enige teks wat adresse bevat",
+      "validateCount": "Valideer ({count})"
     },
     "bulkLoading": {
       "title": "Besig om e-posse te valideer...",
-      "batchProgress": "Verwerk bondel {current} van {total}..."
+      "progress": "{done} van {total} nagegaan"
     },
     "stats": {
-      "totalProcessed": "Totaal verwerk",
-      "valid": "Geldig",
-      "risky": "Riskant",
-      "invalid": "Ongeldig"
+      "totalProcessed": "Totaal verwerk"
     },
     "results": {
-      "detailedTitle": "Gedetailleerde resultate",
       "searchPlaceholder": "Soek e-posse...",
       "newVerification": "Nuwe verifikasie",
-      "exportAll": "Voer alles uit",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Voer geldiges uit ({count})"
+      "duplicates": "Duplikate verwyder: {count}",
+      "truncated": "Slegs die eerste {max} van {total} adresse is nagegaan.",
+      "retryFailed": "Probeer nie-nagegaan weer ({count})",
+      "copyEmails": "Kopieer adresse",
+      "export": "Voer uit"
     },
     "showingResults": "Wys {shown} van {total} resultate",
     "table": {
       "email": "E-pos",
       "status": "Status",
       "score": "Telling",
-      "checks": "Kontroles"
-    },
-    "noSearchResults": "Geen resultate gevind wat by \"{query}\" pas nie",
-    "checksTooltip": {
-      "syntax": "Sintaksis",
-      "domain": "Domein",
-      "mx": "MX",
-      "mailbox": "Posbus"
+      "reason": "Rede",
+      "provider": "Posverskaffer"
     },
     "exportColumns": {
       "email": "E-pos",
@@ -1131,19 +1378,50 @@
       "syntax": "Sintaksis",
       "domain": "Domein",
       "mx": "MX",
-      "mailbox": "Posbus",
       "disposable": "Wegwerp",
       "roleBased": "Rolgebaseer",
-      "valid": "Geldig",
-      "invalid": "Ongeldig",
       "yes": "Ja",
-      "no": "Nee"
+      "no": "Nee",
+      "reason": "Rede",
+      "freeProvider": "Gratis verskaffer",
+      "provider": "Posverskaffer",
+      "suggestion": "Voorstel"
     },
     "sheets": {
-      "validEmails": "Geldige e-posse",
-      "results": "Resultate",
-      "template": "Sjabloon"
-    }
+      "results": "Resultate"
+    },
+    "status": {
+      "VALID": "Geldig",
+      "RISKY": "Riskant",
+      "INVALID": "Ongeldig",
+      "UNKNOWN": "Nie nagegaan nie"
+    },
+    "reason": {
+      "ok": "Die formaat is korrek en die domein aanvaar pos.",
+      "syntax": "Die adres is nie korrek geskryf nie.",
+      "noDomain": "Die domein bestaan nie.",
+      "noMail": "Die domein sê dit aanvaar nie pos nie.",
+      "implicitMx": "Die domein bestaan, maar lys geen posbedieners nie. Pos kan steeds na sy webadres afgelewer word.",
+      "disposable": "Tydelike adres van 'n weggooi-e-posdiens.",
+      "roleBased": "Afleverbaar, maar dit is 'n gedeelde rol-adres, nie 'n persoon nie.",
+      "lookupFailed": "Die domein kon nie opgesoek word nie. Kontroleer jou internetverbinding en probeer weer."
+    },
+    "syntax": {
+      "missingAt": "Die adres het nie 'n @-teken nie.",
+      "emptyLocal": "Niks kom voor die @-teken nie.",
+      "emptyDomain": "Niks kom na die @-teken nie.",
+      "tooLong": "Die adres is langer as 254 karakters.",
+      "localTooLong": "Die deel voor die @ is langer as 64 karakters.",
+      "localChars": "Die deel voor die @ bevat 'n spasie of 'n karakter wat nie toegelaat word nie.",
+      "localDots": "Die deel voor die @ mag nie met 'n punt begin of eindig nie, of twee punte agtermekaar hê nie.",
+      "domainTooLong": "Die domein is langer as 253 karakters.",
+      "domainLabel": "Die domein het 'n leë deel of 'n karakter wat nie toegelaat word nie.",
+      "noTld": "Die domein benodig 'n uitgang soos .com."
+    },
+    "suggestion": "Bedoel jy {email}?",
+    "retry": "Probeer weer",
+    "mailServers": "Posbedieners",
+    "noResults": "Geen adresse stem ooreen nie."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Vee tans uit...",
       "bulkDeleteConfirm": "Vee alles uit",
       "queryErrorTitle": "Kon nie dokumente laai nie",
-      "retry": "Probeer weer"
+      "retry": "Probeer weer",
+      "resizeColumn": "Verstel kolom {name} se grootte"
     },
     "tabs": {
       "filterActive": "Aktiewe filter toegepas",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "van agent",
+    "fromAgentHint": "'n Agent het hierdie versoek gestoor. Maak oop en stoor dit om dit goed te keur; tot dan kan dit nie jou kluis- of omgewingsgeheime gebruik nie.",
     "defaults": {
       "newRequest": "Nuwe versoek",
       "importedRequest": "Ingevoerde versoek",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-formateerder",
-    "description": "Formateer, valideer en wysig JSON in teks- en boom-aansig.",
-    "documentNameText": "Teksdokument {n}",
-    "documentNameTree": "Boomdokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Nuut",
     "copy": "Kopieer",
     "save": "Stoor",
-    "load": "Laai",
     "saving": "Stoor tans...",
-    "leftDocNameLabel": "Linkerdokumentnaam",
-    "rightDocNameLabel": "Regterdokumentnaam",
-    "toastCopiedText": "Tekspaneel gekopieer",
-    "toastCopiedTree": "Boompaneel gekopieer",
     "toastCopyFailed": "Kon nie JSON kopieer nie",
     "toastSaved": "Dokument gestoor",
     "toastSaveFailed": "Kon nie dokument stoor nie",
@@ -2931,11 +3204,217 @@
     "compact": "Kompakteer",
     "sortKeys": "Sorteer sleutels",
     "repair": "Herstel",
-    "query": "Navraag",
     "toastInvalidJson": "Ongeldige JSON",
     "toastAlreadyValid": "JSON is reeds geldig",
     "toastRepaired": "JSON herstel",
-    "toastRepairFailed": "Kon nie JSON herstel nie"
+    "toastRepairFailed": "Kon nie JSON herstel nie",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Boom",
+      "convert": "Omskep",
+      "table": "Tabel",
+      "chart": "Grafiek",
+      "query": "Navraag",
+      "compare": "Vergelyk",
+      "schema": "Skema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Geldige JSON",
+      "invalid": "Ongeldige JSON",
+      "empty": "Leeg",
+      "cursor": "Rl {line}, Kol {column}",
+      "lines": "Reëls: {count}",
+      "size": "Grootte: {size}",
+      "minified": "Verklein: {size}",
+      "tokens": "Tokens (skatting): ~{count}",
+      "processing": "Verwerk tans…",
+      "nodes": "Waardes: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspekteer",
+      "expand": "Brei uit",
+      "collapse": "Vou in"
+    },
+    "description": "Formateer, herstel en verken JSON as teks, boom of grafiek.",
+    "documentName": "Naamloos {n}",
+    "toastCopied": "Gekopieer",
+    "openFile": "Maak lêer oop",
+    "saveFile": "Stoor na lêer",
+    "savedDocuments": "Gestoorde dokumente",
+    "savedEmpty": "Nog geen gestoorde dokumente nie.",
+    "loading": "Laai…",
+    "closeDocument": "Maak toe",
+    "closedToast": "{name} toegemaak",
+    "undo": "Ontdoen",
+    "rename": "Dubbelklik om te hernoem",
+    "indent": "Inkeping",
+    "indent2": "2 spasies",
+    "indent4": "4 spasies",
+    "indentTab": "Tab",
+    "toastOpenFailed": "Kon nie die dokument oopmaak nie",
+    "convert": {
+      "string": "Ontsnapte string",
+      "jsObject": "JavaScript-objek",
+      "openAsDocument": "Maak oop as nuwe dokument",
+      "exportExcel": "Voer uit na Excel",
+      "notTabular": "CSV en Excel benodig 'n objek of 'n skikking objekte.",
+      "detected": "Dit lyk soos {format}.",
+      "toJson": "Skep om na JSON",
+      "failed": "Kon nie omskep nie",
+      "empty": "Plak JSON om dit om te skep.",
+      "lossyXml": "XML het geen skikkings of waardetipes nie, so dit kan dalk nie terug na dieselfde JSON omgeskakel word nie.",
+      "lossyCsv": "Geneste waardes word in kolomname met punte platgemaak."
+    },
+    "generate": "Genereer voorbeelddata",
+    "sampleKinds": {
+      "users": "Gebruikers",
+      "products": "Produkte",
+      "orders": "Bestellings"
+    },
+    "table": {
+      "field": "Veld",
+      "empty": "Niks om as tabel te wys nie.",
+      "source": "Databron",
+      "search": "Soek rye",
+      "flatten": "Maak plat",
+      "transpose": "Transponeer",
+      "rows": "Rye: {count}",
+      "filter": "Filter",
+      "resize": "Verander kolomgrootte"
+    },
+    "chart": {
+      "type": "Grafiektipe",
+      "types": {
+        "bar": "Staaf",
+        "hbar": "Horisontale staaf",
+        "line": "Lyn",
+        "area": "Area",
+        "pie": "Sirkel",
+        "donut": "Donut"
+      },
+      "label": "Etiketkolom",
+      "rowNumber": "Rynommer",
+      "values": "Waardes",
+      "sort": "Sorteer",
+      "sorts": {
+        "original": "Oorspronklike volgorde",
+        "desc": "Hoog na laag",
+        "asc": "Laag na hoog",
+        "label": "A tot Z"
+      },
+      "top": "Wys",
+      "all": "Alles",
+      "topN": "Top {count}",
+      "legend": "Legende",
+      "grid": "Rooster",
+      "sum": "Som: {value}",
+      "avg": "Gemiddeld: {value}",
+      "min": "Min: {value}",
+      "max": "Maks: {value}",
+      "noNumbers": "Geen numeriese kolomme om te grafiseer nie.",
+      "other": "Ander"
+    },
+    "query": {
+      "matches": "Treffers: {count}",
+      "recent": "Onlangse navrae",
+      "examples": "Voorbeelde:",
+      "empty": "Tik 'n navraag om die dokument te filter of te hervorm."
+    },
+    "compare": {
+      "pick": "Vergelyk met…",
+      "normalize": "Sorteer sleutels en formateer",
+      "ignoreOrder": "Ignoreer skikkingsvolgorde",
+      "ignoreSpace": "Ignoreer witruimte",
+      "formatBoth": "Formateer albei",
+      "swap": "Wissel kante om",
+      "identical": "Die dokumente is identies.",
+      "added": "Bygevoeg: {count}",
+      "removed": "Verwyder: {count}",
+      "changed": "Verander: {count}",
+      "needValid": "Albei kante moet geldige JSON wees om te vergelyk.",
+      "hint": "Kies 'n ander oop dokument, of plak JSON aan die regterkant.",
+      "filter": "Wys of versteek hierdie soort verandering",
+      "previous": "Vorige verskil",
+      "next": "Volgende verskil",
+      "copySummary": "Kopieer opsomming"
+    },
+    "schema": {
+      "pick": "Skemadokument…",
+      "generate": "Genereer skema",
+      "badSchema": "Hierdie dokument is nie 'n geldige JSON Schema nie",
+      "hint": "Kies 'n oop dokument wat 'n JSON Schema bevat, of genereer een uit hierdie dokument.",
+      "valid": "Geldig volgens die skema.",
+      "errors": "Probleme: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspekteer",
+      "search": "Soek",
+      "close": "Maak paneel toe",
+      "toggle": "Inspekteerpaneel"
+    },
+    "inspect": {
+      "noDocument": "Die dokument is leeg of is nie geldige JSON nie.",
+      "empty": "Kies 'n waarde in enige aansig om dit te inspekteer.",
+      "parent": "Ouer",
+      "key": "Sleutel",
+      "type": "Tipe",
+      "types": {
+        "object": "Objek",
+        "array": "Skikking",
+        "string": "String",
+        "number": "Getal",
+        "boolean": "Boolean",
+        "null": "Null"
+      },
+      "length": "Lengte",
+      "children": "Kinders",
+      "size": "Grootte",
+      "validation": "Skema",
+      "value": "Waarde",
+      "tooLarge": "Te groot om hier te wysig. Wysig dit in die bronredigeerder.",
+      "apply": "Pas toe",
+      "revert": "Keer terug",
+      "addItem": "Voeg item by",
+      "addProperty": "Voeg eienskap by",
+      "duplicate": "Dupliseer",
+      "delete": "Skrap",
+      "edited": "Dokument verander"
+    },
+    "search": {
+      "placeholder": "Soek sleutels, waardes of $.path",
+      "caseSensitive": "Hooflettersensitief",
+      "exact": "Hele waarde",
+      "regex": "Gewone uitdrukking",
+      "results": "Resultate: {count}",
+      "hint": "Deursoek elke sleutel en waarde. Begin met $ om paaie te soek.",
+      "capped": "Wys die eerste {count} resultate."
+    },
+    "wordWrap": "Woordomloop",
+    "readOnly": "Leesalleen"
   },
   "SnippetManager": {
     "title": "Snippet-bestuurder",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Geen ry is verander nie — dit is dalk verwyder, of dit het reeds daardie waarde gehad.",
       "toastRowsMatched": "{count} rye het gepas — niks is verander nie, want die filter is nie uniek nie."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-visualiseerder",
-    "subtitle": "Verken JSON as ’n interaktiewe nodusgrafiek",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-toetser",
@@ -3296,15 +3742,25 @@
     "closeTab": "Sluit {title}",
     "status": "Status",
     "vaultLocked": "Kluis gesluit",
+    "unlockVault": "Ontsluit die kluis",
     "vaultUnlocked": "Kluis oopgesluit",
     "reduceTransparency": "Verminder deursigtigheid",
     "reduceTransparencyHint": "Vervang glas met soliede oppervlakke.",
     "goToDashboard": "Gaan na kontroleskerm"
   },
-  "Terminal": {
-    "title": "Terminaal",
+  "Workspaces": {
+    "searchTranscripts": "Resume a conversation",
+    "installSkills": "Install skills into this project",
+    "installSkillsHint": "Short documents that teach an agent to use mdt-term, written into the project itself.",
+    "installSkillsBody": "Three SKILL.md files will be written here, replacing ours already there:",
+    "installedSkills": "Skills written into the project",
+    "title": "Werkruimtes",
     "desktopOnly": "Die terminaal is beskikbaar in die lessenaartoepassing.",
     "needsYou": "Het jou nodig · {count}",
+    "readyToReview": "Gereed vir nasien · {count}",
+    "markReviewed": "Merk as nagesien",
+    "pinTask": "Speld hierdie taak vas",
+    "unpinTask": "Ontspeld hierdie taak",
     "projects": "Projekte",
     "addProject": "Voeg projek by",
     "noProjects": "Voeg 'n projekgids by om terminale daarin oop te maak.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Nog geen omgewings nie. Skep een in die Omgewingsbestuurder.",
     "envVarsCount": "{count, plural, one {# veranderlike} other {# veranderlikes}}",
     "envSkipped": "Oorgeslaan: {names} (nie as omgewingsveranderlikes toegelaat nie)",
+    "newSecretsTab": "Nuwe oortjie met geheime…",
+    "secretsTitle": "Nuwe oortjie met kluisgeheime",
+    "secretsBody": "Wagwoorde en API-sleutels wat jy kies, word slegs vir hierdie oortjie se dop as omgewingsveranderlikes gestel. Hul waardes word gemasker in alles wat die oortjie wys of hou, en word nie saam met die terminaal gestoor nie.",
+    "secretsLocked": "Ontsluit die kluis om gestoorde geheime te gebruik.",
+    "unlockVault": "Ontsluit die kluis",
+    "noSecrets": "Nog geen wagwoorde of API-sleutels nie. Voeg een by in die Wagwoordbestuurder of API-sleutelkluis.",
+    "secretFieldPassword": "Wagwoord",
+    "secretFieldUsername": "Gebruikersnaam",
+    "secretFieldApiKey": "API-sleutel",
+    "secretFieldSecret": "Geheim",
+    "secretVarName": "Veranderlike naam vir {field} van {name}",
+    "secretVarInvalid": "Elke veranderlike het sy eie naam nodig: letters, syfers en _, nie met 'n syfer begin nie.",
+    "openWithSecrets": "Maak oortjie oop",
+    "secretsTabName": "Geheime ({count})",
+    "secretsNotMasked": "Kan nie {names} masker nie; daardie waardes kan in die oortjie wys.",
+    "secretsMasked": "{count, plural, one {# geheim gemasker} other {# geheime gemasker}}: {names}",
     "agents": "Agente",
+    "noAgentCli": "Geen agent-CLI gevind",
+    "answerYes": "Laat toe",
+    "answerNo": "Weier",
+    "promptChanged": "Die versoek het verander. Maak die paneel oop en antwoord daar.",
+    "undoTurn": "Herstel laaste beurt",
+    "noCheckpoint": "Nog geen kiekie om te herstel nie.",
+    "checkpointTooBig": "Hierdie vouer is te groot om betyds te kieks, so daar is geen ontdoen nie.",
+    "undoTurnBody": "Sit lêers terug soos hulle was toe die agent se laaste beurt begin het: {changed} herstel, {deleted} verwyder. Nie gedek nie: geïgnoreerde lêers, enigiets buite die repo, en wat die beurt elders gedoen het (commits, pushes, databasisse).",
+    "taskTitle": "Nuwe taak",
+    "taskBody": "’n Taak is sy eie oortjie: waar dit loop, watter agent daarin begin, en wat eerste gevra word.",
+    "taskWhere": "Waar",
+    "whereFolder": "Projeklêer",
+    "whereNewBranch": "Nuwe tak",
+    "whereExistingBranch": "Bestaande tak",
+    "wherePr": "Trekversoek",
+    "taskBase": "Basis",
+    "taskBaseCurrent": "Huidige tak ({branch})",
+    "taskBranch": "Tak",
+    "taskBranchPick": "Kies ’n tak",
+    "taskPr": "Trekversoek-nommer",
+    "taskAgent": "Agent",
+    "taskNone": "Geen",
+    "taskEnv": "Omgewing",
+    "taskLayout": "Uitleg",
+    "layoutSingle": "Enkelpaneel",
+    "taskPrompt": "Eerste opdrag",
+    "taskPromptPlaceholder": "Wat moet die agent eerste doen?",
+    "taskEnvHint": "Panele kry $TASK_PROMPT en $TASK_PORT. Die poort is vry wanneer die taak oopgaan, nie bespreek nie.",
+    "agentToolTasks": "Agente kan hierdie projek se take lees",
+    "agentToolsHint": "Af: agente in hierdie projek se panele kry geen gereedskap nie. Aan: hulle kan hierdie projek se take lys, niks anders nie.",
+    "copyMcpConfig": "Kopieer MCP-konfigurasie",
+    "copiedMcpConfig": "MCP-konfigurasie gekopieer",
+    "agentToolData": "Databasisse wat agente mag lees",
+    "agentToolApi": "Agente kan die API-kliënt gebruik",
+    "agentToolApiHint": "Hulle kan gestoorde versoeke lys, een stuur en 'n nuwe een stoor. 'n Versoek wat 'n agent gestoor het kan nie jou kluis- of omgewingsgeheime gebruik nie totdat jy dit self oopmaak en stoor.",
+    "agentToolNotes": "Notas en take",
+    "agentToolNotesHint": "Hulle kan jou notas en take lees, teks aan die einde van 'n nota voeg, en 'n taak byvoeg of verander. Niks hier oorskryf of verwyder nie; wat 'n agent byvoeg word gemerk sodat jy dit kan vind.",
+    "agentToolDataHint": "Rye uit 'n verbinding wat jy aanskakel gaan na die agent, en dus na sy modelverskaffer. Slegs lees: die sessie word leesalleen oopgemaak, so niks kan geskryf word nie.",
+    "agentToolDataNone": "Nog geen SQL-verbindings gestoor nie.",
+    "activityTab": "Aktiwiteit",
+    "noActivity": "Nog geen agent-gereedskapsaanroepe nie",
+    "activityAllTools": "Alle gereedskap",
+    "activityOk": "regso",
+    "activityError": "het misluk",
+    "activityRefused": "geweier",
+    "clearActivity": "Maak die log skoon",
+    "clearActivityBody": "Elke projek se agentaktiwiteit word uitgevee, nie net hierdie een s'n nie. Dit kan nie ontdoen word nie.",
     "projectCommands": "Projekopdragte",
     "editCommands": "Wysig opdragte…",
     "commandsTitle": "Opdragte vir {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} kom uit die repo. Wie dit ook al geskryf het, hierdie opdragte loop met jou toegang. Dit word net vertrou soos dit nou is; enige verandering vra weer.",
     "trustAndRun": "Vertrou en voer uit",
     "trustWorktree": "Maak oop in worktree {name}",
+    "trustWorktreeHooks": "Werkboom-take",
+    "trustSetup": "Voor die agent:",
+    "trustTeardown": "Wanneer die werkboom verwyder word:",
+    "taskSetupHint": "Loop eerste in hierdie taak:",
+    "removeWorktreeTeardown": "Loop eers {command}.",
+    "teardownFailed": "Afbreek het misluk (afsluitkode {code}). Die werkboom bly.",
+    "teardownTimedOut": "Afbreek het te lank gevat. Die werkboom bly.",
     "trustEnv": "omgewing {name}",
     "envSetMissing": "Geen omgewing met die naam {name} nie; die paneel begin daarsonder.",
     "newWorktreeTask": "Nuwe taak in worktree…",
-    "worktreeTitle": "Nuwe taak in 'n worktree",
-    "worktreeBody": "Skep 'n tak en 'n aparte kopie langs die repo, sodat agente wat gelyktydig werk nie aan mekaar se lêers raak nie.",
     "taskName": "Taaknaam",
     "taskNamePlaceholder": "herstel-aanmelding",
     "createTask": "Skep",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Onaktief",
     "statusVia": "Gerapporteer {source, select, program {deur die program} screen {vanaf die skerm} other {deur die dop}}",
     "shortcutsTitle": "Kortpadsleutels",
-    "board": "Triagebord",
-    "boardBlocked": "Wag op jou",
-    "boardDone": "Klaar vir hersiening",
-    "boardRunning": "Besig",
-    "boardIdle": "Ledig",
-    "boardEmpty": "Nog geen terminale nie.",
     "quickReply": "Antwoord…",
     "markSeen": "Merk as gesien",
     "scFocusPane": "Skuif fokus tussen panele",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Vorige / volgende opdrag",
     "scFontSize": "Groter / kleiner / herstel teks",
     "runningFor": "loop {duration}",
+    "alsoChangedIn": "ook verander in {task}",
+    "checks": "Kontroles",
+    "runChecks": "Loop kontroles",
+    "checksPassed": "alles geslaag",
+    "checksFailedCount": "gefaal: {count}",
+    "checkTimedOut": "tyd verstreke",
+    "checkNoOutput": "dit het niks gedruk nie",
+    "runChecksOnDone": "Loop kontroles wanneer 'n taak klaar is",
+    "runChecksOnDoneHint": "Nadat 'n paneel van 'n taak klaar is, loop die opdragte wat hierdie projek as kontroles merk in daardie taak se vouer. Hulle loop buite 'n paneel, sonder enige omgewingstel.",
     "changedFiles": "{count, plural, one {# gewysig} other {# gewysig}}",
     "folderMissing": "Gids nie gevind nie: {path}. Jou tuisgids is eerder oopgemaak.",
     "processExited": "Proses het gestop",
@@ -3448,6 +3975,151 @@
     "openHome": "Open tuisgids",
     "nextWaitingHint": "Spring na die volgende terminaal wat jou nodig het",
     "palettePanes": "Terminaalpanele",
-    "startAgent": "Begin {agent}"
+    "startAgent": "Begin {agent}",
+    "blockExit": "Uitgang {code}",
+    "blockOk": "Geslaag",
+    "blockCopyCommand": "Kopieer opdrag",
+    "blockCopyOutput": "Kopieer uitvoer",
+    "blockRerun": "Voer weer uit",
+    "rerunBusy": "Wag tot die huidige opdrag klaar is",
+    "rerunMultiline": "Opdragte oor meer as een reël kan nie van hier af weer uitgevoer word nie",
+    "rerunNoCommand": "Hierdie dop rapporteer nie die opdragteks nie",
+    "copyLastOutput": "Kopieer laaste uitvoer",
+    "outputCopied": "Uitvoer gekopieer",
+    "commandCopied": "Opdrag gekopieer",
+    "noOutputYet": "Nog geen voltooide opdraguitvoer nie",
+    "scFailedJump": "Vorige / volgende mislukte opdrag",
+    "openFilesIn": "Maak lêers oop in",
+    "openFilesInHint": "Klik op 'n lêerverwysing in die uitvoer (src/app.ts:12) om dit by daardie reël oop te maak.",
+    "editorSystem": "Stelselverstek",
+    "portOpenBrowser": "Maak oop in blaaier",
+    "portOpenApiClient": "Maak oop in API-kliënt",
+    "portCopyUrl": "Kopieer URL",
+    "portUrlCopied": "URL gekopieer",
+    "portsMore": "+{count}",
+    "changesPanel": "Bewaarplekwysigings",
+    "changesTab": "Wysigings",
+    "commitsTab": "Vastleggings",
+    "hideChanges": "Versteek wysigings",
+    "noChanges": "Geen wysigings in hierdie bewaarplek nie.",
+    "noCommits": "Nog geen vastleggings nie.",
+    "notARepo": "Hierdie projekvouer is nie 'n git-bewaarplek nie.",
+    "refresh": "Herlaai",
+    "expandAll": "Vou alle vouers oop",
+    "collapseAll": "Vou alle vouers toe",
+    "staged": "Verhoog",
+    "moreFiles": "en {count} meer",
+    "switchBranchHint": "Tik git switch in die gefokusde terminaal",
+    "linesAdded": "Bygevoeg",
+    "linesDeleted": "Verwyder",
+    "statusModified": "Gewysig",
+    "statusAdded": "Bygevoeg",
+    "statusDeleted": "Verwyder",
+    "statusRenamed": "Herbenoem",
+    "statusUntracked": "Ongemonitor",
+    "statusConflict": "Konflik",
+    "openInFinder": "Wys in Finder",
+    "openIn": "Open in {app}",
+    "openInPick": "Open in…",
+    "prTab": "Trekversoek",
+    "prOpen": "Oop",
+    "prMerged": "Saamgevoeg",
+    "prClosed": "Gesluit",
+    "prChecks": "{passed} geslaag · {failed} gefaal · {pending} hangende",
+    "prConflicting": "Botsings met die basistak",
+    "prOpenPage": "Open die trekversoek-bladsy",
+    "createPr": "Skep PV",
+    "mergePr": "Voeg PV saam",
+    "mergeCommit": "Saamvoegvastlegging",
+    "squashMerge": "Druk saam en voeg saam",
+    "rebaseMerge": "Herbaseer en voeg saam",
+    "prCommandHint": "Tik die gh-opdrag in die gefokusde terminaal",
+    "gitActions": "Git-aksies",
+    "pull": "Trek",
+    "push": "Stoot",
+    "pullAndPush": "Trek en stoot",
+    "updateFrom": "Werk by vanaf {branch}",
+    "mergeLocally": "Voeg plaaslik saam",
+    "viewPr": "Bekyk PV",
+    "archiveWorkspace": "Argiveer taak",
+    "searchTitle": "Soek",
+    "promptTitle": "Stuur 'n opdrag",
+    "promptHint": "Skryf 'n opdrag vir 'n agent sonder om in sy paneel te klik. 'n Besige paneel kry dit wanneer sy beurt eindig.",
+    "promptTarget": "Agentpaneel",
+    "promptPlaceholder": "Wat moet dit doen?",
+    "promptSend": "Stuur",
+    "promptSendWhenIdle": "Stuur wanneer ledig",
+    "promptQueued": "Gehou totdat die paneel vry is",
+    "promptWaiting": "'n Opdrag wag reeds vir hierdie paneel.",
+    "promptCancelQueued": "Kanselleer",
+    "promptNoAgents": "Geen paneel laat loop nog 'n agent nie.",
+    "mentionHint": "Tik @ vir 'n lêer, die laaste mislukte opdrag, 'n gestoorde versoek of 'n tabel.",
+    "mentionFailed": "die opdrag wat pas misluk het",
+    "mentionNone": "Niks stem ooreen nie.",
+    "askAgent": "Vra 'n agent",
+    "commentToAgent": "Lewer kommentaar aan 'n agent",
+    "blockFixWithAgent": "Laat 'n agent dit regmaak",
+    "searchBody": "Vind 'n oop oortjie, open 'n geslote een weer, of soek in hierdie projek se lêers.",
+    "searchPlaceholder": "Tik om te soek",
+    "searchWorkspaces": "Oortjies",
+    "schedules": "Skedules",
+    "schedulesTitle": "Skedules vir {name}",
+    "schedulesBody": "'n Skedule open 'n oortjie en voer sy opdrag op 'n tyd van die dag uit, solank Werkruimtes oop is. Niks loop nadat jy afsluit nie.",
+    "schedulesEmpty": "Nog geen skedules nie.",
+    "scheduleTime": "Tyd",
+    "scheduleEveryDay": "Elke dag",
+    "scheduleEvery": "Elke, in minute",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Elke {minutes} min",
+    "scheduleWorktree": "In sy eie werkboom",
+    "scheduleRunNow": "Loop nou",
+    "repeatPrompt": "Herhaal 'n versoek…",
+    "repeatPromptBody": "Stuur dieselfde versoek elke paar minute na hierdie paneel. 'n Klop land net tussen rondtes, en dit stop wanneer die paneel toemaak.",
+    "repeatUntil": "Stop na, in ure",
+    "scheduleRanAt": "Het {when} geloop",
+    "scheduleRanOk": "Het {when} geloop · reg",
+    "scheduleRanFailed": "Het {when} geloop · afsluitkode {code}",
+    "scheduleToggle": "Loop {name} volgens skedule",
+    "usageTitle": "Agent-gebruik",
+    "usageTooltip": "{agent}: {percent} van sy {window}-perk gebruik, herstel in {when}",
+    "searchIgnoreCase": "Ignoreer hoof- en kleinletters",
+    "searchRegex": "Reguliere uitdrukking",
+    "prState": "Trekversoek: {state}",
+    "searchFiles": "In lêers",
+    "historySection": "Onlangs gesluit",
+    "searchNoResults": "Niks gevind nie",
+    "searchHint": "Onlangs geslote oortjies verskyn hier.",
+    "clearHistory": "Maak geskiedenis skoon",
+    "filesTab": "Lêers",
+    "sortBy": "Sorteer volgens",
+    "sortName": "Naam",
+    "sortModified": "Gewysig",
+    "newFile": "Nuwe lêer",
+    "newFolder": "Nuwe vouer",
+    "showHidden": "Wys versteekte lêers",
+    "hideHidden": "Versteek versteekte lêers",
+    "emptyFolder": "Leë vouer",
+    "unsaved": "Ongestoor",
+    "save": "Stoor",
+    "lineCount": "{count, plural, one {# reël} other {# reëls}}",
+    "lineCol": "Reël {line}, Kol {col}",
+    "fileLoading": "Laai tans…",
+    "fileTooLarge": "Hierdie lêer is te groot om hier oop te maak.",
+    "fileBinary": "Hierdie lêer is binêr.",
+    "openExternally": "Open in die verstektoepassing",
+    "fileChangedOnDisk": "Die lêer het op skyf verander. Stoor weer om dit te oorskryf.",
+    "closeUnsavedBody": "Hierdie lêer het ongestoorde wysigings. Toemaak sal hulle verloor.",
+    "stage": "Verhoog",
+    "unstage": "Onthef",
+    "discardFile": "Verwerp wysigings",
+    "discardBody": "Verwerp jou wysigings aan {file}? Dit kan nie ontdoen word nie.",
+    "discardUntrackedBody": "Skrap {file}? Git hou dit nie dop nie, so dit kan nie ontdoen word nie.",
+    "stagedSection": "Verhoog ({count})",
+    "unstagedSection": "Onverhoog ({count})",
+    "commitMessage": "Vaslegboodskap",
+    "commitStaged": "{count, plural, one {Lê # lêer vas} other {Lê # lêers vas}}",
+    "committed": "{sha} vasgelê",
+    "nothingStaged": "Verhoog eers 'n lêer",
+    "diffView": "Verskil"
   }
 }

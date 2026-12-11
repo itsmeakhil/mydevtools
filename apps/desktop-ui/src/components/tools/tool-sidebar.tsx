@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 // `PanelLeftOpen` draw a panel *and* a chevron inside 16px, which reads as two
 // overlapping icons rather than one control.
 import { PanelLeft } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useIsMobile } from '@/components/hooks/use-mobile'
@@ -473,6 +473,11 @@ export function ToolSidebarLayout({
               style={{ width, display: collapsed ? 'none' : undefined }}
             >
               {panel}
+              {/* eslint-disable jsx-a11y/no-noninteractive-element-interactions,
+                  jsx-a11y/no-noninteractive-tabindex -- the ARIA window-splitter
+                  pattern: a focusable separator that resizes with the arrow keys
+                  (onHandleKeyDown below). Both rules treat every separator as
+                  non-interactive and do not model that case. */}
               <div
                 role="separator"
                 aria-orientation="vertical"
@@ -490,6 +495,8 @@ export function ToolSidebarLayout({
                 onKeyDown={onHandleKeyDown}
                 className="foundation-focus absolute inset-y-0 -end-1 z-10 w-2 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-accent/75 focus-visible:bg-accent"
               />
+              {/* eslint-enable jsx-a11y/no-noninteractive-element-interactions,
+                  jsx-a11y/no-noninteractive-tabindex */}
             </div>
           )}
 

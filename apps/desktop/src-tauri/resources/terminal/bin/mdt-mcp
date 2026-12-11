@@ -1,0 +1,8 @@
+#!/bin/sh
+# MyDevTools Terminal `mdt-mcp`: MCP server for the agent in this pane, served by
+# the app binary. Speaks JSON-RPC on stdio; nothing but MCP messages on stdout.
+if [ -z "$MDT_APP_BIN" ]; then
+  echo "mdt-mcp: MDT_APP_BIN is not set (run it inside a MyDevTools terminal pane)" >&2
+  exit 127
+fi
+exec "$MDT_APP_BIN" mcp "$@"

@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/nav";
 import { useInfiniteScroll } from "@/hooks/use-infinite-scroll";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import useAuth from "@/utils/useAuth";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useDebouncedCallback } from "use-debounce";
 import {
   createCodeSnippetApi,

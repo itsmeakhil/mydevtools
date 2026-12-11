@@ -33,7 +33,44 @@ struct Req {
     lines: Option<usize>,
     until: Option<String>,
     timeout_s: Option<u64>,
+    /// `tool`: which tool to call, and its arguments.
+    tool: Option<String>,
+    args: Option<Value>,
 }
+
+/// Which groups of agent tools a project allows. Everything is off unless the user
+/// turned it on, and `data` is an allow-list of connection ids, never "all".
+#[derive(Deserialize, Clone, Default, Debug, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", default)]
+pub struct ToolGate {
+    pub data: Vec<String>,
+    pub api: bool,
+    pub notes: bool,
+    pub tasks: bool,
+}
+
+impl ToolGate {
+    pub fn allows(&self, group: &str) -> bool {
+        match group {
+            "data" => !self.data.is_empty(),
+            "api" => self.api,
+            "notes" => self.notes,
+            "tasks" => self.tasks,
+            _ => false,
+        }
+    }
+
+    /// Is anything at all on? A project with nothing on presents an empty server.
+    pub fn any(&self) -> bool {
+        ["data", "api", "notes", "tasks"].iter().any(|g| self.allows(g))
+    }
+}
+
+/// A tool may run a query; the app's own cap on that work is 30 s.
+const TOOL_TIMEOUT: Duration = Duration::from_secs(40);
+/// Largest tool result handed back to an agent. Checked here as well as in the
+/// webview: an agent's context is not a place to put a megabyte of rows.
+const MAX_RESULT: usize = 256 * 1024;
 
 fn err(msg: &str) -> Value {
     json!({"error": msg})
@@ -69,6 +106,10 @@ pub async fn handle(st: &Arc<TerminalState>, line: &str) -> Value {
         return err("unknown caller");
     }
     let op = r.op.clone();
+    if op == "tools" || op == "tool" {
+        // Helpers get the tools too: the gate is the project, not the pane.
+        return tools(st, r, op == "tool").await;
+    }
     if op == "run" || op == "list" {
         return blocking(st, move |st| if op == "run" { run(st, r) } else { list(st, &r.caller) }).await;
     }
@@ -90,6 +131,7 @@ pub async fn handle(st: &Arc<TerminalState>, line: &str) -> Value {
             wait(st, &s, &r.id, until, timeout).await
         }
         "read" => json!({"tail": s.tail(r.lines.unwrap_or(TAIL_LINES).clamp(1, 500))}),
+        "send" if s.has_secret(&r.text) => err(SECRET_TEXT),
         "send" => blocking(st, move |st| {
             st.input(&r.id);
             match s.send(r.text.as_bytes()) {
@@ -116,8 +158,81 @@ async fn blocking(st: &Arc<TerminalState>, f: impl FnOnce(&TerminalState) -> Val
     }
 }
 
+/// The caller's project and what it allows. A pane with no project allows nothing.
+fn gate(st: &TerminalState, caller: &str) -> Option<(String, ToolGate)> {
+    let s = st.get(caller).ok()?;
+    let project = s.project_id.clone()?;
+    let gate = st.tool_projects.lock().unwrap().get(&project).cloned().unwrap_or_default();
+    Some((project, gate))
+}
+
+/// `tools` (list) and `tool` (call). Listing is answered here from the gate; a call
+/// goes to the webview, the only side that can decrypt anything or read the app's
+/// own data, and comes back as `{result}`.
+async fn tools(st: &Arc<TerminalState>, r: Req, call: bool) -> Value {
+    let Some((project, gate)) = gate(st, &r.caller) else { return err("no project for this pane") };
+    if !call {
+        return json!({"tools": super::mcp::listing(|g| gate.allows(g))});
+    }
+    let Some(name) = r.tool.as_deref() else { return err("tool required") };
+    // An unknown tool and a tool whose group is off read the same: a project's
+    // enabled groups are all an agent gets to learn.
+    let Some(spec) = super::mcp::tool(name).filter(|s| gate.allows(s.group)) else {
+        // A refusal at the gate never reaches the webview, so it is logged here:
+        // every call an agent makes is in the log, including the ones we say no to.
+        log_call(st, &project, &r.caller, name, "refused", "this project does not allow that tool");
+        return err("no such tool for this project");
+    };
+    let Some(app) = st.app.get() else { return err("the app window is not ready") };
+    let body = json!({
+        "tool": spec.name,
+        "group": spec.group,
+        "args": r.args.clone().unwrap_or(Value::Null),
+        "projectId": project,
+        "pane": r.caller,
+        // The webview enforces the same cap; sending it keeps the two in step.
+        "maxBytes": MAX_RESULT,
+        // Only the ids the user allowed, so the webview never has to guess.
+        "connections": gate.data,
+    });
+    let asked = {
+        use tauri::Manager;
+        let broker = app.state::<super::broker::Broker>();
+        broker.ask_value(app, "tool", body, TOOL_TIMEOUT).await
+    };
+    match asked {
+        // The webview never answered, so it logged nothing: the log says so here. The call
+        // may still be running there, and a retried write would then land twice.
+        Err(e) if e == "timed out" => {
+            log_call(st, &project, &r.caller, spec.name, "error", "timed out");
+            err("timed out; it may still finish, so check before repeating a change")
+        }
+        Err(e) => err(&e),
+        Ok(v) => {
+            let text = v.to_string();
+            if text.len() > MAX_RESULT {
+                return err("result too large");
+            }
+            json!({"result": v})
+        }
+    }
+}
+
+/// One row in the agent activity log, for a call the webview never logged itself.
+fn log_call(st: &TerminalState, project: &str, pane: &str, tool: &str, outcome: &str, summary: &str) {
+    if let Some(app) = st.app.get() {
+        use tauri::Manager;
+        let _ = crate::router::agent_activity::log(
+            &app.state::<crate::state::AppState>(),
+            &json!({ "projectId": project, "paneId": pane, "tool": tool, "outcome": outcome, "summary": summary }),
+        );
+    }
+}
+
 // ponytail: one global lock makes check-then-spawn atomic; per-caller locks if run ever gets hot.
 static RUN: Mutex<()> = Mutex::new(());
+
+const SECRET_TEXT: &str = "text contains a masked secret";
 
 fn run(st: &TerminalState, r: Req) -> Value {
     let _g = RUN.lock().unwrap_or_else(|e| e.into_inner());
@@ -133,11 +248,15 @@ fn run(st: &TerminalState, r: Req) -> Value {
     if r.command.trim().is_empty() {
         return err("command required");
     }
+    // Typed into the helper, an expanded secret would be echoed and saved in its shell history.
+    if caller.has_secret(&r.command) {
+        return err(SECRET_TEXT);
+    }
     if st.children(&r.caller).iter().filter(|c| st.is_live(c)).count() >= MAX_CHILDREN {
         return err(&format!("helper limit reached ({MAX_CHILDREN})"));
     }
     let cwd = match &r.worktree {
-        Some(task) => match super::git::worktree_add(Path::new(&caller.cwd()), task) {
+        Some(task) => match super::git::worktree_add(Path::new(&caller.cwd()), task, Default::default()) {
             Ok(w) => w.path,
             Err(e) => return err(&e),
         },
@@ -319,20 +438,33 @@ pub fn start(hook_socket: &Path, st: Arc<TerminalState>) -> PathBuf {
     path
 }
 
-/// UI pref: may agents in this project's panes start helper panes?
+/// UI prefs of a project: helper panes, and which agent tool groups are allowed.
+/// Mirrored here so a disabled group is refused before the webview is asked.
 #[tauri::command]
-pub fn terminal_set_project_prefs(state: tauri::State<'_, Arc<TerminalState>>, project_id: String, agents_can_spawn: bool) {
-    let mut set = state.spawn_projects.lock().unwrap();
-    if agents_can_spawn {
-        set.insert(project_id);
-    } else {
-        set.remove(&project_id);
+pub fn terminal_set_project_prefs(
+    state: tauri::State<'_, Arc<TerminalState>>,
+    project_id: String,
+    agents_can_spawn: bool,
+    agent_tools: Option<ToolGate>,
+) {
+    {
+        let mut set = state.spawn_projects.lock().unwrap();
+        if agents_can_spawn {
+            set.insert(project_id.clone());
+        } else {
+            set.remove(&project_id);
+        }
+    }
+    let mut tools = state.tool_projects.lock().unwrap();
+    match agent_tools.filter(ToolGate::any) {
+        Some(g) => drop(tools.insert(project_id, g)),
+        None => drop(tools.remove(&project_id)),
     }
 }
 
 // ---- `mdt-term`: the client side. std + serde_json only; never touches Tauri. ----
 
-const SKILL: &str = "\
+pub const SKILL: &str = "\
 mdt-term: run helper terminal panes from this pane
 
 Use helpers for independent subtasks that can run in parallel: a long test run,
@@ -450,7 +582,7 @@ fn exit_code(op: &str, v: &Value) -> i32 {
 }
 
 #[cfg(unix)]
-fn send_request(path: &str, req: &Value, wait: Duration) -> Result<Value, String> {
+pub fn send_request(path: &str, req: &Value, wait: Duration) -> Result<Value, String> {
     use std::io::{BufRead, BufReader, Write};
     let mut s = std::os::unix::net::UnixStream::connect(path).map_err(|e| format!("can't reach the terminal control socket: {e}"))?;
     s.set_read_timeout(Some(wait)).and_then(|_| s.set_write_timeout(Some(OP_TIMEOUT))).map_err(|e| e.to_string())?;
@@ -461,7 +593,7 @@ fn send_request(path: &str, req: &Value, wait: Duration) -> Result<Value, String
 }
 
 #[cfg(not(unix))]
-fn send_request(_: &str, _: &Value, _: Duration) -> Result<Value, String> {
+pub fn send_request(_: &str, _: &Value, _: Duration) -> Result<Value, String> {
     Err("mdt-term needs a Unix socket".into())
 }
 
@@ -544,6 +676,84 @@ mod tests {
         json!({"error": "not your pane"})
     }
 
+    /// The gate is the project's, and a project with nothing on presents an empty server.
+    #[tokio::test]
+    async fn agent_tools_are_off_until_the_project_turns_them_on() {
+        let st = state();
+        pane(&st, "a", Some("p"));
+        pane(&st, "loose", None);
+
+        assert_eq!(call(&st, "a", "tools", json!({})).await, json!({"tools": []}));
+        assert_eq!(
+            call(&st, "a", "tool", json!({"tool": "tasks_list"})).await,
+            err("no such tool for this project")
+        );
+        // A pane that belongs to no project has no gate to read.
+        assert_eq!(call(&st, "loose", "tools", json!({})).await, err("no project for this pane"));
+
+        let gate = ToolGate { tasks: true, ..Default::default() };
+        st.tool_projects.lock().unwrap().insert("p".into(), gate);
+        let listed = call(&st, "a", "tools", json!({})).await;
+        assert_eq!(listed["tools"][0]["name"], "tasks_list");
+        // The whole tasks group, and nothing from any other.
+        assert_eq!(listed["tools"].as_array().unwrap().len(), 4);
+        // Enabled, but still refused for a tool that does not exist.
+        assert_eq!(call(&st, "a", "tool", json!({"tool": "drop_table"})).await, err("no such tool for this project"));
+        assert_eq!(call(&st, "a", "tool", json!({})).await, err("tool required"));
+        // Enabled and real: it reaches the point where the webview would be asked.
+        assert_eq!(call(&st, "a", "tool", json!({"tool": "tasks_list"})).await, err("the app window is not ready"));
+
+        // Another pane's token is no way in, same as every other op.
+        let stolen = json!({"token": st.ctl_token("loose"), "caller": "a", "op": "tools"});
+        assert_eq!(handle(&st, &stolen.to_string()).await, err("bad token"));
+        st.kill_all();
+    }
+
+    /// A pane's tools are its own project's. The project is read from the pane the
+    /// token authenticates, never from the request, so a token for a pane in one
+    /// project cannot reach a tool another project enabled.
+    #[tokio::test]
+    async fn a_panes_tools_come_from_its_own_project() {
+        let st = state();
+        pane(&st, "a", Some("p-data"));
+        pane(&st, "b", Some("p-tasks"));
+        {
+            let mut gates = st.tool_projects.lock().unwrap();
+            gates.insert("p-data".into(), ToolGate { data: vec!["conn-1".into()], ..Default::default() });
+            gates.insert("p-tasks".into(), ToolGate { tasks: true, ..Default::default() });
+        }
+
+        let names = |v: &Value| {
+            v["tools"].as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap().to_string()).collect::<Vec<_>>()
+        };
+        let a = call(&st, "a", "tools", json!({})).await;
+        assert_eq!(names(&a), ["db_list_connections", "db_schema", "db_query", "db_find", "db_explain"]);
+        let b = call(&st, "b", "tools", json!({})).await;
+        assert_eq!(names(&b), ["tasks_list", "todo_list", "todo_add", "todo_update"]);
+
+        // Each pane is refused the other project's tool, and the same way an
+        // unknown tool is refused: which groups a project has on stays private.
+        assert_eq!(call(&st, "a", "tool", json!({"tool": "tasks_list"})).await, err("no such tool for this project"));
+        assert_eq!(call(&st, "b", "tool", json!({"tool": "db_query"})).await, err("no such tool for this project"));
+        // b's own tool reaches the webview hop, so the gate is what differs.
+        assert_eq!(call(&st, "b", "tool", json!({"tool": "tasks_list"})).await, err("the app window is not ready"));
+        st.kill_all();
+    }
+
+    #[test]
+    fn a_gate_with_nothing_on_allows_nothing() {
+        let off = ToolGate::default();
+        assert!(!off.any());
+        for g in ["data", "api", "notes", "tasks", "", "secrets"] {
+            assert!(!off.allows(g), "{g} is off by default");
+        }
+        // `data` is an allow-list: an empty list is off, not "all".
+        assert!(!ToolGate { data: vec![], ..Default::default() }.any());
+        let some = ToolGate { data: vec!["conn-1".into()], notes: true, ..Default::default() };
+        assert!(some.any() && some.allows("data") && some.allows("notes"));
+        assert!(!some.allows("api") && !some.allows("tasks") && !some.allows("anything-else"));
+    }
+
     #[tokio::test]
     async fn rejects_bad_token_and_unknown_caller() {
         let st = state();
@@ -578,8 +788,8 @@ mod tests {
         assert_eq!(handle(&st, &launch).await, bad_token, "the shared hook token is not a ctl token");
         assert_eq!(call(&st, "b", "list", json!({})).await, json!([]));
         // Each pane is handed its own token.
-        let l = crate::terminal::env::Launch { res_dir: "/r".into(), socket: "/h".into(), ctl_socket: "/c".into(), settings: "/s".into() };
-        let env = l.pane_env("a", &st.token, &st.ctl_token("a"));
+        let l = crate::terminal::env::Launch { res_dir: "/r".into(), socket: "/h".into(), ctl_socket: "/c".into(), settings: "/s".into(), mcp_config: "/m.json".into() };
+        let env = l.pane_env("a", &st.token, &st.ctl_token("a"), false);
         let got = env.iter().find(|(k, _)| k == "MDT_CTL_TOKEN").map(|(_, v)| v.as_str());
         assert_eq!(got, Some(st.ctl_token("a").as_str()));
         assert_eq!(got.unwrap().len(), 64);
@@ -607,8 +817,8 @@ mod tests {
         let st = state();
         pane(&st, "a", Some("p"));
         pane(&st, "b", Some("p"));
-        let l = crate::terminal::env::Launch { res_dir: "/r".into(), socket: "/h".into(), ctl_socket: "/c".into(), settings: "/s".into() };
-        let env: std::collections::HashMap<_, _> = l.pane_env("a", &st.token, &st.ctl_token("a")).into_iter().collect();
+        let l = crate::terminal::env::Launch { res_dir: "/r".into(), socket: "/h".into(), ctl_socket: "/c".into(), settings: "/s".into(), mcp_config: "/m.json".into() };
+        let env: std::collections::HashMap<_, _> = l.pane_env("a", &st.token, &st.ctl_token("a"), false).into_iter().collect();
         let (hook, mine) = (&env["MDT_HOOK_TOKEN"], &env["MDT_CTL_TOKEN"]);
         let sha = |s: String| Sha256::digest(s).iter().map(|b| format!("{b:02x}")).collect::<String>();
         let forged = [
@@ -669,7 +879,7 @@ mod tests {
         st.shell = "/bin/bash".into();
         let st = Arc::new(st);
         let res = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources");
-        let _ = st.launch.set(crate::terminal::env::Launch { res_dir: res, socket: "/nonexistent/h".into(), ctl_socket: "/nonexistent/c".into(), settings: "/nonexistent/s".into() });
+        let _ = st.launch.set(crate::terminal::env::Launch { res_dir: res, socket: "/nonexistent/h".into(), ctl_socket: "/nonexistent/c".into(), settings: "/nonexistent/s".into(), mcp_config: "/nonexistent/m.json".into() });
         with_status(&st);
         opt_in(&st, "p");
         pane(&st, "a", Some("p"));
@@ -767,6 +977,31 @@ mod tests {
         // Opting out stops new helpers.
         st.spawn_projects.lock().unwrap().remove("p");
         assert_eq!(call(&st, "a", "run", json!({"command": "sleep 30"})).await, off);
+        st.kill_all();
+    }
+
+    /// An expanded secret typed into a helper would be echoed and saved in its shell history.
+    #[tokio::test]
+    async fn run_and_send_refuse_text_holding_a_secret() {
+        let st = state();
+        opt_in(&st, "p");
+        let req = SpawnRequest {
+            id: "a".into(),
+            cwd: "/tmp".into(),
+            cols: 80,
+            rows: 24,
+            project_id: Some("p".into()),
+            mask: [("GH".to_string(), "ghp_abcdefgh".to_string())].into(),
+            ..Default::default()
+        };
+        let env = vec![("GH".to_string(), "ghp_abcdefgh".to_string())];
+        st.spawn(req, env, vec!["/bin/sh".into(), "-c".into(), "sleep 30".into()]).unwrap();
+        let refused = json!({"error": "text contains a masked secret"});
+        assert_eq!(call(&st, "a", "run", json!({"command": "curl -H 'x: ghp_abcdefgh'"})).await, refused);
+        assert!(st.children("a").is_empty(), "no helper spawned");
+        let h = run(&st, "a", "sleep 30").await;
+        assert_eq!(call(&st, "a", "send", json!({"id": h, "text": "echo ghp_abcdefgh\r"})).await, refused);
+        assert_eq!(call(&st, "a", "send", json!({"id": h, "text": "true\r"})).await, json!({"ok": true}));
         st.kill_all();
     }
 

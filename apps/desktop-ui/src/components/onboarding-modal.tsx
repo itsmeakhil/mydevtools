@@ -31,7 +31,7 @@ import {
 import { sidebarData } from "@/components/sidebar/data/sidebar-data"
 import type { NavLink, NavCollapsible } from "@/components/sidebar/types"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 // ── Tool category icons by title ──────────────────────────────────────────────
 

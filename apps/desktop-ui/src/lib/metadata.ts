@@ -1,12 +1,16 @@
-import { Metadata } from 'next'
-
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mydevtools.tech'
-
-function ogImageUrl(title: string, description: string): string {
-    return `${baseUrl}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
-}
-
-/** SEO + structured data; optional `aiSummary` adds an answer-first line for AI/search snippets. */
+/**
+ * Titles, descriptions and keywords for the tool set.
+ *
+ * This was the marketing site's SEO metadata module. The desktop app is not a
+ * web page: it has no <head> to populate, no OpenGraph images and no canonical
+ * URLs, so only the plain tool copy survives here — consumed by
+ * lib/tool-categories.ts for the dashboard and search. The SEO generators
+ * (generateToolMetadata, generatePageMetadata, toolSeoTitle, siteMetadata)
+ * lived and died with the Next route layouts; apps/web keeps its own.
+ *
+ * `keywords` and `aiSummary` are search-era leftovers kept because the
+ * dashboard's fuzzy search reads them.
+ */
 export interface ToolMetadataEntry {
     title: string
     description: string
@@ -16,11 +20,11 @@ export interface ToolMetadataEntry {
 
 // Tool metadata definitions
 export const toolsMetadata: Record<string, ToolMetadataEntry> = {
-    'terminal': {
-        title: 'Terminal',
-        description: 'A terminal organized by project, with tabs, split panes, git branch at a glance and a "Needs you" inbox for Claude Code sessions waiting on input.',
-        keywords: ['terminal', 'terminal emulator', 'split panes', 'claude code', 'developer terminal', 'project terminal'],
-        aiSummary: 'Desktop terminal grouped by project folder: tabs and split panes per project, git branch and changed-file count, and a "Needs you" list that surfaces Claude Code sessions waiting for input. Runs locally on your device.',
+    'workspaces': {
+        title: 'Workspaces',
+        description: 'One workspace per project: shell tabs and split panes, the changed files and commits of the repo beside them, and a "Needs you" inbox for Claude Code sessions waiting on input.',
+        keywords: ['workspace', 'terminal', 'split panes', 'git changes', 'claude code', 'coding agent', 'project workspace'],
+        aiSummary: 'Desktop workspaces grouped by project folder: shell tabs and split panes per project, a side panel with the repo\'s branch, changed files and recent commits, and a "Needs you" list that surfaces Claude Code sessions waiting for input. Runs locally on your device.',
     },
     'to-do': {
         title: 'Task Manager',
@@ -64,11 +68,11 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         keywords: ['email validator', 'email verification', 'mx record check', 'email syntax', 'validate email'],
         aiSummary: 'Validate email addresses with RFC 5322 syntax check and MX record lookup — answers "check if email address is valid online" or "email validator with MX check".',
     },
-    'json-formatter': {
-        title: 'JSON Editor',
-        description: 'Format, validate, and edit JSON data with text and tree views. Supports JSONPath queries.',
-        keywords: ['json editor', 'json formatter', 'json validator', 'edit json', 'jsonpath'],
-        aiSummary: 'If you need a free JSON formatter or validator in the browser (like “pretty print JSON online”), MyDevTools JSON Editor formats invalid JSON, validates syntax, and supports JSONPath — no upload required for local editing.',
+    'json-studio': {
+        title: 'JSON Studio',
+        description: 'Format, validate, repair, and explore JSON as text, an editable tree, or an interactive node graph. Runs entirely on your device.',
+        keywords: ['json studio', 'json editor', 'json formatter', 'json validator', 'json visualizer', 'json to graph', 'repair json'],
+        aiSummary: 'JSON Studio is an offline JSON workbench in the MyDevTools desktop app: format, minify, sort keys, repair broken JSON, edit it as a tree, and explore it as a searchable node graph with PNG/SVG export. Nothing leaves your device.',
     },
     'api-client': {
         title: 'API Client',
@@ -94,137 +98,4 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         keywords: ['code snippets', 'snippet manager', 'syntax highlighting', 'paste bin', 'developer snippets', 'monaco editor'],
         aiSummary: 'Save and organize code snippets with Monaco syntax highlighting and auto language detection. Format JSON/SQL, copy with one click. Answers "code snippet manager online" or "developer snippet organizer".',
     },
-    'json-visualizer': {
-        title: 'JSON Visualizer',
-        description: 'Visualize JSON as an interactive node graph — pan, zoom, collapse, search, view arrays as tables, and export the diagram as PNG or SVG.',
-        keywords: ['json visualizer', 'json viewer online', 'json to graph', 'visualize json', 'json crack alternative', 'json tree viewer', 'json diagram', 'json to table'],
-        aiSummary: 'Paste JSON and see it as an interactive node graph: pan, zoom, expand/collapse subtrees, search keys and values, copy the JSONPath of any node, view arrays of objects as a table, and export the diagram as PNG or SVG. A free JSON Crack alternative with no file-size paywall. Runs entirely in your browser — nothing is uploaded.',
-    },
-}
-
-function toolMetaDescription(tool: ToolMetadataEntry): string {
-    const primary = tool.aiSummary ?? tool.description
-    const suffix = ' Online developer tools on MyDevTools; runs in your browser.'
-    const max = 165
-    if (primary.length + suffix.length <= max) return primary + suffix
-    return (primary.slice(0, max - suffix.length - 1).trimEnd() + '…' + suffix).slice(0, max)
-}
-
-export function toolSeoTitle(tool: ToolMetadataEntry): string {
-    const primaryKeyword = tool.keywords.find((keyword) => /formatter|decoder|tester|generator|validator|converter|client|parser/i.test(keyword)) ?? tool.title
-    const label = primaryKeyword
-        .split(/\s+/)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-        .join(' ')
-    return `Free ${label} Online`
-}
-
-// Generate metadata for a tool page
-export function generateToolMetadata(toolSlug: string): Metadata {
-    const tool = toolsMetadata[toolSlug]
-
-    if (!tool) {
-        return {
-            title: 'Developer Tool - MyDevTools',
-            description: 'Desktop developer tools and utilities.',
-        }
-    }
-
-    const image = ogImageUrl(tool.title, tool.description)
-    const metaDescription = toolMetaDescription(tool)
-    const title = toolSeoTitle(tool)
-
-    return {
-        title,
-        description: metaDescription,
-        authors: [{ name: 'MyDevTools', url: baseUrl }],
-        creator: 'MyDevTools',
-        publisher: 'MyDevTools',
-        category: 'technology',
-        robots: {
-            index: true,
-            follow: true,
-            googleBot: {
-                index: true,
-                follow: true,
-                'max-video-preview': -1,
-                'max-image-preview': 'large',
-                'max-snippet': -1,
-            },
-        },
-        openGraph: {
-            title: `${title} | MyDevTools`,
-            description: metaDescription,
-            url: `${baseUrl}/tools/${toolSlug}`,
-            siteName: 'MyDevTools',
-            type: 'website',
-            locale: 'en_US',
-            images: [
-                {
-                    url: image,
-                    width: 1200,
-                    height: 630,
-                    alt: `${tool.title} — ${tool.description.slice(0, 80)}`,
-                },
-            ],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            site: '@mydevtools',
-            title: `${title} | MyDevTools`,
-            description: metaDescription,
-            images: [image],
-            creator: '@mydevtools',
-        },
-        alternates: {
-            canonical: `${baseUrl}/tools/${toolSlug}`,
-        },
-    }
-}
-
-// Generate metadata for non-tool pages (dashboard, etc.)
-export function generatePageMetadata(opts: {
-    title: string
-    description: string
-    path: string
-}): Metadata {
-    const image = ogImageUrl(opts.title, opts.description)
-    return {
-        title: opts.title,
-        description: opts.description,
-        openGraph: {
-            title: `${opts.title} | MyDevTools`,
-            description: opts.description,
-            url: `${baseUrl}${opts.path}`,
-            siteName: 'MyDevTools',
-            type: 'website',
-            images: [
-                {
-                    url: image,
-                    width: 1200,
-                    height: 630,
-                    alt: opts.title,
-                },
-            ],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: `${opts.title} | MyDevTools`,
-            description: opts.description,
-            images: [image],
-            creator: '@mydevtools',
-        },
-        alternates: {
-            canonical: `${baseUrl}${opts.path}`,
-        },
-    }
-}
-
-// Base site metadata
-export const siteMetadata = {
-    name: 'MyDevTools',
-    title: 'MyDevTools — Offline API Client, Database Client & Dev Tools',
-    description: 'Offline developer workstation: API client, SQL, MongoDB and Redis clients, encrypted vault and core dev tools (JSON formatter, JWT decoder, regex tester). Local-first.',
-    url: baseUrl,
-    ogImage: ogImageUrl('MyDevTools — Developer Toolkit', 'API client, SQL, MongoDB and Redis clients and an encrypted vault in one desktop workspace. Offline, privacy-first.'),
 }

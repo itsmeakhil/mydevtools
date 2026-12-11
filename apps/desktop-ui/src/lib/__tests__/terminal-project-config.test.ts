@@ -57,4 +57,36 @@ describe("project terminal config", () => {
     const h = parseProjectConfig(JSON.stringify({ version: 1, workspaces: [{ name: "w", layout: huge }] }))
     expect(h.ok && h.config.workspaces![0].layout).toMatchObject({ sizes: [50, 50] })
   })
+
+  it("keeps a command's check flag, and only when it is a boolean", () => {
+    const text = serializeProjectConfig({
+      version: 1,
+      commands: [{ name: "Tests", command: "npm test", check: true }, { name: "Dev", command: "npm run dev" }],
+    })
+    expect(text).toContain('"check": true')
+    const back = parseProjectConfig(text)
+    expect(back.ok && back.config.commands).toEqual([
+      { name: "Tests", command: "npm test", check: true },
+      { name: "Dev", command: "npm run dev" },
+    ])
+    // false is the default, so it is dropped rather than written back.
+    const off = parseProjectConfig(JSON.stringify({ version: 1, commands: [{ name: "a", command: "b", check: false }] }))
+    expect(off.ok && off.config.commands).toEqual([{ name: "a", command: "b" }])
+    expect(parseProjectConfig(JSON.stringify({ version: 1, commands: [{ name: "a", command: "b", check: "yes" }] })).ok).toBe(false)
+  })
+
+  it("round-trips the worktree setup and teardown, and rejects hidden characters in them", () => {
+    const text = serializeProjectConfig({ version: 1, worktree: { setup: "pnpm install", teardown: "docker compose down" } })
+    const back = parseProjectConfig(text)
+    expect(back.ok && back.config.worktree).toEqual({ setup: "pnpm install", teardown: "docker compose down" })
+    expect(back.ok && serializeProjectConfig(back.config)).toBe(text)
+    // One of the two is enough; an empty block is dropped rather than written back.
+    const only = parseProjectConfig(JSON.stringify({ version: 1, worktree: { teardown: "make clean" } }))
+    expect(only.ok && only.config.worktree).toEqual({ teardown: "make clean" })
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: {} })).ok).toBe(true)
+    expect(serializeProjectConfig({ version: 1, worktree: {} })).not.toContain("worktree")
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: { setup: "a​b" } })).ok).toBe(false)
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: { setup: ["a"] } })).ok).toBe(false)
+    expect(parseProjectConfig(JSON.stringify({ version: 1, worktree: "pnpm i" })).ok).toBe(false)
+  })
 })

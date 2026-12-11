@@ -1,7 +1,7 @@
 import { toolsMetadata } from '@/lib/metadata'
 
 export const toolCategoryMap: Record<string, string> = {
-  terminal: 'Developer',
+  workspaces: 'Developer',
   notes: 'Productivity',
   'snippet-manager': 'Productivity',
   'to-do': 'Productivity',
@@ -10,8 +10,7 @@ export const toolCategoryMap: Record<string, string> = {
   'environment-manager': 'Security',
   'password-manager': 'Security',
   'secure-files': 'Security',
-  'json-formatter': 'Formatters',
-  'json-visualizer': 'Formatters',
+  'json-studio': 'Formatters',
   'api-client': 'Network & API',
   'data-explorer': 'Database',
   's3-drive': 'Database',

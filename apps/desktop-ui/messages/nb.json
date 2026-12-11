@@ -5,7 +5,7 @@
     "apiClient": "API-klient",
     "passwordManager": "Passordbehandler",
     "environmentManager": "Miljøbehandler",
-    "jsonFormatter": "JSON-formaterer",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-postvalidering",
     "nosqlExplorer": "Databaseutforsker",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kodeutdrag",
     "secureFiles": "Filer",
-    "terminal": "Terminal"
+    "workspaces": "Arbeidsområder"
   },
   "Help": {
     "title": "Hjelp og dokumentasjon",
@@ -299,16 +299,7 @@
       "evening": "God kveld"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Velkommen tilbake",
-    "welcomeBackNamed": "Velkommen tilbake, {name}",
-    "tagline": "Hva vil du bygge i dag?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Verktøy",
-      "favorites": "Favoritter",
-      "pinned": "Festet",
-      "recent": "Nylig brukt"
-    },
     "sections": {
       "recentlyUsed": "Nylig brukt",
       "favorites": "Favoritter",
@@ -362,9 +353,9 @@
         "title": "E-postvalidering",
         "description": "Verifiser og valider e-postadresser."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formater, reparer og utforsk JSON som tekst, tre eller graf."
       },
       "snippetManager": {
         "title": "Kodeutdrag",
@@ -374,8 +365,8 @@
         "title": "Filer",
         "description": "Krypter filer og mapper til maskerte .mydt-objekter; bla gjennom og forhåndsvis dem etter opplåsing."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Arbeidsområder",
         "description": "Terminaler per prosjekt med faner, delte ruter og en «Trenger deg»-liste for Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Favorittverktøy",
       "toolsWithUsage": "Verktøy med bruksstatistikk"
     },
-    "noResults": "Ingen verktøy samsvarer med søket ditt",
-    "noResultsHint": "Prøv et annet søkeord eller fjern filteret.",
-    "filterAll": "Alle",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Se alle verktøy",
+    "browseAllHint": "Utforsk hele verktøysettet etter kategori",
+    "backToHome": "Tilbake til start",
+    "startHere": "Start her",
+    "continue": {
+      "title": "Fortsett der du slapp",
+      "request": "Forespørsel",
+      "note": "Notat",
+      "task": "Oppgave",
+      "connection": "Tilkobling"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Tøm søk",
       "foundTasks": "Fant {count} {count, plural, one {oppgave} other {oppgaver}}",
       "filterByAllAria": "Filtrer etter alle",
-      "filterByStatusAria": "Filtrer etter {status}"
+      "filterByStatusAria": "Filtrer etter {status}",
+      "showArchived": "Vis arkiverte",
+      "hideArchived": "Skjul arkiverte",
+      "archived": "Arkivert",
+      "archive": "Arkiv",
+      "shortcutsHint": "/ søk · C legg til · J/K flytt · ? alle snarveier",
+      "filter": "Filter",
+      "status": "Status",
+      "priority": "Prioritet",
+      "label": "Etikett",
+      "project": "Prosjekt",
+      "clear": "Tøm",
+      "saveView": "Lagre visning",
+      "deleteView": "Slett visningen «{name}»",
+      "viewName": "Navn på visning",
+      "viewsHeading": "Visninger",
+      "more": "Flere handlinger",
+      "save": "Lagre",
+      "removeFilter": "Fjern filteret {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Kopiert!",
       "deleteTask": "Slett oppgave",
       "statusHeading": "Status",
-      "editTaskAria": "Rediger oppgave"
+      "editTaskAria": "Rediger oppgave",
+      "startTimer": "Start tidtaker",
+      "stopTimer": "Stopp tidtaker",
+      "archive": "Arkiver",
+      "restore": "Gjenopprett",
+      "selectAria": "Merk {title}"
     },
     "editDialog": {
       "title": "Rediger oppgave",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Legg til en deloppgave...",
       "cancel": "Avbryt",
       "saving": "Lagrer...",
-      "saveChanges": "Lagre endringer"
+      "saveChanges": "Lagre endringer",
+      "tagColorAria": "Etikettfarge",
+      "lowContrast": "Lav kontrast ({ratio}:1): hvit etikettekst kan være vanskelig å lese. Sikt mot 4.5:1 eller mer.",
+      "errors": {
+        "titleRequired": "Tittel er påkrevd",
+        "titleTooLong": "Maks. 200 tegn",
+        "descriptionTooLong": "Maks. 2000 tegn",
+        "wholeNumber": "Må være et heltall",
+        "positive": "Må være positivt"
+      }
     },
     "export": {
       "title": "Eksporter oppgaver",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Prosjekt oppdatert",
       "projectUpdateFailedTitle": "Kunne ikke oppdatere prosjekt",
       "projectDeletedTitle": "Prosjekt slettet",
-      "projectDeleteFailedTitle": "Kunne ikke slette prosjekt"
+      "projectDeleteFailedTitle": "Kunne ikke slette prosjekt",
+      "tasksDeletedTitle": "Slettede oppgaver: {count}"
+    },
+    "due": {
+      "overdue": "Forfalt",
+      "today": "I dag",
+      "tomorrow": "I morgen",
+      "inDays": "{days} d",
+      "daysAgo": "for {days} d siden",
+      "tooltip": "Frist: {date}"
+    },
+    "palette": {
+      "clearFilters": "Fjern alle filtre",
+      "listView": "Bytt til listevisning",
+      "boardView": "Bytt til tavlevisning"
+    },
+    "projects": {
+      "manage": "Administrer prosjekter",
+      "newName": "Navn på nytt prosjekt",
+      "namePlaceholder": "f.eks. Jobb, Privat",
+      "colorAria": "Prosjektfarge",
+      "add": "Legg til prosjekt",
+      "empty": "Ingen prosjekter ennå.",
+      "save": "Lagre",
+      "cancel": "Avbryt",
+      "editAria": "Rediger {name}",
+      "deleteAria": "Slett {name}",
+      "deleteTitle": "Slette «{name}»?",
+      "deleteBody": "Oppgavene blir, uten prosjekt.",
+      "deleteConfirm": "Slett prosjekt"
+    },
+    "shortcuts": {
+      "title": "Hurtigtaster",
+      "navigate": "Naviger",
+      "next": "Neste oppgave",
+      "previous": "Forrige oppgave",
+      "open": "Åpne oppgave",
+      "search": "Søk",
+      "clear": "Fjern markering eller søk",
+      "create": "Opprett",
+      "quickCreate": "Rask tilføyelse i listen",
+      "fullCreate": "Ny oppgave med alle felt",
+      "edit": "Rediger",
+      "select": "Merk oppgave",
+      "selectAll": "Merk alle",
+      "status": "Status",
+      "priority": "Prioritet",
+      "dueDate": "Frist",
+      "labels": "Etiketter",
+      "delete": "Slett",
+      "save": "Lagre i panelet"
+    },
+    "picker": {
+      "statusPlaceholder": "Endre status…",
+      "priorityPlaceholder": "Angi prioritet…",
+      "duePlaceholder": "Angi frist…",
+      "labelsPlaceholder": "Legg til eller fjern etiketter…",
+      "noMatches": "Ingen treff.",
+      "nextWeek": "Neste uke",
+      "noDueDate": "Ingen frist",
+      "pickDate": "Velg en dato",
+      "createLabel": "Opprett etiketten «{name}»"
+    },
+    "bulk": {
+      "selected": "Merket: {count}",
+      "archive": "Arkiver / gjenopprett",
+      "clear": "Fjern markering",
+      "deleteTitle": "Slette merkede oppgaver ({count})?",
+      "deleteBody": "Dette kan ikke angres.",
+      "cancel": "Avbryt"
+    },
+    "quickCreate": {
+      "placeholder": "Oppgavetittel",
+      "hint": "Enter legger til · ⌘/Ctrl+Enter for alle felt · Esc lukker"
+    },
+    "assignee": {
+      "assign": "Tildel",
+      "assignedTo": "Tildelt {name}",
+      "unassigned": "Ikke tildelt",
+      "assignTo": "Tildel til…",
+      "loading": "Laster…",
+      "noMembers": "Fant ingen medlemmer."
+    },
+    "lazy": {
+      "loadFailed": "Kunne ikke laste denne delen. Appen kan ha blitt oppdatert siden du åpnet den.",
+      "reload": "Last inn på nytt"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "i {parentTitle}",
       "untitled": "Uten tittel",
       "addSubPage": "Legg til underside",
-      "delete": "Slett",
-      "deleteConfirmTitle": "Slette notat?",
-      "deleteConfirmDescription": "Er du sikker på at du vil slette «{title}»? Denne handlingen kan ikke angres.",
       "cancel": "Avbryt",
-      "confirmDelete": "Slett",
       "noteOptionsAria": "Notatalternativer",
-      "hideSidebarAria": "Skjul sidepanel"
+      "hideSidebarAria": "Skjul sidepanel",
+      "expand": "Utvid",
+      "collapse": "Skjul",
+      "changeIcon": "Bytt ikon",
+      "unpin": "Løsne",
+      "pinToTop": "Fest øverst",
+      "duplicate": "Dupliser",
+      "moveTo": "Flytt til…",
+      "sortNotes": "Sorter notater",
+      "sortCreated": "Opprettet",
+      "sortUpdated": "Sist endret",
+      "sortTitle": "Tittel",
+      "ascending": "Stigende",
+      "descending": "Synkende",
+      "clearSearch": "Tøm søk",
+      "pinnedHeading": "Festet",
+      "newNote": "Nytt notat",
+      "importMd": "Importer Markdown",
+      "importTooLarge": "{name} er større enn 5 MB",
+      "trash": "Papirkurv",
+      "trashConfirmTitle": "Flytte til papirkurven?",
+      "trashConfirmDescription": "«{title}» flyttes til papirkurven. Du kan gjenopprette den derfra.",
+      "subpagesToTrash": "Undersider som følger med: {count}",
+      "moveToTrash": "Flytt til papirkurven",
+      "movedToTrash": "Flyttet til papirkurven",
+      "undo": "Angre"
     },
     "editor": {
       "emptyState": "Velg et notat eller opprett et nytt for å komme i gang.",
@@ -683,11 +819,68 @@
       "searchHint": "for å søke",
       "focusHint": "fokusmodus",
       "notePath": "Notatsti",
-      "export": "Eksporter"
+      "export": "Eksporter",
+      "chooseTemplate": "Velg en mal",
+      "noSuchNote": "Ingen notater med tittelen «{title}»",
+      "placeholder": "Skriv noe, trykk / for kommandoer, ⌘-klikk på [[Tittel]] for å åpne et notat",
+      "notSaved": "Ikke lagret. Klikk Lagre for å prøve igjen",
+      "templateApplied": "Mal brukt",
+      "undo": "Angre"
     },
     "context": {
       "defaultTitle": "Uten tittel",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopi)"
+    },
+    "move": {
+      "title": "Flytt notat",
+      "searchPlaceholder": "Søk etter mål…",
+      "root": "Øverste nivå",
+      "noMatches": "Ingen treff"
+    },
+    "trash": {
+      "title": "Papirkurv",
+      "description": "Slettede notater blir liggende her til du sletter dem permanent.",
+      "empty": "Papirkurven er tom",
+      "deletedOn": "Slettet {date}",
+      "subPages": "Undersider: {count}",
+      "restore": "Gjenopprett",
+      "deleteForever": "Slett permanent",
+      "confirmDeleteForever": "Slett permanent",
+      "emptyTrash": "Tøm papirkurven",
+      "confirmEmpty": "Ja, tøm papirkurven",
+      "loadFailed": "Kunne ikke laste papirkurven"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Start fra bunnen"
+      },
+      "meeting": {
+        "label": "Møtenotater",
+        "description": "Deltakere, agenda, oppgaver"
+      },
+      "daily": {
+        "label": "Dagbok",
+        "description": "Mål, notater, refleksjon"
+      },
+      "bug": {
+        "label": "Feilrapport",
+        "description": "Sammendrag, trinn, forventet og faktisk"
+      },
+      "headings": {
+        "attendees": "Deltakere",
+        "agenda": "Agenda",
+        "notes": "Notater",
+        "actionItems": "Oppgaver",
+        "goals": "Dagens mål",
+        "reflection": "Refleksjon",
+        "summary": "Sammendrag",
+        "steps": "Trinn for å gjenskape",
+        "expected": "Forventet oppførsel",
+        "actual": "Faktisk oppførsel",
+        "fix": "Løsning / notater"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Gjenbrukte",
         "noUrl": "Ingen URL",
         "tagsHeading": "Merkelapper",
-        "allTags": "Alle merkelapper"
+        "allTags": "Alle merkelapper",
+        "favorites": "Favoritter",
+        "old": "1 år eller eldre",
+        "breached": "Lekket"
       },
       "searchPlaceholderMobile": "Søk i hvelvet ditt...",
       "searchPlaceholderDesktop": "Søk i hvelv...",
@@ -769,7 +965,20 @@
       "ageAging": "3mnd+",
       "ageOld": "6mnd+",
       "ageCritical": "1år+",
-      "clipboardClears": "Utklippstavlen tømmes om {seconds}s"
+      "clipboardClears": "Utklippstavlen tømmes om {seconds}s",
+      "sortName": "Navn",
+      "sortDate": "Sist oppdatert",
+      "sortStrength": "Styrke",
+      "sortAria": "Sorter passord",
+      "breachCheck": "Lekkasjesjekk",
+      "breachCheckTitle": "Sjekk passord mot kjente datalekkasjer",
+      "more": "Flere handlinger",
+      "reset": "Tilbakestill",
+      "shortcutsHint": "J/K flytt · ⌘/Ctrl+C kopier passord · O åpne side · ? alle snarveier",
+      "undecryptable": "Oppføringer som ikke kunne dekrypteres: {count}. De beholdes som de er og slettes ikke.",
+      "emptyHint": "Legg til ditt første passord, eller importer fra en annen passordbehandler.",
+      "deleteDialogUndo": "Du kan angre rett etterpå.",
+      "listAria": "Passord"
     },
     "toasts": {
       "copiedPassword": "Passord kopiert til utklippstavle",
@@ -781,7 +990,9 @@
       "copiedTotp": "TOTP-kode kopiert til utklippstavlen",
       "copyFailed": "Kunne ikke kopiere til utklippstavlen",
       "wrongMasterPassword": "Feil hovedpassord",
-      "importedPartial": "{imported} importert, {failed} mislyktes"
+      "importedPartial": "{imported} importert, {failed} mislyktes",
+      "undo": "Angre",
+      "restoreFailed": "Kunne ikke gjenopprette passordet"
     },
     "form": {
       "addTitle": "Legg til nytt passord",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Passord oppdatert",
       "toastUpdateFailed": "Kunne ikke oppdatere passord",
       "totpTooShort": "TOTP-hemmeligheten er for kort (minst 8 tegn)",
-      "totpNotBase32": "TOTP-hemmeligheten må være Base32 (A–Z, 2–7)"
+      "totpNotBase32": "TOTP-hemmeligheten må være Base32 (A–Z, 2–7)",
+      "removeTag": "Fjern etikett {tag}",
+      "totpLabel": "2FA-/TOTP-hemmelighet (valgfritt)",
+      "totpHint": "Lim inn Base32-hemmeligheten fra tjenestens 2FA-oppsettside. Lagres kryptert.",
+      "showPassword": "Vis passord",
+      "hidePassword": "Skjul passord"
     },
     "security": {
       "vaultHealth": "Hvelvhelse",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Kopier brukernavn",
       "openUrl": "Åpne URL",
-      "strength": "Styrke"
+      "strength": "Styrke",
+      "passwordChanged": "Passord endret {date}",
+      "showNotes": "Vis notater",
+      "hideNotes": "Skjul notater"
     },
     "swipeable": {
       "copy": "Kopier",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Kunne ikke sjekkes: {count}",
       "unknownBody": "Disse ble ikke bekreftet fordi oppslaget mislyktes. Behandle dem som ukjente, ikke som trygge.",
       "useGenerator": "Bruk passordgeneratoren til å lage sterke erstatninger.",
-      "checkAgain": "Sjekk igjen"
+      "checkAgain": "Sjekk igjen",
+      "showEntry": "Vis {service}"
+    },
+    "detail": {
+      "copyTotp": "Kopier 2FA-kode",
+      "copyUsername": "Kopier brukernavn",
+      "copyPassword": "Kopier passord",
+      "reveal": "Vis",
+      "hide": "Skjul",
+      "username": "Brukernavn",
+      "password": "Passord",
+      "totp": "2FA-kode",
+      "website": "Nettsted",
+      "openAndCopy": "Åpne og kopier passord",
+      "tags": "Etiketter",
+      "notes": "Notater",
+      "history": "Passordhistorikk",
+      "historyReplaced": "Erstattet {date}",
+      "created": "Opprettet {date}",
+      "updated": "Oppdatert {date}",
+      "passwordChanged": "Passord endret {date}",
+      "favorite": "Legg til i favoritter",
+      "unfavorite": "Fjern fra favoritter",
+      "favoriteBadge": "Favoritt",
+      "edit": "Rediger",
+      "more": "Flere handlinger",
+      "breached": "Funnet i en lekkasje",
+      "emptyTitle": "Ingen passord valgt",
+      "emptyHint": "Velg ett fra listen, eller trykk N for å legge til."
+    },
+    "shortcuts": {
+      "title": "Hurtigtaster",
+      "navigate": "Naviger",
+      "next": "Neste oppføring",
+      "previous": "Forrige oppføring",
+      "search": "Søk",
+      "clear": "Tøm søk eller avslutt redigering",
+      "copy": "Kopier",
+      "copyPassword": "Kopier passord",
+      "copyUsername": "Kopier brukernavn",
+      "copyTotp": "Kopier 2FA-kode",
+      "openSite": "Åpne side og kopier passord",
+      "actions": "Handlinger",
+      "newEntry": "Nytt passord",
+      "edit": "Rediger",
+      "favorite": "Favoritt",
+      "delete": "Slett",
+      "save": "Lagre under redigering",
+      "lock": "Lås hvelvet"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-postvalidering",
-      "description": "Verifiser og valider e-postadresser for syntaks, domene og leverbarhet."
+      "description": "Sjekk formatet på en e-postadresse og om domenet kan motta e-post."
     },
     "tabs": {
       "single": "Enkeltverifisering",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Enkelt e-postverifisering",
-      "cardDescription": "Skriv inn en e-postadresse for å sjekke leverbarhet og omdømme.",
       "placeholder": "Skriv inn e-postadresse...",
       "clearAria": "Tøm e-post",
       "validate": "Valider",
       "validating": "Validerer...",
-      "formatError": "Vennligst skriv inn en gyldig e-postadresse"
+      "intro": "Sjekker formatet og domenets e-postservere. Den kontakter ikke e-postserveren, så den kan ikke bekrefte at en bestemt postboks finnes."
     },
     "toasts": {
       "errorTitle": "Feil",
-      "enterEmail": "Vennligst skriv inn en e-postadresse",
-      "invalidFormatTitle": "Ugyldig e-postformat",
-      "invalidFormatDescription": "Vennligst skriv inn en gyldig e-postadresse",
-      "validateFailedDescription": "Det oppstod en feil under validering av e-posten",
       "noEmailsTitle": "Ingen e-poster funnet",
-      "noEmailsDescription": "Kontroller at Excel-filen har en «email»-kolonne.",
-      "fileTooLargeTitle": "Filen er for stor",
-      "fileTooLargeDescription": "Fant {total} e-poster. Bare de første 4000 blir validert.",
+      "noEmailsDescription": "Fant ingen e-postadresser.",
       "successTitle": "Suksess",
       "successValidated": "Validerte {count} e-poster.",
       "batchFailedTitle": "Massevalidering mislyktes",
       "batchFailedDescription": "Det oppstod en feil under behandling av massevalidering.",
-      "noExportTitle": "Ingen data å eksportere",
-      "noExportValidOnly": "Ingen gyldige e-poster funnet å eksportere.",
       "noExportAll": "Ingen resultater å eksportere.",
       "exportSuccessTitle": "Eksport vellykket",
       "exportSuccessExcelAll": "Eksporterte {count} e-poster til Excel.",
-      "exportSuccessExcelValid": "Eksporterte {count} gyldige e-poster til Excel.",
       "exportSuccessCsvAll": "Eksporterte {count} e-poster til CSV.",
-      "exportSuccessCsvValid": "Eksporterte {count} gyldige e-poster til CSV."
-    },
-    "disposableAlert": {
-      "title": "Engangse-post oppdaget",
-      "description": "Denne e-postadressen tilhører en engangs-e-postleverandør. Den kan være midlertidig eller usikker."
+      "cancelled": "Avbrutt. Adresser sjekket: {count}",
+      "copied": "Adresser kopiert: {count}"
     },
     "score": {
       "reliabilityTitle": "Pålitelighetspoeng",
       "scoreLabel": "Poeng"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntaks gyldig",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Verifiserer at domenenavnet i e-postadressen faktisk eksisterer",
       "mxLabel": "MX-poster funnet",
       "mxTooltip": "Sjekker om domenet har MX-poster (mail exchange) konfigurert for å motta e-post",
-      "mailboxLabel": "Postboks eksisterer",
-      "mailboxTooltip": "Verifiserer at den spesifikke postboksen/kontoen eksisterer på e-postserveren",
       "disposableLabel": "Engangse-post",
       "disposableTooltip": "Indikerer om denne e-posten tilhører en midlertidig/engangs-e-posttjeneste (kan være risikabelt)",
       "roleBasedLabel": "Rollebasert e-post",
-      "roleBasedTooltip": "Identifiserer om dette er en rollebasert e-post (f.eks. support@, info@) i stedet for en personlig adresse"
+      "roleBasedTooltip": "Identifiserer om dette er en rollebasert e-post (f.eks. support@, info@) i stedet for en personlig adresse",
+      "notChecked": "Ikke sjekket",
+      "freeProviderLabel": "Gratis e-posttjeneste",
+      "freeProviderTooltip": "Viser om adressen tilhører en gratis forbrukertjeneste som Gmail eller Outlook i stedet for et firmadomene"
     },
     "copy": {
       "emailCopied": "E-post kopiert!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Slipp filen din her",
       "dragHere": "Dra og slipp filen din her",
-      "uploadHint": "Last opp en .xlsx-, .xls- eller .csv-fil med en «email»-kolonne for å validere opptil 4000 e-poster.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Last opp en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser finnes i alle kolonner. Opptil {max} sjekkes.",
       "selectFile": "Velg fil",
-      "downloadTemplate": "Last ned mal"
+      "cancel": "Avbryt",
+      "pasteLabel": "Eller lim inn adresser",
+      "pastePlaceholder": "Én adresse per linje, eller tekst som inneholder adresser",
+      "validateCount": "Valider ({count})"
     },
     "bulkLoading": {
       "title": "Validerer e-poster...",
-      "batchProgress": "Behandler parti {current} av {total}..."
+      "progress": "{done} av {total} sjekket"
     },
     "stats": {
-      "totalProcessed": "Totalt behandlet",
-      "valid": "Gyldig",
-      "risky": "Risikabelt",
-      "invalid": "Ugyldig"
+      "totalProcessed": "Totalt behandlet"
     },
     "results": {
-      "detailedTitle": "Detaljerte resultater",
       "searchPlaceholder": "Søk i e-poster...",
       "newVerification": "Ny verifisering",
-      "exportAll": "Eksporter alle",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksporter gyldige ({count})"
+      "duplicates": "Duplikater fjernet: {count}",
+      "truncated": "Bare de første {max} av {total} adresser ble sjekket.",
+      "retryFailed": "Prøv ikke-sjekkede på nytt ({count})",
+      "copyEmails": "Kopier adresser",
+      "export": "Eksporter"
     },
     "showingResults": "Viser {shown} av {total} resultater",
     "table": {
       "email": "E-post",
       "status": "Status",
       "score": "Poeng",
-      "checks": "Sjekker"
-    },
-    "noSearchResults": "Ingen resultater funnet som matcher «{query}»",
-    "checksTooltip": {
-      "syntax": "Syntaks",
-      "domain": "Domene",
-      "mx": "MX",
-      "mailbox": "Postboks"
+      "reason": "Årsak",
+      "provider": "E-postleverandør"
     },
     "exportColumns": {
       "email": "E-post",
@@ -1131,19 +1378,50 @@
       "syntax": "Syntaks",
       "domain": "Domene",
       "mx": "MX",
-      "mailbox": "Postboks",
       "disposable": "Engangse-post",
       "roleBased": "Rollebasert",
-      "valid": "Gyldig",
-      "invalid": "Ugyldig",
       "yes": "Ja",
-      "no": "Nei"
+      "no": "Nei",
+      "reason": "Årsak",
+      "freeProvider": "Gratis leverandør",
+      "provider": "E-postleverandør",
+      "suggestion": "Forslag"
     },
     "sheets": {
-      "validEmails": "Gyldige e-poster",
-      "results": "Resultater",
-      "template": "Mal"
-    }
+      "results": "Resultater"
+    },
+    "status": {
+      "VALID": "Gyldig",
+      "RISKY": "Risikabel",
+      "INVALID": "Ugyldig",
+      "UNKNOWN": "Ikke sjekket"
+    },
+    "reason": {
+      "ok": "Formatet er riktig, og domenet tar imot e-post.",
+      "syntax": "Adressen er ikke skrevet riktig.",
+      "noDomain": "Domenet finnes ikke.",
+      "noMail": "Domenet sier at det ikke tar imot e-post.",
+      "implicitMx": "Domenet finnes, men har ingen e-postservere. E-post kan likevel bli levert til nettadressen.",
+      "disposable": "Midlertidig adresse fra en engangs-e-posttjeneste.",
+      "roleBased": "Kan leveres, men er en delt rolleadresse, ikke en person.",
+      "lookupFailed": "Domenet kunne ikke slås opp. Sjekk internettforbindelsen og prøv igjen."
+    },
+    "syntax": {
+      "missingAt": "Adressen mangler @-tegn.",
+      "emptyLocal": "Det står ingenting foran @-tegnet.",
+      "emptyDomain": "Det står ingenting etter @-tegnet.",
+      "tooLong": "Adressen er lengre enn 254 tegn.",
+      "localTooLong": "Delen foran @ er lengre enn 64 tegn.",
+      "localChars": "Delen foran @ har et mellomrom eller et tegn som ikke er tillatt.",
+      "localDots": "Delen foran @ kan ikke starte eller slutte med punktum, eller ha to punktum på rad.",
+      "domainTooLong": "Domenet er lengre enn 253 tegn.",
+      "domainLabel": "Domenet har en tom del eller et tegn som ikke er tillatt.",
+      "noTld": "Domenet må ha en endelse som .com."
+    },
+    "suggestion": "Mente du {email}?",
+    "retry": "Prøv igjen",
+    "mailServers": "E-postservere",
+    "noResults": "Ingen adresser samsvarer."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Sletter …",
       "bulkDeleteConfirm": "Slett alle",
       "queryErrorTitle": "Kunne ikke laste inn dokumentene",
-      "retry": "Prøv igjen"
+      "retry": "Prøv igjen",
+      "resizeColumn": "Endre størrelsen på kolonnen {name}"
     },
     "tabs": {
       "filterActive": "Aktivt filter brukt",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "fra agent",
+    "fromAgentHint": "En agent lagret denne forespørselen. Åpne og lagre den for å godkjenne den; inntil da kan den ikke bruke hemmelighetene i hvelvet eller miljøet.",
     "defaults": {
       "newRequest": "Ny forespørsel",
       "importedRequest": "Importert forespørsel",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON-formaterer",
-    "description": "Formater, valider og rediger JSON i tekst- og trevisning.",
-    "documentNameText": "Tekstdokument {n}",
-    "documentNameTree": "Tredokument {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Ny",
     "copy": "Kopier",
     "save": "Lagre",
-    "load": "Last inn",
     "saving": "Lagrer...",
-    "leftDocNameLabel": "Navn på venstre dokument",
-    "rightDocNameLabel": "Navn på høyre dokument",
-    "toastCopiedText": "Tekstpanel kopiert",
-    "toastCopiedTree": "Trepanel kopiert",
     "toastCopyFailed": "Kunne ikke kopiere JSON",
     "toastSaved": "Dokument lagret",
     "toastSaveFailed": "Kunne ikke lagre dokument",
@@ -2931,11 +3204,217 @@
     "compact": "Komprimer",
     "sortKeys": "Sorter nøkler",
     "repair": "Reparer",
-    "query": "Spørring",
     "toastInvalidJson": "Ugyldig JSON",
     "toastAlreadyValid": "JSON er allerede gyldig",
     "toastRepaired": "JSON reparert",
-    "toastRepairFailed": "Kunne ikke reparere JSON"
+    "toastRepairFailed": "Kunne ikke reparere JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Tre",
+      "convert": "Konverter",
+      "table": "Tabell",
+      "chart": "Diagram",
+      "query": "Spørring",
+      "compare": "Sammenlign",
+      "schema": "Skjema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Gyldig JSON",
+      "invalid": "Ugyldig JSON",
+      "empty": "Tom",
+      "cursor": "Lin. {line}, kol. {column}",
+      "lines": "Linjer: {count}",
+      "size": "Størrelse: {size}",
+      "minified": "Minifisert: {size}",
+      "tokens": "Tokens (anslag): ~{count}",
+      "processing": "Behandler…",
+      "nodes": "Verdier: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspiser",
+      "expand": "Utvid",
+      "collapse": "Skjul"
+    },
+    "description": "Formater, reparer og utforsk JSON som tekst, tre eller graf.",
+    "documentName": "Uten navn {n}",
+    "toastCopied": "Kopiert",
+    "openFile": "Åpne fil",
+    "saveFile": "Lagre til fil",
+    "savedDocuments": "Lagrede dokumenter",
+    "savedEmpty": "Ingen lagrede dokumenter ennå.",
+    "loading": "Laster…",
+    "closeDocument": "Lukk",
+    "closedToast": "Lukket {name}",
+    "undo": "Angre",
+    "rename": "Dobbeltklikk for å gi nytt navn",
+    "indent": "Innrykk",
+    "indent2": "2 mellomrom",
+    "indent4": "4 mellomrom",
+    "indentTab": "Tabulator",
+    "toastOpenFailed": "Kunne ikke åpne dokumentet",
+    "convert": {
+      "string": "Escapet streng",
+      "jsObject": "JavaScript-objekt",
+      "openAsDocument": "Åpne som nytt dokument",
+      "exportExcel": "Eksporter til Excel",
+      "notTabular": "CSV og Excel trenger et objekt eller en matrise med objekter.",
+      "detected": "Dette ser ut som {format}.",
+      "toJson": "Konverter til JSON",
+      "failed": "Kunne ikke konvertere",
+      "empty": "Lim inn JSON for å konvertere det.",
+      "lossyXml": "XML har ingen matriser eller verdityper, så dette kan ikke alltid konverteres tilbake til samme JSON.",
+      "lossyCsv": "Nestede verdier flates ut til kolonnenavn med punktum."
+    },
+    "generate": "Generer eksempeldata",
+    "sampleKinds": {
+      "users": "Brukere",
+      "products": "Produkter",
+      "orders": "Bestillinger"
+    },
+    "table": {
+      "field": "Felt",
+      "empty": "Ingenting å vise som tabell.",
+      "source": "Datakilde",
+      "search": "Søk i rader",
+      "flatten": "Flat ut",
+      "transpose": "Transponer",
+      "rows": "Rader: {count}",
+      "filter": "Filter",
+      "resize": "Endre kolonnebredde"
+    },
+    "chart": {
+      "type": "Diagramtype",
+      "types": {
+        "bar": "Søyle",
+        "hbar": "Liggende søyle",
+        "line": "Linje",
+        "area": "Område",
+        "pie": "Kake",
+        "donut": "Smultring"
+      },
+      "label": "Etikettkolonne",
+      "rowNumber": "Radnummer",
+      "values": "Verdier",
+      "sort": "Sorter",
+      "sorts": {
+        "original": "Opprinnelig rekkefølge",
+        "desc": "Høy til lav",
+        "asc": "Lav til høy",
+        "label": "A til Å"
+      },
+      "top": "Vis",
+      "all": "Alle",
+      "topN": "Topp {count}",
+      "legend": "Forklaring",
+      "grid": "Rutenett",
+      "sum": "Sum: {value}",
+      "avg": "Gjennomsnitt: {value}",
+      "min": "Min: {value}",
+      "max": "Maks: {value}",
+      "noNumbers": "Ingen numeriske kolonner å lage diagram av.",
+      "other": "Annet"
+    },
+    "query": {
+      "matches": "Treff: {count}",
+      "recent": "Nylige spørringer",
+      "examples": "Eksempler:",
+      "empty": "Skriv en spørring for å filtrere eller omforme dokumentet."
+    },
+    "compare": {
+      "pick": "Sammenlign med…",
+      "normalize": "Sorter nøkler og formater",
+      "ignoreOrder": "Ignorer rekkefølgen i matriser",
+      "ignoreSpace": "Ignorer mellomrom",
+      "formatBoth": "Formater begge",
+      "swap": "Bytt side",
+      "identical": "Dokumentene er identiske.",
+      "added": "Lagt til: {count}",
+      "removed": "Fjernet: {count}",
+      "changed": "Endret: {count}",
+      "needValid": "Begge sider må være gyldig JSON for å sammenligne.",
+      "hint": "Velg et annet åpent dokument, eller lim inn JSON på høyre side.",
+      "filter": "Vis eller skjul denne typen endring",
+      "previous": "Forrige forskjell",
+      "next": "Neste forskjell",
+      "copySummary": "Kopier sammendrag"
+    },
+    "schema": {
+      "pick": "Skjemadokument…",
+      "generate": "Generer skjema",
+      "badSchema": "Dette dokumentet er ikke et gyldig JSON Schema",
+      "hint": "Velg et åpent dokument som inneholder et JSON Schema, eller generer ett fra dette dokumentet.",
+      "valid": "Gyldig i henhold til skjemaet.",
+      "errors": "Problemer: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspiser",
+      "search": "Søk",
+      "close": "Lukk panel",
+      "toggle": "Inspektørpanel"
+    },
+    "inspect": {
+      "noDocument": "Dokumentet er tomt eller er ikke gyldig JSON.",
+      "empty": "Velg en verdi i en visning for å inspisere den.",
+      "parent": "Overordnet",
+      "key": "Nøkkel",
+      "type": "Type",
+      "types": {
+        "object": "Objekt",
+        "array": "Matrise",
+        "string": "Streng",
+        "number": "Tall",
+        "boolean": "Boolsk",
+        "null": "Null"
+      },
+      "length": "Lengde",
+      "children": "Underordnede",
+      "size": "Størrelse",
+      "validation": "Skjema",
+      "value": "Verdi",
+      "tooLarge": "For stor til å redigeres her. Rediger i kildeeditoren.",
+      "apply": "Bruk",
+      "revert": "Tilbakestill",
+      "addItem": "Legg til element",
+      "addProperty": "Legg til egenskap",
+      "duplicate": "Dupliser",
+      "delete": "Slett",
+      "edited": "Dokumentet er endret"
+    },
+    "search": {
+      "placeholder": "Søk i nøkler, verdier eller $.path",
+      "caseSensitive": "Skill mellom store og små bokstaver",
+      "exact": "Hele verdien",
+      "regex": "Regulært uttrykk",
+      "results": "Resultater: {count}",
+      "hint": "Søker i alle nøkler og verdier. Start med $ for å søke i stier.",
+      "capped": "Viser de første {count} resultatene."
+    },
+    "wordWrap": "Linjeskift",
+    "readOnly": "Skrivebeskyttet"
   },
   "SnippetManager": {
     "title": "Snippet-behandler",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Ingen rad ble endret — den kan være slettet, eller den hadde allerede den verdien.",
       "toastRowsMatched": "{count} rader traff — ingenting ble endret, fordi filteret ikke er entydig."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON-visualisering",
-    "subtitle": "Utforsk JSON som en interaktiv nodegraf",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook-tester",
@@ -3296,15 +3742,25 @@
     "closeTab": "Lukk {title}",
     "status": "Status",
     "vaultLocked": "Hvelv låst",
+    "unlockVault": "Lås opp hvelvet",
     "vaultUnlocked": "Hvelv låst opp",
     "reduceTransparency": "Reduser gjennomsiktighet",
     "reduceTransparencyHint": "Erstatt glass med heldekkende flater.",
     "goToDashboard": "Gå til oversikten"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "searchTranscripts": "Resume a conversation",
+    "installSkills": "Install skills into this project",
+    "installSkillsHint": "Short documents that teach an agent to use mdt-term, written into the project itself.",
+    "installSkillsBody": "Three SKILL.md files will be written here, replacing ours already there:",
+    "installedSkills": "Skills written into the project",
+    "title": "Arbeidsområder",
     "desktopOnly": "Terminalen er tilgjengelig i skrivebordsappen.",
     "needsYou": "Trenger deg · {count}",
+    "readyToReview": "Klar til gjennomgang · {count}",
+    "markReviewed": "Merk som gjennomgått",
+    "pinTask": "Fest denne oppgaven",
+    "unpinTask": "Løsne denne oppgaven",
     "projects": "Prosjekter",
     "addProject": "Legg til prosjekt",
     "noProjects": "Legg til en prosjektmappe for å åpne terminaler i den.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Ingen miljøer ennå. Opprett ett i Miljøbehandling.",
     "envVarsCount": "{count, plural, one {# variabel} other {# variabler}}",
     "envSkipped": "Hoppet over: {names} (ikke tillatt som miljøvariabler)",
+    "newSecretsTab": "Ny fane med hemmeligheter…",
+    "secretsTitle": "Ny fane med hemmeligheter fra hvelvet",
+    "secretsBody": "Passord og API-nøkler du velger, settes som miljøvariabler bare for skallet i denne fanen. Verdiene maskeres i alt fanen viser eller tar vare på, og lagres ikke med terminalen.",
+    "secretsLocked": "Lås opp hvelvet for å bruke lagrede hemmeligheter.",
+    "unlockVault": "Lås opp hvelvet",
+    "noSecrets": "Ingen passord eller API-nøkler ennå. Legg til en i Passordbehandleren eller API-nøkkelhvelvet.",
+    "secretFieldPassword": "Passord",
+    "secretFieldUsername": "Brukernavn",
+    "secretFieldApiKey": "API-nøkkel",
+    "secretFieldSecret": "Hemmelighet",
+    "secretVarName": "Variabelnavn for {field} fra {name}",
+    "secretVarInvalid": "Hver variabel trenger sitt eget navn: bokstaver, sifre og _, og kan ikke starte med et siffer.",
+    "openWithSecrets": "Åpne fane",
+    "secretsTabName": "Hemmeligheter ({count})",
+    "secretsNotMasked": "Kan ikke maskere {names}; disse verdiene kan vises i fanen.",
+    "secretsMasked": "{count, plural, one {# hemmelighet maskert} other {# hemmeligheter maskert}}: {names}",
     "agents": "Agenter",
+    "noAgentCli": "Fant ingen agent-CLI",
+    "answerYes": "Tillat",
+    "answerNo": "Avslå",
+    "promptChanged": "Forespørselen er endret. Åpne panelet og svar der.",
+    "undoTurn": "Angre siste runde",
+    "noCheckpoint": "Ingen snapshot å angre ennå.",
+    "checkpointTooBig": "Denne mappa er for stor til å ta et øyeblikksbilde av i tid, så den har ingen angre.",
+    "undoTurnBody": "Setter filene tilbake slik de var da agentens siste runde startet: {changed} gjenopprettet, {deleted} slettet. Dekker ikke: ignorerte filer, alt utenfor repoet og det runden gjorde andre steder (commits, pusher, databaser).",
+    "taskTitle": "Ny oppgave",
+    "taskBody": "En oppgave er sin egen fane: hvor den kjører, hvilken agent som starter i den, og hva som spørres om først.",
+    "taskWhere": "Hvor",
+    "whereFolder": "Prosjektmappe",
+    "whereNewBranch": "Ny gren",
+    "whereExistingBranch": "Eksisterende gren",
+    "wherePr": "Pull request",
+    "taskBase": "Basis",
+    "taskBaseCurrent": "Nåværende gren ({branch})",
+    "taskBranch": "Gren",
+    "taskBranchPick": "Velg en gren",
+    "taskPr": "Pull request-nummer",
+    "taskAgent": "Agent",
+    "taskNone": "Ingen",
+    "taskEnv": "Miljø",
+    "taskLayout": "Oppsett",
+    "layoutSingle": "Én rute",
+    "taskPrompt": "Første oppdrag",
+    "taskPromptPlaceholder": "Hva skal agenten gjøre først?",
+    "taskEnvHint": "Rutene får $TASK_PROMPT og $TASK_PORT. Porten er ledig når oppgaven åpnes, ikke reservert.",
+    "agentToolTasks": "Agenter kan lese oppgavene i dette prosjektet",
+    "agentToolsHint": "Av: agenter i prosjektets ruter får ingen verktøy. På: de kan liste prosjektets oppgaver, ikke noe mer.",
+    "copyMcpConfig": "Kopier MCP-oppsett",
+    "copiedMcpConfig": "MCP-oppsett kopiert",
+    "agentToolData": "Databaser agenter får lese",
+    "agentToolApi": "Agenter kan bruke API-klienten",
+    "agentToolApiHint": "De kan liste lagrede forespørsler, sende én og lagre en ny. En forespørsel en agent har lagret kan ikke bruke hemmelighetene i hvelvet eller miljøet før du åpner og lagrer den selv.",
+    "agentToolNotes": "Notater og oppgaver",
+    "agentToolNotesHint": "De kan lese notatene og oppgavene dine, legge tekst til slutten av et notat, og legge til eller endre en oppgave. Ingenting her overskriver eller sletter; det en agent legger til, merkes slik at du finner det.",
+    "agentToolDataHint": "Rader fra en tilkobling du slår på går til agenten, og dermed til modelleverandøren dens. Bare lesing: økten åpnes skrivebeskyttet, så ingenting kan skrives.",
+    "agentToolDataNone": "Ingen lagrede SQL-tilkoblinger ennå.",
+    "activityTab": "Aktivitet",
+    "noActivity": "Ingen verktøykall fra agenter ennå",
+    "activityAllTools": "Alle verktøy",
+    "activityOk": "ok",
+    "activityError": "mislyktes",
+    "activityRefused": "avvist",
+    "clearActivity": "Tøm loggen",
+    "clearActivityBody": "Agentaktiviteten for alle prosjekter slettes, ikke bare for dette. Dette kan ikke angres.",
     "projectCommands": "Prosjektkommandoer",
     "editCommands": "Rediger kommandoer…",
     "commandsTitle": "Kommandoer for {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} kommer fra repoet. Uansett hvem som skrev den, kjører kommandoene med din tilgang. Bare dette innholdet stoles på; enhver endring spør på nytt.",
     "trustAndRun": "Stol på og kjør",
     "trustWorktree": "Åpnes i worktree {name}",
+    "trustWorktreeHooks": "Worktree-oppgaver",
+    "trustSetup": "Før agenten:",
+    "trustTeardown": "Når worktreet fjernes:",
+    "taskSetupHint": "Kjører først i denne oppgaven:",
+    "removeWorktreeTeardown": "Kjører {command} først.",
+    "teardownFailed": "Opprydningen feilet (sluttkode {code}). Worktreet beholdes.",
+    "teardownTimedOut": "Opprydningen ble ikke ferdig i tid. Worktreet beholdes.",
     "trustEnv": "miljø {name}",
     "envSetMissing": "Ingen miljø med navnet {name}; ruten starter uten.",
     "newWorktreeTask": "Ny oppgave i worktree…",
-    "worktreeTitle": "Ny oppgave i et worktree",
-    "worktreeBody": "Lager en gren og en egen kopi ved siden av repoet, så agenter som jobber parallelt ikke rører hverandres filer.",
     "taskName": "Oppgavenavn",
     "taskNamePlaceholder": "fiks-innlogging",
     "createTask": "Opprett",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Inaktiv",
     "statusVia": "Rapportert {source, select, program {av programmet} screen {fra skjermen} other {av skallet}}",
     "shortcutsTitle": "Hurtigtaster",
-    "board": "Prioriteringstavle",
-    "boardBlocked": "Venter på deg",
-    "boardDone": "Klar for gjennomgang",
-    "boardRunning": "Jobber",
-    "boardIdle": "Inaktive",
-    "boardEmpty": "Ingen terminaler ennå.",
     "quickReply": "Svar…",
     "markSeen": "Merk som sett",
     "scFocusPane": "Flytt fokus mellom ruter",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Forrige / neste kommando",
     "scFontSize": "Større / mindre / tilbakestill tekst",
     "runningFor": "kjører i {duration}",
+    "alsoChangedIn": "også endret i {task}",
+    "checks": "Sjekker",
+    "runChecks": "Kjør sjekker",
+    "checksPassed": "alle bestått",
+    "checksFailedCount": "mislyktes: {count}",
+    "checkTimedOut": "tiden løp ut",
+    "checkNoOutput": "den skrev ingenting",
+    "runChecksOnDone": "Kjør sjekker når en oppgave er ferdig",
+    "runChecksOnDoneHint": "Når en rute i en oppgave er ferdig, kjøres kommandoene prosjektet merker som sjekker i oppgavens mappe. De kjører utenfor en rute, uten noe miljøsett.",
     "changedFiles": "{count, plural, one {# endret} other {# endret}}",
     "folderMissing": "Fant ikke mappen: {path}. Hjemmemappen din ble åpnet i stedet.",
     "processExited": "Prosessen avsluttet",
@@ -3448,6 +3975,151 @@
     "openHome": "Åpne hjemmemappe",
     "nextWaitingHint": "Gå til neste terminal som trenger deg",
     "palettePanes": "Terminalruter",
-    "startAgent": "Start {agent}"
+    "startAgent": "Start {agent}",
+    "blockExit": "Avslutningskode {code}",
+    "blockOk": "Vellykket",
+    "blockCopyCommand": "Kopier kommando",
+    "blockCopyOutput": "Kopier utdata",
+    "blockRerun": "Kjør igjen",
+    "rerunBusy": "Vent til gjeldende kommando er ferdig",
+    "rerunMultiline": "Kommandoer over flere linjer kan ikke kjøres igjen herfra",
+    "rerunNoCommand": "Dette skallet oppgir ikke kommandoteksten",
+    "copyLastOutput": "Kopier siste utdata",
+    "outputCopied": "Utdata kopiert",
+    "commandCopied": "Kommando kopiert",
+    "noOutputYet": "Ingen utdata fra en fullført kommando ennå",
+    "scFailedJump": "Forrige / neste mislykkede kommando",
+    "openFilesIn": "Åpne filer i",
+    "openFilesInHint": "Klikk på en filreferanse i utdataene (src/app.ts:12) for å åpne den på den linjen.",
+    "editorSystem": "Systemstandard",
+    "portOpenBrowser": "Åpne i nettleser",
+    "portOpenApiClient": "Åpne i API-klient",
+    "portCopyUrl": "Kopier URL",
+    "portUrlCopied": "URL kopiert",
+    "portsMore": "+{count}",
+    "changesPanel": "Endringer i repoet",
+    "changesTab": "Endringer",
+    "commitsTab": "Commits",
+    "hideChanges": "Skjul endringer",
+    "noChanges": "Ingen endringer i dette repoet.",
+    "noCommits": "Ingen commits ennå.",
+    "notARepo": "Denne prosjektmappen er ikke et git-repo.",
+    "refresh": "Oppdater",
+    "expandAll": "Utvid alle mapper",
+    "collapseAll": "Skjul alle mapper",
+    "staged": "Klargjort",
+    "moreFiles": "og {count} flere",
+    "switchBranchHint": "Skriver git switch i det aktive terminalvinduet",
+    "linesAdded": "Lagt til",
+    "linesDeleted": "Slettet",
+    "statusModified": "Endret",
+    "statusAdded": "Lagt til",
+    "statusDeleted": "Slettet",
+    "statusRenamed": "Omdøpt",
+    "statusUntracked": "Usporet",
+    "statusConflict": "Konflikt",
+    "openInFinder": "Vis i Finder",
+    "openIn": "Åpne i {app}",
+    "openInPick": "Åpne i…",
+    "prTab": "Pull request",
+    "prOpen": "Åpen",
+    "prMerged": "Flettet",
+    "prClosed": "Lukket",
+    "prChecks": "{passed} bestått · {failed} feilet · {pending} venter",
+    "prConflicting": "Konflikter med basisgrenen",
+    "prOpenPage": "Åpne pull request-siden",
+    "createPr": "Opprett PR",
+    "mergePr": "Flett PR",
+    "mergeCommit": "Flettecommit",
+    "squashMerge": "Squash og flett",
+    "rebaseMerge": "Rebase og flett",
+    "prCommandHint": "Skriver gh-kommandoen i det fokuserte terminalvinduet",
+    "gitActions": "Git-handlinger",
+    "pull": "Hent",
+    "push": "Send",
+    "pullAndPush": "Hent og send",
+    "updateFrom": "Oppdater fra {branch}",
+    "mergeLocally": "Flett lokalt",
+    "viewPr": "Vis PR",
+    "archiveWorkspace": "Arkivér oppgave",
+    "searchTitle": "Søk",
+    "promptTitle": "Send en ledetekst",
+    "promptHint": "Skriv en ledetekst til en agent uten å klikke inn i ruten dens. En travel rute får den når turen er over.",
+    "promptTarget": "Agentrute",
+    "promptPlaceholder": "Hva skal den gjøre?",
+    "promptSend": "Send",
+    "promptSendWhenIdle": "Send når ledig",
+    "promptQueued": "Holdes til ruten er ledig",
+    "promptWaiting": "En ledetekst venter allerede på denne ruten.",
+    "promptCancelQueued": "Avbryt",
+    "promptNoAgents": "Ingen rute kjører ennå en agent.",
+    "mentionHint": "Skriv @ for en fil, den siste mislykkede kommandoen, en lagret forespørsel eller en tabell.",
+    "mentionFailed": "kommandoen som nettopp mislyktes",
+    "mentionNone": "Ingen treff.",
+    "askAgent": "Spør en agent",
+    "commentToAgent": "Kommentér til en agent",
+    "blockFixWithAgent": "La en agent rette det",
+    "searchBody": "Finn en åpen fane, åpne en lukket på nytt, eller søk i filene til dette prosjektet.",
+    "searchPlaceholder": "Skriv for å søke",
+    "searchWorkspaces": "Faner",
+    "schedules": "Tidsplaner",
+    "schedulesTitle": "Tidsplaner for {name}",
+    "schedulesBody": "En tidsplan åpner en fane og kjører kommandoen sin på et klokkeslett, så lenge Arbeidsområder er åpent. Ingenting kjører etter at du avslutter.",
+    "schedulesEmpty": "Ingen tidsplaner ennå.",
+    "scheduleTime": "Tid",
+    "scheduleEveryDay": "Hver dag",
+    "scheduleEvery": "Hvert, i minutter",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Hvert {minutes}. min",
+    "scheduleWorktree": "I sitt eget worktree",
+    "scheduleRunNow": "Kjør nå",
+    "repeatPrompt": "Gjenta en forespørsel…",
+    "repeatPromptBody": "Send samme forespørsel til denne ruten hvert par minutter. Et slag kommer bare mellom runder, og stopper når ruten lukkes.",
+    "repeatUntil": "Stopp etter, i timer",
+    "scheduleRanAt": "Kjørte {when}",
+    "scheduleRanOk": "Kjørte {when} · ok",
+    "scheduleRanFailed": "Kjørte {when} · sluttkode {code}",
+    "scheduleToggle": "Kjør {name} etter tidsplan",
+    "usageTitle": "Agentbruk",
+    "usageTooltip": "{agent}: {percent} av grensen på {window} brukt, nullstilles om {when}",
+    "searchIgnoreCase": "Ignorer store og små bokstaver",
+    "searchRegex": "Regulært uttrykk",
+    "prState": "Pull request: {state}",
+    "searchFiles": "I filer",
+    "historySection": "Nylig lukket",
+    "searchNoResults": "Ingenting funnet",
+    "searchHint": "Nylig lukkede faner vises her.",
+    "clearHistory": "Tøm historikk",
+    "filesTab": "Filer",
+    "sortBy": "Sorter etter",
+    "sortName": "Navn",
+    "sortModified": "Endret",
+    "newFile": "Ny fil",
+    "newFolder": "Ny mappe",
+    "showHidden": "Vis skjulte filer",
+    "hideHidden": "Skjul skjulte filer",
+    "emptyFolder": "Tom mappe",
+    "unsaved": "Ikke lagret",
+    "save": "Lagre",
+    "lineCount": "{count, plural, one {# linje} other {# linjer}}",
+    "lineCol": "Li {line}, Kol {col}",
+    "fileLoading": "Laster…",
+    "fileTooLarge": "Denne filen er for stor til å åpnes her.",
+    "fileBinary": "Denne filen er binær.",
+    "openExternally": "Åpne i standardappen",
+    "fileChangedOnDisk": "Filen er endret på disken. Lagre på nytt for å overskrive den.",
+    "closeUnsavedBody": "Denne filen har ulagrede endringer. Lukker du, går de tapt.",
+    "stage": "Klargjør",
+    "unstage": "Fjern fra klargjøring",
+    "discardFile": "Forkast endringer",
+    "discardBody": "Forkaste endringene dine i {file}? Dette kan ikke angres.",
+    "discardUntrackedBody": "Slette {file}? Git sporer den ikke, så dette kan ikke angres.",
+    "stagedSection": "Klargjort ({count})",
+    "unstagedSection": "Ikke klargjort ({count})",
+    "commitMessage": "Commit-melding",
+    "commitStaged": "{count, plural, one {Commit # fil} other {Commit # filer}}",
+    "committed": "Committet {sha}",
+    "nothingStaged": "Klargjør en fil først",
+    "diffView": "Diff"
   }
 }

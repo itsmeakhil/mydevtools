@@ -1,6 +1,6 @@
 [package]
 name = "mydevtools-desktop"
-version = "0.2.1"
+version = "0.2.5"
 description = "MyDevTools desktop app"
 edition = "2021"
 
@@ -53,6 +53,8 @@ libc = "0.2.191"
 # Terminal agent status from the rendered screen (terminal/detect.rs).
 vt100 = "0.16"
 regex = "1"
+# Secret masking in pane output (terminal/mask.rs).
+aho-corasick = "1"
 toml = "0.8"
 
 # The keyring backend is the one genuinely platform-specific dependency: the
@@ -75,5 +77,9 @@ keyring = { version = "3", features = ["sync-secret-service"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [profile.release]
-strip = true
+# No strip: Xcode 27's strip can leave a Mach-O's string table 8-byte misaligned,
+# and dyld then refuses it ("mis-aligned LINKEDIT string pool") — it broke the
+# build's proc macros and misaligned the shipped x86_64 slice. Re-enable once
+# a stripped universal build checks out (otool -l: LC_SYMTAB stroff % 8 == 0).
+strip = false
 lto = true

@@ -5,7 +5,7 @@
     "apiClient": "API İstemcisi",
     "passwordManager": "Şifre Yöneticisi",
     "environmentManager": "Ortam yöneticisi",
-    "jsonFormatter": "JSON biçimleyici",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "E-posta Doğrulayıcı",
     "nosqlExplorer": "Veritabanı Gezgini",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Kod parçacıkları",
     "secureFiles": "Dosyalar",
-    "terminal": "Terminal"
+    "workspaces": "Çalışma alanları"
   },
   "Help": {
     "title": "Yardım ve Dokümantasyon",
@@ -299,16 +299,7 @@
       "evening": "İyi akşamlar"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Tekrar hoş geldiniz",
-    "welcomeBackNamed": "Tekrar hoş geldiniz, {name}",
-    "tagline": "Bugün ne oluşturmak istersiniz?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Araçlar",
-      "favorites": "Favoriler",
-      "pinned": "Sabitlenen",
-      "recent": "Son Kullanılanlar"
-    },
     "sections": {
       "recentlyUsed": "Son Kullanılanlar",
       "favorites": "Favoriler",
@@ -362,9 +353,9 @@
         "title": "E-posta Doğrulayıcı",
         "description": "E-posta adreslerini doğrulayın ve kontrol edin."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "JSON'u biçimlendirin, onarın ve metin, ağaç veya grafik olarak inceleyin."
       },
       "snippetManager": {
         "title": "Kod parçacıkları",
@@ -374,8 +365,8 @@
         "title": "Dosyalar",
         "description": "Dosyaları ve klasörleri maskelenmiş .mydt nesnelerine şifreleyin; kilidi açtıktan sonra göz atın ve önizleyin."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Çalışma alanları",
         "description": "Projeye göre terminaller; sekmeler, bölünmüş bölmeler ve Claude Code için «Sizi bekliyor» listesi."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Favori araçlar",
       "toolsWithUsage": "Kullanımı izlenen araçlar"
     },
-    "noResults": "Aramanızla eşleşen araç bulunamadı",
-    "noResultsHint": "Farklı bir anahtar kelime deneyin veya filtreyi temizleyin.",
-    "filterAll": "Tümü",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Tüm araçlara göz at",
+    "browseAllHint": "Tüm araç setini kategoriye göre keşfet",
+    "backToHome": "Ana sayfaya dön",
+    "startHere": "Buradan başla",
+    "continue": {
+      "title": "Kaldığın yerden devam et",
+      "request": "İstek",
+      "note": "Not",
+      "task": "Görev",
+      "connection": "Bağlantı"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Aramayı temizle",
       "foundTasks": "{count} {count, plural, one {görev} other {görev}} bulundu",
       "filterByAllAria": "Tümüne göre filtrele",
-      "filterByStatusAria": "{status} durumuna göre filtrele"
+      "filterByStatusAria": "{status} durumuna göre filtrele",
+      "showArchived": "Arşivlenenleri göster",
+      "hideArchived": "Arşivlenenleri gizle",
+      "archived": "Arşivlendi",
+      "archive": "Arşiv",
+      "shortcutsHint": "/ ara · C ekle · J/K gezin · ? tüm kısayollar",
+      "filter": "Filtre",
+      "status": "Durum",
+      "priority": "Öncelik",
+      "label": "Etiket",
+      "project": "Proje",
+      "clear": "Temizle",
+      "saveView": "Görünümü kaydet",
+      "deleteView": "“{name}” görünümünü sil",
+      "viewName": "Görünüm adı",
+      "viewsHeading": "Görünümler",
+      "more": "Diğer işlemler",
+      "save": "Kaydet",
+      "removeFilter": "{filter} filtresini kaldır"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Kopyalandı!",
       "deleteTask": "Görevi Sil",
       "statusHeading": "Durum",
-      "editTaskAria": "Görevi düzenle"
+      "editTaskAria": "Görevi düzenle",
+      "startTimer": "Zamanlayıcıyı başlat",
+      "stopTimer": "Zamanlayıcıyı durdur",
+      "archive": "Arşivle",
+      "restore": "Geri yükle",
+      "selectAria": "{title} öğesini seç"
     },
     "editDialog": {
       "title": "Görevi Düzenle",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Alt görev ekle...",
       "cancel": "İptal",
       "saving": "Kaydediliyor...",
-      "saveChanges": "Değişiklikleri Kaydet"
+      "saveChanges": "Değişiklikleri Kaydet",
+      "tagColorAria": "Etiket rengi",
+      "lowContrast": "Düşük kontrast ({ratio}:1): beyaz etiket metni zor okunabilir. 4.5:1 veya üstünü hedefleyin.",
+      "errors": {
+        "titleRequired": "Başlık zorunludur",
+        "titleTooLong": "En fazla 200 karakter",
+        "descriptionTooLong": "En fazla 2000 karakter",
+        "wholeNumber": "Tam sayı olmalıdır",
+        "positive": "Pozitif olmalıdır"
+      }
     },
     "export": {
       "title": "Görevleri Dışa Aktar",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Proje başarıyla güncellendi",
       "projectUpdateFailedTitle": "Proje güncellenemedi",
       "projectDeletedTitle": "Proje başarıyla silindi",
-      "projectDeleteFailedTitle": "Proje silinemedi"
+      "projectDeleteFailedTitle": "Proje silinemedi",
+      "tasksDeletedTitle": "Silinen görevler: {count}"
+    },
+    "due": {
+      "overdue": "Gecikmiş",
+      "today": "Bugün",
+      "tomorrow": "Yarın",
+      "inDays": "{days} g",
+      "daysAgo": "{days} g önce",
+      "tooltip": "Bitiş: {date}"
+    },
+    "palette": {
+      "clearFilters": "Tüm filtreleri temizle",
+      "listView": "Liste görünümüne geç",
+      "boardView": "Pano görünümüne geç"
+    },
+    "projects": {
+      "manage": "Projeleri yönet",
+      "newName": "Yeni proje adı",
+      "namePlaceholder": "örn. İş, Kişisel",
+      "colorAria": "Proje rengi",
+      "add": "Proje ekle",
+      "empty": "Henüz proje yok.",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "editAria": "{name} düzenle",
+      "deleteAria": "{name} sil",
+      "deleteTitle": "“{name}” silinsin mi?",
+      "deleteBody": "Görevleri projesiz olarak kalır.",
+      "deleteConfirm": "Projeyi sil"
+    },
+    "shortcuts": {
+      "title": "Klavye kısayolları",
+      "navigate": "Gezinme",
+      "next": "Sonraki görev",
+      "previous": "Önceki görev",
+      "open": "Görevi aç",
+      "search": "Ara",
+      "clear": "Seçimi veya aramayı temizle",
+      "create": "Oluşturma",
+      "quickCreate": "Listeye hızlı ekle",
+      "fullCreate": "Tüm alanlarla yeni görev",
+      "edit": "Düzenleme",
+      "select": "Görevi seç",
+      "selectAll": "Tümünü seç",
+      "status": "Durum",
+      "priority": "Öncelik",
+      "dueDate": "Bitiş tarihi",
+      "labels": "Etiketler",
+      "delete": "Sil",
+      "save": "Panelde kaydet"
+    },
+    "picker": {
+      "statusPlaceholder": "Durumu değiştir…",
+      "priorityPlaceholder": "Öncelik belirle…",
+      "duePlaceholder": "Bitiş tarihi belirle…",
+      "labelsPlaceholder": "Etiket ekle veya kaldır…",
+      "noMatches": "Eşleşme yok.",
+      "nextWeek": "Gelecek hafta",
+      "noDueDate": "Bitiş tarihi yok",
+      "pickDate": "Bir tarih seç",
+      "createLabel": "“{name}” etiketini oluştur"
+    },
+    "bulk": {
+      "selected": "Seçilen: {count}",
+      "archive": "Arşivle / geri yükle",
+      "clear": "Seçimi temizle",
+      "deleteTitle": "Seçili görevler ({count}) silinsin mi?",
+      "deleteBody": "Bu işlem geri alınamaz.",
+      "cancel": "İptal"
+    },
+    "quickCreate": {
+      "placeholder": "Görev başlığı",
+      "hint": "Eklemek için Enter · tüm alanlar için ⌘/Ctrl+Enter · kapatmak için Esc"
+    },
+    "assignee": {
+      "assign": "Ata",
+      "assignedTo": "{name} kişisine atandı",
+      "unassigned": "Atanmadı",
+      "assignTo": "Şuna ata…",
+      "loading": "Yükleniyor…",
+      "noMembers": "Üye bulunamadı."
+    },
+    "lazy": {
+      "loadFailed": "Bu bölüm yüklenemedi. Uygulama, açtığınızdan beri güncellenmiş olabilir.",
+      "reload": "Yeniden yükle"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "{parentTitle} içinde",
       "untitled": "Başlıksız",
       "addSubPage": "Alt sayfa ekle",
-      "delete": "Sil",
-      "deleteConfirmTitle": "Not silinsin mi?",
-      "deleteConfirmDescription": "\"{title}\" notunu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
       "cancel": "İptal",
-      "confirmDelete": "Sil",
       "noteOptionsAria": "Not seçenekleri",
-      "hideSidebarAria": "Kenar çubuğunu gizle"
+      "hideSidebarAria": "Kenar çubuğunu gizle",
+      "expand": "Genişlet",
+      "collapse": "Daralt",
+      "changeIcon": "Simgeyi değiştir",
+      "unpin": "Sabitlemeyi kaldır",
+      "pinToTop": "Üste sabitle",
+      "duplicate": "Çoğalt",
+      "moveTo": "Taşı…",
+      "sortNotes": "Notları sırala",
+      "sortCreated": "Oluşturulma tarihi",
+      "sortUpdated": "Son değişiklik",
+      "sortTitle": "Başlık",
+      "ascending": "Artan",
+      "descending": "Azalan",
+      "clearSearch": "Aramayı temizle",
+      "pinnedHeading": "Sabitlenenler",
+      "newNote": "Yeni not",
+      "importMd": "Markdown içe aktar",
+      "importTooLarge": "{name} 5 MB'tan büyük",
+      "trash": "Çöp kutusu",
+      "trashConfirmTitle": "Çöp kutusuna taşınsın mı?",
+      "trashConfirmDescription": "\"{title}\" çöp kutusuna gider. Oradan geri yükleyebilirsiniz.",
+      "subpagesToTrash": "Onunla giden alt sayfalar: {count}",
+      "moveToTrash": "Çöp kutusuna taşı",
+      "movedToTrash": "Çöp kutusuna taşındı",
+      "undo": "Geri al"
     },
     "editor": {
       "emptyState": "Başlamak için bir not seçin veya yeni bir not oluşturun.",
@@ -683,11 +819,68 @@
       "searchHint": "aramak için",
       "focusHint": "odak modu",
       "notePath": "Not yolu",
-      "export": "Dışa aktar"
+      "export": "Dışa aktar",
+      "chooseTemplate": "Şablon seçin",
+      "noSuchNote": "“{title}” başlıklı not yok",
+      "placeholder": "Bir şeyler yazın, komutlar için / tuşuna basın, notu açmak için [[Başlık]] üzerine ⌘-tıklayın",
+      "notSaved": "Kaydedilmedi. Yeniden denemek için Kaydet'e tıklayın",
+      "templateApplied": "Şablon uygulandı",
+      "undo": "Geri al"
     },
     "context": {
       "defaultTitle": "Başlıksız",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (kopya)"
+    },
+    "move": {
+      "title": "Notu taşı",
+      "searchPlaceholder": "Hedef ara…",
+      "root": "En üst düzey",
+      "noMatches": "Eşleşme yok"
+    },
+    "trash": {
+      "title": "Çöp kutusu",
+      "description": "Silinen notlar, kalıcı olarak silene kadar burada kalır.",
+      "empty": "Çöp kutusu boş",
+      "deletedOn": "Silindi: {date}",
+      "subPages": "Alt sayfalar: {count}",
+      "restore": "Geri yükle",
+      "deleteForever": "Kalıcı olarak sil",
+      "confirmDeleteForever": "Kalıcı olarak sil",
+      "emptyTrash": "Çöp kutusunu boşalt",
+      "confirmEmpty": "Evet, boşalt",
+      "loadFailed": "Çöp kutusu yüklenemedi"
+    },
+    "templates": {
+      "blank": {
+        "label": "Boş",
+        "description": "Sıfırdan başla"
+      },
+      "meeting": {
+        "label": "Toplantı notları",
+        "description": "Katılımcılar, gündem, aksiyonlar"
+      },
+      "daily": {
+        "label": "Günlük",
+        "description": "Hedefler, notlar, değerlendirme"
+      },
+      "bug": {
+        "label": "Hata raporu",
+        "description": "Özet, adımlar, beklenen ve gerçekleşen"
+      },
+      "headings": {
+        "attendees": "Katılımcılar",
+        "agenda": "Gündem",
+        "notes": "Notlar",
+        "actionItems": "Aksiyonlar",
+        "goals": "Bugünün hedefleri",
+        "reflection": "Değerlendirme",
+        "summary": "Özet",
+        "steps": "Yeniden oluşturma adımları",
+        "expected": "Beklenen davranış",
+        "actual": "Gerçekleşen davranış",
+        "fix": "Çözüm / notlar"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Tekrar kullanılan",
         "noUrl": "URL yok",
         "tagsHeading": "Etiketler",
-        "allTags": "Tüm etiketler"
+        "allTags": "Tüm etiketler",
+        "favorites": "Favoriler",
+        "old": "1 yıl veya daha eski",
+        "breached": "Sızdırılmış"
       },
       "searchPlaceholderMobile": "Kasanızda arayın...",
       "searchPlaceholderDesktop": "Kasada ara...",
@@ -769,7 +965,20 @@
       "ageAging": "3ay+",
       "ageOld": "6ay+",
       "ageCritical": "1yıl+",
-      "clipboardClears": "Pano {seconds} sn içinde temizlenecek"
+      "clipboardClears": "Pano {seconds} sn içinde temizlenecek",
+      "sortName": "Ad",
+      "sortDate": "Son güncelleme",
+      "sortStrength": "Güç",
+      "sortAria": "Parolaları sırala",
+      "breachCheck": "Sızıntı kontrolü",
+      "breachCheckTitle": "Parolaları bilinen veri sızıntılarına karşı kontrol et",
+      "more": "Diğer işlemler",
+      "reset": "Sıfırla",
+      "shortcutsHint": "J/K gezin · ⌘/Ctrl+C parolayı kopyala · O siteyi aç · ? tüm kısayollar",
+      "undecryptable": "Şifresi çözülemeyen kayıtlar: {count}. Olduğu gibi korunur, silinmez.",
+      "emptyHint": "İlk parolanızı ekleyin ya da başka bir parola yöneticisinden içe aktarın.",
+      "deleteDialogUndo": "Hemen ardından geri alabilirsiniz.",
+      "listAria": "Parolalar"
     },
     "toasts": {
       "copiedPassword": "Şifre panoya kopyalandı",
@@ -781,7 +990,9 @@
       "copiedTotp": "TOTP kodu panoya kopyalandı",
       "copyFailed": "Panoya kopyalanamadı",
       "wrongMasterPassword": "Ana parola yanlış",
-      "importedPartial": "{imported} içe aktarıldı, {failed} başarısız"
+      "importedPartial": "{imported} içe aktarıldı, {failed} başarısız",
+      "undo": "Geri al",
+      "restoreFailed": "Parola geri yüklenemedi"
     },
     "form": {
       "addTitle": "Yeni şifre ekle",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Şifre başarıyla güncellendi",
       "toastUpdateFailed": "Şifre güncellenemedi",
       "totpTooShort": "TOTP gizli anahtarı çok kısa (en az 8 karakter)",
-      "totpNotBase32": "TOTP gizli anahtarı Base32 olmalı (A–Z, 2–7)"
+      "totpNotBase32": "TOTP gizli anahtarı Base32 olmalı (A–Z, 2–7)",
+      "removeTag": "{tag} etiketini kaldır",
+      "totpLabel": "2FA / TOTP gizli anahtarı (isteğe bağlı)",
+      "totpHint": "Hizmetin 2FA kurulum sayfasındaki Base32 gizli anahtarını yapıştırın. Şifreli saklanır.",
+      "showPassword": "Parolayı göster",
+      "hidePassword": "Parolayı gizle"
     },
     "security": {
       "vaultHealth": "Kasa sağlığı",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Kullanıcı adını kopyala",
       "openUrl": "URL'yi aç",
-      "strength": "Güç"
+      "strength": "Güç",
+      "passwordChanged": "Parola değişti: {date}",
+      "showNotes": "Notları göster",
+      "hideNotes": "Notları gizle"
     },
     "swipeable": {
       "copy": "Kopyala",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Kontrol edilemedi: {count}",
       "unknownBody": "Sorgu başarısız olduğu için doğrulanmadılar. Güvenli değil, bilinmiyor olarak değerlendirin.",
       "useGenerator": "Güçlü alternatifler için parola üretecini kullanın.",
-      "checkAgain": "Tekrar kontrol et"
+      "checkAgain": "Tekrar kontrol et",
+      "showEntry": "{service} göster"
+    },
+    "detail": {
+      "copyTotp": "2FA kodunu kopyala",
+      "copyUsername": "Kullanıcı adını kopyala",
+      "copyPassword": "Parolayı kopyala",
+      "reveal": "Göster",
+      "hide": "Gizle",
+      "username": "Kullanıcı adı",
+      "password": "Parola",
+      "totp": "2FA kodu",
+      "website": "Web sitesi",
+      "openAndCopy": "Aç ve parolayı kopyala",
+      "tags": "Etiketler",
+      "notes": "Notlar",
+      "history": "Parola geçmişi",
+      "historyReplaced": "Değiştirildi: {date}",
+      "created": "Oluşturuldu: {date}",
+      "updated": "Güncellendi: {date}",
+      "passwordChanged": "Parola değişti: {date}",
+      "favorite": "Favorilere ekle",
+      "unfavorite": "Favorilerden çıkar",
+      "favoriteBadge": "Favori",
+      "edit": "Düzenle",
+      "more": "Diğer işlemler",
+      "breached": "Bir sızıntıda bulundu",
+      "emptyTitle": "Parola seçilmedi",
+      "emptyHint": "Listeden birini seçin ya da eklemek için N'ye basın."
+    },
+    "shortcuts": {
+      "title": "Klavye kısayolları",
+      "navigate": "Gezinme",
+      "next": "Sonraki kayıt",
+      "previous": "Önceki kayıt",
+      "search": "Ara",
+      "clear": "Aramayı temizle veya düzenlemeyi bitir",
+      "copy": "Kopyalama",
+      "copyPassword": "Parolayı kopyala",
+      "copyUsername": "Kullanıcı adını kopyala",
+      "copyTotp": "2FA kodunu kopyala",
+      "openSite": "Siteyi aç ve parolayı kopyala",
+      "actions": "İşlemler",
+      "newEntry": "Yeni parola",
+      "edit": "Düzenle",
+      "favorite": "Favori",
+      "delete": "Sil",
+      "save": "Düzenlerken kaydet",
+      "lock": "Kasayı kilitle"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-posta Doğrulayıcı",
-      "description": "E-posta adreslerini söz dizimi, alan adı ve teslim edilebilirlik açısından doğrulayın."
+      "description": "Bir e-posta adresinin biçimini ve alan adının posta alıp alamayacağını kontrol edin."
     },
     "tabs": {
       "single": "Tekli Doğrulama",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Tekli E-posta Doğrulama",
-      "cardDescription": "Teslim edilebilirliğini ve itibarını kontrol etmek için bir e-posta adresi girin.",
       "placeholder": "E-posta adresi girin...",
       "clearAria": "E-postayı temizle",
       "validate": "Doğrula",
       "validating": "Doğrulanıyor...",
-      "formatError": "Lütfen geçerli bir e-posta adresi girin"
+      "intro": "Biçimi ve alan adının posta sunucularını kontrol eder. Posta sunucusuyla iletişime geçmez, bu yüzden belirli bir posta kutusunun var olduğunu doğrulayamaz."
     },
     "toasts": {
       "errorTitle": "Hata",
-      "enterEmail": "Lütfen bir e-posta adresi girin",
-      "invalidFormatTitle": "Geçersiz E-posta Formatı",
-      "invalidFormatDescription": "Lütfen geçerli bir e-posta adresi girin",
-      "validateFailedDescription": "E-posta doğrulanırken bir hata oluştu",
       "noEmailsTitle": "E-posta Bulunamadı",
-      "noEmailsDescription": "Lütfen Excel dosyanızda bir 'email' sütunu olduğundan emin olun.",
-      "fileTooLargeTitle": "Dosya Çok Büyük",
-      "fileTooLargeDescription": "{total} e-posta bulundu. Yalnızca ilk 4000 tanesi doğrulanacaktır.",
+      "noEmailsDescription": "E-posta adresi bulunamadı.",
       "successTitle": "Başarılı",
       "successValidated": "{count} e-posta başarıyla doğrulandı.",
       "batchFailedTitle": "Toplu Doğrulama Başarısız",
       "batchFailedDescription": "Toplu doğrulama işlenirken bir hata oluştu.",
-      "noExportTitle": "Dışa Aktarılacak Veri Yok",
-      "noExportValidOnly": "Dışa aktarılacak geçerli e-posta bulunamadı.",
       "noExportAll": "Dışa aktarılacak sonuç yok.",
       "exportSuccessTitle": "Dışa Aktarma Başarılı",
       "exportSuccessExcelAll": "{count} e-posta Excel'e aktarıldı.",
-      "exportSuccessExcelValid": "{count} geçerli e-posta Excel'e aktarıldı.",
       "exportSuccessCsvAll": "{count} e-posta CSV'ye aktarıldı.",
-      "exportSuccessCsvValid": "{count} geçerli e-posta CSV'ye aktarıldı."
-    },
-    "disposableAlert": {
-      "title": "Tek Kullanımlık E-posta Tespit Edildi",
-      "description": "Bu e-posta adresi tek kullanımlık bir e-posta sağlayıcısına aittir. Geçici veya güvensiz olabilir."
+      "cancelled": "İptal edildi. Kontrol edilen adresler: {count}",
+      "copied": "Kopyalanan adresler: {count}"
     },
     "score": {
       "reliabilityTitle": "Güvenilirlik Puanı",
       "scoreLabel": "Puan"
-    },
-    "details": {
-      "sectionTitle": "Doğrulama Detayları"
     },
     "validation": {
       "syntaxLabel": "Söz Dizimi Geçerli",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "E-posta adresindeki alan adının gerçekten var olduğunu doğrular",
       "mxLabel": "MX Kayıtları Bulundu",
       "mxTooltip": "Alan adının e-posta almak için yapılandırılmış posta değişim (MX) kayıtlarının olup olmadığını kontrol eder",
-      "mailboxLabel": "Posta Kutusu Mevcut",
-      "mailboxTooltip": "Belirli posta kutusunun/hesabın posta sunucusunda var olduğunu doğrular",
       "disposableLabel": "Tek Kullanımlık E-posta",
       "disposableTooltip": "Bu e-postanın geçici/tek kullanımlık bir e-posta hizmetine ait olup olmadığını gösterir (riskli olabilir)",
       "roleBasedLabel": "Rol Tabanlı E-posta",
-      "roleBasedTooltip": "Bunun kişisel bir adres yerine rol tabanlı bir e-posta olup olmadığını belirler (örn. destek@, bilgi@)"
+      "roleBasedTooltip": "Bunun kişisel bir adres yerine rol tabanlı bir e-posta olup olmadığını belirler (örn. destek@, bilgi@)",
+      "notChecked": "Kontrol edilmedi",
+      "freeProviderLabel": "Ücretsiz E-posta Sağlayıcısı",
+      "freeProviderTooltip": "Adresin bir şirket alan adı yerine Gmail veya Outlook gibi ücretsiz bir bireysel hizmette olup olmadığını gösterir"
     },
     "copy": {
       "emailCopied": "E-posta kopyalandı!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Dosyanızı buraya bırakın",
       "dragHere": "Dosyanızı sürükleyip bırakın",
-      "uploadHint": "4000'e kadar e-postayı doğrulamak için 'email' sütunu içeren bir .xlsx, .xls veya .csv dosyası yükleyin.",
-      "filePrefix": "Dosya:",
+      "uploadHint": ".xlsx, .xls, .csv veya .txt dosyası yükleyin. Adresler herhangi bir sütunda bulunur. En fazla {max} adres kontrol edilir.",
       "selectFile": "Dosya Seç",
-      "downloadTemplate": "Şablonu İndir"
+      "cancel": "İptal",
+      "pasteLabel": "Veya adresleri yapıştırın",
+      "pastePlaceholder": "Satır başına bir adres veya adres içeren herhangi bir metin",
+      "validateCount": "Doğrula ({count})"
     },
     "bulkLoading": {
       "title": "E-postalar Doğrulanıyor...",
-      "batchProgress": "{total} partiden {current}. parti işleniyor..."
+      "progress": "{total} adresten {done} tanesi kontrol edildi"
     },
     "stats": {
-      "totalProcessed": "Toplam İşlenen",
-      "valid": "Geçerli",
-      "risky": "Riskli",
-      "invalid": "Geçersiz"
+      "totalProcessed": "Toplam İşlenen"
     },
     "results": {
-      "detailedTitle": "Detaylı Sonuçlar",
       "searchPlaceholder": "E-posta ara...",
       "newVerification": "Yeni Doğrulama",
-      "exportAll": "Tümünü Dışa Aktar",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Geçerli Olanları Dışa Aktar ({count})"
+      "duplicates": "Kaldırılan yinelenenler: {count}",
+      "truncated": "{total} adresten yalnızca ilk {max} tanesi kontrol edildi.",
+      "retryFailed": "Kontrol edilmeyenleri yeniden dene ({count})",
+      "copyEmails": "Adresleri kopyala",
+      "export": "Dışa aktar"
     },
     "showingResults": "{total} sonuçtan {shown} tanesi gösteriliyor",
     "table": {
       "email": "E-posta",
       "status": "Durum",
       "score": "Puan",
-      "checks": "Kontroller"
-    },
-    "noSearchResults": "\"{query}\" ile eşleşen sonuç bulunamadı",
-    "checksTooltip": {
-      "syntax": "Söz Dizimi",
-      "domain": "Alan Adı",
-      "mx": "MX",
-      "mailbox": "Posta Kutusu"
+      "reason": "Neden",
+      "provider": "Posta sağlayıcısı"
     },
     "exportColumns": {
       "email": "E-posta",
@@ -1131,19 +1378,50 @@
       "syntax": "Söz Dizimi",
       "domain": "Alan Adı",
       "mx": "MX",
-      "mailbox": "Posta Kutusu",
       "disposable": "Tek Kullanımlık",
       "roleBased": "Rol Tabanlı",
-      "valid": "Geçerli",
-      "invalid": "Geçersiz",
       "yes": "Evet",
-      "no": "Hayır"
+      "no": "Hayır",
+      "reason": "Neden",
+      "freeProvider": "Ücretsiz sağlayıcı",
+      "provider": "Posta sağlayıcısı",
+      "suggestion": "Öneri"
     },
     "sheets": {
-      "validEmails": "Geçerli E-postalar",
-      "results": "Sonuçlar",
-      "template": "Şablon"
-    }
+      "results": "Sonuçlar"
+    },
+    "status": {
+      "VALID": "Geçerli",
+      "RISKY": "Riskli",
+      "INVALID": "Geçersiz",
+      "UNKNOWN": "Kontrol edilmedi"
+    },
+    "reason": {
+      "ok": "Biçim doğru ve alan adı posta kabul ediyor.",
+      "syntax": "Adres doğru yazılmamış.",
+      "noDomain": "Alan adı mevcut değil.",
+      "noMail": "Alan adı posta kabul etmediğini belirtiyor.",
+      "implicitMx": "Alan adı mevcut ancak posta sunucusu listelemiyor. Posta yine de web adresine teslim edilebilir.",
+      "disposable": "Tek kullanımlık bir e-posta hizmetinden geçici adres.",
+      "roleBased": "Teslim edilebilir, ancak bir kişiye değil, ortak bir rol adresine ait.",
+      "lookupFailed": "Alan adı sorgulanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
+    },
+    "syntax": {
+      "missingAt": "Adreste @ işareti yok.",
+      "emptyLocal": "@ işaretinden önce hiçbir şey yok.",
+      "emptyDomain": "@ işaretinden sonra hiçbir şey yok.",
+      "tooLong": "Adres 254 karakterden uzun.",
+      "localTooLong": "@ öncesindeki kısım 64 karakterden uzun.",
+      "localChars": "@ öncesindeki kısımda boşluk veya izin verilmeyen bir karakter var.",
+      "localDots": "@ öncesindeki kısım nokta ile başlayamaz veya bitemez, art arda iki nokta içeremez.",
+      "domainTooLong": "Alan adı 253 karakterden uzun.",
+      "domainLabel": "Alan adında boş bir bölüm veya izin verilmeyen bir karakter var.",
+      "noTld": "Alan adının .com gibi bir uzantısı olmalı."
+    },
+    "suggestion": "{email} mı demek istediniz?",
+    "retry": "Tekrar dene",
+    "mailServers": "Posta sunucuları",
+    "noResults": "Eşleşen adres yok."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Siliniyor...",
       "bulkDeleteConfirm": "Tümünü Sil",
       "queryErrorTitle": "Belgeler yüklenemedi",
-      "retry": "Yeniden dene"
+      "retry": "Yeniden dene",
+      "resizeColumn": "{name} sütununu yeniden boyutlandır"
     },
     "tabs": {
       "filterActive": "Aktif filtre uygulandı",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "aracıdan",
+    "fromAgentHint": "Bu isteği bir aracı kaydetti. Onaylamak için açıp kaydedin; o zamana kadar kasanızdaki ya da ortamdaki sırları kullanamaz.",
     "defaults": {
       "newRequest": "Yeni İstek",
       "importedRequest": "İçe Aktarılan İstek",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "JSON biçimleyici",
-    "description": "JSON verilerini metin ve ağaç görünümünde biçimlendirin, doğrulayın ve düzenleyin.",
-    "documentNameText": "Metin belgesi {n}",
-    "documentNameTree": "Ağaç belgesi {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Yeni",
     "copy": "Kopyala",
     "save": "Kaydet",
-    "load": "Yükle",
     "saving": "Kaydediliyor...",
-    "leftDocNameLabel": "Sol belge adı",
-    "rightDocNameLabel": "Sağ belge adı",
-    "toastCopiedText": "Metin paneli kopyalandı",
-    "toastCopiedTree": "Ağaç paneli kopyalandı",
     "toastCopyFailed": "JSON kopyalanamadı",
     "toastSaved": "Belge kaydedildi",
     "toastSaveFailed": "Belge kaydedilemedi",
@@ -2931,11 +3204,217 @@
     "compact": "Sıkıştır",
     "sortKeys": "Anahtarları sırala",
     "repair": "Onar",
-    "query": "Sorgu",
     "toastInvalidJson": "Geçersiz JSON",
     "toastAlreadyValid": "JSON zaten geçerli",
     "toastRepaired": "JSON onarıldı",
-    "toastRepairFailed": "JSON onarılamadı"
+    "toastRepairFailed": "JSON onarılamadı",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Ağaç",
+      "convert": "Dönüştür",
+      "table": "Tablo",
+      "chart": "Grafik",
+      "query": "Sorgu",
+      "compare": "Karşılaştır",
+      "schema": "Şema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Geçerli JSON",
+      "invalid": "Geçersiz JSON",
+      "empty": "Boş",
+      "cursor": "Sat {line}, Süt {column}",
+      "lines": "Satır: {count}",
+      "size": "Boyut: {size}",
+      "minified": "Küçültülmüş: {size}",
+      "tokens": "Token (tahmini): ~{count}",
+      "processing": "İşleniyor…",
+      "nodes": "Değerler: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "İncele",
+      "expand": "Genişlet",
+      "collapse": "Daralt"
+    },
+    "description": "JSON'u biçimlendirin, onarın ve metin, ağaç veya grafik olarak inceleyin.",
+    "documentName": "Adsız {n}",
+    "toastCopied": "Kopyalandı",
+    "openFile": "Dosya aç",
+    "saveFile": "Dosyaya kaydet",
+    "savedDocuments": "Kayıtlı belgeler",
+    "savedEmpty": "Henüz kayıtlı belge yok.",
+    "loading": "Yükleniyor…",
+    "closeDocument": "Kapat",
+    "closedToast": "{name} kapatıldı",
+    "undo": "Geri al",
+    "rename": "Yeniden adlandırmak için çift tıklayın",
+    "indent": "Girinti",
+    "indent2": "2 boşluk",
+    "indent4": "4 boşluk",
+    "indentTab": "Sekme",
+    "toastOpenFailed": "Belge açılamadı",
+    "convert": {
+      "string": "Kaçışlı dize",
+      "jsObject": "JavaScript nesnesi",
+      "openAsDocument": "Yeni belge olarak aç",
+      "exportExcel": "Excel'e aktar",
+      "notTabular": "CSV ve Excel için bir nesne veya nesne dizisi gerekir.",
+      "detected": "Bu {format} gibi görünüyor.",
+      "toJson": "JSON'a dönüştür",
+      "failed": "Dönüştürülemedi",
+      "empty": "Dönüştürmek için JSON yapıştırın.",
+      "lossyXml": "XML'de dizi veya değer türü yoktur, bu nedenle aynı JSON'a geri dönüştürülemeyebilir.",
+      "lossyCsv": "İç içe değerler noktalı sütun adlarına düzleştirilir."
+    },
+    "generate": "Örnek veri oluştur",
+    "sampleKinds": {
+      "users": "Kullanıcılar",
+      "products": "Ürünler",
+      "orders": "Siparişler"
+    },
+    "table": {
+      "field": "Alan",
+      "empty": "Tablo olarak gösterilecek bir şey yok.",
+      "source": "Veri kaynağı",
+      "search": "Satırlarda ara",
+      "flatten": "Düzleştir",
+      "transpose": "Satır/sütun değiştir",
+      "rows": "Satır: {count}",
+      "filter": "Filtre",
+      "resize": "Sütunu yeniden boyutlandır"
+    },
+    "chart": {
+      "type": "Grafik türü",
+      "types": {
+        "bar": "Çubuk",
+        "hbar": "Yatay çubuk",
+        "line": "Çizgi",
+        "area": "Alan",
+        "pie": "Pasta",
+        "donut": "Halka"
+      },
+      "label": "Etiket sütunu",
+      "rowNumber": "Satır numarası",
+      "values": "Değerler",
+      "sort": "Sırala",
+      "sorts": {
+        "original": "Özgün sıra",
+        "desc": "Yüksekten düşüğe",
+        "asc": "Düşükten yükseğe",
+        "label": "A'dan Z'ye"
+      },
+      "top": "Göster",
+      "all": "Tümü",
+      "topN": "İlk {count}",
+      "legend": "Gösterge",
+      "grid": "Izgara",
+      "sum": "Toplam: {value}",
+      "avg": "Ortalama: {value}",
+      "min": "Min: {value}",
+      "max": "Maks: {value}",
+      "noNumbers": "Grafiğe dökülecek sayısal sütun yok.",
+      "other": "Diğer"
+    },
+    "query": {
+      "matches": "Eşleşme: {count}",
+      "recent": "Son sorgular",
+      "examples": "Örnekler:",
+      "empty": "Belgeyi filtrelemek veya yeniden biçimlendirmek için bir sorgu yazın."
+    },
+    "compare": {
+      "pick": "Şununla karşılaştır…",
+      "normalize": "Anahtarları sırala ve biçimlendir",
+      "ignoreOrder": "Dizi sırasını yoksay",
+      "ignoreSpace": "Boşlukları yoksay",
+      "formatBoth": "İkisini de biçimlendir",
+      "swap": "Tarafları değiştir",
+      "identical": "Belgeler aynı.",
+      "added": "Eklenen: {count}",
+      "removed": "Kaldırılan: {count}",
+      "changed": "Değişen: {count}",
+      "needValid": "Karşılaştırmak için her iki taraf da geçerli JSON olmalı.",
+      "hint": "Açık başka bir belge seçin veya sağ tarafa JSON yapıştırın.",
+      "filter": "Bu tür değişikliği göster veya gizle",
+      "previous": "Önceki fark",
+      "next": "Sonraki fark",
+      "copySummary": "Özeti kopyala"
+    },
+    "schema": {
+      "pick": "Şema belgesi…",
+      "generate": "Şema oluştur",
+      "badSchema": "Bu belge geçerli bir JSON Schema değil",
+      "hint": "JSON Schema içeren açık bir belge seçin veya bu belgeden bir şema oluşturun.",
+      "valid": "Şemaya uygun.",
+      "errors": "Sorun: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "İncele",
+      "search": "Ara",
+      "close": "Paneli kapat",
+      "toggle": "İnceleme paneli"
+    },
+    "inspect": {
+      "noDocument": "Belge boş veya geçerli bir JSON değil.",
+      "empty": "İncelemek için herhangi bir görünümde bir değer seçin.",
+      "parent": "Üst öğe",
+      "key": "Anahtar",
+      "type": "Tür",
+      "types": {
+        "object": "Nesne",
+        "array": "Dizi",
+        "string": "Dize",
+        "number": "Sayı",
+        "boolean": "Boole",
+        "null": "Null"
+      },
+      "length": "Uzunluk",
+      "children": "Alt öğeler",
+      "size": "Boyut",
+      "validation": "Şema",
+      "value": "Değer",
+      "tooLarge": "Burada düzenlemek için çok büyük. Kaynak düzenleyicide düzenleyin.",
+      "apply": "Uygula",
+      "revert": "Geri al",
+      "addItem": "Öğe ekle",
+      "addProperty": "Özellik ekle",
+      "duplicate": "Çoğalt",
+      "delete": "Sil",
+      "edited": "Belge değişti"
+    },
+    "search": {
+      "placeholder": "Anahtar, değer veya $.path ara",
+      "caseSensitive": "Büyük/küçük harf eşleştir",
+      "exact": "Tüm değer",
+      "regex": "Normal ifade",
+      "results": "Sonuçlar: {count}",
+      "hint": "Tüm anahtarları ve değerleri arar. Yollarda aramak için $ ile başlayın.",
+      "capped": "İlk {count} sonuç gösteriliyor."
+    },
+    "wordWrap": "Sözcük kaydır",
+    "readOnly": "Salt okunur"
   },
   "SnippetManager": {
     "title": "Snippet Yöneticisi",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Hiçbir satır değişmedi — silinmiş olabilir veya zaten aynı değere sahipti.",
       "toastRowsMatched": "{count} satır eşleşti — filtre benzersiz olmadığı için hiçbir şey değiştirilmedi."
     }
-  },
-  "JsonVisualizer": {
-    "title": "JSON Görselleştirici",
-    "subtitle": "JSON'ı etkileşimli düğüm grafiği olarak keşfet",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Webhook Test Aracı",
@@ -3296,15 +3742,25 @@
     "closeTab": "{title} kapat",
     "status": "Durum",
     "vaultLocked": "Kasa kilitli",
+    "unlockVault": "Kasanın kilidini aç",
     "vaultUnlocked": "Kasa açık",
     "reduceTransparency": "Saydamlığı azalt",
     "reduceTransparencyHint": "Camı opak yüzeylerle değiştirir.",
     "goToDashboard": "Panoya git"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "searchTranscripts": "Bir sohbete devam et",
+    "installSkills": "Bu projeye skill yükle",
+    "installSkillsHint": "Bir ajana mdt-term kullanmayı öğreten kısa belgeler, projenin kendisine yazılır.",
+    "installSkillsBody": "Buraya üç SKILL.md dosyası yazılacak, bizim mevcut dosyalarımızın üzerine:",
+    "installedSkills": "Skiller projeye yazıldı",
+    "title": "Çalışma alanları",
     "desktopOnly": "Terminal masaüstü uygulamasında kullanılabilir.",
     "needsYou": "Sizi bekliyor · {count}",
+    "readyToReview": "İncelemeye hazır · {count}",
+    "markReviewed": "İncelendi olarak işaretle",
+    "pinTask": "Bu görevi sabitle",
+    "unpinTask": "Bu görevin sabitlemesini kaldır",
     "projects": "Projeler",
     "addProject": "Proje ekle",
     "noProjects": "Terminalleri içinde açmak için bir proje klasörü ekleyin.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Henüz ortam yok. Ortam Yöneticisi'nde bir tane oluşturun.",
     "envVarsCount": "{count, plural, one {# değişken} other {# değişken}}",
     "envSkipped": "Atlandı: {names} (ortam değişkeni olarak izin verilmez)",
+    "newSecretsTab": "Gizli bilgilerle yeni sekme…",
+    "secretsTitle": "Kasadaki gizli bilgilerle yeni sekme",
+    "secretsBody": "Seçtiğiniz parolalar ve API anahtarları yalnızca bu sekmenin kabuğu için ortam değişkeni olarak ayarlanır. Değerleri sekmenin gösterdiği veya sakladığı her şeyde maskelenir ve terminalle birlikte kaydedilmez.",
+    "secretsLocked": "Kayıtlı gizli bilgileri kullanmak için kasanın kilidini açın.",
+    "unlockVault": "Kasanın kilidini aç",
+    "noSecrets": "Henüz parola veya API anahtarı yok. Parola Yöneticisi'nde veya API Anahtarı Kasası'nda ekleyin.",
+    "secretFieldPassword": "Parola",
+    "secretFieldUsername": "Kullanıcı adı",
+    "secretFieldApiKey": "API anahtarı",
+    "secretFieldSecret": "Gizli anahtar",
+    "secretVarName": "{name} için {field} değişken adı",
+    "secretVarInvalid": "Her değişkenin kendi adı olmalı: harf, rakam ve _; rakamla başlayamaz.",
+    "openWithSecrets": "Sekmeyi aç",
+    "secretsTabName": "Gizli bilgiler ({count})",
+    "secretsNotMasked": "{names} maskelenemiyor; bu değerler sekmede görünebilir.",
+    "secretsMasked": "{count, plural, one {# gizli bilgi maskelendi} other {# gizli bilgi maskelendi}}: {names}",
     "agents": "Ajanlar",
+    "noAgentCli": "Ajan CLI'si bulunamadı",
+    "answerYes": "İzin ver",
+    "answerNo": "Reddet",
+    "promptChanged": "İstem değişti. Bölmeyi açın ve orada yanıtlayın.",
+    "undoTurn": "Son turu geri al",
+    "noCheckpoint": "Geri alınacak anlık görüntü yok.",
+    "checkpointTooBig": "Bu klasör zamanında anlık görüntü alınamayacak kadar büyük, bu yüzden geri alma yok.",
+    "undoTurnBody": "Dosyaları aracının son turu başladığındaki hâline döndürür: {changed} geri yüklendi, {deleted} silindi. Kapsam dışı: yoksayılan dosyalar, depo dışındaki her şey ve turun başka yerde yaptıkları (commit, push, veritabanları).",
+    "taskTitle": "Yeni görev",
+    "taskBody": "Görev kendi sekmesidir: nerede çalışacağı, içinde hangi aracının başlayacağı ve ilk ne isteneceği.",
+    "taskWhere": "Nerede",
+    "whereFolder": "Proje klasörü",
+    "whereNewBranch": "Yeni dal",
+    "whereExistingBranch": "Var olan dal",
+    "wherePr": "Pull request",
+    "taskBase": "Temel",
+    "taskBaseCurrent": "Geçerli dal ({branch})",
+    "taskBranch": "Dal",
+    "taskBranchPick": "Bir dal seçin",
+    "taskPr": "Pull request numarası",
+    "taskAgent": "Aracı",
+    "taskNone": "Yok",
+    "taskEnv": "Ortam",
+    "taskLayout": "Düzen",
+    "layoutSingle": "Tek bölme",
+    "taskPrompt": "İlk istek",
+    "taskPromptPlaceholder": "Aracı ilk olarak ne yapsın?",
+    "taskEnvHint": "Bölmelere $TASK_PROMPT ve $TASK_PORT verilir. Port görev açılırken boştur, ayrılmaz.",
+    "agentToolTasks": "Aracılar bu projenin görevlerini okuyabilir",
+    "agentToolsHint": "Kapalı: bu projenin bölmelerindeki aracılara hiçbir araç sunulmaz. Açık: yalnızca bu projenin görevlerini listeleyebilirler.",
+    "copyMcpConfig": "MCP yapılandırmasını kopyala",
+    "copiedMcpConfig": "MCP yapılandırması kopyalandı",
+    "agentToolData": "Aracıların okuyabileceği veritabanları",
+    "agentToolApi": "Aracılar API istemcisini kullanabilir",
+    "agentToolApiHint": "Kayıtlı istekleri listeleyebilir, birini gönderebilir ve yeni bir tane kaydedebilirler. Bir aracının kaydettiği istek, siz onu açıp kendiniz kaydedene kadar kasanızdaki ya da ortamdaki sırları kullanamaz.",
+    "agentToolNotes": "Notlar ve yapılacaklar",
+    "agentToolNotesHint": "Notlarınızı ve yapılacaklarınızı okuyabilir, bir notun sonuna metin ekleyebilir, bir yapılacak ekleyip değiştirebilirler. Burada hiçbir şey üzerine yazmaz veya silmez; bir aracının eklediği şey etiketlenir, böylece bulabilirsiniz.",
+    "agentToolDataHint": "Açtığınız bir bağlantının satırları aracıya, dolayısıyla model sağlayıcısına gider. Yalnızca okuma: oturum salt okunur açılır, bu yüzden hiçbir şey yazılamaz.",
+    "agentToolDataNone": "Henüz kayıtlı SQL bağlantısı yok.",
+    "activityTab": "Etkinlik",
+    "noActivity": "Aracılardan henüz araç çağrısı yok",
+    "activityAllTools": "Tüm araçlar",
+    "activityOk": "tamam",
+    "activityError": "başarısız",
+    "activityRefused": "reddedildi",
+    "clearActivity": "Günlüğü temizle",
+    "clearActivityBody": "Yalnızca bu projenin değil, tüm projelerin ajan etkinliği silinecek. Bu işlem geri alınamaz.",
     "projectCommands": "Proje komutları",
     "editCommands": "Komutları düzenle…",
     "commandsTitle": "{name} komutları",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} depodan geliyor. Kim yazmış olursa olsun bu komutlar sizin yetkilerinizle çalışır. Yalnızca bu içerik güvenilir sayılır; her değişiklikte yeniden sorulur.",
     "trustAndRun": "Güven ve çalıştır",
     "trustWorktree": "{name} worktree'sinde açılır",
+    "trustWorktreeHooks": "Worktree görevleri",
+    "trustSetup": "Ajandan önce:",
+    "trustTeardown": "Worktree kaldırılırken:",
+    "taskSetupHint": "Bu görevde önce şu çalışır:",
+    "removeWorktreeTeardown": "Önce {command} çalışır.",
+    "teardownFailed": "Kapanış komutu başarısız oldu (çıkış kodu {code}). Worktree korunuyor.",
+    "teardownTimedOut": "Kapanış komutu zaman aşımına uğradı. Worktree korunuyor.",
     "trustEnv": "ortam {name}",
     "envSetMissing": "{name} adlı ortam yok; bölme onsuz başlar.",
     "newWorktreeTask": "Worktree'de yeni görev…",
-    "worktreeTitle": "Bir worktree'de yeni görev",
-    "worktreeBody": "Deponun yanında bir dal ve ayrı bir kopya oluşturur; paralel çalışan ajanlar birbirinin dosyalarına dokunmaz.",
     "taskName": "Görev adı",
     "taskNamePlaceholder": "giris-duzelt",
     "createTask": "Oluştur",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Boşta",
     "statusVia": "{source, select, program {Program bildirdi} screen {Ekrandan okundu} other {Kabuk bildirdi}}",
     "shortcutsTitle": "Klavye kısayolları",
-    "board": "Önceliklendirme panosu",
-    "boardBlocked": "Sizi bekliyor",
-    "boardDone": "İncelemeye hazır",
-    "boardRunning": "Çalışıyor",
-    "boardIdle": "Boşta",
-    "boardEmpty": "Henüz terminal yok.",
     "quickReply": "Yanıtla…",
     "markSeen": "Görüldü olarak işaretle",
     "scFocusPane": "Bölmeler arasında odak değiştir",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Önceki / sonraki komut",
     "scFontSize": "Metni büyüt / küçült / sıfırla",
     "runningFor": "{duration} çalışıyor",
+    "alsoChangedIn": "{task} içinde de değişti",
+    "checks": "Denetimler",
+    "runChecks": "Denetimleri çalıştır",
+    "checksPassed": "tümü geçti",
+    "checksFailedCount": "başarısız: {count}",
+    "checkTimedOut": "süre doldu",
+    "checkNoOutput": "hiçbir şey yazmadı",
+    "runChecksOnDone": "Bir görev bittiğinde denetimleri çalıştır",
+    "runChecksOnDoneHint": "Bir görevin bölmesi bittiğinde, bu projenin denetim olarak işaretlediği komutlar o görevin klasöründe çalışır. Bölme dışında çalışırlar ve hiçbir ortam kümesi uygulanmaz.",
     "changedFiles": "{count, plural, one {# değişti} other {# değişti}}",
     "folderMissing": "Klasör bulunamadı: {path}. Bunun yerine ana klasörünüz açıldı.",
     "processExited": "İşlem sonlandı",
@@ -3448,6 +3975,151 @@
     "openHome": "Ana klasörü aç",
     "nextWaitingHint": "Seni bekleyen sonraki terminale geç",
     "palettePanes": "Terminal bölmeleri",
-    "startAgent": "{agent} başlat"
+    "startAgent": "{agent} başlat",
+    "blockExit": "Çıkış kodu {code}",
+    "blockOk": "Başarılı",
+    "blockCopyCommand": "Komutu kopyala",
+    "blockCopyOutput": "Çıktıyı kopyala",
+    "blockRerun": "Yeniden çalıştır",
+    "rerunBusy": "Geçerli komutun bitmesini bekleyin",
+    "rerunMultiline": "Çok satırlı komutlar buradan yeniden çalıştırılamaz",
+    "rerunNoCommand": "Bu kabuk komut metnini bildirmiyor",
+    "copyLastOutput": "Son çıktıyı kopyala",
+    "outputCopied": "Çıktı kopyalandı",
+    "commandCopied": "Komut kopyalandı",
+    "noOutputYet": "Henüz tamamlanmış bir komut çıktısı yok",
+    "scFailedJump": "Önceki / sonraki başarısız komut",
+    "openFilesIn": "Dosyaları şurada aç",
+    "openFilesInHint": "Çıktıdaki bir dosya başvurusuna (src/app.ts:12) tıklayarak dosyayı o satırda açın.",
+    "editorSystem": "Sistem varsayılanı",
+    "portOpenBrowser": "Tarayıcıda aç",
+    "portOpenApiClient": "API İstemcisinde aç",
+    "portCopyUrl": "URL'yi kopyala",
+    "portUrlCopied": "URL kopyalandı",
+    "portsMore": "+{count}",
+    "changesPanel": "Depo değişiklikleri",
+    "changesTab": "Değişiklikler",
+    "commitsTab": "Commit'ler",
+    "hideChanges": "Değişiklikleri gizle",
+    "noChanges": "Bu depoda değişiklik yok.",
+    "noCommits": "Henüz commit yok.",
+    "notARepo": "Bu proje klasörü bir git deposu değil.",
+    "refresh": "Yenile",
+    "expandAll": "Tüm klasörleri genişlet",
+    "collapseAll": "Tüm klasörleri daralt",
+    "staged": "Hazırlandı",
+    "moreFiles": "ve {count} tane daha",
+    "switchBranchHint": "Etkin terminale git switch yazar",
+    "linesAdded": "Eklendi",
+    "linesDeleted": "Silindi",
+    "statusModified": "Değiştirildi",
+    "statusAdded": "Eklendi",
+    "statusDeleted": "Silindi",
+    "statusRenamed": "Yeniden adlandırıldı",
+    "statusUntracked": "İzlenmiyor",
+    "statusConflict": "Çakışma",
+    "openInFinder": "Finder'da göster",
+    "openIn": "{app} ile aç",
+    "openInPick": "Şununla aç…",
+    "prTab": "Pull request",
+    "prOpen": "Açık",
+    "prMerged": "Birleştirildi",
+    "prClosed": "Kapatıldı",
+    "prChecks": "{passed} geçti · {failed} başarısız · {pending} bekliyor",
+    "prConflicting": "Temel dalla çakışıyor",
+    "prOpenPage": "Pull request sayfasını aç",
+    "createPr": "PR oluştur",
+    "mergePr": "PR'yi birleştir",
+    "mergeCommit": "Birleştirme işlemesi",
+    "squashMerge": "Sıkıştır ve birleştir",
+    "rebaseMerge": "Yeniden tabanla ve birleştir",
+    "prCommandHint": "gh komutunu odaklı terminale yazar",
+    "gitActions": "Git işlemleri",
+    "pull": "Çek",
+    "push": "Gönder",
+    "pullAndPush": "Çek ve gönder",
+    "updateFrom": "{branch} dalından güncelle",
+    "mergeLocally": "Yerelde birleştir",
+    "viewPr": "PR'yi görüntüle",
+    "archiveWorkspace": "Görevi arşivle",
+    "searchTitle": "Ara",
+    "promptTitle": "İstem gönder",
+    "promptHint": "Bir aracının bölmesine tıklamadan ona istem yazın. Meşgul bir bölme, sırası bittiğinde alır.",
+    "promptTarget": "Aracı bölmesi",
+    "promptPlaceholder": "Ne yapsın?",
+    "promptSend": "Gönder",
+    "promptSendWhenIdle": "Boşa çıkınca gönder",
+    "promptQueued": "Bölme boşalana kadar bekletilir",
+    "promptWaiting": "Bu bölme için zaten bir istem bekliyor.",
+    "promptCancelQueued": "İptal",
+    "promptNoAgents": "Henüz hiçbir bölmede aracı çalışmıyor.",
+    "mentionHint": "Bir dosya, en son başarısız komut, kayıtlı istek veya tablo için @ yazın.",
+    "mentionFailed": "az önce başarısız olan komut",
+    "mentionNone": "Eşleşme yok.",
+    "askAgent": "Bir aracıya sor",
+    "commentToAgent": "Bir aracıya yorum gönder",
+    "blockFixWithAgent": "Bunu bir aracıyla düzelt",
+    "searchBody": "Açık bir sekme bul, kapattığın bir sekmeyi yeniden aç ya da bu projenin dosyalarında ara.",
+    "searchPlaceholder": "Aramak için yazın",
+    "searchWorkspaces": "Sekmeler",
+    "schedules": "Zamanlamalar",
+    "schedulesTitle": "{name} zamanlamaları",
+    "schedulesBody": "Zamanlama, günün belirli bir saatinde bir sekme açıp komutunu çalıştırır; yalnızca Çalışma Alanları açıkken. Uygulamadan çıktıktan sonra hiçbir şey çalışmaz.",
+    "schedulesEmpty": "Henüz zamanlama yok.",
+    "scheduleTime": "Saat",
+    "scheduleEveryDay": "Her gün",
+    "scheduleEvery": "Her kaç dakikada",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Her {minutes} dk",
+    "scheduleWorktree": "Kendi worktree'sinde",
+    "scheduleRunNow": "Şimdi çalıştır",
+    "repeatPrompt": "Bir istemi yinele…",
+    "repeatPromptBody": "Aynı istemi birkaç dakikada bir bu bölmeye gönder. Vuruş yalnızca turlar arasında iner ve bölme kapanınca durur.",
+    "repeatUntil": "Şu kadar saat sonra dur",
+    "scheduleRanAt": "{when} çalıştı",
+    "scheduleRanOk": "{when} çalıştı · tamam",
+    "scheduleRanFailed": "{when} çalıştı · çıkış kodu {code}",
+    "scheduleToggle": "{name} zamanlamaya göre çalıştır",
+    "usageTitle": "Aracı kullanımı",
+    "usageTooltip": "{agent}: {window} sınırının {percent} kadarı kullanıldı, {when} içinde sıfırlanır",
+    "searchIgnoreCase": "Büyük/küçük harf duyarsız",
+    "searchRegex": "Düzenli ifade",
+    "prState": "Pull request: {state}",
+    "searchFiles": "Dosyalarda",
+    "historySection": "Yakında kapatılanlar",
+    "searchNoResults": "Sonuç yok",
+    "searchHint": "Son kapatılan sekmeler burada görünür.",
+    "clearHistory": "Geçmişi temizle",
+    "filesTab": "Dosyalar",
+    "sortBy": "Sırala",
+    "sortName": "Ad",
+    "sortModified": "Değiştirilme",
+    "newFile": "Yeni dosya",
+    "newFolder": "Yeni klasör",
+    "showHidden": "Gizli dosyaları göster",
+    "hideHidden": "Gizli dosyaları gizle",
+    "emptyFolder": "Boş klasör",
+    "unsaved": "Kaydedilmedi",
+    "save": "Kaydet",
+    "lineCount": "{count, plural, one {# satır} other {# satır}}",
+    "lineCol": "Sat {line}, Süt {col}",
+    "fileLoading": "Yükleniyor…",
+    "fileTooLarge": "Bu dosya burada açılamayacak kadar büyük.",
+    "fileBinary": "Bu dosya ikili.",
+    "openExternally": "Varsayılan uygulamada aç",
+    "fileChangedOnDisk": "Dosya diskte değişti. Üzerine yazmak için yeniden kaydedin.",
+    "closeUnsavedBody": "Bu dosyada kaydedilmemiş değişiklikler var. Kapatmak onları kaybeder.",
+    "stage": "Hazırla",
+    "unstage": "Hazırlıktan çıkar",
+    "discardFile": "Değişiklikleri at",
+    "discardBody": "{file} dosyasındaki değişiklikleriniz atılsın mı? Bu geri alınamaz.",
+    "discardUntrackedBody": "{file} silinsin mi? Git onu izlemiyor, bu geri alınamaz.",
+    "stagedSection": "Hazırlandı ({count})",
+    "unstagedSection": "Hazırlanmadı ({count})",
+    "commitMessage": "Commit mesajı",
+    "commitStaged": "{count, plural, one {# dosyayı commit'le} other {# dosyayı commit'le}}",
+    "committed": "{sha} commit'lendi",
+    "nothingStaged": "Önce bir dosya hazırlayın",
+    "diffView": "Fark"
   }
 }

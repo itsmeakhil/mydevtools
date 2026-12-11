@@ -224,12 +224,16 @@ async fn pg_statement(
     stmt: &str,
     row_limit: usize,
 ) -> Result<StmtResult, String> {
+    use futures_util::TryStreamExt;
     use tokio_postgres::SimpleQueryMessage;
-    let messages = client.simple_query(stmt).await.map_err(pg_err)?;
+    // Streamed, not collected: past `row_limit` the rows are counted and
+    // dropped, so a `SELECT *` on a huge table cannot exhaust memory.
+    let stream = client.simple_query_raw(stmt).await.map_err(pg_err)?;
+    let mut stream = std::pin::pin!(stream);
     let mut rows: Vec<Value> = Vec::new();
     let mut columns: Vec<String> = Vec::new();
     let mut row_count: u64 = 0;
-    for msg in messages {
+    while let Some(msg) = stream.try_next().await.map_err(pg_err)? {
         match msg {
             SimpleQueryMessage::Row(row) => {
                 if columns.is_empty() {
@@ -326,6 +330,13 @@ fn mysql_value_to_json(v: &mysql_async::Value) -> Value {
     }
 }
 
+/// Fails unless the server parses `stmt` as exactly one statement.
+async fn mysql_single(conn: &mut mysql_async::Conn, stmt: &str) -> Result<(), String> {
+    use mysql_async::prelude::Queryable;
+    let prepared = conn.prep(stmt).await.map_err(|e| e.to_string())?;
+    conn.close(prepared).await.map_err(|e| e.to_string())
+}
+
 /// Runs one statement and returns **every** result set it produced. `CALL`
 /// yields several; reading only the first leaves the rest queued on the
 /// connection and every later statement then reads the wrong response.
@@ -347,25 +358,24 @@ async fn mysql_statement(
             .map(|c| c.name_str().to_string())
             .collect();
 
-        // ponytail: buffers the whole set before capping. Memory is bounded by
-        // the server's own result size, not by `row_limit` — streaming with
-        // `next()` is the upgrade path if `SELECT *` on a huge table bites.
-        let fetched: Vec<mysql_async::Row> =
-            query_result.collect().await.map_err(|e| e.to_string())?;
-        let affected = query_result.affected_rows();
-
-        let row_count = if fetched.is_empty() { affected } else { fetched.len() as u64 };
-        let rows: Vec<Value> = fetched
-            .iter()
-            .take(row_limit)
-            .map(|row| {
+        // Streamed, not collected: past `row_limit` the rows are counted and
+        // dropped, so a `SELECT *` on a huge table cannot exhaust memory.
+        // `next()` stops at the set boundary, exactly as `collect` did.
+        let mut rows: Vec<Value> = Vec::new();
+        let mut fetched: u64 = 0;
+        while let Some(row) = query_result.next().await.map_err(|e| e.to_string())? {
+            fetched += 1;
+            if rows.len() < row_limit {
                 let cells: Vec<Value> = (0..columns.len())
                     .map(|i| row.as_ref(i).map(mysql_value_to_json).unwrap_or(Value::Null))
                     .collect();
-                Value::Array(cells)
-            })
-            .collect();
-        let truncated = fetched.len() > rows.len();
+                rows.push(Value::Array(cells));
+            }
+        }
+        let affected = query_result.affected_rows();
+
+        let row_count = if fetched == 0 { affected } else { fetched };
+        let truncated = fetched as usize > rows.len();
         sets.push(StmtResult { rows, columns, row_count, truncated });
 
         if query_result.is_empty() {
@@ -460,6 +470,12 @@ async fn query(req: &Value) -> HandlerResult {
     if statements.is_empty() {
         return Ok(err(400, "No SQL statement provided"));
     }
+    // An agent's call. Read-only is a session setting, and a second statement on
+    // the same session can switch it off before a third writes — so one only.
+    let one_statement = req["oneStatement"].as_bool().unwrap_or(false);
+    if one_statement && statements.len() != 1 {
+        return Ok(err(400, "one statement per call"));
+    }
 
     let started = std::time::Instant::now();
     let mut results: Vec<Value> = Vec::new();
@@ -467,11 +483,26 @@ async fn query(req: &Value) -> HandlerResult {
     if cfg.ty == "postgresql" {
         let client = pg_connect(&cfg).await?;
         for stmt in &statements {
+            if one_statement {
+                // The splitter is not the server's lexer (E'\'' strings), and the
+                // text protocol runs every command it is given. Parse refuses more
+                // than one, so the server itself says this is a single statement.
+                client.prepare(stmt).await.map_err(pg_err)?;
+            }
             results.push(pg_statement(&client, stmt, row_limit).await?.to_json());
         }
     } else {
         let mut conn = mysql_connect(&cfg).await?;
         for stmt in &statements {
+            if one_statement {
+                // As above: MySQL runs /*! … */ and honours backslash escapes, and
+                // mysql_async always enables multi-statements. COM_STMT_PREPARE
+                // parses exactly one statement and fails on anything more.
+                if let Err(e) = mysql_single(&mut conn, stmt).await {
+                    let _ = conn.disconnect().await;
+                    return Err(e);
+                }
+            }
             match mysql_statement(&mut conn, stmt, row_limit).await {
                 Ok(sets) => results.extend(sets.iter().map(StmtResult::to_json)),
                 Err(e) => {

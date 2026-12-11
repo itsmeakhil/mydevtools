@@ -220,6 +220,13 @@
     overscroll-behavior: none;
   }
 
+  :root {
+    /* Family names of the @fontsource packages imported in src/main.tsx. The
+       UI face (--font-system, Inter) is set with the palette above. */
+    --font-geist-mono: "Geist Mono Variable";
+    --font-courier-prime: "Courier Prime";
+  }
+
   ::selection {
     background: hsl(var(--state-selected));
     color: hsl(var(--text-selected));

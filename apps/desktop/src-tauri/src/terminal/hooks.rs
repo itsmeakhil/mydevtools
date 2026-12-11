@@ -40,6 +40,74 @@ pub fn parse_line(line: &str, token: &str) -> Option<HookMsg> {
     (m.token == token).then_some(m)
 }
 
+/// A tool an agent started, as its hook reported it.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq, Default)]
+pub struct ToolFact {
+    pub name: String,
+    /// The one field of the tool's input worth showing (a command, a path, a description).
+    pub detail: Option<String>,
+}
+
+/// What a hook said about the turn beyond its status: what the agent was asked, what it runs.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum AgentFact {
+    Prompt(String),
+    Tool(ToolFact),
+}
+
+/// Stored lengths. A prompt is shown as one line; a tool input can hold a whole file.
+pub const PROMPT_MAX: usize = 400;
+pub const DETAIL_MAX: usize = 2000;
+
+/// Fields of `tool_input` worth showing, most specific first. Everything else is dropped:
+/// nothing else is both short and safe to show for every tool.
+const TOOL_DETAIL_KEYS: &[&str] = &["command", "file_path", "description"];
+
+impl AgentFact {
+    /// Payload for `terminal://agent-fact`.
+    pub fn to_event(&self, id: &str) -> Value {
+        match self {
+            Self::Prompt(text) => json!({"id": id, "kind": "prompt", "text": text}),
+            Self::Tool(t) => json!({"id": id, "kind": "tool", "name": t.name, "detail": t.detail}),
+        }
+    }
+}
+
+/// `s` trimmed and cut to at most `max` bytes on a char boundary (… when cut).
+pub fn clip(s: &str, max: usize) -> String {
+    let s = s.trim();
+    if s.len() <= max {
+        return s.to_string();
+    }
+    let mut end = max.saturating_sub(3);
+    while end > 0 && !s.is_char_boundary(end) {
+        end -= 1;
+    }
+    format!("{}…", s[..end].trim_end())
+}
+
+/// What a hook event says about the turn, if anything. An oversized payload the shim
+/// replaced with `{}` (or any unknown shape) yields no fact, never an error.
+pub fn fact_for(event: &str, payload: &Value) -> Option<AgentFact> {
+    let text = |v: &Value, k: &str| {
+        v.get(k)
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+    };
+    match event {
+        "claude-UserPromptSubmit" => Some(AgentFact::Prompt(text(payload, "prompt")?)),
+        "claude-PreToolUse" => {
+            let name = text(payload, "tool_name")?;
+            let input = payload.get("tool_input");
+            let detail = input.and_then(|i| TOOL_DETAIL_KEYS.iter().find_map(|k| text(i, k)));
+            Some(AgentFact::Tool(ToolFact { name, detail }))
+        }
+        _ => None,
+    }
+}
+
 /// Who reported a status. A program reporting about itself (hooks, OSC 7501) is the most
 /// precise; the shell (OSC 133) knows only run/prompt; the screen reader guesses.
 #[derive(Serialize, Clone, Copy, PartialEq, Eq, Debug)]
@@ -102,6 +170,8 @@ pub struct StatusMap {
 const AFTER_DONE: Duration = Duration::from_secs(2);
 
 impl StatusMap {
+    /// Tests' shorthand for a program-sourced status; the app goes through `apply_from`.
+    #[cfg(test)]
     pub fn apply(&mut self, id: &str, s: TermStatus) -> Option<Transition> {
         self.apply_inner(id, s, Source::Program)
     }
@@ -217,6 +287,14 @@ pub fn apply_status_if_live(
     }
     let t = statuses.apply_from(id, source, s)?;
     state.status_changed(id, t.status);
+    // An agent's turn is starting: snapshot the worktree so the turn can be undone.
+    if t.status == TermStatus::Running {
+        if let Ok(sess) = state.get(id) {
+            if sess.agent().is_some() {
+                super::checkpoint::take_async(sess.cwd(), id.to_string());
+            }
+        }
+    }
     Some(t)
 }
 
@@ -326,8 +404,14 @@ pub fn start(app: &AppHandle, data_dir: &Path, state: Arc<TerminalState>) -> Pat
     let ret = path.clone();
     tauri::async_runtime::spawn(async move {
         let r = serve(path, token, move |m| {
-            if let (Some(sid), Ok(s)) = (m.payload.get("session_id").and_then(Value::as_str), state.get(&m.terminal_id)) {
-                *s.agent_session.lock().unwrap() = Some(sid.to_string());
+            if let Ok(s) = state.get(&m.terminal_id) {
+                if let Some(sid) = m.payload.get("session_id").and_then(Value::as_str) {
+                    *s.agent_session.lock().unwrap() = Some(sid.to_string());
+                }
+                // Facts go out even when the status does not change (a second tool in one turn).
+                if let Some(f) = fact_for(&m.event, &m.payload) {
+                    let _ = app.emit("terminal://agent-fact", s.record_fact(f).to_event(&m.terminal_id));
+                }
             }
             let t = apply_if_live(&state, &m);
             if let Some(t) = t {
@@ -348,6 +432,19 @@ pub fn start(app: &AppHandle, data_dir: &Path, state: Arc<TerminalState>) -> Pat
 #[tauri::command]
 pub fn terminal_statuses(state: State<'_, Arc<TerminalState>>) -> HashMap<String, TermStatus> {
     state.statuses.lock().unwrap().snapshot()
+}
+
+/// Facts for every live pane, replayed after a webview reload (like `terminal_statuses`).
+#[tauri::command]
+pub fn terminal_agent_facts(state: State<'_, Arc<TerminalState>>) -> HashMap<String, super::pty::AgentFacts> {
+    state
+        .all()
+        .into_iter()
+        .filter_map(|(id, s)| {
+            let f = s.facts();
+            (f != Default::default()).then_some((id, f))
+        })
+        .collect()
 }
 
 #[tauri::command]
@@ -480,6 +577,73 @@ mod tests {
         m.apply_from_at("a", Source::Program, Done, t0);
         m.new_input("a"); // ctl send / the user typed the next prompt
         assert_eq!(m.apply_from_at("a", Source::Screen, Running, soon).map(|t| t.status), Some(Running));
+    }
+
+    #[test]
+    fn facts_from_claude_payloads() {
+        let prompt = json!({"session_id": "s", "prompt": "  fix the login bug\n"});
+        assert_eq!(
+            fact_for("claude-UserPromptSubmit", &prompt),
+            Some(AgentFact::Prompt("fix the login bug".into()))
+        );
+        let tool = json!({"tool_name": "Bash", "tool_input": {"command": "npm test", "description": "run tests"}});
+        assert_eq!(
+            fact_for("claude-PreToolUse", &tool),
+            Some(AgentFact::Tool(ToolFact { name: "Bash".into(), detail: Some("npm test".into()) }))
+        );
+        // `file_path` when there is no command; nothing else from the input.
+        let write = json!({"tool_name": "Write", "tool_input": {"file_path": "/a/b.ts", "content": "x".repeat(9)}});
+        assert_eq!(
+            fact_for("claude-PreToolUse", &write),
+            Some(AgentFact::Tool(ToolFact { name: "Write".into(), detail: Some("/a/b.ts".into()) }))
+        );
+        // A tool with no usable input is still a fact; its name is the point.
+        let bare = json!({"tool_name": "TodoWrite", "tool_input": {"todos": []}});
+        assert_eq!(fact_for("claude-PreToolUse", &bare), Some(AgentFact::Tool(ToolFact { name: "TodoWrite".into(), detail: None })));
+        // The shim replaces an oversized payload with `{}`: no fact, no error.
+        for ev in ["claude-UserPromptSubmit", "claude-PreToolUse"] {
+            assert_eq!(fact_for(ev, &json!({})), None, "{ev}");
+        }
+        assert_eq!(fact_for("claude-UserPromptSubmit", &json!({"prompt": "   "})), None, "blank prompt");
+        assert_eq!(fact_for("claude-Stop", &prompt), None, "only these two events carry facts");
+        assert_eq!(fact_for("codex-agent-turn-complete", &json!({"last-assistant-message": "hi"})), None);
+    }
+
+    #[test]
+    fn clip_cuts_on_a_char_boundary() {
+        assert_eq!(clip("  hi  ", 10), "hi");
+        assert_eq!(clip("abcdefghij", 10), "abcdefghij");
+        assert_eq!(clip("abcdefghijk", 10), "abcdefg…");
+        // 3-byte chars: the cut must not split one.
+        let s = "ааааааааааа"; // 2 bytes each
+        assert!(clip(s, 7).ends_with('…'));
+        assert!(std::str::from_utf8(clip(s, 7).as_bytes()).is_ok());
+    }
+
+    #[test]
+    fn facts_are_masked_clipped_and_snapshotted() {
+        let st = TerminalState::default();
+        let req = crate::terminal::pty::SpawnRequest {
+            id: "p".into(),
+            cwd: "/tmp".into(),
+            cols: 80,
+            rows: 24,
+            mask: [("TOKEN".to_string(), "s3cr3t-value".to_string())].into_iter().collect(),
+            ..Default::default()
+        };
+        let env = vec![("TOKEN".to_string(), "s3cr3t-value".to_string())];
+        st.spawn(req, env, vec!["/bin/sh".into(), "-c".into(), "sleep 5".into()]).unwrap();
+        let s = st.get("p").unwrap();
+        let stored = s.record_fact(AgentFact::Prompt(format!("deploy with s3cr3t-value {}", "x".repeat(PROMPT_MAX))));
+        let AgentFact::Prompt(text) = stored else { panic!("prompt") };
+        assert!(!text.contains("s3cr3t-value"), "secret masked: {text}");
+        assert!(text.contains("‹TOKEN›"));
+        assert!(text.len() <= PROMPT_MAX, "clipped to {}", text.len());
+        s.record_fact(AgentFact::Tool(ToolFact { name: "Bash".into(), detail: Some("echo s3cr3t-value".into()) }));
+        let f = s.facts();
+        assert_eq!(f.prompt.as_deref(), Some(text.as_str()));
+        assert_eq!(f.tool.unwrap().detail.as_deref(), Some("echo ‹TOKEN›"));
+        st.kill_all();
     }
 
     #[test]

@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { CheckCircle2, AlertCircle, Loader2, Play, X, FileDown, Trash2 } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 import type { Collection, CollectionRequest } from "./types"
 import { useScriptsRunner } from "./workers/use-scripts-runner"
@@ -167,7 +167,9 @@ export function CollectionRunnerDialog({ open, onOpenChange, collection }: Colle
                     <div className="space-y-1">
                         <Label className="text-xs">{t("dataFile")}</Label>
                         <div className="flex items-center gap-2">
-                            <label className="inline-flex">
+                            {/* The visible text lives in a <Button> child, which the
+                                linter cannot see through — name the label directly. */}
+                            <label className="inline-flex" aria-label={t("choose")}>
                                 <input
                                     type="file"
                                     accept=".csv,.json,text/csv,application/json"

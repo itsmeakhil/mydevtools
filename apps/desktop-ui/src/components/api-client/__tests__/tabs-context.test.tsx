@@ -1,4 +1,4 @@
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 
 /**
  * Tests for TabsContext (tabs-context.tsx).

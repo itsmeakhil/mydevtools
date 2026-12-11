@@ -1,7 +1,8 @@
 import type { SplitNode } from "./layout"
 
 /**
- * `.mydevtools/terminal.json`: a project's shared launch commands and workspaces, committed
+ * `.mydevtools/terminal.json`: a project's shared launch commands and saved layouts (the
+ * `workspaces` key, kept so files written before the rename still parse), committed
  * with the repo. Environments are referenced by Environment Manager set **name**; values never
  * live in the file. Nothing in it runs before the user trusts its exact content (see trust.ts).
  */
@@ -14,11 +15,17 @@ export interface Workspace {
   /** One per pane, in the layout's pane order. */
   panes?: WorkspacePane[]
 }
+/**
+ * What a task in its own worktree runs around the work: `setup` as the first line typed
+ * into the task's first pane, `teardown` from the app when the worktree is removed.
+ */
+export interface WorktreeHooks { setup?: string; teardown?: string }
 export interface ProjectConfigV1 {
   $schema?: string
   version: 1
-  commands?: { name: string; command: string }[]
+  commands?: { name: string; command: string; check?: boolean }[]
   workspaces?: Workspace[]
+  worktree?: WorktreeHooks
 }
 
 export const SCHEMA_URL = "https://raw.githubusercontent.com/itsmeakhil/mydevtools/main/docs/terminal-config.schema.json"
@@ -73,11 +80,15 @@ export function parseProjectConfig(text: string): Parsed {
     return { ok: false, error: e instanceof Error ? e.message : String(e) }
   }
   if (!isObj(raw) || raw.version !== 1) return { ok: false, error: "unsupported version (expected 1)" }
-  const { commands = [], workspaces = [] } = raw
+  const { commands = [], workspaces = [], worktree } = raw
+  if (worktree !== undefined && (!isObj(worktree) || !optStr(worktree.setup) || !optStr(worktree.teardown)))
+    return { ok: false, error: "worktree setup and teardown must be plain text, no control characters" }
   if (!Array.isArray(commands) || commands.length > LIMITS.commands) return { ok: false, error: "commands must be a list" }
   for (const c of commands)
     if (!isObj(c) || !str(c.name, 200) || !str(c.command) || !c.command.trim())
       return { ok: false, error: "each command needs a name and a command (plain text, no control characters)" }
+    else if (c.check !== undefined && typeof c.check !== "boolean")
+      return { ok: false, error: `command "${c.name}": check must be true or false` }
   if (!Array.isArray(workspaces) || workspaces.length > LIMITS.workspaces) return { ok: false, error: "workspaces must be a list" }
   const cleanWorkspaces: Workspace[] = []
   for (const w of workspaces) {
@@ -105,8 +116,20 @@ export function parseProjectConfig(text: string): Parsed {
     ok: true,
     config: {
       version: 1,
-      commands: (commands as { name: string; command: string }[]).map(({ name, command }) => ({ name, command })),
+      commands: (commands as { name: string; command: string; check?: boolean }[]).map(({ name, command, check }) => ({
+        name,
+        command,
+        ...(check === true && { check: true as const }),
+      })),
       workspaces: cleanWorkspaces,
+      ...(isObj(worktree) && (typeof worktree.setup === "string" || typeof worktree.teardown === "string")
+        ? {
+            worktree: {
+              ...(typeof worktree.setup === "string" && { setup: worktree.setup }),
+              ...(typeof worktree.teardown === "string" && { teardown: worktree.teardown }),
+            },
+          }
+        : {}),
     },
   }
 }
@@ -123,7 +146,15 @@ export function serializeProjectConfig(c: ProjectConfigV1): string {
   const out = {
     $schema: SCHEMA_URL,
     version: 1,
-    ...(c.commands?.length && { commands: c.commands.map(({ name, command }) => ({ name, command })) }),
+    ...(c.commands?.length && {
+      commands: c.commands.map(({ name, command, check }) => ({ name, command, ...(check && { check: true }) })),
+    }),
+    ...((c.worktree?.setup || c.worktree?.teardown) && {
+      worktree: {
+        ...(c.worktree.setup && { setup: c.worktree.setup }),
+        ...(c.worktree.teardown && { teardown: c.worktree.teardown }),
+      },
+    }),
     ...(c.workspaces?.length && {
       workspaces: c.workspaces.map((w) => ({
         name: w.name,

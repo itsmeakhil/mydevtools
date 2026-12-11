@@ -26,6 +26,80 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.5',
+    date: '2026-12-10',
+    title: 'A home screen built from your work, and a safer Notes',
+    summary:
+      'The dashboard lists your latest requests, notes, open tasks and connections, and Notes gains Markdown import, links between notes and note search from ⌘K, without losing work to a move, a delete or an autosave.',
+    changes: [
+      { type: 'added', text: 'Continue where you left off: the dashboard lists your latest API requests, notes, open tasks and database connections, with note titles hidden while the vault is locked.' },
+      { type: 'added', text: 'Import Markdown files into Notes, ⌘/Ctrl-click [[Note title]] to open a linked note, and find notes by title from ⌘K.' },
+      { type: 'improved', text: 'A simpler home screen without the stats strip or a second search box, and Notes remembers your last note, sort order and open folders.' },
+      { type: 'improved', text: 'Deleting a note says how many sub-pages go with it.' },
+      { type: 'fixed', text: 'Moving a note under one of its own sub-pages no longer makes the branch disappear.' },
+      { type: 'fixed', text: 'An agent appending to an open note is no longer overwritten by the next autosave, and a failed save says so and can be retried.' },
+      { type: 'fixed', text: 'Sorting applies to sub-pages, search covers every note, and Notes errors are shown instead of swallowed.' },
+    ],
+  },
+  {
+    version: '0.2.4',
+    date: '2026-12-06',
+    title: 'Tighter agent access, and Workspaces that keep their promises',
+    summary:
+      'A hardening release for the agent features of 0.2.3: tighter limits on what agents can reach, fixes for schedules, the task sheet and the prompt box, and far less background work in Workspaces.',
+    changes: [
+      { type: 'improved', text: 'Agent database queries run exactly one statement per call, checked by the database server itself, and secrets a server echoes back are masked in their encoded forms too.' },
+      { type: 'improved', text: 'Notes tools follow the same vault lock as databases and the API client, and clearing the agent activity log asks first.' },
+      { type: 'improved', text: 'Search history, undo checkpoints and git polling do a fraction of the work they did: search answers in milliseconds and checkpoints hash only changed files.' },
+      { type: 'fixed', text: 'Schedules fire even when their tab has never been opened, and the task sheet starts on "New branch" again.' },
+      { type: 'fixed', text: 'A prompt the pane refuses stays in the prompt box, and checks or worktree teardown can no longer hang on a process left running.' },
+      { type: 'fixed', text: 'An agent tool call that timed out is never started late, so a retry cannot write twice; timeouts show in the activity log.' },
+      { type: 'fixed', text: 'Undoing an agent\'s turn removes files with non-ASCII names, and Allow/Deny from the sidebar only answers the prompt it showed.' },
+      { type: 'fixed', text: 'The macOS build is no longer stripped, which had damaged its Intel half, and the Linux release ships only MyDevTools packages.' },
+    ],
+  },
+  {
+    version: '0.2.3',
+    date: '2026-12-05',
+    title: 'Workspaces that work with your agents',
+    summary:
+      'Coding agents in a workspace can now read what you allow — tasks, databases, the API client, notes — over a local MCP server, each behind its own switch and every call logged. Prompting, approving and undoing an agent\'s turn no longer means clicking into its pane.',
+    changes: [
+      { type: 'added', text: 'A local MCP server for agents in your panes: read tasks, query a database you allowed (always read-only), run API requests with secrets masked, read and append to notes, and list environment names — never a value.' },
+      { type: 'added', text: 'An activity log of every agent tool call, in the Changes panel and on the dashboard. A locked vault stops any tool that reads protected data, mid-call too.' },
+      { type: 'added', text: 'A prompt box (⌘⇧P) to write to any agent pane, with @ to insert a file, a failed command, a saved request or a table. "Ask an agent" buttons on SQL results, API responses, changed files and failed commands fill it for you.' },
+      { type: 'added', text: 'Answer Claude Code\'s approval prompts from the Needs-you box, and undo an agent\'s last turn from the Changes panel.' },
+      { type: 'added', text: 'A sheet for starting a task from a new branch, an existing branch or a pull request, with an agent, environment, layout and first prompt — plus per-project setup and teardown commands.' },
+      { type: 'added', text: 'Run a project\'s checks on a task without opening a pane, a Ready to review list, pinned tasks, diff size on every row and a warning when two tasks change the same files.' },
+      { type: 'improved', text: 'Schedules fire whenever the app is open, can repeat every N minutes, and keep their last results. Repeat a prompt into an agent pane every few minutes.' },
+      { type: 'improved', text: 'Large SQL results stream from PostgreSQL and MySQL, and the results table renders only visible rows, so huge tables stay fast and light on memory.' },
+      { type: 'improved', text: '"Open in" shows real app icons and adds Antigravity and GitHub; the agent menu lists only CLIs you have installed. An Unlock vault button appears wherever the vault blocks you.' },
+      { type: 'fixed', text: 'Opt-in usage telemetry was silently off in some builds, and a task started inside a worktree was created in the wrong folder.' },
+    ],
+  },
+  {
+    version: '0.2.2',
+    date: '2026-12-03',
+    title: 'Workspaces: one tab per piece of work',
+    summary:
+      'The terminal becomes Workspaces — each tab keeps its project\'s git changes, files, pull request and coding agents in one window. Panes now know where each command began and ended, so finished commands carry their exit code, printed file paths open in your editor, and vault secrets stay masked in everything a pane shows or saves.',
+    changes: [
+      { type: 'added', text: 'A changes panel per workspace: status tree, commits and branches, with stage, unstage, discard, commit and diffs against the committed file.' },
+      { type: 'added', text: 'Pull request state from your local gh, plus pull, push, update from base, merge and the three merge methods — typed into the pane so you see every command before it runs.' },
+      { type: 'added', text: 'A files panel and file editing: open any project file, save it, and have the tree follow the file you are on. A changed file on disk refuses the write instead of overwriting someone else\'s edit.' },
+      { type: 'added', text: 'Every workspace is a sidebar row with its branch, age, status and PR number. Search finds open and recently closed workspaces and lines inside the current one, and closed workspaces reopen where you left them.' },
+      { type: 'added', text: 'Scheduled tabs that start a command at a time of day on the weekdays you pick, and usage meters for agents that record their own limit windows.' },
+      { type: 'added', text: 'Command blocks: hover a finished command for its exit code and duration, copy its output, or run it again. Failed commands get a mark on the scrollbar and a shortcut to jump between them.' },
+      { type: 'added', text: 'Clickable file references and local server chips in pane output — open a file at its line in VS Code, Cursor or Zed, and open a server a pane started in your browser or as an API Client request.' },
+      { type: 'added', text: 'Open a pane with secrets from your vault. Values are masked in the live screen, the scrollback, the replay after reattach and the saved session.' },
+      { type: 'improved', text: 'The code editor and all fonts now ship inside the app, so editors open with no network and the desktop app trusts no remote script host.' },
+      { type: 'improved', text: 'Closing a workspace asks only when something would be lost: a running command, an agent waiting on you, helper panes or unsaved edits.' },
+      { type: 'fixed', text: 'The language picker now works in packaged builds — your choice is read back on launch instead of being stored and ignored.' },
+      { type: 'fixed', text: 'Database explorer: MongoDB queries with Extended JSON values ($oid, $date) no longer fail, and the query builder keeps its field list when a filter returns no documents.' },
+      { type: 'removed', text: 'The terminal triage board, replaced by the workspace sidebar. Its shortcut is free again, so it reaches whatever runs in the pane.' },
+    ],
+  },
+  {
     version: '0.2.1',
     date: '2026-11-20',
     title: 'Deeper API testing and terminals for coding agents',

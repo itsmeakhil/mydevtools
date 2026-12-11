@@ -8,7 +8,7 @@ import { Task } from "@/app/app/to-do/types/Task";
 import KanbanCard from "./KanbanCard";
 import { cn } from "@/lib/utils";
 import { ResolvedStatus } from "./hooks/useStatuses";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 interface KanbanColumnProps {
   status: ResolvedStatus;

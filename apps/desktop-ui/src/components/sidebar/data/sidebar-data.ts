@@ -13,7 +13,6 @@ import {
   IconBraces,
   IconVariable,
   IconBrandVscode,
-  IconChartDots3,
   IconServer,
   IconBucket,
   IconTerminal2,
@@ -32,10 +31,10 @@ export const sidebarData: SidebarData = {
       icon: IconTerminal2,
       items: [
         {
-          title: 'Terminal',
-          url: '/app/terminal',
+          title: 'Workspaces',
+          url: '/app/workspaces',
           icon: IconTerminal2,
-          description: 'Terminals by project with tabs, split panes and a Needs you inbox for Claude Code.',
+          description: 'A workspace per project: tabs, split panes, git changes and a Needs you inbox for Claude Code.',
         },
       ],
     },
@@ -104,16 +103,10 @@ export const sidebarData: SidebarData = {
       icon: IconBraces,
       items: [
         {
-          title: 'JSON Formatter',
-          url: '/app/json-formatter',
+          title: 'JSON Studio',
+          url: '/app/json-studio',
           icon: IconJson,
-          description: 'Format, validate, and edit JSON data.',
-        },
-        {
-          title: 'JSON Visualizer',
-          url: '/app/json-visualizer',
-          icon: IconChartDots3,
-          description: 'Visualize JSON as an interactive node graph with search and image export.',
+          description: 'Format, repair, and explore JSON as text, tree, or graph.',
         },
       ],
     },

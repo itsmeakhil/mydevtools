@@ -1,6 +1,6 @@
 // firestore.tsx imports next-intl's useTranslations and (via its pane)
 // @/components/ui/resizable — same mocks as the other adapter tests.
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 jest.mock("react-resizable-panels", () => ({
     Panel: () => null,
     PanelGroup: () => null,

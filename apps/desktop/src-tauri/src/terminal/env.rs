@@ -101,13 +101,18 @@ pub struct Launch {
     /// Control socket (`ctl.rs`) for `mdt-term`.
     pub ctl_socket: PathBuf,
     pub settings: PathBuf,
+    /// MCP server config for agents that take one (`--mcp-config`); exported only to
+    /// panes of a project that has at least one tool group enabled.
+    pub mcp_config: PathBuf,
 }
 
 impl Launch {
     /// The per-pane `MDT_*` env for `shell_launch`.
-    pub fn pane_env(&self, id: &str, token: &str, ctl_token: &str) -> Vec<(String, String)> {
+    /// `tools`: this pane's project allows at least one agent tool group. Only then is
+    /// the MCP config exported, so a project with nothing enabled starts no server.
+    pub fn pane_env(&self, id: &str, token: &str, ctl_token: &str, tools: bool) -> Vec<(String, String)> {
         let app_bin = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
-        vec![
+        let mut env = vec![
             ("MDT_TERMINAL_ID".into(), id.into()),
             ("MDT_HOOK_SOCKET".into(), self.socket.display().to_string()),
             ("MDT_HOOK_TOKEN".into(), token.into()),
@@ -118,8 +123,36 @@ impl Launch {
                 "MDT_CLAUDE_SETTINGS".into(),
                 self.settings.display().to_string(),
             ),
-        ]
+        ];
+        if tools {
+            env.push(("MDT_MCP_CONFIG".into(), self.mcp_config.display().to_string()));
+        }
+        env
     }
+}
+
+/// Write `<data_dir>/terminal/mcp.json`: the MCP server entry agents are pointed at.
+/// The shim reads the pane's own `MDT_*` from its environment, so the file holds no
+/// token and is the same for every pane.
+pub fn write_mcp_config(data_dir: &Path, mcp_bin: &Path) -> std::io::Result<PathBuf> {
+    let dir = data_dir.join("terminal");
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join("mcp.json");
+    std::fs::write(&path, serde_json::to_vec_pretty(&mcp_config(mcp_bin))?)?;
+    Ok(path)
+}
+
+/// `{"mcpServers": {...}}`, the shape Claude Code's `--mcp-config` reads.
+pub fn mcp_config(mcp_bin: &Path) -> serde_json::Value {
+    serde_json::json!({
+        "mcpServers": {
+            super::mcp::SERVER_NAME: {
+                "type": "stdio",
+                "command": mcp_bin.display().to_string(),
+                "args": [],
+            }
+        }
+    })
 }
 
 /// Write `<data_dir>/terminal/claude-hooks.json`; returns its path.
@@ -211,6 +244,72 @@ mod tests {
                 "foo".into()
             ]
         );
+    }
+
+    #[test]
+    fn shim_adds_the_mcp_config_only_when_the_project_enabled_tools() {
+        let fake = fake_claude("mcp");
+        let settings = fake.join("hooks.json");
+        std::fs::write(&settings, "{}").unwrap();
+        let mcp = fake.join("mcp.json");
+        std::fs::write(&mcp, "{}").unwrap();
+
+        // No MDT_MCP_CONFIG (a project with nothing enabled): settings only.
+        assert_eq!(lines(&run_bash("claude", &terminal_env(&fake, &settings))), vec!["--settings".to_string(), settings.display().to_string()]);
+
+        let with_mcp = |extra: &str| {
+            let mut env = terminal_env(&fake, &settings);
+            env.push(("MDT_MCP_CONFIG", mcp.display().to_string()));
+            run_bash(&format!("claude {extra}"), &env)
+        };
+        assert_eq!(
+            lines(&with_mcp("go")),
+            vec![
+                "--settings".to_string(),
+                settings.display().to_string(),
+                "--mcp-config".into(),
+                mcp.display().to_string(),
+                "go".into(),
+            ]
+        );
+        // The user's own MCP flags win, and so does --strict-mcp-config.
+        for own in ["--mcp-config /tmp/mine.json", "--mcp-config=/tmp/mine.json", "--strict-mcp-config"] {
+            let got = lines(&with_mcp(own));
+            assert!(!got.contains(&mcp.display().to_string()), "{own}: {got:?}");
+            assert!(got.contains(&"--settings".to_string()), "{own} keeps the hooks: {got:?}");
+        }
+        // A path that isn't there is not passed on.
+        let mut env = terminal_env(&fake, &settings);
+        env.push(("MDT_MCP_CONFIG", fake.join("gone.json").display().to_string()));
+        assert_eq!(lines(&run_bash("claude", &env)), vec!["--settings".to_string(), settings.display().to_string()]);
+    }
+
+    #[test]
+    fn the_mcp_config_points_at_the_shim_and_nothing_secret() {
+        let dir = tmp("mcpcfg");
+        let path = write_mcp_config(&dir, Path::new("/apps/res/terminal/bin/mdt-mcp")).unwrap();
+        let v: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+        let server = &v["mcpServers"][super::super::mcp::SERVER_NAME];
+        assert_eq!(server["type"], "stdio");
+        assert_eq!(server["command"], "/apps/res/terminal/bin/mdt-mcp");
+        assert_eq!(server["args"], serde_json::json!([]));
+        // The pane's token reaches the shim through its environment, never this file.
+        let text = String::from_utf8(std::fs::read(&path).unwrap()).unwrap();
+        assert!(!text.contains("TOKEN") && !text.contains("token"), "{text}");
+    }
+
+    #[test]
+    fn the_pane_gets_the_mcp_config_only_with_tools_on() {
+        let l = Launch {
+            res_dir: "/r".into(),
+            socket: "/h".into(),
+            ctl_socket: "/c".into(),
+            settings: "/s.json".into(),
+            mcp_config: "/m.json".into(),
+        };
+        let has = |tools: bool| l.pane_env("p1", "tok", "ctl", tools).into_iter().any(|(k, v)| k == "MDT_MCP_CONFIG" && v == "/m.json");
+        assert!(!has(false));
+        assert!(has(true));
     }
 
     #[test]
@@ -503,6 +602,8 @@ mod tests {
         let count = |m: &str| raw.matches(m).count();
         assert_eq!((count("\x1b]133;A\x07"), count("\x1b]133;C\x07")), (5, 3), "{raw:?}");
         assert!(!raw.contains("\x1b]133;A\x07\x1b]133;C\x07"), "C right after a prompt: {raw:?}");
+        // B (end of prompt) for every prompt, always after its A and before the next C.
+        assert_eq!(assert_b_between_a_and_c(raw), 5, "{raw:?}");
         // D carries each command's exit status, ahead of the next prompt mark (also re-sent
         // on empty Enters, which the app ignores: no C before them).
         assert!(raw.contains("hi there\nthere\n\x1b]133;D;0\x07"), "{raw:?}");
@@ -559,6 +660,81 @@ mod tests {
         assert!(raw.contains("\x1b]133;A\x07") && raw.contains("\x1b]133;C\x07"), "{raw:?}");
         assert!(raw.contains("\x1b]133;D;0\x07") && raw.contains("\x1b]133;D;1\x07"), "{raw:?}");
         assert!(strip_osc(&raw).contains("one"), "{raw:?}");
+        let _ = std::fs::remove_dir_all(&home);
+    }
+
+    /// Every OSC 133 B follows an A with no C between them; returns how many prompts got a B.
+    /// A prompt can carry several B (the line editor redraws the prompt): the last one counts.
+    fn assert_b_between_a_and_c(raw: &str) -> usize {
+        let marks: Vec<&str> = raw.split("\x1b]133;").skip(1).map(|m| &m[..1]).collect();
+        let mut with_b = 0;
+        for (i, m) in marks.iter().enumerate() {
+            if *m == "B" {
+                let prev = marks[..i].iter().rev().find(|k| matches!(**k, "A" | "C"));
+                assert_eq!(prev, Some(&"A"), "B not after a prompt: {marks:?}");
+                if marks[..i].iter().rev().find(|k| matches!(**k, "A" | "B")) == Some(&"A") {
+                    with_b += 1;
+                }
+            }
+        }
+        with_b
+    }
+
+    /// zsh marks the end of the prompt from zle-line-init, which only runs with a terminal.
+    #[test]
+    fn zsh_marks_end_of_prompt_in_a_pty() {
+        use portable_pty::{native_pty_system, CommandBuilder, PtySize};
+        use std::io::{Read, Write};
+        if !Path::new("/bin/zsh").exists() {
+            return;
+        }
+        let home = tmp("zpty");
+        // A theme that rebuilds PROMPT before every prompt (p10k/starship style).
+        std::fs::write(home.join(".zshrc"), "precmd() { PROMPT='theme> ' }\n").unwrap();
+        let app = |k: &str| match k {
+            "PATH" => Some("/usr/bin:/bin".to_string()),
+            "HOME" => Some(home.display().to_string()),
+            _ => None,
+        };
+        let (argv, env) = shell_launch_with("/bin/zsh", &res(), vec![], &app);
+        let pair = native_pty_system().openpty(PtySize { rows: 24, cols: 80, pixel_width: 0, pixel_height: 0 }).unwrap();
+        let mut cmd = CommandBuilder::new(&argv[0]);
+        cmd.args(&argv[1..]);
+        cmd.env_clear();
+        cmd.env("HOME", &home);
+        cmd.env("TERM", "xterm-256color");
+        for (k, v) in &env {
+            cmd.env(k, v);
+        }
+        cmd.cwd(&home);
+        let mut child = pair.slave.spawn_command(cmd).unwrap();
+        drop(pair.slave);
+        let mut rd = pair.master.try_clone_reader().unwrap();
+        let out = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        let o = out.clone();
+        std::thread::spawn(move || {
+            let mut b = [0u8; 4096];
+            while let Ok(n) = rd.read(&mut b) {
+                if n == 0 {
+                    break;
+                }
+                o.lock().unwrap().extend_from_slice(&b[..n]);
+            }
+        });
+        let mut w = pair.master.take_writer().unwrap();
+        let text = || String::from_utf8_lossy(&out.lock().unwrap()).to_string();
+        let until = |f: &dyn Fn(&str) -> bool| {
+            let t = Instant::now();
+            while t.elapsed() < Duration::from_secs(10) && !f(&text()) {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+        };
+        until(&|s| s.contains("\x1b]133;B\x07"));
+        w.write_all(b"echo one\r").unwrap();
+        until(&|s| s.matches("\x1b]133;B\x07").count() >= 2);
+        let _ = child.kill();
+        let raw = text();
+        assert_eq!(assert_b_between_a_and_c(&raw), 2, "{raw:?}");
         let _ = std::fs::remove_dir_all(&home);
     }
 

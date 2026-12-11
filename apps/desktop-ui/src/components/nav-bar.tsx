@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useTranslations, useMessages } from "next-intl";
+import { usePathname } from "@/lib/nav";
+import { useTranslations, useMessages } from "use-intl";
 import { getToolMessageKey } from "@/lib/tool-i18n";
 import { routeConfig } from "@/lib/route-config";
 

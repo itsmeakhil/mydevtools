@@ -1,11 +1,10 @@
-import type { LinkProps } from 'next/link'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 
 // ─── Core Types ─────────────────────────────────────────────────────────────
 
 export interface ToolItem {
   title: string
-  url?: LinkProps['href']
+  url?: string
   icon?: React.ElementType
   badge?: string
   description?: string
@@ -85,7 +84,7 @@ export const findItemById = (id: string | undefined | null): ToolItem | undefine
 }
 
 /**
- * Resolve a route path (`/app/json-formatter`) to the sidebar ToolItem it opens.
+ * Resolve a route path (`/app/json-studio`) to the sidebar ToolItem it opens.
  *
  * Route paths are the stable identity for a tool: unlike the position-based IDs
  * above they survive any reordering of `sidebar-data`, so they are what usage
@@ -162,7 +161,7 @@ export function categoryAccent(_title: string): { bg: string; text: string } {
 
 /** Popular tool slugs shown in the no-results state. */
 export const POPULAR_TOOL_URLS = [
-  '/app/json-formatter',
+  '/app/json-studio',
   '/app/api-client',
   '/app/data-explorer',
 ]

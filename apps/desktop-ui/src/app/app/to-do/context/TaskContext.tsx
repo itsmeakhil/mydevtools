@@ -16,7 +16,7 @@ import useAuth, { AuthState } from "@/utils/useAuth";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { fetchAllPages } from "@/lib/fetch-all-pages";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import {
   enqueuePendingDelete,
   removePendingDelete,
@@ -33,15 +33,12 @@ interface TaskStats {
 
 interface TasksPage {
   items: Task[];
-  total_pages: number;
   total: number;
 }
 
 interface TaskContextType {
   tasks: Task[];
   isLoading: boolean;
-  currentPage: number;
-  totalPages: number;
   totalTaskCount: number;
   filterStatus: string; // "all" | any status id (built-in or custom)
   setFilterStatus: (status: string) => void;
@@ -52,12 +49,13 @@ interface TaskContextType {
   showArchived: boolean;
   setShowArchived: (show: boolean) => void;
   allTaskStats: TaskStats;
-  fetchNextPage: () => void;
-  fetchPreviousPage: () => void;
-  handlePageChange: (page: number) => void;
-  addTask: (text: string, projectId?: string, extras?: Partial<Task>) => Promise<void>;
+  addTask: (text: string, projectId?: string, extras?: Partial<Task>) => Promise<Task | null>;
   updateTask: (taskId: string, updates: Partial<Task>) => Promise<void>;
   updateTaskStatus: (taskId: string, newStatus: string) => Promise<void>;
+  /** One edit across several tasks (bulk bar, keyboard pickers); `make` sees each task. */
+  updateTasks: (ids: string[], make: (task: Task) => Partial<Task> | null) => Promise<void>;
+  /** Deletes at once, no undo: callers confirm first. */
+  deleteTasks: (ids: string[]) => Promise<void>;
   reassignStatus: (fromStatus: string) => Promise<void>;
   deleteTask: (taskId: string) => Promise<void>;
   archiveTask: (taskId: string) => Promise<void>;
@@ -72,14 +70,13 @@ type TaskActions = Pick<
   | "addTask"
   | "updateTask"
   | "updateTaskStatus"
+  | "updateTasks"
   | "deleteTask"
+  | "deleteTasks"
   | "archiveTask"
   | "restoreTask"
   | "importTasks"
   | "getFilteredTasksForExport"
-  | "fetchNextPage"
-  | "fetchPreviousPage"
-  | "handlePageChange"
   | "setFilterStatus"
   | "setFilterProject"
   | "setFilterAssignee"
@@ -89,16 +86,42 @@ type TaskActions = Pick<
 const TaskContext = createContext<TaskContextType | undefined>(undefined);
 const TaskActionsContext = createContext<TaskActions | undefined>(undefined);
 const TASK_EXPORT_PAGE_SIZE = 1000;
-const TASKS_PER_PAGE = 10;
+// ponytail: the store is local, so the list loads every task in one call;
+// page it again if a workspace ever holds enough tasks for that to lag.
+const TASKS_PAGE_SIZE = 100000;
 
 const TASKS_QUERY_PREFIX = "todoTasks";
 const STATS_QUERY_KEY = ["todoStats"] as const;
 
+/** The fields a move to `newStatus` changes, or null for a status that no longer exists. */
+export function statusPatch(newStatus: string): Partial<Task> | null {
+  const builtInOrder: Record<string, number> = { ongoing: 1, "not-started": 2, completed: 3 };
+  const customIndex = readStatusSettings().custom.findIndex((c) => c.id === newStatus);
+  if (!(newStatus in builtInOrder) && customIndex === -1) return null;
+  const patch: Partial<Task> = {
+    status: newStatus,
+    statusOrder: builtInOrder[newStatus] ?? 4 + customIndex,
+  };
+  if (newStatus === "completed") patch.completedAt = format(new Date(), "dd MMM yyyy, hh:mm a");
+  return patch;
+}
+
+/** PATCH body: no identity fields, no undefined keys (null is kept: it clears). */
+function patchBody(updates: Partial<Task>): Record<string, unknown> {
+  const body: Record<string, unknown> = { ...updates };
+  delete body.id;
+  delete body.number;
+  delete body.created_by;
+  delete body.createdAt;
+  Object.keys(body).forEach((k) => body[k] === undefined && delete body[k]);
+  return body;
+}
+
 const DEFAULT_STATS: TaskStats = { total: 0, completed: 0, ongoing: 0, notStarted: 0 };
 
+// Status is filtered on the client: the board shows every status, and the list
+// switches between them without a refetch.
 interface TasksQueryFilters {
-  page: number;
-  status: string;
   projectId: string;
   assignee: string;
   archived: boolean;
@@ -113,7 +136,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const tStatus = useTranslations("Tasks.status");
   const queryClient = useQueryClient();
 
-  const [currentPage, setCurrentPage] = useState(1);
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [filterProject, setFilterProject] = useState<string | "all">("all");
   const [filterAssignee, setFilterAssignee] = useState<string>("all");
@@ -123,12 +145,10 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const filterProjectRef = useRef(filterProject);
   const filterAssigneeRef = useRef(filterAssignee);
   const showArchivedRef = useRef(showArchived);
-  const currentPageRef = useRef(currentPage);
   useEffect(() => { filterStatusRef.current = filterStatus; }, [filterStatus]);
   useEffect(() => { filterProjectRef.current = filterProject; }, [filterProject]);
   useEffect(() => { filterAssigneeRef.current = filterAssignee; }, [filterAssignee]);
   useEffect(() => { showArchivedRef.current = showArchived; }, [showArchived]);
-  useEffect(() => { currentPageRef.current = currentPage; }, [currentPage]);
 
   const authedFetch = useCallback(
     async (path: string, init?: RequestInit) => {
@@ -154,13 +174,11 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
 
   const currentFilters = useMemo<TasksQueryFilters>(
     () => ({
-      page: currentPage,
-      status: filterStatus,
       projectId: filterProject,
       assignee: filterAssignee,
       archived: showArchived,
     }),
-    [currentPage, filterStatus, filterProject, filterAssignee, showArchived]
+    [filterProject, filterAssignee, showArchived]
   );
 
   // Tasks list query (cached, dedup'd, stale-while-revalidate)
@@ -168,17 +186,14 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     queryKey: tasksQueryKey(user?.uid, currentFilters),
     queryFn: async () => {
       const params = new URLSearchParams();
-      params.set("status", currentFilters.status);
       params.set("projectId", currentFilters.projectId);
       params.set("assignee", currentFilters.assignee);
-      params.set("page", String(currentFilters.page));
-      params.set("pageSize", String(TASKS_PER_PAGE));
+      params.set("pageSize", String(TASKS_PAGE_SIZE));
       params.set("archived", String(currentFilters.archived));
       const res = await authedFetch(`/api/backend/tasks?${params.toString()}`, { method: "GET" });
       const data = await res.json();
       return {
         items: data.items ?? [],
-        total_pages: data.total_pages ?? 1,
         total: data.total ?? 0,
       };
     },
@@ -197,9 +212,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   });
 
   const tasks = useMemo(() => tasksQuery.data?.items ?? [], [tasksQuery.data]);
-  const totalPages = tasksQuery.data?.total_pages
-    ? Math.max(1, tasksQuery.data.total_pages)
-    : Math.max(1, Math.ceil((statsQuery.data?.total ?? 0) / TASKS_PER_PAGE));
   const totalTaskCount = tasksQuery.data?.total ?? statsQuery.data?.total ?? 0;
   const allTaskStats = statsQuery.data ?? DEFAULT_STATS;
   const isLoading = tasksQuery.isPending || (tasksQuery.isFetching && !tasksQuery.data);
@@ -212,38 +224,11 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   const buildCurrentKey = useCallback(
     () =>
       tasksQueryKey(user?.uid, {
-        page: currentPageRef.current,
-        status: filterStatusRef.current,
         projectId: filterProjectRef.current,
         assignee: filterAssigneeRef.current,
         archived: showArchivedRef.current,
       }),
     [user?.uid]
-  );
-
-  // Reset to page 1 on filter change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filterStatus, filterProject, filterAssignee, showArchived]);
-
-  // Pagination helpers
-  const fetchNextPage = useCallback(() => {
-    setCurrentPage((p) => {
-      if (p >= totalPages) return p;
-      return p + 1;
-    });
-  }, [totalPages]);
-
-  const fetchPreviousPage = useCallback(() => {
-    setCurrentPage((p) => Math.max(1, p - 1));
-  }, []);
-
-  const handlePageChange = useCallback(
-    async (page: number) => {
-      if (page === currentPageRef.current || page > totalPages || page < 1) return;
-      setCurrentPage(page);
-    },
-    [totalPages]
   );
 
   // ----- Mutations -----
@@ -257,13 +242,14 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
   }, [queryClient]);
 
   const addTask = useCallback(
-    async (newTaskText: string, projectId?: string, extras?: Partial<Task>): Promise<void> => {
-      if (!user) return;
+    async (newTaskText: string, projectId?: string, extras?: Partial<Task>): Promise<Task | null> => {
+      if (!user) return null;
       try {
-        await authedFetch("/api/backend/tasks", {
+        const res = await authedFetch("/api/backend/tasks", {
           method: "POST",
           body: JSON.stringify({ projectId, ...extras, text: newTaskText }),
         });
+        const created = (await res.json()) as Task;
 
         // Optimistic stat bump (will be reconciled by stats invalidate)
         const status = extras?.status ?? "not-started";
@@ -282,12 +268,15 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
         invalidateTasks();
         invalidateStats();
 
+        const label = newTaskText.length > 50 ? `${newTaskText.substring(0, 50)}...` : newTaskText;
         toast.success(tAck("taskAddedTitle"), {
-          description: newTaskText.length > 50 ? `${newTaskText.substring(0, 50)}...` : newTaskText,
+          description: created.number ? `T-${created.number} · ${label}` : label,
         });
+        return created;
       } catch (error) {
         console.error("Failed to add task:", error);
         toast.error(tAck("taskAddedFailedTitle"), { description: tAck("tryAgain") });
+        return null;
       }
     },
     [user, authedFetch, queryClient, invalidateTasks, invalidateStats, tAck]
@@ -305,24 +294,15 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
           : old
       );
 
+      // Edits show in place, so success stays quiet; only failures toast.
       try {
-        const updateData: Record<string, unknown> = { ...updates };
-
-        delete updateData.id;
-        delete updateData.created_by;
-        delete updateData.createdAt;
-
-        Object.keys(updateData).forEach((k) => {
-          if (updateData[k] === undefined) delete updateData[k];
-        });
-
+        const updateData = patchBody(updates);
         if (Object.keys(updateData).length === 0) return;
 
         await authedFetch(`/api/backend/tasks/${taskId}`, {
           method: "PATCH",
           body: JSON.stringify(updateData),
         });
-        toast.success(tAck("taskUpdatedTitle"));
       } catch (error) {
         console.error("Failed to update task:", error);
         toast.error(tAck("taskUpdatedFailedTitle"), { description: tAck("tryAgain") });
@@ -334,54 +314,59 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
 
   const updateTaskStatus = useCallback(
     async (taskId: string, newStatus: string): Promise<void> => {
-      const builtInOrder: Record<string, number> = {
-        ongoing: 1,
-        "not-started": 2,
-        completed: 3,
-      };
-      const customs = readStatusSettings().custom;
-      const customIndex = customs.findIndex((c) => c.id === newStatus);
-
-      if (!(newStatus in builtInOrder) && customIndex === -1) return;
-
+      const patch = statusPatch(newStatus);
       const task = tasksRef.current.find((t) => t.id === taskId);
-      const updates: Partial<Task> = {
-        status: newStatus,
-        statusOrder: builtInOrder[newStatus] ?? 4 + customIndex,
-      };
-      if (newStatus === "completed") {
-        updates.completedAt = format(new Date(), "dd MMM yyyy, hh:mm a");
-      }
-
-      try {
-        await updateTask(taskId, updates);
-
-        if (task && task.status !== newStatus) {
-          queryClient.setQueryData<TaskStats>(STATS_QUERY_KEY, (old) => {
-            if (!old) return old;
-            const next = { ...old };
-            if (task.status === "completed") next.completed--;
-            else if (task.status === "ongoing") next.ongoing--;
-            else if (task.status === "not-started") next.notStarted--;
-            if (newStatus === "completed") next.completed++;
-            else if (newStatus === "ongoing") next.ongoing++;
-            else if (newStatus === "not-started") next.notStarted++;
-            return next;
-          });
-        }
-
-        if (task) {
-          const label =
-            customIndex >= 0 ? customs[customIndex].label : tStatus(`${newStatus}.label` as any);
-          toast.success(tAck("taskMovedTitle", { status: label }), {
-            description: task.text.length > 50 ? `${task.text.substring(0, 50)}...` : task.text,
-          });
-        }
-      } catch {
-        toast.error(tAck("taskStatusUpdateFailedTitle"), { description: tAck("tryAgain") });
-      }
+      if (!patch || !task || task.status === newStatus) return;
+      await updateTask(taskId, patch);
+      invalidateStats();
     },
-    [updateTask, queryClient, tAck, tStatus]
+    [updateTask, invalidateStats]
+  );
+
+  const updateTasks = useCallback(
+    async (ids: string[], make: (task: Task) => Partial<Task> | null): Promise<void> => {
+      if (!user) return;
+      const changes = new Map<string, Partial<Task>>();
+      for (const t of tasksRef.current) {
+        if (!ids.includes(t.id)) continue;
+        const patch = make(t);
+        if (patch) changes.set(t.id, patch);
+      }
+      if (changes.size === 0) return;
+
+      queryClient.setQueryData<TasksPage>(buildCurrentKey(), (old) =>
+        old ? { ...old, items: old.items.map((t) => (changes.has(t.id) ? { ...t, ...changes.get(t.id) } : t)) } : old
+      );
+      const results = await Promise.allSettled(
+        [...changes].map(([id, patch]) =>
+          authedFetch(`/api/backend/tasks/${id}`, { method: "PATCH", body: JSON.stringify(patchBody(patch)) })
+        )
+      );
+      if (results.some((r) => r.status === "rejected")) {
+        toast.error(tAck("taskUpdatedFailedTitle"), { description: tAck("tryAgain") });
+        invalidateTasks();
+      }
+      invalidateStats();
+    },
+    [user, authedFetch, queryClient, buildCurrentKey, invalidateTasks, invalidateStats, tAck]
+  );
+
+  const deleteTasks = useCallback(
+    async (ids: string[]): Promise<void> => {
+      if (!user || ids.length === 0) return;
+      queryClient.setQueryData<TasksPage>(buildCurrentKey(), (old) =>
+        old ? { ...old, items: old.items.filter((t) => !ids.includes(t.id)) } : old
+      );
+      const results = await Promise.allSettled(
+        ids.map((id) => authedFetch(`/api/backend/tasks/${id}`, { method: "DELETE" }))
+      );
+      const failed = results.filter((r) => r.status === "rejected").length;
+      if (failed > 0) toast.error(tAck("taskDeleteFailedTitle"));
+      else toast.success(tAck("tasksDeletedTitle", { count: ids.length }));
+      invalidateTasks();
+      invalidateStats();
+    },
+    [user, authedFetch, queryClient, buildCurrentKey, invalidateTasks, invalidateStats, tAck]
   );
 
   // Moves every task with `fromStatus` (used when a custom status is deleted) to "not-started".
@@ -455,10 +440,8 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
               try {
                 await authedFetch("/api/backend/tasks", {
                   method: "POST",
-                  body: JSON.stringify({
-                    text: taskToDelete.text,
-                    projectId: taskToDelete.projectId,
-                  }),
+                  // Everything but its id and number, which the store assigns again.
+                  body: JSON.stringify(patchBody(taskToDelete)),
                 });
                 invalidateTasks();
                 invalidateStats();
@@ -493,10 +476,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
               next.notStarted = Math.max(0, next.notStarted - 1);
             return next;
           });
-
-          if (tasksRef.current.length === 0 && currentPageRef.current > 1) {
-            invalidateTasks();
-          }
         } catch (error) {
           console.error("Failed to delete task:", error);
           invalidateTasks();
@@ -597,14 +576,13 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       addTask,
       updateTask,
       updateTaskStatus,
+      updateTasks,
       deleteTask,
+      deleteTasks,
       archiveTask,
       restoreTask,
       importTasks,
       getFilteredTasksForExport,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       setFilterStatus,
       setFilterProject,
       setFilterAssignee,
@@ -614,14 +592,13 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       addTask,
       updateTask,
       updateTaskStatus,
+      updateTasks,
       deleteTask,
+      deleteTasks,
       archiveTask,
       restoreTask,
       importTasks,
       getFilteredTasksForExport,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
     ]
   );
 
@@ -629,8 +606,6 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     () => ({
       tasks,
       isLoading,
-      currentPage,
-      totalPages,
       totalTaskCount,
       filterStatus,
       setFilterStatus,
@@ -641,14 +616,13 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
       showArchived,
       setShowArchived,
       allTaskStats,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       addTask,
       updateTask,
       updateTaskStatus,
+      updateTasks,
       reassignStatus,
       deleteTask,
+      deleteTasks,
       archiveTask,
       restoreTask,
       importTasks,
@@ -657,22 +631,19 @@ export function TaskProvider({ children }: { children: React.ReactNode }) {
     [
       tasks,
       isLoading,
-      currentPage,
-      totalPages,
       totalTaskCount,
       filterStatus,
       filterProject,
       filterAssignee,
       showArchived,
       allTaskStats,
-      fetchNextPage,
-      fetchPreviousPage,
-      handlePageChange,
       addTask,
       updateTask,
       updateTaskStatus,
+      updateTasks,
       reassignStatus,
       deleteTask,
+      deleteTasks,
       archiveTask,
       restoreTask,
       importTasks,

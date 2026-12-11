@@ -1,4 +1,4 @@
-import { decodeOutput, encodeInput, isForeignEditable, keyedChain, matchShortcut, nextWaiting, singleFlight, writeQueue, matchPaneShortcut, promptTarget, clampFontSize, FONT_SIZE, tabIndexFor, neighborPane, cwdFromOsc7, tildify, ago, duration, normalizePrefs, DEFAULT_PREFS, shellQuote, IMAGE_ADDON_OPTIONS } from "@/lib/terminal/util"
+import { decodeOutput, encodeInput, isForeignEditable, keyedChain, matchShortcut, nextWaiting, singleFlight, writeQueue, matchPaneShortcut, promptTarget, clampFontSize, FONT_SIZE, tabIndexFor, neighborPane, cwdFromOsc7, tildify, ago, duration, gitPaths, normalizePrefs, DEFAULT_PREFS, shellQuote, IMAGE_ADDON_OPTIONS } from "@/lib/terminal/util"
 
 describe("terminal util", () => {
   it("round-trips UTF-8 (emoji, CJK, control bytes) through base64", () => {
@@ -54,7 +54,11 @@ describe("terminal util", () => {
     expect(k("BracketLeft", true)).toBe("prevTab")
     expect(k("KeyJ")).toBe("nextWaiting")
     expect(k("Slash")).toBe("shortcuts")
-    expect(k("KeyB")).toBe("board")
+    expect(k("KeyF", true)).toBe("search")
+    // Plain ⌘F belongs to whatever is running in the pane.
+    expect(k("KeyF")).toBeNull()
+    // Unbound since the triage board was removed: ⌘B must reach the pane.
+    expect(k("KeyB")).toBeNull()
     expect(k("KeyB", true)).toBeNull()
     expect(k("Slash", true)).toBeNull()
     expect(k("KeyW")).toBeNull()
@@ -199,6 +203,10 @@ describe("terminal util", () => {
     expect(k("KeyK", { ctrlKey: true })).toBeNull()
     expect(k("KeyF", { metaKey: false })).toBeNull()
     expect(k("KeyD")).toBeNull() // layout-level shortcut, not the pane's
+    expect(k("ArrowUp", { shiftKey: true })).toBe("prevFailed")
+    expect(k("ArrowDown", { shiftKey: true })).toBe("nextFailed")
+    expect(k("KeyC", { shiftKey: true })).toBe("copyLastOutput")
+    expect(k("KeyC")).toBeNull() // plain ⌘C stays copy
   })
 
   it("promptTarget finds the prompt above/below the top visible line", () => {
@@ -246,5 +254,20 @@ describe("terminal util", () => {
     expect(ago(0, 3 * 60 * min, "en")).toBe("3h ago")
     expect(ago(0, 2 * 24 * 60 * min, "en")).toBe("2d ago")
     expect(ago(10 * min, 0, "en")).toBe("this minute") // clock skew never shows the future
+  })
+
+  it("lists every folder git is polled for, once each", () => {
+    const projects = [
+      {
+        path: "/repo",
+        tabs: [
+          { worktree: { path: "/wt/a" } },
+          { worktree: { path: "/wt/a" } }, // two tabs in one worktree: one poll
+          {}, // no worktree: works in the project folder
+        ],
+      },
+      { path: "/other", tabs: [] },
+    ]
+    expect(gitPaths(projects)).toEqual(["/repo", "/wt/a", "/other"])
   })
 })

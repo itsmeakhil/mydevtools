@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Trash2, MessageSquare } from "lucide-react"
 import type { RequestComment } from "./types"
 import { useAppUser } from "@/hooks/use-app-user"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 /** Pulled out so the lint rule for impure render-time calls doesn't flag the inline use. */
 const nowMs = (): number => Date.now()

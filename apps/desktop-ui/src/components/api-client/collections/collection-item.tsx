@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { activateProps } from "@/lib/a11y"
 import { ChevronRight, ChevronDown, Folder, MoreHorizontal, Trash2, FolderPlus, Pencil, Copy, FolderInput } from "lucide-react"
 import { cn } from "@/lib/utils"
 import type { DropPosition } from "@/lib/api-client/collection-tree"
@@ -12,7 +13,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { getApiClientRequestDisplayName } from "../display-name"
 
 interface CollectionItemProps {
@@ -130,14 +131,15 @@ function CollectionItemImpl({
                     dropHint === "inside" && "bg-primary/10 ring-1 ring-inset ring-primary/40",
                 )}
                 style={{ paddingLeft }}
-                onClick={() => {
-                    if (isRenaming) return
+                // Not a <button>: the row carries its own menu and an inline
+                // rename field.
+                {...activateProps(() => {
                     if (isFolder) {
                         onToggle(item.id)
                     } else {
                         onLoadRequest(item as CollectionRequest)
                     }
-                }}
+                }, { disabled: isRenaming, pressed: isFolder ? !!item.isOpen : undefined })}
             >
                 {(dropHint === "before" || dropHint === "after") && (
                     <span
@@ -187,6 +189,16 @@ function CollectionItemImpl({
                         <span className="truncate text-foreground/90">
                             {getApiClientRequestDisplayName((item as CollectionRequest).name, tRoot)}
                         </span>
+                        {/* An agent wrote this one and nobody has read it yet: until a person
+                            saves it, it cannot resolve {{vault.*}} / {{env.*}}. */}
+                        {(item as CollectionRequest).createdBy === "agent" && (
+                            <span
+                                className="shrink-0 rounded-sm bg-foreground/[0.08] px-1 text-[10px] text-muted-foreground"
+                                title={tRoot("fromAgentHint")}
+                            >
+                                {tRoot("fromAgent")}
+                            </span>
+                        )}
                     </div>
                 )}
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import type { ProjectConfigV1 } from "@/lib/terminal/project-config"
@@ -12,7 +12,7 @@ import type { ProjectConfigV1 } from "@/lib/terminal/project-config"
 export function TrustDialog({ path, config, onTrust, onCancel }: {
   path: string; config: ProjectConfigV1; onTrust: () => void; onCancel: () => void
 }) {
-  const t = useTranslations("Terminal")
+  const t = useTranslations("Workspaces")
   return (
     <Dialog open onOpenChange={(o) => !o && onCancel()}>
       <DialogContent className="sm:max-w-lg">
@@ -30,6 +30,19 @@ export function TrustDialog({ path, config, onTrust, onCancel }: {
                 </li>
               ))}
             </ul>
+          )}
+          {(config.worktree?.setup || config.worktree?.teardown) && (
+            <div className="rounded-md border border-border px-2 py-1.5">
+              <span className="block font-medium">{t("trustWorktreeHooks")}</span>
+              {(["setup", "teardown"] as const).map((k) =>
+                config.worktree?.[k] ? (
+                  <span key={k} className="block text-[12px]">
+                    <span className="text-muted-foreground">{t(k === "setup" ? "trustSetup" : "trustTeardown")} </span>
+                    <code className="whitespace-pre-wrap break-all font-mono">{config.worktree[k]}</code>
+                  </span>
+                ) : null,
+              )}
+            </div>
           )}
           {(config.workspaces ?? []).map((w, i) => (
             <div key={i} className="rounded-md border border-border px-2 py-1.5">

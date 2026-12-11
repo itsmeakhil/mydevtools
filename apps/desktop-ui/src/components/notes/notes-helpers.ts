@@ -6,17 +6,31 @@ export type SortDir = "asc" | "desc";
 
 // Module-level plain-text cache for sidebar search, keyed by note id. Notes hold
 // metadata only (bodies live in NotesContentContext), so entries are written
-// explicitly by the search-index warm and by every content save. Bounded to
-// prevent unbounded growth across long sessions.
-const PLAIN_TEXT_CACHE_MAX = 500;
+// explicitly by the search-index warm and by every content save.
+// ponytail: one entry per note, no cap — evicting made body search silently miss.
+// Bounded by the note count; use an index in the store if that ever gets heavy.
 const plainTextCache = new Map<string, string>();
 
 function cacheSet(id: string, text: string): void {
-    if (!plainTextCache.has(id) && plainTextCache.size >= PLAIN_TEXT_CACHE_MAX) {
-        const first = plainTextCache.keys().next().value;
-        if (first !== undefined) plainTextCache.delete(first);
-    }
     plainTextCache.set(id, text);
+}
+
+/** Sidebar preferences that should survive a restart. */
+export function readPref<T>(key: string, fallback: T): T {
+    try {
+        const raw = localStorage.getItem(`notes-${key}`);
+        return raw === null ? fallback : (JSON.parse(raw) as T);
+    } catch {
+        return fallback;
+    }
+}
+
+export function writePref(key: string, value: unknown): void {
+    try {
+        localStorage.setItem(`notes-${key}`, JSON.stringify(value));
+    } catch {
+        // storage full or unavailable: the preference just does not persist
+    }
 }
 
 /** Cache a note's body as searchable plain text. */
@@ -69,6 +83,48 @@ export function requeuePendingUpdates(
     batch: Array<[string, Partial<Note>]>,
 ): void {
     for (const [id, updates] of batch) queue.set(id, { ...updates, ...queue.get(id) });
+}
+
+/** Every note below `id`, at any depth. */
+export function descendantIds(notes: Note[], id: string): Set<string> {
+    const children = buildChildrenMap(notes);
+    const out = new Set<string>();
+    const stack = [id];
+    while (stack.length) {
+        for (const child of children.get(stack.pop()!) ?? []) {
+            if (child.id !== id && !out.has(child.id)) {
+                out.add(child.id);
+                stack.push(child.id);
+            }
+        }
+    }
+    return out;
+}
+
+/**
+ * Show at the top level any note whose parent chain loops or leads nowhere.
+ * Without this such a branch is invisible, and expanding a loop never ends.
+ * Display only: nothing is written until the user moves the note.
+ */
+export function detachCycles(notes: Note[]): Note[] {
+    const byId = new Map(notes.map((n) => [n.id, n]));
+    const rooted = new Set<string>();
+    const cut = new Set<string>();
+    for (const note of notes) {
+        const chain = new Set<string>();
+        let cur: Note | undefined = note;
+        while (cur && !rooted.has(cur.id)) {
+            chain.add(cur.id);
+            const parent: Note | undefined = cur.parentId ? byId.get(cur.parentId) : undefined;
+            if (cur.parentId && (!parent || chain.has(parent.id))) {
+                cut.add(cur.id);
+                break;
+            }
+            cur = parent;
+        }
+        chain.forEach((id) => rooted.add(id));
+    }
+    return cut.size ? notes.map((n) => (cut.has(n.id) ? { ...n, parentId: null } : n)) : notes;
 }
 
 // Pre-computed map from parentId -> children (avoids O(n²) per render)

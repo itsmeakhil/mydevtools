@@ -46,6 +46,12 @@ interface RunnerInput {
     delayMs?: number
     /** Run only these request ids (default: every request). */
     only?: ReadonlySet<string>
+    /**
+     * Each response as it arrives, body and headers included — `RequestRunResult`
+     * carries only the status line. The UI runner does not need it; the agent
+     * tool does, and it masks the secrets out before anything leaves the app.
+     */
+    onResponse?: (response: ApiResponse, request: CollectionRequest) => void
 }
 
 /** A request counts as failed on a network error, a script error or any failed test/assertion. */
@@ -461,7 +467,10 @@ export async function runCollection(opts: RunnerInput): Promise<RequestRunResult
             })
             out.push(result)
             // Chain via `{{response.body.x}}` for the next request.
-            if (sink.response) previousResponse = sink.response
+            if (sink.response) {
+                previousResponse = sink.response
+                opts.onResponse?.(sink.response, inherited)
+            }
             opts.onProgress?.({ kind: "request-done", result, index: idx })
             idx++
             if (opts.bail && requestFailed(result)) {

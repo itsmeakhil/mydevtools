@@ -1,6 +1,6 @@
 // results-table.tsx uses next-intl, whose build ships as ESM and cannot be
 // parsed under this node-environment jest config. This suite never renders.
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }));
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }));
 
 import { formatBinary } from "../sql/results-table";
 

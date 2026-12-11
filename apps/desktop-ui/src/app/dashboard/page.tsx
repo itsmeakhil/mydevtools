@@ -1,11 +1,13 @@
 'use client'
 
-import { useMemo, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
-import { useLocale, useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
+import { useEffect, useMemo, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import { useLocale, useTranslations } from 'use-intl'
+import { useRouter } from '@/lib/nav'
 import { AppLoadingScreen } from '@/components/app-loading-screen'
 import { ActivityLogDrawer } from '@/components/dashboard/activity/activity-log-drawer'
 import { catalog, searchCatalog } from '@/components/dashboard/catalog'
+import { DashboardContinue } from '@/components/dashboard/dashboard-continue'
+import { loadContinueItems, type ContinueItem } from '@/lib/dashboard-continue'
 import { DashboardPinnedSection } from '@/components/dashboard/dashboard-pinned-section'
 import { DashboardRecentTools, type RecentTool } from '@/components/dashboard/dashboard-recent-tools'
 import { DashboardSearchBar, filterInputId, searchRowId } from '@/components/dashboard/dashboard-search-bar'
@@ -49,6 +51,10 @@ export default function DashboardPage() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string | null>(null)
   const [cursor, setCursor] = useState<string | null>(null)
+  const [continueItems, setContinueItems] = useState<ContinueItem[]>([])
+  useEffect(() => {
+    void loadContinueItems().then(setContinueItems)
+  }, [])
 
   const categoryNames = useMemo(() => new Map(categories.map(name => [
     name, categoryKeys[name] ? t(`groups.${categoryKeys[name]}`) : name,
@@ -144,6 +150,12 @@ export default function DashboardPage() {
           <DashboardPinnedSection items={pinned} onTogglePin={catalogActions.onTogglePin} />
           <DashboardRecentTools items={recent} {...catalogActions} />
         </div>
+
+        {continueItems.length > 0 && (
+          <div className="library-personal">
+            <DashboardContinue items={continueItems} />
+          </div>
+        )}
 
         <section id="browse-tools" aria-labelledby="browse-tools-title" className="library-browse">
           <div className="library-browse-header">

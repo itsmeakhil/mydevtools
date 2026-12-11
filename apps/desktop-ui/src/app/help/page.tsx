@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from "@/lib/nav"
 import {
   BookOpen,
   LayoutGrid,
@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { sidebarData } from '@/components/sidebar/data/sidebar-data'
 import { cn } from '@/lib/utils'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { getToolMessageKey } from '@/lib/tool-i18n'
 
 const appItems = sidebarData.navGroups.flatMap((g) => g.items)
@@ -52,9 +52,10 @@ const appDetails: Record<
     dataNote:
       'Each set is stored as ciphertext plus an IV in the local database; plaintext keys and values exist only on your device after unlock.',
   },
-  '/app/json-formatter': {
+  '/app/json-studio': {
     howItWorks: [
-      'Paste or write JSON, then format, minify, validate, and switch between text and tree views.',
+      'Paste, type, or open JSON, then format, minify, sort keys, or repair it. The status bar shows validity and size.',
+      'Explore the same document as an editable tree or a searchable node graph, and keep several documents open in tabs.',
       'Processing runs entirely on your device; nothing is sent anywhere.',
     ],
   },

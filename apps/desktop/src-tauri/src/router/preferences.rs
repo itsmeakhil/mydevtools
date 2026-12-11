@@ -24,7 +24,7 @@ const DEFAULT_ENABLED_TOOLS: &[&str] = &[
     "/app/environment-manager",
     "/app/secure-files",
     "/app/email-validator",
-    "/app/json-formatter",
+    "/app/json-studio",
     "/app/api-client",
     "/app/nosql-explorer",
 ];

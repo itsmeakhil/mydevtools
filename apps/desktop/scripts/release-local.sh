@@ -19,7 +19,7 @@
 #   - Developer ID cert in your keychain
 #   - notarytool keychain profile:
 #       xcrun notarytool store-credentials "mydevtools-notary" \
-#         --apple-id you@email.com --team-id STTF2NVQK8 --password <app-specific-pw>
+#         --apple-id you@email.com --team-id <YOUR_TEAM_ID> --password <app-specific-pw>
 #   - updater key at ~/.tauri/mydevtools-updater.key (+ .password)
 #   - gh authenticated with write access to the public releases repo
 #
@@ -33,7 +33,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO_ROOT="$(cd "$ROOT/../.." && pwd)"
 : "${PUBLIC_REPO:=itsmeakhil/mydevtools}"
-: "${APPLE_SIGNING_IDENTITY:=Developer ID Application: Nishanth P V (STTF2NVQK8)}"
+# Default: the first Developer ID Application cert in your keychain.
+: "${APPLE_SIGNING_IDENTITY:=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)}"
+[ -n "$APPLE_SIGNING_IDENTITY" ] || { echo "release-local: no Developer ID Application cert in keychain" >&2; exit 1; }
 : "${NOTARY_PROFILE:=mydevtools-notary}"
 # Linux packaging (Docker). SKIP_LINUX=1 publishes a macOS-only release.
 : "${SKIP_LINUX:=0}"
@@ -188,7 +190,9 @@ else
         tauri build --bundles deb,appimage \
           --config "{\"build\":{\"beforeBuildCommand\":\"\"},\"bundle\":{\"createUpdaterArtifacts\":false}}"
         mkdir -p /work/dist-linux
-        find "$CARGO_TARGET_DIR/release/bundle" \( -name "*.deb" -o -name "*.AppImage" \) \
+        # MyDevTools* only: the bundle dir also caches linuxdeploy-*.AppImage tools,
+        # which the alias step below would otherwise publish as MyDevTools-<arch>.AppImage.
+        find "$CARGO_TARGET_DIR/release/bundle" \( -name "MyDevTools*.deb" -o -name "MyDevTools*.AppImage" \) \
           -exec cp -f {} /work/dist-linux/ \;
       '
   done

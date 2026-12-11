@@ -5,7 +5,7 @@
     "apiClient": "Client API",
     "passwordManager": "Gestor de contrasenyes",
     "environmentManager": "Gestor d'entorns",
-    "jsonFormatter": "Formatador JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Validador de correu",
     "nosqlExplorer": "Explorador de base de dades",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Fragments de codi",
     "secureFiles": "Fitxers",
-    "terminal": "Terminal"
+    "workspaces": "Espais de treball"
   },
   "Help": {
     "title": "Ajuda i documentació",
@@ -299,16 +299,7 @@
       "evening": "Bona nit"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Benvingut de nou",
-    "welcomeBackNamed": "Benvingut de nou, {name}",
-    "tagline": "Què t’agradaria crear avui?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Eines",
-      "favorites": "Preferits",
-      "pinned": "Fixat",
-      "recent": "Usades recentment"
-    },
     "sections": {
       "recentlyUsed": "Usades recentment",
       "favorites": "Preferits",
@@ -362,9 +353,9 @@
         "title": "Validador de correu",
         "description": "Verifica i valida adreces de correu."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formata, repara i explora JSON com a text, arbre o graf."
       },
       "snippetManager": {
         "title": "Fragments de codi",
@@ -374,8 +365,8 @@
         "title": "Fitxers",
         "description": "Xifra fitxers i carpetes en objectes .mydt emmascarats; navega-hi i previsualitza'ls després de desbloquejar."
       },
-      "terminal": {
-        "title": "Terminal",
+      "workspaces": {
+        "title": "Espais de treball",
         "description": "Terminals per projecte amb pestanyes, panells dividits i una llista «Et necessiten» per a Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Eines favorites",
       "toolsWithUsage": "Eines amb ús registrat"
     },
-    "noResults": "Cap eina coincideix amb la vostra cerca",
-    "noResultsHint": "Proveu una paraula clau diferent o elimineu el filtre.",
-    "filterAll": "Tot",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Mostra totes les eines",
+    "browseAllHint": "Explora el conjunt complet per categoria",
+    "backToHome": "Torna a l'inici",
+    "startHere": "Comença aquí",
+    "continue": {
+      "title": "Continua on ho vas deixar",
+      "request": "Petició",
+      "note": "Nota",
+      "task": "Tasca",
+      "connection": "Connexió"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Neteja la cerca",
       "foundTasks": "S'han trobat {count} {count, plural, one {tasca} other {tasques}}",
       "filterByAllAria": "Filtra per totes",
-      "filterByStatusAria": "Filtra per {status}"
+      "filterByStatusAria": "Filtra per {status}",
+      "showArchived": "Mostra les arxivades",
+      "hideArchived": "Amaga les arxivades",
+      "archived": "Arxivades",
+      "archive": "Arxiu",
+      "shortcutsHint": "/ cerca · C afegeix · J/K mou · ? totes les dreceres",
+      "filter": "Filtre",
+      "status": "Estat",
+      "priority": "Prioritat",
+      "label": "Etiqueta",
+      "project": "Projecte",
+      "clear": "Esborra",
+      "saveView": "Desa la vista",
+      "deleteView": "Suprimeix la vista “{name}”",
+      "viewName": "Nom de la vista",
+      "viewsHeading": "Vistes",
+      "more": "Més accions",
+      "save": "Desa",
+      "removeFilter": "Treu el filtre {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Copiat!",
       "deleteTask": "Elimina la tasca",
       "statusHeading": "Estat",
-      "editTaskAria": "Edita la tasca"
+      "editTaskAria": "Edita la tasca",
+      "startTimer": "Inicia el temporitzador",
+      "stopTimer": "Atura el temporitzador",
+      "archive": "Arxiva",
+      "restore": "Restaura",
+      "selectAria": "Selecciona {title}"
     },
     "editDialog": {
       "title": "Edita la tasca",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Afegeix una subtasca...",
       "cancel": "Cancel·la",
       "saving": "S'està desant...",
-      "saveChanges": "Desa els canvis"
+      "saveChanges": "Desa els canvis",
+      "tagColorAria": "Color de l'etiqueta",
+      "lowContrast": "Contrast baix ({ratio}:1): el text blanc de l'etiqueta pot costar de llegir. Apunta a 4.5:1 o més.",
+      "errors": {
+        "titleRequired": "El títol és obligatori",
+        "titleTooLong": "Màx. 200 caràcters",
+        "descriptionTooLong": "Màx. 2000 caràcters",
+        "wholeNumber": "Ha de ser un nombre enter",
+        "positive": "Ha de ser positiu"
+      }
     },
     "export": {
       "title": "Exporta tasques",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Projecte actualitzat correctament",
       "projectUpdateFailedTitle": "No s'ha pogut actualitzar el projecte",
       "projectDeletedTitle": "Projecte eliminat correctament",
-      "projectDeleteFailedTitle": "No s'ha pogut eliminar el projecte"
+      "projectDeleteFailedTitle": "No s'ha pogut eliminar el projecte",
+      "tasksDeletedTitle": "Tasques suprimides: {count}"
+    },
+    "due": {
+      "overdue": "Endarrerida",
+      "today": "Avui",
+      "tomorrow": "Demà",
+      "inDays": "{days} d",
+      "daysAgo": "fa {days} d",
+      "tooltip": "Venciment: {date}"
+    },
+    "palette": {
+      "clearFilters": "Esborra tots els filtres",
+      "listView": "Canvia a la vista de llista",
+      "boardView": "Canvia a la vista de tauler"
+    },
+    "projects": {
+      "manage": "Gestiona els projectes",
+      "newName": "Nom del projecte nou",
+      "namePlaceholder": "p. ex. Feina, Personal",
+      "colorAria": "Color del projecte",
+      "add": "Afegeix un projecte",
+      "empty": "Encara no hi ha projectes.",
+      "save": "Desa",
+      "cancel": "Cancel·la",
+      "editAria": "Edita {name}",
+      "deleteAria": "Suprimeix {name}",
+      "deleteTitle": "Vols suprimir “{name}”?",
+      "deleteBody": "Les seves tasques es queden, sense projecte.",
+      "deleteConfirm": "Suprimeix el projecte"
+    },
+    "shortcuts": {
+      "title": "Dreceres de teclat",
+      "navigate": "Navega",
+      "next": "Tasca següent",
+      "previous": "Tasca anterior",
+      "open": "Obre la tasca",
+      "search": "Cerca",
+      "clear": "Esborra la selecció o la cerca",
+      "create": "Crea",
+      "quickCreate": "Afegeix ràpid a la llista",
+      "fullCreate": "Tasca nova amb tots els camps",
+      "edit": "Edita",
+      "select": "Selecciona la tasca",
+      "selectAll": "Selecciona-ho tot",
+      "status": "Estat",
+      "priority": "Prioritat",
+      "dueDate": "Data de venciment",
+      "labels": "Etiquetes",
+      "delete": "Suprimeix",
+      "save": "Desa al panell"
+    },
+    "picker": {
+      "statusPlaceholder": "Canvia l'estat…",
+      "priorityPlaceholder": "Defineix la prioritat…",
+      "duePlaceholder": "Defineix la data de venciment…",
+      "labelsPlaceholder": "Afegeix o treu etiquetes…",
+      "noMatches": "Cap coincidència.",
+      "nextWeek": "La setmana vinent",
+      "noDueDate": "Sense data de venciment",
+      "pickDate": "Tria una data",
+      "createLabel": "Crea l'etiqueta “{name}”"
+    },
+    "bulk": {
+      "selected": "Seleccionades: {count}",
+      "archive": "Arxiva / restaura",
+      "clear": "Esborra la selecció",
+      "deleteTitle": "Vols suprimir les tasques seleccionades ({count})?",
+      "deleteBody": "No es pot desfer.",
+      "cancel": "Cancel·la"
+    },
+    "quickCreate": {
+      "placeholder": "Títol de la tasca",
+      "hint": "Enter per afegir · ⌘/Ctrl+Enter per a tots els camps · Esc per tancar"
+    },
+    "assignee": {
+      "assign": "Assigna",
+      "assignedTo": "Assignada a {name}",
+      "unassigned": "Sense assignar",
+      "assignTo": "Assigna a…",
+      "loading": "S'està carregant…",
+      "noMembers": "No s'han trobat membres."
+    },
+    "lazy": {
+      "loadFailed": "No s'ha pogut carregar aquesta secció. Potser l'app s'ha actualitzat des que la vas obrir.",
+      "reload": "Torna a carregar"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "a {parentTitle}",
       "untitled": "Sense títol",
       "addSubPage": "Afegeix subpàgina",
-      "delete": "Elimina",
-      "deleteConfirmTitle": "Vols eliminar la nota?",
-      "deleteConfirmDescription": "Segur que vols eliminar «{title}»? Aquesta acció no es pot desfer.",
       "cancel": "Cancel·la",
-      "confirmDelete": "Elimina",
       "noteOptionsAria": "Opcions de la nota",
-      "hideSidebarAria": "Amaga la barra lateral"
+      "hideSidebarAria": "Amaga la barra lateral",
+      "expand": "Desplega",
+      "collapse": "Replega",
+      "changeIcon": "Canvia la icona",
+      "unpin": "No fixis",
+      "pinToTop": "Fixa a dalt",
+      "duplicate": "Duplica",
+      "moveTo": "Mou a…",
+      "sortNotes": "Ordena les notes",
+      "sortCreated": "Data de creació",
+      "sortUpdated": "Darrera modificació",
+      "sortTitle": "Títol",
+      "ascending": "Ascendent",
+      "descending": "Descendent",
+      "clearSearch": "Esborra la cerca",
+      "pinnedHeading": "Fixades",
+      "newNote": "Nota nova",
+      "importMd": "Importa Markdown",
+      "importTooLarge": "{name} supera els 5 MB",
+      "trash": "Paperera",
+      "trashConfirmTitle": "Moure a la paperera?",
+      "trashConfirmDescription": "\"{title}\" va a la paperera. La pots restaurar des d'allà.",
+      "subpagesToTrash": "Subpàgines que hi van: {count}",
+      "moveToTrash": "Mou a la paperera",
+      "movedToTrash": "Mogut a la paperera",
+      "undo": "Desfés"
     },
     "editor": {
       "emptyState": "Selecciona una nota o crea'n una de nova per començar.",
@@ -683,11 +819,68 @@
       "searchHint": "per cercar",
       "focusHint": "mode concentració",
       "notePath": "Camí de la nota",
-      "export": "Exporta"
+      "export": "Exporta",
+      "chooseTemplate": "Tria una plantilla",
+      "noSuchNote": "No hi ha cap nota titulada “{title}”",
+      "placeholder": "Escriu alguna cosa, prem / per a ordres, ⌘-clic a [[Títol]] per obrir una nota",
+      "notSaved": "No s'ha desat. Fes clic a Desa per tornar-ho a provar",
+      "templateApplied": "Plantilla aplicada",
+      "undo": "Desfés"
     },
     "context": {
       "defaultTitle": "Sense títol",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (còpia)"
+    },
+    "move": {
+      "title": "Mou la nota",
+      "searchPlaceholder": "Cerca la destinació…",
+      "root": "Nivell superior",
+      "noMatches": "Sense resultats"
+    },
+    "trash": {
+      "title": "Paperera",
+      "description": "Les notes suprimides es queden aquí fins que les suprimeixis definitivament.",
+      "empty": "La paperera és buida",
+      "deletedOn": "Suprimida el {date}",
+      "subPages": "Subpàgines: {count}",
+      "restore": "Restaura",
+      "deleteForever": "Suprimeix definitivament",
+      "confirmDeleteForever": "Suprimeix definitivament",
+      "emptyTrash": "Buida la paperera",
+      "confirmEmpty": "Sí, buida la paperera",
+      "loadFailed": "No s'ha pogut carregar la paperera"
+    },
+    "templates": {
+      "blank": {
+        "label": "En blanc",
+        "description": "Comença de zero"
+      },
+      "meeting": {
+        "label": "Notes de reunió",
+        "description": "Assistents, ordre del dia, accions"
+      },
+      "daily": {
+        "label": "Diari",
+        "description": "Objectius, notes, reflexió"
+      },
+      "bug": {
+        "label": "Informe d'error",
+        "description": "Resum, passos, esperat i real"
+      },
+      "headings": {
+        "attendees": "Assistents",
+        "agenda": "Ordre del dia",
+        "notes": "Notes",
+        "actionItems": "Accions",
+        "goals": "Objectius d'avui",
+        "reflection": "Reflexió",
+        "summary": "Resum",
+        "steps": "Passos per reproduir-ho",
+        "expected": "Comportament esperat",
+        "actual": "Comportament real",
+        "fix": "Solució / notes"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Reutilitzades",
         "noUrl": "Sense URL",
         "tagsHeading": "Etiquetes",
-        "allTags": "Totes les etiquetes"
+        "allTags": "Totes les etiquetes",
+        "favorites": "Preferides",
+        "old": "1 any o més",
+        "breached": "Filtrades"
       },
       "searchPlaceholderMobile": "Cerca al coffre...",
       "searchPlaceholderDesktop": "Cerca al coffre...",
@@ -769,7 +965,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1a+",
-      "clipboardClears": "El porta-retalls s'esborra en {seconds}s"
+      "clipboardClears": "El porta-retalls s'esborra en {seconds}s",
+      "sortName": "Nom",
+      "sortDate": "Darrera actualització",
+      "sortStrength": "Robustesa",
+      "sortAria": "Ordena les contrasenyes",
+      "breachCheck": "Comprovació de filtracions",
+      "breachCheckTitle": "Comprova les contrasenyes amb filtracions de dades conegudes",
+      "more": "Més accions",
+      "reset": "Restableix",
+      "shortcutsHint": "J/K mou · ⌘/Ctrl+C copia la contrasenya · O obre el lloc · ? totes les dreceres",
+      "undecryptable": "Entrades que no s'han pogut desxifrar: {count}. Es conserven tal com són, no s'eliminen.",
+      "emptyHint": "Afegeix la teva primera contrasenya o importa-les d'un altre gestor.",
+      "deleteDialogUndo": "Ho pots desfer just després.",
+      "listAria": "Contrasenyes"
     },
     "toasts": {
       "copiedPassword": "Contrasenya copiada al porta-retalls",
@@ -781,7 +990,9 @@
       "copiedTotp": "Codi TOTP copiat al porta-retalls",
       "copyFailed": "No s'ha pogut copiar al porta-retalls",
       "wrongMasterPassword": "Contrasenya mestra incorrecta",
-      "importedPartial": "Importades {imported}, fallides {failed}"
+      "importedPartial": "Importades {imported}, fallides {failed}",
+      "undo": "Desfés",
+      "restoreFailed": "No s'ha pogut restaurar la contrasenya"
     },
     "form": {
       "addTitle": "Contrasenya nova",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Contrasenya actualitzada correctament",
       "toastUpdateFailed": "No s'ha pogut actualitzar la contrasenya",
       "totpTooShort": "El secret TOTP és massa curt (mínim 8 caràcters)",
-      "totpNotBase32": "El secret TOTP ha de ser Base32 (A–Z, 2–7)"
+      "totpNotBase32": "El secret TOTP ha de ser Base32 (A–Z, 2–7)",
+      "removeTag": "Elimina l'etiqueta {tag}",
+      "totpLabel": "Secret 2FA / TOTP (opcional)",
+      "totpHint": "Enganxa el secret Base32 de la pàgina de configuració 2FA del servei. Es desa xifrat.",
+      "showPassword": "Mostra la contrasenya",
+      "hidePassword": "Amaga la contrasenya"
     },
     "security": {
       "vaultHealth": "Salut del coffre",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Copia l'usuari",
       "openUrl": "Obre l'URL",
-      "strength": "Fortalesa"
+      "strength": "Fortalesa",
+      "passwordChanged": "Contrasenya canviada el {date}",
+      "showNotes": "Mostra les notes",
+      "hideNotes": "Amaga les notes"
     },
     "swipeable": {
       "copy": "Copia",
@@ -923,7 +1142,55 @@
       "unknownHeading": "No s'han pogut comprovar: {count}",
       "unknownBody": "No s'han verificat perquè la consulta ha fallat. Considera-les desconegudes, no segures.",
       "useGenerator": "Fes servir el generador per crear substituts forts.",
-      "checkAgain": "Torna a comprovar"
+      "checkAgain": "Torna a comprovar",
+      "showEntry": "Mostra {service}"
+    },
+    "detail": {
+      "copyTotp": "Copia el codi 2FA",
+      "copyUsername": "Copia el nom d'usuari",
+      "copyPassword": "Copia la contrasenya",
+      "reveal": "Mostra",
+      "hide": "Amaga",
+      "username": "Nom d'usuari",
+      "password": "Contrasenya",
+      "totp": "Codi 2FA",
+      "website": "Lloc web",
+      "openAndCopy": "Obre i copia la contrasenya",
+      "tags": "Etiquetes",
+      "notes": "Notes",
+      "history": "Historial de contrasenyes",
+      "historyReplaced": "Substituïda el {date}",
+      "created": "Creada el {date}",
+      "updated": "Actualitzada el {date}",
+      "passwordChanged": "Contrasenya canviada el {date}",
+      "favorite": "Afegeix a preferides",
+      "unfavorite": "Treu de preferides",
+      "favoriteBadge": "Preferida",
+      "edit": "Edita",
+      "more": "Més accions",
+      "breached": "Trobada en una filtració",
+      "emptyTitle": "Cap contrasenya seleccionada",
+      "emptyHint": "Tria'n una de la llista o prem N per afegir-ne una."
+    },
+    "shortcuts": {
+      "title": "Dreceres de teclat",
+      "navigate": "Navega",
+      "next": "Entrada següent",
+      "previous": "Entrada anterior",
+      "search": "Cerca",
+      "clear": "Esborra la cerca o deixa d'editar",
+      "copy": "Copia",
+      "copyPassword": "Copia la contrasenya",
+      "copyUsername": "Copia el nom d'usuari",
+      "copyTotp": "Copia el codi 2FA",
+      "openSite": "Obre el lloc i copia la contrasenya",
+      "actions": "Accions",
+      "newEntry": "Contrasenya nova",
+      "edit": "Edita",
+      "favorite": "Preferida",
+      "delete": "Suprimeix",
+      "save": "Desa mentre edites",
+      "lock": "Bloqueja la caixa forta"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validador de correu",
-      "description": "Verifica i valida adreces de correu per sintaxi, domini i lliurabilitat."
+      "description": "Comprova el format d'una adreça de correu electrònic i si el seu domini pot rebre correu."
     },
     "tabs": {
       "single": "Verificació individual",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Verificació d'un sol correu",
-      "cardDescription": "Introdueix una adreça per comprovar la lliurabilitat i la reputació.",
       "placeholder": "Introdueix l'adreça de correu...",
       "clearAria": "Neteja el correu",
       "validate": "Valida",
       "validating": "S'està validant...",
-      "formatError": "Introdueix una adreça de correu vàlida"
+      "intro": "Comprova el format i els servidors de correu del domini. No es posa en contacte amb el servidor de correu, per la qual cosa no pot confirmar que existeixi una bústia concreta."
     },
     "toasts": {
       "errorTitle": "Error",
-      "enterEmail": "Introdueix una adreça de correu",
-      "invalidFormatTitle": "Format de correu no vàlid",
-      "invalidFormatDescription": "Introdueix una adreça de correu vàlida",
-      "validateFailedDescription": "S'ha produït un error en validar el correu",
       "noEmailsTitle": "No s'han trobat correus",
-      "noEmailsDescription": "Assegura't que l'Excel tingui una columna «email».",
-      "fileTooLargeTitle": "Fitxer massa gran",
-      "fileTooLargeDescription": "S'han trobat {total} correus. Només es validaran els primers 4000.",
+      "noEmailsDescription": "No s'ha trobat cap adreça de correu.",
       "successTitle": "Correcte",
       "successValidated": "S'han validat {count} correus correctament.",
       "batchFailedTitle": "Validació massiva fallida",
       "batchFailedDescription": "S'ha produït un error en processar la validació massiva.",
-      "noExportTitle": "No hi ha dades per exportar",
-      "noExportValidOnly": "No s'han trobat correus vàlids per exportar.",
       "noExportAll": "No hi ha resultats per exportar.",
       "exportSuccessTitle": "Exportació correcta",
       "exportSuccessExcelAll": "S'han exportat {count} correus a Excel.",
-      "exportSuccessExcelValid": "S'han exportat {count} correus vàlids a Excel.",
       "exportSuccessCsvAll": "S'han exportat {count} correus a CSV.",
-      "exportSuccessCsvValid": "S'han exportat {count} correus vàlids a CSV."
-    },
-    "disposableAlert": {
-      "title": "Correu temporal detectat",
-      "description": "Aquesta adreça pertany a un proveïdor de correu d'un sol ús. Pot ser temporal o poc fiable."
+      "cancelled": "Cancel·lat. Adreces comprovades: {count}",
+      "copied": "Adreces copiades: {count}"
     },
     "score": {
       "reliabilityTitle": "Puntuació de fiabilitat",
       "scoreLabel": "Puntuació"
-    },
-    "details": {
-      "sectionTitle": "Detalls de la validació"
     },
     "validation": {
       "syntaxLabel": "Sintaxi vàlida",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Verifica que el domini de l'adreça existeix realment",
       "mxLabel": "Registres MX trobats",
       "mxTooltip": "Comprova si el domini té registres d'intercanvi de correu (MX) per rebre correus",
-      "mailboxLabel": "La bústia existeix",
-      "mailboxTooltip": "Verifica que la bústia o compte existeix al servidor de correu",
       "disposableLabel": "Correu d'un sol ús",
       "disposableTooltip": "Indica si el correu pertany a un servei temporal o d'un sol ús (pot ser arriscat)",
       "roleBasedLabel": "Correu de rol",
-      "roleBasedTooltip": "Identifica si és un correu de rol (p. ex. suport@, info@) en lloc d'un compte personal"
+      "roleBasedTooltip": "Identifica si és un correu de rol (p. ex. suport@, info@) en lloc d'un compte personal",
+      "notChecked": "No comprovada",
+      "freeProviderLabel": "Proveïdor de correu gratuït",
+      "freeProviderTooltip": "Mostra si l'adreça és d'un servei gratuït per a consumidors com Gmail o Outlook en lloc d'un domini d'empresa"
     },
     "copy": {
       "emailCopied": "Correu copiat!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Deixa anar el fitxer aquí",
       "dragHere": "Arrossega i deixa anar el fitxer aquí",
-      "uploadHint": "Puja un fitxer .xlsx, .xls o .csv amb una columna «email» per validar fins a 4000 correus.",
-      "filePrefix": "Fitxer:",
+      "uploadHint": "Puja un fitxer .xlsx, .xls, .csv o .txt. Les adreces es troben en qualsevol columna. Es comproven fins a {max}.",
       "selectFile": "Selecciona fitxer",
-      "downloadTemplate": "Baixa la plantilla"
+      "cancel": "Cancel·la",
+      "pasteLabel": "O enganxa adreces",
+      "pastePlaceholder": "Una adreça per línia, o qualsevol text que contingui adreces",
+      "validateCount": "Valida ({count})"
     },
     "bulkLoading": {
       "title": "S'estan validant els correus...",
-      "batchProgress": "Processant el lot {current} de {total}..."
+      "progress": "{done} de {total} comprovades"
     },
     "stats": {
-      "totalProcessed": "Total processats",
-      "valid": "Vàlids",
-      "risky": "Arriscats",
-      "invalid": "No vàlids"
+      "totalProcessed": "Total processats"
     },
     "results": {
-      "detailedTitle": "Resultats detallats",
       "searchPlaceholder": "Cerca correus...",
       "newVerification": "Nova verificació",
-      "exportAll": "Exporta-ho tot",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exporta vàlids ({count})"
+      "duplicates": "Duplicats eliminats: {count}",
+      "truncated": "Només s'han comprovat les primeres {max} de {total} adreces.",
+      "retryFailed": "Reintenta les no comprovades ({count})",
+      "copyEmails": "Copia les adreces",
+      "export": "Exporta"
     },
     "showingResults": "Es mostren {shown} de {total} resultats",
     "table": {
       "email": "Correu",
       "status": "Estat",
       "score": "Puntuació",
-      "checks": "Comprovacions"
-    },
-    "noSearchResults": "No hi ha resultats que coincideixin amb «{query}»",
-    "checksTooltip": {
-      "syntax": "Sintaxi",
-      "domain": "Domini",
-      "mx": "MX",
-      "mailbox": "Bústia"
+      "reason": "Motiu",
+      "provider": "Proveïdor de correu"
     },
     "exportColumns": {
       "email": "Correu",
@@ -1131,19 +1378,50 @@
       "syntax": "Sintaxi",
       "domain": "Domini",
       "mx": "MX",
-      "mailbox": "Bústia",
       "disposable": "D'un sol ús",
       "roleBased": "Rol",
-      "valid": "Vàlid",
-      "invalid": "No vàlid",
       "yes": "Sí",
-      "no": "No"
+      "no": "No",
+      "reason": "Motiu",
+      "freeProvider": "Proveïdor gratuït",
+      "provider": "Proveïdor de correu",
+      "suggestion": "Suggeriment"
     },
     "sheets": {
-      "validEmails": "Correus vàlids",
-      "results": "Resultats",
-      "template": "Plantilla"
-    }
+      "results": "Resultats"
+    },
+    "status": {
+      "VALID": "Vàlida",
+      "RISKY": "Arriscada",
+      "INVALID": "No vàlida",
+      "UNKNOWN": "No comprovada"
+    },
+    "reason": {
+      "ok": "El format és correcte i el domini accepta correu.",
+      "syntax": "L'adreça no està escrita correctament.",
+      "noDomain": "El domini no existeix.",
+      "noMail": "El domini indica que no accepta correu.",
+      "implicitMx": "El domini existeix però no llista cap servidor de correu. Pot ser que el correu s'entregui igualment a la seva adreça web.",
+      "disposable": "Adreça temporal d'un servei de correu d'un sol ús.",
+      "roleBased": "Es pot lliurar, però és una adreça de rol compartida, no d'una persona.",
+      "lookupFailed": "No s'ha pogut consultar el domini. Comprova la connexió a internet i torna-ho a provar."
+    },
+    "syntax": {
+      "missingAt": "L'adreça no té cap signe @.",
+      "emptyLocal": "No hi ha res abans del signe @.",
+      "emptyDomain": "No hi ha res després del signe @.",
+      "tooLong": "L'adreça té més de 254 caràcters.",
+      "localTooLong": "La part abans de la @ té més de 64 caràcters.",
+      "localChars": "La part abans de la @ té un espai o un caràcter no permès.",
+      "localDots": "La part abans de la @ no pot començar ni acabar amb un punt, ni tenir dos punts seguits.",
+      "domainTooLong": "El domini té més de 253 caràcters.",
+      "domainLabel": "El domini té una part buida o un caràcter no permès.",
+      "noTld": "El domini necessita una terminació com ara .com."
+    },
+    "suggestion": "Volies dir {email}?",
+    "retry": "Torna-ho a provar",
+    "mailServers": "Servidors de correu",
+    "noResults": "Cap adreça coincideix."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "S'està suprimint…",
       "bulkDeleteConfirm": "Suprimeix-ho tot",
       "queryErrorTitle": "No s'han pogut carregar els documents",
-      "retry": "Torna-ho a provar"
+      "retry": "Torna-ho a provar",
+      "resizeColumn": "Redimensiona la columna {name}"
     },
     "tabs": {
       "filterActive": "Filtre actiu aplicat",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "de l'agent",
+    "fromAgentHint": "Un agent ha desat aquesta sol·licitud. Obre-la i desa-la per aprovar-la; fins aleshores no pot fer servir els secrets de la teva caixa forta ni de l'entorn.",
     "defaults": {
       "newRequest": "Petició nova",
       "importedRequest": "Petició importada",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Formatador JSON",
-    "description": "Formata, valida i edita JSON en vista de text i arbre.",
-    "documentNameText": "Document de text {n}",
-    "documentNameTree": "Document en arbre {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Nou",
     "copy": "Copiar",
     "save": "Desar",
-    "load": "Carregar",
     "saving": "Desant...",
-    "leftDocNameLabel": "Nom del document esquerre",
-    "rightDocNameLabel": "Nom del document dret",
-    "toastCopiedText": "Panell de text copiat",
-    "toastCopiedTree": "Panell d'arbre copiat",
     "toastCopyFailed": "No s'ha pogut copiar el JSON",
     "toastSaved": "Document desat",
     "toastSaveFailed": "No s'ha pogut desar el document",
@@ -2931,11 +3204,217 @@
     "compact": "Compacta",
     "sortKeys": "Ordena les claus",
     "repair": "Repara",
-    "query": "Consulta",
     "toastInvalidJson": "JSON no vàlid",
     "toastAlreadyValid": "El JSON ja és vàlid",
     "toastRepaired": "JSON reparat",
-    "toastRepairFailed": "No s'ha pogut reparar el JSON"
+    "toastRepairFailed": "No s'ha pogut reparar el JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Arbre",
+      "convert": "Converteix",
+      "table": "Taula",
+      "chart": "Gràfic",
+      "query": "Consulta",
+      "compare": "Comparar",
+      "schema": "Esquema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON vàlid",
+      "invalid": "JSON no vàlid",
+      "empty": "Buit",
+      "cursor": "Lín. {line}, col. {column}",
+      "lines": "Línies: {count}",
+      "size": "Mida: {size}",
+      "minified": "Minimitzat: {size}",
+      "tokens": "Tokens (estimació): ~{count}",
+      "processing": "S'està processant…",
+      "nodes": "Valors: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Inspecciona",
+      "expand": "Expandeix",
+      "collapse": "Replega"
+    },
+    "description": "Formata, repara i explora JSON com a text, arbre o graf.",
+    "documentName": "Sense títol {n}",
+    "toastCopied": "Copiat",
+    "openFile": "Obre un fitxer",
+    "saveFile": "Desa en un fitxer",
+    "savedDocuments": "Documents desats",
+    "savedEmpty": "Encara no hi ha documents desats.",
+    "loading": "S'està carregant…",
+    "closeDocument": "Tanca",
+    "closedToast": "S'ha tancat {name}",
+    "undo": "Desfés",
+    "rename": "Fes doble clic per canviar el nom",
+    "indent": "Sagnat",
+    "indent2": "2 espais",
+    "indent4": "4 espais",
+    "indentTab": "Tabulació",
+    "toastOpenFailed": "No s'ha pogut obrir el document",
+    "convert": {
+      "string": "Cadena escapada",
+      "jsObject": "Objecte JavaScript",
+      "openAsDocument": "Obre com a document nou",
+      "exportExcel": "Exporta a Excel",
+      "notTabular": "CSV i Excel necessiten un objecte o una matriu d'objectes.",
+      "detected": "Això sembla {format}.",
+      "toJson": "Converteix a JSON",
+      "failed": "No s'ha pogut convertir",
+      "empty": "Enganxa JSON per convertir-lo.",
+      "lossyXml": "XML no té matrius ni tipus de valor, de manera que potser no es pot convertir de nou al mateix JSON.",
+      "lossyCsv": "Els valors imbricats s'aplanen en noms de columna amb punts."
+    },
+    "generate": "Genera dades d'exemple",
+    "sampleKinds": {
+      "users": "Usuaris",
+      "products": "Productes",
+      "orders": "Comandes"
+    },
+    "table": {
+      "field": "Camp",
+      "empty": "No hi ha res per mostrar com a taula.",
+      "source": "Font de dades",
+      "search": "Cerca files",
+      "flatten": "Aplanar",
+      "transpose": "Transposar",
+      "rows": "Files: {count}",
+      "filter": "Filtre",
+      "resize": "Canvia la mida de la columna"
+    },
+    "chart": {
+      "type": "Tipus de gràfic",
+      "types": {
+        "bar": "Barres",
+        "hbar": "Barres horitzontals",
+        "line": "Línies",
+        "area": "Àrea",
+        "pie": "Sectors",
+        "donut": "Anell"
+      },
+      "label": "Columna d'etiqueta",
+      "rowNumber": "Número de fila",
+      "values": "Valors",
+      "sort": "Ordena",
+      "sorts": {
+        "original": "Ordre original",
+        "desc": "D'alt a baix",
+        "asc": "De baix a alt",
+        "label": "De la A a la Z"
+      },
+      "top": "Mostra",
+      "all": "Tot",
+      "topN": "Els {count} primers",
+      "legend": "Llegenda",
+      "grid": "Quadrícula",
+      "sum": "Suma: {value}",
+      "avg": "Mitjana: {value}",
+      "min": "Mín.: {value}",
+      "max": "Màx.: {value}",
+      "noNumbers": "No hi ha columnes numèriques per al gràfic.",
+      "other": "Altres"
+    },
+    "query": {
+      "matches": "Coincidències: {count}",
+      "recent": "Consultes recents",
+      "examples": "Exemples:",
+      "empty": "Escriu una consulta per filtrar o remodelar el document."
+    },
+    "compare": {
+      "pick": "Compara amb…",
+      "normalize": "Ordena claus i format",
+      "ignoreOrder": "Ignora l'ordre dels arrays",
+      "ignoreSpace": "Ignora els espais en blanc",
+      "formatBoth": "Formata ambdós",
+      "swap": "Intercanvia els costats",
+      "identical": "Els documents són idèntics.",
+      "added": "Afegits: {count}",
+      "removed": "Eliminats: {count}",
+      "changed": "Canviats: {count}",
+      "needValid": "Els dos costats han de ser JSON vàlid per comparar.",
+      "hint": "Tria un altre document obert o enganxa JSON al costat dret.",
+      "filter": "Mostra o amaga aquest tipus de canvi",
+      "previous": "Diferència anterior",
+      "next": "Diferència següent",
+      "copySummary": "Copia el resum"
+    },
+    "schema": {
+      "pick": "Document d'esquema…",
+      "generate": "Genera esquema",
+      "badSchema": "Aquest document no és un JSON Schema vàlid",
+      "hint": "Tria un document obert que contingui un JSON Schema o genera'n un a partir d'aquest document.",
+      "valid": "Vàlid segons l'esquema.",
+      "errors": "Problemes: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Inspecciona",
+      "search": "Cerca",
+      "close": "Tanca el tauler",
+      "toggle": "Tauler d'inspecció"
+    },
+    "inspect": {
+      "noDocument": "El document està buit o no és JSON vàlid.",
+      "empty": "Selecciona un valor en qualsevol vista per inspeccionar-lo.",
+      "parent": "Pare",
+      "key": "Clau",
+      "type": "Tipus",
+      "types": {
+        "object": "Objecte",
+        "array": "Matriu",
+        "string": "Cadena",
+        "number": "Nombre",
+        "boolean": "Booleà",
+        "null": "Null"
+      },
+      "length": "Longitud",
+      "children": "Fills",
+      "size": "Mida",
+      "validation": "Esquema",
+      "value": "Valor",
+      "tooLarge": "Massa gran per editar-lo aquí. Edita'l a l'editor de codi font.",
+      "apply": "Aplica",
+      "revert": "Reverteix",
+      "addItem": "Afegeix element",
+      "addProperty": "Afegeix propietat",
+      "duplicate": "Duplica",
+      "delete": "Elimina",
+      "edited": "Document modificat"
+    },
+    "search": {
+      "placeholder": "Cerca claus, valors o $.path",
+      "caseSensitive": "Distingeix majúscules",
+      "exact": "Valor complet",
+      "regex": "Expressió regular",
+      "results": "Resultats: {count}",
+      "hint": "Cerca a totes les claus i valors. Comença amb $ per cercar camins.",
+      "capped": "Es mostren els primers {count} resultats."
+    },
+    "wordWrap": "Ajusta les línies",
+    "readOnly": "Només lectura"
   },
   "SnippetManager": {
     "title": "Gestor de snippets",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "No s'ha canviat cap fila — pot haver estat eliminada o ja tenia aquest valor.",
       "toastRowsMatched": "{count} files coincideixen — no s'ha canviat res, perquè el filtre no és únic."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Visualitzador JSON",
-    "subtitle": "Explora JSON com un graf de nodes interactiu",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Provador de webhooks",
@@ -3296,15 +3742,25 @@
     "closeTab": "Tanca {title}",
     "status": "Estat",
     "vaultLocked": "Caixa forta bloquejada",
+    "unlockVault": "Desbloqueja la caixa forta",
     "vaultUnlocked": "Caixa forta desbloquejada",
     "reduceTransparency": "Redueix la transparència",
     "reduceTransparencyHint": "Substitueix el vidre per superfícies sòlides.",
     "goToDashboard": "Ves al tauler"
   },
-  "Terminal": {
-    "title": "Terminal",
+  "Workspaces": {
+    "searchTranscripts": "Resume a conversation",
+    "installSkills": "Install skills into this project",
+    "installSkillsHint": "Short documents that teach an agent to use mdt-term, written into the project itself.",
+    "installSkillsBody": "Three SKILL.md files will be written here, replacing ours already there:",
+    "installedSkills": "Skills written into the project",
+    "title": "Espais de treball",
     "desktopOnly": "El terminal està disponible a l'aplicació d'escriptori.",
     "needsYou": "Et necessiten · {count}",
+    "readyToReview": "A punt per revisar · {count}",
+    "markReviewed": "Marca com a revisat",
+    "pinTask": "Fixa aquesta tasca",
+    "unpinTask": "Deixa de fixar aquesta tasca",
     "projects": "Projectes",
     "addProject": "Afegeix un projecte",
     "noProjects": "Afegeix una carpeta de projecte per obrir-hi terminals.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Encara no hi ha entorns. Crea'n un al Gestor d'entorns.",
     "envVarsCount": "{count, plural, one {# variable} other {# variables}}",
     "envSkipped": "S'han omès: {names} (no permeses com a variables d'entorn)",
+    "newSecretsTab": "Pestanya nova amb secrets…",
+    "secretsTitle": "Pestanya nova amb secrets de la caixa forta",
+    "secretsBody": "Les contrasenyes i claus d'API que triïs es defineixen com a variables d'entorn només per a l'intèrpret d'aquesta pestanya. Els seus valors s'emmascaren en tot el que la pestanya mostra o conserva, i no es desen amb el terminal.",
+    "secretsLocked": "Desbloqueja la caixa forta per fer servir els secrets desats.",
+    "unlockVault": "Desbloqueja la caixa forta",
+    "noSecrets": "Encara no hi ha contrasenyes ni claus d'API. Afegeix-ne una al Gestor de contrasenyes o a la Caixa de claus d'API.",
+    "secretFieldPassword": "Contrasenya",
+    "secretFieldUsername": "Nom d'usuari",
+    "secretFieldApiKey": "Clau d'API",
+    "secretFieldSecret": "Secret",
+    "secretVarName": "Nom de variable per a {field} de {name}",
+    "secretVarInvalid": "Cada variable necessita el seu propi nom: lletres, xifres i _, sense començar per una xifra.",
+    "openWithSecrets": "Obre la pestanya",
+    "secretsTabName": "Secrets ({count})",
+    "secretsNotMasked": "No es pot emmascarar {names}; aquests valors poden aparèixer a la pestanya.",
+    "secretsMasked": "{count, plural, one {# secret emmascarat} other {# secrets emmascarats}}: {names}",
     "agents": "Agents",
+    "noAgentCli": "No s'ha trobat cap CLI d'agent",
+    "answerYes": "Permet",
+    "answerNo": "Denega",
+    "promptChanged": "La pregunta ha canviat. Obre el plafó i respon-hi.",
+    "undoTurn": "Desfés el darrer torn",
+    "noCheckpoint": "Encara no hi ha cap instantània per desfer.",
+    "checkpointTooBig": "Aquesta carpeta és massa gran per fer-ne una còpia a temps, així que no té desfer.",
+    "undoTurnBody": "Retorna els fitxers a com eren quan va començar el darrer torn de l'agent: {changed} restaurats, {deleted} esborrats. No inclou: fitxers ignorats, res de fora del repositori i el que el torn va fer en un altre lloc (commits, pushes, bases de dades).",
+    "taskTitle": "Nova tasca",
+    "taskBody": "Una tasca és una pestanya pròpia: on s'executa, quin agent hi arrenca i què se li demana primer.",
+    "taskWhere": "On",
+    "whereFolder": "Carpeta del projecte",
+    "whereNewBranch": "Branca nova",
+    "whereExistingBranch": "Branca existent",
+    "wherePr": "Pull request",
+    "taskBase": "Base",
+    "taskBaseCurrent": "Branca actual ({branch})",
+    "taskBranch": "Branca",
+    "taskBranchPick": "Tria una branca",
+    "taskPr": "Número del pull request",
+    "taskAgent": "Agent",
+    "taskNone": "Cap",
+    "taskEnv": "Entorn",
+    "taskLayout": "Disposició",
+    "layoutSingle": "Un sol panell",
+    "taskPrompt": "Primera petició",
+    "taskPromptPlaceholder": "Què ha de fer l'agent primer?",
+    "taskEnvHint": "Els panells reben $TASK_PROMPT i $TASK_PORT. El port és lliure quan s'obre la tasca, no queda reservat.",
+    "agentToolTasks": "Els agents poden llegir les tasques d'aquest projecte",
+    "agentToolsHint": "Desactivat: als agents dels panells d'aquest projecte no se'ls ofereix cap eina. Activat: poden llistar-ne les tasques, res més.",
+    "copyMcpConfig": "Copia la configuració MCP",
+    "copiedMcpConfig": "Configuració MCP copiada",
+    "agentToolData": "Bases de dades que els agents poden llegir",
+    "agentToolApi": "Els agents poden fer servir el client d'API",
+    "agentToolApiHint": "Poden llistar les sol·licituds desades, enviar-ne una i desar-ne una de nova. Una sol·licitud desada per un agent no pot fer servir els secrets de la teva caixa forta ni de l'entorn fins que l'obris i la desis tu.",
+    "agentToolNotes": "Notes i tasques",
+    "agentToolNotesHint": "Poden llegir les teves notes i tasques, afegir text al final d'una nota i afegir o canviar una tasca. Aquí res no sobreescriu ni esborra; el que afegeix un agent queda etiquetat perquè el puguis trobar.",
+    "agentToolDataHint": "Les files d'una connexió que activis van a l'agent i, per tant, al seu proveïdor de models. Només lectura: la sessió s'obre en mode lectura, de manera que no s'hi pot escriure res.",
+    "agentToolDataNone": "Encara no hi ha connexions SQL desades.",
+    "activityTab": "Activitat",
+    "noActivity": "Encara no hi ha crides d'eines d'agents",
+    "activityAllTools": "Totes les eines",
+    "activityOk": "correcte",
+    "activityError": "ha fallat",
+    "activityRefused": "rebutjada",
+    "clearActivity": "Buida el registre",
+    "clearActivityBody": "S'esborrarà l'activitat dels agents de tots els projectes, no només d'aquest. No es pot desfer.",
     "projectCommands": "Ordres del projecte",
     "editCommands": "Edita les ordres…",
     "commandsTitle": "Ordres de {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} ve del repositori. L'hagi escrit qui l'hagi escrit, aquestes ordres s'executen amb el teu accés. Només es confia en el contingut actual; qualsevol canvi tornarà a preguntar.",
     "trustAndRun": "Confia-hi i executa",
     "trustWorktree": "S'obre al worktree {name}",
+    "trustWorktreeHooks": "Tasques amb worktree",
+    "trustSetup": "Abans de l'agent:",
+    "trustTeardown": "Quan s'elimina el worktree:",
+    "taskSetupHint": "S'executa primer en aquesta tasca:",
+    "removeWorktreeTeardown": "Primer executa {command}.",
+    "teardownFailed": "L'script de tancament ha fallat (codi de sortida {code}). El worktree es manté.",
+    "teardownTimedOut": "L'script de tancament ha esgotat el temps. El worktree es manté.",
     "trustEnv": "entorn {name}",
     "envSetMissing": "No hi ha cap entorn anomenat {name}; el panell s'obre sense.",
     "newWorktreeTask": "Tasca nova en un worktree…",
-    "worktreeTitle": "Tasca nova en un worktree",
-    "worktreeBody": "Crea una branca i una còpia separada al costat del repositori, perquè els agents que treballen en paral·lel no toquin els fitxers dels altres.",
     "taskName": "Nom de la tasca",
     "taskNamePlaceholder": "arregla-login",
     "createTask": "Crea",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Inactiu",
     "statusVia": "Informat {source, select, program {pel programa} screen {des de la pantalla} other {per l'intèrpret}}",
     "shortcutsTitle": "Dreceres de teclat",
-    "board": "Tauler de triatge",
-    "boardBlocked": "T'esperen",
-    "boardDone": "A punt per revisar",
-    "boardRunning": "Treballant",
-    "boardIdle": "Inactius",
-    "boardEmpty": "Encara no hi ha terminals.",
     "quickReply": "Respon…",
     "markSeen": "Marca com a vist",
     "scFocusPane": "Mou el focus entre panells",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Ordre anterior / següent",
     "scFontSize": "Text més gran / més petit / restableix",
     "runningFor": "en marxa des de fa {duration}",
+    "alsoChangedIn": "també canviat a {task}",
+    "checks": "Comprovacions",
+    "runChecks": "Executa les comprovacions",
+    "checksPassed": "totes correctes",
+    "checksFailedCount": "han fallat: {count}",
+    "checkTimedOut": "temps esgotat",
+    "checkNoOutput": "no ha imprès res",
+    "runChecksOnDone": "Executa les comprovacions quan acabi una tasca",
+    "runChecksOnDoneHint": "Quan un plafó d'una tasca acaba, executa les ordres que aquest projecte marca com a comprovacions dins la carpeta d'aquella tasca. S'executen fora d'un plafó, sense cap conjunt d'entorn.",
     "changedFiles": "{count, plural, one {# canviat} other {# canviats}}",
     "folderMissing": "No s'ha trobat la carpeta: {path}. S'ha obert la teva carpeta d'inici.",
     "processExited": "El procés ha finalitzat",
@@ -3448,6 +3975,151 @@
     "openHome": "Obre la carpeta d'inici",
     "nextWaitingHint": "Ves al següent terminal que et necessita",
     "palettePanes": "Panells del terminal",
-    "startAgent": "Inicia {agent}"
+    "startAgent": "Inicia {agent}",
+    "blockExit": "Sortida {code}",
+    "blockOk": "Correcte",
+    "blockCopyCommand": "Copia l'ordre",
+    "blockCopyOutput": "Copia la sortida",
+    "blockRerun": "Torna a executar",
+    "rerunBusy": "Espera que acabi l'ordre actual",
+    "rerunMultiline": "Les ordres de diverses línies no es poden tornar a executar des d'aquí",
+    "rerunNoCommand": "Aquest intèrpret no informa del text de l'ordre",
+    "copyLastOutput": "Copia l'última sortida",
+    "outputCopied": "Sortida copiada",
+    "commandCopied": "Ordre copiada",
+    "noOutputYet": "Encara no hi ha sortida de cap ordre acabada",
+    "scFailedJump": "Ordre fallida anterior / següent",
+    "openFilesIn": "Obre els fitxers amb",
+    "openFilesInHint": "Fes clic a una referència de fitxer de la sortida (src/app.ts:12) per obrir-lo en aquesta línia.",
+    "editorSystem": "Predeterminat del sistema",
+    "portOpenBrowser": "Obre al navegador",
+    "portOpenApiClient": "Obre al client d'API",
+    "portCopyUrl": "Copia l'URL",
+    "portUrlCopied": "URL copiat",
+    "portsMore": "+{count}",
+    "changesPanel": "Canvis del repositori",
+    "changesTab": "Canvis",
+    "commitsTab": "Comissions",
+    "hideChanges": "Amaga els canvis",
+    "noChanges": "Cap canvi en aquest repositori.",
+    "noCommits": "Encara no hi ha comissions.",
+    "notARepo": "Aquesta carpeta de projecte no és un repositori git.",
+    "refresh": "Actualitza",
+    "expandAll": "Desplega totes les carpetes",
+    "collapseAll": "Replega totes les carpetes",
+    "staged": "Preparat",
+    "moreFiles": "i {count} més",
+    "switchBranchHint": "Escriu git switch al terminal actiu",
+    "linesAdded": "Afegides",
+    "linesDeleted": "Esborrades",
+    "statusModified": "Modificat",
+    "statusAdded": "Afegit",
+    "statusDeleted": "Esborrat",
+    "statusRenamed": "Reanomenat",
+    "statusUntracked": "Sense seguiment",
+    "statusConflict": "Conflicte",
+    "openInFinder": "Mostra al Finder",
+    "openIn": "Obre amb {app}",
+    "openInPick": "Obre amb…",
+    "prTab": "Sol·licitud d'incorporació",
+    "prOpen": "Oberta",
+    "prMerged": "Fusionada",
+    "prClosed": "Tancada",
+    "prChecks": "{passed} correctes · {failed} amb errors · {pending} pendents",
+    "prConflicting": "Té conflictes amb la branca base",
+    "prOpenPage": "Obre la pàgina de la sol·licitud",
+    "createPr": "Crea una PR",
+    "mergePr": "Fusiona la PR",
+    "mergeCommit": "Comissió de fusió",
+    "squashMerge": "Aplana i fusiona",
+    "rebaseMerge": "Rebasa i fusiona",
+    "prCommandHint": "Escriu l'ordre gh al terminal enfocat",
+    "gitActions": "Accions de Git",
+    "pull": "Baixa",
+    "push": "Puja",
+    "pullAndPush": "Baixa i puja",
+    "updateFrom": "Actualitza des de {branch}",
+    "mergeLocally": "Fusiona localment",
+    "viewPr": "Mostra la PR",
+    "archiveWorkspace": "Arxiva la tasca",
+    "searchTitle": "Cerca",
+    "promptTitle": "Envia una indicació",
+    "promptHint": "Escriu una indicació per a un agent sense fer clic al seu plafó. Un plafó ocupat la rep quan acaba el seu torn.",
+    "promptTarget": "Plafó de l'agent",
+    "promptPlaceholder": "Què ha de fer?",
+    "promptSend": "Envia",
+    "promptSendWhenIdle": "Envia quan estigui lliure",
+    "promptQueued": "Retinguda fins que el plafó estigui lliure",
+    "promptWaiting": "Ja hi ha una indicació esperant aquest plafó.",
+    "promptCancelQueued": "Cancel·la",
+    "promptNoAgents": "Cap plafó no executa encara un agent.",
+    "mentionHint": "Escriu @ per a un fitxer, l'última ordre fallida, una petició desada o una taula.",
+    "mentionFailed": "l'ordre que acaba de fallar",
+    "mentionNone": "No hi ha cap coincidència.",
+    "askAgent": "Pregunta a un agent",
+    "commentToAgent": "Comenta-ho a un agent",
+    "blockFixWithAgent": "Arregla-ho amb un agent",
+    "searchBody": "Troba una pestanya oberta, torna a obrir-ne una tancada o cerca als fitxers d'aquest projecte.",
+    "searchPlaceholder": "Escriu per cercar",
+    "searchWorkspaces": "Pestanyes",
+    "schedules": "Programacions",
+    "schedulesTitle": "Programacions de {name}",
+    "schedulesBody": "Una programació obre una pestanya i executa la seva ordre a una hora del dia, mentre Espais de treball estigui obert. Res no s'executa després de sortir.",
+    "schedulesEmpty": "Encara no hi ha programacions.",
+    "scheduleTime": "Hora",
+    "scheduleEveryDay": "Cada dia",
+    "scheduleEvery": "Cada, en minuts",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Cada {minutes} min",
+    "scheduleWorktree": "En el seu propi worktree",
+    "scheduleRunNow": "Executa ara",
+    "repeatPrompt": "Repeteix una indicació…",
+    "repeatPromptBody": "Envia la mateixa indicació a aquest plafó cada pocs minuts. Un batec només arriba entre torns i s'atura quan es tanca el plafó.",
+    "repeatUntil": "Atura al cap de, en hores",
+    "scheduleRanAt": "Executat {when}",
+    "scheduleRanOk": "Executat {when} · correcte",
+    "scheduleRanFailed": "Executat {when} · codi de sortida {code}",
+    "scheduleToggle": "Executa {name} segons la programació",
+    "usageTitle": "Ús de l'agent",
+    "usageTooltip": "{agent}: {percent} del límit de {window} utilitzat, es reinicia en {when}",
+    "searchIgnoreCase": "Ignora majúscules i minúscules",
+    "searchRegex": "Expressió regular",
+    "prState": "Pull request: {state}",
+    "searchFiles": "Als fitxers",
+    "historySection": "Tancats recentment",
+    "searchNoResults": "No s'ha trobat res",
+    "searchHint": "Les pestanyes tancades recentment apareixen aquí.",
+    "clearHistory": "Buida l'historial",
+    "filesTab": "Fitxers",
+    "sortBy": "Ordena per",
+    "sortName": "Nom",
+    "sortModified": "Modificació",
+    "newFile": "Fitxer nou",
+    "newFolder": "Carpeta nova",
+    "showHidden": "Mostra els fitxers ocults",
+    "hideHidden": "Amaga els fitxers ocults",
+    "emptyFolder": "Carpeta buida",
+    "unsaved": "Sense desar",
+    "save": "Desa",
+    "lineCount": "{count, plural, one {# línia} other {# línies}}",
+    "lineCol": "Lín {line}, Col {col}",
+    "fileLoading": "S'està carregant…",
+    "fileTooLarge": "Aquest fitxer és massa gran per obrir-lo aquí.",
+    "fileBinary": "Aquest fitxer és binari.",
+    "openExternally": "Obre a l'aplicació per defecte",
+    "fileChangedOnDisk": "El fitxer ha canviat al disc. Desa'l de nou per sobreescriure'l.",
+    "closeUnsavedBody": "Aquest fitxer té canvis sense desar. Si el tanques, es perdran.",
+    "stage": "Prepara",
+    "unstage": "Desprepara",
+    "discardFile": "Descarta els canvis",
+    "discardBody": "Vols descartar els teus canvis a {file}? Això no es pot desfer.",
+    "discardUntrackedBody": "Vols esborrar {file}? Git no en fa el seguiment, així que no es pot desfer.",
+    "stagedSection": "Preparat ({count})",
+    "unstagedSection": "Sense preparar ({count})",
+    "commitMessage": "Missatge de la comissió",
+    "commitStaged": "{count, plural, one {Comet # fitxer} other {Comet # fitxers}}",
+    "committed": "S'ha comès {sha}",
+    "nothingStaged": "Prepara abans un fitxer",
+    "diffView": "Diferències"
   }
 }

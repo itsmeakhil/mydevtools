@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from "@/lib/nav"
 import {
   Command,
   CommandEmpty,
@@ -20,7 +20,7 @@ import {
   getToolEntries, paletteFilter, type PaletteEntry,
 } from './palette-entries'
 import { useRegisteredPaletteActions, type PaletteAction } from '@/lib/palette-actions'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { getFoundationToolIcon } from '@/components/shell/tool-icons'
 import { useShellShortcuts } from '@/hooks/use-shell-shortcuts'
 import { TerminalPaletteGroup } from './terminal/terminal-palette'
@@ -264,10 +264,10 @@ export function GlobalCommandPalette() {
           <CommandList className="max-h-[min(60vh,480px)] overflow-y-auto">
             <CommandEmpty>{tDashboard('noResults')}</CommandEmpty>
             {searching && <CommandGroup>{entries.map(renderEntry)}</CommandGroup>}
-            {toolActions && toolActions.actions.length > 0 && (
-              <React.Fragment>
-                <CommandGroup heading={toolActions.heading}>
-                  {toolActions.actions.map((action) => {
+            {toolActions.map((group) => group.actions.length > 0 && (!group.searchOnly || searching) && (
+              <React.Fragment key={`group-${group.heading}`}>
+                <CommandGroup heading={group.heading}>
+                  {group.actions.map((action) => {
                     const ItemIcon = action.Icon
                     return (
                       <CommandItem
@@ -295,7 +295,7 @@ export function GlobalCommandPalette() {
                 </CommandGroup>
                 <CommandSeparator />
               </React.Fragment>
-            )}
+            ))}
             <TerminalPaletteGroup
               query={query}
               itemClass={itemClass}

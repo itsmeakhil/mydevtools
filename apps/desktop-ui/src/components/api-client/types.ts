@@ -340,6 +340,16 @@ export interface CollectionRequest extends Omit<ApiRequestState, "response" | "i
     id: string
     name: string
     examples?: SavedExample[]
+    /**
+     * Set to "agent" on a request an agent saved, and cleared the first time a
+     * person saves it in the API client. While it is set the request cannot
+     * resolve `{{vault.*}}` / `{{env.*}}`: otherwise an agent could write a
+     * request that posts a secret to a host it chose, then run it.
+     *
+     * `null` is the cleared state: a patch has to carry the field to overwrite
+     * it, and `undefined` would be dropped on the way to the store.
+     */
+    createdBy?: "agent" | null
 }
 
 export interface CollectionFolder {

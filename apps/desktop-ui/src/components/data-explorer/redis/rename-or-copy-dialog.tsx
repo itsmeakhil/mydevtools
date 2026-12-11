@@ -62,8 +62,9 @@ export function RenameOrCopyDialog({
                             }}
                         />
                     </div>
-                    <label className="flex items-center gap-2 text-xs cursor-pointer">
+                    <label htmlFor="redis-overwrite-dest" className="flex items-center gap-2 text-xs cursor-pointer">
                         <Checkbox
+                            id="redis-overwrite-dest"
                             checked={overwrite}
                             onCheckedChange={(c) => onOverwriteChange(c === true)}
                         />

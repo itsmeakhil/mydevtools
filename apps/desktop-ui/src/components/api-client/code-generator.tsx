@@ -20,7 +20,7 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { IconCopy, IconCheck } from "@tabler/icons-react"
 import { ApiRequestState } from "./types"
 import { generateCode, CodeLanguage, CODE_LANGUAGES } from "./generate-code"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface CodeGeneratorProps {
     request: ApiRequestState

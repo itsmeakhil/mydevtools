@@ -5,7 +5,7 @@
     "apiClient": "عميل API",
     "passwordManager": "مدير كلمات المرور",
     "environmentManager": "مدير البيئة",
-    "jsonFormatter": "منسّق JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "التحقق من البريد",
     "nosqlExplorer": "مستكشف قاعدة البيانات",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "مقاطع الشيفرة",
     "secureFiles": "الملفات",
-    "terminal": "الطرفية"
+    "workspaces": "مساحات العمل"
   },
   "Help": {
     "title": "المساعدة والتوثيق",
@@ -299,16 +299,7 @@
       "evening": "مساء الخير"
     },
     "commaName": "، {name}",
-    "welcomeBack": "مرحبًا بعودتك",
-    "welcomeBackNamed": "مرحبًا بعودتك، {name}",
-    "tagline": "ماذا تريد أن تنشئ اليوم؟",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "الأدوات",
-      "favorites": "المفضلة",
-      "pinned": "مثبت",
-      "recent": "المستخدمة مؤخرًا"
-    },
     "sections": {
       "recentlyUsed": "المستخدمة مؤخرًا",
       "favorites": "المفضلة",
@@ -362,9 +353,9 @@
         "title": "التحقق من البريد",
         "description": "تحقق من عناوين البريد الإلكتروني."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "نسّق JSON وأصلحه واستكشفه كنص أو شجرة أو مخطط."
       },
       "snippetManager": {
         "title": "مقاطع الشيفرة",
@@ -374,8 +365,8 @@
         "title": "الملفات",
         "description": "شفّر الملفات والمجلدات إلى كائنات ‎.mydt‎ مُقنَّعة الأسماء؛ تصفّحها وعاينها بعد فتح القفل."
       },
-      "terminal": {
-        "title": "الطرفية",
+      "workspaces": {
+        "title": "مساحات العمل",
         "description": "طرفيات لكل مشروع مع علامات تبويب وألواح مقسّمة وقائمة «بحاجة إليك» لـ Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "الأدوات المفضلة",
       "toolsWithUsage": "أدوات مع تتبع الاستخدام"
     },
-    "noResults": "لا توجد أدوات تطابق بحثك",
-    "noResultsHint": "جرّب كلمة مفتاحية مختلفة أو امسح الفلتر.",
-    "filterAll": "الكل",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "تصفح كل الأدوات",
+    "browseAllHint": "استكشف مجموعة الأدوات الكاملة حسب الفئة",
+    "backToHome": "العودة إلى الرئيسية",
+    "startHere": "ابدأ من هنا",
+    "continue": {
+      "title": "تابع من حيث توقفت",
+      "request": "طلب",
+      "note": "ملاحظة",
+      "task": "مهمة",
+      "connection": "اتصال"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "مسح البحث",
       "foundTasks": "تم العثور على {count} {count, plural, one {مهمة} other {مهام}}",
       "filterByAllAria": "تصفية بالكل",
-      "filterByStatusAria": "تصفية حسب {status}"
+      "filterByStatusAria": "تصفية حسب {status}",
+      "showArchived": "إظهار المؤرشفة",
+      "hideArchived": "إخفاء المؤرشفة",
+      "archived": "مؤرشفة",
+      "archive": "الأرشيف",
+      "shortcutsHint": "/ بحث · C إضافة · J/K تنقّل · ? كل الاختصارات",
+      "filter": "تصفية",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "label": "الوسم",
+      "project": "المشروع",
+      "clear": "مسح",
+      "saveView": "حفظ العرض",
+      "deleteView": "حذف العرض “{name}”",
+      "viewName": "اسم العرض",
+      "viewsHeading": "العروض",
+      "more": "إجراءات أخرى",
+      "save": "حفظ",
+      "removeFilter": "إزالة عامل التصفية {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "تم النسخ!",
       "deleteTask": "حذف المهمة",
       "statusHeading": "الحالة",
-      "editTaskAria": "تعديل المهمة"
+      "editTaskAria": "تعديل المهمة",
+      "startTimer": "بدء المؤقت",
+      "stopTimer": "إيقاف المؤقت",
+      "archive": "أرشفة",
+      "restore": "استعادة",
+      "selectAria": "تحديد {title}"
     },
     "editDialog": {
       "title": "تعديل المهمة",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "أضف مهمة فرعية...",
       "cancel": "إلغاء",
       "saving": "جاري الحفظ...",
-      "saveChanges": "حفظ التغييرات"
+      "saveChanges": "حفظ التغييرات",
+      "tagColorAria": "لون الوسم",
+      "lowContrast": "تباين منخفض ({ratio}:1): قد يصعب قراءة نص الوسم الأبيض. استهدف 4.5:1 أو أكثر.",
+      "errors": {
+        "titleRequired": "العنوان مطلوب",
+        "titleTooLong": "200 حرف كحد أقصى",
+        "descriptionTooLong": "2000 حرف كحد أقصى",
+        "wholeNumber": "يجب أن يكون عددًا صحيحًا",
+        "positive": "يجب أن يكون موجبًا"
+      }
     },
     "export": {
       "title": "تصدير المهام",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "تم تحديث المشروع بنجاح",
       "projectUpdateFailedTitle": "فشل تحديث المشروع",
       "projectDeletedTitle": "تم حذف المشروع بنجاح",
-      "projectDeleteFailedTitle": "فشل حذف المشروع"
+      "projectDeleteFailedTitle": "فشل حذف المشروع",
+      "tasksDeletedTitle": "المهام المحذوفة: {count}"
+    },
+    "due": {
+      "overdue": "متأخرة",
+      "today": "اليوم",
+      "tomorrow": "غدًا",
+      "inDays": "{days} ي",
+      "daysAgo": "قبل {days} ي",
+      "tooltip": "الاستحقاق: {date}"
+    },
+    "palette": {
+      "clearFilters": "مسح كل عوامل التصفية",
+      "listView": "التبديل إلى عرض القائمة",
+      "boardView": "التبديل إلى عرض اللوحة"
+    },
+    "projects": {
+      "manage": "إدارة المشاريع",
+      "newName": "اسم المشروع الجديد",
+      "namePlaceholder": "مثال: العمل، شخصي",
+      "colorAria": "لون المشروع",
+      "add": "إضافة مشروع",
+      "empty": "لا توجد مشاريع بعد.",
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "editAria": "تعديل {name}",
+      "deleteAria": "حذف {name}",
+      "deleteTitle": "حذف “{name}”؟",
+      "deleteBody": "تبقى مهامه، بلا مشروع.",
+      "deleteConfirm": "حذف المشروع"
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "navigate": "التنقل",
+      "next": "المهمة التالية",
+      "previous": "المهمة السابقة",
+      "open": "فتح المهمة",
+      "search": "بحث",
+      "clear": "مسح التحديد أو البحث",
+      "create": "إنشاء",
+      "quickCreate": "إضافة سريعة في القائمة",
+      "fullCreate": "مهمة جديدة بكل الحقول",
+      "edit": "تعديل",
+      "select": "تحديد المهمة",
+      "selectAll": "تحديد الكل",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "dueDate": "تاريخ الاستحقاق",
+      "labels": "الوسوم",
+      "delete": "حذف",
+      "save": "حفظ في اللوحة"
+    },
+    "picker": {
+      "statusPlaceholder": "تغيير الحالة…",
+      "priorityPlaceholder": "تعيين الأولوية…",
+      "duePlaceholder": "تعيين تاريخ الاستحقاق…",
+      "labelsPlaceholder": "إضافة وسوم أو إزالتها…",
+      "noMatches": "لا توجد نتائج.",
+      "nextWeek": "الأسبوع القادم",
+      "noDueDate": "بلا تاريخ استحقاق",
+      "pickDate": "اختر تاريخًا",
+      "createLabel": "إنشاء الوسم “{name}”"
+    },
+    "bulk": {
+      "selected": "المحدد: {count}",
+      "archive": "أرشفة / استعادة",
+      "clear": "مسح التحديد",
+      "deleteTitle": "حذف المهام المحددة ({count})؟",
+      "deleteBody": "لا يمكن التراجع عن هذا.",
+      "cancel": "إلغاء"
+    },
+    "quickCreate": {
+      "placeholder": "عنوان المهمة",
+      "hint": "Enter للإضافة · ⌘/Ctrl+Enter لكل الحقول · Esc للإغلاق"
+    },
+    "assignee": {
+      "assign": "تعيين",
+      "assignedTo": "مُعيّنة إلى {name}",
+      "unassigned": "غير مُعيّنة",
+      "assignTo": "تعيين إلى…",
+      "loading": "جارٍ التحميل…",
+      "noMembers": "لم يُعثر على أعضاء."
+    },
+    "lazy": {
+      "loadFailed": "تعذّر تحميل هذا القسم. ربما تم تحديث التطبيق منذ فتحه.",
+      "reload": "إعادة التحميل"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "في {parentTitle}",
       "untitled": "بدون عنوان",
       "addSubPage": "إضافة صفحة فرعية",
-      "delete": "حذف",
-      "deleteConfirmTitle": "حذف الملاحظة؟",
-      "deleteConfirmDescription": "هل تريد حذف \"{title}\"؟ لا يمكن التراجع عن هذا الإجراء.",
       "cancel": "إلغاء",
-      "confirmDelete": "حذف",
       "noteOptionsAria": "خيارات الملاحظة",
-      "hideSidebarAria": "إخفاء الشريط الجانبي"
+      "hideSidebarAria": "إخفاء الشريط الجانبي",
+      "expand": "توسيع",
+      "collapse": "طي",
+      "changeIcon": "تغيير الأيقونة",
+      "unpin": "إلغاء التثبيت",
+      "pinToTop": "تثبيت في الأعلى",
+      "duplicate": "تكرار",
+      "moveTo": "نقل إلى…",
+      "sortNotes": "فرز الملاحظات",
+      "sortCreated": "تاريخ الإنشاء",
+      "sortUpdated": "آخر تعديل",
+      "sortTitle": "العنوان",
+      "ascending": "تصاعدي",
+      "descending": "تنازلي",
+      "clearSearch": "مسح البحث",
+      "pinnedHeading": "المثبتة",
+      "newNote": "ملاحظة جديدة",
+      "importMd": "استيراد Markdown",
+      "importTooLarge": "{name} أكبر من 5 ميغابايت",
+      "trash": "سلة المهملات",
+      "trashConfirmTitle": "نقل إلى سلة المهملات؟",
+      "trashConfirmDescription": "ستنتقل \"{title}\" إلى سلة المهملات. يمكنك استعادتها من هناك.",
+      "subpagesToTrash": "الصفحات الفرعية التي ستنتقل معها: {count}",
+      "moveToTrash": "نقل إلى سلة المهملات",
+      "movedToTrash": "نُقلت إلى سلة المهملات",
+      "undo": "تراجع"
     },
     "editor": {
       "emptyState": "اختر ملاحظة أو أنشئ ملاحظة جديدة للبدء.",
@@ -683,11 +819,68 @@
       "searchHint": "للبحث",
       "focusHint": "وضع التركيز",
       "notePath": "مسار الملاحظة",
-      "export": "تصدير"
+      "export": "تصدير",
+      "chooseTemplate": "اختر قالبًا",
+      "noSuchNote": "لا توجد ملاحظة بعنوان «{title}»",
+      "placeholder": "اكتب شيئًا، اضغط / للأوامر، ⌘ مع النقر على [[العنوان]] لفتح ملاحظة",
+      "notSaved": "لم يتم الحفظ. انقر على حفظ لإعادة المحاولة",
+      "templateApplied": "طُبّق القالب",
+      "undo": "تراجع"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (نسخة)"
+    },
+    "move": {
+      "title": "نقل الملاحظة",
+      "searchPlaceholder": "ابحث عن الوجهة…",
+      "root": "المستوى الأعلى",
+      "noMatches": "لا توجد نتائج"
+    },
+    "trash": {
+      "title": "سلة المهملات",
+      "description": "تبقى الملاحظات المحذوفة هنا حتى تحذفها نهائيًا.",
+      "empty": "سلة المهملات فارغة",
+      "deletedOn": "حُذفت {date}",
+      "subPages": "الصفحات الفرعية: {count}",
+      "restore": "استعادة",
+      "deleteForever": "حذف نهائي",
+      "confirmDeleteForever": "حذف نهائي",
+      "emptyTrash": "إفراغ سلة المهملات",
+      "confirmEmpty": "نعم، أفرغ سلة المهملات",
+      "loadFailed": "تعذّر تحميل سلة المهملات"
+    },
+    "templates": {
+      "blank": {
+        "label": "فارغ",
+        "description": "ابدأ من الصفر"
+      },
+      "meeting": {
+        "label": "ملاحظات اجتماع",
+        "description": "الحضور، جدول الأعمال، المهام"
+      },
+      "daily": {
+        "label": "يوميات",
+        "description": "الأهداف، الملاحظات، التأمل"
+      },
+      "bug": {
+        "label": "تقرير خطأ",
+        "description": "الملخص، الخطوات، المتوقع والفعلي"
+      },
+      "headings": {
+        "attendees": "الحضور",
+        "agenda": "جدول الأعمال",
+        "notes": "ملاحظات",
+        "actionItems": "المهام",
+        "goals": "أهداف اليوم",
+        "reflection": "تأمل",
+        "summary": "الملخص",
+        "steps": "خطوات إعادة الإنتاج",
+        "expected": "السلوك المتوقع",
+        "actual": "السلوك الفعلي",
+        "fix": "الإصلاح / ملاحظات"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "مُعاد استخدامها",
         "noUrl": "بدون رابط",
         "tagsHeading": "الوسوم",
-        "allTags": "كل الوسوم"
+        "allTags": "كل الوسوم",
+        "favorites": "المفضلة",
+        "old": "عمرها سنة أو أكثر",
+        "breached": "مسرّبة"
       },
       "searchPlaceholderMobile": "ابحث في خزنتك...",
       "searchPlaceholderDesktop": "ابحث في الخزنة...",
@@ -769,7 +965,20 @@
       "ageAging": "+٣ أشهر",
       "ageOld": "+٦ أشهر",
       "ageCritical": "+سنة",
-      "clipboardClears": "ستُمسح الحافظة خلال {seconds} ثانية"
+      "clipboardClears": "ستُمسح الحافظة خلال {seconds} ثانية",
+      "sortName": "الاسم",
+      "sortDate": "آخر تحديث",
+      "sortStrength": "القوة",
+      "sortAria": "ترتيب كلمات المرور",
+      "breachCheck": "فحص التسريبات",
+      "breachCheckTitle": "افحص كلمات المرور مقابل تسريبات البيانات المعروفة",
+      "more": "إجراءات أخرى",
+      "reset": "إعادة ضبط",
+      "shortcutsHint": "J/K تنقّل · ⌘/Ctrl+C نسخ كلمة المرور · O فتح الموقع · ? كل الاختصارات",
+      "undecryptable": "إدخالات تعذّر فك تشفيرها: {count}. تبقى كما هي ولا تُحذف.",
+      "emptyHint": "أضف أول كلمة مرور، أو استوردها من مدير كلمات مرور آخر.",
+      "deleteDialogUndo": "يمكنك التراجع عن ذلك مباشرة بعده.",
+      "listAria": "كلمات المرور"
     },
     "toasts": {
       "copiedPassword": "تم نسخ كلمة المرور",
@@ -781,7 +990,9 @@
       "copiedTotp": "تم نسخ رمز TOTP إلى الحافظة",
       "copyFailed": "تعذّر النسخ إلى الحافظة",
       "wrongMasterPassword": "كلمة المرور الرئيسية غير صحيحة",
-      "importedPartial": "تم استيراد {imported}، وفشل {failed}"
+      "importedPartial": "تم استيراد {imported}، وفشل {failed}",
+      "undo": "تراجع",
+      "restoreFailed": "تعذّرت استعادة كلمة المرور"
     },
     "form": {
       "addTitle": "إضافة كلمة مرور جديدة",
@@ -815,7 +1026,12 @@
       "toastUpdated": "تم تحديث كلمة المرور بنجاح",
       "toastUpdateFailed": "فشل تحديث كلمة المرور",
       "totpTooShort": "سر TOTP قصير جدًا (٨ أحرف على الأقل)",
-      "totpNotBase32": "يجب أن يكون سر TOTP بترميز Base32 (A–Z، 2–7)"
+      "totpNotBase32": "يجب أن يكون سر TOTP بترميز Base32 (A–Z، 2–7)",
+      "removeTag": "إزالة الوسم {tag}",
+      "totpLabel": "سر 2FA / TOTP (اختياري)",
+      "totpHint": "الصق سر Base32 من صفحة إعداد 2FA للخدمة. يُخزَّن مشفّرًا.",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور"
     },
     "security": {
       "vaultHealth": "صحة الخزنة",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "نسخ اسم المستخدم",
       "openUrl": "فتح الرابط",
-      "strength": "القوة"
+      "strength": "القوة",
+      "passwordChanged": "تغيّرت كلمة المرور {date}",
+      "showNotes": "إظهار الملاحظات",
+      "hideNotes": "إخفاء الملاحظات"
     },
     "swipeable": {
       "copy": "نسخ",
@@ -923,7 +1142,55 @@
       "unknownHeading": "تعذّر فحصها: {count}",
       "unknownBody": "لم يتم التحقق منها لفشل الاستعلام. عاملها كغير معروفة، لا كآمنة.",
       "useGenerator": "استخدم مولّد كلمات المرور لإنشاء بدائل قوية.",
-      "checkAgain": "إعادة الفحص"
+      "checkAgain": "إعادة الفحص",
+      "showEntry": "إظهار {service}"
+    },
+    "detail": {
+      "copyTotp": "نسخ رمز 2FA",
+      "copyUsername": "نسخ اسم المستخدم",
+      "copyPassword": "نسخ كلمة المرور",
+      "reveal": "إظهار",
+      "hide": "إخفاء",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "totp": "رمز 2FA",
+      "website": "الموقع",
+      "openAndCopy": "فتح ونسخ كلمة المرور",
+      "tags": "الوسوم",
+      "notes": "الملاحظات",
+      "history": "سجل كلمات المرور",
+      "historyReplaced": "استُبدلت {date}",
+      "created": "أُنشئت {date}",
+      "updated": "حُدّثت {date}",
+      "passwordChanged": "تغيّرت كلمة المرور {date}",
+      "favorite": "إضافة إلى المفضلة",
+      "unfavorite": "إزالة من المفضلة",
+      "favoriteBadge": "مفضّلة",
+      "edit": "تعديل",
+      "more": "إجراءات أخرى",
+      "breached": "موجودة في تسريب",
+      "emptyTitle": "لم تُحدَّد كلمة مرور",
+      "emptyHint": "اختر واحدة من القائمة، أو اضغط N لإضافة واحدة."
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "navigate": "التنقل",
+      "next": "الإدخال التالي",
+      "previous": "الإدخال السابق",
+      "search": "بحث",
+      "clear": "مسح البحث أو إيقاف التعديل",
+      "copy": "نسخ",
+      "copyPassword": "نسخ كلمة المرور",
+      "copyUsername": "نسخ اسم المستخدم",
+      "copyTotp": "نسخ رمز 2FA",
+      "openSite": "فتح الموقع ونسخ كلمة المرور",
+      "actions": "إجراءات",
+      "newEntry": "كلمة مرور جديدة",
+      "edit": "تعديل",
+      "favorite": "مفضّلة",
+      "delete": "حذف",
+      "save": "حفظ أثناء التعديل",
+      "lock": "قفل الخزنة"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "التحقق من البريد",
-      "description": "تحقق من عناوين البريد: الصيغة، النطاق، وإمكانية التسليم."
+      "description": "تحقق من تنسيق عنوان البريد الإلكتروني ومن قدرة نطاقه على استقبال البريد."
     },
     "tabs": {
       "single": "تحقق فردي",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "تحقق من بريد واحد",
-      "cardDescription": "أدخل عنوان بريد للتحقق من إمكانية التسليم والسمعة.",
       "placeholder": "أدخل عنوان البريد...",
       "clearAria": "مسح البريد",
       "validate": "تحقق",
       "validating": "جاري التحقق...",
-      "formatError": "يرجى إدخال بريد إلكتروني صالح"
+      "intro": "يتحقق من التنسيق ومن خوادم البريد الخاصة بالنطاق. لا يتصل بخادم البريد، لذا لا يمكنه تأكيد وجود صندوق بريد معين."
     },
     "toasts": {
       "errorTitle": "خطأ",
-      "enterEmail": "يرجى إدخال بريد إلكتروني",
-      "invalidFormatTitle": "صيغة بريد غير صالحة",
-      "invalidFormatDescription": "يرجى إدخال بريد إلكتروني صالح",
-      "validateFailedDescription": "حدث خطأ أثناء التحقق من البريد",
       "noEmailsTitle": "لم يُعثر على رسائل",
-      "noEmailsDescription": "تأكد أن Excel يحتوي عموداً باسم 'email'.",
-      "fileTooLargeTitle": "الملف كبير جداً",
-      "fileTooLargeDescription": "وُجد {total} بريد. سيُتحقق من أول 4000 فقط.",
+      "noEmailsDescription": "لم يتم العثور على أي عناوين بريد إلكتروني.",
       "successTitle": "نجاح",
       "successValidated": "تم التحقق من {count} بريد بنجاح.",
       "batchFailedTitle": "فشل التحقق الجماعي",
       "batchFailedDescription": "حدث خطأ أثناء معالجة التحقق الجماعي.",
-      "noExportTitle": "لا بيانات للتصدير",
-      "noExportValidOnly": "لا توجد عناوين صالحة للتصدير.",
       "noExportAll": "لا نتائج للتصدير.",
       "exportSuccessTitle": "تم التصدير بنجاح",
       "exportSuccessExcelAll": "تم تصدير {count} بريد إلى Excel.",
-      "exportSuccessExcelValid": "تم تصدير {count} بريد صالح إلى Excel.",
       "exportSuccessCsvAll": "تم تصدير {count} بريد إلى CSV.",
-      "exportSuccessCsvValid": "تم تصدير {count} بريد صالح إلى CSV."
-    },
-    "disposableAlert": {
-      "title": "بريد مؤقت مكتشف",
-      "description": "هذا العنوان من مزود بريد مؤقت. قد يكون مؤقتاً أو غير آمِن."
+      "cancelled": "تم الإلغاء. العناوين التي تم التحقق منها: {count}",
+      "copied": "العناوين المنسوخة: {count}"
     },
     "score": {
       "reliabilityTitle": "درجة الموثوقية",
       "scoreLabel": "الدرجة"
-    },
-    "details": {
-      "sectionTitle": "تفاصيل التحقق"
     },
     "validation": {
       "syntaxLabel": "الصيغة صالحة",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "يتحقق من وجود اسم النطاق في البريد",
       "mxLabel": "سجلات MX موجودة",
       "mxTooltip": "يتحقق من تكوين سجلات تبادل البريد لاستقبال الرسائل",
-      "mailboxLabel": "صندوق البريد موجود",
-      "mailboxTooltip": "يتحقق من وجود صندوق البريد على الخادم",
       "disposableLabel": "بريد مؤقت",
       "disposableTooltip": "يُظهر إن كان البريد من خدمة مؤقتة (قد يكون خطيراً)",
       "roleBasedLabel": "بريد وظيفي",
-      "roleBasedTooltip": "يحدد إن كان البريد وظيفياً (مثل support@) وليس شخصياً"
+      "roleBasedTooltip": "يحدد إن كان البريد وظيفياً (مثل support@) وليس شخصياً",
+      "notChecked": "لم يتم التحقق",
+      "freeProviderLabel": "مزوّد بريد مجاني",
+      "freeProviderTooltip": "يوضح ما إذا كان العنوان على خدمة مجانية للمستهلكين مثل Gmail أو Outlook بدلًا من نطاق شركة"
     },
     "copy": {
       "emailCopied": "تم نسخ البريد!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "أسقط الملف هنا",
       "dragHere": "اسحب وأفلت الملف هنا",
-      "uploadHint": "ارفع ملف .xlsx أو .xls أو .csv يحتوي عمود 'email' للتحقق حتى 4000 بريد.",
-      "filePrefix": "الملف:",
+      "uploadHint": "ارفع ملف .xlsx أو .xls أو .csv أو .txt. يتم العثور على العناوين في أي عمود. يتم التحقق من ما يصل إلى {max}.",
       "selectFile": "اختر ملفاً",
-      "downloadTemplate": "تنزيل القالب"
+      "cancel": "إلغاء",
+      "pasteLabel": "أو الصق العناوين",
+      "pastePlaceholder": "عنوان واحد في كل سطر، أو أي نص يحتوي على عناوين",
+      "validateCount": "تحقق ({count})"
     },
     "bulkLoading": {
       "title": "جاري التحقق من البريد...",
-      "batchProgress": "معالجة الدفعة {current} من {total}..."
+      "progress": "تم التحقق من {done} من {total}"
     },
     "stats": {
-      "totalProcessed": "إجمالي المعالج",
-      "valid": "صالح",
-      "risky": "محفوف بالمخاطر",
-      "invalid": "غير صالح"
+      "totalProcessed": "إجمالي المعالج"
     },
     "results": {
-      "detailedTitle": "نتائج مفصلة",
       "searchPlaceholder": "ابحث في البريد...",
       "newVerification": "تحقق جديد",
-      "exportAll": "تصدير الكل",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "تصدير الصالح ({count})"
+      "duplicates": "التكرارات المحذوفة: {count}",
+      "truncated": "تم التحقق من أول {max} فقط من أصل {total} عنوان.",
+      "retryFailed": "إعادة محاولة غير المتحقق منها ({count})",
+      "copyEmails": "نسخ العناوين",
+      "export": "تصدير"
     },
     "showingResults": "عرض {shown} من {total} نتيجة",
     "table": {
       "email": "البريد",
       "status": "الحالة",
       "score": "الدرجة",
-      "checks": "الفحوصات"
-    },
-    "noSearchResults": "لا نتائج تطابق \"{query}\"",
-    "checksTooltip": {
-      "syntax": "الصيغة",
-      "domain": "النطاق",
-      "mx": "MX",
-      "mailbox": "صندوق البريد"
+      "reason": "السبب",
+      "provider": "مزوّد البريد"
     },
     "exportColumns": {
       "email": "البريد",
@@ -1131,19 +1378,50 @@
       "syntax": "الصيغة",
       "domain": "النطاق",
       "mx": "MX",
-      "mailbox": "صندوق البريد",
       "disposable": "مؤقت",
       "roleBased": "وظيفي",
-      "valid": "صالح",
-      "invalid": "غير صالح",
       "yes": "نعم",
-      "no": "لا"
+      "no": "لا",
+      "reason": "السبب",
+      "freeProvider": "مزوّد مجاني",
+      "provider": "مزوّد البريد",
+      "suggestion": "اقتراح"
     },
     "sheets": {
-      "validEmails": "بريد صالح",
-      "results": "النتائج",
-      "template": "القالب"
-    }
+      "results": "النتائج"
+    },
+    "status": {
+      "VALID": "صالح",
+      "RISKY": "محفوف بالمخاطر",
+      "INVALID": "غير صالح",
+      "UNKNOWN": "لم يتم التحقق"
+    },
+    "reason": {
+      "ok": "التنسيق صحيح والنطاق يقبل البريد.",
+      "syntax": "العنوان غير مكتوب بشكل صحيح.",
+      "noDomain": "النطاق غير موجود.",
+      "noMail": "النطاق يفيد بأنه لا يقبل البريد.",
+      "implicitMx": "النطاق موجود لكنه لا يدرج أي خوادم بريد. قد يظل البريد يُسلَّم إلى عنوان الويب الخاص به.",
+      "disposable": "عنوان مؤقت من خدمة بريد إلكتروني للاستخدام لمرة واحدة.",
+      "roleBased": "قابل للتسليم، لكنه عنوان وظيفي مشترك وليس لشخص.",
+      "lookupFailed": "تعذر البحث عن النطاق. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+    },
+    "syntax": {
+      "missingAt": "العنوان لا يحتوي على علامة @.",
+      "emptyLocal": "لا يوجد شيء قبل علامة @.",
+      "emptyDomain": "لا يوجد شيء بعد علامة @.",
+      "tooLong": "العنوان أطول من 254 حرفًا.",
+      "localTooLong": "الجزء الذي يسبق @ أطول من 64 حرفًا.",
+      "localChars": "الجزء الذي يسبق @ يحتوي على مسافة أو حرف غير مسموح به.",
+      "localDots": "لا يمكن أن يبدأ الجزء الذي يسبق @ بنقطة أو ينتهي بها، ولا أن يحتوي على نقطتين متتاليتين.",
+      "domainTooLong": "النطاق أطول من 253 حرفًا.",
+      "domainLabel": "النطاق يحتوي على جزء فارغ أو حرف غير مسموح به.",
+      "noTld": "يحتاج النطاق إلى لاحقة مثل .com."
+    },
+    "suggestion": "هل تقصد {email}؟",
+    "retry": "حاول مرة أخرى",
+    "mailServers": "خوادم البريد",
+    "noResults": "لا توجد عناوين مطابقة."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "جارٍ الحذف...",
       "bulkDeleteConfirm": "حذف الكل",
       "queryErrorTitle": "فشل تحميل المستندات",
-      "retry": "إعادة المحاولة"
+      "retry": "إعادة المحاولة",
+      "resizeColumn": "تغيير حجم العمود {name}"
     },
     "tabs": {
       "filterActive": "مرشح نشط مطبّق",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "من وكيل",
+    "fromAgentHint": "حفظ وكيل هذا الطلب. افتحه واحفظه للموافقة عليه؛ قبل ذلك لا يمكنه استخدام أسرار خزنتك أو بيئتك.",
     "defaults": {
       "newRequest": "طلب جديد",
       "importedRequest": "طلب مستورد",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "منسّق JSON",
-    "description": "نسّق JSON وتحقق منه وحرّره في عرض النص والشجرة.",
-    "documentNameText": "مستند نصي {n}",
-    "documentNameTree": "مستند شجري {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "جديد",
     "copy": "نسخ",
     "save": "حفظ",
-    "load": "تحميل",
     "saving": "جارٍ الحفظ...",
-    "leftDocNameLabel": "اسم المستند الأيسر",
-    "rightDocNameLabel": "اسم المستند الأيمن",
-    "toastCopiedText": "تم نسخ لوحة النص",
-    "toastCopiedTree": "تم نسخ لوحة الشجرة",
     "toastCopyFailed": "فشل نسخ JSON",
     "toastSaved": "تم حفظ المستند",
     "toastSaveFailed": "فشل حفظ المستند",
@@ -2931,11 +3204,217 @@
     "compact": "ضغط",
     "sortKeys": "فرز المفاتيح",
     "repair": "إصلاح",
-    "query": "استعلام",
     "toastInvalidJson": "JSON غير صالح",
     "toastAlreadyValid": "JSON صالح بالفعل",
     "toastRepaired": "تم إصلاح JSON",
-    "toastRepairFailed": "تعذر إصلاح JSON"
+    "toastRepairFailed": "تعذر إصلاح JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "شجرة",
+      "convert": "تحويل",
+      "table": "جدول",
+      "chart": "مخطط",
+      "query": "استعلام",
+      "compare": "مقارنة",
+      "schema": "المخطط"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON صالح",
+      "invalid": "JSON غير صالح",
+      "empty": "فارغ",
+      "cursor": "سطر {line}، عمود {column}",
+      "lines": "الأسطر: {count}",
+      "size": "الحجم: {size}",
+      "minified": "مصغّر: {size}",
+      "tokens": "الرموز (تقدير): ~{count}",
+      "processing": "جارٍ المعالجة…",
+      "nodes": "القيم: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "فحص",
+      "expand": "توسيع",
+      "collapse": "طيّ"
+    },
+    "description": "نسّق JSON وأصلحه واستكشفه كنص أو شجرة أو مخطط.",
+    "documentName": "بدون عنوان {n}",
+    "toastCopied": "تم النسخ",
+    "openFile": "فتح ملف",
+    "saveFile": "حفظ في ملف",
+    "savedDocuments": "المستندات المحفوظة",
+    "savedEmpty": "لا توجد مستندات محفوظة بعد.",
+    "loading": "جارٍ التحميل…",
+    "closeDocument": "إغلاق",
+    "closedToast": "تم إغلاق {name}",
+    "undo": "تراجع",
+    "rename": "انقر نقرًا مزدوجًا لإعادة التسمية",
+    "indent": "المسافة البادئة",
+    "indent2": "مسافتان",
+    "indent4": "4 مسافات",
+    "indentTab": "Tab",
+    "toastOpenFailed": "تعذّر فتح المستند",
+    "convert": {
+      "string": "سلسلة مُهرَّبة",
+      "jsObject": "كائن JavaScript",
+      "openAsDocument": "فتح كمستند جديد",
+      "exportExcel": "تصدير إلى Excel",
+      "notTabular": "يحتاج CSV و Excel إلى كائن أو مصفوفة كائنات.",
+      "detected": "يبدو أن هذا {format}.",
+      "toJson": "تحويل إلى JSON",
+      "failed": "تعذّر التحويل",
+      "empty": "الصق JSON لتحويله.",
+      "lossyXml": "لا يحتوي XML على مصفوفات أو أنواع قيم، لذا قد لا يمكن تحويله مرة أخرى إلى JSON نفسه.",
+      "lossyCsv": "يتم تسطيح القيم المتداخلة إلى أسماء أعمدة منقّطة."
+    },
+    "generate": "إنشاء بيانات نموذجية",
+    "sampleKinds": {
+      "users": "المستخدمون",
+      "products": "المنتجات",
+      "orders": "الطلبات"
+    },
+    "table": {
+      "field": "الحقل",
+      "empty": "لا يوجد ما يمكن عرضه كجدول.",
+      "source": "مصدر البيانات",
+      "search": "بحث في الصفوف",
+      "flatten": "تسطيح",
+      "transpose": "تبديل الصفوف والأعمدة",
+      "rows": "الصفوف: {count}",
+      "filter": "تصفية",
+      "resize": "تغيير حجم العمود"
+    },
+    "chart": {
+      "type": "نوع المخطط",
+      "types": {
+        "bar": "أعمدة",
+        "hbar": "أعمدة أفقية",
+        "line": "خطي",
+        "area": "مساحي",
+        "pie": "دائري",
+        "donut": "حلقي"
+      },
+      "label": "عمود التسمية",
+      "rowNumber": "رقم الصف",
+      "values": "القيم",
+      "sort": "ترتيب",
+      "sorts": {
+        "original": "الترتيب الأصلي",
+        "desc": "من الأعلى إلى الأدنى",
+        "asc": "من الأدنى إلى الأعلى",
+        "label": "من أ إلى ي"
+      },
+      "top": "عرض",
+      "all": "الكل",
+      "topN": "أعلى {count}",
+      "legend": "وسيلة الإيضاح",
+      "grid": "الشبكة",
+      "sum": "المجموع: {value}",
+      "avg": "المتوسط: {value}",
+      "min": "الأدنى: {value}",
+      "max": "الأقصى: {value}",
+      "noNumbers": "لا توجد أعمدة رقمية لرسمها.",
+      "other": "أخرى"
+    },
+    "query": {
+      "matches": "المطابقات: {count}",
+      "recent": "الاستعلامات الأخيرة",
+      "examples": "أمثلة:",
+      "empty": "اكتب استعلامًا لتصفية المستند أو إعادة تشكيله."
+    },
+    "compare": {
+      "pick": "قارن مع…",
+      "normalize": "ترتيب المفاتيح والتنسيق",
+      "ignoreOrder": "تجاهل ترتيب المصفوفات",
+      "ignoreSpace": "تجاهل المسافات البيضاء",
+      "formatBoth": "تنسيق الجانبين",
+      "swap": "تبديل الجانبين",
+      "identical": "المستندان متطابقان.",
+      "added": "مضاف: {count}",
+      "removed": "محذوف: {count}",
+      "changed": "متغير: {count}",
+      "needValid": "يجب أن يكون الجانبان JSON صالحًا للمقارنة.",
+      "hint": "اختر مستندًا مفتوحًا آخر، أو الصق JSON في الجانب الأيمن.",
+      "filter": "إظهار هذا النوع من التغييرات أو إخفاؤه",
+      "previous": "الاختلاف السابق",
+      "next": "الاختلاف التالي",
+      "copySummary": "نسخ الملخص"
+    },
+    "schema": {
+      "pick": "مستند المخطط…",
+      "generate": "إنشاء مخطط",
+      "badSchema": "هذا المستند ليس JSON Schema صالحًا",
+      "hint": "اختر مستندًا مفتوحًا يحتوي على JSON Schema، أو أنشئ واحدًا من هذا المستند.",
+      "valid": "صالح وفق المخطط.",
+      "errors": "المشكلات: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "فحص",
+      "search": "بحث",
+      "close": "إغلاق اللوحة",
+      "toggle": "لوحة الفحص"
+    },
+    "inspect": {
+      "noDocument": "المستند فارغ أو ليس JSON صالحًا.",
+      "empty": "حدّد قيمة في أي عرض لفحصها.",
+      "parent": "الأصل",
+      "key": "المفتاح",
+      "type": "النوع",
+      "types": {
+        "object": "كائن",
+        "array": "مصفوفة",
+        "string": "سلسلة نصية",
+        "number": "رقم",
+        "boolean": "منطقي",
+        "null": "Null"
+      },
+      "length": "الطول",
+      "children": "العناصر الفرعية",
+      "size": "الحجم",
+      "validation": "المخطط",
+      "value": "القيمة",
+      "tooLarge": "كبير جدًا للتعديل هنا. عدّله في محرر المصدر.",
+      "apply": "تطبيق",
+      "revert": "تراجع",
+      "addItem": "إضافة عنصر",
+      "addProperty": "إضافة خاصية",
+      "duplicate": "تكرار",
+      "delete": "حذف",
+      "edited": "تم تغيير المستند"
+    },
+    "search": {
+      "placeholder": "ابحث في المفاتيح أو القيم أو $.path",
+      "caseSensitive": "مطابقة الحالة",
+      "exact": "القيمة بالكامل",
+      "regex": "تعبير نمطي",
+      "results": "النتائج: {count}",
+      "hint": "يبحث في كل مفتاح وقيمة. ابدأ بـ $ للبحث في المسارات.",
+      "capped": "عرض أول {count} نتيجة."
+    },
+    "wordWrap": "التفاف الأسطر",
+    "readOnly": "للقراءة فقط"
   },
   "SnippetManager": {
     "title": "مدير المقتطفات",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "لم يتغيّر أي صف — ربما تم حذفه أو أنه يحمل تلك القيمة بالفعل.",
       "toastRowsMatched": "طابق {count} صفوف — لم يتغيّر شيء لأن عامل التصفية غير فريد."
     }
-  },
-  "JsonVisualizer": {
-    "title": "مصوّر JSON",
-    "subtitle": "استكشف JSON كمخطط عقد تفاعلي",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "مختبر Webhook",
@@ -3296,15 +3742,25 @@
     "closeTab": "إغلاق {title}",
     "status": "الحالة",
     "vaultLocked": "الخزنة مقفلة",
+    "unlockVault": "افتح الخزنة",
     "vaultUnlocked": "الخزنة مفتوحة",
     "reduceTransparency": "تقليل الشفافية",
     "reduceTransparencyHint": "استبدال الزجاج بأسطح صلبة.",
     "goToDashboard": "الانتقال إلى لوحة التحكم"
   },
-  "Terminal": {
-    "title": "الطرفية",
+  "Workspaces": {
+    "searchTranscripts": "متابعة محادثة",
+    "installSkills": "تثبيت المهارات في هذا المشروع",
+    "installSkillsHint": "مستندات قصيرة تعلّم الوكيل استخدام mdt-term، تُكتب في المشروع نفسه.",
+    "installSkillsBody": "ستُكتب هنا ثلاثة ملفات SKILL.md، لتحل محل ملفاتنا الموجودة:",
+    "installedSkills": "تمت كتابة المهارات في المشروع",
+    "title": "مساحات العمل",
     "desktopOnly": "الطرفية متاحة في تطبيق سطح المكتب.",
     "needsYou": "بحاجة إليك · {count}",
+    "readyToReview": "جاهز للمراجعة · {count}",
+    "markReviewed": "وسمه كمراجَع",
+    "pinTask": "تثبيت هذه المهمة",
+    "unpinTask": "إلغاء تثبيت هذه المهمة",
     "projects": "المشاريع",
     "addProject": "إضافة مشروع",
     "noProjects": "أضف مجلد مشروع لفتح الطرفيات داخله.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "لا توجد بيئات بعد. أنشئ واحدة في مدير البيئات.",
     "envVarsCount": "{count, plural, zero {لا متغيرات} one {متغير واحد} two {متغيران} few {# متغيرات} many {# متغيرًا} other {# متغير}}",
     "envSkipped": "تم تخطي: {names} (غير مسموح بها كمتغيرات بيئة)",
+    "newSecretsTab": "علامة تبويب جديدة بأسرار…",
+    "secretsTitle": "علامة تبويب جديدة بأسرار الخزنة",
+    "secretsBody": "تُعيَّن كلمات المرور ومفاتيح API التي تختارها متغيرات بيئة لصدفة علامة التبويب هذه فقط. تُخفى قيمها في كل ما تعرضه علامة التبويب أو تحتفظ به، ولا تُحفظ مع الطرفية.",
+    "secretsLocked": "افتح الخزنة لاستخدام الأسرار المحفوظة.",
+    "unlockVault": "افتح الخزنة",
+    "noSecrets": "لا توجد كلمات مرور أو مفاتيح API بعد. أضف واحدًا في مدير كلمات المرور أو خزنة مفاتيح API.",
+    "secretFieldPassword": "كلمة المرور",
+    "secretFieldUsername": "اسم المستخدم",
+    "secretFieldApiKey": "مفتاح API",
+    "secretFieldSecret": "السر",
+    "secretVarName": "اسم المتغير لـ {field} في {name}",
+    "secretVarInvalid": "يحتاج كل متغير إلى اسم خاص به: أحرف وأرقام و_، ولا يبدأ برقم.",
+    "openWithSecrets": "فتح علامة التبويب",
+    "secretsTabName": "الأسرار ({count})",
+    "secretsNotMasked": "تعذّر إخفاء {names}؛ قد تظهر هذه القيم في علامة التبويب.",
+    "secretsMasked": "{count, plural, zero {لا أسرار مخفية} one {سر واحد مخفي} two {سرّان مخفيان} few {# أسرار مخفية} many {# سرًا مخفيًا} other {# سر مخفي}}: {names}",
     "agents": "الوكلاء",
+    "noAgentCli": "لم يتم العثور على واجهة سطر أوامر لأي وكيل",
+    "answerYes": "السماح",
+    "answerNo": "رفض",
+    "promptChanged": "تغيّر الطلب. افتح اللوحة وأجب هناك.",
+    "undoTurn": "التراجع عن الجولة الأخيرة",
+    "noCheckpoint": "لا توجد نسخة للتراجع إليها بعد.",
+    "checkpointTooBig": "هذا المجلد أكبر من أن تُؤخذ له نسخة في الوقت المتاح، فلا تراجع له.",
+    "undoTurnBody": "إعادة الملفات إلى ما كانت عليه عند بداية جولة الوكيل الأخيرة: {changed} مُستعادة، {deleted} محذوفة. غير مشمول: الملفات المتجاهلة، وأي شيء خارج المستودع، وما فعلته الجولة في أماكن أخرى (الالتزامات، الدفع، قواعد البيانات).",
+    "taskTitle": "مهمة جديدة",
+    "taskBody": "المهمة علامة تبويب خاصة بها: مكان تشغيلها، والوكيل الذي يبدأ فيها، وما يُطلب أولاً.",
+    "taskWhere": "المكان",
+    "whereFolder": "مجلد المشروع",
+    "whereNewBranch": "فرع جديد",
+    "whereExistingBranch": "فرع موجود",
+    "wherePr": "طلب سحب",
+    "taskBase": "الأساس",
+    "taskBaseCurrent": "الفرع الحالي ({branch})",
+    "taskBranch": "الفرع",
+    "taskBranchPick": "اختر فرعاً",
+    "taskPr": "رقم طلب السحب",
+    "taskAgent": "الوكيل",
+    "taskNone": "بدون",
+    "taskEnv": "البيئة",
+    "taskLayout": "التخطيط",
+    "layoutSingle": "لوح واحد",
+    "taskPrompt": "الطلب الأول",
+    "taskPromptPlaceholder": "ما الذي يجب أن يفعله الوكيل أولاً؟",
+    "taskEnvHint": "تحصل الألواح على $TASK_PROMPT و $TASK_PORT. المنفذ متاح عند فتح المهمة، وليس محجوزاً.",
+    "agentToolTasks": "يمكن للوكلاء قراءة مهام هذا المشروع",
+    "agentToolsHint": "معطّل: لا تُعرض أي أدوات على الوكلاء في ألواح هذا المشروع. مفعّل: يمكنهم سرد مهام هذا المشروع فقط.",
+    "copyMcpConfig": "نسخ إعداد MCP",
+    "copiedMcpConfig": "تم نسخ إعداد MCP",
+    "agentToolData": "قواعد البيانات التي يمكن للوكلاء قراءتها",
+    "agentToolApi": "يمكن للوكلاء استخدام عميل API",
+    "agentToolApiHint": "يمكنهم سرد الطلبات المحفوظة وإرسال واحد وحفظ طلب جديد. الطلب الذي يحفظه وكيل لا يمكنه استخدام أسرار خزنتك أو بيئتك حتى تفتحه وتحفظه بنفسك.",
+    "agentToolNotes": "الملاحظات والمهام",
+    "agentToolNotesHint": "يمكنهم قراءة ملاحظاتك ومهامك، وإضافة نص إلى نهاية ملاحظة، وإضافة مهمة أو تغييرها. لا شيء هنا يستبدل أو يحذف؛ وما يضيفه الوكيل يُوسم حتى تجده.",
+    "agentToolDataHint": "الصفوف من أي اتصال تُفعّله تذهب إلى الوكيل، ومن ثَم إلى مزوّد نموذجه. قراءة فقط: تُفتح الجلسة للقراءة وحدها، فلا يمكن الكتابة.",
+    "agentToolDataNone": "لم تُحفظ أي اتصالات SQL بعد.",
+    "activityTab": "النشاط",
+    "noActivity": "لا توجد استدعاءات أدوات من الوكلاء بعد",
+    "activityAllTools": "كل الأدوات",
+    "activityOk": "تم",
+    "activityError": "فشل",
+    "activityRefused": "مرفوض",
+    "clearActivity": "تفريغ السجل",
+    "clearActivityBody": "سيُحذف نشاط الوكلاء في كل المشاريع، وليس هذا المشروع فقط. لا يمكن التراجع عن ذلك.",
     "projectCommands": "أوامر المشروع",
     "editCommands": "تعديل الأوامر…",
     "commandsTitle": "أوامر {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "الملف {path} من المستودع. أيًا كان كاتبه، تعمل هذه الأوامر بصلاحياتك. تُمنح الثقة لهذا المحتوى بالضبط؛ أي تعديل سيطلب الموافقة مجددًا.",
     "trustAndRun": "الثقة والتشغيل",
     "trustWorktree": "يفتح في worktree ‏{name}",
+    "trustWorktreeHooks": "مهام شجرة العمل",
+    "trustSetup": "قبل الوكيل:",
+    "trustTeardown": "عند إزالة شجرة العمل:",
+    "taskSetupHint": "يُشغَّل أولاً في هذه المهمة:",
+    "removeWorktreeTeardown": "يُشغَّل {command} أولاً.",
+    "teardownFailed": "فشل التفكيك (رمز الخروج {code}). تم الإبقاء على شجرة العمل.",
+    "teardownTimedOut": "استغرق التفكيك وقتًا أطول من المسموح. تم الإبقاء على شجرة العمل.",
     "trustEnv": "البيئة {name}",
     "envSetMissing": "لا توجد بيئة باسم {name}؛ سيبدأ الجزء بدونها.",
     "newWorktreeTask": "مهمة جديدة في worktree…",
-    "worktreeTitle": "مهمة جديدة في worktree",
-    "worktreeBody": "ينشئ فرعًا ونسخة منفصلة بجانب المستودع، فلا يلمس الوكلاء العاملون بالتوازي ملفات بعضهم.",
     "taskName": "اسم المهمة",
     "taskNamePlaceholder": "fix-login",
     "createTask": "إنشاء",
@@ -3368,12 +3892,6 @@
     "statusIdle": "خامل",
     "statusVia": "{source, select, program {أبلغ عنها البرنامج} screen {مقروءة من الشاشة} other {أبلغت عنها الصدفة}}",
     "shortcutsTitle": "اختصارات لوحة المفاتيح",
-    "board": "لوحة الفرز",
-    "boardBlocked": "بانتظارك",
-    "boardDone": "جاهز للمراجعة",
-    "boardRunning": "قيد العمل",
-    "boardIdle": "خامل",
-    "boardEmpty": "لا توجد طرفيات بعد.",
     "quickReply": "رد…",
     "markSeen": "تعليم كمرئي",
     "scFocusPane": "نقل التركيز بين الأجزاء",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "الأمر السابق / التالي",
     "scFontSize": "تكبير / تصغير / إعادة ضبط النص",
     "runningFor": "قيد التشغيل منذ {duration}",
+    "alsoChangedIn": "تم تغييره أيضًا في {task}",
+    "checks": "الفحوص",
+    "runChecks": "تشغيل الفحوص",
+    "checksPassed": "نجحت كلها",
+    "checksFailedCount": "فشل: {count}",
+    "checkTimedOut": "انتهت المدة",
+    "checkNoOutput": "لم يطبع شيئًا",
+    "runChecksOnDone": "تشغيل الفحوص عند انتهاء مهمة",
+    "runChecksOnDoneHint": "بعد انتهاء لوحة من مهمة، تُشغَّل الأوامر التي يصنّفها هذا المشروع كفحوص في مجلد تلك المهمة. تعمل خارج أي لوحة، دون تطبيق أي مجموعة بيئة.",
     "changedFiles": "{count, plural, zero {لا تغييرات} one {تغيير واحد} two {تغييران} few {# تغييرات} many {# تغييرًا} other {# تغيير}}",
     "folderMissing": "المجلد غير موجود: {path}. تم فتح مجلدك الرئيسي بدلًا منه.",
     "processExited": "انتهت العملية",
@@ -3448,6 +3975,151 @@
     "openHome": "فتح المجلد الرئيسي",
     "nextWaitingHint": "الانتقال إلى الطرفية التالية التي تحتاجك",
     "palettePanes": "أجزاء الطرفية",
-    "startAgent": "تشغيل {agent}"
+    "startAgent": "تشغيل {agent}",
+    "blockExit": "رمز الخروج {code}",
+    "blockOk": "نجح",
+    "blockCopyCommand": "نسخ الأمر",
+    "blockCopyOutput": "نسخ المخرجات",
+    "blockRerun": "تشغيل مرة أخرى",
+    "rerunBusy": "انتظر حتى ينتهي الأمر الحالي",
+    "rerunMultiline": "لا يمكن إعادة تشغيل الأوامر متعددة الأسطر من هنا",
+    "rerunNoCommand": "هذه الصدفة لا تُبلغ عن نص الأمر",
+    "copyLastOutput": "نسخ آخر مخرجات",
+    "outputCopied": "تم نسخ المخرجات",
+    "commandCopied": "تم نسخ الأمر",
+    "noOutputYet": "لا توجد مخرجات أمر مكتمل بعد",
+    "scFailedJump": "الأمر الفاشل السابق / التالي",
+    "openFilesIn": "فتح الملفات في",
+    "openFilesInHint": "انقر على مرجع ملف في المخرجات (src/app.ts:12) لفتحه عند ذلك السطر.",
+    "editorSystem": "الافتراضي للنظام",
+    "portOpenBrowser": "فتح في المتصفح",
+    "portOpenApiClient": "فتح في عميل API",
+    "portCopyUrl": "نسخ الرابط",
+    "portUrlCopied": "تم نسخ الرابط",
+    "portsMore": "+{count}",
+    "changesPanel": "تغييرات المستودع",
+    "changesTab": "التغييرات",
+    "commitsTab": "الالتزامات",
+    "hideChanges": "إخفاء التغييرات",
+    "noChanges": "لا تغييرات في هذا المستودع.",
+    "noCommits": "لا التزامات بعد.",
+    "notARepo": "مجلد المشروع هذا ليس مستودع git.",
+    "refresh": "تحديث",
+    "expandAll": "توسيع كل المجلدات",
+    "collapseAll": "طي كل المجلدات",
+    "staged": "مُجهَّز",
+    "moreFiles": "و{count} أخرى",
+    "switchBranchHint": "يكتب git switch في الطرفية المحددة",
+    "linesAdded": "مضافة",
+    "linesDeleted": "محذوفة",
+    "statusModified": "معدَّل",
+    "statusAdded": "مضاف",
+    "statusDeleted": "محذوف",
+    "statusRenamed": "أُعيد تسميته",
+    "statusUntracked": "غير متتبَّع",
+    "statusConflict": "تعارض",
+    "openInFinder": "إظهار في Finder",
+    "openIn": "فتح في {app}",
+    "openInPick": "فتح في…",
+    "prTab": "طلب سحب",
+    "prOpen": "مفتوح",
+    "prMerged": "مدمج",
+    "prClosed": "مغلق",
+    "prChecks": "{passed} ناجح · {failed} فاشل · {pending} معلق",
+    "prConflicting": "يتعارض مع الفرع الأساسي",
+    "prOpenPage": "فتح صفحة طلب السحب",
+    "createPr": "إنشاء طلب سحب",
+    "mergePr": "دمج طلب السحب",
+    "mergeCommit": "التزام دمج",
+    "squashMerge": "الضغط والدمج",
+    "rebaseMerge": "إعادة الأساس والدمج",
+    "prCommandHint": "يكتب أمر gh في الطرفية المحددة",
+    "gitActions": "إجراءات Git",
+    "pull": "سحب",
+    "push": "دفع",
+    "pullAndPush": "سحب ودفع",
+    "updateFrom": "تحديث من {branch}",
+    "mergeLocally": "دمج محليًا",
+    "viewPr": "عرض طلب السحب",
+    "archiveWorkspace": "أرشفة المهمة",
+    "searchTitle": "بحث",
+    "promptTitle": "إرسال طلب",
+    "promptHint": "اكتب طلبًا لوكيل دون النقر داخل لوحته. اللوحة المشغولة تستلمه عند انتهاء دورها.",
+    "promptTarget": "لوحة الوكيل",
+    "promptPlaceholder": "ما الذي يجب فعله؟",
+    "promptSend": "إرسال",
+    "promptSendWhenIdle": "الإرسال عند الخمول",
+    "promptQueued": "محتفظ به حتى تفرغ اللوحة",
+    "promptWaiting": "هناك طلب ينتظر هذه اللوحة بالفعل.",
+    "promptCancelQueued": "إلغاء",
+    "promptNoAgents": "لا توجد لوحة تشغّل وكيلًا بعد.",
+    "mentionHint": "اكتب @ لملف أو آخر أمر فشل أو طلب محفوظ أو جدول.",
+    "mentionFailed": "الأمر الذي فشل للتو",
+    "mentionNone": "لا يوجد تطابق.",
+    "askAgent": "اسأل وكيلًا",
+    "commentToAgent": "أرسل تعليقًا إلى وكيل",
+    "blockFixWithAgent": "أصلح هذا بمساعدة وكيل",
+    "searchBody": "اعثر على تبويب مفتوح، أو أعد فتح تبويب مُغلق، أو ابحث في ملفات هذا المشروع.",
+    "searchPlaceholder": "اكتب للبحث",
+    "searchWorkspaces": "التبويبات",
+    "schedules": "المواعيد",
+    "schedulesTitle": "مواعيد {name}",
+    "schedulesBody": "الموعد يفتح تبويبًا ويشغّل أمره في وقت محدد من اليوم، ما دامت مساحات العمل مفتوحة. لا شيء يعمل بعد الإغلاق.",
+    "schedulesEmpty": "لا مواعيد بعد.",
+    "scheduleTime": "الوقت",
+    "scheduleEveryDay": "كل يوم",
+    "scheduleEvery": "كل، بالدقائق",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "كل {minutes} دقيقة",
+    "scheduleWorktree": "في شجرة عمل خاصة به",
+    "scheduleRunNow": "شغّل الآن",
+    "repeatPrompt": "كرّر مطالبة…",
+    "repeatPromptBody": "أرسل المطالبة نفسها إلى هذه اللوحة كل بضع دقائق. تصل النبضة بين الأدوار فقط، وتتوقف عند إغلاق اللوحة.",
+    "repeatUntil": "التوقف بعد، بالساعات",
+    "scheduleRanAt": "عمل {when}",
+    "scheduleRanOk": "عمل {when} · بنجاح",
+    "scheduleRanFailed": "عمل {when} · رمز الخروج {code}",
+    "scheduleToggle": "تشغيل {name} حسب الموعد",
+    "usageTitle": "استخدام الوكيل",
+    "usageTooltip": "{agent}: استُخدم {percent} من حد {window}، يُعاد التعيين بعد {when}",
+    "searchIgnoreCase": "تجاهل حالة الأحرف",
+    "searchRegex": "تعبير نمطي",
+    "prState": "طلب السحب: {state}",
+    "searchFiles": "في الملفات",
+    "historySection": "أُغلقت مؤخرًا",
+    "searchNoResults": "لا توجد نتائج",
+    "searchHint": "تظهر هنا التبويبات المغلقة حديثًا.",
+    "clearHistory": "مسح السجل",
+    "filesTab": "الملفات",
+    "sortBy": "ترتيب حسب",
+    "sortName": "الاسم",
+    "sortModified": "تاريخ التعديل",
+    "newFile": "ملف جديد",
+    "newFolder": "مجلد جديد",
+    "showHidden": "إظهار الملفات المخفية",
+    "hideHidden": "إخفاء الملفات المخفية",
+    "emptyFolder": "مجلد فارغ",
+    "unsaved": "غير محفوظ",
+    "save": "حفظ",
+    "lineCount": "{count, plural, zero {لا أسطر} two {سطران} few {# أسطر} many {# سطرًا} one {سطر واحد} other {# سطر}}",
+    "lineCol": "سطر {line}، عمود {col}",
+    "fileLoading": "جارٍ التحميل…",
+    "fileTooLarge": "هذا الملف أكبر من أن يُفتح هنا.",
+    "fileBinary": "هذا الملف ثنائي.",
+    "openExternally": "فتح في التطبيق الافتراضي",
+    "fileChangedOnDisk": "تغيّر الملف على القرص. احفظ مجددًا للكتابة فوقه.",
+    "closeUnsavedBody": "هذا الملف به تغييرات غير محفوظة. الإغلاق سيفقدها.",
+    "stage": "تجهيز",
+    "unstage": "إلغاء التجهيز",
+    "discardFile": "تجاهل التغييرات",
+    "discardBody": "هل تتجاهل تغييراتك على {file}؟ لا يمكن التراجع عن هذا.",
+    "discardUntrackedBody": "هل تحذف {file}؟ لا يتتبعه git، فلا يمكن التراجع عن هذا.",
+    "stagedSection": "مُجهَّز ({count})",
+    "unstagedSection": "غير مُجهَّز ({count})",
+    "commitMessage": "رسالة الالتزام",
+    "commitStaged": "{count, plural, zero {لا ملفات} two {التزام ملفين} few {التزام # ملفات} many {التزام # ملفًا} one {التزام ملف واحد} other {التزام # ملفًا}}",
+    "committed": "تم الالتزام {sha}",
+    "nothingStaged": "جهّز ملفًا أولًا",
+    "diffView": "الفرق"
   }
 }

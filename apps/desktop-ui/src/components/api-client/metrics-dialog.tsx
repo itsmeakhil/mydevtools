@@ -10,7 +10,7 @@ import { Trash2 } from "lucide-react"
 import {
     getMetrics, getLogs, getCounters, clearAll, subscribe, summariseMetrics,
 } from "@/lib/observability/metrics"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 interface MetricsDialogProps {
     open: boolean

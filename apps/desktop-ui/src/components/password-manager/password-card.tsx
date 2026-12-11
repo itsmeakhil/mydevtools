@@ -1,11 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 import { PasswordEntry } from "@/store/password-store"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Copy, Eye, EyeOff, Trash2, ExternalLink, Pencil, MoreVertical, Clock, ChevronDown } from "lucide-react"
-import { computeTotp, decodeBase32Secret, getTotpSecondsRemaining } from "@/lib/totp-compute"
+import { Copy, Eye, EyeOff, Trash2, ExternalLink, Pencil, MoreVertical, Clock, ChevronDown, Star } from "lucide-react"
+import { TotpChip } from "./totp-chip"
+import { passwordAge } from "@/lib/password-entry"
+import { openExternal } from "@/lib/desktop/external-links"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { calculatePasswordStrength, getStrengthColor, getFaviconUrl, getPasswordAgeStatus, getPasswordAgeBadge, getPasswordAgeDateColor } from "@/lib/password-utils"
 import { usePasswordStrengthReady } from "@/lib/use-password-strength"
@@ -15,65 +17,7 @@ import { Badge } from "@/components/ui/badge"
 import { formatDistanceToNow } from "date-fns"
 import { cn } from "@/lib/utils"
 import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
-
-const TOTP_PERIOD = 30
-
-function TotpChip({ secret, onCopy }: { secret: string; onCopy: (code: string) => void }) {
-    const [code, setCode] = useState<string | null>(null)
-    const [remaining, setRemaining] = useState(TOTP_PERIOD)
-
-    useEffect(() => {
-        let mounted = true
-        let secretBytes: Uint8Array
-        try {
-            secretBytes = decodeBase32Secret(secret)
-        } catch {
-            return
-        }
-        async function tick() {
-            const now = Date.now()
-            try {
-                const c = await computeTotp(secretBytes, now, TOTP_PERIOD, 6)
-                if (mounted) {
-                    setCode(c)
-                    setRemaining(getTotpSecondsRemaining(now, TOTP_PERIOD))
-                }
-            } catch { /* ignore */ }
-        }
-        tick()
-        const id = setInterval(tick, 1000)
-        return () => { mounted = false; clearInterval(id) }
-    }, [secret])
-
-    if (!code) return null
-
-    const r = 9
-    const circ = 2 * Math.PI * r
-    const urgent = remaining <= 5
-
-    return (
-        <div className="flex items-center gap-2 bg-muted/40 p-1 pl-3 pr-1 rounded-lg border border-border">
-            <svg width="22" height="22" className="-rotate-90 shrink-0">
-                <circle cx="11" cy="11" r={r} fill="none" strokeWidth="2" className="stroke-muted-foreground/20" />
-                <circle
-                    cx="11" cy="11" r={r} fill="none" strokeWidth="2"
-                    className={urgent ? "stroke-destructive" : "stroke-primary"}
-                    strokeDasharray={circ}
-                    strokeDashoffset={circ * (1 - remaining / TOTP_PERIOD)}
-                    strokeLinecap="round"
-                />
-            </svg>
-            <span className={cn("font-mono text-[13px] tracking-wider font-medium flex-1 tabular-nums", urgent ? "text-destructive" : "text-foreground")}>
-                {code.slice(0, 3)}&thinsp;{code.slice(3)}
-            </span>
-            <span className="text-[11px] text-muted-foreground tabular-nums w-5 shrink-0">{remaining}s</span>
-            <Button variant="ghost" size="icon" className="h-7 w-7 rounded-md text-muted-foreground" onClick={() => onCopy(code)}>
-                <Copy className="h-3.5 w-3.5" />
-            </Button>
-        </div>
-    )
-}
+import { useTranslations } from "use-intl"
 
 interface PasswordCardProps {
     entry: PasswordEntry
@@ -103,7 +47,8 @@ export function PasswordCard({
     const [showNotes, setShowNotes] = useState(false)
     const strength = calculatePasswordStrength(entry.password)
     const strengthColor = getStrengthColor(strength)
-    const ageStatus = getPasswordAgeStatus(entry.updatedAt)
+    const changedAt = passwordAge(entry)
+    const ageStatus = getPasswordAgeStatus(changedAt)
     const ageBadge = getPasswordAgeBadge(ageStatus)
     const ageDateColor = getPasswordAgeDateColor(ageStatus)
 
@@ -128,7 +73,7 @@ export function PasswordCard({
                                 />
                             </div>
                             <div className="min-w-0 flex-1">
-                                <CardTitle className="text-[15px] font-semibold truncate">{entry.service}</CardTitle>
+                                <CardTitle className="text-[15px] font-semibold truncate flex items-center gap-1">{entry.service}{entry.favorite && <Star className="h-3 w-3 shrink-0 fill-current text-warning" />}</CardTitle>
                                 <div className="flex items-center gap-2 mt-0.5">
                                     <CardDescription className="truncate font-mono text-xs max-w-[140px]" title={entry.username}>
                                         {entry.username}
@@ -152,7 +97,7 @@ export function PasswordCard({
                                     variant="ghost"
                                     size="icon"
                                     className="h-7 w-7 text-muted-foreground"
-                                    onClick={() => window.open(entry.url, '_blank')}
+                                    onClick={() => entry.url && void openExternal(entry.url)}
                                     title={t("openUrl")}
                                 >
                                     <ExternalLink className="h-4 w-4" />
@@ -182,12 +127,12 @@ export function PasswordCard({
                     <div className="flex flex-wrap gap-1.5">
                         {strength <= 2 && (
                             <Badge variant="secondary" className="text-[11px] h-5 px-2 bg-destructive/[0.12] text-destructive">
-                                Weak
+                                {tList("filters.weak")}
                             </Badge>
                         )}
                         {isReused && (
                             <Badge variant="secondary" className="text-[11px] h-5 px-2 bg-warning/[0.12] text-warning">
-                                Reused
+                                {tList("filters.reused")}
                             </Badge>
                         )}
                         {ageBadge && (
@@ -233,9 +178,9 @@ export function PasswordCard({
                         <div className="space-y-1.5">
                             <div className="flex items-center justify-between text-[11px] px-1">
                                 <span className="text-muted-foreground">{t("strength")}</span>
-                                <span className={cn("flex items-center gap-1", ageDateColor)} title={`Last updated: ${new Date(entry.updatedAt).toLocaleDateString()}`}>
+                                <span className={cn("flex items-center gap-1", ageDateColor)} title={t("passwordChanged", { date: new Date(changedAt).toLocaleDateString() })}>
                                     {ageStatus !== "fresh" && <Clock className="h-2.5 w-2.5" />}
-                                    {formatDistanceToNow(entry.updatedAt, { addSuffix: true })}
+                                    {formatDistanceToNow(changedAt, { addSuffix: true })}
                                 </span>
                             </div>
                             <div className="h-1 w-full bg-muted rounded-full overflow-hidden">
@@ -256,7 +201,7 @@ export function PasswordCard({
                                     className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors w-full px-1"
                                 >
                                     <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", showNotes && "rotate-180")} />
-                                    {showNotes ? "Hide notes" : "Show notes"}
+                                    {showNotes ? t("hideNotes") : t("showNotes")}
                                 </button>
                                 {showNotes && (
                                     <div className="mt-1.5 text-xs text-muted-foreground bg-muted/40 p-2.5 rounded-lg border border-border whitespace-pre-wrap break-words">

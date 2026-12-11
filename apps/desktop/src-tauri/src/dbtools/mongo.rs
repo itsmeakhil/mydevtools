@@ -16,6 +16,10 @@ use crate::router::ApiResponse;
 
 type HandlerResult = Result<ApiResponse, String>;
 
+/// Server-side cap on a read, like `STATEMENT_TIMEOUT_MS` for SQL: a collection scan
+/// with no index otherwise runs as long as the server lets it.
+const MAX_TIME: Duration = Duration::from_secs(30);
+
 static CLIENTS: OnceLock<DashMap<String, Client>> = OnceLock::new();
 
 fn clients() -> &'static DashMap<String, Client> {
@@ -113,6 +117,14 @@ fn json_to_bson(v: &Value, under_id: bool) -> Bson {
         }
         Value::Array(a) => Bson::Array(a.iter().map(|x| json_to_bson(x, under_id)).collect()),
         Value::Object(o) => {
+            // Extended JSON wrappers ({"$oid": ..}, {"$date": ..}, ...) that the
+            // query builder and snippets emit. Query operators like $regex stay
+            // as-is; an invalid wrapper falls through and the server reports it.
+            if o.keys().next().is_some_and(|k| EXTJSON_KEYS.contains(&k.as_str())) {
+                if let Ok(b) = Bson::try_from(v.clone()) {
+                    return b;
+                }
+            }
             let mut d = Document::new();
             for (k, val) in o {
                 // `_id` (or operators nested under it, e.g. {$in: [...]}) get
@@ -122,6 +134,36 @@ fn json_to_bson(v: &Value, under_id: bool) -> Bson {
             }
             Bson::Document(d)
         }
+    }
+}
+
+const EXTJSON_KEYS: &[&str] = &[
+    "$oid", "$date", "$numberLong", "$numberInt", "$numberDouble", "$numberDecimal",
+    "$binary", "$uuid", "$timestamp", "$regularExpression", "$minKey", "$maxKey",
+    "$symbol", "$code", "$dbPointer", "$undefined",
+];
+
+#[cfg(test)]
+mod extjson_tests {
+    use super::*;
+
+    #[test]
+    fn decodes_extended_json_wrappers() {
+        let hex = "507f1f77bcf86cd799439011";
+        let d = json_to_doc(&json!({
+            "_id": { "$oid": hex },
+            "ids": { "$in": [{ "$oid": hex }] },
+            "at": { "$gte": { "$date": "2024-01-01T00:00:00Z" } },
+            "n": { "$numberLong": "5" },
+            "name": { "$regex": "a", "$options": "i" }
+        }))
+        .unwrap();
+        let oid = ObjectId::parse_str(hex).unwrap();
+        assert_eq!(d.get_object_id("_id").unwrap(), oid);
+        assert_eq!(d.get_document("ids").unwrap().get_array("$in").unwrap()[0], Bson::ObjectId(oid));
+        assert!(matches!(d.get_document("at").unwrap().get("$gte"), Some(Bson::DateTime(_))));
+        assert_eq!(d.get_i64("n").unwrap(), 5);
+        assert_eq!(d.get_document("name").unwrap().get_str("$regex").unwrap(), "a");
     }
 }
 
@@ -617,7 +659,7 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
         // Total via appended $count
         let mut count_stages = stages.clone();
         count_stages.push(doc! { "$count": "total" });
-        let count_cursor = coll.aggregate(count_stages).await.map_err(|e| e.to_string())?;
+        let count_cursor = coll.aggregate(count_stages).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
         let count_docs: Vec<Document> = count_cursor.try_collect().await.map_err(|e| e.to_string())?;
         let total = count_docs
             .first()
@@ -630,7 +672,7 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
         }
         page_stages.push(doc! { "$skip": skip as i64 });
         page_stages.push(doc! { "$limit": limit });
-        let cursor = coll.aggregate(page_stages).await.map_err(|e| e.to_string())?;
+        let cursor = coll.aggregate(page_stages).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
         let docs: Vec<Document> = cursor.try_collect().await.map_err(|e| e.to_string())?;
         let documents: Vec<Value> = docs.iter().map(doc_to_json).collect();
         return Ok(ok(&json!({ "documents": documents, "total": total })));
@@ -642,9 +684,9 @@ async fn query_documents(client: &Client, req: &Value) -> HandlerResult {
     let total = if filter.is_empty() {
         coll.estimated_document_count().await.map_err(|e| e.to_string())?
     } else {
-        coll.count_documents(filter.clone()).await.map_err(|e| e.to_string())?
+        coll.count_documents(filter.clone()).max_time(MAX_TIME).await.map_err(|e| e.to_string())?
     };
-    let mut find = coll.find(filter).skip(skip).limit(limit);
+    let mut find = coll.find(filter).skip(skip).limit(limit).max_time(MAX_TIME);
     if !sort_field.is_empty() {
         find = find.sort(doc! { sort_field: sort_dir });
     }
@@ -899,7 +941,7 @@ async fn schema(client: &Client, req: &Value) -> HandlerResult {
         "all" => vec![doc! { "$limit": ALL_CAP }],
         _ => vec![doc! { "$sample": { "size": sample_size } }],
     };
-    let cursor = coll.aggregate(pipeline).await.map_err(|e| e.to_string())?;
+    let cursor = coll.aggregate(pipeline).max_time(MAX_TIME).await.map_err(|e| e.to_string())?;
     let docs: Vec<Document> = cursor.try_collect().await.map_err(|e| e.to_string())?;
 
     // Collection JSON-schema validator (if any) — read-only, best effort.

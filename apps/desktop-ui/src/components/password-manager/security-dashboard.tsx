@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { activateProps } from "@/lib/a11y"
 import { usePasswordStore, BreachStatus } from "@/store/password-store"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { calculatePasswordStrength } from "@/lib/password-utils"
@@ -10,7 +11,7 @@ import { Progress } from "@/components/ui/progress"
 import { cn } from "@/lib/utils"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { motion, AnimatePresence } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 
 export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
     const t = useTranslations("PasswordManager.security")
@@ -82,7 +83,9 @@ export function SecurityDashboard({ minimal = true }: { minimal?: boolean }) {
             <div className="px-4 pt-4">
                 <div
                     className="workbench-frame overflow-hidden"
-                    onClick={() => setExpanded(!expanded)}
+                    // The whole card expands. Not a <button>: it wraps a
+                    // heading, a score dial and its own controls.
+                    {...activateProps(() => setExpanded(!expanded), { pressed: expanded })}
                 >
                     {/* Main Summary Row */}
                     <div className="flex items-center gap-4 p-4">

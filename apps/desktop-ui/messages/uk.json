@@ -5,7 +5,7 @@
     "apiClient": "API Клієнт",
     "passwordManager": "Менеджер паролів",
     "environmentManager": "Менеджер середовищ",
-    "jsonFormatter": "Форматувальник JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Перевірка email",
     "nosqlExplorer": "Провідник баз даних",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Фрагменти коду",
     "secureFiles": "Файли",
-    "terminal": "Термінал"
+    "workspaces": "Робочі простори"
   },
   "Help": {
     "title": "Довідка та документація",
@@ -299,16 +299,7 @@
       "evening": "Доброго вечора"
     },
     "commaName": ", {name}",
-    "welcomeBack": "З поверненням",
-    "welcomeBackNamed": "З поверненням, {name}",
-    "tagline": "Що ви хочете створити сьогодні?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Інструменти",
-      "favorites": "Обране",
-      "pinned": "Закріплені",
-      "recent": "Нещодавно використані"
-    },
     "sections": {
       "recentlyUsed": "Нещодавно використані",
       "favorites": "Обране",
@@ -362,9 +353,9 @@
         "title": "Перевірка email",
         "description": "Перевіряйте та валідуйте email-адреси."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Форматуйте, виправляйте та переглядайте JSON як текст, дерево або граф."
       },
       "snippetManager": {
         "title": "Фрагменти коду",
@@ -374,8 +365,8 @@
         "title": "Файли",
         "description": "Шифруйте файли та теки в замасковані об'єкти .mydt; переглядайте їх після розблокування."
       },
-      "terminal": {
-        "title": "Термінал",
+      "workspaces": {
+        "title": "Робочі простори",
         "description": "Термінали за проєктами з вкладками, розділеними панелями та списком «Чекають на вас» для Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Обрані інструменти",
       "toolsWithUsage": "Інструменти зі статистикою"
     },
-    "noResults": "Жоден інструмент не відповідає вашому пошуку",
-    "noResultsHint": "Спробуйте інше ключове слово або очистіть фільтр.",
-    "filterAll": "Усі",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Усі інструменти",
+    "browseAllHint": "Повний набір інструментів за категоріями",
+    "backToHome": "Назад на головну",
+    "startHere": "Почніть тут",
+    "continue": {
+      "title": "Продовжити з того ж місця",
+      "request": "Запит",
+      "note": "Нотатка",
+      "task": "Завдання",
+      "connection": "Підключення"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Очистити пошук",
       "foundTasks": "Знайдено {count} {count, plural, one {завдання} few {завдання} other {завдань}}",
       "filterByAllAria": "Фільтр: Усі",
-      "filterByStatusAria": "Фільтр за статусом: {status}"
+      "filterByStatusAria": "Фільтр за статусом: {status}",
+      "showArchived": "Показати архівні",
+      "hideArchived": "Сховати архівні",
+      "archived": "В архіві",
+      "archive": "Архів",
+      "shortcutsHint": "/ пошук · C додати · J/K переміщення · ? усі комбінації",
+      "filter": "Фільтр",
+      "status": "Статус",
+      "priority": "Пріоритет",
+      "label": "Мітка",
+      "project": "Проєкт",
+      "clear": "Скинути",
+      "saveView": "Зберегти вигляд",
+      "deleteView": "Видалити вигляд «{name}»",
+      "viewName": "Назва вигляду",
+      "viewsHeading": "Вигляди",
+      "more": "Інші дії",
+      "save": "Зберегти",
+      "removeFilter": "Прибрати фільтр {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Скопійовано!",
       "deleteTask": "Видалити завдання",
       "statusHeading": "Статус",
-      "editTaskAria": "Редагувати завдання"
+      "editTaskAria": "Редагувати завдання",
+      "startTimer": "Запустити таймер",
+      "stopTimer": "Зупинити таймер",
+      "archive": "В архів",
+      "restore": "Відновити",
+      "selectAria": "Вибрати {title}"
     },
     "editDialog": {
       "title": "Редагувати завдання",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Додати підзавдання...",
       "cancel": "Скасувати",
       "saving": "Збереження...",
-      "saveChanges": "Зберегти зміни"
+      "saveChanges": "Зберегти зміни",
+      "tagColorAria": "Колір мітки",
+      "lowContrast": "Низький контраст ({ratio}:1): білий текст мітки може погано читатися. Прагніть до 4.5:1 і вище.",
+      "errors": {
+        "titleRequired": "Назва обовʼязкова",
+        "titleTooLong": "Не більше 200 символів",
+        "descriptionTooLong": "Не більше 2000 символів",
+        "wholeNumber": "Має бути цілим числом",
+        "positive": "Має бути додатним"
+      }
     },
     "export": {
       "title": "Експорт завдань",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Проєкт оновлено успішно",
       "projectUpdateFailedTitle": "Не вдалося оновити проєкт",
       "projectDeletedTitle": "Проєкт видалено успішно",
-      "projectDeleteFailedTitle": "Не вдалося видалити проєкт"
+      "projectDeleteFailedTitle": "Не вдалося видалити проєкт",
+      "tasksDeletedTitle": "Видалено завдань: {count}"
+    },
+    "due": {
+      "overdue": "Прострочено",
+      "today": "Сьогодні",
+      "tomorrow": "Завтра",
+      "inDays": "{days} дн.",
+      "daysAgo": "{days} дн. тому",
+      "tooltip": "Термін: {date}"
+    },
+    "palette": {
+      "clearFilters": "Скинути всі фільтри",
+      "listView": "Перейти до списку",
+      "boardView": "Перейти до дошки"
+    },
+    "projects": {
+      "manage": "Керування проєктами",
+      "newName": "Назва нового проєкту",
+      "namePlaceholder": "напр. Робота, Особисте",
+      "colorAria": "Колір проєкту",
+      "add": "Додати проєкт",
+      "empty": "Проєктів поки немає.",
+      "save": "Зберегти",
+      "cancel": "Скасувати",
+      "editAria": "Змінити {name}",
+      "deleteAria": "Видалити {name}",
+      "deleteTitle": "Видалити «{name}»?",
+      "deleteBody": "Його завдання залишаться, без проєкту.",
+      "deleteConfirm": "Видалити проєкт"
+    },
+    "shortcuts": {
+      "title": "Комбінації клавіш",
+      "navigate": "Навігація",
+      "next": "Наступне завдання",
+      "previous": "Попереднє завдання",
+      "open": "Відкрити завдання",
+      "search": "Пошук",
+      "clear": "Скинути вибір або пошук",
+      "create": "Створення",
+      "quickCreate": "Швидко додати до списку",
+      "fullCreate": "Нове завдання з усіма полями",
+      "edit": "Редагування",
+      "select": "Вибрати завдання",
+      "selectAll": "Вибрати все",
+      "status": "Статус",
+      "priority": "Пріоритет",
+      "dueDate": "Термін",
+      "labels": "Мітки",
+      "delete": "Видалити",
+      "save": "Зберегти в панелі"
+    },
+    "picker": {
+      "statusPlaceholder": "Змінити статус…",
+      "priorityPlaceholder": "Задати пріоритет…",
+      "duePlaceholder": "Задати термін…",
+      "labelsPlaceholder": "Додати або прибрати мітки…",
+      "noMatches": "Немає збігів.",
+      "nextWeek": "Наступного тижня",
+      "noDueDate": "Без терміну",
+      "pickDate": "Виберіть дату",
+      "createLabel": "Створити мітку «{name}»"
+    },
+    "bulk": {
+      "selected": "Вибрано: {count}",
+      "archive": "В архів / відновити",
+      "clear": "Зняти вибір",
+      "deleteTitle": "Видалити вибрані завдання ({count})?",
+      "deleteBody": "Цю дію не можна скасувати.",
+      "cancel": "Скасувати"
+    },
+    "quickCreate": {
+      "placeholder": "Назва завдання",
+      "hint": "Enter — додати · ⌘/Ctrl+Enter — усі поля · Esc — закрити"
+    },
+    "assignee": {
+      "assign": "Призначити",
+      "assignedTo": "Призначено: {name}",
+      "unassigned": "Не призначено",
+      "assignTo": "Призначити…",
+      "loading": "Завантаження…",
+      "noMembers": "Учасників не знайдено."
+    },
+    "lazy": {
+      "loadFailed": "Не вдалося завантажити цей розділ. Можливо, застосунок оновився після відкриття.",
+      "reload": "Перезавантажити"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "у {parentTitle}",
       "untitled": "Без назви",
       "addSubPage": "Додати підсторінку",
-      "delete": "Видалити",
-      "deleteConfirmTitle": "Видалити нотатку?",
-      "deleteConfirmDescription": "Ви впевнені, що хочете видалити \"{title}\"? Цю дію не можна скасувати.",
       "cancel": "Скасувати",
-      "confirmDelete": "Видалити",
       "noteOptionsAria": "Опції нотатки",
-      "hideSidebarAria": "Приховати бічну панель"
+      "hideSidebarAria": "Приховати бічну панель",
+      "expand": "Розгорнути",
+      "collapse": "Згорнути",
+      "changeIcon": "Змінити значок",
+      "unpin": "Відкріпити",
+      "pinToTop": "Закріпити вгорі",
+      "duplicate": "Дублювати",
+      "moveTo": "Перемістити в…",
+      "sortNotes": "Сортувати нотатки",
+      "sortCreated": "Дата створення",
+      "sortUpdated": "Дата зміни",
+      "sortTitle": "Назва",
+      "ascending": "За зростанням",
+      "descending": "За спаданням",
+      "clearSearch": "Очистити пошук",
+      "pinnedHeading": "Закріплені",
+      "newNote": "Нова нотатка",
+      "importMd": "Імпорт Markdown",
+      "importTooLarge": "{name} більше за 5 МБ",
+      "trash": "Кошик",
+      "trashConfirmTitle": "Перемістити в кошик?",
+      "trashConfirmDescription": "«{title}» потрапить у кошик. Звідти її можна відновити.",
+      "subpagesToTrash": "Підсторінки, які підуть разом: {count}",
+      "moveToTrash": "У кошик",
+      "movedToTrash": "Переміщено в кошик",
+      "undo": "Скасувати"
     },
     "editor": {
       "emptyState": "Оберіть нотатку або створіть нову, щоб почати.",
@@ -683,11 +819,68 @@
       "searchHint": "для пошуку",
       "focusHint": "режим фокусування",
       "notePath": "Шлях нотатки",
-      "export": "Експорт"
+      "export": "Експорт",
+      "chooseTemplate": "Виберіть шаблон",
+      "noSuchNote": "Немає нотатки з назвою «{title}»",
+      "placeholder": "Напишіть щось, / — команди, ⌘-клік по [[Назва]] відкриває нотатку",
+      "notSaved": "Не збережено. Натисніть «Зберегти», щоб повторити",
+      "templateApplied": "Шаблон застосовано",
+      "undo": "Скасувати"
     },
     "context": {
       "defaultTitle": "Без назви",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (копія)"
+    },
+    "move": {
+      "title": "Перемістити нотатку",
+      "searchPlaceholder": "Пошук призначення…",
+      "root": "Верхній рівень",
+      "noMatches": "Немає збігів"
+    },
+    "trash": {
+      "title": "Кошик",
+      "description": "Видалені нотатки зберігаються тут, доки ви не видалите їх назавжди.",
+      "empty": "Кошик порожній",
+      "deletedOn": "Видалено {date}",
+      "subPages": "Підсторінки: {count}",
+      "restore": "Відновити",
+      "deleteForever": "Видалити назавжди",
+      "confirmDeleteForever": "Видалити назавжди",
+      "emptyTrash": "Очистити кошик",
+      "confirmEmpty": "Так, очистити кошик",
+      "loadFailed": "Не вдалося завантажити кошик"
+    },
+    "templates": {
+      "blank": {
+        "label": "Порожня",
+        "description": "Почати з нуля"
+      },
+      "meeting": {
+        "label": "Протокол зустрічі",
+        "description": "Учасники, порядок денний, завдання"
+      },
+      "daily": {
+        "label": "Щоденник",
+        "description": "Цілі, нотатки, підсумки дня"
+      },
+      "bug": {
+        "label": "Звіт про помилку",
+        "description": "Опис, кроки, очікуване й фактичне"
+      },
+      "headings": {
+        "attendees": "Учасники",
+        "agenda": "Порядок денний",
+        "notes": "Нотатки",
+        "actionItems": "Завдання",
+        "goals": "Цілі на сьогодні",
+        "reflection": "Підсумки дня",
+        "summary": "Опис",
+        "steps": "Кроки відтворення",
+        "expected": "Очікувана поведінка",
+        "actual": "Фактична поведінка",
+        "fix": "Виправлення / нотатки"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Повторювані",
         "noUrl": "Без URL",
         "tagsHeading": "Теги",
-        "allTags": "Усі теги"
+        "allTags": "Усі теги",
+        "favorites": "Обране",
+        "old": "Старші за рік",
+        "breached": "Витеклі"
       },
       "searchPlaceholderMobile": "Пошук у сховищі...",
       "searchPlaceholderDesktop": "Пошук у сховищі...",
@@ -769,7 +965,20 @@
       "ageAging": "3міс+",
       "ageOld": "6міс+",
       "ageCritical": "1рік+",
-      "clipboardClears": "Буфер обміну очиститься через {seconds} с"
+      "clipboardClears": "Буфер обміну очиститься через {seconds} с",
+      "sortName": "Назва",
+      "sortDate": "Остання зміна",
+      "sortStrength": "Надійність",
+      "sortAria": "Сортування паролів",
+      "breachCheck": "Перевірка витоків",
+      "breachCheckTitle": "Перевірити паролі за відомими витоками даних",
+      "more": "Інші дії",
+      "reset": "Скинути",
+      "shortcutsHint": "J/K переміщення · ⌘/Ctrl+C копіювати пароль · O відкрити сайт · ? усі комбінації",
+      "undecryptable": "Записів, які не вдалося розшифрувати: {count}. Вони збережені як є й не видалені.",
+      "emptyHint": "Додайте перший пароль або імпортуйте з іншого менеджера паролів.",
+      "deleteDialogUndo": "Це можна скасувати одразу після.",
+      "listAria": "Паролі"
     },
     "toasts": {
       "copiedPassword": "Пароль скопійовано до буфера обміну",
@@ -781,7 +990,9 @@
       "copiedTotp": "Код TOTP скопійовано до буфера обміну",
       "copyFailed": "Не вдалося скопіювати до буфера обміну",
       "wrongMasterPassword": "Неправильний головний пароль",
-      "importedPartial": "Імпортовано: {imported}, з помилкою: {failed}"
+      "importedPartial": "Імпортовано: {imported}, з помилкою: {failed}",
+      "undo": "Скасувати",
+      "restoreFailed": "Не вдалося відновити пароль"
     },
     "form": {
       "addTitle": "Додати новий пароль",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Пароль оновлено успішно",
       "toastUpdateFailed": "Не вдалося оновити пароль",
       "totpTooShort": "Секрет TOTP закороткий (щонайменше 8 символів)",
-      "totpNotBase32": "Секрет TOTP має бути в Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Секрет TOTP має бути в Base32 (A–Z, 2–7)",
+      "removeTag": "Видалити тег {tag}",
+      "totpLabel": "Секрет 2FA / TOTP (необовʼязково)",
+      "totpHint": "Вставте секрет Base32 зі сторінки налаштування 2FA сервісу. Зберігається зашифрованим.",
+      "showPassword": "Показати пароль",
+      "hidePassword": "Сховати пароль"
     },
     "security": {
       "vaultHealth": "Стан сховища",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Копіювати імʼя користувача",
       "openUrl": "Відкрити URL",
-      "strength": "Надійність"
+      "strength": "Надійність",
+      "passwordChanged": "Пароль змінено {date}",
+      "showNotes": "Показати нотатки",
+      "hideNotes": "Сховати нотатки"
     },
     "swipeable": {
       "copy": "Копіювати",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Не вдалося перевірити: {count}",
       "unknownBody": "Їх не підтверджено, бо запит не вдався. Вважайте їх невідомими, а не безпечними.",
       "useGenerator": "Скористайтеся генератором, щоб створити надійні заміни.",
-      "checkAgain": "Перевірити знову"
+      "checkAgain": "Перевірити знову",
+      "showEntry": "Показати {service}"
+    },
+    "detail": {
+      "copyTotp": "Копіювати код 2FA",
+      "copyUsername": "Копіювати імʼя користувача",
+      "copyPassword": "Копіювати пароль",
+      "reveal": "Показати",
+      "hide": "Сховати",
+      "username": "Імʼя користувача",
+      "password": "Пароль",
+      "totp": "Код 2FA",
+      "website": "Сайт",
+      "openAndCopy": "Відкрити й скопіювати пароль",
+      "tags": "Теги",
+      "notes": "Нотатки",
+      "history": "Історія паролів",
+      "historyReplaced": "Замінено {date}",
+      "created": "Створено {date}",
+      "updated": "Змінено {date}",
+      "passwordChanged": "Пароль змінено {date}",
+      "favorite": "Додати в обране",
+      "unfavorite": "Прибрати з обраного",
+      "favoriteBadge": "Обране",
+      "edit": "Редагувати",
+      "more": "Інші дії",
+      "breached": "Знайдено у витоку",
+      "emptyTitle": "Пароль не вибрано",
+      "emptyHint": "Виберіть запис у списку або натисніть N, щоб додати."
+    },
+    "shortcuts": {
+      "title": "Комбінації клавіш",
+      "navigate": "Навігація",
+      "next": "Наступний запис",
+      "previous": "Попередній запис",
+      "search": "Пошук",
+      "clear": "Очистити пошук або завершити редагування",
+      "copy": "Копіювання",
+      "copyPassword": "Копіювати пароль",
+      "copyUsername": "Копіювати імʼя користувача",
+      "copyTotp": "Копіювати код 2FA",
+      "openSite": "Відкрити сайт і скопіювати пароль",
+      "actions": "Дії",
+      "newEntry": "Новий пароль",
+      "edit": "Редагувати",
+      "favorite": "Обране",
+      "delete": "Видалити",
+      "save": "Зберегти під час редагування",
+      "lock": "Заблокувати сховище"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "Перевірка email",
-      "description": "Перевіряйте та валідуйте email-адреси на синтаксис, домен та доставляність."
+      "description": "Перевірте формат адреси електронної пошти та чи може домен приймати пошту."
     },
     "tabs": {
       "single": "Одинична перевірка",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Одинична перевірка email",
-      "cardDescription": "Введіть email-адресу для перевірки доставляності та репутації.",
       "placeholder": "Введіть email-адресу...",
       "clearAria": "Очистити email",
       "validate": "Перевірити",
       "validating": "Перевірка...",
-      "formatError": "Введіть дійсну email-адресу"
+      "intro": "Перевіряє формат і поштові сервери домену. Не звертається до поштового сервера, тому не може підтвердити, що конкретна скринька існує."
     },
     "toasts": {
       "errorTitle": "Помилка",
-      "enterEmail": "Введіть email-адресу",
-      "invalidFormatTitle": "Невірний формат email",
-      "invalidFormatDescription": "Введіть дійсну email-адресу",
-      "validateFailedDescription": "Виникла помилка під час перевірки email",
       "noEmailsTitle": "Emails не знайдено",
-      "noEmailsDescription": "Переконайтеся, що у вашому Excel є стовпець 'email'.",
-      "fileTooLargeTitle": "Файл занадто великий",
-      "fileTooLargeDescription": "Знайдено {total} emails. Тільки перші 4000 будуть перевірені.",
+      "noEmailsDescription": "Адрес електронної пошти не знайдено.",
       "successTitle": "Успішно",
       "successValidated": "Перевірено {count} emails успішно.",
       "batchFailedTitle": "Масова перевірка не вдалася",
       "batchFailedDescription": "Виникла помилка під час масової перевірки.",
-      "noExportTitle": "Немає даних для експорту",
-      "noExportValidOnly": "Не знайдено дійсних emails для експорту.",
       "noExportAll": "Немає результатів для експорту.",
       "exportSuccessTitle": "Експорт успішний",
       "exportSuccessExcelAll": "Експортовано {count} emails у Excel.",
-      "exportSuccessExcelValid": "Експортовано {count} дійсних emails у Excel.",
       "exportSuccessCsvAll": "Експортовано {count} emails у CSV.",
-      "exportSuccessCsvValid": "Експортовано {count} дійсних emails у CSV."
-    },
-    "disposableAlert": {
-      "title": "Виявлено одноразовий email",
-      "description": "Ця email-адреса належить до одноразового email-провайдера. Вона може бути тимчасовою або небезпечною."
+      "cancelled": "Скасовано. Перевірено адрес: {count}",
+      "copied": "Скопійовано адрес: {count}"
     },
     "score": {
       "reliabilityTitle": "Оцінка надійності",
       "scoreLabel": "Оцінка"
-    },
-    "details": {
-      "sectionTitle": "Деталі перевірки"
     },
     "validation": {
       "syntaxLabel": "Синтаксис дійсний",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Перевіряє, чи існує доменне імʼя в email-адресі",
       "mxLabel": "MX-записи знайдено",
       "mxTooltip": "Перевіряє, чи домен має налаштовані MX-записи для прийому електронної пошти",
-      "mailboxLabel": "Поштова скринька існує",
-      "mailboxTooltip": "Перевіряє, чи існує конкретна поштова скринька/обліковий запис на поштовому сервері",
       "disposableLabel": "Одноразовий email",
       "disposableTooltip": "Вказує, чи email належить до тимчасового/одноразового email-сервісу (може бути ризикованим)",
       "roleBasedLabel": "Рольовий email",
-      "roleBasedTooltip": "Визначає, чи це рольова email-адреса (напр. support@, info@), а не особиста"
+      "roleBasedTooltip": "Визначає, чи це рольова email-адреса (напр. support@, info@), а не особиста",
+      "notChecked": "Не перевірено",
+      "freeProviderLabel": "Безкоштовний поштовий сервіс",
+      "freeProviderTooltip": "Показує, чи належить адреса безкоштовному споживчому сервісу, як-от Gmail або Outlook, а не корпоративному домену"
     },
     "copy": {
       "emailCopied": "Email скопійовано!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Перетягніть файл сюди",
       "dragHere": "Перетягніть файл сюди",
-      "uploadHint": "Завантажте файл .xlsx, .xls або .csv зі стовпцем 'email' для перевірки до 4000 адрес.",
-      "filePrefix": "Файл:",
+      "uploadHint": "Завантажте файл .xlsx, .xls, .csv або .txt. Адреси шукаються в будь-якому стовпці. Перевіряється до {max}.",
       "selectFile": "Обрати файл",
-      "downloadTemplate": "Завантажити шаблон"
+      "cancel": "Скасувати",
+      "pasteLabel": "Або вставте адреси",
+      "pastePlaceholder": "Одна адреса на рядок або будь-який текст з адресами",
+      "validateCount": "Перевірити ({count})"
     },
     "bulkLoading": {
       "title": "Перевірка emails...",
-      "batchProgress": "Обробка пакету {current} з {total}..."
+      "progress": "Перевірено {done} із {total}"
     },
     "stats": {
-      "totalProcessed": "Всього оброблено",
-      "valid": "Дійсні",
-      "risky": "Ризикові",
-      "invalid": "Недійсні"
+      "totalProcessed": "Всього оброблено"
     },
     "results": {
-      "detailedTitle": "Детальні результати",
       "searchPlaceholder": "Пошук emails...",
       "newVerification": "Нова перевірка",
-      "exportAll": "Експортувати все",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Експортувати дійсні ({count})"
+      "duplicates": "Видалено дублікатів: {count}",
+      "truncated": "Перевірено лише перші {max} із {total} адрес.",
+      "retryFailed": "Повторити неперевірені ({count})",
+      "copyEmails": "Копіювати адреси",
+      "export": "Експорт"
     },
     "showingResults": "Показано {shown} з {total} результатів",
     "table": {
       "email": "Email",
       "status": "Статус",
       "score": "Оцінка",
-      "checks": "Перевірки"
-    },
-    "noSearchResults": "Не знайдено результатів за запитом \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Синтаксис",
-      "domain": "Домен",
-      "mx": "MX",
-      "mailbox": "Поштова скринька"
+      "reason": "Причина",
+      "provider": "Поштовий сервіс"
     },
     "exportColumns": {
       "email": "Email",
@@ -1131,19 +1378,50 @@
       "syntax": "Синтаксис",
       "domain": "Домен",
       "mx": "MX",
-      "mailbox": "Поштова скринька",
       "disposable": "Одноразовий",
       "roleBased": "Рольовий",
-      "valid": "Дійсний",
-      "invalid": "Недійсний",
       "yes": "Так",
-      "no": "Ні"
+      "no": "Ні",
+      "reason": "Причина",
+      "freeProvider": "Безкоштовний сервіс",
+      "provider": "Поштовий сервіс",
+      "suggestion": "Підказка"
     },
     "sheets": {
-      "validEmails": "Дійсні emails",
-      "results": "Результати",
-      "template": "Шаблон"
-    }
+      "results": "Результати"
+    },
+    "status": {
+      "VALID": "Дійсна",
+      "RISKY": "Ризикована",
+      "INVALID": "Недійсна",
+      "UNKNOWN": "Не перевірено"
+    },
+    "reason": {
+      "ok": "Формат правильний, домен приймає пошту.",
+      "syntax": "Адресу написано неправильно.",
+      "noDomain": "Домену не існує.",
+      "noMail": "Домен повідомляє, що не приймає пошту.",
+      "implicitMx": "Домен існує, але поштові сервери не вказано. Пошта все одно може доставлятися на його веб-адресу.",
+      "disposable": "Тимчасова адреса одноразового поштового сервісу.",
+      "roleBased": "Доставка можлива, але це спільна службова адреса, а не особиста.",
+      "lookupFailed": "Не вдалося знайти домен. Перевірте підключення до інтернету та спробуйте ще раз."
+    },
+    "syntax": {
+      "missingAt": "В адресі немає знака @.",
+      "emptyLocal": "Перед знаком @ нічого немає.",
+      "emptyDomain": "Після знака @ нічого немає.",
+      "tooLong": "Адреса довша за 254 символи.",
+      "localTooLong": "Частина перед @ довша за 64 символи.",
+      "localChars": "У частині перед @ є пробіл або недопустимий символ.",
+      "localDots": "Частина перед @ не може починатися чи закінчуватися крапкою та містити дві крапки поспіль.",
+      "domainTooLong": "Домен довший за 253 символи.",
+      "domainLabel": "У домені є порожня частина або недопустимий символ.",
+      "noTld": "Домену потрібне закінчення, наприклад .com."
+    },
+    "suggestion": "Ви мали на увазі {email}?",
+    "retry": "Повторити",
+    "mailServers": "Поштові сервери",
+    "noResults": "Відповідних адрес немає."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Видалення...",
       "bulkDeleteConfirm": "Видалити все",
       "queryErrorTitle": "Не вдалося завантажити документи",
-      "retry": "Повторити"
+      "retry": "Повторити",
+      "resizeColumn": "Змінити розмір стовпця {name}"
     },
     "tabs": {
       "filterActive": "Активний фільтр застосовано",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "від агента",
+    "fromAgentHint": "Цей запит зберіг агент. Відкрийте й збережіть його, щоб підтвердити; доти він не може використовувати секрети сховища чи середовища.",
     "defaults": {
       "newRequest": "Новий запит",
       "importedRequest": "Імпортований запит",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Форматувальник JSON",
-    "description": "Форматуйте, перевіряйте та редагуйте JSON у текстовому й деревоподібному режимах.",
-    "documentNameText": "Текстовий документ {n}",
-    "documentNameTree": "Деревоподібний документ {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Новий",
     "copy": "Копіювати",
     "save": "Зберегти",
-    "load": "Завантажити",
     "saving": "Збереження...",
-    "leftDocNameLabel": "Назва лівого документа",
-    "rightDocNameLabel": "Назва правого документа",
-    "toastCopiedText": "Текстову панель скопійовано",
-    "toastCopiedTree": "Панель дерева скопійовано",
     "toastCopyFailed": "Не вдалося скопіювати JSON",
     "toastSaved": "Документ збережено",
     "toastSaveFailed": "Не вдалося зберегти документ",
@@ -2931,11 +3204,217 @@
     "compact": "Стиснути",
     "sortKeys": "Сортувати ключі",
     "repair": "Виправити",
-    "query": "Запит",
     "toastInvalidJson": "Недійсний JSON",
     "toastAlreadyValid": "JSON вже коректний",
     "toastRepaired": "JSON виправлено",
-    "toastRepairFailed": "Не вдалося виправити JSON"
+    "toastRepairFailed": "Не вдалося виправити JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Дерево",
+      "convert": "Конвертувати",
+      "table": "Таблиця",
+      "chart": "Діаграма",
+      "query": "Запит",
+      "compare": "Порівняння",
+      "schema": "Схема"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "Коректний JSON",
+      "invalid": "Некоректний JSON",
+      "empty": "Порожньо",
+      "cursor": "Ряд {line}, ствп {column}",
+      "lines": "Рядки: {count}",
+      "size": "Розмір: {size}",
+      "minified": "Після стиснення: {size}",
+      "tokens": "Токени (оцінка): ~{count}",
+      "processing": "Обробка…",
+      "nodes": "Значень: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Перевірити",
+      "expand": "Розгорнути",
+      "collapse": "Згорнути"
+    },
+    "description": "Форматуйте, виправляйте та переглядайте JSON як текст, дерево або граф.",
+    "documentName": "Без назви {n}",
+    "toastCopied": "Скопійовано",
+    "openFile": "Відкрити файл",
+    "saveFile": "Зберегти у файл",
+    "savedDocuments": "Збережені документи",
+    "savedEmpty": "Збережених документів ще немає.",
+    "loading": "Завантаження…",
+    "closeDocument": "Закрити",
+    "closedToast": "Закрито: {name}",
+    "undo": "Скасувати",
+    "rename": "Двічі клацніть, щоб перейменувати",
+    "indent": "Відступ",
+    "indent2": "2 пробіли",
+    "indent4": "4 пробіли",
+    "indentTab": "Табуляція",
+    "toastOpenFailed": "Не вдалося відкрити документ",
+    "convert": {
+      "string": "Екранований рядок",
+      "jsObject": "Об'єкт JavaScript",
+      "openAsDocument": "Відкрити як новий документ",
+      "exportExcel": "Експорт до Excel",
+      "notTabular": "Для CSV та Excel потрібен об'єкт або масив об'єктів.",
+      "detected": "Схоже, це {format}.",
+      "toJson": "Перетворити на JSON",
+      "failed": "Не вдалося перетворити",
+      "empty": "Вставте JSON, щоб перетворити його.",
+      "lossyXml": "У XML немає масивів і типів значень, тому зворотне перетворення може дати інший JSON.",
+      "lossyCsv": "Вкладені значення перетворюються на плоскі назви стовпців через крапку."
+    },
+    "generate": "Створити тестові дані",
+    "sampleKinds": {
+      "users": "Користувачі",
+      "products": "Товари",
+      "orders": "Замовлення"
+    },
+    "table": {
+      "field": "Поле",
+      "empty": "Немає що показувати у вигляді таблиці.",
+      "source": "Джерело даних",
+      "search": "Пошук у рядках",
+      "flatten": "Розгорнути вкладені",
+      "transpose": "Транспонувати",
+      "rows": "Рядків: {count}",
+      "filter": "Фільтр",
+      "resize": "Змінити ширину стовпця"
+    },
+    "chart": {
+      "type": "Тип діаграми",
+      "types": {
+        "bar": "Стовпчаста",
+        "hbar": "Горизонтальна стовпчаста",
+        "line": "Лінійна",
+        "area": "З областями",
+        "pie": "Кругова",
+        "donut": "Кільцева"
+      },
+      "label": "Стовпець підписів",
+      "rowNumber": "Номер рядка",
+      "values": "Значення",
+      "sort": "Сортування",
+      "sorts": {
+        "original": "Початковий порядок",
+        "desc": "Від більшого до меншого",
+        "asc": "Від меншого до більшого",
+        "label": "Від А до Я"
+      },
+      "top": "Показати",
+      "all": "Усі",
+      "topN": "Перші {count}",
+      "legend": "Легенда",
+      "grid": "Сітка",
+      "sum": "Сума: {value}",
+      "avg": "Середнє: {value}",
+      "min": "Мін.: {value}",
+      "max": "Макс.: {value}",
+      "noNumbers": "Немає числових стовпців для діаграми.",
+      "other": "Інше"
+    },
+    "query": {
+      "matches": "Збігів: {count}",
+      "recent": "Нещодавні запити",
+      "examples": "Приклади:",
+      "empty": "Введіть запит, щоб відфільтрувати або перетворити документ."
+    },
+    "compare": {
+      "pick": "Порівняти з…",
+      "normalize": "Сортувати ключі та форматувати",
+      "ignoreOrder": "Ігнорувати порядок у масивах",
+      "ignoreSpace": "Ігнорувати пробіли",
+      "formatBoth": "Форматувати обидва",
+      "swap": "Поміняти сторони",
+      "identical": "Документи ідентичні.",
+      "added": "Додано: {count}",
+      "removed": "Видалено: {count}",
+      "changed": "Змінено: {count}",
+      "needValid": "Для порівняння обидві сторони мають бути коректним JSON.",
+      "hint": "Виберіть інший відкритий документ або вставте JSON праворуч.",
+      "filter": "Показати або сховати цей тип змін",
+      "previous": "Попередня відмінність",
+      "next": "Наступна відмінність",
+      "copySummary": "Копіювати підсумок"
+    },
+    "schema": {
+      "pick": "Документ схеми…",
+      "generate": "Створити схему",
+      "badSchema": "Цей документ не є коректною JSON Schema",
+      "hint": "Виберіть відкритий документ із JSON Schema або створіть схему з цього документа.",
+      "valid": "Відповідає схемі.",
+      "errors": "Проблем: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Перевірити",
+      "search": "Пошук",
+      "close": "Закрити панель",
+      "toggle": "Панель інспектора"
+    },
+    "inspect": {
+      "noDocument": "Документ порожній або не є дійсним JSON.",
+      "empty": "Виберіть значення в будь-якому поданні, щоб перевірити його.",
+      "parent": "Батьківський елемент",
+      "key": "Ключ",
+      "type": "Тип",
+      "types": {
+        "object": "Об’єкт",
+        "array": "Масив",
+        "string": "Рядок",
+        "number": "Число",
+        "boolean": "Логічний",
+        "null": "Null"
+      },
+      "length": "Довжина",
+      "children": "Нащадки",
+      "size": "Розмір",
+      "validation": "Схема",
+      "value": "Значення",
+      "tooLarge": "Завелике для редагування тут. Відредагуйте його у редакторі коду.",
+      "apply": "Застосувати",
+      "revert": "Скасувати зміни",
+      "addItem": "Додати елемент",
+      "addProperty": "Додати властивість",
+      "duplicate": "Дублювати",
+      "delete": "Видалити",
+      "edited": "Документ змінено"
+    },
+    "search": {
+      "placeholder": "Пошук за ключами, значеннями або $.path",
+      "caseSensitive": "З урахуванням регістру",
+      "exact": "Значення повністю",
+      "regex": "Регулярний вираз",
+      "results": "Результатів: {count}",
+      "hint": "Шукає за всіма ключами та значеннями. Почніть з $, щоб шукати шляхи.",
+      "capped": "Показано перші результати: {count}."
+    },
+    "wordWrap": "Перенесення рядків",
+    "readOnly": "Лише читання"
   },
   "SnippetManager": {
     "title": "Менеджер сніпетів",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Жоден рядок не змінено — можливо, його видалено або він уже містив це значення.",
       "toastRowsMatched": "Збіглося рядків: {count} — нічого не змінено, бо фільтр не унікальний."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Візуалізатор JSON",
-    "subtitle": "Досліджуйте JSON як інтерактивний граф вузлів",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Тестер вебхуків",
@@ -3296,15 +3742,25 @@
     "closeTab": "Закрити {title}",
     "status": "Стан",
     "vaultLocked": "Сховище заблоковано",
+    "unlockVault": "Розблокувати сховище",
     "vaultUnlocked": "Сховище розблоковано",
     "reduceTransparency": "Зменшити прозорість",
     "reduceTransparencyHint": "Замінює скло непрозорими поверхнями.",
     "goToDashboard": "Перейти до панелі"
   },
-  "Terminal": {
-    "title": "Термінал",
+  "Workspaces": {
+    "searchTranscripts": "Продовжити розмову",
+    "installSkills": "Встановити навички в цей проєкт",
+    "installSkillsHint": "Короткі документи, що вчать агента працювати з mdt-term, записуються в сам проєкт.",
+    "installSkillsBody": "Тут буде записано три файли SKILL.md, замінивши вже наявні наші:",
+    "installedSkills": "Навички записано в проєкт",
+    "title": "Робочі простори",
     "desktopOnly": "Термінал доступний у застосунку для комп'ютера.",
     "needsYou": "Чекають на вас · {count}",
+    "readyToReview": "Готово до перевірки · {count}",
+    "markReviewed": "Позначити як перевірене",
+    "pinTask": "Закріпити це завдання",
+    "unpinTask": "Відкріпити це завдання",
     "projects": "Проєкти",
     "addProject": "Додати проєкт",
     "noProjects": "Додайте теку проєкту, щоб відкривати в ній термінали.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Оточень поки немає. Створіть його в Менеджері оточень.",
     "envVarsCount": "{count, plural, one {# змінна} few {# змінні} many {# змінних} other {# змінної}}",
     "envSkipped": "Пропущено: {names} (не можна використовувати як змінні оточення)",
+    "newSecretsTab": "Нова вкладка із секретами…",
+    "secretsTitle": "Нова вкладка із секретами зі сховища",
+    "secretsBody": "Вибрані паролі та API-ключі задаються як змінні оточення лише для оболонки цієї вкладки. Їхні значення маскуються в усьому, що вкладка показує чи зберігає, і не зберігаються разом із терміналом.",
+    "secretsLocked": "Розблокуйте сховище, щоб використовувати збережені секрети.",
+    "unlockVault": "Розблокувати сховище",
+    "noSecrets": "Ще немає паролів чи API-ключів. Додайте їх у Менеджері паролів або Сховищі API-ключів.",
+    "secretFieldPassword": "Пароль",
+    "secretFieldUsername": "Ім'я користувача",
+    "secretFieldApiKey": "API-ключ",
+    "secretFieldSecret": "Секрет",
+    "secretVarName": "Назва змінної для «{field}» з {name}",
+    "secretVarInvalid": "Кожна змінна потребує власної назви: літери, цифри та _, без цифри на початку.",
+    "openWithSecrets": "Відкрити вкладку",
+    "secretsTabName": "Секрети ({count})",
+    "secretsNotMasked": "Не вдається замаскувати {names}; ці значення можуть з'явитися у вкладці.",
+    "secretsMasked": "{count, plural, one {# секрет замасковано} few {# секрети замасковано} many {# секретів замасковано} other {# секрету замасковано}}: {names}",
     "agents": "Агенти",
+    "noAgentCli": "CLI агента не знайдено",
+    "answerYes": "Дозволити",
+    "answerNo": "Відхилити",
+    "promptChanged": "Запит змінився. Відкрийте панель і дайте відповідь там.",
+    "undoTurn": "Скасувати останній хід",
+    "noCheckpoint": "Поки немає знімка для скасування.",
+    "checkpointTooBig": "Ця тека завелика, щоб устигнути зробити знімок, тому скасування для неї немає.",
+    "undoTurnBody": "Повертає файли до стану на початок останнього ходу агента: {changed} відновлено, {deleted} видалено. Не охоплює: ігноровані файли, усе поза репозиторієм і те, що хід зробив в інших місцях (коміти, пуші, бази даних).",
+    "taskTitle": "Нове завдання",
+    "taskBody": "Завдання — окрема вкладка: де воно працює, який агент у ньому запускається і про що його просять першим.",
+    "taskWhere": "Де",
+    "whereFolder": "Тека проєкту",
+    "whereNewBranch": "Нова гілка",
+    "whereExistingBranch": "Наявна гілка",
+    "wherePr": "Пулреквест",
+    "taskBase": "База",
+    "taskBaseCurrent": "Поточна гілка ({branch})",
+    "taskBranch": "Гілка",
+    "taskBranchPick": "Виберіть гілку",
+    "taskPr": "Номер пулреквесту",
+    "taskAgent": "Агент",
+    "taskNone": "Немає",
+    "taskEnv": "Середовище",
+    "taskLayout": "Розкладка",
+    "layoutSingle": "Одна панель",
+    "taskPrompt": "Перший запит",
+    "taskPromptPlaceholder": "Що агентові зробити першим?",
+    "taskEnvHint": "Панелі отримують $TASK_PROMPT і $TASK_PORT. Порт вільний у момент відкриття завдання, але не зарезервований.",
+    "agentToolTasks": "Агенти можуть читати завдання цього проєкту",
+    "agentToolsHint": "Вимкнено: агентам у панелях цього проєкту не пропонується жодного інструмента. Увімкнено: вони можуть отримати список завдань цього проєкту, і не більше.",
+    "copyMcpConfig": "Скопіювати конфігурацію MCP",
+    "copiedMcpConfig": "Конфігурацію MCP скопійовано",
+    "agentToolData": "Бази даних, доступні агентам для читання",
+    "agentToolApi": "Агенти можуть користуватися API-клієнтом",
+    "agentToolApiHint": "Вони можуть отримати список збережених запитів, надіслати один і зберегти новий. Запит, збережений агентом, не може використовувати секрети вашого сховища чи середовища, поки ви самі його не відкриєте й не збережете.",
+    "agentToolNotes": "Нотатки та завдання",
+    "agentToolNotesHint": "Вони можуть читати ваші нотатки й завдання, дописувати текст у кінець нотатки та додавати або змінювати завдання. Тут ніщо не перезаписує й не видаляє; те, що додав агент, позначено, щоб ви це знайшли.",
+    "agentToolDataHint": "Рядки з увімкненого підключення йдуть агентові, а отже й постачальникові його моделі. Лише читання: сеанс відкривається тільки для читання, тож записати нічого не можна.",
+    "agentToolDataNone": "Збережених підключень SQL поки немає.",
+    "activityTab": "Активність",
+    "noActivity": "Агенти ще не викликали інструментів",
+    "activityAllTools": "Усі інструменти",
+    "activityOk": "ок",
+    "activityError": "не вдалося",
+    "activityRefused": "відмовлено",
+    "clearActivity": "Очистити журнал",
+    "clearActivityBody": "Буде видалено активність агентів у всіх проєктах, а не лише в цьому. Скасувати це неможливо.",
     "projectCommands": "Команди проєкту",
     "editCommands": "Редагувати команди…",
     "commandsTitle": "Команди для {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} походить із репозиторію. Хто б його не написав, ці команди виконуються з вашими правами. Довіра стосується лише цього вмісту; будь-яка зміна спитає знову.",
     "trustAndRun": "Довіряти й запустити",
     "trustWorktree": "Відкривається у worktree {name}",
+    "trustWorktreeHooks": "Завдання у worktree",
+    "trustSetup": "Перед агентом:",
+    "trustTeardown": "Коли worktree вилучають:",
+    "taskSetupHint": "У цьому завданні запускається першим:",
+    "removeWorktreeTeardown": "Спершу запустить {command}.",
+    "teardownFailed": "Завершальна команда не вдалася (код виходу {code}). Worktree залишається.",
+    "teardownTimedOut": "Завершальна команда не встигла. Worktree залишається.",
     "trustEnv": "оточення {name}",
     "envSetMissing": "Оточення {name} немає; панель запуститься без нього.",
     "newWorktreeTask": "Нове завдання у worktree…",
-    "worktreeTitle": "Нове завдання у worktree",
-    "worktreeBody": "Створює гілку й окрему робочу копію поруч із репозиторієм, щоб паралельні агенти не чіпали файли одне одного.",
     "taskName": "Назва завдання",
     "taskNamePlaceholder": "fix-login",
     "createTask": "Створити",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Простоює",
     "statusVia": "{source, select, program {Повідомлено програмою} screen {Визначено за екраном} other {Повідомлено оболонкою}}",
     "shortcutsTitle": "Комбінації клавіш",
-    "board": "Дошка розбору",
-    "boardBlocked": "Чекають на вас",
-    "boardDone": "Готово до перегляду",
-    "boardRunning": "Працюють",
-    "boardIdle": "Неактивні",
-    "boardEmpty": "Терміналів поки немає.",
     "quickReply": "Відповісти…",
     "markSeen": "Позначити як переглянуте",
     "scFocusPane": "Переміщення фокуса між панелями",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Попередня / наступна команда",
     "scFontSize": "Більший / менший / типовий текст",
     "runningFor": "виконується {duration}",
+    "alsoChangedIn": "також змінено в {task}",
+    "checks": "Перевірки",
+    "runChecks": "Запустити перевірки",
+    "checksPassed": "усі пройшли",
+    "checksFailedCount": "не пройшли: {count}",
+    "checkTimedOut": "час вийшов",
+    "checkNoOutput": "вона нічого не вивела",
+    "runChecksOnDone": "Запускати перевірки, коли завдання завершується",
+    "runChecksOnDoneHint": "Коли панель завдання завершує роботу, команди, позначені в цьому проєкті як перевірки, запускаються в теці цього завдання. Вони працюють поза панеллю, без жодного набору середовища.",
     "changedFiles": "{count, plural, one {# змінений} few {# змінені} many {# змінених} other {# змінених}}",
     "folderMissing": "Теку не знайдено: {path}. Замість неї відкрито вашу домашню теку.",
     "processExited": "Процес завершено",
@@ -3448,6 +3975,151 @@
     "openHome": "Відкрити домашню теку",
     "nextWaitingHint": "Перейти до наступного термінала, якому потрібна ваша увага",
     "palettePanes": "Панелі термінала",
-    "startAgent": "Запустити {agent}"
+    "startAgent": "Запустити {agent}",
+    "blockExit": "Код виходу {code}",
+    "blockOk": "Успішно",
+    "blockCopyCommand": "Копіювати команду",
+    "blockCopyOutput": "Копіювати вивід",
+    "blockRerun": "Запустити знову",
+    "rerunBusy": "Дочекайтеся завершення поточної команди",
+    "rerunMultiline": "Багаторядкові команди звідси перезапустити не можна",
+    "rerunNoCommand": "Ця оболонка не повідомляє текст команди",
+    "copyLastOutput": "Копіювати останній вивід",
+    "outputCopied": "Вивід скопійовано",
+    "commandCopied": "Команду скопійовано",
+    "noOutputYet": "Ще немає виводу завершеної команди",
+    "scFailedJump": "Попередня / наступна невдала команда",
+    "openFilesIn": "Відкривати файли в",
+    "openFilesInHint": "Натисніть посилання на файл у виводі (src/app.ts:12), щоб відкрити його на цьому рядку.",
+    "editorSystem": "Типово в системі",
+    "portOpenBrowser": "Відкрити в браузері",
+    "portOpenApiClient": "Відкрити в API-клієнті",
+    "portCopyUrl": "Копіювати URL",
+    "portUrlCopied": "URL скопійовано",
+    "portsMore": "+{count}",
+    "changesPanel": "Зміни репозиторію",
+    "changesTab": "Зміни",
+    "commitsTab": "Коміти",
+    "hideChanges": "Сховати зміни",
+    "noChanges": "У цьому репозиторії немає змін.",
+    "noCommits": "Комітів ще немає.",
+    "notARepo": "Ця тека проєкту не є репозиторієм git.",
+    "refresh": "Оновити",
+    "expandAll": "Розгорнути всі теки",
+    "collapseAll": "Згорнути всі теки",
+    "staged": "В індексі",
+    "moreFiles": "і ще {count}",
+    "switchBranchHint": "Вводить git switch в активному терміналі",
+    "linesAdded": "Додано",
+    "linesDeleted": "Видалено",
+    "statusModified": "Змінено",
+    "statusAdded": "Додано",
+    "statusDeleted": "Видалено",
+    "statusRenamed": "Перейменовано",
+    "statusUntracked": "Не відслідковується",
+    "statusConflict": "Конфлікт",
+    "openInFinder": "Показати у Finder",
+    "openIn": "Відкрити в {app}",
+    "openInPick": "Відкрити в…",
+    "prTab": "Пул-реквест",
+    "prOpen": "Відкритий",
+    "prMerged": "Злитий",
+    "prClosed": "Закритий",
+    "prChecks": "{passed} успішно · {failed} з помилкою · {pending} в очікуванні",
+    "prConflicting": "Конфліктує з базовою гілкою",
+    "prOpenPage": "Відкрити сторінку пул-реквесту",
+    "createPr": "Створити PR",
+    "mergePr": "Злити PR",
+    "mergeCommit": "Коміт злиття",
+    "squashMerge": "Стиснути й злити",
+    "rebaseMerge": "Перебазувати й злити",
+    "prCommandHint": "Пише команду gh в активному терміналі",
+    "gitActions": "Дії Git",
+    "pull": "Отримати",
+    "push": "Надіслати",
+    "pullAndPush": "Отримати й надіслати",
+    "updateFrom": "Оновити з {branch}",
+    "mergeLocally": "Злити локально",
+    "viewPr": "Переглянути PR",
+    "archiveWorkspace": "Архівувати завдання",
+    "searchTitle": "Пошук",
+    "promptTitle": "Надіслати запит",
+    "promptHint": "Напишіть запит агентові, не переходячи в його панель. Зайнята панель отримає його, коли завершить хід.",
+    "promptTarget": "Панель агента",
+    "promptPlaceholder": "Що він має зробити?",
+    "promptSend": "Надіслати",
+    "promptSendWhenIdle": "Надіслати, коли звільниться",
+    "promptQueued": "Утримується, доки панель не звільниться",
+    "promptWaiting": "Для цієї панелі вже чекає запит.",
+    "promptCancelQueued": "Скасувати",
+    "promptNoAgents": "У жодній панелі ще не запущено агента.",
+    "mentionHint": "Введіть @, щоб вставити файл, останню невдалу команду, збережений запит або таблицю.",
+    "mentionFailed": "команда, яка щойно завершилася помилкою",
+    "mentionNone": "Нічого не знайдено.",
+    "askAgent": "Запитати агента",
+    "commentToAgent": "Надіслати коментар агентові",
+    "blockFixWithAgent": "Доручити виправлення агентові",
+    "searchBody": "Знайдіть відкриту вкладку, знову відкрийте закриту або пошукайте у файлах цього проєкту.",
+    "searchPlaceholder": "Введіть запит",
+    "searchWorkspaces": "Вкладки",
+    "schedules": "Розклади",
+    "schedulesTitle": "Розклади для {name}",
+    "schedulesBody": "Розклад відкриває вкладку й запускає свою команду в задану годину, поки «Робочі простори» відкриті. Після виходу з програми нічого не запускається.",
+    "schedulesEmpty": "Розкладів ще немає.",
+    "scheduleTime": "Час",
+    "scheduleEveryDay": "Щодня",
+    "scheduleEvery": "Кожні, у хвилинах",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Кожні {minutes} хв",
+    "scheduleWorktree": "У власному worktree",
+    "scheduleRunNow": "Запустити зараз",
+    "repeatPrompt": "Повторювати запит…",
+    "repeatPromptBody": "Надсилати той самий запит у цю панель кожні кілька хвилин. Такт надходить лише між ходами і припиняється, коли панель закрито.",
+    "repeatUntil": "Зупинити через, у годинах",
+    "scheduleRanAt": "Запуск {when}",
+    "scheduleRanOk": "Запуск {when} · успішно",
+    "scheduleRanFailed": "Запуск {when} · код виходу {code}",
+    "scheduleToggle": "Запускати {name} за розкладом",
+    "usageTitle": "Використання агента",
+    "usageTooltip": "{agent}: використано {percent} ліміту за {window}, скидання через {when}",
+    "searchIgnoreCase": "Ігнорувати регістр",
+    "searchRegex": "Регулярний вираз",
+    "prState": "Pull request: {state}",
+    "searchFiles": "У файлах",
+    "historySection": "Нещодавно закриті",
+    "searchNoResults": "Нічого не знайдено",
+    "searchHint": "Нещодавно закриті вкладки з'являться тут.",
+    "clearHistory": "Очистити історію",
+    "filesTab": "Файли",
+    "sortBy": "Сортувати за",
+    "sortName": "Назва",
+    "sortModified": "Дата зміни",
+    "newFile": "Новий файл",
+    "newFolder": "Нова тека",
+    "showHidden": "Показати приховані файли",
+    "hideHidden": "Сховати приховані файли",
+    "emptyFolder": "Порожня тека",
+    "unsaved": "Не збережено",
+    "save": "Зберегти",
+    "lineCount": "{count, plural, few {# рядки} many {# рядків} one {# рядок} other {# рядка}}",
+    "lineCol": "Ряд {line}, Кол {col}",
+    "fileLoading": "Завантаження…",
+    "fileTooLarge": "Цей файл завеликий, щоб відкрити його тут.",
+    "fileBinary": "Цей файл двійковий.",
+    "openExternally": "Відкрити у типовій програмі",
+    "fileChangedOnDisk": "Файл змінився на диску. Збережіть ще раз, щоб перезаписати його.",
+    "closeUnsavedBody": "У цьому файлі є незбережені зміни. Після закриття їх буде втрачено.",
+    "stage": "До індексу",
+    "unstage": "З індексу",
+    "discardFile": "Скасувати зміни",
+    "discardBody": "Скасувати ваші зміни у {file}? Це не можна повернути.",
+    "discardUntrackedBody": "Вилучити {file}? Git його не відстежує, тож це не можна повернути.",
+    "stagedSection": "В індексі ({count})",
+    "unstagedSection": "Поза індексом ({count})",
+    "commitMessage": "Повідомлення коміту",
+    "commitStaged": "{count, plural, few {Закомітити # файли} many {Закомітити # файлів} one {Закомітити # файл} other {Закомітити # файла}}",
+    "committed": "Закомічено {sha}",
+    "nothingStaged": "Спершу додайте файл в індекс",
+    "diffView": "Відмінності"
   }
 }

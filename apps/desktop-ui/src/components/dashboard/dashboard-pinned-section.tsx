@@ -1,9 +1,9 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/lib/nav'
 import { useRef, useState } from 'react'
 import { ChevronDown, Pin } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useTranslations } from 'use-intl'
 import { Button } from '@/components/ui/button'
 import { usePinnedToolsHydrated } from '@/store/pinned-tools-store'
 import { ToolContext, ToolGlyph, ToolPin } from './dashboard-tool-card'

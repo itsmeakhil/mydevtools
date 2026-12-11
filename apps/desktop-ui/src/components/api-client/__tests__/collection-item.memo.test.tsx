@@ -1,4 +1,4 @@
-jest.mock("next-intl", () => ({ useTranslations: () => (k: string) => k }))
+jest.mock("use-intl", () => ({ useTranslations: () => (k: string) => k }))
 
 // This test file validates that CollectionItem is memoized with proper prop comparison.
 // It verifies the memo comparator behavior by directly testing the compare function

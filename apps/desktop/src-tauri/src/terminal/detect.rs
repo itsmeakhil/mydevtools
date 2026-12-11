@@ -39,6 +39,9 @@ pub struct Manifest {
 
 #[derive(Deserialize)]
 struct Rule {
+    /// Rule name from the manifest; what `answers.toml` keys its buttons by.
+    #[serde(default)]
+    id: String,
     state: Option<State>,
     #[serde(default)]
     priority: i32,
@@ -112,9 +115,20 @@ pub struct Screen<'a> {
     pub progress: &'a str,
 }
 
+/// What the screen matched: the state to report, and the rule that won (empty when no rule
+/// matched at all, i.e. a known agent sitting at its prompt).
+pub struct Match<'a> {
+    pub state: State,
+    pub rule: &'a str,
+}
+
 impl Manifest {
+    pub fn state(&self, s: &Screen) -> Option<State> {
+        self.detect(s).map(|m| m.state)
+    }
+
     /// `None` when the winning rule says the screen isn't live state (a transcript viewer).
-    pub fn detect(&self, s: &Screen) -> Option<State> {
+    pub fn detect(&self, s: &Screen) -> Option<Match<'_>> {
         let mut best: Option<&Rule> = None;
         for r in &self.rules {
             // Ties go to the earlier rule.
@@ -128,9 +142,9 @@ impl Manifest {
         }
         match best {
             // A known agent with nothing on screen to say otherwise sits at its prompt.
-            None => Some(State::Idle),
+            None => Some(Match { state: State::Idle, rule: "" }),
             Some(r) if r.skip_state_update => None,
-            Some(r) => Some(r.state.unwrap_or(State::Unknown)),
+            Some(r) => Some(Match { state: r.state.unwrap_or(State::Unknown), rule: &r.id }),
         }
     }
 }
@@ -158,6 +172,60 @@ pub fn identify(cmdline: &str) -> Option<&'static Manifest> {
 fn program_name(word: &str) -> String {
     let base = word.trim_matches(|c| c == '"' || c == '\'').rsplit('/').next().unwrap_or(word).to_lowercase();
     [".js", ".mjs", ".cjs"].iter().find_map(|s| base.strip_suffix(s)).map(str::to_string).unwrap_or(base)
+}
+
+/// A command name the probe may look up: the app's own PATH is not the pane's, so the
+/// lookup runs in a login shell and the name goes into a script. Nothing but a plain
+/// command name is allowed there.
+fn probe_name_ok(name: &str) -> bool {
+    (1..=32).contains(&name.len())
+        && name.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_')
+}
+
+/// `sh` script printing each of `names` a login shell can run, one per line.
+fn probe_script(names: &[String]) -> String {
+    let list = names.join(" ");
+    format!("for c in {list}; do command -v \"$c\" >/dev/null 2>&1 && printf '%s\\n' \"$c\"; done")
+}
+
+/// The names in `out` that were asked for, in the order they were asked (the shell may
+/// print anything; only the answers we recognise count).
+fn probe_result(out: &str, asked: &[String]) -> Vec<String> {
+    let found: Vec<&str> = out.lines().map(str::trim).collect();
+    asked.iter().filter(|n| found.contains(&n.as_str())).cloned().collect()
+}
+
+/// Of `names`, the agent CLIs a new pane could actually run. Resolved through the user's
+/// login shell, because the app's `PATH` is not the pane's; 3 s cap, and an empty answer
+/// is not cached, so installing an agent while the app runs is picked up.
+///
+/// ponytail: one cache for the whole launch, keyed by nothing — the menu always asks for
+/// the same list. Key it by the list if a second caller ever asks for a different one.
+#[tauri::command]
+pub async fn terminal_agents_installed(names: Vec<String>) -> Vec<String> {
+    static CACHE: std::sync::Mutex<Option<Vec<String>>> = std::sync::Mutex::new(None);
+    if let Some(hit) = CACHE.lock().unwrap().clone() {
+        return hit;
+    }
+    let asked: Vec<String> = names.into_iter().filter(|n| probe_name_ok(n)).collect();
+    if asked.is_empty() {
+        return vec![];
+    }
+    let shell = std::env::var("SHELL").unwrap_or_else(|_| "/bin/sh".into());
+    let run = tokio::process::Command::new(shell)
+        .args(["-lc", &probe_script(&asked)])
+        .stdin(std::process::Stdio::null())
+        .output();
+    let out = match tokio::time::timeout(std::time::Duration::from_secs(3), run).await {
+        Ok(Ok(o)) => String::from_utf8_lossy(&o.stdout).into_owned(),
+        // A login shell that hangs, fails or is missing: no answer, and nothing cached.
+        _ => return vec![],
+    };
+    let found = probe_result(&out, &asked);
+    if !found.is_empty() {
+        *CACHE.lock().unwrap() = Some(found.clone());
+    }
+    found
 }
 
 /// Full command line of a process, via `ps` (run once per new foreground job).
@@ -254,8 +322,19 @@ impl Pane {
         }
         self.dirty = false;
         let text = self.screen.screen().contents();
-        let state = agent.detect(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
+        let state = agent.state(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
         self.transition(state)
+    }
+
+    /// The agent and rule matching the screen **as it is now**, re-detected rather than read
+    /// from the last poll: what answering a prompt must agree with, so there is no gap
+    /// between seeing a prompt and sending a key for it. `None` when no agent is in front or
+    /// no rule matched (the agent is at its prompt, nothing to answer).
+    pub fn detect_now(&self) -> Option<(&'static str, &'static str, State)> {
+        let agent = self.agent?;
+        let text = self.screen.screen().contents();
+        let m = agent.detect(&Screen { text: &text, title: &self.title, progress: &self.progress })?;
+        (!m.rule.is_empty()).then_some((agent.id.as_str(), m.rule, m.state))
     }
 
     fn transition(&mut self, state: State) -> Option<TermStatus> {
@@ -421,7 +500,12 @@ mod tests {
     }
 
     fn detect(id: &str, text: &str, title: &str) -> Option<State> {
-        agent(id).detect(&Screen { text, title, progress: "" })
+        agent(id).state(&Screen { text, title, progress: "" })
+    }
+
+    /// The rule a screen matches, as `answers.toml` names them.
+    fn rule(id: &str, text: &str) -> Option<&'static str> {
+        agent(id).detect(&Screen { text, title: "", progress: "" }).map(|m| m.rule)
     }
 
     #[test]
@@ -459,7 +543,7 @@ line_regex = ["^exact line$"]
 "#,
         )
         .unwrap();
-        let d = |t: &str| m.detect(&Screen { text: t, title: "", progress: "" });
+        let d = |t: &str| m.state(&Screen { text: t, title: "", progress: "" });
         assert_eq!(d("match win"), Some(State::Working));
         assert_eq!(d("match fallback"), Some(State::Working));
         assert_eq!(d("match win blocked"), Some(State::Idle));
@@ -497,6 +581,24 @@ line_regex = ["^exact line$"]
         assert_eq!(detect("codex", "• Working (12s • esc to interrupt)\n\n› ", ""), Some(State::Working));
     }
 
+    /// `answers.toml` keys its buttons by rule id, so the id a screen matches is part of the
+    /// contract, not an internal detail.
+    #[test]
+    fn rule_ids_reach_the_caller() {
+        let bash = "Bash command\n\n  rm -rf build\n\nDo you want to proceed?\n❯ 1. Yes\n  2. Yes, and don't ask again\n  3. No, and tell Claude what to do differently (esc)";
+        assert_eq!(rule("claude", bash), Some("bash_permission_prompt"));
+        let edit = "─────────\nEdit file\n\nDo you want to proceed?\n❯ 1. Yes\n  2. No (esc to cancel)";
+        assert_eq!(rule("claude", edit), Some("generic_permission_prompt"));
+        // At its prompt nothing matched, so there is no rule and nothing to answer.
+        assert_eq!(rule("claude", "> Try \"fix the login bug\""), Some(""));
+        // Every rule in every bundled manifest carries an id (ours or herdr's).
+        for m in MANIFESTS.iter() {
+            for r in &m.rules {
+                assert!(!r.id.is_empty(), "{}: a rule has no id", m.id);
+            }
+        }
+    }
+
     #[test]
     fn identify_from_command_lines() {
         let id = |c| identify(c).map(|m| m.id.as_str());
@@ -519,6 +621,38 @@ line_regex = ["^exact line$"]
         assert_eq!(p.tail(40), "");
         p.feed(b"a\r\nb\r\n\r\nc\r\n");
         assert_eq!(p.tail(2), "b\nc");
+    }
+
+    #[test]
+    fn probe_refuses_anything_but_a_command_name() {
+        for ok in ["claude", "cursor-agent", "gh2", "my_agent"] {
+            assert!(probe_name_ok(ok), "{ok}");
+        }
+        for bad in ["", "rm -rf /", "a;b", "$(x)", "../claude", "Claude", &"a".repeat(33)] {
+            assert!(!probe_name_ok(bad), "{bad:?}");
+        }
+    }
+
+    #[test]
+    fn probe_reads_back_only_what_it_asked_for() {
+        let asked = ["claude".to_string(), "codex".to_string(), "gemini".to_string()];
+        let out = "codex\nsomething-else\n  claude  \n";
+        // Asked order, not the shell's, and unknown lines are dropped.
+        assert_eq!(probe_result(out, &asked), vec!["claude".to_string(), "codex".to_string()]);
+        assert!(probe_result("", &asked).is_empty());
+        assert!(probe_script(&asked).contains("for c in claude codex gemini;"));
+    }
+
+    /// The script is what a real `sh` runs, so check it against one.
+    #[test]
+    fn probe_script_finds_commands_in_a_shell() {
+        let asked = ["ls".to_string(), "definitely-not-a-command-xyz".to_string()];
+        let out = std::process::Command::new("/bin/sh")
+            .args(["-c", &probe_script(&asked)])
+            .output()
+            .unwrap();
+        let found = probe_result(&String::from_utf8_lossy(&out.stdout), &asked);
+        assert_eq!(found, vec!["ls".to_string()]);
     }
 
     #[test]

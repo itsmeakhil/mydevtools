@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { useTranslations } from "next-intl";
+import { activateProps } from "@/lib/a11y"
+import { useTranslations } from "use-intl";
 import { IconChevronRight, IconChevronDown } from '@tabler/icons-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -84,7 +85,10 @@ export const JsonTree = React.memo(function JsonTree({ data, label, isLast = tru
                     "flex items-center hover:bg-foreground/[0.03] px-1 rounded-sm cursor-default select-none",
                     isEmpty && "cursor-default"
                 )}
-                onClick={() => !isEmpty && setIsExpanded(!isExpanded)}
+                {...activateProps(() => setIsExpanded(!isExpanded), {
+                    disabled: isEmpty,
+                    pressed: isEmpty ? undefined : isExpanded,
+                })}
             >
                 <div style={{ paddingLeft: `${level * 16}px` }} className="flex items-center">
                     {!isEmpty && (

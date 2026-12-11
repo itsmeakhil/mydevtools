@@ -24,6 +24,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { useTranslations } from "use-intl";
 import {
   useWorkspaceMembers,
   memberLabel,
@@ -46,12 +47,13 @@ export function AssigneeAvatar({
   size?: keyof typeof SIZES;
   className?: string;
 }) {
+  const t = useTranslations("Tasks.assignee");
   const s = SIZES[size];
   if (!member) {
     return (
       <UserCircle2
         className={cn(s.icon, "text-muted-foreground/50", className)}
-        aria-label="Unassigned"
+        aria-label={t("unassigned")}
       />
     );
   }
@@ -83,6 +85,7 @@ export function AssigneePicker({
   disabled,
   size = "sm",
 }: AssigneePickerProps) {
+  const t = useTranslations("Tasks.assignee");
   const [open, setOpen] = useState(false);
   const { members, isLoading, isShared } = useWorkspaceMembers();
   const current = members.find((m) => m.uid === assigneeUid);
@@ -107,7 +110,7 @@ export function AssigneePicker({
           disabled={disabled}
           onClick={(e) => e.stopPropagation()}
           className={cn("h-auto p-0.5 rounded-full hover:bg-muted", disabled && "cursor-default")}
-          aria-label={current ? `Assigned to ${memberLabel(current)}` : "Assign"}
+          aria-label={current ? t("assignedTo", { name: memberLabel(current) }) : t("assign")}
         >
           <TooltipProvider>
             <Tooltip>
@@ -117,7 +120,7 @@ export function AssigneePicker({
                 </span>
               </TooltipTrigger>
               <TooltipContent>
-                {current ? memberLabel(current) : "Unassigned"}
+                {current ? memberLabel(current) : t("unassigned")}
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -125,13 +128,13 @@ export function AssigneePicker({
       </PopoverTrigger>
       <PopoverContent className="w-56 p-0" align="end" onClick={(e) => e.stopPropagation()}>
         <Command>
-          <CommandInput placeholder="Assign to…" className={s.text} />
+          <CommandInput placeholder={t("assignTo")} className={s.text} />
           <CommandList>
-            <CommandEmpty>{isLoading ? "Loading…" : "No members found."}</CommandEmpty>
+            <CommandEmpty>{isLoading ? t("loading") : t("noMembers")}</CommandEmpty>
             <CommandGroup>
               <CommandItem value="unassigned" onSelect={() => select(null)}>
                 <UserX className="mr-2 h-4 w-4 text-muted-foreground" />
-                <span className="flex-1">Unassigned</span>
+                <span className="flex-1">{t("unassigned")}</span>
                 {!assigneeUid && <Check className="h-4 w-4" />}
               </CommandItem>
               {members.map((m) => (

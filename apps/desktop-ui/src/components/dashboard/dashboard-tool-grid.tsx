@@ -1,7 +1,7 @@
 'use client'
 
-import Link from 'next/link'
-import { useTranslations } from 'next-intl'
+import { Link } from '@/lib/nav'
+import { useTranslations } from 'use-intl'
 import { cn } from '@/lib/utils'
 import { searchGridId, searchRowId } from './dashboard-search-bar'
 import { ToolCard, ToolGlyph, ToolPin } from './dashboard-tool-card'

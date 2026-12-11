@@ -1,8 +1,9 @@
 import * as React from "react"
 
 /**
- * Commands for the visible tool. Background tabs stay mounted, so callers
- * register a group only while their route is active.
+ * Commands a component adds to the ⌘K palette (shown above Recent while it is
+ * mounted). Keyed by owner: the open tool page registers one group, and a host
+ * mounted for the whole app can register another at the same time.
  */
 export interface PaletteAction {
     id: string
@@ -18,33 +19,50 @@ export interface PaletteAction {
 export interface PaletteActionGroup {
     heading: string
     actions: PaletteAction[]
+    /** Long lists (e.g. notes): show only once something is typed. */
+    searchOnly?: boolean
 }
 
-let current: PaletteActionGroup | null = null
+const groups = new Map<string, PaletteActionGroup>()
+/** Cached so useSyncExternalStore sees the same array until a group changes. */
+let snapshot: PaletteActionGroup[] = []
 const listeners = new Set<() => void>()
-const emit = () => listeners.forEach((l) => l())
+const changed = () => {
+    snapshot = [...groups.values()]
+    listeners.forEach((l) => l())
+}
 
 function subscribe(listener: () => void) {
     listeners.add(listener)
     return () => { listeners.delete(listener) }
 }
 
-/** Register a memoized group for the active route, or null for a background tab. */
-export function usePaletteActions(group: PaletteActionGroup | null): void {
-    React.useEffect(() => {
-        if (!group) return
-        current = group
-        emit()
-        return () => {
-            if (current === group) {
-                current = null
-                emit()
-            }
-        }
-    }, [group])
+const EMPTY: PaletteActionGroup[] = []
+
+/** Register `group` under `owner`; the returned function takes it away again. */
+export function registerPaletteActions(owner: string, group: PaletteActionGroup): () => void {
+    groups.set(owner, group)
+    changed()
+    return () => {
+        // A newer group for the same owner has already replaced this one.
+        if (groups.get(owner) !== group) return
+        groups.delete(owner)
+        changed()
+    }
 }
 
-/** The palette's view of the registered group. */
-export function useRegisteredPaletteActions(): PaletteActionGroup | null {
-    return React.useSyncExternalStore(subscribe, () => current, () => null)
+/** The registered groups, in the order they registered. */
+export const paletteGroups = (): PaletteActionGroup[] => snapshot
+
+/** Register `group` under `owner` while the calling component is mounted. Memoize `group`. */
+export function usePaletteActions(owner: string, group: PaletteActionGroup | null): void {
+    React.useEffect(() => {
+        if (!group) return
+        return registerPaletteActions(owner, group)
+    }, [owner, group])
+}
+
+/** The palette's view of the registered groups, in the order they registered. */
+export function useRegisteredPaletteActions(): PaletteActionGroup[] {
+    return React.useSyncExternalStore(subscribe, () => snapshot, () => EMPTY)
 }

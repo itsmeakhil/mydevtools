@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 import { IconAlertTriangle, IconDatabase, IconPlus } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";

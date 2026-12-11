@@ -81,7 +81,7 @@ export const comparisonPages: ComparisonPage[] = [
       'JSONFormatter.org is useful for focused JSON formatting. MyDevTools includes JSON formatting as part of a broader all-in-one desktop developer toolkit for API, database, security, and productivity workflows.',
     competitor: 'JSONFormatter.org',
     toolSlug: 'json-formatter',
-    primaryCta: { href: '/tools/json-formatter', label: 'Try JSON Formatter' },
+    primaryCta: { href: '/tools/json-formatter', label: 'Try JSON Studio' },
     sections: [
       {
         title: 'Choose JSONFormatter.org when',
@@ -117,7 +117,7 @@ export const comparisonPages: ComparisonPage[] = [
     faqs: [
       {
         q: 'Does MyDevTools include a JSON formatter?',
-        a: 'Yes. MyDevTools includes a JSON formatter/editor plus a JSON visualizer and API client.',
+        a: 'Yes. JSON Studio in MyDevTools formats, repairs, and validates JSON, and also shows it as a tree, graph, table, or chart, alongside the API client.',
       },
       {
         q: 'Is MyDevTools only for JSON?',

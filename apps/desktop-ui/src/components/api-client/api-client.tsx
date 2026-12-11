@@ -15,6 +15,7 @@ import { OfflineIndicator } from "./offline-indicator"
 import { putCachedResponse, getCachedResponse } from "@/lib/cache/response-cache"
 import { registerApiClientServiceWorker } from "@/lib/sw/register-api-client-sw"
 import { listenForExtensionImports, capturedToTab } from "@/lib/extension/listen"
+import { onApiClientHandoff, takeApiClientHandoff } from "@/lib/api-client/handoff"
 import { recordExchange } from "@/lib/recorder/traffic-recorder"
 import type { RequestSettings, SavedExample } from "./types"
 import { HelpShortcutsDialog } from "./help-shortcuts-dialog"
@@ -23,12 +24,12 @@ import { parseCurlCommand } from "@/utils/curl-parser"
 import { generateCode } from "./generate-code"
 import { mapStrings, RUN_REQUEST } from "@/lib/terminal/request-curl"
 import { isDesktop } from "@/lib/desktop/is-desktop"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname, useRouter } from "@/lib/nav"
 import { openInTerminal } from "@/lib/terminal/open-in-terminal"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { CollectionsSidebar } from "./collections/collections-sidebar"
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 import {
     RequestMethod,
     ApiRequestState,
@@ -41,7 +42,7 @@ import {
     type ApiResponse,
 } from "./types"
 import type { ScriptContext } from "./workers/scripts-runner.worker"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import { useWorkbenchWidth } from "@/components/tools/use-workbench-width"
 import { Button } from "@/components/ui/button"
@@ -74,6 +75,9 @@ import { useEnvironmentsState, useEnvironmentsActions } from "./context/environm
 import { useHistoryState, useHistoryActions } from "./context/history-context"
 import { isMacPlatform, matchShortcut, shortcutHint, type ShortcutId } from "@/lib/api-client/shortcuts"
 import { usePaletteActions, type PaletteAction } from "@/lib/palette-actions"
+import { responsePrompt } from "@/lib/api-client/ask-agent-response"
+import { openPromptBox } from "@/lib/terminal/prompt-open"
+import { useMasterKeyStore } from "@/store/master-key-store"
 
 const EnvironmentManager = dynamic(
     () => import("./environment-manager").then(m => ({ default: m.EnvironmentManager })),
@@ -173,6 +177,16 @@ function ApiClientInner() {
         appendTab({ ...tab, name: API_CLIENT_IMPORTED_TAB_NAME, ...capturedToTab(captured) })
         toast.success(t("toolbar.extensionImported", { method: captured.method, url: captured.url }))
     }), [appendTab, t])
+
+    /** Terminal port chips: open the handed-over URL as a new tab (on mount, and whenever one arrives). */
+    React.useEffect(() => {
+        const take = () => {
+            const r = takeApiClientHandoff()
+            if (r) appendTab({ ...createNewTab(), name: r.name, ...capturedToTab({ method: r.method, url: r.url }) })
+        }
+        take()
+        return onApiClientHandoff(take)
+    }, [appendTab])
 
     /** Rehydrate the active tab's response from IndexedDB if missing.
      *  Bodies are stripped from localStorage tabs to dodge the 5MB quota; this
@@ -297,6 +311,22 @@ function ApiClientInner() {
         return vars
     }, [globalVariables, activeCollection, activeEnvironmentVariables, secretVariables])
     const openSaveExample = React.useCallback(() => setSaveExampleOpen(true), [])
+
+    /** Hands this response to the prompt box, with the request's own secrets masked out. */
+    const askAgentAboutResponse = () => {
+        const res = activeTab.response
+        if (!res) return
+        void responsePrompt(
+            {
+                name: activeTab.name,
+                method: activeTab.method,
+                url: activeTab.url,
+                texts: [activeTab.url, JSON.stringify({ headers: activeTab.headers, body: activeTab.body, auth: activeTab.auth })],
+            },
+            { status: res.status, statusText: res.statusText, body: res.body },
+            useMasterKeyStore.getState().encryptionKey,
+        ).then((text) => openPromptBox({ text }))
+    }
 
     // Scroll position memory for mobile panel toggle
     const scrollMemory = React.useRef<{ request: number; response: number }>({ request: 0, response: 0 })
@@ -1381,7 +1411,7 @@ function ApiClientInner() {
             ],
         }
     }, [t, tNav, tNet, tPlugins, isMac, runShortcut, addTab, duplicateTab, environments, setActiveEnvId, handleRunInTerminal])
-    usePaletteActions(toolActive ? paletteGroup : null)
+    usePaletteActions("api-client", toolActive ? paletteGroup : null)
 
     // Desktop request column — reused whether it sits full-width (no response yet)
     // or inside the resizable split (once a response exists / is loading).
@@ -1783,7 +1813,7 @@ function ApiClientInner() {
                                     onScroll={(e) => { scrollMemory.current.response = (e.target as HTMLDivElement).scrollTop }}
                                 >
                                     <div className="h-full min-h-0 p-4">
-                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} />
+                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
                                     </div>
                                 </div>
                             </>
@@ -1800,7 +1830,7 @@ function ApiClientInner() {
                                         <ResizableHandle className="hover:bg-primary/40 transition-colors" />
                                         <ResizablePanel id="response" order={2} defaultSize={50} minSize={30} className="flex flex-col h-full">
                                             <div className="p-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
-                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} />
+                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
                                             </div>
                                         </ResizablePanel>
                                     </>

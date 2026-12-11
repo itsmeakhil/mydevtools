@@ -1,6 +1,6 @@
 "use client"
 
-import dynamic from 'next/dynamic'
+import { dynamic } from "@/lib/lazy"
 
 // Skeleton component shown while Monaco loads
 const MonacoSkeleton = () => (
@@ -12,11 +12,16 @@ const MonacoSkeleton = () => (
     </div>
 )
 
-// Dynamically import Monaco Editor (reduces initial bundle by ~3MB)
-const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
-    ssr: false,
-    loading: () => <MonacoSkeleton />,
-})
+// Dynamically import Monaco Editor (reduces initial bundle by ~3MB).
+// monaco-setup first and in the same chunk: it points the loader at the
+// bundled Monaco, and must run before the editor module reads its config.
+const MonacoEditor = dynamic(
+    () => import('@/lib/monaco-setup').then(() => import('@monaco-editor/react')),
+    {
+        ssr: false,
+        loading: () => <MonacoSkeleton />,
+    }
+)
 
 export default MonacoEditor
 export { MonacoSkeleton }

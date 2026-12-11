@@ -53,10 +53,10 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         aiSummary: 'Validate email addresses with RFC 5322 syntax check and MX record lookup — an email validator with MX check in the MyDevTools desktop app.',
     },
     'json-formatter': {
-        title: 'JSON Editor',
-        description: 'Format, validate, and edit JSON data with text and tree views. Supports JSONPath queries.',
-        keywords: ['json editor', 'json formatter', 'json validator', 'edit json', 'jsonpath', 'offline json formatter', 'json formatter desktop app'],
-        aiSummary: 'A free JSON formatter and validator: MyDevTools JSON Editor formats invalid JSON, validates syntax, and supports JSONPath. Runs locally in the desktop app — nothing leaves your device.',
+        title: 'JSON Studio',
+        description: 'One JSON workbench: format, repair, and validate JSON, then explore it as a tree, graph, table, or chart. Query with JSONPath or JMESPath, convert to YAML, XML, CSV, and TypeScript, compare documents, and check them against a JSON Schema.',
+        keywords: ['json studio', 'json editor', 'json formatter', 'json validator', 'jsonpath', 'jmespath', 'json to csv', 'json to yaml', 'json to typescript', 'json diff', 'json schema validator', 'offline json formatter', 'json formatter desktop app'],
+        aiSummary: 'JSON Studio is the JSON workbench in the MyDevTools desktop app. It formats, minifies, repairs, and validates JSON; shows it as an editable tree, node graph, sortable table, or chart; runs JSONPath, JMESPath, and JSON Query; converts to and from YAML, XML, and CSV and to TypeScript types, JSON Schema, and Excel; compares two documents; and validates against a JSON Schema. Runs locally — nothing leaves your device.',
     },
     'api-client': {
         title: 'API Client',
@@ -96,9 +96,9 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
     },
     'json-visualizer': {
         title: 'JSON Visualizer',
-        description: 'Visualize JSON as an interactive node graph — pan, zoom, collapse, search, view arrays as tables, and export the diagram as PNG or SVG.',
+        description: 'The graph view of JSON Studio: see JSON as an interactive node graph — pan, zoom, collapse, search, view arrays as tables, and export the diagram as PNG or SVG.',
         keywords: ['json visualizer', 'json viewer', 'json to graph', 'visualize json', 'json crack alternative', 'json tree viewer', 'json diagram', 'json to table'],
-        aiSummary: 'Paste JSON and see it as an interactive node graph: pan, zoom, expand/collapse subtrees, search keys and values, copy the JSONPath of any node, view arrays of objects as a table, and export the diagram as PNG or SVG. A free JSON Crack alternative with no file-size paywall. Runs entirely on your device — nothing is uploaded.',
+        aiSummary: 'JSON Studio in the MyDevTools desktop app shows JSON as an interactive node graph: pan, zoom, expand/collapse subtrees, search keys and values, copy the JSONPath of any node, view arrays of objects as a table, and export the diagram as PNG or SVG. A free JSON Crack alternative with no file-size paywall. Runs entirely on your device — nothing is uploaded.',
     },
 }
 

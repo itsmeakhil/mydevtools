@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MyDevTools</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="manifest" href="/manifest.json" />
+    <!-- The app ships its own dark theme; stop Dark Reader re-painting it. -->
+    <meta name="darkreader-lock" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="white" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="black" />
+    <!-- Pre-paint. A classic script, so it runs to completion before the module
+         entry below and before the first frame. Everything here is something
+         React cannot do without flashing the wrong thing first:
+           - the accent scale (cached by hooks/use-color-theme.tsx)
+           - the theme class + color-scheme. next-themes ships a blocking
+             ThemeScript for this, but it returns null in the browser and only
+             ever reached the page through Next's prerender.
+           - <html lang/dir>, because the locale lives in localStorage
+             (i18n/locales.ts) — without it an `ar` user sees one LTR frame.
+           - native macOS vibrancy (tauri.macos.conf.json), the Linux desktop
+             flag (layout rules in globals.css), and reduced transparency
+         The locale list is asserted against LOCALES in src/__tests__/prepaint.test.ts;
+         the behaviour of this whole script is executed there too. -->
+    <script>
+      try{var d=document.documentElement,s=localStorage;
+      var v=JSON.parse(s.getItem('app-color-theme-vars-v2')||'{}');for(var k in v)d.style.setProperty(k,v[k]);
+      var t=s.getItem('theme')||'dark';if(t==='system')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='light'&&t!=='dark')t='dark';
+      d.classList.add(t);d.style.setProperty('color-scheme',t);
+      var L='en fr es ar ca zh cs el de da af id fa ru it ja ko ms nb nl sv pl tr pt pt-BR vi uk'.split(' ');
+      var l=s.getItem('app-locale');if(L.indexOf(l)<0)l='en';
+      d.lang=l==='zh'?'zh-Hans':l;d.dir=(l==='ar'||l==='fa')?'rtl':'ltr';
+      var u=navigator.userAgent;if('__TAURI_INTERNALS__' in window){if(/Mac/.test(u))d.setAttribute('data-vibrancy','');if(/Linux/.test(u)&&!/Android/.test(u))d.setAttribute('data-linux-desktop','')}
+      if(s.getItem('app-reduce-transparency')==='1')d.setAttribute('data-reduce-transparency','')}catch(e){}
+    </script>
+  </head>
+  <body class="min-h-screen bg-background font-sans text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

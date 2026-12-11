@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect } from "react";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 
 import { isDesktop } from "@/lib/desktop/is-desktop";
@@ -13,16 +13,6 @@ import { useWorkspaceStore } from "@/store/workspace-store";
  */
 export function DesktopInit() {
   const t = useTranslations("SettingsPage.about");
-  useLayoutEffect(() => {
-    if (!isDesktop()) return;
-    // React can replace the exported document during hydration. Restore the
-    // platform styles applied by the pre-paint script on the original root.
-    const root = document.documentElement;
-    const userAgent = navigator.userAgent;
-    root.toggleAttribute("data-vibrancy", /Mac/.test(userAgent));
-    root.toggleAttribute("data-linux-desktop", /Linux/.test(userAgent) && !/Android/.test(userAgent));
-  }, []);
-
   useEffect(() => {
     if (!isDesktop()) return;
     // Hydrate the workspace store so encrypted tools (API keys, password

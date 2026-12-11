@@ -4,16 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "@/lib/desktop/api-fetch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { TableBody, TableHeader, TableRow } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
 import { IconAlertTriangle, IconDownload, IconSearch, IconX } from "@tabler/icons-react";
 import { toast } from "sonner";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import { QueryResult, SchemaInfo } from "./types";
 import type { AnySqlConfig } from "@/lib/data-explorer/sql-api";
 import { sqlBody } from "@/lib/sql-request";
 import { downloadFile } from "@/lib/desktop/save-file";
+import { cn } from "@/lib/utils";
 
 /**
  * A BLOB the server could not decode as text. Rust sends hex plus the true
@@ -26,6 +25,35 @@ export function formatBinary(value: unknown): string | null {
     if (typeof v.$binary !== "string" || typeof v.length !== "number") return null;
     const head = v.$binary.slice(0, 32);
     return `0x${head}${v.$binary.length > 32 ? "…" : ""} (${v.length} B)`;
+}
+
+function formatCell(value: unknown): string {
+    if (value === null || value === undefined) return "NULL";
+    if (typeof value === "object") return formatBinary(value) ?? JSON.stringify(value);
+    return String(value);
+}
+
+/** `h-7`. Only the first guess — rendered rows are measured. */
+const ROW_HEIGHT = 28;
+const INDEX_COL_WIDTH = 40;
+const MAX_COL_WIDTH = 300;
+
+/**
+ * Only the rows on screen are in the DOM, so the browser can no longer size a
+ * column from its content — it would resize as different rows scrolled in.
+ * ponytail: widths are estimated from the first 200 rows at ~7.5px per mono
+ * character; a wider value further down truncates (full text is in the cell's
+ * title). Resizable columns are the upgrade path.
+ */
+function columnWidths(result: QueryResult): number[] {
+    const sample = Math.min(result.rows.length, 200);
+    return result.columns.map((col, colIdx) => {
+        let chars = col.length + 3;
+        for (let r = 0; r < sample && chars < 40; r++) {
+            chars = Math.max(chars, formatCell(result.rows[r]?.[colIdx]).length);
+        }
+        return Math.min(MAX_COL_WIDTH, Math.max(96, Math.round(chars * 7.5) + 26));
+    });
 }
 
 interface ResultsTableProps {
@@ -48,8 +76,13 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
     const [saving, setSaving] = useState(false);
     const editInputRef = useRef<HTMLInputElement | null>(null);
 
+    // The caller builds `editable` inline, so the object is new on every render:
+    // key the fetch on what it holds, or each keystroke elsewhere re-reads the schema.
+    const editConfig = editable?.config;
+    const editSchema = editable?.schema;
+    const editTable = editable?.table;
     useEffect(() => {
-        if (!editable) return;
+        if (!editConfig || !editTable) return;
         let cancelled = false;
         (async () => {
             try {
@@ -57,7 +90,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                     method: "POST",
                     credentials: "include",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(sqlBody(editable.config)),
+                    body: JSON.stringify(sqlBody(editConfig)),
                 });
                 if (!res.ok) return;
                 const schema = (await res.json()) as SchemaInfo;
@@ -65,8 +98,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                 const pks = (schema.primaryKeys ?? [])
                     .filter(
                         (pk) =>
-                            pk.table_name === editable.table &&
-                            (!editable.schema || !pk.schema || pk.schema === editable.schema),
+                            pk.table_name === editTable &&
+                            (!editSchema || !pk.schema || pk.schema === editSchema),
                     )
                     .map((pk) => pk.column_name);
                 setPkCols(pks);
@@ -77,7 +110,7 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
         return () => {
             cancelled = true;
         };
-    }, [editable]);
+    }, [editConfig, editSchema, editTable]);
 
     useEffect(() => {
         if (editing) editInputRef.current?.focus();
@@ -95,14 +128,35 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
     };
 
     // Filter over effective (edited) values, carrying original indexes.
-    const indexedRows = result.rows.map((_, i) => i);
-    const filteredIdx = filter
-        ? indexedRows.filter((i) =>
-              result.columns.some((_, colIdx) =>
-                  String(cellValue(i, colIdx) ?? "").toLowerCase().includes(filter.toLowerCase()),
-              ),
-          )
-        : indexedRows;
+    const indexedRows = useMemo(() => result.rows.map((_, i) => i), [result.rows]);
+    const filteredIdx = useMemo(() => {
+        if (!filter) return indexedRows;
+        const needle = filter.toLowerCase();
+        return indexedRows.filter((i) =>
+            result.columns.some((_, colIdx) => {
+                const o = overrides[i];
+                const v = o && colIdx in o ? o[colIdx] : result.rows[i]?.[colIdx];
+                return String(v ?? "").toLowerCase().includes(needle);
+            }),
+        );
+    }, [filter, indexedRows, overrides, result.columns, result.rows]);
+
+    // Up to 5,000 rows come back; only the ones on screen are rendered.
+    const scrollRef = useRef<HTMLDivElement | null>(null);
+    const rowVirtualizer = useVirtualizer({
+        count: filteredIdx.length,
+        getScrollElement: () => scrollRef.current,
+        estimateSize: () => ROW_HEIGHT,
+        overscan: 12,
+    });
+    const virtualRows = rowVirtualizer.getVirtualItems();
+    const padTop = virtualRows.length > 0 ? virtualRows[0].start : 0;
+    const padBottom =
+        virtualRows.length > 0
+            ? rowVirtualizer.getTotalSize() - virtualRows[virtualRows.length - 1].end
+            : 0;
+    const colWidths = useMemo(() => columnWidths(result), [result]);
+    const tableWidth = INDEX_COL_WIDTH + colWidths.reduce((a, b) => a + b, 0);
 
     // Positions of the PK columns in this result. A PK missing from the
     // projection (`SELECT name FROM users`) leaves no way to identify a row.
@@ -185,12 +239,6 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
         downloadFile(blob, "query-results.csv");
     };
 
-    const formatCell = (value: unknown): string => {
-        if (value === null || value === undefined) return "NULL";
-        if (typeof value === "object") return formatBinary(value) ?? JSON.stringify(value);
-        return String(value);
-    };
-
     return (
         <div className="flex flex-col h-full bg-card">
             {/* Toolbar */}
@@ -239,10 +287,19 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
             )}
 
             {/* Table */}
-            <ScrollArea className="flex-1 min-h-0">
-                <div className="min-w-max">
-                    <table className="w-full text-xs border-collapse tabular-nums">
-                        <TableHeader className="sticky top-0 z-10 text-xs text-muted-foreground">
+            <div ref={scrollRef} className="flex-1 min-h-0 overflow-auto">
+                <div>
+                    <table
+                        className="min-w-full table-fixed text-xs border-collapse tabular-nums"
+                        style={{ width: tableWidth }}
+                    >
+                        <colgroup>
+                            <col style={{ width: INDEX_COL_WIDTH }} />
+                            {colWidths.map((w, colIdx) => (
+                                <col key={colIdx} style={{ width: w }} />
+                            ))}
+                        </colgroup>
+                        <thead className="sticky top-0 z-10 bg-muted text-[12px] text-muted-foreground">
                             <tr>
                                 <th scope="col" className="w-10 h-7 px-2 text-right font-medium border-b border-r border-border select-none">
                                     #
@@ -252,7 +309,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                         // Two result columns can share a name; the position is the identity.
                                         key={colIdx}
                                         scope="col"
-                                        className="h-7 px-3 text-left font-medium border-b border-r border-border whitespace-nowrap"
+                                        className="h-7 px-3 text-left font-medium border-b border-r border-border truncate"
+                                        title={col}
                                     >
                                         {col}
                                         {canEdit && pkIdx.includes(colIdx) && (
@@ -261,8 +319,8 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                     </th>
                                 ))}
                             </tr>
-                        </TableHeader>
-                        <TableBody>
+                        </thead>
+                        <tbody>
                             {filteredIdx.length === 0 ? (
                                 <tr>
                                     <td
@@ -273,8 +331,22 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                     </td>
                                 </tr>
                             ) : (
-                                filteredIdx.map((origIdx, displayIdx) => (
-                                    <TableRow key={origIdx} className="group">
+                                <>
+                                {padTop > 0 && (
+                                    <tr aria-hidden>
+                                        <td colSpan={result.columns.length + 1} className="p-0" style={{ height: padTop }} />
+                                    </tr>
+                                )}
+                                {virtualRows.map((virtualRow) => {
+                                    const displayIdx = virtualRow.index;
+                                    const origIdx = filteredIdx[displayIdx];
+                                    return (
+                                    <tr
+                                        key={origIdx}
+                                        data-index={displayIdx}
+                                        ref={rowVirtualizer.measureElement}
+                                        className="hover:bg-foreground/[0.03] group"
+                                    >
                                         <td className="h-7 px-2 text-muted-foreground/70 border-b border-r border-border text-right select-none">
                                             {displayIdx + 1}
                                         </td>
@@ -355,13 +427,20 @@ export function ResultsTable({ result, editable }: ResultsTableProps) {
                                                 </td>
                                             );
                                         })}
-                                    </TableRow>
-                                ))
+                                    </tr>
+                                    );
+                                })}
+                                {padBottom > 0 && (
+                                    <tr aria-hidden>
+                                        <td colSpan={result.columns.length + 1} className="p-0" style={{ height: padBottom }} />
+                                    </tr>
+                                )}
+                                </>
                             )}
-                        </TableBody>
+                        </tbody>
                     </table>
                 </div>
-            </ScrollArea>
+            </div>
         </div>
     );
 }

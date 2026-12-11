@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useCallback, useMemo, useState } from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { usePasswordStore } from "@/store/password-store"
 import { checkPasswordsBreached } from "@/lib/hibp"
 import { useOnlineSession } from "@/hooks/use-online-session"
@@ -14,9 +14,11 @@ import { ShieldX, Loader2, RefreshCw, CheckCircle2, AlertTriangle, HelpCircle } 
 interface BreachCheckDialogProps {
     open: boolean
     onOpenChange: (open: boolean) => void
+    /** Jump to an entry from its row, so it can be changed right away. */
+    onSelectEntry?: (id: string) => void
 }
 
-export function BreachCheckDialog({ open, onOpenChange }: BreachCheckDialogProps) {
+export function BreachCheckDialog({ open, onOpenChange, onSelectEntry }: BreachCheckDialogProps) {
     const t = useTranslations("PasswordManager.breach")
     const {
         passwords,
@@ -172,9 +174,16 @@ export function BreachCheckDialog({ open, onOpenChange }: BreachCheckDialogProps
 
                                             <div className="space-y-1.5 max-h-56 overflow-y-auto">
                                                 {breached.map((entry) => (
-                                                    <div
+                                                    <button
+                                                        type="button"
                                                         key={entry.id}
-                                                        className="flex items-center justify-between rounded-lg bg-destructive/[0.08] border border-destructive/15 px-3 py-2.5"
+                                                        disabled={!onSelectEntry}
+                                                        onClick={() => {
+                                                            onSelectEntry?.(entry.id)
+                                                            onOpenChange(false)
+                                                        }}
+                                                        aria-label={t("showEntry", { service: entry.service })}
+                                                        className="w-full text-left flex items-center justify-between rounded-lg bg-destructive/[0.08] border border-destructive/15 px-3 py-2.5 enabled:hover:bg-destructive/[0.12] transition-colors"
                                                     >
                                                         <div className="flex items-center gap-2 min-w-0">
                                                             <AlertTriangle className="h-3.5 w-3.5 text-destructive shrink-0" />
@@ -199,7 +208,7 @@ export function BreachCheckDialog({ open, onOpenChange }: BreachCheckDialogProps
                                                         >
                                                             {t("exposedTimes", { count: entry.count })}
                                                         </span>
-                                                    </div>
+                                                    </button>
                                                 ))}
                                             </div>
                                         </>

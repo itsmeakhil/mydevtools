@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from "@/lib/nav";
+import { renamedToolUrl } from '@/lib/renamed-tool-paths';
 import { NavBar } from '@/components/nav-bar';
 import { MobileNav } from '@/components/mobile-nav';
 import { TopBar } from '@/components/shell/top-bar';
@@ -52,12 +53,21 @@ function TabSyncer() {
   const pathname = usePathname();
   const { openTab, setActiveTab } = useTabStore();
 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   useEffect(() => {
+    // A renamed tool's old URL has no tab of its own: send it to the new one.
+    const renamed = renamedToolUrl(pathname, searchParams.toString());
+    if (renamed) {
+      router.replace(renamed);
+      return;
+    }
     if (isTabRoute(pathname) && isRegisteredTab(pathname)) {
       openTab(pathname);
       setActiveTab(pathname);
     }
-  }, [pathname, openTab, setActiveTab]);
+  }, [pathname, searchParams, router, openTab, setActiveTab]);
 
   return null;
 }
@@ -95,6 +105,16 @@ function TerminalAttention() {
 function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { tabs } = useTabStore();
+  /**
+   * This scroller stays mounted across navigations, so without resetting it a
+   * tool opens at whatever offset the previous page was scrolled to. Next's
+   * App Router scrolled the new segment into view; react-router in library
+   * mode does nothing unless asked.
+   */
+  const scrollerRef = React.useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scrollerRef.current?.scrollTo({ top: 0 });
+  }, [pathname]);
   // Keying tool content by workspace remounts every mounted tab (and page) on
   // switch, so each tool refetches under the new scope instead of showing the
   // previous workspace's data.
@@ -125,7 +145,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               key={activeWorkspaceId ?? 'none'}
               className="z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
             >
-              <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
+              <div ref={scrollerRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
                 {children}
               </div>
             </div>

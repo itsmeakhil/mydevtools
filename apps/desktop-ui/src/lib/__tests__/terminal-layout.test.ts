@@ -1,4 +1,4 @@
-import { leaf, splitAt, removeLeaf, leafIds, setSizes, cloneLayout, LAYOUT_PRESETS, type SplitNode } from "../terminal/layout"
+import { leaf, splitAt, removeLeaf, leafIds, setSizes, cloneLayout, tabPanes, LAYOUT_PRESETS, type SplitNode } from "../terminal/layout"
 
 describe("terminal layout", () => {
   it("splits a leaf into a 50/50 split", () => {
@@ -53,5 +53,22 @@ describe("terminal layout", () => {
     expect(c).toMatchObject({ kind: "split", dir: "row", sizes: [50, 50] })
     const counts = Object.values(LAYOUT_PRESETS).map((l) => leafIds(l).length)
     expect(counts).toEqual([2, 2, 3, 4])
+  })
+
+  describe("tabPanes", () => {
+    const tab = { layout: splitAt(splitAt(leaf("a"), "a", "row", "h"), "a", "row", "b") } // a, b, h
+    it("puts each helper right under the pane that started it, and never twice", () => {
+      expect(tabPanes(tab, { a: ["h"] })).toEqual([
+        { id: "a", helper: false },
+        { id: "h", helper: true },
+        { id: "b", helper: false },
+      ])
+    })
+    it("ignores helpers that live in another tab", () => {
+      expect(tabPanes({ layout: leaf("a") }, { a: ["x"] })).toEqual([{ id: "a", helper: false }])
+    })
+    it("reports no panes for a file tab", () => {
+      expect(tabPanes({ layout: leaf("a"), file: "/x/y.ts" }, {})).toEqual([])
+    })
   })
 })

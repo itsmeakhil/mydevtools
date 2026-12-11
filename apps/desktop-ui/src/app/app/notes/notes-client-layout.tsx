@@ -1,17 +1,38 @@
 "use client";
 
-import { NotesProvider, useNotesUI } from "./context/NotesContext";
+import { useMemo } from "react";
+import { NotesProvider, useNotesData, useNotesUI } from "./context/NotesContext";
+import { usePaletteActions } from "@/lib/palette-actions";
+import { useRouter } from "@/lib/nav";
 import NotesSidebar from "@/components/notes/NotesSidebar";
 import { ToolSidebarLayout } from "@/components/tools/tool-sidebar";
 import { NotebookPen } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { useVaultGuard } from "@/hooks/use-vault-guard";
 import { VaultLockedPlaceholder } from "@/components/vault-locked-placeholder";
 import { VaultRestoringSkeleton } from "@/components/vault-restoring-skeleton";
 
 function NotesLayout({ children }: { children: React.ReactNode }) {
     const tSidebar = useTranslations("Notes.sidebar");
-    const { focusMode } = useNotesUI();
+    const { focusMode, setActiveNoteId } = useNotesUI();
+    const { notes } = useNotesData();
+    const router = useRouter();
+
+    // ⌘K can open a note by title. Registered inside the unlocked provider, so
+    // locking the vault takes the titles out of the palette with it.
+    usePaletteActions("notes", useMemo(() => ({
+        heading: tSidebar("title"),
+        searchOnly: true,
+        actions: notes.map((n) => ({
+            id: `note-${n.id}`,
+            title: n.title || tSidebar("untitled"),
+            Icon: NotebookPen,
+            run: () => {
+                setActiveNoteId(n.id);
+                router.push("/app/notes");
+            },
+        })),
+    }), [notes, tSidebar, setActiveNoteId, router]));
 
     // Focus mode drops the panel entirely — no column, no re-open affordance.
     if (focusMode) {

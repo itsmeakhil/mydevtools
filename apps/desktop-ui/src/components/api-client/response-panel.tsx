@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import dynamic from "next/dynamic"
+import { dynamic } from "@/lib/lazy"
 
 const CodeEditor = dynamic(
     () => import("@/components/ui/code-editor"),
@@ -17,10 +17,10 @@ function tryParseJson(text: string | undefined): unknown {
     if (!text) return null
     try { return JSON.parse(text) } catch { return null }
 }
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { CheckCircle2, AlertCircle, Copy, Download, Search, Info, Clock, Database, Cookie, Bookmark, ListFilter } from "lucide-react"
+import { CheckCircle2, AlertCircle, Copy, Download, Search, Info, Clock, Database, Cookie, Bookmark, ListFilter, Sparkles } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { useDebouncedValue } from "@/lib/use-debounced-value"
 import { queryJsonPath } from "@/lib/api-client/jsonpath"
@@ -126,13 +126,17 @@ interface ResponsePanelProps {
     }
     /** When set, the toolbar shows a bookmark button that calls back to start the save-example flow. */
     onSaveExample?: () => void
+    /** When set, the toolbar offers handing this response to an agent. */
+    onAskAgent?: () => void
 }
 
-function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }: ResponsePanelProps) {
+function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, onAskAgent }: ResponsePanelProps) {
     const t = useTranslations("ApiClient.responsePanel")
     const tTimeline = useTranslations("ApiClient.timeline")
     const tApi = useTranslations("ApiClient")
     const tViews = useTranslations("ApiClient.jsonViews")
+    // The button hands work to the workstation, so its label lives there.
+    const tWork = useTranslations("Workspaces")
     const { copyToClipboard } = useCopyToClipboard()
     const bodyEditorRef = React.useRef<editor.IStandaloneCodeEditor | null>(null)
 
@@ -239,7 +243,7 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }
             }
             if (contentType.includes("application/pdf")) {
                 return (
-                    <iframe src={`data:application/pdf;base64,${response.body}`} className="w-full h-full border-0 absolute inset-0" />
+                    <iframe title={t("responsePreviewAlt")} src={`data:application/pdf;base64,${response.body}`} className="w-full h-full border-0 absolute inset-0" />
                 )
             }
         } else if (isHtmlResponse) {
@@ -363,6 +367,11 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample }
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleOpenSearch} title={t("searchBody")}>
                             <Search className="h-4 w-4" />
                         </Button>
+                        {onAskAgent && (
+                            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onAskAgent} title={tWork("askAgent")}>
+                                <Sparkles className="h-4 w-4" />
+                            </Button>
+                        )}
                         {onSaveExample && (
                             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onSaveExample} title={t("saveExample")}>
                                 <Bookmark className="h-4 w-4" />

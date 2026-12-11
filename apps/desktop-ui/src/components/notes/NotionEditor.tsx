@@ -3,8 +3,7 @@ import { useNotesData, useNotesContent, useNotesUI, useNotesActions } from "@/ap
 import { NoteMarkdownEditor } from "@/components/notes/markdown-editor/NoteMarkdownEditor";
 import { useDebouncedCallback } from "use-debounce";
 import { Input } from "@/components/ui/input";
-import { useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "use-intl";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useShellShortcuts } from "@/hooks/use-shell-shortcuts";
@@ -33,7 +32,8 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TemplatePickerDialog } from "./template-picker-dialog";
-import { type NoteTemplate } from "@/app/app/notes/utils/noteTemplates";
+import { templateMarkdown, type NoteTemplate } from "@/app/app/notes/utils/noteTemplates";
+import { useTabStore } from "@/store/tab-store";
 import {
     contentToMarkdown,
     noteContentToMarkdown,
@@ -43,6 +43,8 @@ import {
 } from "@/app/app/notes/utils/noteContentUtils";
 import type { Note } from "@/app/app/notes/types/Note";
 import { downloadFile } from "@/lib/desktop/save-file";
+import { setNoteUnsaved } from "@/lib/notes/unsaved";
+import { escapeHtml, wikiLinkAt } from "@/lib/notes/text";
 import {
     mergePendingUpdate,
     requeuePendingUpdates,
@@ -50,12 +52,14 @@ import {
 } from "@/components/notes/notes-helpers";
 
 export default function NotionEditor() {
-    const toolActive = usePathname() === "/app/notes";
     const { openPalette, noteFocusMode } = useShellShortcuts();
     const tEditor = useTranslations("Notes.editor");
     const tCtx = useTranslations("Notes.context");
+    const tTpl = useTranslations("Notes.templates");
+    // Tool tabs stay mounted when hidden; their shortcuts must not fire there.
+    const toolActive = useTabStore((s) => s.activeTabPath === "/app/notes");
     const { noteById } = useNotesData();
-    const { contentById, isContentLoading } = useNotesContent();
+    const { contentById, isContentLoading, externalRevision } = useNotesContent();
     const { activeNoteId, focusMode, setActiveNoteId, setFocusMode } = useNotesUI();
     const { updateNote } = useNotesActions();
     const activeNote = activeNoteId ? noteById.get(activeNoteId) : undefined;
@@ -65,7 +69,7 @@ export default function NotionEditor() {
 
     const [title, setTitle] = useState("");
     const [isMounted, setIsMounted] = useState(false);
-    const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
+    const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
     const [lastSavedAt, setLastSavedAt] = useState<Date | null>(null);
     const [templateDialogOpen, setTemplateDialogOpen] = useState(false);
     // Latest editor markdown, kept in a ref so typing doesn't re-render the
@@ -85,7 +89,13 @@ export default function NotionEditor() {
     // editor remounts with it; cleared on note switch. Scoping prevents a
     // just-applied template from leaking into a different note during a switch.
     const [pendingTemplateContent, setPendingTemplateContent] =
-        useState<{ noteId: string; markdown: string } | null>(null);
+        useState<{ noteId: string; markdown: string; revision: number } | null>(null);
+
+    // An outside write replaces what the editor was typing into.
+    useEffect(() => {
+        latestMarkdownRef.current = null;
+        setWordCountSource(null);
+    }, [externalRevision]);
 
     useEffect(() => {
         setIsMounted(true);
@@ -123,6 +133,10 @@ export default function NotionEditor() {
         try {
             for (const [id, updates] of batch) await updateNote(id, updates);
             isDirtyRef.current = false;
+            // By the batch's own ids, not the open note: a batch can carry an edit
+            // to the note the user just navigated away from.
+            // Not if more was typed while this batch was in flight.
+            for (const [id] of batch) if (!pendingUpdatesRef.current.has(id)) setNoteUnsaved(id, false);
             setLastSavedAt(new Date());
             setSaveState("saved");
         } catch (err) {
@@ -130,7 +144,8 @@ export default function NotionEditor() {
             // next edit retries instead of silently dropping.
             requeuePendingUpdates(pendingUpdatesRef.current, batch);
             isDirtyRef.current = true;
-            setSaveState("idle");
+            for (const [id] of batch) setNoteUnsaved(id, true);
+            setSaveState("failed");
             toast.error(err instanceof Error ? err.message : String(err));
         }
     }, [updateNote]);
@@ -157,6 +172,9 @@ export default function NotionEditor() {
         pushWordCount(markdown);
         if (activeNoteId) {
             isDirtyRef.current = true;
+            // An agent's notes_append refuses while this is set, rather than having
+            // the next autosave overwrite what it appended.
+            setNoteUnsaved(activeNoteId, true);
             queueUpdate(activeNoteId, { content: markdown });
         }
     };
@@ -180,12 +198,12 @@ export default function NotionEditor() {
     const initialMarkdown = useMemo(() => {
         // A template applied to THIS note takes precedence (activeNote.content
         // isn't updated until the debounced save round-trips).
-        if (pendingTemplateContent?.noteId === activeNoteId) {
+        if (pendingTemplateContent?.noteId === activeNoteId && pendingTemplateContent.revision === externalRevision) {
             return pendingTemplateContent.markdown;
         }
         // Normalizes both new (string) and legacy (tree) content to markdown.
         return noteContentToMarkdown(activeContent);
-    }, [activeNoteId, editorKey, activeContent, pendingTemplateContent]);
+    }, [activeNoteId, editorKey, activeContent, pendingTemplateContent, externalRevision]);
 
     const activePath = useMemo<Note[]>(() => {
         if (!activeNote) return [];
@@ -205,8 +223,10 @@ export default function NotionEditor() {
 
     const saveNow = useCallback(async () => {
         if (!activeNoteId) return;
-        await debouncedUpdate.flush();
-    }, [activeNoteId, debouncedUpdate]);
+        // Not flush(): after a failure nothing is scheduled, only queued.
+        debouncedUpdate.cancel();
+        await flushUpdates();
+    }, [activeNoteId, debouncedUpdate, flushUpdates]);
 
     const addTag = useCallback((raw: string) => {
         const tag = raw.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 50);
@@ -242,24 +262,63 @@ export default function NotionEditor() {
         const src = latestMarkdownRef.current ?? activeContent;
         const body = noteContentToMarkdown(src);
         const bodyHtml = marked.parse(body, { async: false }) as string;
-        const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<title>${title || "Note"}</title>\n</head>\n<body>\n<h1 style="font-size:2rem;font-weight:bold;margin-bottom:1rem">${title || "Untitled"}</h1>\n${bodyHtml}</body>\n</html>`;
+        const html = `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8" />\n<title>${escapeHtml(title || "Note")}</title>\n</head>\n<body>\n<h1 style="font-size:2rem;font-weight:bold;margin-bottom:1rem">${escapeHtml(title || "Untitled")}</h1>\n${bodyHtml}</body>\n</html>`;
         const blob = new Blob([html], { type: "text/html" });
         downloadFile(blob, `${(title || "note").replace(/\s+/g, "-")}.html`);
     }, [activeContent, title]);
 
-    const handleApplyTemplate = useCallback((tpl: NoteTemplate) => {
-        if (!activeNoteId) return;
-        queueUpdate(activeNoteId, { content: tpl.content, title: tpl.defaultTitle });
-        setTitle(tpl.defaultTitle);
-        latestMarkdownRef.current = tpl.content;
-        setWordCountSource(tpl.content);
-        // Scope the pending template to this note; initialMarkdown reads it on the
+    const activeNoteIdRef = useRef(activeNoteId);
+    const externalRevisionRef = useRef(externalRevision);
+    useEffect(() => {
+        activeNoteIdRef.current = activeNoteId;
+        externalRevisionRef.current = externalRevision;
+    }, [activeNoteId, externalRevision]);
+
+    // Replace a note's body (and maybe title). Works for a note that is no longer
+    // open too, which is what an Undo clicked after switching notes needs.
+    const replaceBody = useCallback((noteId: string, markdown: string, nextTitle: string) => {
+        queueUpdate(noteId, { content: markdown, title: nextTitle });
+        if (noteId !== activeNoteIdRef.current) return;
+        setTitle(nextTitle);
+        latestMarkdownRef.current = markdown;
+        setWordCountSource(markdown);
+        // Scope the pending body to this note; initialMarkdown reads it on the
         // remount forced by bumping editorKey. We deliberately do NOT reset
         // lastSyncedNoteId here — doing so would re-fire the note-sync effect and
         // clobber the title/content we just set.
-        setPendingTemplateContent({ noteId: activeNoteId, markdown: tpl.content });
+        setPendingTemplateContent({ noteId, markdown, revision: externalRevisionRef.current });
         setEditorKey(k => k + 1);
-    }, [activeNoteId, queueUpdate]);
+    }, [queueUpdate]);
+
+    const handleApplyTemplate = useCallback((tpl: NoteTemplate) => {
+        if (!activeNoteId) return;
+        const before = { markdown: latestMarkdownRef.current ?? noteContentToMarkdown(activeContent), title };
+        // A title the user wrote stays; only an empty or default one takes the template's name.
+        const untitled = !title.trim() || title === tCtx("defaultTitle");
+        const nextTitle = untitled && tpl.id !== "blank" ? tTpl(`${tpl.id}.label`) : title;
+        replaceBody(activeNoteId, templateMarkdown(tpl, (k) => tTpl(`headings.${k}`)), nextTitle);
+        if (!before.markdown.trim()) return;
+        const noteId = activeNoteId;
+        toast(tEditor("templateApplied"), {
+            duration: 10_000,
+            action: { label: tEditor("undo"), onClick: () => replaceBody(noteId, before.markdown, before.title) },
+        });
+    }, [activeNoteId, activeContent, title, tCtx, tTpl, tEditor, replaceBody]);
+
+    // ⌘/Ctrl-click on [[Title]] opens that note. Read from the clicked text, so
+    // the stored Markdown stays plain text.
+    const handleWikiClick = (e: React.MouseEvent) => {
+        if (!e.metaKey && !e.ctrlKey) return;
+        const range = document.caretRangeFromPoint?.(e.clientX, e.clientY);
+        const title = range && wikiLinkAt(range.startContainer.textContent ?? "", range.startOffset);
+        if (!title) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const wanted = title.toLowerCase();
+        const target = [...noteById.values()].find((n) => n.title.trim().toLowerCase() === wanted);
+        if (target) setActiveNoteId(target.id);
+        else toast.error(tEditor("noSuchNote", { title }));
+    };
 
     useEffect(() => {
         if (!toolActive) return;
@@ -351,12 +410,15 @@ export default function NotionEditor() {
                                 "h-1.5 w-1.5 rounded-full transition-colors",
                                 saveState === "saving" ? "bg-warning"
                                     : saveState === "saved" ? "bg-success"
+                                    : saveState === "failed" ? "bg-destructive"
                                     : "bg-muted-foreground/40"
                             )}
                             aria-hidden
                         />
-                        <span>
-                            {saveState === "saving"
+                        <span className={cn(saveState === "failed" && "text-destructive")}>
+                            {saveState === "failed"
+                                ? tEditor("notSaved")
+                                : saveState === "saving"
                                 ? tEditor("saving")
                                 : saveState === "saved" && lastSavedAt
                                     ? tEditor("saved", { time: lastSavedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })
@@ -488,7 +550,7 @@ export default function NotionEditor() {
                 )}
             </div>
 
-            <div className={cn(
+            <div onClickCapture={handleWikiClick} className={cn(
                 // Horizontal insets are owned by the editor itself (see
                 // crepe-theme.css) so the slash/drag gutter isn't clipped here.
                 "flex-1 overflow-y-auto mx-auto w-full pb-20",
@@ -501,10 +563,11 @@ export default function NotionEditor() {
                     </div>
                 ) : (
                     <NoteMarkdownEditor
-                        key={`${activeNoteId}-${editorKey}`}
+                        key={`${activeNoteId}-${editorKey}-${externalRevision}`}
                         defaultValue={initialMarkdown}
                         onChange={handleEditorChange}
                         onUploadImage={handleUploadImage}
+                        placeholder={tEditor("placeholder")}
                     />
                 )}
             </div>

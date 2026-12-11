@@ -5,7 +5,7 @@
     "apiClient": "Cliente API",
     "passwordManager": "Gestore delle password",
     "environmentManager": "Gestore ambienti",
-    "jsonFormatter": "Formattatore JSON",
+    "jsonStudio": "JSON Studio",
     "emailValidator": "Validatore di posta elettronica",
     "nosqlExplorer": "Esplora database",
     "dataExplorer": "Data Explorer",
@@ -13,7 +13,7 @@
     "notes": "Notes",
     "snippetManager": "Snippet di codice",
     "secureFiles": "File",
-    "terminal": "Terminale"
+    "workspaces": "Aree di lavoro"
   },
   "Help": {
     "title": "Guida e documentazione",
@@ -299,16 +299,7 @@
       "evening": "Buonasera"
     },
     "commaName": ", {name}",
-    "welcomeBack": "Bentornato",
-    "welcomeBackNamed": "Bentornato, {name}",
-    "tagline": "Cosa ti piacerebbe costruire oggi?",
     "brandName": "MyDevTools",
-    "stats": {
-      "tools": "Utensili",
-      "favorites": "Preferiti",
-      "pinned": "In evidenza",
-      "recent": "Usato di recente"
-    },
     "sections": {
       "recentlyUsed": "Usato di recente",
       "favorites": "Preferiti",
@@ -362,9 +353,9 @@
         "title": "Validatore di posta elettronica",
         "description": "Verificare e convalidare gli indirizzi e-mail."
       },
-      "jsonFormatter": {
-        "title": "JSON Formatter",
-        "description": "Format, validate, and edit JSON data."
+      "jsonStudio": {
+        "title": "JSON Studio",
+        "description": "Formatta, ripara ed esplora JSON come testo, albero o grafo."
       },
       "snippetManager": {
         "title": "Snippet di codice",
@@ -374,8 +365,8 @@
         "title": "File",
         "description": "Cifra file e cartelle in oggetti .mydt mascherati; sfogliali e visualizzali dopo lo sblocco."
       },
-      "terminal": {
-        "title": "Terminale",
+      "workspaces": {
+        "title": "Aree di lavoro",
         "description": "Terminali per progetto con schede, pannelli divisi e un elenco «Ti aspettano» per Claude Code."
       }
     },
@@ -393,10 +384,6 @@
       "favoriteTools": "Strumenti preferiti",
       "toolsWithUsage": "Strumenti con utilizzo tracciato"
     },
-    "noResults": "Nessuno strumento corrisponde alla tua ricerca",
-    "noResultsHint": "Prova una parola chiave diversa o cancella il filtro.",
-    "filterAll": "Tutti",
-    "popularTools": "Popular tools",
     "pinnedEmpty": "Pin your most-used tools — hover a card and click the pin icon.",
     "viewActivity": "Recent activity",
     "activity": {
@@ -449,6 +436,17 @@
       "moduleUrlShortener": "URL shortener",
       "moduleGameScores": "Game scores",
       "moduleFeedback": "Feedback"
+    },
+    "browseAll": "Sfoglia tutti gli strumenti",
+    "browseAllHint": "Esplora l'intero kit per categoria",
+    "backToHome": "Torna alla home",
+    "startHere": "Inizia da qui",
+    "continue": {
+      "title": "Riprendi da dove avevi interrotto",
+      "request": "Richiesta",
+      "note": "Nota",
+      "task": "Attività",
+      "connection": "Connessione"
     }
   },
   "Tasks": {
@@ -471,7 +469,25 @@
       "clearSearchAria": "Cancella ricerca",
       "foundTasks": "Trovato {count} {count, plural, one {task} other {tasks}}",
       "filterByAllAria": "Filtra per Tutti",
-      "filterByStatusAria": "Filtra per {status}"
+      "filterByStatusAria": "Filtra per {status}",
+      "showArchived": "Mostra archiviate",
+      "hideArchived": "Nascondi archiviate",
+      "archived": "Archiviate",
+      "archive": "Archivio",
+      "shortcutsHint": "/ cerca · C aggiungi · J/K spostati · ? tutte le scorciatoie",
+      "filter": "Filtra",
+      "status": "Stato",
+      "priority": "Priorità",
+      "label": "Etichetta",
+      "project": "Progetto",
+      "clear": "Cancella",
+      "saveView": "Salva vista",
+      "deleteView": "Elimina la vista «{name}»",
+      "viewName": "Nome della vista",
+      "viewsHeading": "Viste",
+      "more": "Altre azioni",
+      "save": "Salva",
+      "removeFilter": "Rimuovi il filtro {filter}"
     },
     "status": {
       "not-started": {
@@ -556,7 +572,12 @@
       "copied": "Copiato!",
       "deleteTask": "Elimina attività",
       "statusHeading": "Stato",
-      "editTaskAria": "Modifica attività"
+      "editTaskAria": "Modifica attività",
+      "startTimer": "Avvia timer",
+      "stopTimer": "Ferma timer",
+      "archive": "Archivia",
+      "restore": "Ripristina",
+      "selectAria": "Seleziona {title}"
     },
     "editDialog": {
       "title": "Modifica attività",
@@ -581,7 +602,16 @@
       "addSubtaskPlaceholder": "Aggiungi un'attività secondaria...",
       "cancel": "Cancellare",
       "saving": "Risparmio...",
-      "saveChanges": "Salva modifiche"
+      "saveChanges": "Salva modifiche",
+      "tagColorAria": "Colore etichetta",
+      "lowContrast": "Contrasto basso ({ratio}:1): il testo bianco dell'etichetta può essere difficile da leggere. Punta a 4.5:1 o più.",
+      "errors": {
+        "titleRequired": "Il titolo è obbligatorio",
+        "titleTooLong": "Max 200 caratteri",
+        "descriptionTooLong": "Max 2000 caratteri",
+        "wholeNumber": "Deve essere un numero intero",
+        "positive": "Deve essere positivo"
+      }
     },
     "export": {
       "title": "Esporta attività",
@@ -631,7 +661,92 @@
       "projectUpdatedTitle": "Progetto aggiornato con successo",
       "projectUpdateFailedTitle": "Impossibile aggiornare il progetto",
       "projectDeletedTitle": "Progetto eliminato correttamente",
-      "projectDeleteFailedTitle": "Impossibile eliminare il progetto"
+      "projectDeleteFailedTitle": "Impossibile eliminare il progetto",
+      "tasksDeletedTitle": "Attività eliminate: {count}"
+    },
+    "due": {
+      "overdue": "Scaduta",
+      "today": "Oggi",
+      "tomorrow": "Domani",
+      "inDays": "{days} g",
+      "daysAgo": "{days} g fa",
+      "tooltip": "Scadenza: {date}"
+    },
+    "palette": {
+      "clearFilters": "Cancella tutti i filtri",
+      "listView": "Passa alla vista elenco",
+      "boardView": "Passa alla vista bacheca"
+    },
+    "projects": {
+      "manage": "Gestisci progetti",
+      "newName": "Nome del nuovo progetto",
+      "namePlaceholder": "es. Lavoro, Personale",
+      "colorAria": "Colore progetto",
+      "add": "Aggiungi progetto",
+      "empty": "Ancora nessun progetto.",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "editAria": "Modifica {name}",
+      "deleteAria": "Elimina {name}",
+      "deleteTitle": "Eliminare «{name}»?",
+      "deleteBody": "Le sue attività restano, senza progetto.",
+      "deleteConfirm": "Elimina progetto"
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "navigate": "Navigazione",
+      "next": "Attività successiva",
+      "previous": "Attività precedente",
+      "open": "Apri attività",
+      "search": "Cerca",
+      "clear": "Annulla selezione o ricerca",
+      "create": "Crea",
+      "quickCreate": "Aggiunta rapida nell'elenco",
+      "fullCreate": "Nuova attività con tutti i campi",
+      "edit": "Modifica",
+      "select": "Seleziona attività",
+      "selectAll": "Seleziona tutto",
+      "status": "Stato",
+      "priority": "Priorità",
+      "dueDate": "Scadenza",
+      "labels": "Etichette",
+      "delete": "Elimina",
+      "save": "Salva nel pannello"
+    },
+    "picker": {
+      "statusPlaceholder": "Cambia stato…",
+      "priorityPlaceholder": "Imposta priorità…",
+      "duePlaceholder": "Imposta scadenza…",
+      "labelsPlaceholder": "Aggiungi o rimuovi etichette…",
+      "noMatches": "Nessun risultato.",
+      "nextWeek": "La prossima settimana",
+      "noDueDate": "Nessuna scadenza",
+      "pickDate": "Scegli una data",
+      "createLabel": "Crea l'etichetta «{name}»"
+    },
+    "bulk": {
+      "selected": "Selezionate: {count}",
+      "archive": "Archivia / ripristina",
+      "clear": "Annulla selezione",
+      "deleteTitle": "Eliminare le attività selezionate ({count})?",
+      "deleteBody": "Non si può annullare.",
+      "cancel": "Annulla"
+    },
+    "quickCreate": {
+      "placeholder": "Titolo dell'attività",
+      "hint": "Invio per aggiungere · ⌘/Ctrl+Invio per tutti i campi · Esc per chiudere"
+    },
+    "assignee": {
+      "assign": "Assegna",
+      "assignedTo": "Assegnata a {name}",
+      "unassigned": "Non assegnata",
+      "assignTo": "Assegna a…",
+      "loading": "Caricamento…",
+      "noMembers": "Nessun membro trovato."
+    },
+    "lazy": {
+      "loadFailed": "Impossibile caricare questa sezione. L'app potrebbe essere stata aggiornata dopo l'apertura.",
+      "reload": "Ricarica"
     }
   },
   "Notes": {
@@ -653,13 +768,34 @@
       "inParent": "tra {parentTitle}",
       "untitled": "Senza titolo",
       "addSubPage": "Aggiungi sottopagina",
-      "delete": "Eliminare",
-      "deleteConfirmTitle": "Eliminare la nota?",
-      "deleteConfirmDescription": "Sei sicuro di voler eliminare \"{title}\"? Questa azione non può essere annullata.",
       "cancel": "Cancellare",
-      "confirmDelete": "Eliminare",
       "noteOptionsAria": "Opzioni della nota",
-      "hideSidebarAria": "Nascondi barra laterale"
+      "hideSidebarAria": "Nascondi barra laterale",
+      "expand": "Espandi",
+      "collapse": "Comprimi",
+      "changeIcon": "Cambia icona",
+      "unpin": "Rimuovi dall'alto",
+      "pinToTop": "Fissa in alto",
+      "duplicate": "Duplica",
+      "moveTo": "Sposta in…",
+      "sortNotes": "Ordina note",
+      "sortCreated": "Data di creazione",
+      "sortUpdated": "Ultima modifica",
+      "sortTitle": "Titolo",
+      "ascending": "Crescente",
+      "descending": "Decrescente",
+      "clearSearch": "Cancella ricerca",
+      "pinnedHeading": "In evidenza",
+      "newNote": "Nuova nota",
+      "importMd": "Importa Markdown",
+      "importTooLarge": "{name} supera i 5 MB",
+      "trash": "Cestino",
+      "trashConfirmTitle": "Spostare nel cestino?",
+      "trashConfirmDescription": "\"{title}\" va nel cestino. Puoi ripristinarla da lì.",
+      "subpagesToTrash": "Sottopagine che la seguono: {count}",
+      "moveToTrash": "Sposta nel cestino",
+      "movedToTrash": "Spostata nel cestino",
+      "undo": "Annulla"
     },
     "editor": {
       "emptyState": "Seleziona una nota o creane una nuova per iniziare.",
@@ -683,11 +819,68 @@
       "searchHint": "per cercare",
       "focusHint": "modalità concentrazione",
       "notePath": "Percorso della nota",
-      "export": "Esporta"
+      "export": "Esporta",
+      "chooseTemplate": "Scegli un modello",
+      "noSuchNote": "Nessuna nota intitolata “{title}”",
+      "placeholder": "Scrivi qualcosa, premi / per i comandi, ⌘-clic su [[Titolo]] per aprire una nota",
+      "notSaved": "Non salvato. Fai clic su Salva per riprovare",
+      "templateApplied": "Modello applicato",
+      "undo": "Annulla"
     },
     "context": {
       "defaultTitle": "Senza titolo",
-      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB."
+      "imageTooLargeError": "That image is too large to embed. Images are stored inside the note and are capped at 2 MB.",
+      "copyTitle": "{title} (copia)"
+    },
+    "move": {
+      "title": "Sposta nota",
+      "searchPlaceholder": "Cerca destinazione…",
+      "root": "Livello principale",
+      "noMatches": "Nessun risultato"
+    },
+    "trash": {
+      "title": "Cestino",
+      "description": "Le note eliminate restano qui finché non le elimini definitivamente.",
+      "empty": "Il cestino è vuoto",
+      "deletedOn": "Eliminata il {date}",
+      "subPages": "Sottopagine: {count}",
+      "restore": "Ripristina",
+      "deleteForever": "Elimina definitivamente",
+      "confirmDeleteForever": "Elimina definitivamente",
+      "emptyTrash": "Svuota cestino",
+      "confirmEmpty": "Sì, svuota il cestino",
+      "loadFailed": "Impossibile caricare il cestino"
+    },
+    "templates": {
+      "blank": {
+        "label": "Vuoto",
+        "description": "Parti da zero"
+      },
+      "meeting": {
+        "label": "Note di riunione",
+        "description": "Partecipanti, ordine del giorno, azioni"
+      },
+      "daily": {
+        "label": "Diario",
+        "description": "Obiettivi, note, riflessione"
+      },
+      "bug": {
+        "label": "Segnalazione bug",
+        "description": "Riepilogo, passaggi, atteso e reale"
+      },
+      "headings": {
+        "attendees": "Partecipanti",
+        "agenda": "Ordine del giorno",
+        "notes": "Note",
+        "actionItems": "Azioni",
+        "goals": "Obiettivi di oggi",
+        "reflection": "Riflessione",
+        "summary": "Riepilogo",
+        "steps": "Passaggi per riprodurre",
+        "expected": "Comportamento atteso",
+        "actual": "Comportamento reale",
+        "fix": "Correzione / note"
+      }
     }
   },
   "PasswordManager": {
@@ -743,7 +936,10 @@
         "reused": "Riutilizzate",
         "noUrl": "Senza URL",
         "tagsHeading": "Tag",
-        "allTags": "Tutti i tag"
+        "allTags": "Tutti i tag",
+        "favorites": "Preferite",
+        "old": "1 anno o più",
+        "breached": "Violate"
       },
       "searchPlaceholderMobile": "Cerca nel tuo caveau...",
       "searchPlaceholderDesktop": "Cerca nel caveau...",
@@ -769,7 +965,20 @@
       "ageAging": "3m+",
       "ageOld": "6m+",
       "ageCritical": "1a+",
-      "clipboardClears": "Gli appunti verranno svuotati tra {seconds}s"
+      "clipboardClears": "Gli appunti verranno svuotati tra {seconds}s",
+      "sortName": "Nome",
+      "sortDate": "Ultimo aggiornamento",
+      "sortStrength": "Robustezza",
+      "sortAria": "Ordina le password",
+      "breachCheck": "Controllo violazioni",
+      "breachCheckTitle": "Confronta le password con violazioni di dati note",
+      "more": "Altre azioni",
+      "reset": "Reimposta",
+      "shortcutsHint": "J/K spostati · ⌘/Ctrl+C copia password · O apri sito · ? tutte le scorciatoie",
+      "undecryptable": "Voci che non è stato possibile decifrare: {count}. Restano così come sono, non vengono eliminate.",
+      "emptyHint": "Aggiungi la tua prima password o importale da un altro gestore.",
+      "deleteDialogUndo": "Puoi annullare subito dopo.",
+      "listAria": "Password"
     },
     "toasts": {
       "copiedPassword": "Password copiata negli appunti",
@@ -781,7 +990,9 @@
       "copiedTotp": "Codice TOTP copiato negli appunti",
       "copyFailed": "Impossibile copiare negli appunti",
       "wrongMasterPassword": "Password principale errata",
-      "importedPartial": "Importate {imported}, fallite {failed}"
+      "importedPartial": "Importate {imported}, fallite {failed}",
+      "undo": "Annulla",
+      "restoreFailed": "Impossibile ripristinare la password"
     },
     "form": {
       "addTitle": "Aggiungi nuova password",
@@ -815,7 +1026,12 @@
       "toastUpdated": "Password aggiornata con successo",
       "toastUpdateFailed": "Impossibile aggiornare la password",
       "totpTooShort": "Il segreto TOTP è troppo corto (minimo 8 caratteri)",
-      "totpNotBase32": "Il segreto TOTP deve essere Base32 (A–Z, 2–7)"
+      "totpNotBase32": "Il segreto TOTP deve essere Base32 (A–Z, 2–7)",
+      "removeTag": "Rimuovi tag {tag}",
+      "totpLabel": "Segreto 2FA / TOTP (facoltativo)",
+      "totpHint": "Incolla il segreto Base32 dalla pagina di configurazione 2FA del servizio. Salvato cifrato.",
+      "showPassword": "Mostra password",
+      "hidePassword": "Nascondi password"
     },
     "security": {
       "vaultHealth": "Salute del caveau",
@@ -874,7 +1090,10 @@
     "card": {
       "copyUsername": "Copia nome utente",
       "openUrl": "Apri l'URL",
-      "strength": "Forza"
+      "strength": "Forza",
+      "passwordChanged": "Password cambiata il {date}",
+      "showNotes": "Mostra note",
+      "hideNotes": "Nascondi note"
     },
     "swipeable": {
       "copy": "Copia",
@@ -923,7 +1142,55 @@
       "unknownHeading": "Impossibile controllare: {count}",
       "unknownBody": "Non verificate perché la ricerca è fallita. Consideralo sconosciuto, non sicuro.",
       "useGenerator": "Usa il generatore per creare sostituzioni robuste.",
-      "checkAgain": "Controlla di nuovo"
+      "checkAgain": "Controlla di nuovo",
+      "showEntry": "Mostra {service}"
+    },
+    "detail": {
+      "copyTotp": "Copia codice 2FA",
+      "copyUsername": "Copia nome utente",
+      "copyPassword": "Copia password",
+      "reveal": "Mostra",
+      "hide": "Nascondi",
+      "username": "Nome utente",
+      "password": "Password",
+      "totp": "Codice 2FA",
+      "website": "Sito web",
+      "openAndCopy": "Apri e copia password",
+      "tags": "Tag",
+      "notes": "Note",
+      "history": "Cronologia password",
+      "historyReplaced": "Sostituita il {date}",
+      "created": "Creata il {date}",
+      "updated": "Aggiornata il {date}",
+      "passwordChanged": "Password cambiata il {date}",
+      "favorite": "Aggiungi ai preferiti",
+      "unfavorite": "Rimuovi dai preferiti",
+      "favoriteBadge": "Preferita",
+      "edit": "Modifica",
+      "more": "Altre azioni",
+      "breached": "Trovata in una violazione",
+      "emptyTitle": "Nessuna password selezionata",
+      "emptyHint": "Scegline una dall'elenco o premi N per aggiungerne una."
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "navigate": "Navigazione",
+      "next": "Voce successiva",
+      "previous": "Voce precedente",
+      "search": "Cerca",
+      "clear": "Cancella ricerca o termina modifica",
+      "copy": "Copia",
+      "copyPassword": "Copia password",
+      "copyUsername": "Copia nome utente",
+      "copyTotp": "Copia codice 2FA",
+      "openSite": "Apri sito e copia password",
+      "actions": "Azioni",
+      "newEntry": "Nuova password",
+      "edit": "Modifica",
+      "favorite": "Preferita",
+      "delete": "Elimina",
+      "save": "Salva durante la modifica",
+      "lock": "Blocca cassaforte"
     }
   },
   "EnvironmentManager": {
@@ -1016,7 +1283,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validatore di posta elettronica",
-      "description": "Verifica e convalida gli indirizzi e-mail per sintassi, dominio e consegnabilità."
+      "description": "Controlla il formato di un indirizzo e-mail e se il suo dominio può ricevere posta."
     },
     "tabs": {
       "single": "Verifica unica",
@@ -1024,46 +1291,30 @@
     },
     "single": {
       "cardTitle": "Verifica e-mail singola",
-      "cardDescription": "Inserisci un indirizzo email per verificarne la consegnabilità e la reputazione.",
       "placeholder": "Inserisci l'indirizzo e-mail...",
       "clearAria": "Cancella e-mail",
       "validate": "Convalidare",
       "validating": "Convalida...",
-      "formatError": "Si prega di inserire un indirizzo email valido"
+      "intro": "Controlla il formato e i server di posta del dominio. Non contatta il server di posta, quindi non può confermare che una casella specifica esista."
     },
     "toasts": {
       "errorTitle": "Errore",
-      "enterEmail": "Inserisci un indirizzo email",
-      "invalidFormatTitle": "Formato e-mail non valido",
-      "invalidFormatDescription": "Si prega di inserire un indirizzo email valido",
-      "validateFailedDescription": "Si è verificato un errore durante la convalida dell'e-mail",
       "noEmailsTitle": "Nessuna email trovata",
-      "noEmailsDescription": "Assicurati che il tuo Excel abbia una colonna \"e-mail\".",
-      "fileTooLargeTitle": "File troppo grande",
-      "fileTooLargeDescription": "Trovate {total} email. Verranno convalidati solo i primi 4000.",
+      "noEmailsDescription": "Nessun indirizzo e-mail trovato.",
       "successTitle": "Successo",
       "successValidated": "Email {count} convalidate correttamente.",
       "batchFailedTitle": "Convalida batch non riuscita",
       "batchFailedDescription": "Si è verificato un errore durante l'elaborazione della convalida in blocco.",
-      "noExportTitle": "Nessun dato da esportare",
-      "noExportValidOnly": "Nessuna email valida trovata da esportare.",
       "noExportAll": "Nessun risultato da esportare.",
       "exportSuccessTitle": "Esportazione riuscita",
       "exportSuccessExcelAll": "E-mail {count} esportate in Excel.",
-      "exportSuccessExcelValid": "E-mail valide {count} esportate in Excel.",
       "exportSuccessCsvAll": "Email {count} esportate in CSV.",
-      "exportSuccessCsvValid": "Esportate {count} email valide in CSV."
-    },
-    "disposableAlert": {
-      "title": "Rilevata e-mail usa e getta",
-      "description": "Questo indirizzo email appartiene a un provider di posta elettronica usa e getta. Potrebbe essere temporaneo o pericoloso."
+      "cancelled": "Annullato. Indirizzi controllati: {count}",
+      "copied": "Indirizzi copiati: {count}"
     },
     "score": {
       "reliabilityTitle": "Punteggio di affidabilità",
       "scoreLabel": "Punto"
-    },
-    "details": {
-      "sectionTitle": "Dettagli di convalida"
     },
     "validation": {
       "syntaxLabel": "Sintassi valida",
@@ -1072,12 +1323,13 @@
       "domainTooltip": "Verifica che il nome di dominio nell'indirizzo email esista effettivamente",
       "mxLabel": "Record MX trovati",
       "mxTooltip": "Controlla se il dominio dispone di record Mail Exchange (MX) configurati per ricevere e-mail",
-      "mailboxLabel": "La casella di posta esiste",
-      "mailboxTooltip": "Verifica che la casella di posta/account specifica esista sul server di posta",
       "disposableLabel": "E-mail usa e getta",
       "disposableTooltip": "Indica se questa email appartiene a un servizio di posta elettronica temporaneo/usa e getta (potrebbe essere rischioso)",
       "roleBasedLabel": "E-mail basata sui ruoli",
-      "roleBasedTooltip": "Identifica se si tratta di un'e-mail basata sul ruolo (ad esempio, supporto@, info@) anziché di un indirizzo personale"
+      "roleBasedTooltip": "Identifica se si tratta di un'e-mail basata sul ruolo (ad esempio, supporto@, info@) anziché di un indirizzo personale",
+      "notChecked": "Non controllato",
+      "freeProviderLabel": "Provider e-mail gratuito",
+      "freeProviderTooltip": "Mostra se l'indirizzo appartiene a un servizio gratuito per consumatori come Gmail o Outlook anziché a un dominio aziendale"
     },
     "copy": {
       "emailCopied": "E-mail copiata!",
@@ -1086,43 +1338,38 @@
     "bulk": {
       "dropHere": "Rilascia il tuo file qui",
       "dragHere": "Trascina e rilascia il tuo file qui",
-      "uploadHint": "Carica un file .xlsx, .xls o .csv contenente una colonna \"email\" per convalidare fino a 4000 email.",
-      "filePrefix": "File:",
+      "uploadHint": "Carica un file .xlsx, .xls, .csv o .txt. Gli indirizzi vengono trovati in qualsiasi colonna. Ne vengono controllati fino a {max}.",
       "selectFile": "Seleziona File",
-      "downloadTemplate": "Scarica modello"
+      "cancel": "Annulla",
+      "pasteLabel": "Oppure incolla gli indirizzi",
+      "pastePlaceholder": "Un indirizzo per riga, o qualsiasi testo che contenga indirizzi",
+      "validateCount": "Convalida ({count})"
     },
     "bulkLoading": {
       "title": "Convalida e-mail...",
-      "batchProgress": "Lotto di elaborazione {current} di {total}..."
+      "progress": "{done} di {total} controllati"
     },
     "stats": {
-      "totalProcessed": "Totale elaborato",
-      "valid": "Valido",
-      "risky": "Rischioso",
-      "invalid": "Non valido"
+      "totalProcessed": "Totale elaborato"
     },
     "results": {
-      "detailedTitle": "Risultati dettagliati",
       "searchPlaceholder": "Cerca email...",
       "newVerification": "Nuova verifica",
-      "exportAll": "Esporta tutto",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Esportazione valida ({count})"
+      "duplicates": "Duplicati rimossi: {count}",
+      "truncated": "Sono stati controllati solo i primi {max} di {total} indirizzi.",
+      "retryFailed": "Riprova quelli non controllati ({count})",
+      "copyEmails": "Copia indirizzi",
+      "export": "Esporta"
     },
     "showingResults": "Visualizzazione di {shown} di {total} risultati",
     "table": {
       "email": "E-mail",
       "status": "Stato",
       "score": "Punto",
-      "checks": "Controlli"
-    },
-    "noSearchResults": "Nessun risultato trovato corrispondente a \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Sintassi",
-      "domain": "Dominio",
-      "mx": "MX",
-      "mailbox": "Cassetta postale"
+      "reason": "Motivo",
+      "provider": "Provider di posta"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1131,19 +1378,50 @@
       "syntax": "Sintassi",
       "domain": "Dominio",
       "mx": "MX",
-      "mailbox": "Cassetta postale",
       "disposable": "Monouso",
       "roleBased": "Basato sui ruoli",
-      "valid": "Valido",
-      "invalid": "Non valido",
       "yes": "SÌ",
-      "no": "NO"
+      "no": "NO",
+      "reason": "Motivo",
+      "freeProvider": "Provider gratuito",
+      "provider": "Provider di posta",
+      "suggestion": "Suggerimento"
     },
     "sheets": {
-      "validEmails": "Email valide",
-      "results": "Risultati",
-      "template": "Modello"
-    }
+      "results": "Risultati"
+    },
+    "status": {
+      "VALID": "Valido",
+      "RISKY": "A rischio",
+      "INVALID": "Non valido",
+      "UNKNOWN": "Non controllato"
+    },
+    "reason": {
+      "ok": "Il formato è corretto e il dominio accetta posta.",
+      "syntax": "L'indirizzo non è scritto correttamente.",
+      "noDomain": "Il dominio non esiste.",
+      "noMail": "Il dominio dichiara di non accettare posta.",
+      "implicitMx": "Il dominio esiste ma non elenca server di posta. La posta potrebbe comunque essere recapitata al suo indirizzo web.",
+      "disposable": "Indirizzo temporaneo di un servizio di e-mail usa e getta.",
+      "roleBased": "Recapitabile, ma è un indirizzo di ruolo condiviso, non di una persona.",
+      "lookupFailed": "Impossibile cercare il dominio. Controlla la connessione a internet e riprova."
+    },
+    "syntax": {
+      "missingAt": "L'indirizzo non contiene il simbolo @.",
+      "emptyLocal": "Non c'è nulla prima del simbolo @.",
+      "emptyDomain": "Non c'è nulla dopo il simbolo @.",
+      "tooLong": "L'indirizzo supera i 254 caratteri.",
+      "localTooLong": "La parte prima della @ supera i 64 caratteri.",
+      "localChars": "La parte prima della @ contiene uno spazio o un carattere non consentito.",
+      "localDots": "La parte prima della @ non può iniziare o finire con un punto, né avere due punti consecutivi.",
+      "domainTooLong": "Il dominio supera i 253 caratteri.",
+      "domainLabel": "Il dominio ha una parte vuota o un carattere non consentito.",
+      "noTld": "Il dominio richiede un'estensione come .com."
+    },
+    "suggestion": "Intendevi {email}?",
+    "retry": "Riprova",
+    "mailServers": "Server di posta",
+    "noResults": "Nessun indirizzo corrisponde."
   },
   "NoSqlExplorer": {
     "page": {
@@ -1362,7 +1640,8 @@
       "bulkDeleting": "Eliminazione...",
       "bulkDeleteConfirm": "Elimina tutto",
       "queryErrorTitle": "Impossibile caricare i documenti",
-      "retry": "Riprova"
+      "retry": "Riprova",
+      "resizeColumn": "Ridimensiona la colonna {name}"
     },
     "tabs": {
       "filterActive": "Filtro attivo applicato",
@@ -1857,6 +2136,8 @@
     }
   },
   "ApiClient": {
+    "fromAgent": "dall'agente",
+    "fromAgentHint": "Un agente ha salvato questa richiesta. Aprila e salvala per approvarla; fino ad allora non può usare i segreti della cassaforte né dell'ambiente.",
     "defaults": {
       "newRequest": "Nuova richiesta",
       "importedRequest": "Richiesta importata",
@@ -2910,20 +3191,12 @@
       }
     }
   },
-  "JsonFormatter": {
-    "title": "Formattatore JSON",
-    "description": "Formatta, valida e modifica JSON nelle viste testo e albero.",
-    "documentNameText": "Documento di testo {n}",
-    "documentNameTree": "Documento ad albero {n}",
+  "JsonStudio": {
+    "title": "JSON Studio",
     "newDocument": "Nuovo",
     "copy": "Copia",
     "save": "Salva",
-    "load": "Carica",
     "saving": "Salvataggio...",
-    "leftDocNameLabel": "Nome documento sinistro",
-    "rightDocNameLabel": "Nome documento destro",
-    "toastCopiedText": "Pannello testo copiato",
-    "toastCopiedTree": "Pannello albero copiato",
     "toastCopyFailed": "Impossibile copiare il JSON",
     "toastSaved": "Documento salvato",
     "toastSaveFailed": "Impossibile salvare il documento",
@@ -2931,11 +3204,217 @@
     "compact": "Compatta",
     "sortKeys": "Ordina chiavi",
     "repair": "Ripara",
-    "query": "Query",
     "toastInvalidJson": "JSON non valido",
     "toastAlreadyValid": "Il JSON è già valido",
     "toastRepaired": "JSON riparato",
-    "toastRepairFailed": "Impossibile riparare il JSON"
+    "toastRepairFailed": "Impossibile riparare il JSON",
+    "sample": "Sample",
+    "lens": {
+      "graph": "Graph",
+      "tree": "Albero",
+      "convert": "Converti",
+      "table": "Tabella",
+      "chart": "Grafico",
+      "query": "Query",
+      "compare": "Confronta",
+      "schema": "Schema"
+    },
+    "status": {
+      "gzip": "Gzip: {size}",
+      "valid": "JSON valido",
+      "invalid": "JSON non valido",
+      "empty": "Vuoto",
+      "cursor": "Ri {line}, col {column}",
+      "lines": "Righe: {count}",
+      "size": "Dimensione: {size}",
+      "minified": "Minificato: {size}",
+      "tokens": "Token (stima): ~{count}",
+      "processing": "Elaborazione in corso…",
+      "nodes": "Valori: {count}"
+    },
+    "graph": {
+      "searchPlaceholder": "Search keys & values",
+      "prevMatch": "Previous match",
+      "nextMatch": "Next match",
+      "nodeCount": "{count} nodes",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "export": "Export",
+      "exportPng": "PNG image",
+      "exportSvg": "SVG image",
+      "copyPath": "Copy path",
+      "copyValue": "Copy value",
+      "pathCopied": "Path copied",
+      "valueCopied": "Value copied",
+      "viewTable": "View as table",
+      "tableTitle": "Table view",
+      "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
+      "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
+      "emptyState": "Paste JSON in the input to see it as an interactive graph.",
+      "inspect": "Ispeziona",
+      "expand": "Espandi",
+      "collapse": "Comprimi"
+    },
+    "description": "Formatta, ripara ed esplora JSON come testo, albero o grafo.",
+    "documentName": "Senza titolo {n}",
+    "toastCopied": "Copiato",
+    "openFile": "Apri file",
+    "saveFile": "Salva su file",
+    "savedDocuments": "Documenti salvati",
+    "savedEmpty": "Ancora nessun documento salvato.",
+    "loading": "Caricamento…",
+    "closeDocument": "Chiudi",
+    "closedToast": "{name} chiuso",
+    "undo": "Annulla",
+    "rename": "Doppio clic per rinominare",
+    "indent": "Rientro",
+    "indent2": "2 spazi",
+    "indent4": "4 spazi",
+    "indentTab": "Tabulazione",
+    "toastOpenFailed": "Impossibile aprire il documento",
+    "convert": {
+      "string": "Stringa con escape",
+      "jsObject": "Oggetto JavaScript",
+      "openAsDocument": "Apri come nuovo documento",
+      "exportExcel": "Esporta in Excel",
+      "notTabular": "CSV ed Excel richiedono un oggetto o un array di oggetti.",
+      "detected": "Sembra {format}.",
+      "toJson": "Converti in JSON",
+      "failed": "Impossibile convertire",
+      "empty": "Incolla JSON per convertirlo.",
+      "lossyXml": "XML non ha array né tipi di valore, quindi potrebbe non essere riconvertibile nello stesso JSON.",
+      "lossyCsv": "I valori annidati vengono appiattiti in nomi di colonna con i punti."
+    },
+    "generate": "Genera dati di esempio",
+    "sampleKinds": {
+      "users": "Utenti",
+      "products": "Prodotti",
+      "orders": "Ordini"
+    },
+    "table": {
+      "field": "Campo",
+      "empty": "Niente da mostrare come tabella.",
+      "source": "Origine dati",
+      "search": "Cerca righe",
+      "flatten": "Appiattisci",
+      "transpose": "Trasponi",
+      "rows": "Righe: {count}",
+      "filter": "Filtro",
+      "resize": "Ridimensiona colonna"
+    },
+    "chart": {
+      "type": "Tipo di grafico",
+      "types": {
+        "bar": "Barre",
+        "hbar": "Barre orizzontali",
+        "line": "Linee",
+        "area": "Area",
+        "pie": "Torta",
+        "donut": "Ciambella"
+      },
+      "label": "Colonna etichetta",
+      "rowNumber": "Numero di riga",
+      "values": "Valori",
+      "sort": "Ordina",
+      "sorts": {
+        "original": "Ordine originale",
+        "desc": "Dal più alto al più basso",
+        "asc": "Dal più basso al più alto",
+        "label": "Da A a Z"
+      },
+      "top": "Mostra",
+      "all": "Tutti",
+      "topN": "Primi {count}",
+      "legend": "Legenda",
+      "grid": "Griglia",
+      "sum": "Somma: {value}",
+      "avg": "Media: {value}",
+      "min": "Min: {value}",
+      "max": "Max: {value}",
+      "noNumbers": "Nessuna colonna numerica da rappresentare.",
+      "other": "Altro"
+    },
+    "query": {
+      "matches": "Corrispondenze: {count}",
+      "recent": "Query recenti",
+      "examples": "Esempi:",
+      "empty": "Digita una query per filtrare o rimodellare il documento."
+    },
+    "compare": {
+      "pick": "Confronta con…",
+      "normalize": "Ordina chiavi e formatta",
+      "ignoreOrder": "Ignora l'ordine degli array",
+      "ignoreSpace": "Ignora gli spazi",
+      "formatBoth": "Formatta entrambi",
+      "swap": "Scambia i lati",
+      "identical": "I documenti sono identici.",
+      "added": "Aggiunti: {count}",
+      "removed": "Rimossi: {count}",
+      "changed": "Modificati: {count}",
+      "needValid": "Entrambi i lati devono essere JSON valido per il confronto.",
+      "hint": "Scegli un altro documento aperto o incolla JSON sul lato destro.",
+      "filter": "Mostra o nascondi questo tipo di modifica",
+      "previous": "Differenza precedente",
+      "next": "Differenza successiva",
+      "copySummary": "Copia riepilogo"
+    },
+    "schema": {
+      "pick": "Documento dello schema…",
+      "generate": "Genera schema",
+      "badSchema": "Questo documento non è un JSON Schema valido",
+      "hint": "Scegli un documento aperto che contiene un JSON Schema, oppure generane uno da questo documento.",
+      "valid": "Valido rispetto allo schema.",
+      "errors": "Problemi: {count}",
+      "draft": "JSON Schema draft-07"
+    },
+    "side": {
+      "inspect": "Ispeziona",
+      "search": "Cerca",
+      "close": "Chiudi pannello",
+      "toggle": "Pannello ispettore"
+    },
+    "inspect": {
+      "noDocument": "Il documento è vuoto o non è un JSON valido.",
+      "empty": "Seleziona un valore in qualsiasi vista per ispezionarlo.",
+      "parent": "Genitore",
+      "key": "Chiave",
+      "type": "Tipo",
+      "types": {
+        "object": "Oggetto",
+        "array": "Array",
+        "string": "Stringa",
+        "number": "Numero",
+        "boolean": "Booleano",
+        "null": "Null"
+      },
+      "length": "Lunghezza",
+      "children": "Figli",
+      "size": "Dimensione",
+      "validation": "Schema",
+      "value": "Valore",
+      "tooLarge": "Troppo grande per essere modificato qui. Modificalo nell'editor del sorgente.",
+      "apply": "Applica",
+      "revert": "Ripristina",
+      "addItem": "Aggiungi elemento",
+      "addProperty": "Aggiungi proprietà",
+      "duplicate": "Duplica",
+      "delete": "Elimina",
+      "edited": "Documento modificato"
+    },
+    "search": {
+      "placeholder": "Cerca chiavi, valori o $.path",
+      "caseSensitive": "Maiuscole/minuscole",
+      "exact": "Valore intero",
+      "regex": "Espressione regolare",
+      "results": "Risultati: {count}",
+      "hint": "Cerca in tutte le chiavi e i valori. Inizia con $ per cercare i percorsi.",
+      "capped": "Visualizzazione dei primi {count} risultati."
+    },
+    "wordWrap": "A capo automatico",
+    "readOnly": "Sola lettura"
   },
   "SnippetManager": {
     "title": "Gestore di snippet",
@@ -3081,39 +3560,6 @@
       "toastRowNotFound": "Nessuna riga è stata modificata — potrebbe essere stata eliminata o avere già quel valore.",
       "toastRowsMatched": "{count} righe corrispondono — non è stato modificato nulla, perché il filtro non è univoco."
     }
-  },
-  "JsonVisualizer": {
-    "title": "Visualizzatore JSON",
-    "subtitle": "Esplora JSON come grafo di nodi interattivo",
-    "panels": {
-      "input": "JSON input",
-      "graph": "Graph"
-    },
-    "sample": "Sample",
-    "clear": "Clear",
-    "placeholder": "Paste or type JSON here…",
-    "searchPlaceholder": "Search keys & values",
-    "prevMatch": "Previous match",
-    "nextMatch": "Next match",
-    "nodeCount": "{count} nodes",
-    "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out",
-    "fitView": "Fit to view",
-    "expandAll": "Expand all",
-    "collapseAll": "Collapse all",
-    "export": "Export",
-    "exportPng": "PNG image",
-    "exportSvg": "SVG image",
-    "copyPath": "Copy path",
-    "copyValue": "Copy value",
-    "pathCopied": "Path copied",
-    "valueCopied": "Value copied",
-    "viewTable": "View as table",
-    "tableTitle": "Table view",
-    "locateInText": "Locate in text",
-    "largeDocNotice": "Large document ({count} nodes) — subtrees start collapsed.",
-    "tooLarge": "Too many nodes to visualize (limit: {cap}). Try a smaller document.",
-    "emptyState": "Paste JSON in the input to see it as an interactive graph."
   },
   "WebhookTester": {
     "title": "Tester di webhook",
@@ -3296,15 +3742,25 @@
     "closeTab": "Chiudi {title}",
     "status": "Stato",
     "vaultLocked": "Cassaforte bloccata",
+    "unlockVault": "Sblocca la cassaforte",
     "vaultUnlocked": "Cassaforte sbloccata",
     "reduceTransparency": "Riduci trasparenza",
     "reduceTransparencyHint": "Sostituisce il vetro con superfici opache.",
     "goToDashboard": "Vai alla dashboard"
   },
-  "Terminal": {
-    "title": "Terminale",
+  "Workspaces": {
+    "searchTranscripts": "Riprendi una conversazione",
+    "installSkills": "Installa le skill in questo progetto",
+    "installSkillsHint": "Brevi documenti che insegnano a un agente a usare mdt-term, scritti nel progetto stesso.",
+    "installSkillsBody": "Qui verranno scritti tre file SKILL.md, sostituendo i nostri già presenti:",
+    "installedSkills": "Skill scritte nel progetto",
+    "title": "Aree di lavoro",
     "desktopOnly": "Il terminale è disponibile nell'app desktop.",
     "needsYou": "Ti aspettano · {count}",
+    "readyToReview": "Pronto da rivedere · {count}",
+    "markReviewed": "Segna come rivisto",
+    "pinTask": "Fissa questa attività",
+    "unpinTask": "Togli il fissaggio",
     "projects": "Progetti",
     "addProject": "Aggiungi progetto",
     "noProjects": "Aggiungi una cartella di progetto per aprirvi i terminali.",
@@ -3319,7 +3775,70 @@
     "noEnvSets": "Nessun ambiente. Creane uno nel Gestore ambienti.",
     "envVarsCount": "{count, plural, one {# variabile} other {# variabili}}",
     "envSkipped": "Saltate: {names} (non consentite come variabili d'ambiente)",
+    "newSecretsTab": "Nuova scheda con segreti…",
+    "secretsTitle": "Nuova scheda con segreti della cassaforte",
+    "secretsBody": "Le password e le chiavi API scelte vengono impostate come variabili d'ambiente solo per la shell di questa scheda. I loro valori sono mascherati in tutto ciò che la scheda mostra o conserva e non vengono salvati con il terminale.",
+    "secretsLocked": "Sblocca la cassaforte per usare i segreti salvati.",
+    "unlockVault": "Sblocca la cassaforte",
+    "noSecrets": "Nessuna password o chiave API. Aggiungine una nel Gestore password o nella Cassaforte chiavi API.",
+    "secretFieldPassword": "Password",
+    "secretFieldUsername": "Nome utente",
+    "secretFieldApiKey": "Chiave API",
+    "secretFieldSecret": "Segreto",
+    "secretVarName": "Nome variabile per {field} di {name}",
+    "secretVarInvalid": "Ogni variabile richiede un nome proprio: lettere, cifre e _, senza iniziare con una cifra.",
+    "openWithSecrets": "Apri scheda",
+    "secretsTabName": "Segreti ({count})",
+    "secretsNotMasked": "Impossibile mascherare {names}; questi valori potrebbero comparire nella scheda.",
+    "secretsMasked": "{count, plural, one {# segreto mascherato} other {# segreti mascherati}}: {names}",
     "agents": "Agenti",
+    "noAgentCli": "Nessuna CLI di agenti trovata",
+    "answerYes": "Consenti",
+    "answerNo": "Nega",
+    "promptChanged": "La richiesta è cambiata. Apri il pannello e rispondi lì.",
+    "undoTurn": "Annulla l'ultimo turno",
+    "noCheckpoint": "Nessuno snapshot da annullare per ora.",
+    "checkpointTooBig": "Questa cartella è troppo grande per essere copiata in tempo, quindi non ha un annulla.",
+    "undoTurnBody": "Riporta i file come erano all'inizio dell'ultimo turno dell'agente: {changed} ripristinati, {deleted} eliminati. Non copre: file ignorati, tutto ciò che è fuori dal repo e quanto il turno ha fatto altrove (commit, push, database).",
+    "taskTitle": "Nuova attività",
+    "taskBody": "Un'attività è una scheda a sé: dove gira, quale agente ci parte e cosa gli si chiede per primo.",
+    "taskWhere": "Dove",
+    "whereFolder": "Cartella del progetto",
+    "whereNewBranch": "Nuovo branch",
+    "whereExistingBranch": "Branch esistente",
+    "wherePr": "Pull request",
+    "taskBase": "Base",
+    "taskBaseCurrent": "Branch corrente ({branch})",
+    "taskBranch": "Branch",
+    "taskBranchPick": "Scegli un branch",
+    "taskPr": "Numero della pull request",
+    "taskAgent": "Agente",
+    "taskNone": "Nessuno",
+    "taskEnv": "Ambiente",
+    "taskLayout": "Disposizione",
+    "layoutSingle": "Un solo riquadro",
+    "taskPrompt": "Prima richiesta",
+    "taskPromptPlaceholder": "Cosa deve fare l'agente per primo?",
+    "taskEnvHint": "I riquadri ricevono $TASK_PROMPT e $TASK_PORT. La porta è libera all'apertura, non riservata.",
+    "agentToolTasks": "Gli agenti possono leggere le attività di questo progetto",
+    "agentToolsHint": "Spento: ai riquadri di questo progetto non viene offerto alcuno strumento. Acceso: possono elencarne le attività, nient'altro.",
+    "copyMcpConfig": "Copia la configurazione MCP",
+    "copiedMcpConfig": "Configurazione MCP copiata",
+    "agentToolData": "Database che gli agenti possono leggere",
+    "agentToolApi": "Gli agenti possono usare il client API",
+    "agentToolApiHint": "Possono elencare le richieste salvate, inviarne una e salvarne una nuova. Una richiesta salvata da un agente non può usare i segreti della tua cassaforte né dell'ambiente finché non la apri e la salvi tu.",
+    "agentToolNotes": "Note e cose da fare",
+    "agentToolNotesHint": "Possono leggere le tue note e le tue cose da fare, aggiungere testo alla fine di una nota e aggiungere o modificare una voce. Nulla qui sovrascrive o elimina; ciò che aggiunge un agente è etichettato per ritrovarlo.",
+    "agentToolDataHint": "Le righe di una connessione che attivi vanno all'agente, e quindi al fornitore del suo modello. Solo lettura: la sessione si apre in sola lettura, così non si può scrivere nulla.",
+    "agentToolDataNone": "Nessuna connessione SQL salvata.",
+    "activityTab": "Attività",
+    "noActivity": "Ancora nessuna chiamata a strumenti dagli agenti",
+    "activityAllTools": "Tutti gli strumenti",
+    "activityOk": "ok",
+    "activityError": "non riuscita",
+    "activityRefused": "rifiutata",
+    "clearActivity": "Svuota il registro",
+    "clearActivityBody": "Verrà eliminata l'attività degli agenti di tutti i progetti, non solo di questo. L'operazione non può essere annullata.",
     "projectCommands": "Comandi del progetto",
     "editCommands": "Modifica comandi…",
     "commandsTitle": "Comandi per {name}",
@@ -3343,11 +3862,16 @@
     "trustBody": "{path} proviene dal repository. Chiunque l'abbia scritto, questi comandi girano con i tuoi permessi. Ci si fida solo di questo contenuto esatto; ogni modifica chiederà di nuovo.",
     "trustAndRun": "Fidati ed esegui",
     "trustWorktree": "Si apre nel worktree {name}",
+    "trustWorktreeHooks": "Attività con worktree",
+    "trustSetup": "Prima dell'agente:",
+    "trustTeardown": "Quando il worktree viene rimosso:",
+    "taskSetupHint": "In questa attività parte per prima:",
+    "removeWorktreeTeardown": "Esegue prima {command}.",
+    "teardownFailed": "La chiusura è fallita (codice di uscita {code}). Il worktree resta.",
+    "teardownTimedOut": "La chiusura ha superato il tempo. Il worktree resta.",
     "trustEnv": "ambiente {name}",
     "envSetMissing": "Nessun ambiente chiamato {name}; il riquadro parte senza.",
     "newWorktreeTask": "Nuova attività in un worktree…",
-    "worktreeTitle": "Nuova attività in un worktree",
-    "worktreeBody": "Crea un branch e una copia separata accanto al repo, così gli agenti in parallelo non toccano i file degli altri.",
     "taskName": "Nome attività",
     "taskNamePlaceholder": "correggi-login",
     "createTask": "Crea",
@@ -3368,12 +3892,6 @@
     "statusIdle": "Inattivo",
     "statusVia": "Segnalato {source, select, program {dal programma} screen {dallo schermo} other {dalla shell}}",
     "shortcutsTitle": "Scorciatoie da tastiera",
-    "board": "Bacheca di smistamento",
-    "boardBlocked": "In attesa di te",
-    "boardDone": "Pronti per la revisione",
-    "boardRunning": "Al lavoro",
-    "boardIdle": "Inattivi",
-    "boardEmpty": "Nessun terminale.",
     "quickReply": "Rispondi…",
     "markSeen": "Segna come visto",
     "scFocusPane": "Sposta il focus tra i riquadri",
@@ -3382,6 +3900,15 @@
     "scPromptJump": "Comando precedente / successivo",
     "scFontSize": "Testo più grande / più piccolo / ripristina",
     "runningFor": "in esecuzione da {duration}",
+    "alsoChangedIn": "modificato anche in {task}",
+    "checks": "Controlli",
+    "runChecks": "Esegui i controlli",
+    "checksPassed": "tutti superati",
+    "checksFailedCount": "falliti: {count}",
+    "checkTimedOut": "tempo scaduto",
+    "checkNoOutput": "non ha stampato nulla",
+    "runChecksOnDone": "Esegui i controlli quando un'attività finisce",
+    "runChecksOnDoneHint": "Quando un riquadro di un'attività finisce, i comandi che questo progetto segna come controlli vengono eseguiti nella cartella di quell'attività. Girano fuori da un riquadro, senza alcun set di ambiente.",
     "changedFiles": "{count, plural, one {# modificato} many {# di modificati} other {# modificati}}",
     "folderMissing": "Cartella non trovata: {path}. È stata aperta la tua cartella home.",
     "processExited": "Processo terminato",
@@ -3448,6 +3975,151 @@
     "openHome": "Apri cartella Inizio",
     "nextWaitingHint": "Vai al prossimo terminale che ha bisogno di te",
     "palettePanes": "Riquadri del terminale",
-    "startAgent": "Avvia {agent}"
+    "startAgent": "Avvia {agent}",
+    "blockExit": "Codice di uscita {code}",
+    "blockOk": "Riuscito",
+    "blockCopyCommand": "Copia comando",
+    "blockCopyOutput": "Copia output",
+    "blockRerun": "Esegui di nuovo",
+    "rerunBusy": "Attendi la fine del comando in corso",
+    "rerunMultiline": "I comandi su più righe non si possono rieseguire da qui",
+    "rerunNoCommand": "Questa shell non comunica il testo del comando",
+    "copyLastOutput": "Copia ultimo output",
+    "outputCopied": "Output copiato",
+    "commandCopied": "Comando copiato",
+    "noOutputYet": "Ancora nessun output di un comando terminato",
+    "scFailedJump": "Comando fallito precedente / successivo",
+    "openFilesIn": "Apri i file in",
+    "openFilesInHint": "Fai clic su un riferimento a un file nell'output (src/app.ts:12) per aprirlo a quella riga.",
+    "editorSystem": "Predefinito di sistema",
+    "portOpenBrowser": "Apri nel browser",
+    "portOpenApiClient": "Apri nel client API",
+    "portCopyUrl": "Copia URL",
+    "portUrlCopied": "URL copiato",
+    "portsMore": "+{count}",
+    "changesPanel": "Modifiche del repository",
+    "changesTab": "Modifiche",
+    "commitsTab": "Commit",
+    "hideChanges": "Nascondi le modifiche",
+    "noChanges": "Nessuna modifica in questo repository.",
+    "noCommits": "Ancora nessun commit.",
+    "notARepo": "Questa cartella di progetto non è un repository git.",
+    "refresh": "Aggiorna",
+    "expandAll": "Espandi tutte le cartelle",
+    "collapseAll": "Comprimi tutte le cartelle",
+    "staged": "In stage",
+    "moreFiles": "e altri {count}",
+    "switchBranchHint": "Scrive git switch nel terminale attivo",
+    "linesAdded": "Aggiunte",
+    "linesDeleted": "Eliminate",
+    "statusModified": "Modificato",
+    "statusAdded": "Aggiunto",
+    "statusDeleted": "Eliminato",
+    "statusRenamed": "Rinominato",
+    "statusUntracked": "Non tracciato",
+    "statusConflict": "Conflitto",
+    "openInFinder": "Mostra nel Finder",
+    "openIn": "Apri in {app}",
+    "openInPick": "Apri in…",
+    "prTab": "Pull request",
+    "prOpen": "Aperta",
+    "prMerged": "Unita",
+    "prClosed": "Chiusa",
+    "prChecks": "{passed} superati · {failed} falliti · {pending} in attesa",
+    "prConflicting": "In conflitto con il branch di base",
+    "prOpenPage": "Apri la pagina della pull request",
+    "createPr": "Crea PR",
+    "mergePr": "Unisci PR",
+    "mergeCommit": "Commit di merge",
+    "squashMerge": "Comprimi e unisci",
+    "rebaseMerge": "Rebase e unisci",
+    "prCommandHint": "Scrive il comando gh nel terminale attivo",
+    "gitActions": "Azioni Git",
+    "pull": "Pull",
+    "push": "Push",
+    "pullAndPush": "Pull e push",
+    "updateFrom": "Aggiorna da {branch}",
+    "mergeLocally": "Unisci in locale",
+    "viewPr": "Mostra la PR",
+    "archiveWorkspace": "Archivia l'attività",
+    "searchTitle": "Cerca",
+    "promptTitle": "Invia un prompt",
+    "promptHint": "Scrivi un prompt per un agente senza fare clic nel suo pannello. Un pannello occupato lo riceve al termine del suo turno.",
+    "promptTarget": "Pannello dell'agente",
+    "promptPlaceholder": "Cosa deve fare?",
+    "promptSend": "Invia",
+    "promptSendWhenIdle": "Invia quando è libero",
+    "promptQueued": "Trattenuto finché il pannello non è libero",
+    "promptWaiting": "Un prompt è già in attesa per questo pannello.",
+    "promptCancelQueued": "Annulla",
+    "promptNoAgents": "Nessun pannello esegue ancora un agente.",
+    "mentionHint": "Digita @ per un file, l'ultimo comando fallito, una richiesta salvata o una tabella.",
+    "mentionFailed": "il comando appena fallito",
+    "mentionNone": "Nessuna corrispondenza.",
+    "askAgent": "Chiedi a un agente",
+    "commentToAgent": "Commenta a un agente",
+    "blockFixWithAgent": "Risolvilo con un agente",
+    "searchBody": "Trova una scheda aperta, riapri una chiusa o cerca nei file di questo progetto.",
+    "searchPlaceholder": "Digita per cercare",
+    "searchWorkspaces": "Schede",
+    "schedules": "Pianificazioni",
+    "schedulesTitle": "Pianificazioni di {name}",
+    "schedulesBody": "Una pianificazione apre una scheda ed esegue il suo comando a un'ora del giorno, mentre Spazi di lavoro è aperto. Dopo la chiusura non viene eseguito nulla.",
+    "schedulesEmpty": "Nessuna pianificazione.",
+    "scheduleTime": "Ora",
+    "scheduleEveryDay": "Ogni giorno",
+    "scheduleEvery": "Ogni, in minuti",
+    "scheduleEveryPlaceholder": "30",
+    "scheduleEveryMins": "Ogni {minutes} min",
+    "scheduleWorktree": "In un worktree suo",
+    "scheduleRunNow": "Esegui ora",
+    "repeatPrompt": "Ripeti una richiesta…",
+    "repeatPromptBody": "Manda la stessa richiesta a questo pannello ogni pochi minuti. Un battito arriva solo tra un turno e l'altro, e finisce quando il pannello si chiude.",
+    "repeatUntil": "Fine dopo, in ore",
+    "scheduleRanAt": "Eseguito {when}",
+    "scheduleRanOk": "Eseguito {when} · ok",
+    "scheduleRanFailed": "Eseguito {when} · codice di uscita {code}",
+    "scheduleToggle": "Esegui {name} secondo la pianificazione",
+    "usageTitle": "Utilizzo dell'agente",
+    "usageTooltip": "{agent}: {percent} del limite di {window} usato, si azzera tra {when}",
+    "searchIgnoreCase": "Ignora maiuscole e minuscole",
+    "searchRegex": "Espressione regolare",
+    "prState": "Pull request: {state}",
+    "searchFiles": "Nei file",
+    "historySection": "Chiuse di recente",
+    "searchNoResults": "Nessun risultato",
+    "searchHint": "Le schede chiuse di recente appaiono qui.",
+    "clearHistory": "Svuota la cronologia",
+    "filesTab": "File",
+    "sortBy": "Ordina per",
+    "sortName": "Nome",
+    "sortModified": "Modifica",
+    "newFile": "Nuovo file",
+    "newFolder": "Nuova cartella",
+    "showHidden": "Mostra i file nascosti",
+    "hideHidden": "Nascondi i file nascosti",
+    "emptyFolder": "Cartella vuota",
+    "unsaved": "Non salvato",
+    "save": "Salva",
+    "lineCount": "{count, plural, one {# riga} other {# righe}}",
+    "lineCol": "Riga {line}, Col {col}",
+    "fileLoading": "Caricamento…",
+    "fileTooLarge": "Questo file è troppo grande per essere aperto qui.",
+    "fileBinary": "Questo file è binario.",
+    "openExternally": "Apri nell'app predefinita",
+    "fileChangedOnDisk": "Il file è cambiato sul disco. Salva di nuovo per sovrascriverlo.",
+    "closeUnsavedBody": "Questo file ha modifiche non salvate. Chiudendolo andranno perse.",
+    "stage": "Prepara",
+    "unstage": "Rimuovi dallo stage",
+    "discardFile": "Scarta le modifiche",
+    "discardBody": "Scartare le tue modifiche a {file}? Non si può annullare.",
+    "discardUntrackedBody": "Eliminare {file}? Git non lo traccia, quindi non si può annullare.",
+    "stagedSection": "In stage ({count})",
+    "unstagedSection": "Non in stage ({count})",
+    "commitMessage": "Messaggio del commit",
+    "commitStaged": "{count, plural, one {Esegui il commit di # file} other {Esegui il commit di # file}}",
+    "committed": "Commit {sha} eseguito",
+    "nothingStaged": "Prima metti un file in stage",
+    "diffView": "Differenze"
   }
 }

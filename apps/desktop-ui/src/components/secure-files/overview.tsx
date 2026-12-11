@@ -1,7 +1,7 @@
 "use client"
 
 import { useMemo } from "react"
-import { useTranslations } from "next-intl"
+import { useTranslations } from "use-intl"
 import { IconAlertTriangle, IconFolder } from "@tabler/icons-react"
 import { FileIconComp } from "@/components/s3-drive/file-icon"
 import { getFileType } from "@/components/s3-drive/file-types"

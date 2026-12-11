@@ -46,7 +46,7 @@ export const ONBOARDING_ROLES: OnboardingRole[] = [
     "UI, styling, and browser-side work",
     IconBrowser,
     [
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/api-client",
     ],
   ),
@@ -69,7 +69,7 @@ export const ONBOARDING_ROLES: OnboardingRole[] = [
     IconStack2,
     [
       "/app/api-client",
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/data-explorer",
       "/app/environment-manager",
     ],
@@ -92,7 +92,7 @@ export const ONBOARDING_ROLES: OnboardingRole[] = [
     [
       "/app/api-client",
       "/app/email-validator",
-      "/app/json-formatter",
+      "/app/json-studio",
     ],
   ),
   role(
@@ -102,7 +102,7 @@ export const ONBOARDING_ROLES: OnboardingRole[] = [
     IconCompass,
     [],
     [
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/api-client",
     ],
   ),

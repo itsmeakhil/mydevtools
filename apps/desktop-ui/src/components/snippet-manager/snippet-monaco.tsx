@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { dynamic } from "@/lib/lazy";
 import { useTheme } from "next-themes";
 import {
   forwardRef,
@@ -10,11 +10,16 @@ import {
   useMemo,
 } from "react";
 import type { editor as MEditor } from "monaco-editor";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 import { defineMdtThemes, mdtThemeName } from "@/lib/monaco-theme";
 
+// monaco-setup first and in the same chunk: it points the loader at the
+// bundled Monaco, and must run before the editor module reads its config.
 const MonacoEditor = dynamic(
-  () => import("@monaco-editor/react").then((mod) => mod.Editor),
+  () =>
+    import("@/lib/monaco-setup")
+      .then(() => import("@monaco-editor/react"))
+      .then((mod) => mod.Editor),
   { ssr: false }
 );
 
