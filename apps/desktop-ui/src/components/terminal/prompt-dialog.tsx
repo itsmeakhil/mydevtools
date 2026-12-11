@@ -93,6 +93,7 @@ export function PromptDialog({
   const box = React.useRef<HTMLTextAreaElement>(null)
   const mention = activeMention(text, caret)
   const suggestions = useMentionSuggestions({
+    active: mention !== null,
     query: mention?.query ?? "",
     projectId: chosen?.projectId ?? "",
     projectPath: chosen?.path ?? "",

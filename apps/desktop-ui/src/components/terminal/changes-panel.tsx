@@ -189,10 +189,15 @@ function useNow(active: boolean) {
   return now
 }
 
-/** Changes + commits of a project's repo; polled while the panel is on screen. */
-function useGit(path: string, visible: boolean) {
+/**
+ * Changes + commits of a project's repo; polled while the panel is on screen. The change
+ * list always (its count labels the Changes tab); log and branches only with `detail`,
+ * while the Changes or Commits tab is the one showing.
+ */
+function useGit(path: string, visible: boolean, detail: boolean) {
   const [changes, setChanges] = React.useState<GitChanges | null>(null)
-  const [commits, setCommits] = React.useState<GitCommit[]>([])
+  // null until the first read: "no commits" is an answer, not a loading state.
+  const [commits, setCommits] = React.useState<GitCommit[] | null>(null)
   const [branches, setBranches] = React.useState<string[]>([])
   const [branch, setBranch] = React.useState<string | null>(null)
   const [error, setError] = React.useState<string | null>(null)
@@ -204,8 +209,8 @@ function useGit(path: string, visible: boolean) {
     () =>
       Promise.all([
         run("changes", () => terminalGitChanges(path)),
-        run("commits", () => terminalGitCommits(path, COMMIT_COUNT)),
-        run("branches", () => terminalGitBranches(path)),
+        detail ? run("commits", () => terminalGitCommits(path, COMMIT_COUNT)) : undefined,
+        detail ? run("branches", () => terminalGitBranches(path)) : undefined,
       ]).then(
         ([c, log, br]) => {
           // `undefined` = that read's previous call is still in flight; keep what we have.
@@ -223,7 +228,7 @@ function useGit(path: string, visible: boolean) {
           setChanges(null)
         },
       ),
-    [path, run],
+    [path, run, detail],
   )
 
   React.useEffect(() => {
@@ -346,7 +351,11 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   // Folders start open — a changed-file list the user has to unfold is a list
   // they can't read — so only the ones they collapsed are tracked.
   const [collapsed, setCollapsed] = React.useState<Set<string>>(new Set())
-  const { changes, commits, branch, branches, error, refresh } = useGit(project.path, visible)
+  const { changes, commits, branch, branches, error, refresh } = useGit(
+    project.path,
+    visible,
+    tab === "changes" || tab === "commits",
+  )
   // Only the button spins: a background poll that flickered the icon every five
   // seconds would read as something going wrong.
   const [spinning, setSpinning] = React.useState(false)
@@ -557,7 +566,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
 
       {error ? (
-        <p className="p-4 text-[13px] text-muted-foreground">{t("notARepo")}</p>
+        // Only git's own "not a git repository" means that; a lock file or a timeout says what it is.
+        <p className="p-4 text-[13px] text-muted-foreground">{/not a git repository/i.test(error) ? t("notARepo") : error}</p>
       ) : tab === "changes" ? (
         <>
           <div className="flex h-7 shrink-0 items-center gap-2 border-b border-border px-2.5 text-[12px] text-muted-foreground">
@@ -567,7 +577,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
             </span>
           </div>
           <div role="tree" aria-label={t("changesTab")} className="min-h-0 flex-1 overflow-y-auto p-1">
-            {count === 0 ? (
+            {changes === null ? (
+              <p className="p-3 text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+            ) : count === 0 ? (
               <p className="p-3 text-[13px] text-muted-foreground">{t("noChanges")}</p>
             ) : (
               <>
@@ -576,7 +588,7 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
                   { key: "unstaged", nodes: unstagedTree, files: unstaged },
                 ].map(({ key, nodes, files }) => files.length > 0 && (
                   <React.Fragment key={key}>
-                    <p className="px-2 pb-0.5 pt-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+                    <p className="px-2 pb-0.5 pt-1.5 text-[11px] font-medium text-muted-foreground">
                       {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
                     </p>
                     <Tree nodes={nodes} depth={0} collapsed={collapsed} onToggle={toggle} onOpen={openFile} onAct={act} />
@@ -592,7 +604,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
         </>
       ) : (
         <ul className="min-h-0 flex-1 overflow-y-auto p-1">
-          {commits.length === 0 ? (
+          {commits === null ? (
+            <p className="p-3 text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+          ) : commits.length === 0 ? (
             <p className="p-3 text-[13px] text-muted-foreground">{t("noCommits")}</p>
           ) : (
             commits.map((c) => (

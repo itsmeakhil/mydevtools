@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useShallow } from "zustand/react/shallow"
 import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
@@ -490,7 +491,11 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
 }) {
   const t = useTranslations("Workspaces")
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
-  const statuses = useTerminalStore((s) => s.statuses)
+  // Each tab's rolled-up status, compared tab by tab: a pane changing state re-renders
+  // the bar only when its tab's dot changes.
+  const rolls = useTerminalStore(
+    useShallow((s) => Object.fromEntries(project.tabs.map((tab) => [tab.id, tabStatus(tab, s.statuses)]))),
+  )
   const dirtyFiles = useTerminalStore((s) => s.dirtyFiles)
   const [editing, setEditing] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState("")
@@ -570,7 +575,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           {shownTabs.map((tab, i) => {
             const active = tab.id === project.activeTabId
             // Blocked outranks finished when a tab has both; running needs no chip here.
-            const roll = tabStatus(tab, statuses)
+            const roll = rolls[tab.id]
             const attention = roll === "waiting" || roll === "done" ? roll : null
             return (
               <div
@@ -708,7 +713,6 @@ export function TerminalLayout() {
   const t = useTranslations("Workspaces")
   const { confirm, dialog } = useConfirm()
   const projects = useTerminalStore((s) => s.projects)
-  const statuses = useTerminalStore((s) => s.statuses)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
   const loaded = useTerminalStore((s) => s.loaded)
   const loadError = useTerminalStore((s) => s.loadError)
@@ -717,7 +721,6 @@ export function TerminalLayout() {
   const agents = useInstalledAgents()
   const windowFocused = useWindowFocused()
   const home = useHomeDir()
-  const cwds = useTerminalStore((s) => s.cwds)
   const changesPref = useTerminalStore((s) => s.prefs.changesPanel)
   const isMobile = useIsMobile()
   // The panel is a third column: on a phone there is no room for one, and the
@@ -763,7 +766,9 @@ export function TerminalLayout() {
   // Tell Rust which pane the user is looking at (suppresses its notification and clears waiting).
   // Re-sent when that pane turns waiting, because the user is already looking at it.
   const viewing = toolActive && windowFocused && focusedId && activeLeaves.includes(focusedId) ? focusedId : null
-  const viewingWaiting = viewing ? needsAttention(statuses[viewing]) : false
+  // Narrow selectors: the layout re-renders when this one pane's state flips, not on
+  // every status change or `cd` in any pane.
+  const viewingWaiting = useTerminalStore((s) => (viewing ? needsAttention(s.statuses[viewing]) : false))
   React.useEffect(() => {
     terminalSetViewing(viewing).catch(() => {}) // best effort: only affects notifications
   }, [viewing, viewingWaiting])
@@ -1020,7 +1025,8 @@ export function TerminalLayout() {
     [confirm, t, view, guarded],
   )
   // Status bar follows the focused pane's directory (OSC 7); the project folder until the shell reports one.
-  const shownPath = (focusedId && activeLeaves.includes(focusedId) && cwds[focusedId]) || project?.path || ""
+  const focusedCwd = useTerminalStore((s) => (focusedId ? s.cwds[focusedId] : undefined))
+  const shownPath = (focusedId && activeLeaves.includes(focusedId) && focusedCwd) || project?.path || ""
 
   return (
     <CloseGuardContext.Provider value={guardClose}>

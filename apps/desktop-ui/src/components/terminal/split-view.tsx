@@ -19,7 +19,9 @@ interface Ctx {
 export function SplitView({ node, path, ctx }: { node: SplitNode; path: number[]; ctx: Ctx }) {
   const status = useTerminalStore((s) => (node.kind === "leaf" ? s.statuses[node.id] : undefined))
   const focused = useTerminalStore((s) => node.kind === "leaf" && s.focusedTerminalId === node.id)
-  const titles = useTerminalStore((s) => s.titles)
+  // This pane's title only: agent TUIs retitle often, and reading the whole map
+  // re-rendered every pane on any pane's retitle.
+  const title = useTerminalStore((s) => (node.kind === "leaf" ? s.titles[node.id] : undefined))
 
   if (node.kind === "leaf") {
     return (
@@ -29,7 +31,7 @@ export function SplitView({ node, path, ctx }: { node: SplitNode; path: number[]
         cwd={ctx.cwd}
         projectName={ctx.projectName}
         projectId={ctx.projectId}
-        label={terminalLabel(ctx.tab, node.id, titles)}
+        label={terminalLabel(ctx.tab, node.id, title === undefined ? {} : { [node.id]: title })}
         status={status}
         focused={focused}
         visible={ctx.visible}

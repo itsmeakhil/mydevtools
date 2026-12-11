@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useShallow } from "zustand/react/shallow"
 import { useLocale, useTranslations } from "use-intl"
 import { AnimatePresence, motion } from "framer-motion"
 import { IconAlertTriangle, IconChevronRight, IconClock, IconFile, IconFolder, IconFolderPlus, IconMessage, IconPlus, IconSearch, IconTrash } from "@tabler/icons-react"
@@ -18,7 +19,7 @@ import {
 } from "@/lib/desktop/terminal-bridge"
 import { tabLeafIds, tabPanes } from "@/lib/terminal/layout"
 import {
-  needsYou, pinnedFirst, projectWaitingCount, readyToReview, tabStatus,
+  needsAttention, needsYou, pinnedFirst, projectWaitingCount, readyToReview, tabStatus,
   type NeedsYouItem, type ReadyTask, type TermStatus,
 } from "@/lib/terminal/status"
 import type { Overlap } from "@/lib/terminal/conflicts"
@@ -188,7 +189,11 @@ function ReadyRow({ item, git, pr, t }: {
 
 function NeedsYouBox() {
   const projects = useTerminalStore((s) => s.projects)
-  const statuses = useTerminalStore((s) => s.statuses)
+  // Only the panes that need you: a pane starting or finishing a command elsewhere
+  // doesn't re-render the box.
+  const statuses = useTerminalStore(
+    useShallow((s) => Object.fromEntries(Object.entries(s.statuses).filter(([, v]) => needsAttention(v)))),
+  )
   const items = React.useMemo(() => needsYou(projects, statuses), [projects, statuses])
   return items.length > 0 ? <NeedsYouList items={items} /> : null
 }
@@ -435,8 +440,15 @@ const TerminalRow = React.memo(function TerminalRow({
   )
 })
 
+/** The entries of `m` under `keys`; with useShallow, a row re-renders only when its own entries change. */
+const pick = <T,>(m: Record<string, T>, keys: string[]): Record<string, T> => {
+  const out: Record<string, T> = {}
+  for (const k of keys) if (k in m) out[k] = m[k]
+  return out
+}
+
 const ProjectRow = React.memo(function ProjectRow({
-  project, active, git, conflicts, waiting, statuses, agents, titles, prs, focusedId, now, onRemove,
+  project, active, git, conflicts, now, onRemove,
 }: {
   project: TerminalProject
   active: boolean
@@ -444,13 +456,6 @@ const ProjectRow = React.memo(function ProjectRow({
   git: Record<string, GitInfo>
   /** Overlapping files per tab id, from the conflict poll. */
   conflicts: Record<string, Overlap[]>
-  waiting: number
-  statuses: Record<string, TermStatus>
-  agents: Record<string, string>
-  titles: Record<string, string>
-  /** PRs already fetched by the top bar, by workspace folder. Nothing here fetches. */
-  prs: Record<string, PullRequest | null>
-  focusedId: string | null
   /** Ticks in the sidebar so every row's age stays current. */
   now: number
   onRemove: (p: TerminalProject) => void
@@ -459,8 +464,23 @@ const ProjectRow = React.memo(function ProjectRow({
   const locale = useLocale()
   const toggleCollapsed = useTerminalStore((s) => s.toggleCollapsed)
   const selectProject = useTerminalStore((s) => s.selectProject)
-  const runningSince = useTerminalStore((s) => s.runningSince)
-  const checks = useTerminalStore((s) => s.checks)
+  // Each row reads only its own panes and folders, so a status flip, title change or
+  // `cd` in one project leaves every other project's row alone.
+  const ids = React.useMemo(() => project.tabs.flatMap((tab) => tabLeafIds(tab)), [project.tabs])
+  const folders = React.useMemo(
+    () => [project.path, ...project.tabs.flatMap((tab) => (tab.worktree ? [tab.worktree.path] : []))],
+    [project.path, project.tabs],
+  )
+  const tabIds = React.useMemo(() => project.tabs.map((tab) => tab.id), [project.tabs])
+  const statuses = useTerminalStore(useShallow((s) => pick(s.statuses, ids)))
+  const agents = useTerminalStore(useShallow((s) => pick(s.agents, ids)))
+  const titles = useTerminalStore(useShallow((s) => pick(s.titles, ids)))
+  const runningSince = useTerminalStore(useShallow((s) => pick(s.runningSince, ids)))
+  /** PRs already fetched by the top bar, by workspace folder. Nothing here fetches. */
+  const prs = useTerminalStore(useShallow((s) => pick(s.prs, folders)))
+  const checks = useTerminalStore(useShallow((s) => pick(s.checks, tabIds)))
+  const focusedId = useTerminalStore((s) => (s.focusedTerminalId && ids.includes(s.focusedTerminalId) ? s.focusedTerminalId : null))
+  const waiting = projectWaitingCount(project, statuses)
   const branch = git[project.path]?.branch
   /** The tooltip for a task that shares files with another: who, then up to five files. */
   const overlapTitle = (tabId: string) => {
@@ -685,22 +705,19 @@ export function TerminalSidebar({
 }) {
   const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
-  const statuses = useTerminalStore((s) => s.statuses)
-  const titles = useTerminalStore((s) => s.titles)
-  const agents = useTerminalStore((s) => s.agents)
-  const prs = useTerminalStore((s) => s.prs)
-  const focusedId = useTerminalStore((s) => s.focusedTerminalId)
+  // Counts only, compared item by item: the rail re-renders when a count changes.
+  const waitingCounts = useTerminalStore(useShallow((s) => s.projects.map((p) => projectWaitingCount(p, s.statuses))))
   const activeId = useTerminalStore((s) => s.activeProjectId) ?? projects[0]?.id
   const now = useClock()
 
   // Collapsed-sidebar rail: one entry per project with its waiting count.
   useToolSidebarRail(
     "projects",
-    projects.map((p) => ({
+    projects.map((p, i) => ({
       id: p.id,
       label: p.name,
       icon: IconFolder,
-      count: projectWaitingCount(p, statuses) || undefined,
+      count: waitingCounts[i] || undefined,
       active: p.id === activeId,
       onSelect: () => useTerminalStore.getState().selectProject(p.id),
     })),
@@ -729,12 +746,6 @@ export function TerminalSidebar({
             active={p.id === activeId}
             git={git}
             conflicts={conflicts}
-            waiting={projectWaitingCount(p, statuses)}
-            statuses={statuses}
-            agents={agents}
-            titles={titles}
-            prs={prs}
-            focusedId={focusedId}
             now={now}
             onRemove={onRemoveProject}
           />
