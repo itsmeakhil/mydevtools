@@ -2252,7 +2252,59 @@
       "cookieExpires": "Udløber: {value}",
       "scriptErrors": "Scriptfejl",
       "assertions": "Assertions",
-      "console": "Konsol"
+      "console": "Konsol",
+      "failure": {
+        "noResponse": "Intet svar",
+        "failedAfter": "Mislykkedes efter {ms} ms",
+        "details": "Detaljer",
+        "copyError": "Kopiér fejl",
+        "kinds": {
+          "dns": {
+            "title": "Kunne ikke slå værten op",
+            "hint": "Værtsnavnet kunne ikke slås op. Tjek URL'en, din DNS eller VPN."
+          },
+          "refused": {
+            "title": "Forbindelse afvist",
+            "hint": "Intet lytter på denne adresse. Tjek porten, og at serveren kører."
+          },
+          "timeout": {
+            "title": "Anmodningen fik timeout",
+            "hint": "Serveren svarede ikke i tide. Hæv timeout eller tjek serveren."
+          },
+          "tls": {
+            "title": "TLS- eller certifikatfejl",
+            "hint": "Den sikre forbindelse mislykkedes. Tjek certifikatet, eller slå SSL-verifikation fra for denne anmodning, hvis du stoler på serveren."
+          },
+          "proxy": {
+            "title": "Proxyfejl",
+            "hint": "Den konfigurerede proxy fejlede eller afviste forbindelsen. Tjek proxyen i netværksindstillingerne."
+          },
+          "connection": {
+            "title": "Forbindelsen mislykkedes",
+            "hint": "Forbindelsen blev nulstillet, eller netværket kan ikke nås."
+          },
+          "redirect": {
+            "title": "Omdirigeringsfejl",
+            "hint": "For mange omdirigeringer, eller en omdirigering til en ugyldig adresse."
+          },
+          "body": {
+            "title": "Svar afbrudt",
+            "hint": "Forbindelsen blev afbrudt, mens svaret blev hentet."
+          },
+          "tooLarge": {
+            "title": "Svaret er for stort",
+            "hint": "Svaret overstiger den størrelse, appen kan indlæse."
+          },
+          "invalidRequest": {
+            "title": "Anmodningen kunne ikke sendes",
+            "hint": "Noget i anmodningen er ugyldigt, fx en header, metoden, en certifikatfil eller brødteksten."
+          },
+          "other": {
+            "title": "Anmodningen mislykkedes",
+            "hint": "Der blev ikke modtaget noget svar."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Ny fane",

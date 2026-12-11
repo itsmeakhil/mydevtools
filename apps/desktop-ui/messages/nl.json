@@ -2252,7 +2252,59 @@
       "cookieExpires": "Verloopt: {value}",
       "scriptErrors": "Scriptfouten",
       "assertions": "Asserties",
-      "console": "Console"
+      "console": "Console",
+      "failure": {
+        "noResponse": "Geen antwoord",
+        "failedAfter": "Mislukt na {ms} ms",
+        "details": "Details",
+        "copyError": "Fout kopiëren",
+        "kinds": {
+          "dns": {
+            "title": "Host niet gevonden",
+            "hint": "De hostnaam kon niet worden omgezet. Controleer de URL, je DNS of VPN."
+          },
+          "refused": {
+            "title": "Verbinding geweigerd",
+            "hint": "Er luistert niets op dit adres. Controleer de poort en of de server draait."
+          },
+          "timeout": {
+            "title": "Time-out",
+            "hint": "De server antwoordde niet op tijd. Verhoog de time-out of controleer de server."
+          },
+          "tls": {
+            "title": "TLS- of certificaatfout",
+            "hint": "De beveiligde verbinding is mislukt. Controleer het certificaat of zet SSL-verificatie uit voor dit verzoek als je de server vertrouwt."
+          },
+          "proxy": {
+            "title": "Proxyfout",
+            "hint": "De ingestelde proxy faalde of weigerde de verbinding. Controleer de proxy in de netwerkinstellingen."
+          },
+          "connection": {
+            "title": "Verbinding mislukt",
+            "hint": "De verbinding is verbroken of het netwerk is onbereikbaar."
+          },
+          "redirect": {
+            "title": "Omleidingsfout",
+            "hint": "Te veel omleidingen, of een omleiding naar een ongeldig adres."
+          },
+          "body": {
+            "title": "Antwoord onderbroken",
+            "hint": "De verbinding viel weg tijdens het downloaden van het antwoord."
+          },
+          "tooLarge": {
+            "title": "Antwoord te groot",
+            "hint": "Het antwoord is groter dan de app kan laden."
+          },
+          "invalidRequest": {
+            "title": "Verzoek kon niet worden verzonden",
+            "hint": "Iets in het verzoek is ongeldig, zoals een header, de methode, een certificaatbestand of de body."
+          },
+          "other": {
+            "title": "Verzoek mislukt",
+            "hint": "Er is geen antwoord ontvangen."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nieuw tabblad",

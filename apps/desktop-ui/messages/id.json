@@ -2252,7 +2252,59 @@
       "cookieExpires": "Kedaluwarsa: {value}",
       "scriptErrors": "Kesalahan skrip",
       "assertions": "Asersi",
-      "console": "Konsol"
+      "console": "Konsol",
+      "failure": {
+        "noResponse": "Tidak ada respons",
+        "failedAfter": "Gagal setelah {ms} ms",
+        "details": "Detail",
+        "copyError": "Salin galat",
+        "kinds": {
+          "dns": {
+            "title": "Host tidak dapat diresolusi",
+            "hint": "Nama host tidak dapat diresolusi. Periksa URL, DNS, atau VPN Anda."
+          },
+          "refused": {
+            "title": "Koneksi ditolak",
+            "hint": "Tidak ada yang mendengarkan di alamat ini. Periksa port dan pastikan server berjalan."
+          },
+          "timeout": {
+            "title": "Waktu permintaan habis",
+            "hint": "Server tidak merespons tepat waktu. Naikkan batas waktu atau periksa server."
+          },
+          "tls": {
+            "title": "Galat TLS atau sertifikat",
+            "hint": "Koneksi aman gagal. Periksa sertifikat, atau matikan verifikasi SSL untuk permintaan ini jika Anda memercayai server."
+          },
+          "proxy": {
+            "title": "Galat proxy",
+            "hint": "Proxy yang dikonfigurasi gagal atau menolak koneksi. Periksa proxy di pengaturan jaringan."
+          },
+          "connection": {
+            "title": "Koneksi gagal",
+            "hint": "Koneksi direset atau jaringan tidak dapat dijangkau."
+          },
+          "redirect": {
+            "title": "Galat pengalihan",
+            "hint": "Terlalu banyak pengalihan, atau pengalihan ke alamat yang tidak valid."
+          },
+          "body": {
+            "title": "Respons terputus",
+            "hint": "Koneksi terputus saat respons sedang diunduh."
+          },
+          "tooLarge": {
+            "title": "Respons terlalu besar",
+            "hint": "Respons melebihi ukuran yang dapat dimuat aplikasi."
+          },
+          "invalidRequest": {
+            "title": "Permintaan tidak dapat dikirim",
+            "hint": "Ada yang tidak valid dalam permintaan, seperti header, metode, file sertifikat, atau body."
+          },
+          "other": {
+            "title": "Permintaan gagal",
+            "hint": "Tidak ada respons yang diterima."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "New tab",

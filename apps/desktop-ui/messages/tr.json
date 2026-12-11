@@ -2252,7 +2252,59 @@
       "cookieExpires": "Bitiş: {value}",
       "scriptErrors": "Betik hataları",
       "assertions": "Doğrulamalar",
-      "console": "Konsol"
+      "console": "Konsol",
+      "failure": {
+        "noResponse": "Yanıt yok",
+        "failedAfter": "{ms} ms sonra başarısız oldu",
+        "details": "Ayrıntılar",
+        "copyError": "Hatayı kopyala",
+        "kinds": {
+          "dns": {
+            "title": "Ana bilgisayar çözümlenemedi",
+            "hint": "Ana bilgisayar adı çözümlenemedi. URL'yi, DNS'i veya VPN'i kontrol edin."
+          },
+          "refused": {
+            "title": "Bağlantı reddedildi",
+            "hint": "Bu adreste dinleyen bir şey yok. Bağlantı noktasını ve sunucunun çalıştığını kontrol edin."
+          },
+          "timeout": {
+            "title": "İstek zaman aşımına uğradı",
+            "hint": "Sunucu zamanında yanıt vermedi. Zaman aşımını artırın veya sunucuyu kontrol edin."
+          },
+          "tls": {
+            "title": "TLS veya sertifika hatası",
+            "hint": "Güvenli bağlantı başarısız oldu. Sertifikayı kontrol edin ya da sunucuya güveniyorsanız bu istek için SSL doğrulamasını kapatın."
+          },
+          "proxy": {
+            "title": "Proxy hatası",
+            "hint": "Yapılandırılan proxy başarısız oldu veya bağlantıyı reddetti. Ağ ayarlarındaki proxy'yi kontrol edin."
+          },
+          "connection": {
+            "title": "Bağlantı başarısız",
+            "hint": "Bağlantı sıfırlandı veya ağa ulaşılamıyor."
+          },
+          "redirect": {
+            "title": "Yönlendirme hatası",
+            "hint": "Çok fazla yönlendirme veya geçersiz bir adrese yönlendirme."
+          },
+          "body": {
+            "title": "Yanıt kesildi",
+            "hint": "Yanıt indirilirken bağlantı koptu."
+          },
+          "tooLarge": {
+            "title": "Yanıt çok büyük",
+            "hint": "Yanıt, uygulamanın yükleyebileceği boyutu aşıyor."
+          },
+          "invalidRequest": {
+            "title": "İstek gönderilemedi",
+            "hint": "İstekteki bir şey geçersiz: bir başlık, yöntem, sertifika dosyası veya gövde."
+          },
+          "other": {
+            "title": "İstek başarısız",
+            "hint": "Hiç yanıt alınmadı."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Yeni sekme",

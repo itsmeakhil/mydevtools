@@ -2252,7 +2252,59 @@
       "cookieExpires": "Verval: {value}",
       "scriptErrors": "Skripfoute",
       "assertions": "Bewerings",
-      "console": "Konsole"
+      "console": "Konsole",
+      "failure": {
+        "noResponse": "Geen antwoord",
+        "failedAfter": "Misluk na {ms} ms",
+        "details": "Besonderhede",
+        "copyError": "Kopieer fout",
+        "kinds": {
+          "dns": {
+            "title": "Kon nie gasheer oplos nie",
+            "hint": "Die gasheernaam is nie opgelos nie. Kontroleer die URL, jou DNS of VPN."
+          },
+          "refused": {
+            "title": "Verbinding geweier",
+            "hint": "Niks luister op hierdie adres nie. Kontroleer die poort en of die bediener loop."
+          },
+          "timeout": {
+            "title": "Versoek het uitgetel",
+            "hint": "Die bediener het nie betyds geantwoord nie. Verhoog die uittel of kontroleer die bediener."
+          },
+          "tls": {
+            "title": "TLS- of sertifikaatfout",
+            "hint": "Die veilige verbinding het misluk. Kontroleer die sertifikaat, of skakel SSL-verifikasie vir hierdie versoek af as jy die bediener vertrou."
+          },
+          "proxy": {
+            "title": "Instaanbedienerfout",
+            "hint": "Die instaanbediener het misluk of die verbinding geweier. Kontroleer dit in die netwerkinstellings."
+          },
+          "connection": {
+            "title": "Verbinding het misluk",
+            "hint": "Die verbinding is herstel of die netwerk is onbereikbaar."
+          },
+          "redirect": {
+            "title": "Herleidingsfout",
+            "hint": "Te veel herleidings, of 'n herleiding na 'n ongeldige adres."
+          },
+          "body": {
+            "title": "Antwoord onderbreek",
+            "hint": "Die verbinding het gebreek terwyl die antwoord afgelaai is."
+          },
+          "tooLarge": {
+            "title": "Antwoord te groot",
+            "hint": "Die antwoord is groter as wat die app kan laai."
+          },
+          "invalidRequest": {
+            "title": "Versoek kon nie gestuur word nie",
+            "hint": "Iets in die versoek is ongeldig, soos 'n kopskrif, die metode, 'n sertifikaatlêer of die liggaam."
+          },
+          "other": {
+            "title": "Versoek het misluk",
+            "hint": "Geen antwoord is ontvang nie."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nuwe oortjie",

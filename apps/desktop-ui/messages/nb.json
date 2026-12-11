@@ -2252,7 +2252,59 @@
       "cookieExpires": "Utløper: {value}",
       "scriptErrors": "Skriptfeil",
       "assertions": "Påstander",
-      "console": "Konsoll"
+      "console": "Konsoll",
+      "failure": {
+        "noResponse": "Ingen respons",
+        "failedAfter": "Mislyktes etter {ms} ms",
+        "details": "Detaljer",
+        "copyError": "Kopier feil",
+        "kinds": {
+          "dns": {
+            "title": "Kunne ikke slå opp verten",
+            "hint": "Vertsnavnet ble ikke slått opp. Sjekk URL-en, DNS eller VPN."
+          },
+          "refused": {
+            "title": "Tilkobling avvist",
+            "hint": "Ingenting lytter på denne adressen. Sjekk porten og at serveren kjører."
+          },
+          "timeout": {
+            "title": "Tidsavbrudd",
+            "hint": "Serveren svarte ikke i tide. Øk tidsavbruddet eller sjekk serveren."
+          },
+          "tls": {
+            "title": "TLS- eller sertifikatfeil",
+            "hint": "Den sikre tilkoblingen mislyktes. Sjekk sertifikatet, eller slå av SSL-verifisering for denne forespørselen hvis du stoler på serveren."
+          },
+          "proxy": {
+            "title": "Proxyfeil",
+            "hint": "Den konfigurerte proxyen feilet eller avviste tilkoblingen. Sjekk proxyen i nettverksinnstillingene."
+          },
+          "connection": {
+            "title": "Tilkoblingen mislyktes",
+            "hint": "Tilkoblingen ble tilbakestilt, eller nettverket er utilgjengelig."
+          },
+          "redirect": {
+            "title": "Omdirigeringsfeil",
+            "hint": "For mange omdirigeringer, eller en omdirigering til en ugyldig adresse."
+          },
+          "body": {
+            "title": "Respons avbrutt",
+            "hint": "Tilkoblingen brøt mens responsen ble lastet ned."
+          },
+          "tooLarge": {
+            "title": "Responsen er for stor",
+            "hint": "Responsen er større enn appen kan laste inn."
+          },
+          "invalidRequest": {
+            "title": "Forespørselen kunne ikke sendes",
+            "hint": "Noe i forespørselen er ugyldig, for eksempel en header, metoden, en sertifikatfil eller innholdet."
+          },
+          "other": {
+            "title": "Forespørselen mislyktes",
+            "hint": "Ingen respons ble mottatt."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Ny fane",

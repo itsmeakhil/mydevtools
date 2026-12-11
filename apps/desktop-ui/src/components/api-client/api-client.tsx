@@ -1168,6 +1168,7 @@ function ApiClientInner() {
                     time: proxyData.time ?? 0,
                     size: proxyData.size ?? 0,
                     error: proxyData.error,
+                    errorKind: proxyData.errorKind,
                     setCookies: proxyData.setCookies,
                     redirectChain: proxyData.redirectChain as ApiResponse["redirectChain"],
                     timeline: proxyData.timeline as ApiResponse["timeline"],
@@ -1204,6 +1205,7 @@ function ApiClientInner() {
                 time: proxyData.time,
                 size: proxyData.size,
                 error: proxyData.error,
+                errorKind: proxyData.errorKind,
                 setCookies: proxyData.setCookies,
                 redirectChain: proxyData.redirectChain,
             })

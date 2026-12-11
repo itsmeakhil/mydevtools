@@ -2257,7 +2257,59 @@
       "cookieExpires": "Expires: {value}",
       "scriptErrors": "Script errors",
       "assertions": "Assertions",
-      "console": "Console"
+      "console": "Console",
+      "failure": {
+        "noResponse": "No response",
+        "failedAfter": "Failed after {ms} ms",
+        "details": "Details",
+        "copyError": "Copy error",
+        "kinds": {
+          "dns": {
+            "title": "Could not resolve host",
+            "hint": "The host name didn't resolve. Check the URL for typos, or your DNS or VPN."
+          },
+          "refused": {
+            "title": "Connection refused",
+            "hint": "Nothing is listening at this address. Check the port and that the server is running."
+          },
+          "timeout": {
+            "title": "Request timed out",
+            "hint": "The server didn't answer in time. Raise the request timeout or check the server."
+          },
+          "tls": {
+            "title": "TLS or certificate error",
+            "hint": "The secure connection failed. Check the certificate, or turn off SSL verification for this request if you trust the server."
+          },
+          "proxy": {
+            "title": "Proxy error",
+            "hint": "The configured proxy failed or refused the connection. Check the proxy in network settings."
+          },
+          "connection": {
+            "title": "Connection failed",
+            "hint": "The connection was reset or the network is unreachable."
+          },
+          "redirect": {
+            "title": "Redirect error",
+            "hint": "Too many redirects, or a redirect pointed to an invalid location."
+          },
+          "body": {
+            "title": "Response interrupted",
+            "hint": "The connection broke while the response was downloading."
+          },
+          "tooLarge": {
+            "title": "Response too large",
+            "hint": "The response is over the size limit the app can load."
+          },
+          "invalidRequest": {
+            "title": "Request couldn't be sent",
+            "hint": "Something in the request is invalid, such as a header, the method, a certificate file or the body."
+          },
+          "other": {
+            "title": "Request failed",
+            "hint": "No response was received."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "New tab",

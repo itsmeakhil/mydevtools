@@ -2252,7 +2252,59 @@
       "cookieExpires": "Tamat tempoh: {value}",
       "scriptErrors": "Ralat skrip",
       "assertions": "Penegasan",
-      "console": "Konsol"
+      "console": "Konsol",
+      "failure": {
+        "noResponse": "Tiada respons",
+        "failedAfter": "Gagal selepas {ms} ms",
+        "details": "Butiran",
+        "copyError": "Salin ralat",
+        "kinds": {
+          "dns": {
+            "title": "Hos tidak dapat diselesaikan",
+            "hint": "Nama hos tidak dapat diselesaikan. Semak URL, DNS atau VPN anda."
+          },
+          "refused": {
+            "title": "Sambungan ditolak",
+            "hint": "Tiada apa yang mendengar di alamat ini. Semak port dan pastikan pelayan sedang berjalan."
+          },
+          "timeout": {
+            "title": "Permintaan tamat masa",
+            "hint": "Pelayan tidak menjawab tepat pada masanya. Naikkan had masa atau semak pelayan."
+          },
+          "tls": {
+            "title": "Ralat TLS atau sijil",
+            "hint": "Sambungan selamat gagal. Semak sijil, atau matikan pengesahan SSL untuk permintaan ini jika anda mempercayai pelayan."
+          },
+          "proxy": {
+            "title": "Ralat proksi",
+            "hint": "Proksi yang dikonfigurasi gagal atau menolak sambungan. Semak proksi dalam tetapan rangkaian."
+          },
+          "connection": {
+            "title": "Sambungan gagal",
+            "hint": "Sambungan telah diset semula atau rangkaian tidak dapat dicapai."
+          },
+          "redirect": {
+            "title": "Ralat ubah hala",
+            "hint": "Terlalu banyak ubah hala, atau ubah hala ke alamat yang tidak sah."
+          },
+          "body": {
+            "title": "Respons terganggu",
+            "hint": "Sambungan terputus semasa respons dimuat turun."
+          },
+          "tooLarge": {
+            "title": "Respons terlalu besar",
+            "hint": "Respons melebihi saiz yang boleh dimuatkan oleh aplikasi."
+          },
+          "invalidRequest": {
+            "title": "Permintaan tidak dapat dihantar",
+            "hint": "Sesuatu dalam permintaan tidak sah, seperti pengepala, kaedah, fail sijil atau badan."
+          },
+          "other": {
+            "title": "Permintaan gagal",
+            "hint": "Tiada respons diterima."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Tab baharu",

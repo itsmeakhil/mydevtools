@@ -2252,7 +2252,59 @@
       "cookieExpires": "Expira: {value}",
       "scriptErrors": "Erros de script",
       "assertions": "Asserções",
-      "console": "Console"
+      "console": "Console",
+      "failure": {
+        "noResponse": "Sem resposta",
+        "failedAfter": "Falhou após {ms} ms",
+        "details": "Detalhes",
+        "copyError": "Copiar erro",
+        "kinds": {
+          "dns": {
+            "title": "Não foi possível resolver o host",
+            "hint": "O nome do host não foi resolvido. Verifique a URL, o DNS ou a VPN."
+          },
+          "refused": {
+            "title": "Conexão recusada",
+            "hint": "Nada está escutando neste endereço. Verifique a porta e se o servidor está rodando."
+          },
+          "timeout": {
+            "title": "Tempo esgotado",
+            "hint": "O servidor não respondeu a tempo. Aumente o tempo limite ou verifique o servidor."
+          },
+          "tls": {
+            "title": "Erro de TLS ou certificado",
+            "hint": "A conexão segura falhou. Verifique o certificado ou desative a verificação SSL para esta requisição se confiar no servidor."
+          },
+          "proxy": {
+            "title": "Erro de proxy",
+            "hint": "O proxy configurado falhou ou recusou a conexão. Verifique o proxy nas configurações de rede."
+          },
+          "connection": {
+            "title": "Falha na conexão",
+            "hint": "A conexão foi redefinida ou a rede está inacessível."
+          },
+          "redirect": {
+            "title": "Erro de redirecionamento",
+            "hint": "Redirecionamentos demais ou um redirecionamento para um endereço inválido."
+          },
+          "body": {
+            "title": "Resposta interrompida",
+            "hint": "A conexão caiu enquanto a resposta era baixada."
+          },
+          "tooLarge": {
+            "title": "Resposta grande demais",
+            "hint": "A resposta excede o tamanho que o app consegue carregar."
+          },
+          "invalidRequest": {
+            "title": "Não foi possível enviar a requisição",
+            "hint": "Algo na requisição é inválido: um cabeçalho, o método, um arquivo de certificado ou o corpo."
+          },
+          "other": {
+            "title": "Requisição falhou",
+            "hint": "Nenhuma resposta foi recebida."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nova aba",

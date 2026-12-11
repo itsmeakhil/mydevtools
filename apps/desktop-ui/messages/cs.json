@@ -2252,7 +2252,59 @@
       "cookieExpires": "Vyprší: {value}",
       "scriptErrors": "Chyby skriptu",
       "assertions": "Aserce",
-      "console": "Konzole"
+      "console": "Konzole",
+      "failure": {
+        "noResponse": "Žádná odpověď",
+        "failedAfter": "Selhalo po {ms} ms",
+        "details": "Podrobnosti",
+        "copyError": "Kopírovat chybu",
+        "kinds": {
+          "dns": {
+            "title": "Hostitele nelze přeložit",
+            "hint": "Název hostitele se nepodařilo přeložit. Zkontrolujte URL, DNS nebo VPN."
+          },
+          "refused": {
+            "title": "Spojení odmítnuto",
+            "hint": "Na této adrese nic nenaslouchá. Zkontrolujte port a zda server běží."
+          },
+          "timeout": {
+            "title": "Vypršel časový limit",
+            "hint": "Server neodpověděl včas. Zvyšte časový limit nebo zkontrolujte server."
+          },
+          "tls": {
+            "title": "Chyba TLS nebo certifikátu",
+            "hint": "Zabezpečené spojení selhalo. Zkontrolujte certifikát, nebo vypněte ověření SSL pro tento požadavek, pokud serveru věříte."
+          },
+          "proxy": {
+            "title": "Chyba proxy",
+            "hint": "Nastavená proxy selhala nebo odmítla spojení. Zkontrolujte proxy v nastavení sítě."
+          },
+          "connection": {
+            "title": "Spojení selhalo",
+            "hint": "Spojení bylo resetováno nebo je síť nedostupná."
+          },
+          "redirect": {
+            "title": "Chyba přesměrování",
+            "hint": "Příliš mnoho přesměrování nebo přesměrování na neplatnou adresu."
+          },
+          "body": {
+            "title": "Odpověď přerušena",
+            "hint": "Spojení se přerušilo během stahování odpovědi."
+          },
+          "tooLarge": {
+            "title": "Odpověď je příliš velká",
+            "hint": "Odpověď přesahuje velikost, kterou aplikace dokáže načíst."
+          },
+          "invalidRequest": {
+            "title": "Požadavek nelze odeslat",
+            "hint": "Něco v požadavku je neplatné, např. hlavička, metoda, soubor certifikátu nebo tělo."
+          },
+          "other": {
+            "title": "Požadavek selhal",
+            "hint": "Nebyla přijata žádná odpověď."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nová karta",

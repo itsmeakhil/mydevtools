@@ -2252,7 +2252,59 @@
       "cookieExpires": "Caduca: {value}",
       "scriptErrors": "Errors de l'script",
       "assertions": "Asseveracions",
-      "console": "Consola"
+      "console": "Consola",
+      "failure": {
+        "noResponse": "Sense resposta",
+        "failedAfter": "Ha fallat després de {ms} ms",
+        "details": "Detalls",
+        "copyError": "Copia l'error",
+        "kinds": {
+          "dns": {
+            "title": "No s'ha pogut resoldre l'amfitrió",
+            "hint": "El nom d'amfitrió no s'ha resolt. Revisa l'URL, el DNS o la VPN."
+          },
+          "refused": {
+            "title": "Connexió rebutjada",
+            "hint": "No hi ha res escoltant en aquesta adreça. Revisa el port i que el servidor estigui en marxa."
+          },
+          "timeout": {
+            "title": "Temps d'espera esgotat",
+            "hint": "El servidor no ha respost a temps. Augmenta el temps d'espera o revisa el servidor."
+          },
+          "tls": {
+            "title": "Error de TLS o de certificat",
+            "hint": "La connexió segura ha fallat. Revisa el certificat o desactiva la verificació SSL per a aquesta sol·licitud si confies en el servidor."
+          },
+          "proxy": {
+            "title": "Error del servidor intermediari",
+            "hint": "El servidor intermediari configurat ha fallat o ha rebutjat la connexió. Revisa'l a la configuració de xarxa."
+          },
+          "connection": {
+            "title": "Error de connexió",
+            "hint": "La connexió s'ha restablert o la xarxa no és accessible."
+          },
+          "redirect": {
+            "title": "Error de redirecció",
+            "hint": "Massa redireccions o una redirecció a una adreça no vàlida."
+          },
+          "body": {
+            "title": "Resposta interrompuda",
+            "hint": "La connexió s'ha tallat mentre es baixava la resposta."
+          },
+          "tooLarge": {
+            "title": "Resposta massa gran",
+            "hint": "La resposta supera la mida que l'app pot carregar."
+          },
+          "invalidRequest": {
+            "title": "No s'ha pogut enviar la sol·licitud",
+            "hint": "Alguna cosa de la sol·licitud no és vàlida: una capçalera, el mètode, un fitxer de certificat o el cos."
+          },
+          "other": {
+            "title": "La sol·licitud ha fallat",
+            "hint": "No s'ha rebut cap resposta."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Pestanya nova",

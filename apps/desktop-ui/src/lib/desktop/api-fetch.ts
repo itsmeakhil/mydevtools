@@ -42,6 +42,8 @@ export interface ProxyEnvelope {
   time?: number;
   size?: number;
   error?: string;
+  /** Set when no HTTP response arrived (dns, refused, timeout, tls…); see lib/api-client/request-failure. */
+  errorKind?: string;
 }
 
 /**
