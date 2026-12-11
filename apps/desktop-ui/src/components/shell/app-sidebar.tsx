@@ -27,6 +27,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { ModeToggle } from '@/components/modeToggle'
 import { useAppUser } from '@/hooks/use-app-user'
 import { usePinnedToolsForActiveWorkspace, usePinnedToolsStore, usePinWorkspaceId } from '@/store/pinned-tools-store'
@@ -48,6 +49,18 @@ const RailContext = React.createContext(false)
 const isActivePath = (pathname: string, url: string) =>
   pathname === url || pathname.startsWith(url + '/')
 
+/** Rail-only label tooltip. Radix, not `title`: native tooltips wait ~1s and can't be tuned. */
+function RailTip({ label, children }: { label: string; children: React.ReactElement }) {
+  const rail = React.useContext(RailContext)
+  if (!rail) return children
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side="right" sideOffset={10}>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
 /** Sidebar toggle — always at the toolbar's leading edge, expanded or collapsed. */
 export function SidebarToggle() {
   const t = useTranslations('Shell')
@@ -68,43 +81,46 @@ export function SidebarToggle() {
 }
 
 const SidebarRow = React.memo(function SidebarRow({
+  url,
   label,
   icon: Icon,
   active,
-  onClick,
+  onNavigate,
   pinned,
   pinLabel,
   onTogglePin,
   badge = 0,
   badgeLabel,
 }: {
+  url: string
   label: string
   icon?: React.ElementType
   active: boolean
-  onClick: () => void
+  /** Stable callbacks taking the row's url, so memo actually skips re-renders. */
+  onNavigate: (url: string) => void
   pinned?: boolean
   pinLabel?: string
-  onTogglePin?: () => void
+  onTogglePin?: (url: string) => void
   /** Attention count (e.g. terminals waiting); hidden at 0. */
   badge?: number
   /** Spoken form of the badge, e.g. "Needs you · 2". */
   badgeLabel?: string
 }) {
   const rail = React.useContext(RailContext)
-  if (rail) onTogglePin = undefined
+  const togglePin = rail ? undefined : onTogglePin
   const showBadge = badge > 0
   return (
     <div className="group/row relative">
+      <RailTip label={label}>
       <button
         type="button"
-        onClick={onClick}
+        onClick={() => onNavigate(url)}
         aria-current={active ? 'page' : undefined}
         aria-label={rail ? (showBadge && badgeLabel ? `${label}, ${badgeLabel}` : label) : undefined}
-        title={rail ? label : undefined}
         className={cn(
           'group flex h-8 w-full items-center gap-2.5 rounded-lg text-left text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
           rail ? 'h-9 justify-center px-0' : 'px-2.5',
-          onTogglePin && 'pr-8',
+          togglePin && 'pr-8',
           active
             ? 'bg-primary/[0.14] text-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] dark:bg-primary/[0.2]'
             : 'text-sidebar-foreground hover:bg-foreground/[0.05] hover:text-foreground',
@@ -141,10 +157,11 @@ const SidebarRow = React.memo(function SidebarRow({
           </>
         ) : null}
       </button>
-      {onTogglePin ? (
+      </RailTip>
+      {togglePin ? (
         <button
           type="button"
-          onClick={onTogglePin}
+          onClick={() => togglePin(url)}
           aria-label={pinLabel}
           aria-pressed={pinned}
           title={pinLabel}
@@ -293,6 +310,10 @@ export function AppSidebar() {
   })).filter((g) => g.tools.length > 0)
 
   const go = useCallback((url: string) => router.push(url), [router])
+  const onTogglePin = useCallback(
+    (url: string) => togglePin(pinWorkspaceId, url),
+    [togglePin, pinWorkspaceId],
+  )
   const label = (tool: NavLink) => {
     const key = getToolMessageKey(String(tool.url))
     return key ? tNav(key as never) : tool.title
@@ -305,13 +326,14 @@ export function AppSidebar() {
     return (
       <SidebarRow
         key={url}
+        url={url}
         label={name}
         icon={tool.icon}
         active={isActivePath(pathname, url)}
-        onClick={() => go(url)}
+        onNavigate={go}
         pinned={on}
         pinLabel={tSide(on ? 'unpin' : 'pin', { tool: name })}
-        onTogglePin={() => togglePin(pinWorkspaceId, url)}
+        onTogglePin={onTogglePin}
         badge={badge}
         badgeLabel={badge > 0 ? tTerm('needsYou', { count: badge }) : undefined}
       />
@@ -322,6 +344,7 @@ export function AppSidebar() {
 
   return (
     <RailContext.Provider value={rail}>
+    <TooltipProvider delayDuration={120} skipDelayDuration={400} disableHoverableContent>
     <aside
       aria-label={t('sidebar')}
       className={cn(
@@ -341,11 +364,11 @@ export function AppSidebar() {
         {/* Brand → dashboard. Mark sits on the same column as the row icons;
             the rail shows the mark alone, centred. */}
         <div className={cn('px-3 pb-3', rail && 'flex justify-center')}>
+          <RailTip label="MyDevTools">
           <button
             type="button"
             onClick={() => go('/dashboard')}
             aria-label={t('goToDashboard')}
-            title={rail ? 'MyDevTools' : undefined}
             className={cn(
               'flex items-center rounded-xl transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               rail ? 'h-10 w-10 justify-center' : 'h-10 w-full gap-2.5 px-2',
@@ -361,14 +384,15 @@ export function AppSidebar() {
               </span>
             )}
           </button>
+          </RailTip>
         </div>
 
         <div className="px-3 pb-1">
+          <RailTip label={`${t('searchTools')} (⌘K)`}>
           <button
             type="button"
             onClick={() => document.dispatchEvent(new CustomEvent('open-command-palette'))}
             aria-label={rail ? t('searchTools') : undefined}
-            title={rail ? `${t('searchTools')} (⌘K)` : undefined}
             className={cn(
               'flex h-8 w-full items-center gap-2 rounded-full bg-foreground/[0.06] text-[13px] text-muted-foreground shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] transition-colors duration-150 hover:bg-foreground/[0.09] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               rail ? 'justify-center px-0' : 'px-3',
@@ -382,14 +406,16 @@ export function AppSidebar() {
               </>
             )}
           </button>
+          </RailTip>
         </div>
 
         <nav className="sidebar-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-3 pt-2">
           <SidebarRow
+            url="/dashboard"
             label={tNav('dashboard')}
             icon={IconLayoutDashboard}
             active={pathname === '/dashboard'}
-            onClick={() => go('/dashboard')}
+            onNavigate={go}
           />
           {pinned.length > 0 ? (
             <SidebarSection title={tDash('sections.pinned')} icon={IconStarFilled}>
@@ -408,6 +434,7 @@ export function AppSidebar() {
         </div>
       </div>
     </aside>
+    </TooltipProvider>
     </RailContext.Provider>
   )
 }
