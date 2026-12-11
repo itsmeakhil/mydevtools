@@ -4192,7 +4192,7 @@
     "promptSend": "Odeslat",
     "promptSendWhenIdle": "Odeslat, až bude volný",
     "promptQueued": "Podrženo, dokud nebude panel volný",
-    "promptWaiting": "Na tento panel už jedno zadání čeká.",
+    "promptWaiting": "Pro tento panel už čeká jeden prompt. Tento bude přidán za něj.",
     "promptCancelQueued": "Zrušit",
     "promptNoAgents": "Žádný panel dosud neprovozuje agenta.",
     "mentionHint": "Napište @ pro soubor, poslední selhaný příkaz, uložený požadavek nebo tabulku.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Tento soubor je příliš velký, než aby se otevřel zde.",
     "fileBinary": "Tento soubor je binární.",
     "openExternally": "Otevřít ve výchozí aplikaci",
-    "fileChangedOnDisk": "Soubor se na disku změnil. Uložením znovu jej přepíšete.",
+    "fileChangedOnDisk": "Soubor se na disku změnil od chvíle, kdy jste ho otevřeli.",
     "closeUnsavedBody": "Tento soubor má neuložené změny. Zavřením o ně přijdete.",
     "stage": "Přidat do indexu",
     "unstage": "Odebrat z indexu",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, few {Commitovat # soubory} many {Commitovat # souboru} one {Commitovat # soubor} other {Commitovat # souborů}}",
     "committed": "Commitnuto {sha}",
     "nothingStaged": "Nejdřív přidejte soubor do indexu",
-    "diffView": "Rozdíl"
+    "diffView": "Rozdíl",
+    "loadFailed": "Projekty se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "overwriteFile": "Přepsat"
   },
   "StarPrompt": {
     "title": "Líbí se vám MyDevTools?",

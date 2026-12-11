@@ -60,6 +60,13 @@ type TaskDialogProps = {
  * first git read said the folder is a repo — so "New worktree task" opened on "Project
  * folder", and a project switch kept the last project's choices and branches.
  */
+/**
+ * Name and first prompt typed into a dismissed sheet, per project, until a task is created.
+ * Esc or a click outside closes the sheet; it must not take a long prompt with it.
+ * In memory only: a draft from before a restart is not something anyone is waiting on.
+ */
+const drafts = new Map<string, { name: string; prompt: string }>()
+
 export function TaskDialog(props: TaskDialogProps) {
   return props.open ? <TaskSheet key={props.project.id} {...props} /> : null
 }
@@ -73,7 +80,7 @@ function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
   // Setup comes out of the repo file, so it waits on trust for that file's exact text.
   const { guarded, dialog: trustDialog } = useFileRunGuard(project)
 
-  const [name, setName] = React.useState("")
+  const [name, setNameState] = React.useState(() => drafts.get(project.id)?.name ?? "")
   const [where, setWhere] = React.useState<TaskForm["where"]>(isRepo ? "newBranch" : "folder")
   const [base, setBase] = React.useState("")
   const [branch, setBranch] = React.useState("")
@@ -81,7 +88,17 @@ function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
   const [agent, setAgent] = React.useState("")
   const [envName, setEnvName] = React.useState("")
   const [layoutName, setLayoutName] = React.useState<string>("layoutSingle")
-  const [prompt, setPrompt] = React.useState("")
+  const [prompt, setPromptState] = React.useState(() => drafts.get(project.id)?.prompt ?? "")
+  const keep = (next: Partial<{ name: string; prompt: string }>) =>
+    drafts.set(project.id, { name, prompt, ...next })
+  const setName = (v: string) => {
+    setNameState(v)
+    keep({ name: v })
+  }
+  const setPrompt = (v: string) => {
+    setPromptState(v)
+    keep({ prompt: v })
+  }
   const [busy, setBusy] = React.useState(false)
 
   const [branches, setBranches] = React.useState<{ current: string | null; all: string[] }>({ current: null, all: [] })
@@ -162,8 +179,9 @@ function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
         task: plan.task,
         panes: plan.panes.map((p) => ({ ...p, mask })),
       })
-      setName("")
-      setPrompt("")
+      drafts.delete(project.id)
+      setNameState("")
+      setPromptState("")
       onOpenChange(false)
     } catch (err) {
       toast.error(errMsg(err))

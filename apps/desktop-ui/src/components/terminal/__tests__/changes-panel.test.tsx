@@ -21,7 +21,7 @@ jest.mock("sonner", () => ({ toast: { error: jest.fn() } }))
 // Server rendering reads zustand's initial state, so feed the selector directly.
 jest.mock("@/store/terminal-store", () => ({
   useTerminalStore: Object.assign(
-    (sel: (s: unknown) => unknown) => sel({ prefs: { editor: "vscode" }, focusedTerminalId: "a" }),
+    (sel: (s: unknown) => unknown) => sel({ prefs: { editor: "vscode" }, focusedTerminalId: "a", agents: {} }),
     { getState: () => ({ openFile: jest.fn() }) },
   ),
 }))

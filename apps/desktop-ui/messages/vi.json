@@ -4192,7 +4192,7 @@
     "promptSend": "Gửi",
     "promptSendWhenIdle": "Gửi khi rảnh",
     "promptQueued": "Được giữ đến khi khung rảnh",
-    "promptWaiting": "Đã có một lời nhắc đang chờ khung này.",
+    "promptWaiting": "Đã có một lời nhắc đang chờ cho ngăn này. Lời nhắc này sẽ được thêm vào sau.",
     "promptCancelQueued": "Hủy",
     "promptNoAgents": "Chưa có khung nào đang chạy tác nhân.",
     "mentionHint": "Nhập @ để chèn một tệp, lệnh vừa thất bại, một yêu cầu đã lưu hoặc một bảng.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Tệp này quá lớn để mở ở đây.",
     "fileBinary": "Tệp này là tệp nhị phân.",
     "openExternally": "Mở bằng ứng dụng mặc định",
-    "fileChangedOnDisk": "Tệp đã thay đổi trên đĩa. Lưu lại để ghi đè.",
+    "fileChangedOnDisk": "Tệp đã thay đổi trên ổ đĩa kể từ khi bạn mở nó.",
     "closeUnsavedBody": "Tệp này có thay đổi chưa lưu. Đóng lại sẽ mất chúng.",
     "stage": "Đưa vào stage",
     "unstage": "Bỏ khỏi stage",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit # tệp} other {Commit # tệp}}",
     "committed": "Đã commit {sha}",
     "nothingStaged": "Hãy stage một tệp trước",
-    "diffView": "Khác biệt"
+    "diffView": "Khác biệt",
+    "loadFailed": "Không thể tải các dự án của bạn.",
+    "retry": "Thử lại",
+    "overwriteFile": "Ghi đè"
   },
   "StarPrompt": {
     "title": "Bạn thích MyDevTools chứ?",

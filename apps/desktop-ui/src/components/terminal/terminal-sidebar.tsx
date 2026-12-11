@@ -324,7 +324,7 @@ const INDENT = { tab: "pl-7", pane: "pl-11", helper: "pl-14" } as const
  * Every prop is primitive so `React.memo` holds in a long sidebar.
  */
 const TerminalRow = React.memo(function TerminalRow({
-  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap, checksBad,
+  paneId, projectId, tabId, label, status, agent, active, indent, age, branch, file, pr, prState, git, runningFor, overlap, checksBad, lone,
 }: {
   /** The pane this row acts on; null for a workspace row that has none (a file tab, a split tab). */
   paneId: string | null
@@ -345,6 +345,8 @@ const TerminalRow = React.memo(function TerminalRow({
   overlap?: string
   /** Failing checks of this tab's last run; 0 means they all passed, undefined means none ran. */
   checksBad?: number
+  /** The row is a one-pane tab: renaming it renames the tab as well as the pane. */
+  lone?: boolean
 }) {
   const t = useTranslations("Workspaces")
   const [draft, setDraft] = React.useState<string | null>(null)
@@ -354,7 +356,8 @@ const TerminalRow = React.memo(function TerminalRow({
     if (draft !== null) {
       const s = useTerminalStore.getState()
       if (paneId) s.renameTerminal(paneId, draft)
-      else if (draft.trim()) s.renameTab(projectId, tabId, draft.trim())
+      // A one-pane tab's row stands for the tab too, so the tab bar takes the same name.
+      if ((!paneId || lone) && draft.trim()) s.renameTab(projectId, tabId, draft.trim())
     }
     setDraft(null)
   }
@@ -548,6 +551,7 @@ const ProjectRow = React.memo(function ProjectRow({
                 <React.Fragment key={tab.id}>
                   <TerminalRow
                     paneId={lone ? panes[0].id : null}
+                    lone={lone}
                     projectId={project.id}
                     tabId={tab.id}
                     label={lone ? terminalLabel(tab, panes[0].id, titles) : tab.name}

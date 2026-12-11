@@ -86,7 +86,7 @@ export function FileTab({ path, tabId, repo, startInDiff, line, paneId }: {
   const baseline = rel === null ? "" : committed
   const editorRef = React.useRef<MEditor.IStandaloneCodeEditor | null>(null)
   // Monaco's ⌘S command closes over its first render, so the live save goes through a ref.
-  const saveRef = React.useRef<() => void>(() => {})
+  const saveRef = React.useRef<(overwrite?: boolean) => void>(() => {})
 
   const dirty = !!file && text !== file.text
   React.useEffect(() => {
@@ -124,24 +124,30 @@ export function FileTab({ path, tabId, repo, startInDiff, line, paneId }: {
     }
   }, [diff, repo, rel])
 
-  const save = React.useCallback(async () => {
+  // Saves only over the version this tab read, unless `overwrite` replaces whatever is on disk.
+  const save = React.useCallback(async (overwrite = false) => {
     if (!file || saving) return
     const next = editorRef.current?.getValue() ?? text
     setSaving(true)
     try {
-      const mtime = await terminalWriteFile(path, next, file.mtime)
+      const mtime = await terminalWriteFile(path, next, overwrite ? null : file.mtime)
       // The saved text becomes the new baseline, so the dirty mark clears.
       setFile((f) => (f ? { ...f, text: next, bytes: new TextEncoder().encode(next).length, mtime } : f))
     } catch (e) {
-      // "changed on disk": the edits stay in the buffer and dirty stays set, so the
-      // next ⌘S retries — nothing the user typed is dropped.
-      toast.error(errMsg(e) === "changed on disk" ? t("fileChangedOnDisk") : errMsg(e))
+      // The edits stay in the buffer and dirty stays set: nothing the user typed is dropped.
+      // A conflict never clears on its own (the stale mtime is sent again), so the toast
+      // carries the way out: overwrite what is on disk with what is in the tab.
+      if (errMsg(e) === "changed on disk")
+        toast.error(t("fileChangedOnDisk"), {
+          action: { label: t("overwriteFile"), onClick: () => saveRef.current(true) },
+        })
+      else toast.error(errMsg(e))
     } finally {
       setSaving(false)
     }
   }, [file, saving, text, path, t])
   React.useEffect(() => {
-    saveRef.current = () => void save()
+    saveRef.current = (overwrite?: boolean) => void save(overwrite)
   }, [save])
 
   const onMount = React.useCallback((ed: MEditor.IStandaloneCodeEditor, monaco: typeof import("monaco-editor")) => {

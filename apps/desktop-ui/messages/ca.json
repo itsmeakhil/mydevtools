@@ -4192,7 +4192,7 @@
     "promptSend": "Envia",
     "promptSendWhenIdle": "Envia quan estigui lliure",
     "promptQueued": "Retinguda fins que el plafó estigui lliure",
-    "promptWaiting": "Ja hi ha una indicació esperant aquest plafó.",
+    "promptWaiting": "Ja hi ha una indicació esperant aquest panell. Aquesta s'afegirà després.",
     "promptCancelQueued": "Cancel·la",
     "promptNoAgents": "Cap plafó no executa encara un agent.",
     "mentionHint": "Escriu @ per a un fitxer, l'última ordre fallida, una petició desada o una taula.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Aquest fitxer és massa gran per obrir-lo aquí.",
     "fileBinary": "Aquest fitxer és binari.",
     "openExternally": "Obre a l'aplicació per defecte",
-    "fileChangedOnDisk": "El fitxer ha canviat al disc. Desa'l de nou per sobreescriure'l.",
+    "fileChangedOnDisk": "El fitxer ha canviat al disc des que l'has obert.",
     "closeUnsavedBody": "Aquest fitxer té canvis sense desar. Si el tanques, es perdran.",
     "stage": "Prepara",
     "unstage": "Desprepara",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Comet # fitxer} other {Comet # fitxers}}",
     "committed": "S'ha comès {sha}",
     "nothingStaged": "Prepara abans un fitxer",
-    "diffView": "Diferències"
+    "diffView": "Diferències",
+    "loadFailed": "No s'han pogut carregar els teus projectes.",
+    "retry": "Torna-ho a provar",
+    "overwriteFile": "Sobreescriu"
   },
   "StarPrompt": {
     "title": "T'agrada MyDevTools?",

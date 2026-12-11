@@ -4192,7 +4192,7 @@
     "promptSend": "Send",
     "promptSendWhenIdle": "Send when idle",
     "promptQueued": "Held until the pane is free",
-    "promptWaiting": "A prompt is already waiting for this pane.",
+    "promptWaiting": "A prompt is already waiting for this pane. This one will be added after it.",
     "promptCancelQueued": "Cancel",
     "promptNoAgents": "No pane is running an agent yet.",
     "mentionHint": "Type @ for a file, the last failed command, a saved request or a table.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "This file is too large to open here.",
     "fileBinary": "This file is binary.",
     "openExternally": "Open in the default app",
-    "fileChangedOnDisk": "The file changed on disk. Save again to overwrite it.",
+    "fileChangedOnDisk": "The file changed on disk since you opened it.",
     "closeUnsavedBody": "This file has unsaved changes. Closing will lose them.",
     "stage": "Stage",
     "unstage": "Unstage",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit # file} other {Commit # files}}",
     "committed": "Committed {sha}",
     "nothingStaged": "Stage a file first",
-    "diffView": "Diff"
+    "diffView": "Diff",
+    "loadFailed": "Couldn't load your projects.",
+    "retry": "Try again",
+    "overwriteFile": "Overwrite"
   },
   "StarPrompt": {
     "title": "Enjoying MyDevTools?",

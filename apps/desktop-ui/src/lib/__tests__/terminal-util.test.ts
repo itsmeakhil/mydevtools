@@ -188,11 +188,12 @@ describe("terminal util", () => {
     expect(isForeignEditable(null)).toBe(false)
   })
 
-  it("matchPaneShortcut maps ⌘F/⌘K/zoom/prompt jumps and ignores other modifiers", () => {
+  it("matchPaneShortcut maps ⌘F/⌘⇧K/zoom/prompt jumps and ignores other modifiers", () => {
     const k = (code: string, mods: Partial<{ metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean }> = {}) =>
       matchPaneShortcut({ metaKey: true, ctrlKey: false, altKey: false, shiftKey: false, code, ...mods })
     expect(k("KeyF")).toBe("find")
-    expect(k("KeyK")).toBe("clear")
+    expect(k("KeyK", { shiftKey: true })).toBe("clear")
+    expect(k("KeyK")).toBeNull() // ⌘K opens the command palette, even from a pane
     expect(k("Equal")).toBe("zoomIn")
     expect(k("Equal", { shiftKey: true })).toBe("zoomIn") // ⌘+
     expect(k("Minus")).toBe("zoomOut")

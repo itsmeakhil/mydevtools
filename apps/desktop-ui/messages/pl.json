@@ -4192,7 +4192,7 @@
     "promptSend": "Wyślij",
     "promptSendWhenIdle": "Wyślij, gdy będzie wolny",
     "promptQueued": "Wstrzymane, aż panel będzie wolny",
-    "promptWaiting": "Na ten panel już czeka jedno polecenie.",
+    "promptWaiting": "Na ten panel czeka już prompt. Ten zostanie dodany po nim.",
     "promptCancelQueued": "Anuluj",
     "promptNoAgents": "Żaden panel nie uruchamia jeszcze agenta.",
     "mentionHint": "Wpisz @, aby wstawić plik, ostatnie nieudane polecenie, zapisane żądanie lub tabelę.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Ten plik jest za duży, aby otworzyć go tutaj.",
     "fileBinary": "Ten plik jest binarny.",
     "openExternally": "Otwórz w domyślnej aplikacji",
-    "fileChangedOnDisk": "Plik zmienił się na dysku. Zapisz ponownie, aby go nadpisać.",
+    "fileChangedOnDisk": "Plik zmienił się na dysku od czasu jego otwarcia.",
     "closeUnsavedBody": "Ten plik ma niezapisane zmiany. Zamknięcie je utraci.",
     "stage": "Dodaj do przechowalni",
     "unstage": "Usuń z przechowalni",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, few {Commituj # pliki} many {Commituj # plików} one {Commituj # plik} other {Commituj # pliku}}",
     "committed": "Scommitowano {sha}",
     "nothingStaged": "Najpierw dodaj plik do przechowalni",
-    "diffView": "Różnice"
+    "diffView": "Różnice",
+    "loadFailed": "Nie udało się wczytać projektów.",
+    "retry": "Spróbuj ponownie",
+    "overwriteFile": "Nadpisz"
   },
   "StarPrompt": {
     "title": "Podoba Ci się MyDevTools?",

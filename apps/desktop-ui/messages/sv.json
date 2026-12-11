@@ -4192,7 +4192,7 @@
     "promptSend": "Skicka",
     "promptSendWhenIdle": "Skicka när ledig",
     "promptQueued": "Hålls kvar tills panelen är ledig",
-    "promptWaiting": "En prompt väntar redan på den här panelen.",
+    "promptWaiting": "En prompt väntar redan på den här panelen. Den här läggs till efter den.",
     "promptCancelQueued": "Avbryt",
     "promptNoAgents": "Ingen panel kör ännu en agent.",
     "mentionHint": "Skriv @ för en fil, det senaste misslyckade kommandot, en sparad förfrågan eller en tabell.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Den här filen är för stor för att öppnas här.",
     "fileBinary": "Den här filen är binär.",
     "openExternally": "Öppna i standardappen",
-    "fileChangedOnDisk": "Filen har ändrats på disken. Spara igen för att skriva över den.",
+    "fileChangedOnDisk": "Filen har ändrats på disken sedan du öppnade den.",
     "closeUnsavedBody": "Den här filen har osparade ändringar. Stänger du går de förlorade.",
     "stage": "Köa",
     "unstage": "Ta ur kön",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit:a # fil} other {Commit:a # filer}}",
     "committed": "Commit:ade {sha}",
     "nothingStaged": "Köa en fil först",
-    "diffView": "Diff"
+    "diffView": "Diff",
+    "loadFailed": "Det gick inte att läsa in dina projekt.",
+    "retry": "Försök igen",
+    "overwriteFile": "Skriv över"
   },
   "StarPrompt": {
     "title": "Gillar du MyDevTools?",

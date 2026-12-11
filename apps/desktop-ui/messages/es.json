@@ -4192,7 +4192,7 @@
     "promptSend": "Enviar",
     "promptSendWhenIdle": "Enviar cuando esté libre",
     "promptQueued": "Retenida hasta que el panel esté libre",
-    "promptWaiting": "Ya hay una indicación esperando a este panel.",
+    "promptWaiting": "Ya hay un prompt esperando a este panel. Este se añadirá después.",
     "promptCancelQueued": "Cancelar",
     "promptNoAgents": "Ningún panel ejecuta todavía un agente.",
     "mentionHint": "Escribe @ para un archivo, el último comando fallido, una petición guardada o una tabla.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Este archivo es demasiado grande para abrirlo aquí.",
     "fileBinary": "Este archivo es binario.",
     "openExternally": "Abrir en la app predeterminada",
-    "fileChangedOnDisk": "El archivo cambió en el disco. Guarda de nuevo para sobrescribirlo.",
+    "fileChangedOnDisk": "El archivo cambió en el disco desde que lo abriste.",
     "closeUnsavedBody": "Este archivo tiene cambios sin guardar. Si lo cierras, se perderán.",
     "stage": "Preparar",
     "unstage": "Quitar de preparado",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Confirmar # archivo} other {Confirmar # archivos}}",
     "committed": "Confirmado {sha}",
     "nothingStaged": "Prepara antes un archivo",
-    "diffView": "Diferencias"
+    "diffView": "Diferencias",
+    "loadFailed": "No se pudieron cargar tus proyectos.",
+    "retry": "Reintentar",
+    "overwriteFile": "Sobrescribir"
   },
   "StarPrompt": {
     "title": "¿Te gusta MyDevTools?",

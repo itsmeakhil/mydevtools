@@ -34,7 +34,7 @@ import {
   tildify,
   type Editor, type PaneRect,
 } from "@/lib/terminal/util"
-import { typeInPane } from "@/lib/terminal/pane-input"
+import { typeInShell } from "@/lib/terminal/shell-pane"
 import { startPromptQueue } from "@/lib/terminal/prompt-queue"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { onOpenTaskSheet } from "@/lib/terminal/task-open"
@@ -238,9 +238,10 @@ const MERGE_METHODS = [["merge", "mergeCommit"], ["squash", "squashMerge"], ["re
  * each item types its command into the pane, so a merge or a push is still the user's keystroke.
  * PR items need `gh`; plain git ones do not, so the menu stays even without it.
  */
-function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
+function GitMenu({ gh, leaves, worktree, pinned, onPin, onArchive }: {
   gh: { available: boolean; pr: PullRequest | null } | null
-  paneId: string | undefined
+  /** The active tab's panes; commands go to a shell among them, never an agent's prompt. */
+  leaves: string[]
   /** The active tab is a worktree task, so it can be archived (closed, checkout offered up). */
   worktree: boolean
   /** Task tabs only: whether this one is pinned, and the toggle. */
@@ -249,10 +250,10 @@ function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
   onArchive: () => void
 }) {
   const t = useTranslations("Workspaces")
-  if (!paneId) return null
+  if (!leaves.length) return null
   const pr = gh?.pr ?? null
   const open = pr?.state === "OPEN"
-  const type = (command: string) => void typeInPane(paneId, command)
+  const type = (command: string) => typeInShell(leaves, command)
   const primary = open
     ? { label: `${t("mergePr")} (${t("mergeCommit")})`, Icon: IconGitMerge, run: () => type("gh pr merge --merge") }
     : gh?.available
@@ -538,7 +539,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <OpenInButton folder={tabFolder} paneId={anyPane} />
           <GitMenu
             gh={gh}
-            paneId={anyPane}
+            leaves={activeTab ? tabLeafIds(activeTab) : []}
             worktree={!!activeTab?.worktree}
             pinned={activeTab?.task?.pinned === true}
             onPin={activeTab?.task ? (on) => S().setTaskPinned(project.id, activeTab.id, on) : undefined}
@@ -709,6 +710,8 @@ export function TerminalLayout() {
   const projects = useTerminalStore((s) => s.projects)
   const statuses = useTerminalStore((s) => s.statuses)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
+  const loaded = useTerminalStore((s) => s.loaded)
+  const loadError = useTerminalStore((s) => s.loadError)
   const activeProjectId = useTerminalStore((s) => s.activeProjectId)
   const toolActive = useTabStore((s) => s.activeTabPath === TOOL_PATH)
   const agents = useInstalledAgents()
@@ -824,11 +827,12 @@ export function TerminalLayout() {
       const st = S()
       const p = st.projects.find((x) => x.id === st.activeProjectId) ?? st.projects[0]
       const focused = st.focusedTerminalId
-      const tabIdx = p ? p.tabs.findIndex((x) => x.id === p.activeTabId) : -1
       if (typeof action === "object") {
         if ("tab" in action) {
-          const i = p ? tabIndexFor(action.tab, p.tabs.length) : null
-          if (p && i !== null) showTab(p.id, p.tabs[i])
+          // Pinned tasks lead on screen, so ⌘1 is the first tab the user sees.
+          const shown = p ? pinnedFirst(p.tabs) : []
+          const i = p ? tabIndexFor(action.tab, shown.length) : null
+          if (p && i !== null) showTab(p.id, shown[i])
         } else if (focused) {
           const ids = visibleLeaves()
           const id = ids.includes(focused) ? neighborPane(paneRects(ids), focused, action.focus) : null
@@ -865,8 +869,10 @@ export function TerminalLayout() {
         case "nextTab":
         case "prevTab": {
           if (!p || p.tabs.length < 2) return
-          const n = p.tabs.length
-          const next = p.tabs[(tabIdx + (action === "nextTab" ? 1 : n - 1) + n) % n]
+          const shown = pinnedFirst(p.tabs)
+          const n = shown.length
+          const at = shown.findIndex((x) => x.id === p.activeTabId)
+          const next = shown[(at + (action === "nextTab" ? 1 : n - 1) + n) % n]
           showTab(p.id, next)
           break
         }
@@ -1037,7 +1043,12 @@ export function TerminalLayout() {
       }
     >
       <div className="flex h-full min-h-0 min-w-0 flex-col">
-        {!project ? (
+        {!project && loadError ? (
+          // Nothing is saved until a load succeeds, so a project added now would not stick.
+          <Empty icon={IconTerminal2} message={`${t("loadFailed")} ${loadError}`} action={t("retry")} onAction={() => void S().load()} />
+        ) : !project && !loaded ? (
+          <p className="flex flex-1 items-center justify-center text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+        ) : !project ? (
           <Empty icon={IconTerminal2} message={t("noProjects")} action={t("addProject")} onAction={addProject} secondary={openHome} />
         ) : (
           <>

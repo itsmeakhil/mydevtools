@@ -99,7 +99,7 @@ export function GlobalCommandPalette() {
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key !== 'k' && e.key !== 'K') return
-      if (!(e.metaKey || e.ctrlKey)) return
+      if (!(e.metaKey || e.ctrlKey) || e.shiftKey) return
 
       if (open) {
         e.preventDefault()
@@ -108,7 +108,8 @@ export function GlobalCommandPalette() {
       }
 
       const t = e.target as HTMLElement | null
-      if (t) {
+      // A terminal pane's input is xterm's hidden textarea; ⌘K there still means the palette.
+      if (t && !t.classList.contains('xterm-helper-textarea')) {
         const tag = t.tagName
         if (
           tag === 'INPUT' ||

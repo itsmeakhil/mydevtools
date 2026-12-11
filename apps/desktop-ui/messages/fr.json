@@ -4192,7 +4192,7 @@
     "promptSend": "Envoyer",
     "promptSendWhenIdle": "Envoyer quand libre",
     "promptQueued": "Conservée jusqu'à ce que le panneau soit libre",
-    "promptWaiting": "Une instruction attend déjà ce panneau.",
+    "promptWaiting": "Un prompt attend déjà ce panneau. Celui-ci sera ajouté à la suite.",
     "promptCancelQueued": "Annuler",
     "promptNoAgents": "Aucun panneau n'exécute encore d'agent.",
     "mentionHint": "Tapez @ pour un fichier, la dernière commande en échec, une requête enregistrée ou une table.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Ce fichier est trop volumineux pour être ouvert ici.",
     "fileBinary": "Ce fichier est binaire.",
     "openExternally": "Ouvrir dans l'application par défaut",
-    "fileChangedOnDisk": "Le fichier a changé sur le disque. Enregistrez de nouveau pour l'écraser.",
+    "fileChangedOnDisk": "Le fichier a été modifié sur le disque depuis que vous l'avez ouvert.",
     "closeUnsavedBody": "Ce fichier a des modifications non enregistrées. Les fermer les perdra.",
     "stage": "Indexer",
     "unstage": "Désindexer",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commiter # fichier} other {Commiter # fichiers}}",
     "committed": "{sha} commité",
     "nothingStaged": "Indexez d'abord un fichier",
-    "diffView": "Différences"
+    "diffView": "Différences",
+    "loadFailed": "Impossible de charger vos projets.",
+    "retry": "Réessayer",
+    "overwriteFile": "Écraser"
   },
   "StarPrompt": {
     "title": "Vous aimez MyDevTools ?",

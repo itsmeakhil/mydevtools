@@ -4192,7 +4192,7 @@
     "promptSend": "Stuur",
     "promptSendWhenIdle": "Stuur wanneer ledig",
     "promptQueued": "Gehou totdat die paneel vry is",
-    "promptWaiting": "'n Opdrag wag reeds vir hierdie paneel.",
+    "promptWaiting": "'n Opdrag wag reeds vir hierdie paneel. Hierdie een sal daarna bygevoeg word.",
     "promptCancelQueued": "Kanselleer",
     "promptNoAgents": "Geen paneel laat loop nog 'n agent nie.",
     "mentionHint": "Tik @ vir 'n lêer, die laaste mislukte opdrag, 'n gestoorde versoek of 'n tabel.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Hierdie lêer is te groot om hier oop te maak.",
     "fileBinary": "Hierdie lêer is binêr.",
     "openExternally": "Open in die verstektoepassing",
-    "fileChangedOnDisk": "Die lêer het op skyf verander. Stoor weer om dit te oorskryf.",
+    "fileChangedOnDisk": "Die lêer het op skyf verander sedert jy dit oopgemaak het.",
     "closeUnsavedBody": "Hierdie lêer het ongestoorde wysigings. Toemaak sal hulle verloor.",
     "stage": "Verhoog",
     "unstage": "Onthef",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Lê # lêer vas} other {Lê # lêers vas}}",
     "committed": "{sha} vasgelê",
     "nothingStaged": "Verhoog eers 'n lêer",
-    "diffView": "Verskil"
+    "diffView": "Verskil",
+    "loadFailed": "Kon nie jou projekte laai nie.",
+    "retry": "Probeer weer",
+    "overwriteFile": "Oorskryf"
   },
   "StarPrompt": {
     "title": "Geniet jy MyDevTools?",

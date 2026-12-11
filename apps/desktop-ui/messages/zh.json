@@ -4192,7 +4192,7 @@
     "promptSend": "发送",
     "promptSendWhenIdle": "空闲时发送",
     "promptQueued": "已保留，待窗格空闲",
-    "promptWaiting": "该窗格已有一条提示在等待。",
+    "promptWaiting": "此窗格已有一条等待中的提示词。这条将追加在其后。",
     "promptCancelQueued": "取消",
     "promptNoAgents": "还没有窗格在运行代理。",
     "mentionHint": "输入 @ 可插入文件、最近失败的命令、已保存的请求或数据表。",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "此文件太大，无法在这里打开。",
     "fileBinary": "此文件是二进制文件。",
     "openExternally": "用默认应用打开",
-    "fileChangedOnDisk": "文件已在磁盘上更改。再次保存将覆盖它。",
+    "fileChangedOnDisk": "自你打开后，该文件已在磁盘上被更改。",
     "closeUnsavedBody": "此文件有未保存的更改。关闭将丢失它们。",
     "stage": "暂存",
     "unstage": "取消暂存",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {提交 # 个文件} other {提交 # 个文件}}",
     "committed": "已提交 {sha}",
     "nothingStaged": "请先暂存一个文件",
-    "diffView": "差异"
+    "diffView": "差异",
+    "loadFailed": "无法加载你的项目。",
+    "retry": "重试",
+    "overwriteFile": "覆盖"
   },
   "StarPrompt": {
     "title": "喜欢 MyDevTools 吗？",

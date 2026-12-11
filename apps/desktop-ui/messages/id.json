@@ -4192,7 +4192,7 @@
     "promptSend": "Kirim",
     "promptSendWhenIdle": "Kirim saat menganggur",
     "promptQueued": "Ditahan sampai panel bebas",
-    "promptWaiting": "Sebuah prompt sudah menunggu panel ini.",
+    "promptWaiting": "Sebuah prompt sudah menunggu panel ini. Prompt ini akan ditambahkan setelahnya.",
     "promptCancelQueued": "Batal",
     "promptNoAgents": "Belum ada panel yang menjalankan agen.",
     "mentionHint": "Ketik @ untuk file, perintah terakhir yang gagal, permintaan tersimpan, atau tabel.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "File ini terlalu besar untuk dibuka di sini.",
     "fileBinary": "File ini biner.",
     "openExternally": "Buka di aplikasi bawaan",
-    "fileChangedOnDisk": "File berubah di disk. Simpan lagi untuk menimpanya.",
+    "fileChangedOnDisk": "File berubah di disk sejak Anda membukanya.",
     "closeUnsavedBody": "File ini punya perubahan yang belum disimpan. Menutupnya akan menghilangkannya.",
     "stage": "Siapkan",
     "unstage": "Batal siapkan",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit # file} other {Commit # file}}",
     "committed": "Di-commit {sha}",
     "nothingStaged": "Siapkan sebuah file dulu",
-    "diffView": "Diff"
+    "diffView": "Diff",
+    "loadFailed": "Tidak dapat memuat proyek Anda.",
+    "retry": "Coba lagi",
+    "overwriteFile": "Timpa"
   },
   "StarPrompt": {
     "title": "Suka MyDevTools?",

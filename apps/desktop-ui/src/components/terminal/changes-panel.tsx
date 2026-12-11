@@ -18,7 +18,7 @@ import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { allDirPaths, buildChangesTree, statusKind, statusLetter, type TreeNode } from "@/lib/terminal/changes-tree"
 import { ago, singleFlight } from "@/lib/terminal/util"
-import { typeInPane } from "@/lib/terminal/pane-input"
+import { typeInShell } from "@/lib/terminal/shell-pane"
 import { askAboutDiff } from "@/lib/terminal/ask-agent"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { openExternal } from "@/lib/desktop/external-links"
@@ -399,11 +399,14 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
   // Opening a file goes through a pane, which is what resolves and launches the
   // editor; with no pane in the project the rows are plain text.
-  const paneId = React.useMemo(() => {
+  const leaves = React.useMemo(() => {
     const open = project.tabs.find((x) => x.id === project.activeTabId) ?? project.tabs[0]
-    const ids = open ? tabLeafIds(open) : []
-    return focusedId && ids.includes(focusedId) ? focusedId : ids[0] ?? null
-  }, [project, focusedId])
+    return open ? tabLeafIds(open) : []
+  }, [project])
+  const paneId = focusedId && leaves.includes(focusedId) ? focusedId : leaves[0] ?? null
+  // Checkpoints belong to agent panes, so Undo looks past a focused shell split.
+  const agents = useTerminalStore((s) => s.agents)
+  const agentPane = paneId && agents[paneId] ? paneId : leaves.find((id) => agents[id]) ?? paneId
 
   // A plain click opens the file in a tab; ⌘ (or ⌥) sends it to the external editor,
   // which needs a pane — that is the command that owns the system opener.
@@ -427,17 +430,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   // worktree every five seconds for a button nobody pressed.
   const [undoing, setUndoing] = React.useState(false)
   const undoTurn = React.useCallback(async () => {
-    if (!paneId) return
+    if (!agentPane) return
     setUndoing(true)
     try {
-      const [last] = await terminalCheckpoints(project.path, paneId)
+      const [last] = await terminalCheckpoints(project.path, agentPane)
       if (!last) {
         // No undo for two very different reasons; saying which is the difference
         // between "nothing happened yet" and "this folder never gets one".
-        toast.error((await terminalCheckpointTooBig(paneId).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
+        toast.error((await terminalCheckpointTooBig(agentPane).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
         return
       }
-      const p = await terminalCheckpointPreview(project.path, paneId, last.name)
+      const p = await terminalCheckpointPreview(project.path, agentPane, last.name)
       const ok = await confirm({
         title: t("undoTurn"),
         description: t("undoTurnBody", { changed: p.changed.length, deleted: p.deleted.length }),
@@ -446,19 +449,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
         destructive: true,
       })
       if (!ok) return
-      await terminalCheckpointRestore(project.path, paneId, last.name)
+      await terminalCheckpointRestore(project.path, agentPane, last.name)
       await refresh()
     } catch (e) {
       toast.error(errMsg(e))
     } finally {
       setUndoing(false)
     }
-  }, [paneId, project.path, confirm, t, refresh])
+  }, [agentPane, project.path, confirm, t, refresh])
 
-  /** Types `git switch <branch>` into the focused pane, without running it. */
-  const typeSwitch = (branch: string) => {
-    if (paneId) void typeInPane(paneId, `git switch ${branch}`)
-  }
+  /** Types `git switch <branch>` into a shell pane (never an agent's prompt), without running it. */
+  const typeSwitch = (branch: string) => typeInShell(leaves, `git switch ${branch}`)
 
   const count = changes?.files.length ?? 0
 
@@ -520,7 +521,7 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
             variant="ghost"
             size="icon"
             className="h-7 w-7"
-            disabled={!paneId || undoing}
+            disabled={!agentPane || undoing}
             onClick={() => void undoTurn()}
             aria-label={t("undoTurn")}
             title={t("undoTurn")}

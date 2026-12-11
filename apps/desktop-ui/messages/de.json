@@ -4192,7 +4192,7 @@
     "promptSend": "Senden",
     "promptSendWhenIdle": "Senden, wenn frei",
     "promptQueued": "Zurückgehalten, bis das Panel frei ist",
-    "promptWaiting": "Für dieses Panel wartet bereits ein Prompt.",
+    "promptWaiting": "Für diesen Bereich wartet bereits ein Prompt. Dieser wird danach angehängt.",
     "promptCancelQueued": "Abbrechen",
     "promptNoAgents": "In keinem Panel läuft bisher ein Agent.",
     "mentionHint": "Geben Sie @ ein für eine Datei, den letzten fehlgeschlagenen Befehl, eine gespeicherte Anfrage oder eine Tabelle.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Diese Datei ist zu groß, um sie hier zu öffnen.",
     "fileBinary": "Diese Datei ist binär.",
     "openExternally": "In der Standard-App öffnen",
-    "fileChangedOnDisk": "Die Datei wurde auf der Festplatte geändert. Erneut speichern überschreibt sie.",
+    "fileChangedOnDisk": "Die Datei wurde auf dem Datenträger geändert, seit du sie geöffnet hast.",
     "closeUnsavedBody": "Diese Datei hat ungespeicherte Änderungen. Beim Schließen gehen sie verloren.",
     "stage": "Vormerken",
     "unstage": "Vormerkung aufheben",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {# Datei committen} other {# Dateien committen}}",
     "committed": "{sha} committet",
     "nothingStaged": "Erst eine Datei vormerken",
-    "diffView": "Unterschied"
+    "diffView": "Unterschied",
+    "loadFailed": "Deine Projekte konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "overwriteFile": "Überschreiben"
   },
   "StarPrompt": {
     "title": "Gefällt dir MyDevTools?",

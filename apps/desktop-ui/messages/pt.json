@@ -4192,7 +4192,7 @@
     "promptSend": "Enviar",
     "promptSendWhenIdle": "Enviar quando estiver livre",
     "promptQueued": "Guardada até o painel ficar livre",
-    "promptWaiting": "Já existe uma instrução à espera deste painel.",
+    "promptWaiting": "Já existe um prompt à espera deste painel. Este será adicionado a seguir.",
     "promptCancelQueued": "Cancelar",
     "promptNoAgents": "Nenhum painel executa ainda um agente.",
     "mentionHint": "Escreva @ para um ficheiro, o último comando que falhou, um pedido guardado ou uma tabela.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Este ficheiro é demasiado grande para abrir aqui.",
     "fileBinary": "Este ficheiro é binário.",
     "openExternally": "Abrir na aplicação predefinida",
-    "fileChangedOnDisk": "O ficheiro mudou no disco. Guarde de novo para o substituir.",
+    "fileChangedOnDisk": "O ficheiro foi alterado no disco desde que o abriu.",
     "closeUnsavedBody": "Este ficheiro tem alterações não guardadas. Fechá-lo vai perdê-las.",
     "stage": "Preparar",
     "unstage": "Retirar do preparo",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Fazer commit de # ficheiro} other {Fazer commit de # ficheiros}}",
     "committed": "Commit {sha} feito",
     "nothingStaged": "Prepare primeiro um ficheiro",
-    "diffView": "Diferenças"
+    "diffView": "Diferenças",
+    "loadFailed": "Não foi possível carregar os seus projetos.",
+    "retry": "Tentar novamente",
+    "overwriteFile": "Substituir"
   },
   "StarPrompt": {
     "title": "Está a gostar do MyDevTools?",

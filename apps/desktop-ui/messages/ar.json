@@ -4192,7 +4192,7 @@
     "promptSend": "إرسال",
     "promptSendWhenIdle": "الإرسال عند الخمول",
     "promptQueued": "محتفظ به حتى تفرغ اللوحة",
-    "promptWaiting": "هناك طلب ينتظر هذه اللوحة بالفعل.",
+    "promptWaiting": "هناك موجّه ينتظر هذه اللوحة بالفعل. ستتم إضافة هذا بعده.",
     "promptCancelQueued": "إلغاء",
     "promptNoAgents": "لا توجد لوحة تشغّل وكيلًا بعد.",
     "mentionHint": "اكتب @ لملف أو آخر أمر فشل أو طلب محفوظ أو جدول.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "هذا الملف أكبر من أن يُفتح هنا.",
     "fileBinary": "هذا الملف ثنائي.",
     "openExternally": "فتح في التطبيق الافتراضي",
-    "fileChangedOnDisk": "تغيّر الملف على القرص. احفظ مجددًا للكتابة فوقه.",
+    "fileChangedOnDisk": "تغيّر الملف على القرص منذ أن فتحته.",
     "closeUnsavedBody": "هذا الملف به تغييرات غير محفوظة. الإغلاق سيفقدها.",
     "stage": "تجهيز",
     "unstage": "إلغاء التجهيز",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, zero {لا ملفات} two {التزام ملفين} few {التزام # ملفات} many {التزام # ملفًا} one {التزام ملف واحد} other {التزام # ملفًا}}",
     "committed": "تم الالتزام {sha}",
     "nothingStaged": "جهّز ملفًا أولًا",
-    "diffView": "الفرق"
+    "diffView": "الفرق",
+    "loadFailed": "تعذّر تحميل مشاريعك.",
+    "retry": "حاول مرة أخرى",
+    "overwriteFile": "استبدال"
   },
   "StarPrompt": {
     "title": "هل يعجبك MyDevTools؟",

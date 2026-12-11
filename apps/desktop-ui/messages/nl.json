@@ -4192,7 +4192,7 @@
     "promptSend": "Sturen",
     "promptSendWhenIdle": "Sturen zodra vrij",
     "promptQueued": "Vastgehouden tot het paneel vrij is",
-    "promptWaiting": "Er wacht al een prompt op dit paneel.",
+    "promptWaiting": "Er wacht al een prompt op dit paneel. Deze wordt erachter toegevoegd.",
     "promptCancelQueued": "Annuleren",
     "promptNoAgents": "Nog geen paneel voert een agent uit.",
     "mentionHint": "Typ @ voor een bestand, het laatste mislukte commando, een opgeslagen verzoek of een tabel.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Dit bestand is te groot om hier te openen.",
     "fileBinary": "Dit bestand is binair.",
     "openExternally": "Openen in de standaardapp",
-    "fileChangedOnDisk": "Het bestand is op schijf gewijzigd. Sla opnieuw op om het te overschrijven.",
+    "fileChangedOnDisk": "Het bestand is op schijf gewijzigd sinds je het hebt geopend.",
     "closeUnsavedBody": "Dit bestand heeft niet-opgeslagen wijzigingen. Sluiten verliest ze.",
     "stage": "Stagen",
     "unstage": "Van stage halen",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {# bestand committen} other {# bestanden committen}}",
     "committed": "{sha} gecommit",
     "nothingStaged": "Stage eerst een bestand",
-    "diffView": "Verschil"
+    "diffView": "Verschil",
+    "loadFailed": "Je projecten konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "overwriteFile": "Overschrijven"
   },
   "StarPrompt": {
     "title": "Bevalt MyDevTools?",

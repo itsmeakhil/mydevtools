@@ -200,7 +200,7 @@ export type PaneShortcut =
   | "find" | "clear" | "zoomIn" | "zoomOut" | "zoomReset" | "prevPrompt" | "nextPrompt"
   | "prevFailed" | "nextFailed" | "copyLastOutput"
 
-/** Shortcuts the focused pane handles itself: ⌘F, ⌘K, ⌘= (⌘+), ⌘−, ⌘0, ⌘↑, ⌘↓, ⌘⇧↑, ⌘⇧↓, ⌘⇧C. */
+/** Shortcuts the focused pane handles itself: ⌘F, ⌘⇧K (⌘K is the app-wide palette), ⌘= (⌘+), ⌘−, ⌘0, ⌘↑, ⌘↓, ⌘⇧↑, ⌘⇧↓, ⌘⇧C. */
 export function matchPaneShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean; code: string }): PaneShortcut | null {
   if (!e.metaKey || e.ctrlKey || e.altKey) return null
   if (e.code === "Equal") return "zoomIn" // ⌘= and ⌘+ (⇧=)
@@ -209,12 +209,12 @@ export function matchPaneShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKe
       case "ArrowUp": return "prevFailed"
       case "ArrowDown": return "nextFailed"
       case "KeyC": return "copyLastOutput"
+      case "KeyK": return "clear"
       default: return null
     }
   }
   switch (e.code) {
     case "KeyF": return "find"
-    case "KeyK": return "clear"
     case "Minus": return "zoomOut"
     case "Digit0": return "zoomReset"
     case "ArrowUp": return "prevPrompt"

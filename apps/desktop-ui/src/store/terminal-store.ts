@@ -216,6 +216,8 @@ interface TerminalState extends TerminalPersisted {
   cwdFrom: Record<string, string>
   /** New pane id → command to run once its shell starts (read once at spawn); not persisted. */
   runOnStart: Record<string, string>
+  /** New pane id → text to type (not run) once its shell starts, for a git command the user confirms. */
+  typeOnStart: Record<string, string>
   /** New pane id → extra environment for its process (secrets; read once at spawn); never persisted. */
   envOnStart: Record<string, Record<string, string>>
   /** New pane id → secrets to mask in its output, label → value (read once at spawn); never persisted. */
@@ -225,6 +227,8 @@ interface TerminalState extends TerminalPersisted {
   focusedTerminalId: string | null
   dirty: boolean
   loaded: boolean
+  /** Why the last load failed, until one succeeds; the layout offers a retry. */
+  loadError: string | null
   load: () => Promise<void>
   /** Save a pending debounced change now; resolves once no save is in flight. */
   flushNow: () => Promise<void>
@@ -266,6 +270,9 @@ interface TerminalState extends TerminalPersisted {
   removeLayout: (projectId: string, index: number) => void
   /** The command queued for a pane's first start, removed as it's read. */
   takeRunOnStart: (terminalId: string) => string | undefined
+  takeTypeOnStart: (terminalId: string) => string | undefined
+  /** Splits a shell pane off `nextTo` with `command` typed into it, waiting for Enter. */
+  splitShellWith: (nextTo: string, command: string) => void
   addCommand: (projectId: string, cmd: SavedCommand) => void
   removeCommand: (projectId: string, index: number) => void
   closeTab: (projectId: string, tabId: string) => void
@@ -517,6 +524,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
         }
       })
       loadFailedOnce = false
+      set({ loadError: null })
       if (get().dirty) schedule()
       get().projects.forEach((p) => {
         void get().loadProjectFile(p.id)
@@ -527,13 +535,14 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       // Fail closed: stay unloaded so nothing is ever saved over real data.
       if (!loadFailedOnce) toast.error(errMsg(e))
       loadFailedOnce = true
+      set({ loadError: errMsg(e) })
     }
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, checks: {}, checksRunning: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, checks: {}, checksRunning: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, typeOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
-    focusedTerminalId: null, dirty: false, loaded: false,
+    focusedTerminalId: null, dirty: false, loaded: false, loadError: null,
 
     // Idempotent: a no-op once loaded; concurrent callers share one request.
     load: () => {
@@ -613,6 +622,22 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
           return { runOnStart: rest }
         })
       return run
+    },
+
+    takeTypeOnStart: (terminalId) => {
+      const text = get().typeOnStart[terminalId]
+      if (text !== undefined)
+        set((s) => {
+          const { [terminalId]: _taken, ...rest } = s.typeOnStart
+          return { typeOnStart: rest }
+        })
+      return text
+    },
+
+    splitShellWith: (nextTo, command) => {
+      const id = uid()
+      set((s) => ({ typeOnStart: { ...s.typeOnStart, [id]: command } }))
+      get().split(nextTo, "row", id)
     },
 
     takeEnvOnStart: (terminalId) => {

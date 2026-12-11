@@ -27,14 +27,16 @@ const say = () => {}
 function pane(): { projectId: string; paneId: string } {
   S().addProject("/x/app")
   const p = S().projects[0]
-  return { projectId: p.id, paneId: tabLeafIds(p.tabs[0])[0] }
+  const paneId = tabLeafIds(p.tabs[0])[0]
+  useTerminalStore.setState({ agents: { [paneId]: "claude" } })
+  return { projectId: p.id, paneId }
 }
 
 beforeEach(() => {
   jest.useFakeTimers()
   jest.setSystemTime(new Date(2026, 11, 1, 9, 0, 0))
   mockSubmit.mockReset().mockResolvedValue(undefined)
-  useTerminalStore.setState({ projects: [], schedules: [], statuses: {}, loaded: true, dirty: false })
+  useTerminalStore.setState({ projects: [], schedules: [], statuses: {}, agents: {}, loaded: true, dirty: false })
 })
 
 afterEach(() => jest.useRealTimers())
@@ -65,6 +67,17 @@ describe("heartbeats", () => {
     jest.setSystemTime(Date.now() + 16 * 60_000)
     await runDueSchedules(null, say)
     expect(mockSubmit).toHaveBeenCalledWith(paneId, "status?")
+  })
+
+  it("never types into a pane whose agent has quit, where the prompt would run as a command", async () => {
+    const { projectId, paneId } = pane()
+    useTerminalStore.setState({ agents: {} })
+    S().addSchedule({
+      projectId, name: "Nudge", command: "rm -rf build", at: "",
+      every: 15, pane: paneId, prompt: "rm -rf build", until: Date.now() + 3_600_000,
+    })
+    await runDueSchedules(null, say)
+    expect(mockSubmit).not.toHaveBeenCalled()
   })
 
   it("says so when the pane refuses the prompt, and logs no run", async () => {

@@ -4192,7 +4192,7 @@
     "promptSend": "보내기",
     "promptSendWhenIdle": "유휴 상태일 때 보내기",
     "promptQueued": "창이 비워질 때까지 보관합니다",
-    "promptWaiting": "이 창에는 이미 프롬프트가 기다리고 있습니다.",
+    "promptWaiting": "이 창에 이미 대기 중인 프롬프트가 있습니다. 이 프롬프트는 그 뒤에 추가됩니다.",
     "promptCancelQueued": "취소",
     "promptNoAgents": "아직 에이전트를 실행하는 창이 없습니다.",
     "mentionHint": "@ 를 입력하면 파일, 마지막으로 실패한 명령, 저장된 요청, 테이블을 넣을 수 있습니다.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "이 파일은 여기서 열기에 너무 큽니다.",
     "fileBinary": "이 파일은 바이너리입니다.",
     "openExternally": "기본 앱에서 열기",
-    "fileChangedOnDisk": "파일이 디스크에서 변경되었습니다. 다시 저장하면 덮어씁니다.",
+    "fileChangedOnDisk": "파일을 연 이후 디스크에서 파일이 변경되었습니다.",
     "closeUnsavedBody": "이 파일에는 저장되지 않은 변경이 있습니다. 닫으면 사라집니다.",
     "stage": "스테이징",
     "unstage": "스테이징 해제",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {# 개 파일 커밋} other {# 개 파일 커밋}}",
     "committed": "{sha} 커밋함",
     "nothingStaged": "먼저 파일을 스테이징하세요",
-    "diffView": "변경 내용"
+    "diffView": "변경 내용",
+    "loadFailed": "프로젝트를 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "overwriteFile": "덮어쓰기"
   },
   "StarPrompt": {
     "title": "MyDevTools가 마음에 드시나요?",

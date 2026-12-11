@@ -24,7 +24,7 @@ import { terminalLabel } from "./terminal-sidebar"
  * and a prompt sent to a shell is a command nobody reviewed.
  */
 export function PromptDialog({
-  open, onOpenChange, paneId, initialText,
+  open, onOpenChange, paneId, initialText, onDraftChange,
 }: {
   open: boolean
   onOpenChange: (o: boolean) => void
@@ -32,6 +32,8 @@ export function PromptDialog({
   paneId?: string
   /** Text to start from, when a tool built a question for the user to check and send. */
   initialText?: string
+  /** Every edit of the text, and "" once it is sent, so a closed box can reopen with the draft. */
+  onDraftChange?: (text: string) => void
 }) {
   const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
@@ -63,7 +65,11 @@ export function PromptDialog({
   // What the user picked, if anything; the target itself is derived, so a pane that
   // closes while the box is open falls back rather than leaving a dead selection.
   const [picked, setPicked] = React.useState("")
-  const [text, setText] = React.useState(initialText ?? "")
+  const [text, setTextState] = React.useState(initialText ?? "")
+  const setText = (v: string) => {
+    setTextState(v)
+    onDraftChange?.(v)
+  }
   // Re-render when the queue changes, so "waiting" turns back into "send" once it goes out.
   const [, bump] = React.useReducer((n: number) => n + 1, 0)
   React.useEffect(() => onQueueChange(bump), [])

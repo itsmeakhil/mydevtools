@@ -4192,7 +4192,7 @@
     "promptSend": "送信",
     "promptSendWhenIdle": "待機中に送信",
     "promptQueued": "ペインが空くまで保持します",
-    "promptWaiting": "このペインにはすでにプロンプトが待機しています。",
+    "promptWaiting": "このペインにはすでに待機中のプロンプトがあります。これはその後に追加されます。",
     "promptCancelQueued": "取り消す",
     "promptNoAgents": "エージェントを実行しているペインはまだありません。",
     "mentionHint": "@ を入力すると、ファイル、直前に失敗したコマンド、保存済みリクエスト、テーブルを選べます。",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "このファイルはここで開くには大きすぎます。",
     "fileBinary": "このファイルはバイナリです。",
     "openExternally": "既定のアプリで開く",
-    "fileChangedOnDisk": "ファイルがディスク上で変更されました。もう一度保存すると上書きします。",
+    "fileChangedOnDisk": "開いた後にディスク上のファイルが変更されました。",
     "closeUnsavedBody": "このファイルには未保存の変更があります。閉じると失われます。",
     "stage": "ステージ",
     "unstage": "ステージ解除",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {# 件をコミット} other {# 件をコミット}}",
     "committed": "{sha} をコミットしました",
     "nothingStaged": "先にファイルをステージしてください",
-    "diffView": "差分"
+    "diffView": "差分",
+    "loadFailed": "プロジェクトを読み込めませんでした。",
+    "retry": "再試行",
+    "overwriteFile": "上書き"
   },
   "StarPrompt": {
     "title": "MyDevTools を気に入っていただけましたか？",

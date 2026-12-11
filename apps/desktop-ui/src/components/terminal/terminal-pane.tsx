@@ -478,6 +478,8 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
         // Launched from the new-tab menu: type its command (the shell takes it as typeahead).
         const run = disposed ? undefined : useTerminalStore.getState().takeRunOnStart(id)
         if (run) await terminalWrite(id, encodeInput(`${run}\r`))
+        const typed = disposed ? undefined : useTerminalStore.getState().takeTypeOnStart(id)
+        if (typed) await terminalWrite(id, encodeInput(typed))
       } catch (e) {
         if (!disposed) toast.error(errMsg(e))
       }
@@ -935,10 +937,11 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
             {t("find")}<ContextMenuShortcut>⌘F</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => onShortcut.current("clear")}>
-            {t("clear")}<ContextMenuShortcut>⌘K</ContextMenuShortcut>
+            {t("clear")}<ContextMenuShortcut>⌘⇧K</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => setRenaming(label)}>{t("renameTerminal")}</ContextMenuItem>
-          <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>
+          {/* Agents only: in a shell the prompt would run as a command. */}
+          {agent && <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>}
           <ContextMenuSeparator />
           <ContextMenuCheckboxItem checked={optionAsMeta} onCheckedChange={(on) => store().setOptionAsMeta(on === true)}>
             {t("optionAsMeta")}

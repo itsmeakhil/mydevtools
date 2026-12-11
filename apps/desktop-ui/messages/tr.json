@@ -4192,7 +4192,7 @@
     "promptSend": "Gönder",
     "promptSendWhenIdle": "Boşa çıkınca gönder",
     "promptQueued": "Bölme boşalana kadar bekletilir",
-    "promptWaiting": "Bu bölme için zaten bir istem bekliyor.",
+    "promptWaiting": "Bu bölme için zaten bekleyen bir istem var. Bu istem onun ardından eklenecek.",
     "promptCancelQueued": "İptal",
     "promptNoAgents": "Henüz hiçbir bölmede aracı çalışmıyor.",
     "mentionHint": "Bir dosya, en son başarısız komut, kayıtlı istek veya tablo için @ yazın.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Bu dosya burada açılamayacak kadar büyük.",
     "fileBinary": "Bu dosya ikili.",
     "openExternally": "Varsayılan uygulamada aç",
-    "fileChangedOnDisk": "Dosya diskte değişti. Üzerine yazmak için yeniden kaydedin.",
+    "fileChangedOnDisk": "Dosya, açtığınızdan bu yana diskte değişti.",
     "closeUnsavedBody": "Bu dosyada kaydedilmemiş değişiklikler var. Kapatmak onları kaybeder.",
     "stage": "Hazırla",
     "unstage": "Hazırlıktan çıkar",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {# dosyayı commit'le} other {# dosyayı commit'le}}",
     "committed": "{sha} commit'lendi",
     "nothingStaged": "Önce bir dosya hazırlayın",
-    "diffView": "Fark"
+    "diffView": "Fark",
+    "loadFailed": "Projeleriniz yüklenemedi.",
+    "retry": "Tekrar dene",
+    "overwriteFile": "Üzerine yaz"
   },
   "StarPrompt": {
     "title": "MyDevTools'u beğendiniz mi?",

@@ -4192,7 +4192,7 @@
     "promptSend": "Hantar",
     "promptSendWhenIdle": "Hantar apabila lapang",
     "promptQueued": "Disimpan sehingga panel lapang",
-    "promptWaiting": "Satu gesaan sudah menunggu panel ini.",
+    "promptWaiting": "Satu prompt sudah menunggu untuk panel ini. Prompt ini akan ditambah selepasnya.",
     "promptCancelQueued": "Batal",
     "promptNoAgents": "Belum ada panel yang menjalankan ejen.",
     "mentionHint": "Taip @ untuk fail, perintah terakhir yang gagal, permintaan tersimpan atau jadual.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Fail ini terlalu besar untuk dibuka di sini.",
     "fileBinary": "Fail ini ialah binari.",
     "openExternally": "Buka dalam apl lalai",
-    "fileChangedOnDisk": "Fail berubah pada cakera. Simpan semula untuk menulis gantinya.",
+    "fileChangedOnDisk": "Fail telah berubah pada cakera sejak anda membukanya.",
     "closeUnsavedBody": "Fail ini ada perubahan belum disimpan. Menutupnya akan menghilangkannya.",
     "stage": "Sediakan",
     "unstage": "Batal sedia",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit # fail} other {Commit # fail}}",
     "committed": "Di-commit {sha}",
     "nothingStaged": "Sediakan satu fail dahulu",
-    "diffView": "Beza"
+    "diffView": "Beza",
+    "loadFailed": "Tidak dapat memuatkan projek anda.",
+    "retry": "Cuba lagi",
+    "overwriteFile": "Tulis ganti"
   },
   "StarPrompt": {
     "title": "Suka MyDevTools?",

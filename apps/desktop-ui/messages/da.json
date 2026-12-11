@@ -4192,7 +4192,7 @@
     "promptSend": "Send",
     "promptSendWhenIdle": "Send når ledig",
     "promptQueued": "Holdt tilbage, indtil panelet er frit",
-    "promptWaiting": "Der venter allerede en prompt på dette panel.",
+    "promptWaiting": "En prompt venter allerede på dette panel. Denne tilføjes efter den.",
     "promptCancelQueued": "Annullér",
     "promptNoAgents": "Intet panel kører endnu en agent.",
     "mentionHint": "Skriv @ for en fil, den seneste fejlede kommando, en gemt forespørgsel eller en tabel.",
@@ -4249,7 +4249,7 @@
     "fileTooLarge": "Denne fil er for stor til at åbne her.",
     "fileBinary": "Denne fil er binær.",
     "openExternally": "Åbn i standardappen",
-    "fileChangedOnDisk": "Filen er ændret på disken. Gem igen for at overskrive den.",
+    "fileChangedOnDisk": "Filen er ændret på disken, siden du åbnede den.",
     "closeUnsavedBody": "Denne fil har ugemte ændringer. Lukker du, går de tabt.",
     "stage": "Klargør",
     "unstage": "Fjern fra klargøring",
@@ -4262,7 +4262,10 @@
     "commitStaged": "{count, plural, one {Commit # fil} other {Commit # filer}}",
     "committed": "Committede {sha}",
     "nothingStaged": "Klargør en fil først",
-    "diffView": "Diff"
+    "diffView": "Diff",
+    "loadFailed": "Dine projekter kunne ikke indlæses.",
+    "retry": "Prøv igen",
+    "overwriteFile": "Overskriv"
   },
   "StarPrompt": {
     "title": "Kan du lide MyDevTools?",
