@@ -48,6 +48,173 @@ fn envelope_error(status: u16, status_text: &str, msg: &str) -> Value {
     })
 }
 
+/// Why a request produced no HTTP response. Serialized as the envelope's
+/// `errorKind` so the UI can say "connection refused" instead of "status 0".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum ErrorKind {
+    /// Host name did not resolve.
+    Dns,
+    /// Nothing listening on the port.
+    Refused,
+    /// Connect or read exceeded the request timeout.
+    Timeout,
+    /// TLS handshake or certificate failure.
+    Tls,
+    /// The configured HTTP/SOCKS proxy failed or refused the tunnel.
+    Proxy,
+    /// Connection reset, unreachable network, or another connect-level failure.
+    Connection,
+    /// Redirect loop or an unusable Location header.
+    Redirect,
+    /// The connection broke while the body was downloading.
+    Body,
+    /// Body exceeded `MAX_BODY_BYTES`.
+    TooLarge,
+    /// Request could not be built (bad header value, bad method, unreadable file).
+    InvalidRequest,
+    Other,
+}
+
+impl ErrorKind {
+    pub(crate) fn as_str(self) -> &'static str {
+        match self {
+            ErrorKind::Dns => "dns",
+            ErrorKind::Refused => "refused",
+            ErrorKind::Timeout => "timeout",
+            ErrorKind::Tls => "tls",
+            ErrorKind::Proxy => "proxy",
+            ErrorKind::Connection => "connection",
+            ErrorKind::Redirect => "redirect",
+            ErrorKind::Body => "body",
+            ErrorKind::TooLarge => "tooLarge",
+            ErrorKind::InvalidRequest => "invalidRequest",
+            ErrorKind::Other => "other",
+        }
+    }
+}
+
+/// A failure with no HTTP response, plus its classification.
+#[derive(Debug)]
+pub(crate) struct FetchError {
+    kind: ErrorKind,
+    message: String,
+}
+
+impl FetchError {
+    fn new(kind: ErrorKind, message: impl Into<String>) -> Self {
+        FetchError { kind, message: message.into() }
+    }
+    fn from_reqwest(e: &reqwest::Error) -> Self {
+        FetchError { kind: classify_reqwest(e), message: full_error_chain(e) }
+    }
+}
+
+/// Plain string errors from helpers (`client_for`, body building) are request
+/// setup problems — they happen before anything is sent.
+impl From<String> for FetchError {
+    fn from(message: String) -> Self {
+        FetchError::new(ErrorKind::InvalidRequest, message)
+    }
+}
+
+/// Envelope for a request that got no HTTP response: status 0, the kind, and
+/// the time spent before it failed (e.g. how long a timeout actually waited).
+fn envelope_failure(err: &FetchError, elapsed: std::time::Duration) -> Value {
+    json!({
+        "status": 0, "statusText": "Error", "headers": {},
+        "body": err.message, "time": elapsed.as_millis() as u64, "size": 0,
+        "error": err.message, "errorKind": err.kind.as_str(),
+    })
+}
+
+fn classify_reqwest(e: &reqwest::Error) -> ErrorKind {
+    let mut io_kinds = Vec::new();
+    let mut src: Option<&(dyn std::error::Error + 'static)> = Some(e);
+    while let Some(inner) = src {
+        if let Some(io) = inner.downcast_ref::<std::io::Error>() {
+            io_kinds.push(io.kind());
+        }
+        src = inner.source();
+    }
+    // The URL is part of reqwest's message; a host like `ssl-proxy.example`
+    // must not decide the kind.
+    let mut chain = full_error_chain(e);
+    if let Some(url) = e.url() {
+        chain = chain.replace(url.as_str(), "");
+    }
+    classify_failure(
+        FailureFlags {
+            timeout: e.is_timeout(),
+            connect: e.is_connect(),
+            redirect: e.is_redirect(),
+            body: e.is_body() || e.is_decode(),
+            builder: e.is_builder(),
+        },
+        &io_kinds,
+        &chain,
+    )
+}
+
+#[derive(Default, Clone, Copy)]
+struct FailureFlags {
+    timeout: bool,
+    connect: bool,
+    redirect: bool,
+    body: bool,
+    builder: bool,
+}
+
+/// Pure classifier over what a reqwest error exposes: its flags, the
+/// `io::ErrorKind`s in its source chain and the chain's text. hyper/rustls
+/// don't expose typed DNS or TLS errors through reqwest, so those are matched
+/// on their (stable) messages.
+fn classify_failure(flags: FailureFlags, io_kinds: &[std::io::ErrorKind], chain: &str) -> ErrorKind {
+    use std::io::ErrorKind as Io;
+    let text = chain.to_lowercase();
+    let has = |needles: &[&str]| needles.iter().any(|n| text.contains(n));
+
+    if flags.timeout || io_kinds.contains(&Io::TimedOut) {
+        return ErrorKind::Timeout;
+    }
+    if flags.builder {
+        return ErrorKind::InvalidRequest;
+    }
+    if has(&["unsuccessful tunnel", "socks", "proxy"]) {
+        return ErrorKind::Proxy;
+    }
+    if io_kinds.contains(&Io::ConnectionRefused) || has(&["connection refused"]) {
+        return ErrorKind::Refused;
+    }
+    if has(&[
+        "dns error",
+        "failed to lookup address",
+        "name or service not known",
+        "nodename nor servname",
+        "no such host",
+        "temporary failure in name resolution",
+    ]) {
+        return ErrorKind::Dns;
+    }
+    if has(&["certificate", "tls", "ssl", "handshake", "received fatal alert", "invalidcontenttype", "corrupt message"]) {
+        return ErrorKind::Tls;
+    }
+    if flags.redirect {
+        return ErrorKind::Redirect;
+    }
+    if flags.body {
+        return ErrorKind::Body;
+    }
+    if flags.connect
+        || io_kinds.iter().any(|k| {
+            matches!(k, Io::ConnectionReset | Io::ConnectionAborted | Io::NotConnected | Io::BrokenPipe | Io::UnexpectedEof)
+        })
+        || has(&["connection reset", "connection closed", "network is unreachable", "host is unreachable"])
+    {
+        return ErrorKind::Connection;
+    }
+    ErrorKind::Other
+}
+
 pub(crate) fn assert_hop_allowed(url: &reqwest::Url) -> Result<(), String> {
     match url.scheme() {
         "http" | "https" => {}
@@ -222,7 +389,7 @@ async fn fetch_following_redirects(
     max_redirects: Option<usize>,
     digest_creds: Option<&crate::http::digest::Credentials>,
     t0: std::time::Instant,
-) -> Result<Walked, String> {
+) -> Result<Walked, FetchError> {
     let mut current_url = initial_url.to_string();
     let mut current_method = method.to_uppercase();
     let mut drop_body = false;
@@ -273,14 +440,14 @@ async fn fetch_following_redirects(
                 }
             }
 
-            let request = req.build().map_err(|e| full_error_chain(&e))?;
+            let request = req.build().map_err(|e| FetchError::from_reqwest(&e))?;
             let sent: Vec<Value> = request
                 .headers()
                 .iter()
                 .map(|(k, v)| json!([k.as_str(), String::from_utf8_lossy(v.as_bytes())]))
                 .collect();
             let hop_start = t0.elapsed();
-            let response = client.execute(request).await.map_err(|e| full_error_chain(&e))?;
+            let response = client.execute(request).await.map_err(|e| FetchError::from_reqwest(&e))?;
             let status = response.status().as_u16();
             hops.push(json!({
                 "method": current_method,
@@ -328,14 +495,14 @@ async fn fetch_following_redirects(
         chain.push(json!({ "url": current_url, "status": status }));
         let next = reqwest::Url::parse(&current_url)
             .and_then(|base| base.join(&location))
-            .map_err(|e| e.to_string())?;
+            .map_err(|e| FetchError::new(ErrorKind::Redirect, format!("Invalid redirect location {location:?}: {e}")))?;
         if status == 303 || ((status == 301 || status == 302) && current_method != "GET" && current_method != "HEAD") {
             current_method = "GET".into();
             drop_body = true;
         }
         current_url = next.to_string();
     }
-    Err(format!("Too many redirects (>{max_redirects})"))
+    Err(FetchError::new(ErrorKind::Redirect, format!("Too many redirects (>{max_redirects})")))
 }
 
 fn too_large(len: usize) -> String {
@@ -348,16 +515,16 @@ fn too_large(len: usize) -> String {
 
 /// Buffer the body, refusing early on a declared oversize length and bailing
 /// mid-stream if an undeclared (chunked) body crosses `MAX_BODY_BYTES`.
-async fn read_body_capped(response: reqwest::Response, declared_len: u64) -> Result<Vec<u8>, String> {
+async fn read_body_capped(response: reqwest::Response, declared_len: u64) -> Result<Vec<u8>, FetchError> {
     if declared_len > MAX_BODY_BYTES as u64 {
-        return Err(too_large(declared_len as usize));
+        return Err(FetchError::new(ErrorKind::TooLarge, too_large(declared_len as usize)));
     }
     let mut bytes = Vec::with_capacity(declared_len as usize);
     let mut stream = response.bytes_stream();
     while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|e| e.to_string())?;
+        let chunk = chunk.map_err(|e| FetchError::from_reqwest(&e))?;
         if bytes.len() + chunk.len() > MAX_BODY_BYTES {
-            return Err(too_large(bytes.len() + chunk.len()));
+            return Err(FetchError::new(ErrorKind::TooLarge, too_large(bytes.len() + chunk.len())));
         }
         bytes.extend_from_slice(&chunk);
     }
@@ -382,7 +549,7 @@ pub async fn http_request(input: Value) -> Value {
     let timeout_ms = input["timeoutMs"].as_u64().filter(|t| *t > 0).unwrap_or(DEFAULT_TIMEOUT_MS).min(MAX_TIMEOUT_MS);
     let body = match build_body(&input["body"]) {
         Ok(b) => b,
-        Err(e) => return envelope_error(0, "Error", &e),
+        Err(e) => return envelope_failure(&FetchError::new(ErrorKind::InvalidRequest, e), std::time::Duration::ZERO),
     };
     let is_multipart = matches!(body, Some(BodyKind::Multipart(_)));
     let opts = SendOptions::from_input(&input);
@@ -407,10 +574,9 @@ pub async fn http_request(input: Value) -> Value {
     .await
     {
         Ok(w) => w,
-        Err(e) => {
-            let status = if e.starts_with("Blocked") { 403 } else { 0 };
-            return envelope_error(status, if status == 403 { "Forbidden" } else { "Error" }, &e);
-        }
+        // A redirect hop to a blocked target is a policy refusal, not a network failure.
+        Err(e) if e.message.starts_with("Blocked") => return envelope_error(403, "Forbidden", &e.message),
+        Err(e) => return envelope_failure(&e, started.elapsed()),
     };
     let time = started.elapsed().as_millis() as u64;
 
@@ -436,7 +602,7 @@ pub async fn http_request(input: Value) -> Value {
     let download_start = started.elapsed();
     let bytes = match read_body_capped(response, declared_len).await {
         Ok(b) => b,
-        Err(e) => return envelope_error(0, "Error", &e),
+        Err(e) => return envelope_failure(&e, started.elapsed()),
     };
     let (body_str, is_base64) = if is_textual_content_type(&content_type) {
         (String::from_utf8_lossy(&bytes).to_string(), false)
@@ -587,6 +753,106 @@ pub fn cancel_stream(id: u64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn classify_failure_by_chain_text_and_io_kind() {
+        use std::io::ErrorKind as Io;
+        let none = FailureFlags::default();
+        let connect = FailureFlags { connect: true, ..Default::default() };
+        let c = |flags, io: &[Io], text: &str| classify_failure(flags, io, text);
+
+        assert_eq!(c(FailureFlags { timeout: true, ..Default::default() }, &[], "operation timed out"), ErrorKind::Timeout);
+        assert_eq!(c(connect, &[Io::TimedOut], "tcp connect error"), ErrorKind::Timeout);
+        assert_eq!(c(connect, &[Io::ConnectionRefused], "tcp connect error"), ErrorKind::Refused);
+        assert_eq!(c(connect, &[], "client error (Connect): dns error: failed to lookup address information: nodename nor servname provided, or not known"), ErrorKind::Dns);
+        assert_eq!(c(connect, &[], "dns error: failed to lookup address information: Name or service not known"), ErrorKind::Dns);
+        assert_eq!(c(connect, &[], "invalid peer certificate: UnknownIssuer"), ErrorKind::Tls);
+        assert_eq!(c(connect, &[], "received corrupt message of type InvalidContentType"), ErrorKind::Tls);
+        assert_eq!(c(connect, &[], "unsuccessful tunnel"), ErrorKind::Proxy);
+        assert_eq!(c(connect, &[], "socks connect error: Connection refused"), ErrorKind::Proxy);
+        assert_eq!(c(connect, &[Io::ConnectionReset], "connection reset by peer"), ErrorKind::Connection);
+        assert_eq!(c(connect, &[], "Network is unreachable (os error 51)"), ErrorKind::Connection);
+        assert_eq!(c(FailureFlags { body: true, ..Default::default() }, &[], "error decoding response body"), ErrorKind::Body);
+        assert_eq!(c(FailureFlags { builder: true, ..Default::default() }, &[], "builder error"), ErrorKind::InvalidRequest);
+        assert_eq!(c(none, &[], "something else"), ErrorKind::Other);
+    }
+
+    #[tokio::test]
+    async fn refused_connection_reports_kind_and_time() {
+        // Bind then drop: the port is free and nothing listens on it.
+        let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+        let r = http_request(json!({ "url": format!("http://127.0.0.1:{port}/"), "method": "GET" })).await;
+        assert_eq!(r["status"], 0, "{r}");
+        assert_eq!(r["errorKind"], "refused", "{r}");
+        assert!(r["error"].as_str().unwrap().to_lowercase().contains("refused"), "{r}");
+        assert!(r["time"].is_u64(), "{r}");
+    }
+
+    #[tokio::test]
+    async fn silent_server_times_out_with_elapsed_time() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            // Accept and hold the socket open without ever answering.
+            let (_sock, _) = listener.accept().await.unwrap();
+            tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+        });
+        let r = http_request(json!({ "url": format!("http://{addr}/"), "method": "GET", "timeoutMs": 300 })).await;
+        assert_eq!(r["status"], 0, "{r}");
+        assert_eq!(r["errorKind"], "timeout", "{r}");
+        assert!(r["time"].as_u64().unwrap() >= 250, "time should reflect the wait: {r}");
+    }
+
+    #[tokio::test]
+    async fn https_to_plain_http_server_is_a_tls_error() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            let (mut sock, _) = listener.accept().await.unwrap();
+            let mut buf = [0u8; 1024];
+            let _ = sock.read(&mut buf).await;
+            let _ = sock.write_all(b"HTTP/1.1 400 Bad Request\r\ncontent-length: 0\r\n\r\n").await;
+        });
+        let r = http_request(json!({ "url": format!("https://{addr}/"), "method": "GET" })).await;
+        assert_eq!(r["status"], 0, "{r}");
+        assert_eq!(r["errorKind"], "tls", "{r}");
+    }
+
+    #[tokio::test]
+    async fn redirect_loop_is_a_redirect_error() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        tokio::spawn(async move {
+            loop {
+                let Ok((mut sock, _)) = listener.accept().await else { return };
+                tokio::spawn(async move {
+                    let mut buf = [0u8; 1024];
+                    let _ = sock.read(&mut buf).await;
+                    let _ = sock.write_all(b"HTTP/1.1 302 Found\r\nlocation: /loop\r\ncontent-length: 0\r\nconnection: close\r\n\r\n").await;
+                });
+            }
+        });
+        let r = http_request(json!({ "url": format!("http://{addr}/"), "method": "GET", "maxRedirects": 1 })).await;
+        assert_eq!(r["errorKind"], "redirect", "{r}");
+        assert!(r["error"].as_str().unwrap().contains("Too many redirects"), "{r}");
+    }
+
+    #[tokio::test]
+    async fn unresolvable_host_is_a_dns_error() {
+        // `.invalid` never resolves (RFC 2606); proxy off so a dev's HTTP_PROXY can't answer.
+        let r = http_request(json!({ "url": "http://mdt-missing.invalid/", "method": "GET", "net": { "proxy": { "mode": "off" } } })).await;
+        assert_eq!(r["status"], 0, "{r}");
+        assert_eq!(r["errorKind"], "dns", "{r}");
+    }
+
+    #[tokio::test]
+    async fn blocked_target_stays_a_forbidden_envelope() {
+        let r = http_request(json!({ "url": "http://169.254.169.254/latest", "method": "GET" })).await;
+        assert_eq!(r["status"], 403, "{r}");
+        assert!(r.get("errorKind").is_none(), "{r}");
+    }
 
     #[test]
     fn take_utf8_keeps_a_character_split_across_chunks() {

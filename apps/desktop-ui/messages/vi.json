@@ -2252,7 +2252,59 @@
       "cookieExpires": "Hết hạn: {value}",
       "scriptErrors": "Lỗi script",
       "assertions": "Khẳng định",
-      "console": "Bảng điều khiển"
+      "console": "Bảng điều khiển",
+      "failure": {
+        "noResponse": "Không có phản hồi",
+        "failedAfter": "Thất bại sau {ms} ms",
+        "details": "Chi tiết",
+        "copyError": "Sao chép lỗi",
+        "kinds": {
+          "dns": {
+            "title": "Không thể phân giải máy chủ",
+            "hint": "Không phân giải được tên máy chủ. Kiểm tra URL, DNS hoặc VPN."
+          },
+          "refused": {
+            "title": "Kết nối bị từ chối",
+            "hint": "Không có gì đang lắng nghe tại địa chỉ này. Kiểm tra cổng và máy chủ có đang chạy không."
+          },
+          "timeout": {
+            "title": "Yêu cầu hết thời gian chờ",
+            "hint": "Máy chủ không trả lời kịp thời. Tăng thời gian chờ hoặc kiểm tra máy chủ."
+          },
+          "tls": {
+            "title": "Lỗi TLS hoặc chứng chỉ",
+            "hint": "Kết nối bảo mật thất bại. Kiểm tra chứng chỉ, hoặc tắt xác minh SSL cho yêu cầu này nếu bạn tin tưởng máy chủ."
+          },
+          "proxy": {
+            "title": "Lỗi proxy",
+            "hint": "Proxy đã cấu hình bị lỗi hoặc từ chối kết nối. Kiểm tra proxy trong cài đặt mạng."
+          },
+          "connection": {
+            "title": "Kết nối thất bại",
+            "hint": "Kết nối bị đặt lại hoặc không thể truy cập mạng."
+          },
+          "redirect": {
+            "title": "Lỗi chuyển hướng",
+            "hint": "Quá nhiều lần chuyển hướng, hoặc chuyển hướng đến địa chỉ không hợp lệ."
+          },
+          "body": {
+            "title": "Phản hồi bị gián đoạn",
+            "hint": "Kết nối bị ngắt khi đang tải phản hồi."
+          },
+          "tooLarge": {
+            "title": "Phản hồi quá lớn",
+            "hint": "Phản hồi vượt quá kích thước ứng dụng có thể tải."
+          },
+          "invalidRequest": {
+            "title": "Không thể gửi yêu cầu",
+            "hint": "Có gì đó trong yêu cầu không hợp lệ, như header, phương thức, tệp chứng chỉ hoặc nội dung."
+          },
+          "other": {
+            "title": "Yêu cầu thất bại",
+            "hint": "Không nhận được phản hồi nào."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Tab mới",

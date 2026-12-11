@@ -2252,7 +2252,59 @@
       "cookieExpires": "Caduca: {value}",
       "scriptErrors": "Errores del script",
       "assertions": "Aserciones",
-      "console": "Consola"
+      "console": "Consola",
+      "failure": {
+        "noResponse": "Sin respuesta",
+        "failedAfter": "Falló tras {ms} ms",
+        "details": "Detalles",
+        "copyError": "Copiar error",
+        "kinds": {
+          "dns": {
+            "title": "No se pudo resolver el host",
+            "hint": "El nombre de host no se resolvió. Revisa la URL, tu DNS o tu VPN."
+          },
+          "refused": {
+            "title": "Conexión rechazada",
+            "hint": "No hay nada escuchando en esta dirección. Revisa el puerto y que el servidor esté en marcha."
+          },
+          "timeout": {
+            "title": "Tiempo de espera agotado",
+            "hint": "El servidor no respondió a tiempo. Aumenta el tiempo de espera o revisa el servidor."
+          },
+          "tls": {
+            "title": "Error de TLS o certificado",
+            "hint": "La conexión segura falló. Revisa el certificado o desactiva la verificación SSL para esta solicitud si confías en el servidor."
+          },
+          "proxy": {
+            "title": "Error de proxy",
+            "hint": "El proxy configurado falló o rechazó la conexión. Revisa el proxy en la configuración de red."
+          },
+          "connection": {
+            "title": "Error de conexión",
+            "hint": "La conexión se restableció o la red no está disponible."
+          },
+          "redirect": {
+            "title": "Error de redirección",
+            "hint": "Demasiadas redirecciones o una redirección a una dirección no válida."
+          },
+          "body": {
+            "title": "Respuesta interrumpida",
+            "hint": "La conexión se cortó mientras se descargaba la respuesta."
+          },
+          "tooLarge": {
+            "title": "Respuesta demasiado grande",
+            "hint": "La respuesta supera el tamaño que la app puede cargar."
+          },
+          "invalidRequest": {
+            "title": "No se pudo enviar la solicitud",
+            "hint": "Algo en la solicitud no es válido: una cabecera, el método, un archivo de certificado o el cuerpo."
+          },
+          "other": {
+            "title": "Solicitud fallida",
+            "hint": "No se recibió ninguna respuesta."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nueva pestaña",

@@ -2252,7 +2252,59 @@
       "cookieExpires": "Läuft ab: {value}",
       "scriptErrors": "Skriptfehler",
       "assertions": "Assertions",
-      "console": "Konsole"
+      "console": "Konsole",
+      "failure": {
+        "noResponse": "Keine Antwort",
+        "failedAfter": "Fehlgeschlagen nach {ms} ms",
+        "details": "Details",
+        "copyError": "Fehler kopieren",
+        "kinds": {
+          "dns": {
+            "title": "Host nicht auflösbar",
+            "hint": "Der Hostname wurde nicht aufgelöst. Prüfe die URL auf Tippfehler oder dein DNS bzw. VPN."
+          },
+          "refused": {
+            "title": "Verbindung abgelehnt",
+            "hint": "Unter dieser Adresse lauscht nichts. Prüfe den Port und ob der Server läuft."
+          },
+          "timeout": {
+            "title": "Zeitüberschreitung",
+            "hint": "Der Server hat nicht rechtzeitig geantwortet. Erhöhe das Timeout oder prüfe den Server."
+          },
+          "tls": {
+            "title": "TLS- oder Zertifikatsfehler",
+            "hint": "Die sichere Verbindung ist fehlgeschlagen. Prüfe das Zertifikat oder deaktiviere die SSL-Prüfung für diese Anfrage, wenn du dem Server vertraust."
+          },
+          "proxy": {
+            "title": "Proxy-Fehler",
+            "hint": "Der konfigurierte Proxy ist fehlgeschlagen oder hat die Verbindung abgelehnt. Prüfe den Proxy in den Netzwerkeinstellungen."
+          },
+          "connection": {
+            "title": "Verbindung fehlgeschlagen",
+            "hint": "Die Verbindung wurde zurückgesetzt oder das Netzwerk ist nicht erreichbar."
+          },
+          "redirect": {
+            "title": "Weiterleitungsfehler",
+            "hint": "Zu viele Weiterleitungen oder eine Weiterleitung auf eine ungültige Adresse."
+          },
+          "body": {
+            "title": "Antwort unterbrochen",
+            "hint": "Die Verbindung brach ab, während die Antwort geladen wurde."
+          },
+          "tooLarge": {
+            "title": "Antwort zu groß",
+            "hint": "Die Antwort überschreitet die Größe, die die App laden kann."
+          },
+          "invalidRequest": {
+            "title": "Anfrage konnte nicht gesendet werden",
+            "hint": "Etwas an der Anfrage ist ungültig, etwa ein Header, die Methode, eine Zertifikatsdatei oder der Body."
+          },
+          "other": {
+            "title": "Anfrage fehlgeschlagen",
+            "hint": "Es wurde keine Antwort empfangen."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Neue Registerkarte",

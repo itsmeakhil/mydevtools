@@ -161,6 +161,8 @@ export interface ApiResponse {
     time: number
     size: number
     error?: string
+    /** Why no HTTP response arrived (status 0): dns, refused, timeout, tls… See lib/api-client/request-failure. */
+    errorKind?: string
     /** What was actually sent and when (desktop proxy only). In memory only — it holds auth headers. */
     timeline?: ResponseTimeline
     /** Live messages of an SSE stream or GraphQL subscription, oldest first. */

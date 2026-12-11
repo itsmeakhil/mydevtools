@@ -2252,7 +2252,59 @@
       "cookieExpires": "Expire : {value}",
       "scriptErrors": "Erreurs de script",
       "assertions": "Assertions",
-      "console": "Console"
+      "console": "Console",
+      "failure": {
+        "noResponse": "Aucune réponse",
+        "failedAfter": "Échec après {ms} ms",
+        "details": "Détails",
+        "copyError": "Copier l'erreur",
+        "kinds": {
+          "dns": {
+            "title": "Impossible de résoudre l'hôte",
+            "hint": "Le nom d'hôte n'a pas été résolu. Vérifiez l'URL, votre DNS ou votre VPN."
+          },
+          "refused": {
+            "title": "Connexion refusée",
+            "hint": "Rien n'écoute à cette adresse. Vérifiez le port et que le serveur est lancé."
+          },
+          "timeout": {
+            "title": "Délai dépassé",
+            "hint": "Le serveur n'a pas répondu à temps. Augmentez le délai ou vérifiez le serveur."
+          },
+          "tls": {
+            "title": "Erreur TLS ou de certificat",
+            "hint": "La connexion sécurisée a échoué. Vérifiez le certificat, ou désactivez la vérification SSL pour cette requête si vous faites confiance au serveur."
+          },
+          "proxy": {
+            "title": "Erreur de proxy",
+            "hint": "Le proxy configuré a échoué ou refusé la connexion. Vérifiez le proxy dans les paramètres réseau."
+          },
+          "connection": {
+            "title": "Échec de la connexion",
+            "hint": "La connexion a été réinitialisée ou le réseau est injoignable."
+          },
+          "redirect": {
+            "title": "Erreur de redirection",
+            "hint": "Trop de redirections, ou une redirection vers une adresse invalide."
+          },
+          "body": {
+            "title": "Réponse interrompue",
+            "hint": "La connexion s'est coupée pendant le téléchargement de la réponse."
+          },
+          "tooLarge": {
+            "title": "Réponse trop volumineuse",
+            "hint": "La réponse dépasse la taille que l'application peut charger."
+          },
+          "invalidRequest": {
+            "title": "Impossible d'envoyer la requête",
+            "hint": "Un élément de la requête est invalide : en-tête, méthode, fichier de certificat ou corps."
+          },
+          "other": {
+            "title": "Échec de la requête",
+            "hint": "Aucune réponse n'a été reçue."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nouvel onglet",

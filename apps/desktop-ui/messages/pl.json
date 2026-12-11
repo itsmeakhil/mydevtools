@@ -2252,7 +2252,59 @@
       "cookieExpires": "Wygasa: {value}",
       "scriptErrors": "Błędy skryptu",
       "assertions": "Asercje",
-      "console": "Konsola"
+      "console": "Konsola",
+      "failure": {
+        "noResponse": "Brak odpowiedzi",
+        "failedAfter": "Niepowodzenie po {ms} ms",
+        "details": "Szczegóły",
+        "copyError": "Kopiuj błąd",
+        "kinds": {
+          "dns": {
+            "title": "Nie można rozwiązać hosta",
+            "hint": "Nie udało się rozwiązać nazwy hosta. Sprawdź adres URL, DNS lub VPN."
+          },
+          "refused": {
+            "title": "Połączenie odrzucone",
+            "hint": "Pod tym adresem nic nie nasłuchuje. Sprawdź port i czy serwer działa."
+          },
+          "timeout": {
+            "title": "Przekroczono limit czasu",
+            "hint": "Serwer nie odpowiedział na czas. Zwiększ limit czasu lub sprawdź serwer."
+          },
+          "tls": {
+            "title": "Błąd TLS lub certyfikatu",
+            "hint": "Bezpieczne połączenie nie powiodło się. Sprawdź certyfikat lub wyłącz weryfikację SSL dla tego żądania, jeśli ufasz serwerowi."
+          },
+          "proxy": {
+            "title": "Błąd proxy",
+            "hint": "Skonfigurowane proxy zawiodło lub odrzuciło połączenie. Sprawdź proxy w ustawieniach sieci."
+          },
+          "connection": {
+            "title": "Błąd połączenia",
+            "hint": "Połączenie zostało zresetowane lub sieć jest nieosiągalna."
+          },
+          "redirect": {
+            "title": "Błąd przekierowania",
+            "hint": "Zbyt wiele przekierowań lub przekierowanie na nieprawidłowy adres."
+          },
+          "body": {
+            "title": "Odpowiedź przerwana",
+            "hint": "Połączenie zostało zerwane podczas pobierania odpowiedzi."
+          },
+          "tooLarge": {
+            "title": "Odpowiedź jest za duża",
+            "hint": "Odpowiedź przekracza rozmiar, który aplikacja może wczytać."
+          },
+          "invalidRequest": {
+            "title": "Nie można wysłać żądania",
+            "hint": "Coś w żądaniu jest nieprawidłowe, np. nagłówek, metoda, plik certyfikatu lub treść."
+          },
+          "other": {
+            "title": "Żądanie nie powiodło się",
+            "hint": "Nie otrzymano odpowiedzi."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "New tab",

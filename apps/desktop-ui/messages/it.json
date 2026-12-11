@@ -2252,7 +2252,59 @@
       "cookieExpires": "Scade: {value}",
       "scriptErrors": "Errori dello script",
       "assertions": "Asserzioni",
-      "console": "Console"
+      "console": "Console",
+      "failure": {
+        "noResponse": "Nessuna risposta",
+        "failedAfter": "Non riuscita dopo {ms} ms",
+        "details": "Dettagli",
+        "copyError": "Copia errore",
+        "kinds": {
+          "dns": {
+            "title": "Impossibile risolvere l'host",
+            "hint": "Il nome host non è stato risolto. Controlla l'URL, il DNS o la VPN."
+          },
+          "refused": {
+            "title": "Connessione rifiutata",
+            "hint": "Nessun servizio in ascolto a questo indirizzo. Controlla la porta e che il server sia avviato."
+          },
+          "timeout": {
+            "title": "Tempo scaduto",
+            "hint": "Il server non ha risposto in tempo. Aumenta il timeout o controlla il server."
+          },
+          "tls": {
+            "title": "Errore TLS o di certificato",
+            "hint": "La connessione sicura non è riuscita. Controlla il certificato o disattiva la verifica SSL per questa richiesta se ti fidi del server."
+          },
+          "proxy": {
+            "title": "Errore del proxy",
+            "hint": "Il proxy configurato non è riuscito o ha rifiutato la connessione. Controlla il proxy nelle impostazioni di rete."
+          },
+          "connection": {
+            "title": "Connessione non riuscita",
+            "hint": "La connessione è stata reimpostata o la rete non è raggiungibile."
+          },
+          "redirect": {
+            "title": "Errore di reindirizzamento",
+            "hint": "Troppi reindirizzamenti o un reindirizzamento verso un indirizzo non valido."
+          },
+          "body": {
+            "title": "Risposta interrotta",
+            "hint": "La connessione si è interrotta durante il download della risposta."
+          },
+          "tooLarge": {
+            "title": "Risposta troppo grande",
+            "hint": "La risposta supera la dimensione che l'app può caricare."
+          },
+          "invalidRequest": {
+            "title": "Impossibile inviare la richiesta",
+            "hint": "Qualcosa nella richiesta non è valido: un header, il metodo, un file di certificato o il corpo."
+          },
+          "other": {
+            "title": "Richiesta non riuscita",
+            "hint": "Non è stata ricevuta alcuna risposta."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Nuova scheda",

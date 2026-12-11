@@ -2252,7 +2252,59 @@
       "cookieExpires": "过期：{value}",
       "scriptErrors": "脚本错误",
       "assertions": "断言",
-      "console": "控制台"
+      "console": "控制台",
+      "failure": {
+        "noResponse": "无响应",
+        "failedAfter": "{ms} 毫秒后失败",
+        "details": "详情",
+        "copyError": "复制错误",
+        "kinds": {
+          "dns": {
+            "title": "无法解析主机",
+            "hint": "无法解析主机名。请检查 URL、DNS 或 VPN。"
+          },
+          "refused": {
+            "title": "连接被拒绝",
+            "hint": "该地址上没有服务在监听。请检查端口以及服务器是否在运行。"
+          },
+          "timeout": {
+            "title": "请求超时",
+            "hint": "服务器未能及时响应。请增大超时时间或检查服务器。"
+          },
+          "tls": {
+            "title": "TLS 或证书错误",
+            "hint": "安全连接失败。请检查证书；如果信任该服务器，也可以为此请求关闭 SSL 验证。"
+          },
+          "proxy": {
+            "title": "代理错误",
+            "hint": "所配置的代理失败或拒绝了连接。请在网络设置中检查代理。"
+          },
+          "connection": {
+            "title": "连接失败",
+            "hint": "连接被重置或网络不可达。"
+          },
+          "redirect": {
+            "title": "重定向错误",
+            "hint": "重定向次数过多，或重定向到了无效地址。"
+          },
+          "body": {
+            "title": "响应中断",
+            "hint": "下载响应时连接断开。"
+          },
+          "tooLarge": {
+            "title": "响应过大",
+            "hint": "响应超过了应用可加载的大小。"
+          },
+          "invalidRequest": {
+            "title": "无法发送请求",
+            "hint": "请求中有无效内容，例如请求头、方法、证书文件或请求体。"
+          },
+          "other": {
+            "title": "请求失败",
+            "hint": "未收到任何响应。"
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "新标签",

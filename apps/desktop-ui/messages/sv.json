@@ -2252,7 +2252,59 @@
       "cookieExpires": "Upphör: {value}",
       "scriptErrors": "Skriptfel",
       "assertions": "Påståenden",
-      "console": "Konsol"
+      "console": "Konsol",
+      "failure": {
+        "noResponse": "Inget svar",
+        "failedAfter": "Misslyckades efter {ms} ms",
+        "details": "Detaljer",
+        "copyError": "Kopiera fel",
+        "kinds": {
+          "dns": {
+            "title": "Kunde inte slå upp värden",
+            "hint": "Värdnamnet kunde inte slås upp. Kontrollera URL:en, din DNS eller VPN."
+          },
+          "refused": {
+            "title": "Anslutning nekad",
+            "hint": "Inget lyssnar på den här adressen. Kontrollera porten och att servern körs."
+          },
+          "timeout": {
+            "title": "Tidsgränsen överskreds",
+            "hint": "Servern svarade inte i tid. Höj tidsgränsen eller kontrollera servern."
+          },
+          "tls": {
+            "title": "TLS- eller certifikatfel",
+            "hint": "Den säkra anslutningen misslyckades. Kontrollera certifikatet, eller stäng av SSL-verifiering för den här begäran om du litar på servern."
+          },
+          "proxy": {
+            "title": "Proxyfel",
+            "hint": "Den konfigurerade proxyn misslyckades eller nekade anslutningen. Kontrollera proxyn i nätverksinställningarna."
+          },
+          "connection": {
+            "title": "Anslutningen misslyckades",
+            "hint": "Anslutningen återställdes eller nätverket går inte att nå."
+          },
+          "redirect": {
+            "title": "Omdirigeringsfel",
+            "hint": "För många omdirigeringar, eller en omdirigering till en ogiltig adress."
+          },
+          "body": {
+            "title": "Svaret avbröts",
+            "hint": "Anslutningen bröts medan svaret laddades ned."
+          },
+          "tooLarge": {
+            "title": "Svaret är för stort",
+            "hint": "Svaret är större än appen kan läsa in."
+          },
+          "invalidRequest": {
+            "title": "Begäran kunde inte skickas",
+            "hint": "Något i begäran är ogiltigt, till exempel en header, metoden, en certifikatfil eller innehållet."
+          },
+          "other": {
+            "title": "Begäran misslyckades",
+            "hint": "Inget svar togs emot."
+          }
+        }
+      }
     },
     "tabBar": {
       "addTabAria": "Ny flik",
