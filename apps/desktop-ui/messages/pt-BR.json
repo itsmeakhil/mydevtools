@@ -4265,7 +4265,11 @@
     "diffView": "Diferenças",
     "loadFailed": "Não foi possível carregar seus projetos.",
     "retry": "Tentar novamente",
-    "overwriteFile": "Sobrescrever"
+    "overwriteFile": "Sobrescrever",
+    "newAgentTab": "Nova aba com o último agente",
+    "stageAll": "Preparar tudo",
+    "unstageAll": "Remover tudo da preparação",
+    "searching": "Pesquisando…"
   },
   "StarPrompt": {
     "title": "Gostando do MyDevTools?",

@@ -4265,7 +4265,11 @@
     "diffView": "변경 내용",
     "loadFailed": "프로젝트를 불러오지 못했습니다.",
     "retry": "다시 시도",
-    "overwriteFile": "덮어쓰기"
+    "overwriteFile": "덮어쓰기",
+    "newAgentTab": "마지막 에이전트로 새 탭",
+    "stageAll": "모두 스테이징",
+    "unstageAll": "모두 스테이징 취소",
+    "searching": "검색 중…"
   },
   "StarPrompt": {
     "title": "MyDevTools가 마음에 드시나요?",

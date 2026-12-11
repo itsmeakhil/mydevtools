@@ -4265,7 +4265,11 @@
     "diffView": "Diff",
     "loadFailed": "Couldn't load your projects.",
     "retry": "Try again",
-    "overwriteFile": "Overwrite"
+    "overwriteFile": "Overwrite",
+    "newAgentTab": "New tab with the last agent",
+    "stageAll": "Stage all",
+    "unstageAll": "Unstage all",
+    "searching": "Searching…"
   },
   "StarPrompt": {
     "title": "Enjoying MyDevTools?",

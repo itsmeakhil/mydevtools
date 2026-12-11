@@ -4265,7 +4265,11 @@
     "diffView": "Verschil",
     "loadFailed": "Je projecten konden niet worden geladen.",
     "retry": "Opnieuw proberen",
-    "overwriteFile": "Overschrijven"
+    "overwriteFile": "Overschrijven",
+    "newAgentTab": "Nieuw tabblad met de laatste agent",
+    "stageAll": "Alles stagen",
+    "unstageAll": "Alles unstagen",
+    "searching": "Zoeken…"
   },
   "StarPrompt": {
     "title": "Bevalt MyDevTools?",

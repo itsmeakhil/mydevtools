@@ -787,7 +787,9 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
           )
         })()}
         {resume && !exited && (
-          <div className="absolute inset-x-2 bottom-2 z-10 flex items-center gap-2 rounded-md border border-border bg-popover px-2.5 py-1.5 text-[12px] text-muted-foreground">
+          // In the flow, under the terminal: the host shrinks and re-fits, so the banner sits
+          // below the prompt instead of over it (as an overlay it covered the rows being typed in).
+          <div className="mb-2 mr-2 mt-1 flex shrink-0 items-center gap-2 rounded-md border border-border bg-popover px-2.5 py-1.5 text-[12px] text-muted-foreground">
             <span className="min-w-0 flex-1 truncate" title={resume.cmd}>
               {t("resumeTitle", { agent: agentName(resume.agent) })}
             </span>

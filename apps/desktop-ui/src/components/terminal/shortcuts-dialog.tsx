@@ -8,6 +8,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
   const t = useTranslations("Workspaces")
   const rows: [string, string][] = [
     ["⌘T", t("newTab")],
+    ["⌘⇧T", t("newAgentTab")],
     ["⌘D", t("splitRight")],
     ["⌘⇧D", t("splitDown")],
     ["⌘W", t("closePane")],

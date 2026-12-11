@@ -104,12 +104,12 @@ export type PaneDir = "left" | "right" | "up" | "down"
 export type TerminalShortcut =
   | "splitRow" | "splitCol" | "newTab" | "nextTab" | "prevTab" | "nextWaiting" | "zoomPane" | "shortcuts" | "changes"
   | "search"
-  | "prompt"
+  | "prompt" | "agentTab"
   | { focus: PaneDir } | { tab: number }
 
 /**
  * ⌘D, ⌘⇧D, ⌘T, ⌘⇧], ⌘⇧[, ⌘J, ⌘⇧↵ (maximize pane), ⌘⌥ arrows (focus pane), ⌘1–⌘9 (tab; ⌘9 = last),
- * ⌘/ (shortcut list), ⌘⇧G (repo changes panel), ⌘⇧P (prompt box).
+ * ⌘/ (shortcut list), ⌘⇧G (repo changes panel), ⌘⇧P (prompt box), ⌘⇧T (new tab running the last agent).
  * ⌘B is deliberately unbound: it opened the triage board, and a shortcut that
  * swallows the key with nothing behind it would stop ⌘B reaching whatever is
  * running in the pane.
@@ -127,7 +127,7 @@ export function matchShortcut(e: { metaKey: boolean; ctrlKey: boolean; altKey: b
   switch (e.code) {
     case "Enter": return e.shiftKey ? "zoomPane" : null
     case "KeyD": return e.shiftKey ? "splitCol" : "splitRow"
-    case "KeyT": return e.shiftKey ? null : "newTab"
+    case "KeyT": return e.shiftKey ? "agentTab" : "newTab"
     case "KeyJ": return e.shiftKey ? null : "nextWaiting"
     case "Slash": return e.shiftKey ? null : "shortcuts"
     case "KeyG": return e.shiftKey ? "changes" : null
@@ -275,6 +275,8 @@ export interface TerminalPrefs {
   openIn: Editor
   /** The repo changes panel is open beside the panes (⌘⇧G). */
   changesPanel: boolean
+  /** CLI of the agent last started; New task starts on it and ⌘⇧T opens it. Empty: none yet. */
+  lastAgent: string
 }
 
 export const EDITORS = ["vscode", "cursor", "zed", "antigravity", "system", "github"] as const
@@ -295,7 +297,7 @@ export const editorLabel = (e: Editor, system: string) =>
 
 export const DEFAULT_PREFS: TerminalPrefs = {
   fontFamily: "", lineHeight: 1, cursorStyle: "block", cursorBlink: true, scrollback: 10_000, copyOnSelect: false, screenReader: false,
-  notifyBlocked: true, notifyDone: true, notifySound: false, editor: "vscode", openIn: "system", changesPanel: true,
+  notifyBlocked: true, notifyDone: true, notifySound: false, editor: "vscode", openIn: "system", changesPanel: true, lastAgent: "",
 }
 export const LINE_HEIGHTS = [1, 1.1, 1.2, 1.3, 1.4] as const
 export const SCROLLBACK_SIZES = [1_000, 5_000, 10_000, 50_000] as const
@@ -319,6 +321,7 @@ export function normalizePrefs(raw: unknown): TerminalPrefs {
     editor: pick(r.editor, EDITORS, DEFAULT_PREFS.editor),
     openIn: pick(r.openIn, EDITORS, DEFAULT_PREFS.openIn),
     changesPanel: bool("changesPanel"),
+    lastAgent: typeof r.lastAgent === "string" ? r.lastAgent.slice(0, 100) : DEFAULT_PREFS.lastAgent,
   }
 }
 

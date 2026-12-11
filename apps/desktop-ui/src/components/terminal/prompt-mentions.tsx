@@ -185,20 +185,38 @@ export function useMentionSuggestions({
   }, [paneId, query, prefix, dir, reqs, tables, projectId, connections, t])
 }
 
-/** The rows themselves: a plain list under the textarea, not a floating menu. */
-export function MentionList({ items, onPick }: { items: Suggestion[]; onPick: (s: Suggestion) => void }) {
+/**
+ * The rows themselves: a plain list under the textarea, not a floating menu. Focus stays
+ * in the textarea; ↑/↓ move `active` there and it points at a row by id
+ * (aria-activedescendant), the combobox pattern.
+ */
+export function MentionList({ items, onPick, active, idPrefix }: {
+  items: Suggestion[]
+  onPick: (s: Suggestion) => void
+  active: number
+  idPrefix: string
+}) {
   const t = useTranslations("Workspaces")
+  const list = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    list.current?.querySelector(`#${CSS.escape(`${idPrefix}-${active}`)}`)?.scrollIntoView({ block: "nearest" })
+  }, [active, idPrefix])
   if (items.length === 0) return <p className="text-[12px] text-muted-foreground">{t("mentionNone")}</p>
   return (
-    <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
+    <div ref={list} id={`${idPrefix}-list`} role="listbox" aria-label={t("mentionHint")} className="max-h-48 overflow-y-auto rounded-lg border border-border">
       {items.map((s, i) => (
         <button
           key={s.key}
+          id={`${idPrefix}-${i}`}
           type="button"
+          role="option"
+          aria-selected={i === active}
+          tabIndex={-1}
           onClick={() => onPick(s)}
           className={cn(
             "flex w-full items-center gap-2 px-2 py-1.5 text-left text-[12px] transition-colors hover:bg-foreground/[0.05]",
             i > 0 && "border-t border-border",
+            i === active && "bg-foreground/[0.06]",
           )}
         >
           <s.icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />

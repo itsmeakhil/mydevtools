@@ -50,7 +50,7 @@ import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName } from "@/lib/terminal/agents"
 import { useInstalledAgents } from "./use-installed-agents"
-import { LaunchMenu, openWorkspace } from "./launch-menu"
+import { LaunchMenu, openWorkspace, preferredAgent, startAgent } from "./launch-menu"
 import { TaskDialog } from "./task-dialog"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
@@ -688,9 +688,11 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
 const shortcutsBlocked = (el: HTMLElement | null) =>
   isForeignEditable(el) || !!document.querySelector('[role="dialog"], [role="alertdialog"]')
 
-function Empty({ message, action, onAction, secondary, icon: Icon }: {
+function Empty({ message, action, onAction, secondary, extra, icon: Icon }: {
   message: string; action: string; onAction: () => void; icon: React.ElementType
   secondary?: { label: string; icon: React.ElementType; onClick: () => void }
+  /** More choices after the buttons, e.g. the full "+" menu. */
+  extra?: React.ReactNode
 }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
@@ -704,6 +706,7 @@ function Empty({ message, action, onAction, secondary, icon: Icon }: {
             {secondary.label}
           </Button>
         )}
+        {extra}
       </div>
     </div>
   )
@@ -719,6 +722,11 @@ export function TerminalLayout() {
   const activeProjectId = useTerminalStore((s) => s.activeProjectId)
   const toolActive = useTabStore((s) => s.activeTabPath === TOOL_PATH)
   const agents = useInstalledAgents()
+  // Read by the ⌘⇧T handler, which is bound once per tool visit rather than per probe answer.
+  const agentsRef = React.useRef(agents)
+  React.useEffect(() => {
+    agentsRef.current = agents
+  }, [agents])
   const windowFocused = useWindowFocused()
   const home = useHomeDir()
   const changesPref = useTerminalStore((s) => s.prefs.changesPanel)
@@ -887,6 +895,11 @@ export function TerminalLayout() {
           st.focusTerminal(id)
           break
         }
+        case "agentTab": {
+          const agent = preferredAgent(agentsRef.current, st.prefs.lastAgent)
+          if (p && agent) startAgent(p.id, agent)
+          break
+        }
       }
     }
     window.addEventListener("keydown", onKey, true)
@@ -943,7 +956,7 @@ export function TerminalLayout() {
           : []),
         ...agents.map(({ cmd, id }) => ({
           id: `terminal-start-${cmd}`, title: t("startAgent", { agent: agentName(id) }), Icon: IconTerminal2,
-          run: withProject((p) => S().newTab(p.id, agentName(id), { run: cmd })),
+          run: withProject((p) => startAgent(p.id, { cmd, id })),
         })),
         { id: "terminal-split-right", title: t("splitRight"), hint: "⌘D", Icon: IconLayoutColumns,
           run: () => { const f = visibleFocus(); if (f) S().split(f, "row") } },
@@ -1024,6 +1037,8 @@ export function TerminalLayout() {
     },
     [confirm, t, view, guarded],
   )
+  const lastAgent = useTerminalStore((s) => s.prefs.lastAgent)
+  const emptyAgent = preferredAgent(agents, lastAgent)
   // Status bar follows the focused pane's directory (OSC 7); the project folder until the shell reports one.
   const focusedCwd = useTerminalStore((s) => (focusedId ? s.cwds[focusedId] : undefined))
   const shownPath = (focusedId && activeLeaves.includes(focusedId) && focusedCwd) || project?.path || ""
@@ -1070,6 +1085,14 @@ export function TerminalLayout() {
                     message={t("noTabs")}
                     action={t("newTab")}
                     onAction={() => S().newTab(project.id, t("untitledTab", { n: nextTabNumber(project) }))}
+                    // The tab bar (and its "+" menu) is hidden with no tabs, so its choices live here:
+                    // the agent most likely wanted, then everything else.
+                    secondary={emptyAgent ? {
+                      label: t("startAgent", { agent: agentName(emptyAgent.id) }),
+                      icon: IconTerminal2,
+                      onClick: () => startAgent(project.id, emptyAgent),
+                    } : undefined}
+                    extra={<LaunchMenu project={project} isRepo={!!info?.branch} />}
                   />
                 </div>
               )}

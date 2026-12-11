@@ -4265,7 +4265,11 @@
     "diffView": "Diff",
     "loadFailed": "Dine projekter kunne ikke indlæses.",
     "retry": "Prøv igen",
-    "overwriteFile": "Overskriv"
+    "overwriteFile": "Overskriv",
+    "newAgentTab": "Ny fane med den seneste agent",
+    "stageAll": "Stage alle",
+    "unstageAll": "Fjern alle fra stage",
+    "searching": "Søger…"
   },
   "StarPrompt": {
     "title": "Kan du lide MyDevTools?",

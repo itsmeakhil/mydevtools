@@ -85,7 +85,10 @@ function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
   const [base, setBase] = React.useState("")
   const [branch, setBranch] = React.useState("")
   const [pr, setPr] = React.useState("")
-  const [agent, setAgent] = React.useState("")
+  // Starts on the agent last used; only one still installed counts (the probe may answer later).
+  const lastAgent = useTerminalStore((s) => s.prefs.lastAgent)
+  const [picked, setAgent] = React.useState<string | null>(null)
+  const agent = picked ?? (agents.some((a) => a.cmd === lastAgent) ? lastAgent : "")
   const [envName, setEnvName] = React.useState("")
   const [layoutName, setLayoutName] = React.useState<string>("layoutSingle")
   const [prompt, setPromptState] = React.useState(() => drafts.get(project.id)?.prompt ?? "")
@@ -180,6 +183,7 @@ function TaskSheet({ project, open, onOpenChange, isRepo }: TaskDialogProps) {
         panes: plan.panes.map((p) => ({ ...p, mask })),
       })
       drafts.delete(project.id)
+      if (agent) useTerminalStore.getState().setPrefs({ lastAgent: agent })
       setNameState("")
       setPromptState("")
       onOpenChange(false)

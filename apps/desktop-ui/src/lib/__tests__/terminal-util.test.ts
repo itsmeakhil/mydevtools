@@ -50,6 +50,7 @@ describe("terminal util", () => {
     expect(k("KeyD")).toBe("splitRow")
     expect(k("KeyD", true)).toBe("splitCol")
     expect(k("KeyT")).toBe("newTab")
+    expect(k("KeyT", true)).toBe("agentTab")
     expect(k("BracketRight", true)).toBe("nextTab")
     expect(k("BracketLeft", true)).toBe("prevTab")
     expect(k("KeyJ")).toBe("nextWaiting")

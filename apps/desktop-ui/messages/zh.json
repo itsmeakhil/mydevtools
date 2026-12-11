@@ -4265,7 +4265,11 @@
     "diffView": "差异",
     "loadFailed": "无法加载你的项目。",
     "retry": "重试",
-    "overwriteFile": "覆盖"
+    "overwriteFile": "覆盖",
+    "newAgentTab": "用上次的智能体新建标签页",
+    "stageAll": "全部暂存",
+    "unstageAll": "全部取消暂存",
+    "searching": "正在搜索…"
   },
   "StarPrompt": {
     "title": "喜欢 MyDevTools 吗？",

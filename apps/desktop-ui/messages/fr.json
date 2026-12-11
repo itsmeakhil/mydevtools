@@ -4265,7 +4265,11 @@
     "diffView": "Différences",
     "loadFailed": "Impossible de charger vos projets.",
     "retry": "Réessayer",
-    "overwriteFile": "Écraser"
+    "overwriteFile": "Écraser",
+    "newAgentTab": "Nouvel onglet avec le dernier agent",
+    "stageAll": "Tout indexer",
+    "unstageAll": "Tout désindexer",
+    "searching": "Recherche…"
   },
   "StarPrompt": {
     "title": "Vous aimez MyDevTools ?",

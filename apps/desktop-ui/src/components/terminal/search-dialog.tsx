@@ -21,6 +21,9 @@ const DEBOUNCE_MS = 250
 /** One letter matches everything; find-in-files only starts to mean something at two. */
 const MIN_QUERY = 2
 
+/** ↑/↓ between result rows, handled on the rows themselves (they are the focusable part). */
+const RowKeys = React.createContext<((e: React.KeyboardEvent) => void) | undefined>(undefined)
+
 function Row({ icon: Icon, title, subtitle, trailing, onSelect }: {
   icon: React.ElementType
   title: string
@@ -28,11 +31,14 @@ function Row({ icon: Icon, title, subtitle, trailing, onSelect }: {
   trailing?: string
   onSelect: () => void
 }) {
+  const keys = React.useContext(RowKeys)
   return (
     <button
       type="button"
+      data-search-row
       onClick={onSelect}
-      className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-foreground/90 transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+      onKeyDown={keys}
+      className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-foreground/90 transition-colors hover:bg-foreground/[0.05] hover:text-foreground focus-visible:bg-foreground/[0.06] focus-visible:outline-none"
     >
       <Icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
       <span className="min-w-0 flex-1">
@@ -65,7 +71,7 @@ function Toggle({ on, label, text, onClick }: { on: boolean; label: string; text
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <>
-      <p className="px-2 pb-0.5 pt-2 text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
+      <p className="px-2 pb-0.5 pt-2 text-[11px] font-medium text-muted-foreground">{label}</p>
       {children}
     </>
   )
@@ -160,6 +166,29 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
     close()
   }
 
+  // ↓ from the field enters the results, ↑/↓ walk them, Enter opens one (a row is a button);
+  // Enter in the field opens the first. ↑ from the first row goes back to the field.
+  const results = React.useRef<HTMLDivElement>(null)
+  const field = React.useRef<HTMLInputElement>(null)
+  const rows = () => [...(results.current?.querySelectorAll<HTMLButtonElement>("[data-search-row]") ?? [])]
+  const onFieldKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "Enter") {
+      const first = rows()[0]
+      if (!first) return
+      e.preventDefault()
+      if (e.key === "Enter") first.click()
+      else first.focus()
+    }
+  }
+  const onResultsKey = (e: React.KeyboardEvent) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return
+    e.preventDefault()
+    const all = rows()
+    const i = all.indexOf(document.activeElement as HTMLButtonElement)
+    const next = e.key === "ArrowDown" ? all[Math.min(i + 1, all.length - 1)] : i <= 0 ? field.current : all[i - 1]
+    next?.focus()
+  }
+
   const empty = !tabs.length && !history.length && !hits.length && !said.length && !busy && !error
 
   return (
@@ -171,8 +200,10 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
         </DialogHeader>
         <div className="flex items-center gap-1">
           <Input
+            ref={field}
             autoFocus
             value={query}
+            onKeyDown={onFieldKey}
             aria-label={t("searchTitle")}
             placeholder={t("searchPlaceholder")}
             onChange={(e) => setQuery(e.target.value)}
@@ -180,7 +211,8 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
           <Toggle on={ignoreCase} label={t("searchIgnoreCase")} text="Aa" onClick={() => setIgnoreCase((v) => !v)} />
           <Toggle on={regex} label={t("searchRegex")} text=".*" onClick={() => setRegex((v) => !v)} />
         </div>
-        <div className="max-h-96 min-h-24 overflow-y-auto">
+        <RowKeys.Provider value={onResultsKey}>
+        <div ref={results} className="max-h-96 min-h-24 overflow-y-auto">
           {tabs.length > 0 && (
             <Section label={t("searchWorkspaces")}>
               {tabs.map((m) => (
@@ -222,6 +254,7 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
               ))}
             </Section>
           )}
+          {busy && <p className="px-2 py-3 text-[13px] text-muted-foreground">{t("searching")}</p>}
           {error ? (
             <p className="px-2 py-3 text-[13px] text-muted-foreground">{error}</p>
           ) : hits.length > 0 ? (
@@ -243,6 +276,7 @@ export function SearchDialog({ folder, projectId, open, onOpenChange }: {
             </p>
           )}
         </div>
+        </RowKeys.Provider>
         {closed.length > 0 && (
           <Button variant="ghost" size="sm" className="h-7 justify-self-start px-2 text-[12px] text-muted-foreground" onClick={() => S().clearClosed()}>
             {t("clearHistory")}

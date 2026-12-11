@@ -4265,7 +4265,11 @@
     "diffView": "Fark",
     "loadFailed": "Projeleriniz yüklenemedi.",
     "retry": "Tekrar dene",
-    "overwriteFile": "Üzerine yaz"
+    "overwriteFile": "Üzerine yaz",
+    "newAgentTab": "Son ajanla yeni sekme",
+    "stageAll": "Tümünü hazırla",
+    "unstageAll": "Tümünü hazırlıktan çıkar",
+    "searching": "Aranıyor…"
   },
   "StarPrompt": {
     "title": "MyDevTools'u beğendiniz mi?",

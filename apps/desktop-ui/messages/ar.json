@@ -4265,7 +4265,11 @@
     "diffView": "الفرق",
     "loadFailed": "تعذّر تحميل مشاريعك.",
     "retry": "حاول مرة أخرى",
-    "overwriteFile": "استبدال"
+    "overwriteFile": "استبدال",
+    "newAgentTab": "علامة تبويب جديدة مع آخر وكيل",
+    "stageAll": "تجهيز الكل",
+    "unstageAll": "إلغاء تجهيز الكل",
+    "searching": "جارٍ البحث…"
   },
   "StarPrompt": {
     "title": "هل يعجبك MyDevTools؟",

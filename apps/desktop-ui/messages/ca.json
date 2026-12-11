@@ -4265,7 +4265,11 @@
     "diffView": "Diferències",
     "loadFailed": "No s'han pogut carregar els teus projectes.",
     "retry": "Torna-ho a provar",
-    "overwriteFile": "Sobreescriu"
+    "overwriteFile": "Sobreescriu",
+    "newAgentTab": "Pestanya nova amb l'últim agent",
+    "stageAll": "Prepara-ho tot",
+    "unstageAll": "Treu-ho tot de l'índex",
+    "searching": "S'està cercant…"
   },
   "StarPrompt": {
     "title": "T'agrada MyDevTools?",

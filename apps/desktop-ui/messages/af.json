@@ -4265,7 +4265,11 @@
     "diffView": "Verskil",
     "loadFailed": "Kon nie jou projekte laai nie.",
     "retry": "Probeer weer",
-    "overwriteFile": "Oorskryf"
+    "overwriteFile": "Oorskryf",
+    "newAgentTab": "Nuwe oortjie met die laaste agent",
+    "stageAll": "Stage alles",
+    "unstageAll": "Ontstage alles",
+    "searching": "Soek tans…"
   },
   "StarPrompt": {
     "title": "Geniet jy MyDevTools?",

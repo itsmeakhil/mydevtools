@@ -4265,7 +4265,11 @@
     "diffView": "Diff",
     "loadFailed": "Det gick inte att läsa in dina projekt.",
     "retry": "Försök igen",
-    "overwriteFile": "Skriv över"
+    "overwriteFile": "Skriv över",
+    "newAgentTab": "Ny flik med den senaste agenten",
+    "stageAll": "Stagea alla",
+    "unstageAll": "Avstagea alla",
+    "searching": "Söker…"
   },
   "StarPrompt": {
     "title": "Gillar du MyDevTools?",

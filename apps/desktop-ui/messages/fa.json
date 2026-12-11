@@ -4265,7 +4265,11 @@
     "diffView": "تفاوت",
     "loadFailed": "پروژه‌های شما بارگیری نشد.",
     "retry": "دوباره تلاش کنید",
-    "overwriteFile": "بازنویسی"
+    "overwriteFile": "بازنویسی",
+    "newAgentTab": "زبانه جدید با آخرین عامل",
+    "stageAll": "آماده‌سازی همه",
+    "unstageAll": "لغو آماده‌سازی همه",
+    "searching": "در حال جستجو…"
   },
   "StarPrompt": {
     "title": "از MyDevTools لذت می‌برید؟",

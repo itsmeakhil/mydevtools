@@ -4265,7 +4265,11 @@
     "diffView": "Відмінності",
     "loadFailed": "Не вдалося завантажити проєкти.",
     "retry": "Спробувати ще",
-    "overwriteFile": "Перезаписати"
+    "overwriteFile": "Перезаписати",
+    "newAgentTab": "Нова вкладка з останнім агентом",
+    "stageAll": "Індексувати все",
+    "unstageAll": "Прибрати все з індексу",
+    "searching": "Пошук…"
   },
   "StarPrompt": {
     "title": "Подобається MyDevTools?",

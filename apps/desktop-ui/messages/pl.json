@@ -4265,7 +4265,11 @@
     "diffView": "Różnice",
     "loadFailed": "Nie udało się wczytać projektów.",
     "retry": "Spróbuj ponownie",
-    "overwriteFile": "Nadpisz"
+    "overwriteFile": "Nadpisz",
+    "newAgentTab": "Nowa karta z ostatnim agentem",
+    "stageAll": "Dodaj wszystko do indeksu",
+    "unstageAll": "Usuń wszystko z indeksu",
+    "searching": "Wyszukiwanie…"
   },
   "StarPrompt": {
     "title": "Podoba Ci się MyDevTools?",

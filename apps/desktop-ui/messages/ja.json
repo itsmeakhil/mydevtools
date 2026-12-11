@@ -4265,7 +4265,11 @@
     "diffView": "差分",
     "loadFailed": "プロジェクトを読み込めませんでした。",
     "retry": "再試行",
-    "overwriteFile": "上書き"
+    "overwriteFile": "上書き",
+    "newAgentTab": "最後のエージェントで新規タブ",
+    "stageAll": "すべてステージ",
+    "unstageAll": "すべてアンステージ",
+    "searching": "検索中…"
   },
   "StarPrompt": {
     "title": "MyDevTools を気に入っていただけましたか？",

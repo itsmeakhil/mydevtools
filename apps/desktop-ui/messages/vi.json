@@ -4265,7 +4265,11 @@
     "diffView": "Khác biệt",
     "loadFailed": "Không thể tải các dự án của bạn.",
     "retry": "Thử lại",
-    "overwriteFile": "Ghi đè"
+    "overwriteFile": "Ghi đè",
+    "newAgentTab": "Thẻ mới với tác tử gần nhất",
+    "stageAll": "Stage tất cả",
+    "unstageAll": "Bỏ stage tất cả",
+    "searching": "Đang tìm kiếm…"
   },
   "StarPrompt": {
     "title": "Bạn thích MyDevTools chứ?",

@@ -4265,7 +4265,11 @@
     "diffView": "Differenze",
     "loadFailed": "Impossibile caricare i tuoi progetti.",
     "retry": "Riprova",
-    "overwriteFile": "Sovrascrivi"
+    "overwriteFile": "Sovrascrivi",
+    "newAgentTab": "Nuova scheda con l'ultimo agente",
+    "stageAll": "Prepara tutto",
+    "unstageAll": "Rimuovi tutto dall'area di staging",
+    "searching": "Ricerca in corso…"
   },
   "StarPrompt": {
     "title": "Ti piace MyDevTools?",

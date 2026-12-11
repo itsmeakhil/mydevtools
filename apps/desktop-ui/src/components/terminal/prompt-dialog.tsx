@@ -114,6 +114,13 @@ export function PromptDialog({
 
   const track = (e: React.SyntheticEvent<HTMLTextAreaElement>) => setCaret(e.currentTarget.selectionStart ?? 0)
 
+  // The highlighted suggestion; back to the first whenever the query changes.
+  const listId = React.useId()
+  const [sel, setSel] = React.useState({ q: "", i: 0 })
+  const q = mention?.query ?? ""
+  const activeIndex = sel.q === q ? Math.min(sel.i, Math.max(0, suggestions.length - 1)) : 0
+  const listOpen = !!mention && suggestions.length > 0
+
   const send = async () => {
     if (!chosen || !text.trim()) return
     if (ready) {
@@ -167,6 +174,10 @@ export function PromptDialog({
               onSelect={track}
               onClick={track}
               aria-label={t("promptTitle")}
+              role="combobox"
+              aria-expanded={listOpen}
+              aria-controls={listOpen ? `${listId}-list` : undefined}
+              aria-activedescendant={listOpen ? `${listId}-${activeIndex}` : undefined}
               placeholder={t("promptPlaceholder")}
               rows={6}
               onKeyDown={(e) => {
@@ -175,16 +186,21 @@ export function PromptDialog({
                   void send()
                   return
                 }
-                // Tab takes the first match, the way a shell completes a path.
-                if (e.key === "Tab" && mention && suggestions.length > 0) {
+                if (!listOpen) return
+                // ↑/↓ walk the list; Enter or Tab (the way a shell completes a path) takes the highlighted row.
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                   e.preventDefault()
-                  void pick(suggestions[0])
+                  const n = suggestions.length
+                  setSel({ q, i: (activeIndex + (e.key === "ArrowDown" ? 1 : n - 1)) % n })
+                } else if ((e.key === "Enter" && !e.shiftKey) || e.key === "Tab") {
+                  e.preventDefault()
+                  void pick(suggestions[activeIndex])
                 }
               }}
               className="text-[13px]"
             />
             {mention ? (
-              <MentionList items={suggestions} onPick={(s) => void pick(s)} />
+              <MentionList items={suggestions} onPick={(s) => void pick(s)} active={activeIndex} idPrefix={listId} />
             ) : (
               <p className="text-[12px] text-muted-foreground">{t("mentionHint")}</p>
             )}

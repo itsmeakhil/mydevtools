@@ -4265,7 +4265,11 @@
     "diffView": "Unterschied",
     "loadFailed": "Deine Projekte konnten nicht geladen werden.",
     "retry": "Erneut versuchen",
-    "overwriteFile": "Überschreiben"
+    "overwriteFile": "Überschreiben",
+    "newAgentTab": "Neuer Tab mit dem letzten Agenten",
+    "stageAll": "Alle stagen",
+    "unstageAll": "Alle unstagen",
+    "searching": "Suche läuft…"
   },
   "StarPrompt": {
     "title": "Gefällt dir MyDevTools?",

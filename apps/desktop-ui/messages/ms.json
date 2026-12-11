@@ -4265,7 +4265,11 @@
     "diffView": "Beza",
     "loadFailed": "Tidak dapat memuatkan projek anda.",
     "retry": "Cuba lagi",
-    "overwriteFile": "Tulis ganti"
+    "overwriteFile": "Tulis ganti",
+    "newAgentTab": "Tab baharu dengan ejen terakhir",
+    "stageAll": "Stage semua",
+    "unstageAll": "Nyah-stage semua",
+    "searching": "Mencari…"
   },
   "StarPrompt": {
     "title": "Suka MyDevTools?",

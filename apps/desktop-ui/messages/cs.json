@@ -4265,7 +4265,11 @@
     "diffView": "Rozdíl",
     "loadFailed": "Projekty se nepodařilo načíst.",
     "retry": "Zkusit znovu",
-    "overwriteFile": "Přepsat"
+    "overwriteFile": "Přepsat",
+    "newAgentTab": "Nová karta s posledním agentem",
+    "stageAll": "Připravit vše",
+    "unstageAll": "Odebrat vše z přípravy",
+    "searching": "Hledání…"
   },
   "StarPrompt": {
     "title": "Líbí se vám MyDevTools?",

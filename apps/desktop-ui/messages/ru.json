@@ -4265,7 +4265,11 @@
     "diffView": "Различия",
     "loadFailed": "Не удалось загрузить проекты.",
     "retry": "Повторить",
-    "overwriteFile": "Перезаписать"
+    "overwriteFile": "Перезаписать",
+    "newAgentTab": "Новая вкладка с последним агентом",
+    "stageAll": "Индексировать все",
+    "unstageAll": "Убрать все из индекса",
+    "searching": "Поиск…"
   },
   "StarPrompt": {
     "title": "Нравится MyDevTools?",

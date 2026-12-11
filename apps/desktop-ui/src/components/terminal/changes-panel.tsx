@@ -397,6 +397,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
     [project.path, confirm, t, refresh],
   )
 
+  // One git call for a whole section: twenty files an agent touched should not take twenty clicks.
+  const actAll = async (files: GitFile[], kind: "stage" | "unstage") => {
+    try {
+      const paths = files.map((f) => f.path)
+      await (kind === "stage" ? terminalGitStage(project.path, paths) : terminalGitUnstage(project.path, paths))
+      await refresh()
+    } catch (e) {
+      toast.error(errMsg(e))
+    }
+  }
+
   const toggle = React.useCallback((path: string) => {
     setCollapsed((c) => {
       const next = new Set(c)
@@ -588,9 +599,18 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
                   { key: "unstaged", nodes: unstagedTree, files: unstaged },
                 ].map(({ key, nodes, files }) => files.length > 0 && (
                   <React.Fragment key={key}>
-                    <p className="px-2 pb-0.5 pt-1.5 text-[11px] font-medium text-muted-foreground">
-                      {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
-                    </p>
+                    <div className="flex items-center gap-2 px-2 pb-0.5 pt-1.5">
+                      <p className="min-w-0 flex-1 truncate text-[11px] font-medium text-muted-foreground">
+                        {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void actAll(files, key === "staged" ? "unstage" : "stage")}
+                        className="shrink-0 rounded px-1 text-[11px] text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                      >
+                        {t(key === "staged" ? "unstageAll" : "stageAll")}
+                      </button>
+                    </div>
                     <Tree nodes={nodes} depth={0} collapsed={collapsed} onToggle={toggle} onOpen={openFile} onAct={act} />
                   </React.Fragment>
                 ))}
