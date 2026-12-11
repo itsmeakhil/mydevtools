@@ -2,6 +2,40 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.6] — 2026-12-11
+
+JSON Studio replaces the JSON Formatter and JSON Visualizer; Tasks and Password Manager now work from the keyboard, with a list and a detail panel; Notes gains a Trash. The API client says why a request failed, and Environment Manager and API Keys no longer lose or quietly change what you typed.
+
+### Changed — read before upgrading
+
+- **JSON Formatter and JSON Visualizer are now JSON Studio.** The old paths, pinned tools and open tabs open JSON Studio, and saved documents carry over.
+- **Deleting a note moves it, with its sub-pages, to the Trash.** Before, deleted notes stayed on disk while the app called them gone; "Delete forever" and "Empty Trash" now really remove them.
+- **Email Validator no longer has a mailbox check.** It only repeated the MX result. The tool now says plainly that no mail server is contacted.
+- **Tasks opens in the list view** and loads every task. Its own ⌘K palette is gone; its commands are in the app palette while Tasks is in front.
+- **API Keys refuses duplicate names and names with curly braces**, because `{{vault.<name>}}` could never reach the second key. To edit one of two keys that share a name, give it a new name.
+
+### Added
+
+- **JSON Studio**: one document shown as tree, graph, table, chart, query, convert, compare and schema views, with tabs, file open, YAML/XML/CSV detection and unsaved work that survives a restart.
+- **Tasks**: keyboard-first list (J/K, X to select, S/P/D/L pickers, ? for every shortcut), editing in a side panel, task ids (T-42), bulk edit, filter chips and saved views.
+- **Password Manager**: list with a detail panel, Vault Health filters, keyboard shortcuts, password history (last 5), favourites and undo after delete.
+- **Notes Trash** with restore, and Undo when a template replaces text.
+- **Email Validator bulk mode**: paste or open a file, addresses found in any column, duplicates removed, progress, cancel, retry, status filters and export.
+- **API client**: a Retry button on failed requests; typing a query string in the URL fills Params and editing Params rewrites the URL; the URL bar spans the full width.
+- **API Keys**: "Copy reference" puts `{{vault.<name>}}` on the clipboard, ready for a request or terminal.
+- **Settings**: edit your display name and photo in place; backups ask for the passphrase twice.
+
+### Fixed
+
+- **Failed API requests say what went wrong** (DNS, refused, timeout, TLS…) and how long it took, instead of "0 · 0ms · 0.00 KB".
+- **API Keys**: the edit form no longer resets while you type; names and keys are trimmed, so a stray space no longer breaks auth or `{{vault.*}}` lookups; copied keys and secrets clear from the clipboard after 30 s; the mask shows at most a fifth of a key.
+- **Environment Manager**: a value without a key, an invalid key or a repeated key is flagged instead of being dropped on save; closing with unsaved edits asks first; search finds variable names; typed text in the paste box can be merged.
+- **Password Manager**: editing an entry no longer resets its password age, and the generator's randomness is unbiased.
+- **Tasks**: tasks past the first ten show up, clearing a due date saves, undoing a delete brings back the whole task, filter submenus open, and a task due today is not "Overdue".
+- **Email Validator**: a lookup that fails offline says "Not checked" with a retry, instead of marking every address invalid.
+- Entries that cannot be decrypted are reported in Password Manager, Environment Manager and API Keys instead of being hidden.
+- Tasks, Environment Manager and API Keys strings that were English-only are translated in every language.
+
 ## [0.2.5] — 2026-12-10
 
 A home screen that starts from your own work, and a safer, more capable Notes. The dashboard now lists your latest requests, notes, open tasks and connections; Notes gains Markdown import, links between notes and note search from ⌘K, and no longer loses a branch, sub-pages or an agent's text to a move, a delete or an autosave.
