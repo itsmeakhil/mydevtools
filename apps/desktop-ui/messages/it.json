@@ -1189,7 +1189,7 @@
       "loading": "Caricamento dei set…",
       "emptyTitle": "Nessun set di ambiente ancora",
       "emptyHint": "Crea un set per ogni progetto e ambiente (es. chiavi API di produzione). Tutto viene crittografato nel browser prima del caricamento.",
-      "searchPlaceholder": "Cerca progetto, ambiente, tag, note…",
+      "searchPlaceholder": "Cerca progetti, nomi di variabili, tag, note...",
       "tagFilterPlaceholder": "Filtra per tag",
       "allProjects": "Tutti i progetti",
       "projectsHeading": "Progetti",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Set non decifrabili: {count}. Sono nascosti qui e lasciati intatti."
     },
     "toasts": {
       "copiedDotEnv": ".env copiato negli appunti",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Mostra valori",
+      "hideValues": "Nascondi valori",
+      "discardTitle": "Scartare le modifiche?",
+      "discardDescription": "Questo set di ambiente ha modifiche non salvate. Chiudere senza salvare?",
+      "discardConfirm": "Scarta",
+      "keepEditing": "Continua a modificare",
+      "keyMissing": "Aggiungi una chiave o svuota il valore",
+      "keyInvalid": "Usa lettere, cifre, _ . o -, senza iniziare con una cifra",
+      "keyDuplicate": "Questa chiave è già usata sopra",
+      "toastFixRows": "Correggi le variabili evidenziate prima di salvare",
+      "removeRow": "Rimuovi variabile",
+      "removeTag": "Rimuovi tag {tag}"
     }
   },
   "EmailValidator": {

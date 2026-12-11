@@ -1189,7 +1189,7 @@
       "loading": "در حال بارگذاری مجموعه‌ها…",
       "emptyTitle": "هنوز مجموعه محیطی وجود ندارد",
       "emptyHint": "برای هر پروژه و محیط یک مجموعه بسازید (مثلاً کلیدهای API تولید). همه قبل از آپلود در مرورگر شما رمزگذاری می‌شوند.",
-      "searchPlaceholder": "جستجوی پروژه، محیط، برچسب، یادداشت…",
+      "searchPlaceholder": "جستجوی پروژه‌ها، نام متغیرها، برچسب‌ها، یادداشت‌ها...",
       "tagFilterPlaceholder": "فیلتر با برچسب",
       "allProjects": "همه پروژه‌ها",
       "projectsHeading": "پروژه‌ها",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "مجموعه‌هایی که رمزگشایی نشدند: {count}. اینجا پنهان هستند و دست‌نخورده مانده‌اند."
     },
     "toasts": {
       "copiedDotEnv": ".env در کلیپ‌بورد کپی شد",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "نمایش مقادیر",
+      "hideValues": "پنهان کردن مقادیر",
+      "discardTitle": "تغییرات کنار گذاشته شود؟",
+      "discardDescription": "این مجموعه محیط تغییرات ذخیره‌نشده دارد. بدون ذخیره بسته شود؟",
+      "discardConfirm": "کنار گذاشتن",
+      "keepEditing": "ادامه ویرایش",
+      "keyMissing": "یک کلید اضافه کنید یا مقدار را پاک کنید",
+      "keyInvalid": "از حروف، ارقام، _ . یا - استفاده کنید و با رقم شروع نکنید",
+      "keyDuplicate": "این کلید بالاتر استفاده شده است",
+      "toastFixRows": "پیش از ذخیره، متغیرهای مشخص‌شده را اصلاح کنید",
+      "removeRow": "حذف متغیر",
+      "removeTag": "حذف برچسب {tag}"
     }
   },
   "EmailValidator": {

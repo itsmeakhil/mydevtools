@@ -1189,7 +1189,7 @@
       "loading": "Laai jou stelle…",
       "emptyTitle": "Nog geen omgewingstelle nie",
       "emptyHint": "Skep 'n stel vir elke projek en omgewing (bv. produksie API-sleutels). Alles word in jou blaaier geënkripteer voor oplaai.",
-      "searchPlaceholder": "Soek projek, omgewing, etikette, notas…",
+      "searchPlaceholder": "Soek projekte, veranderlike-name, etikette, notas...",
       "tagFilterPlaceholder": "Filter volgens etiket",
       "allProjects": "Alle projekte",
       "projectsHeading": "Projekte",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Stelle wat nie gedekripteer kon word nie: {count}. Hulle is hier versteek en onaangeraak gelaat."
     },
     "toasts": {
       "copiedDotEnv": ".env na knipbord gekopieer",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Wys waardes",
+      "hideValues": "Versteek waardes",
+      "discardTitle": "Verwerp veranderinge?",
+      "discardDescription": "Hierdie omgewingstel het ongestoorde veranderinge. Sluit sonder om te stoor?",
+      "discardConfirm": "Verwerp",
+      "keepEditing": "Hou aan wysig",
+      "keyMissing": "Voeg 'n sleutel by, of maak die waarde skoon",
+      "keyInvalid": "Gebruik letters, syfers, _ . of -, en moenie met 'n syfer begin nie",
+      "keyDuplicate": "Hierdie sleutel word reeds hierbo gebruik",
+      "toastFixRows": "Herstel die gemerkte veranderlikes voor jy stoor",
+      "removeRow": "Verwyder veranderlike",
+      "removeTag": "Verwyder etiket {tag}"
     }
   },
   "EmailValidator": {

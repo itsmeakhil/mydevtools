@@ -1189,7 +1189,7 @@
       "loading": "S'estan carregant els conjunts…",
       "emptyTitle": "Encara no hi ha conjunts d'entorn",
       "emptyHint": "Crea un conjunt per a cada projecte i entorn (p. ex. claus d'API de producció). Tot es xifra al navegador abans de pujar-lo.",
-      "searchPlaceholder": "Cerca projecte, entorn, etiquetes, notes…",
+      "searchPlaceholder": "Cerca projectes, noms de variables, etiquetes, notes...",
       "tagFilterPlaceholder": "Filtra per etiqueta",
       "allProjects": "Tots els projectes",
       "projectsHeading": "Projectes",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Conjunts que no s'han pogut desxifrar: {count}. S'amaguen aquí i no s'han tocat."
     },
     "toasts": {
       "copiedDotEnv": ".env copiat al porta-retalls",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Mostra els valors",
+      "hideValues": "Amaga els valors",
+      "discardTitle": "Voleu descartar els canvis?",
+      "discardDescription": "Aquest conjunt d'entorn té canvis sense desar. Voleu tancar sense desar?",
+      "discardConfirm": "Descarta",
+      "keepEditing": "Continua editant",
+      "keyMissing": "Afegiu una clau o esborreu el valor",
+      "keyInvalid": "Utilitzeu lletres, dígits, _ . o -, i no comenceu amb un dígit",
+      "keyDuplicate": "Aquesta clau ja s'utilitza més amunt",
+      "toastFixRows": "Corregiu les variables marcades abans de desar",
+      "removeRow": "Elimina la variable",
+      "removeTag": "Elimina l'etiqueta {tag}"
     }
   },
   "EmailValidator": {

@@ -1189,7 +1189,7 @@
       "loading": "Memuatkan set anda…",
       "emptyTitle": "Tiada set persekitaran lagi",
       "emptyHint": "Cipta set untuk setiap projek dan persekitaran (cth. kunci API pengeluaran). Semua disulitkan dalam pelayar sebelum dimuat naik.",
-      "searchPlaceholder": "Cari projek, persekitaran, teg, nota…",
+      "searchPlaceholder": "Cari projek, nama pemboleh ubah, tag, nota...",
       "tagFilterPlaceholder": "Tapis mengikut teg",
       "allProjects": "Semua projek",
       "projectsHeading": "Projek",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Set yang tidak dapat dinyahsulit: {count}. Ia disembunyikan di sini dan tidak diusik."
     },
     "toasts": {
       "copiedDotEnv": ".env disalin ke papan keratan",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Tunjuk nilai",
+      "hideValues": "Sembunyi nilai",
+      "discardTitle": "Buang perubahan?",
+      "discardDescription": "Set persekitaran ini mempunyai perubahan yang belum disimpan. Tutup tanpa menyimpan?",
+      "discardConfirm": "Buang",
+      "keepEditing": "Teruskan menyunting",
+      "keyMissing": "Tambah kunci, atau kosongkan nilai",
+      "keyInvalid": "Gunakan huruf, digit, _ . atau -, dan jangan mula dengan digit",
+      "keyDuplicate": "Kunci ini sudah digunakan di atas",
+      "toastFixRows": "Betulkan pemboleh ubah yang ditanda sebelum menyimpan",
+      "removeRow": "Buang pemboleh ubah",
+      "removeTag": "Buang tag {tag}"
     }
   },
   "EmailValidator": {

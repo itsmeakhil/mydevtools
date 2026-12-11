@@ -1189,7 +1189,7 @@
       "loading": "Chargement de vos jeux…",
       "emptyTitle": "Aucun jeu d'environnement pour l'instant",
       "emptyHint": "Créez un jeu pour chaque projet et environnement (ex. clés API de production). Tout est chiffré dans votre navigateur avant l'envoi.",
-      "searchPlaceholder": "Rechercher projet, environnement, étiquettes, notes…",
+      "searchPlaceholder": "Rechercher projets, noms de variables, étiquettes, notes...",
       "tagFilterPlaceholder": "Filtrer par étiquette",
       "allProjects": "Tous les projets",
       "projectsHeading": "Projets",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Ensembles impossibles à déchiffrer : {count}. Ils sont masqués ici et laissés intacts."
     },
     "toasts": {
       "copiedDotEnv": ".env copié dans le presse-papiers",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Afficher les valeurs",
+      "hideValues": "Masquer les valeurs",
+      "discardTitle": "Abandonner les modifications ?",
+      "discardDescription": "Cet ensemble d'environnement contient des modifications non enregistrées. Fermer sans enregistrer ?",
+      "discardConfirm": "Abandonner",
+      "keepEditing": "Continuer",
+      "keyMissing": "Ajoutez une clé ou videz la valeur",
+      "keyInvalid": "Utilisez des lettres, chiffres, _ . ou -, sans commencer par un chiffre",
+      "keyDuplicate": "Cette clé est déjà utilisée plus haut",
+      "toastFixRows": "Corrigez les variables signalées avant d'enregistrer",
+      "removeRow": "Supprimer la variable",
+      "removeTag": "Supprimer l'étiquette {tag}"
     }
   },
   "EmailValidator": {

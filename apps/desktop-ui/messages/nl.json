@@ -1189,7 +1189,7 @@
       "loading": "Uw sets laden…",
       "emptyTitle": "Nog geen omgevingssets",
       "emptyHint": "Maak een set per project en omgeving (bijv. productie-API-sleutels). Alles wordt in uw browser versleuteld vóór upload.",
-      "searchPlaceholder": "Zoek project, omgeving, tags, notities…",
+      "searchPlaceholder": "Zoek projecten, variabelenamen, tags, notities...",
       "tagFilterPlaceholder": "Filter op tag",
       "allProjects": "Alle projecten",
       "projectsHeading": "Projecten",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sets die niet ontsleuteld konden worden: {count}. Ze zijn hier verborgen en blijven onaangeroerd."
     },
     "toasts": {
       "copiedDotEnv": ".env naar klembord gekopieerd",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Waarden tonen",
+      "hideValues": "Waarden verbergen",
+      "discardTitle": "Wijzigingen verwerpen?",
+      "discardDescription": "Deze omgevingsset heeft niet-opgeslagen wijzigingen. Sluiten zonder opslaan?",
+      "discardConfirm": "Verwerpen",
+      "keepEditing": "Verder bewerken",
+      "keyMissing": "Voeg een sleutel toe of maak de waarde leeg",
+      "keyInvalid": "Gebruik letters, cijfers, _ . of -, en begin niet met een cijfer",
+      "keyDuplicate": "Deze sleutel wordt hierboven al gebruikt",
+      "toastFixRows": "Herstel de gemarkeerde variabelen voordat je opslaat",
+      "removeRow": "Variabele verwijderen",
+      "removeTag": "Tag {tag} verwijderen"
     }
   },
   "EmailValidator": {

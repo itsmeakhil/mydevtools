@@ -1189,7 +1189,7 @@
       "loading": "Kümeleriniz yükleniyor…",
       "emptyTitle": "Henüz ortam kümesi yok",
       "emptyHint": "Her proje ve ortam için bir küme oluşturun (ör. üretim API anahtarları). Yüklemeden önce her şey tarayıcınızda şifrelenir.",
-      "searchPlaceholder": "Proje, ortam, etiket, not ara…",
+      "searchPlaceholder": "Projelerde, değişken adlarında, etiketlerde, notlarda ara...",
       "tagFilterPlaceholder": "Etikete göre filtrele",
       "allProjects": "Tüm projeler",
       "projectsHeading": "Projeler",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Şifresi çözülemeyen kümeler: {count}. Burada gizlenir ve dokunulmaz."
     },
     "toasts": {
       "copiedDotEnv": ".env panoya kopyalandı",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Değerleri göster",
+      "hideValues": "Değerleri gizle",
+      "discardTitle": "Değişiklikler atılsın mı?",
+      "discardDescription": "Bu ortam kümesinde kaydedilmemiş değişiklikler var. Kaydetmeden kapatılsın mı?",
+      "discardConfirm": "At",
+      "keepEditing": "Düzenlemeye devam et",
+      "keyMissing": "Bir anahtar ekleyin veya değeri temizleyin",
+      "keyInvalid": "Harf, rakam, _ . veya - kullanın ve rakamla başlamayın",
+      "keyDuplicate": "Bu anahtar yukarıda zaten kullanılıyor",
+      "toastFixRows": "Kaydetmeden önce işaretli değişkenleri düzeltin",
+      "removeRow": "Değişkeni kaldır",
+      "removeTag": "{tag} etiketini kaldır"
     }
   },
   "EmailValidator": {

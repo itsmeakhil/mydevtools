@@ -1189,7 +1189,7 @@
       "loading": "Φόρτωση των συνόλων σας…",
       "emptyTitle": "Δεν υπάρχουν ακόμα σύνολα περιβάλλοντος",
       "emptyHint": "Δημιουργήστε ένα σύνολο για κάθε έργο και περιβάλλον (π.χ. κλειδιά API παραγωγής). Όλα κρυπτογραφούνται στο πρόγραμμα περιήγησης πριν την αποστολή.",
-      "searchPlaceholder": "Αναζήτηση έργου, περιβάλλοντος, ετικετών, σημειώσεων…",
+      "searchPlaceholder": "Αναζήτηση έργων, ονομάτων μεταβλητών, ετικετών, σημειώσεων...",
       "tagFilterPlaceholder": "Φιλτράρισμα κατά ετικέτα",
       "allProjects": "Όλα τα έργα",
       "projectsHeading": "Έργα",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Σύνολα που δεν αποκρυπτογραφήθηκαν: {count}. Είναι κρυμμένα εδώ και παραμένουν ανέγγιχτα."
     },
     "toasts": {
       "copiedDotEnv": "Το .env αντιγράφηκε στο πρόχειρο",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Εμφάνιση τιμών",
+      "hideValues": "Απόκρυψη τιμών",
+      "discardTitle": "Απόρριψη αλλαγών;",
+      "discardDescription": "Αυτό το σύνολο περιβάλλοντος έχει μη αποθηκευμένες αλλαγές. Κλείσιμο χωρίς αποθήκευση;",
+      "discardConfirm": "Απόρριψη",
+      "keepEditing": "Συνέχεια επεξεργασίας",
+      "keyMissing": "Προσθέστε κλειδί ή καθαρίστε την τιμή",
+      "keyInvalid": "Χρησιμοποιήστε γράμματα, ψηφία, _ . ή - και μην ξεκινάτε με ψηφίο",
+      "keyDuplicate": "Αυτό το κλειδί χρησιμοποιείται ήδη παραπάνω",
+      "toastFixRows": "Διορθώστε τις επισημασμένες μεταβλητές πριν την αποθήκευση",
+      "removeRow": "Αφαίρεση μεταβλητής",
+      "removeTag": "Αφαίρεση ετικέτας {tag}"
     }
   },
   "EmailValidator": {

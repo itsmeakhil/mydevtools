@@ -1189,7 +1189,7 @@
       "loading": "Wczytywanie zestawów…",
       "emptyTitle": "Brak zestawów środowisk",
       "emptyHint": "Utwórz zestaw dla każdego projektu i środowiska (np. klucze API produkcji). Wszystko jest szyfrowane w przeglądarce przed wysłaniem.",
-      "searchPlaceholder": "Szukaj projektu, środowiska, tagów, notatek…",
+      "searchPlaceholder": "Szukaj projektów, nazw zmiennych, tagów, notatek...",
       "tagFilterPlaceholder": "Filtruj według tagu",
       "allProjects": "Wszystkie projekty",
       "projectsHeading": "Projekty",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Zestawy, których nie udało się odszyfrować: {count}. Są tu ukryte i pozostały nietknięte."
     },
     "toasts": {
       "copiedDotEnv": ".env skopiowano do schowka",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Pokaż wartości",
+      "hideValues": "Ukryj wartości",
+      "discardTitle": "Odrzucić zmiany?",
+      "discardDescription": "Ten zestaw środowiska ma niezapisane zmiany. Zamknąć bez zapisywania?",
+      "discardConfirm": "Odrzuć",
+      "keepEditing": "Edytuj dalej",
+      "keyMissing": "Dodaj klucz albo wyczyść wartość",
+      "keyInvalid": "Używaj liter, cyfr, _ . lub - i nie zaczynaj od cyfry",
+      "keyDuplicate": "Ten klucz jest już użyty wyżej",
+      "toastFixRows": "Przed zapisem popraw zaznaczone zmienne",
+      "removeRow": "Usuń zmienną",
+      "removeTag": "Usuń tag {tag}"
     }
   },
   "EmailValidator": {

@@ -123,24 +123,56 @@ export function isValidEnvPasteText(text: string): boolean {
     return d.active.length > 0 || d.commentedEnv.length > 0
 }
 
-export function mergeEnvVariableRows(
-    prev: EnvVariableRow[],
+/**
+ * Merge pasted variables into the editor rows: a key that already exists is
+ * overwritten in place, new keys go to the end, blank rows are dropped.
+ * `toRow` builds the stored row (the editor keeps a stable id on each one).
+ */
+export function mergeEnvVariableRows<T extends EnvVariableRow>(
+    prev: T[],
     incoming: EnvVariableRow[],
-    emptyRow: EnvVariableRow
-): EnvVariableRow[] {
-    const base = prev.filter((r) => r.key.trim() || r.value.trim())
-    const keyIndex = new Map(base.map((r, i) => [r.key, i]))
-    const result = [...base]
+    toRow: (row: EnvVariableRow, replaced?: T) => T
+): T[] {
+    const result = prev.filter((r) => r.key.trim() || r.value.trim())
+    const keyIndex = new Map(result.map((r, i) => [r.key.trim(), i]))
     for (const row of incoming) {
         const idx = keyIndex.get(row.key)
         if (idx !== undefined) {
-            result[idx] = row
+            result[idx] = toRow(row, result[idx])
         } else {
             keyIndex.set(row.key, result.length)
-            result.push(row)
+            result.push(toRow(row))
         }
     }
-    return result.length > 0 ? result : [emptyRow]
+    return result
+}
+
+/** Looser than ENV_KEY_RE: dotenv loaders also accept `.` and `-` in keys. */
+const ENV_KEY_EDIT_RE = /^[A-Za-z_][\w.-]*$/
+
+export type EnvRowProblem = "missingKey" | "invalidKey" | "duplicateKey"
+
+/**
+ * Check editor rows before saving. Fully blank rows are ignored; a value
+ * without a key, a key .env can't hold, or a repeated key is a problem, so
+ * nothing is dropped silently. `variables` holds the rows to save, keys trimmed.
+ */
+export function checkEnvRows(rows: EnvVariableRow[]): {
+    variables: EnvVariableRow[]
+    problems: (EnvRowProblem | null)[]
+} {
+    const seen = new Set<string>()
+    const variables: EnvVariableRow[] = []
+    const problems = rows.map(({ key, value }): EnvRowProblem | null => {
+        const k = key.trim()
+        if (!k) return value.trim() ? "missingKey" : null
+        if (!ENV_KEY_EDIT_RE.test(k)) return "invalidKey"
+        if (seen.has(k)) return "duplicateKey"
+        seen.add(k)
+        variables.push({ key: k, value })
+        return null
+    })
+    return { variables, problems }
 }
 
 export function parseDotEnvBlock(text: string): EnvVariableRow[] {

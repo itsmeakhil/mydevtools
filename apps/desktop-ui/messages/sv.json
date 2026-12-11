@@ -1189,7 +1189,7 @@
       "loading": "Laddar dina uppsättningar…",
       "emptyTitle": "Inga miljöuppsättningar ännu",
       "emptyHint": "Skapa en uppsättning för varje projekt och miljö (t.ex. produktions-API-nycklar). Allt krypteras i webbläsaren före uppladdning.",
-      "searchPlaceholder": "Sök projekt, miljö, taggar, anteckningar…",
+      "searchPlaceholder": "Sök projekt, variabelnamn, taggar, anteckningar...",
       "tagFilterPlaceholder": "Filtrera på tagg",
       "allProjects": "Alla projekt",
       "projectsHeading": "Projekt",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Uppsättningar som inte kunde dekrypteras: {count}. De döljs här och lämnas orörda."
     },
     "toasts": {
       "copiedDotEnv": ".env kopierat till urklipp",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Visa värden",
+      "hideValues": "Dölj värden",
+      "discardTitle": "Ignorera ändringar?",
+      "discardDescription": "Den här miljöuppsättningen har osparade ändringar. Stäng utan att spara?",
+      "discardConfirm": "Ignorera",
+      "keepEditing": "Fortsätt redigera",
+      "keyMissing": "Lägg till en nyckel eller rensa värdet",
+      "keyInvalid": "Använd bokstäver, siffror, _ . eller - och börja inte med en siffra",
+      "keyDuplicate": "Den här nyckeln används redan ovan",
+      "toastFixRows": "Rätta de markerade variablerna innan du sparar",
+      "removeRow": "Ta bort variabel",
+      "removeTag": "Ta bort tagg {tag}"
     }
   },
   "EmailValidator": {

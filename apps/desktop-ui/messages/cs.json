@@ -1189,7 +1189,7 @@
       "loading": "Načítání sad…",
       "emptyTitle": "Zatím žádné sady prostředí",
       "emptyHint": "Vytvořte sadu pro každý projekt a prostředí (např. produkční API klíče). Vše se před nahráním šifruje v prohlížeči.",
-      "searchPlaceholder": "Hledat projekt, prostředí, značky, poznámky…",
+      "searchPlaceholder": "Hledat projekty, názvy proměnných, štítky, poznámky...",
       "tagFilterPlaceholder": "Filtrovat podle značky",
       "allProjects": "Všechny projekty",
       "projectsHeading": "Projekty",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sady, které nešlo dešifrovat: {count}. Jsou zde skryté a zůstaly nedotčené."
     },
     "toasts": {
       "copiedDotEnv": ".env zkopírováno do schránky",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Zobrazit hodnoty",
+      "hideValues": "Skrýt hodnoty",
+      "discardTitle": "Zahodit změny?",
+      "discardDescription": "Tato sada prostředí má neuložené změny. Zavřít bez uložení?",
+      "discardConfirm": "Zahodit",
+      "keepEditing": "Pokračovat v úpravách",
+      "keyMissing": "Přidejte klíč, nebo vymažte hodnotu",
+      "keyInvalid": "Použijte písmena, číslice, _ . nebo - a nezačínejte číslicí",
+      "keyDuplicate": "Tento klíč je už použit výše",
+      "toastFixRows": "Před uložením opravte zvýrazněné proměnné",
+      "removeRow": "Odebrat proměnnou",
+      "removeTag": "Odebrat štítek {tag}"
     }
   },
   "EmailValidator": {

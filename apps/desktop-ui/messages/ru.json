@@ -1189,7 +1189,7 @@
       "loading": "Загрузка наборов…",
       "emptyTitle": "Пока нет наборов окружений",
       "emptyHint": "Создайте набор для каждого проекта и среды (например, ключи API продакшена). Всё шифруется в браузере перед загрузкой.",
-      "searchPlaceholder": "Поиск по проекту, среде, тегам, заметкам…",
+      "searchPlaceholder": "Поиск по проектам, именам переменных, тегам, заметкам...",
       "tagFilterPlaceholder": "Фильтр по тегу",
       "allProjects": "Все проекты",
       "projectsHeading": "Проекты",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Наборы, которые не удалось расшифровать: {count}. Они скрыты здесь и не изменены."
     },
     "toasts": {
       "copiedDotEnv": ".env скопирован в буфер обмена",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Показать значения",
+      "hideValues": "Скрыть значения",
+      "discardTitle": "Отменить изменения?",
+      "discardDescription": "В этом наборе окружения есть несохранённые изменения. Закрыть без сохранения?",
+      "discardConfirm": "Отменить",
+      "keepEditing": "Продолжить",
+      "keyMissing": "Добавьте ключ или очистите значение",
+      "keyInvalid": "Используйте буквы, цифры, _ . или - и не начинайте с цифры",
+      "keyDuplicate": "Этот ключ уже используется выше",
+      "toastFixRows": "Исправьте отмеченные переменные перед сохранением",
+      "removeRow": "Удалить переменную",
+      "removeTag": "Удалить тег {tag}"
     }
   },
   "EmailValidator": {

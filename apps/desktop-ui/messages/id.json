@@ -1189,7 +1189,7 @@
       "loading": "Memuat set Anda…",
       "emptyTitle": "Belum ada set lingkungan",
       "emptyHint": "Buat set untuk setiap proyek dan lingkungan (mis. kunci API produksi). Semua dienkripsi di browser sebelum diunggah.",
-      "searchPlaceholder": "Cari proyek, lingkungan, tag, catatan…",
+      "searchPlaceholder": "Cari proyek, nama variabel, tag, catatan...",
       "tagFilterPlaceholder": "Saring menurut tag",
       "allProjects": "Semua proyek",
       "projectsHeading": "Proyek",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Set yang tidak bisa didekripsi: {count}. Disembunyikan di sini dan tidak diubah."
     },
     "toasts": {
       "copiedDotEnv": ".env disalin ke papan klip",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Tampilkan nilai",
+      "hideValues": "Sembunyikan nilai",
+      "discardTitle": "Buang perubahan?",
+      "discardDescription": "Set lingkungan ini punya perubahan yang belum disimpan. Tutup tanpa menyimpan?",
+      "discardConfirm": "Buang",
+      "keepEditing": "Lanjut mengedit",
+      "keyMissing": "Tambahkan kunci, atau kosongkan nilainya",
+      "keyInvalid": "Gunakan huruf, angka, _ . atau -, dan jangan diawali angka",
+      "keyDuplicate": "Kunci ini sudah dipakai di atas",
+      "toastFixRows": "Perbaiki variabel yang ditandai sebelum menyimpan",
+      "removeRow": "Hapus variabel",
+      "removeTag": "Hapus tag {tag}"
     }
   },
   "EmailValidator": {

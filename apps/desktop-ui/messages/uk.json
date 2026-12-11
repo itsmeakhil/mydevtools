@@ -1189,7 +1189,7 @@
       "loading": "Завантаження наборів…",
       "emptyTitle": "Поки немає наборів середовищ",
       "emptyHint": "Створіть набір для кожного проєкту й середовища (наприклад, ключі API продакшену). Усе шифрується в браузері перед завантаженням.",
-      "searchPlaceholder": "Пошук за проєктом, середовищем, тегами, нотатками…",
+      "searchPlaceholder": "Пошук за проєктами, іменами змінних, тегами, нотатками...",
       "tagFilterPlaceholder": "Фільтр за тегом",
       "allProjects": "Усі проєкти",
       "projectsHeading": "Проєкти",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Набори, які не вдалося розшифрувати: {count}. Вони тут приховані й не змінені."
     },
     "toasts": {
       "copiedDotEnv": ".env скопійовано в буфер обміну",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Показати значення",
+      "hideValues": "Приховати значення",
+      "discardTitle": "Скасувати зміни?",
+      "discardDescription": "У цьому наборі середовища є незбережені зміни. Закрити без збереження?",
+      "discardConfirm": "Скасувати",
+      "keepEditing": "Продовжити редагування",
+      "keyMissing": "Додайте ключ або очистьте значення",
+      "keyInvalid": "Використовуйте літери, цифри, _ . або - і не починайте з цифри",
+      "keyDuplicate": "Цей ключ уже використано вище",
+      "toastFixRows": "Виправте позначені змінні перед збереженням",
+      "removeRow": "Вилучити змінну",
+      "removeTag": "Вилучити тег {tag}"
     }
   },
   "EmailValidator": {

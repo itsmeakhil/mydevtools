@@ -1189,7 +1189,7 @@
       "loading": "A carregar os seus conjuntos…",
       "emptyTitle": "Ainda sem conjuntos de ambiente",
       "emptyHint": "Crie um conjunto por projeto e ambiente (ex.: chaves API de produção). Tudo é encriptado no navegador antes do envio.",
-      "searchPlaceholder": "Pesquisar projeto, ambiente, etiquetas, notas…",
+      "searchPlaceholder": "Pesquisar projetos, nomes de variáveis, etiquetas, notas...",
       "tagFilterPlaceholder": "Filtrar por etiqueta",
       "allProjects": "Todos os projetos",
       "projectsHeading": "Projetos",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Conjuntos que não foi possível desencriptar: {count}. Estão ocultos aqui e não foram alterados."
     },
     "toasts": {
       "copiedDotEnv": ".env copiado para a área de transferência",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Mostrar valores",
+      "hideValues": "Ocultar valores",
+      "discardTitle": "Descartar alterações?",
+      "discardDescription": "Este conjunto de ambiente tem alterações por guardar. Fechar sem guardar?",
+      "discardConfirm": "Descartar",
+      "keepEditing": "Continuar a editar",
+      "keyMissing": "Adicione uma chave ou limpe o valor",
+      "keyInvalid": "Use letras, dígitos, _ . ou -, sem começar por um dígito",
+      "keyDuplicate": "Esta chave já é usada acima",
+      "toastFixRows": "Corrija as variáveis assinaladas antes de guardar",
+      "removeRow": "Remover variável",
+      "removeTag": "Remover etiqueta {tag}"
     }
   },
   "EmailValidator": {

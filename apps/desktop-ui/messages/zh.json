@@ -1189,7 +1189,7 @@
       "loading": "正在加载集合…",
       "emptyTitle": "尚无环境集合",
       "emptyHint": "为每个项目与环境创建集合（例如生产环境 API 密钥）。上传前均在浏览器中加密。",
-      "searchPlaceholder": "搜索项目、环境、标签、备注…",
+      "searchPlaceholder": "搜索项目、变量名、标签、备注...",
       "tagFilterPlaceholder": "按标签筛选",
       "allProjects": "所有项目",
       "projectsHeading": "项目",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "无法解密的集合：{count} 个。它们在此处隐藏，未被改动。"
     },
     "toasts": {
       "copiedDotEnv": "已复制 .env 到剪贴板",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "显示值",
+      "hideValues": "隐藏值",
+      "discardTitle": "放弃更改？",
+      "discardDescription": "此环境集有未保存的更改。不保存就关闭吗？",
+      "discardConfirm": "放弃",
+      "keepEditing": "继续编辑",
+      "keyMissing": "请添加键，或清空该值",
+      "keyInvalid": "请使用字母、数字、_ . 或 -，且不要以数字开头",
+      "keyDuplicate": "此键已在上方使用",
+      "toastFixRows": "保存前请修正标出的变量",
+      "removeRow": "移除变量",
+      "removeTag": "移除标签 {tag}"
     }
   },
   "EmailValidator": {

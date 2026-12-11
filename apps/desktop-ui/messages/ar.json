@@ -1189,7 +1189,7 @@
       "loading": "جارٍ تحميل مجموعاتك…",
       "emptyTitle": "لا توجد مجموعات بيئة بعد",
       "emptyHint": "أنشئ مجموعة لكل مشروع وبيئة (مثل مفاتيح واجهة الإنتاج). يُشفّر كل شيء في متصفحك قبل الرفع.",
-      "searchPlaceholder": "ابحث في المشروع والبيئة والوسوم والملاحظات…",
+      "searchPlaceholder": "ابحث في المشاريع وأسماء المتغيرات والوسوم والملاحظات...",
       "tagFilterPlaceholder": "تصفية حسب الوسم",
       "allProjects": "كل المشاريع",
       "projectsHeading": "المشاريع",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "مجموعات تعذّر فك تشفيرها: {count}. إنها مخفية هنا ولم يتم المساس بها."
     },
     "toasts": {
       "copiedDotEnv": "تم نسخ .env إلى الحافظة",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "إظهار القيم",
+      "hideValues": "إخفاء القيم",
+      "discardTitle": "تجاهل التغييرات؟",
+      "discardDescription": "تحتوي مجموعة البيئة هذه على تغييرات غير محفوظة. هل تريد الإغلاق دون حفظ؟",
+      "discardConfirm": "تجاهل",
+      "keepEditing": "متابعة التحرير",
+      "keyMissing": "أضف مفتاحًا أو امسح القيمة",
+      "keyInvalid": "استخدم الحروف والأرقام و _ . أو - ولا تبدأ برقم",
+      "keyDuplicate": "هذا المفتاح مستخدم بالفعل أعلاه",
+      "toastFixRows": "أصلح المتغيرات المميزة قبل الحفظ",
+      "removeRow": "إزالة المتغير",
+      "removeTag": "إزالة الوسم {tag}"
     }
   },
   "EmailValidator": {

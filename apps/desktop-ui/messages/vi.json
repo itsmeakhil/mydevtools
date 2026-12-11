@@ -1189,7 +1189,7 @@
       "loading": "Đang tải bộ của bạn…",
       "emptyTitle": "Chưa có bộ môi trường",
       "emptyHint": "Tạo một bộ cho mỗi dự án và môi trường (ví dụ khóa API production). Mọi thứ được mã hóa trong trình duyệt trước khi tải lên.",
-      "searchPlaceholder": "Tìm dự án, môi trường, thẻ, ghi chú…",
+      "searchPlaceholder": "Tìm dự án, tên biến, thẻ, ghi chú...",
       "tagFilterPlaceholder": "Lọc theo thẻ",
       "allProjects": "Tất cả dự án",
       "projectsHeading": "Dự án",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Số bộ không giải mã được: {count}. Chúng bị ẩn ở đây và không bị thay đổi."
     },
     "toasts": {
       "copiedDotEnv": "Đã sao chép .env vào clipboard",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Hiện giá trị",
+      "hideValues": "Ẩn giá trị",
+      "discardTitle": "Bỏ các thay đổi?",
+      "discardDescription": "Bộ môi trường này có thay đổi chưa lưu. Đóng mà không lưu?",
+      "discardConfirm": "Bỏ",
+      "keepEditing": "Tiếp tục chỉnh sửa",
+      "keyMissing": "Thêm khóa hoặc xóa giá trị",
+      "keyInvalid": "Dùng chữ cái, chữ số, _ . hoặc -, không bắt đầu bằng chữ số",
+      "keyDuplicate": "Khóa này đã được dùng ở trên",
+      "toastFixRows": "Sửa các biến được đánh dấu trước khi lưu",
+      "removeRow": "Xóa biến",
+      "removeTag": "Xóa thẻ {tag}"
     }
   },
   "EmailValidator": {

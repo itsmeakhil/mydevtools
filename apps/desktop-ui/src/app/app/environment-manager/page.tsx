@@ -1,14 +1,12 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { AddEnvironmentSetDialog } from "@/components/environment-manager/add-environment-set-dialog"
 import { EnvironmentSetList } from "@/components/environment-manager/environment-set-list"
 import { useEnvironmentManagerStore, type EnvSetEntry } from "@/store/environment-manager-store"
 import { useVaultGuard } from "@/hooks/use-vault-guard"
 import { VaultLockedPlaceholder } from "@/components/vault-locked-placeholder"
 import { VaultRestoringSkeleton } from "@/components/vault-restoring-skeleton"
 import useAuth from "@/utils/useAuth"
-import { useIsMobile } from "@/components/hooks/use-mobile"
 import { useTranslations } from "use-intl"
 import { listEnvSetEntries } from "@/lib/environment-manager-api"
 import { decryptData } from "@/lib/encryption"
@@ -27,7 +25,6 @@ export default function EnvironmentManagerPage() {
     const encryptionKey = useCipherKey()
     const { isUnlocked, isRestoring } = useVaultGuard()
     const { setSets, setLoading, clearSets } = useEnvironmentManagerStore()
-    const isMobile = useIsMobile()
     const loadedRef = useRef(false)
 
     // Regular async helper — not a hook, safe to define before useEffect.
@@ -54,7 +51,9 @@ export default function EnvironmentManagerPage() {
                 })
             )
             if (isCancelled()) return
-            setSets(decrypted.filter((x): x is EnvSetEntry => x !== null))
+            const readable = decrypted.filter((x): x is EnvSetEntry => x !== null)
+            // Sets that fail to decrypt are hidden but counted, so the list can say so.
+            setSets(readable, decrypted.length - readable.length)
         } catch {
             if (!isCancelled()) toast.error(t("loadFailed"))
         } finally {
@@ -72,6 +71,8 @@ export default function EnvironmentManagerPage() {
         return () => {
             cancelled = true
             clearSets()
+            // The next mount shows "loading" until its own load finishes, not a flash of the empty state.
+            setLoading(true)
             loadedRef.current = false
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -114,7 +115,6 @@ export default function EnvironmentManagerPage() {
     return (
         <div className="h-full min-h-0 bg-background">
             <EnvironmentSetList />
-            {isMobile && <AddEnvironmentSetDialog />}
         </div>
     )
 }

@@ -1189,7 +1189,7 @@
       "loading": "세트 불러오는 중…",
       "emptyTitle": "환경 세트가 없습니다",
       "emptyHint": "프로젝트와 환경마다 세트를 만드세요(예: 프로덕션 API 키). 업로드 전 브라우저에서 암호화됩니다.",
-      "searchPlaceholder": "프로젝트, 환경, 태그, 메모 검색…",
+      "searchPlaceholder": "프로젝트, 변수 이름, 태그, 메모 검색...",
       "tagFilterPlaceholder": "태그로 필터",
       "allProjects": "모든 프로젝트",
       "projectsHeading": "프로젝트",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "복호화할 수 없는 세트: {count}개. 여기서는 숨겨지며 변경되지 않습니다."
     },
     "toasts": {
       "copiedDotEnv": ".env가 클립보드에 복사됨",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "값 표시",
+      "hideValues": "값 숨기기",
+      "discardTitle": "변경 사항을 버릴까요?",
+      "discardDescription": "이 환경 세트에 저장하지 않은 변경 사항이 있습니다. 저장하지 않고 닫을까요?",
+      "discardConfirm": "버리기",
+      "keepEditing": "계속 편집",
+      "keyMissing": "키를 입력하거나 값을 지우세요",
+      "keyInvalid": "문자, 숫자, _ . - 를 사용하고 숫자로 시작하지 마세요",
+      "keyDuplicate": "이 키는 위에서 이미 사용 중입니다",
+      "toastFixRows": "저장하기 전에 표시된 변수를 수정하세요",
+      "removeRow": "변수 제거",
+      "removeTag": "태그 {tag} 제거"
     }
   },
   "EmailValidator": {

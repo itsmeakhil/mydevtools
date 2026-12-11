@@ -1189,7 +1189,7 @@
       "loading": "Carregando seus conjuntos…",
       "emptyTitle": "Nenhum conjunto de ambiente ainda",
       "emptyHint": "Crie um conjunto para cada projeto e ambiente (ex.: chaves de API de produção). Tudo é criptografado no navegador antes do envio.",
-      "searchPlaceholder": "Buscar projeto, ambiente, tags, notas…",
+      "searchPlaceholder": "Pesquisar projetos, nomes de variáveis, tags, notas...",
       "tagFilterPlaceholder": "Filtrar por tag",
       "allProjects": "Todos os projetos",
       "projectsHeading": "Projetos",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Conjuntos que não puderam ser descriptografados: {count}. Estão ocultos aqui e não foram alterados."
     },
     "toasts": {
       "copiedDotEnv": ".env copiado para a área de transferência",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Mostrar valores",
+      "hideValues": "Ocultar valores",
+      "discardTitle": "Descartar alterações?",
+      "discardDescription": "Este conjunto de ambiente tem alterações não salvas. Fechar sem salvar?",
+      "discardConfirm": "Descartar",
+      "keepEditing": "Continuar editando",
+      "keyMissing": "Adicione uma chave ou limpe o valor",
+      "keyInvalid": "Use letras, dígitos, _ . ou -, sem começar com um dígito",
+      "keyDuplicate": "Esta chave já está em uso acima",
+      "toastFixRows": "Corrija as variáveis destacadas antes de salvar",
+      "removeRow": "Remover variável",
+      "removeTag": "Remover tag {tag}"
     }
   },
   "EmailValidator": {

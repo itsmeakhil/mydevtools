@@ -1194,7 +1194,7 @@
       "loading": "Loading your sets...",
       "emptyTitle": "No environment sets yet",
       "emptyHint": "Create a set for each project and environment (e.g. production API keys). Everything is encrypted in your browser before upload.",
-      "searchPlaceholder": "Search project, environment, tags, notes...",
+      "searchPlaceholder": "Search projects, variable names, tags, notes...",
       "tagFilterPlaceholder": "Filter by tag",
       "allProjects": "All projects",
       "projectsHeading": "Projects",
@@ -1218,7 +1218,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sets that couldn't be decrypted: {count}. They're hidden here and left untouched."
     },
     "toasts": {
       "copiedDotEnv": ".env copied to clipboard",
@@ -1266,7 +1267,17 @@
       "toastPasteApplied": "Merged {count} variables from paste",
       "toastProjectEnvRequired": "Project and environment are required",
       "showValues": "Show values",
-      "hideValues": "Hide values"
+      "hideValues": "Hide values",
+      "discardTitle": "Discard changes?",
+      "discardDescription": "This environment set has unsaved changes. Close without saving?",
+      "discardConfirm": "Discard",
+      "keepEditing": "Keep editing",
+      "keyMissing": "Add a key, or clear the value",
+      "keyInvalid": "Use letters, digits, _ . or -, and don't start with a digit",
+      "keyDuplicate": "This key is already used above",
+      "toastFixRows": "Fix the highlighted variables before saving",
+      "removeRow": "Remove variable",
+      "removeTag": "Remove tag {tag}"
     }
   },
   "EmailValidator": {

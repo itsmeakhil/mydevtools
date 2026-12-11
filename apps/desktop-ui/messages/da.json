@@ -1189,7 +1189,7 @@
       "loading": "Indlæser dine sæt…",
       "emptyTitle": "Ingen miljøsæt endnu",
       "emptyHint": "Opret et sæt for hvert projekt og miljø (f.eks. produktions-API-nøgler). Alt krypteres i din browser før upload.",
-      "searchPlaceholder": "Søg projekt, miljø, tags, noter…",
+      "searchPlaceholder": "Søg i projekter, variabelnavne, tags, noter...",
       "tagFilterPlaceholder": "Filtrér efter tag",
       "allProjects": "Alle projekter",
       "projectsHeading": "Projekter",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sæt, der ikke kunne dekrypteres: {count}. De er skjult her og efterladt urørt."
     },
     "toasts": {
       "copiedDotEnv": ".env kopieret til udklipsholder",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Vis værdier",
+      "hideValues": "Skjul værdier",
+      "discardTitle": "Kassér ændringer?",
+      "discardDescription": "Dette miljøsæt har ugemte ændringer. Luk uden at gemme?",
+      "discardConfirm": "Kassér",
+      "keepEditing": "Fortsæt redigering",
+      "keyMissing": "Tilføj en nøgle, eller ryd værdien",
+      "keyInvalid": "Brug bogstaver, cifre, _ . eller -, og start ikke med et ciffer",
+      "keyDuplicate": "Denne nøgle bruges allerede ovenfor",
+      "toastFixRows": "Ret de markerede variabler, før du gemmer",
+      "removeRow": "Fjern variabel",
+      "removeTag": "Fjern tag {tag}"
     }
   },
   "EmailValidator": {

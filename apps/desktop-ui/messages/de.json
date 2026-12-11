@@ -1189,7 +1189,7 @@
       "loading": "Sets werden geladen…",
       "emptyTitle": "Noch keine Umgebungssets",
       "emptyHint": "Legen Sie ein Set pro Projekt und Umgebung an (z. B. Produktions-API-Schlüssel). Alles wird vor dem Upload im Browser verschlüsselt.",
-      "searchPlaceholder": "Projekt, Umgebung, Tags, Notizen durchsuchen…",
+      "searchPlaceholder": "Projekte, Variablennamen, Tags, Notizen durchsuchen...",
       "tagFilterPlaceholder": "Nach Tag filtern",
       "allProjects": "Alle Projekte",
       "projectsHeading": "Projekte",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Nicht entschlüsselbare Sets: {count}. Sie sind hier ausgeblendet und bleiben unverändert."
     },
     "toasts": {
       "copiedDotEnv": ".env in die Zwischenablage kopiert",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Werte anzeigen",
+      "hideValues": "Werte ausblenden",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardDescription": "Dieses Umgebungsset hat ungespeicherte Änderungen. Ohne Speichern schließen?",
+      "discardConfirm": "Verwerfen",
+      "keepEditing": "Weiter bearbeiten",
+      "keyMissing": "Schlüssel eingeben oder Wert leeren",
+      "keyInvalid": "Buchstaben, Ziffern, _ . oder - verwenden, nicht mit einer Ziffer beginnen",
+      "keyDuplicate": "Dieser Schlüssel wird oben bereits verwendet",
+      "toastFixRows": "Markierte Variablen vor dem Speichern korrigieren",
+      "removeRow": "Variable entfernen",
+      "removeTag": "Tag {tag} entfernen"
     }
   },
   "EmailValidator": {

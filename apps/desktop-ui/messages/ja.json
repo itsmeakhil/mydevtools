@@ -1189,7 +1189,7 @@
       "loading": "セットを読み込み中…",
       "emptyTitle": "環境セットはまだありません",
       "emptyHint": "プロジェクトと環境ごとにセットを作成します（例: 本番 API キー）。アップロード前にブラウザで暗号化されます。",
-      "searchPlaceholder": "プロジェクト・環境・タグ・メモを検索…",
+      "searchPlaceholder": "プロジェクト、変数名、タグ、メモを検索...",
       "tagFilterPlaceholder": "タグで絞り込み",
       "allProjects": "すべてのプロジェクト",
       "projectsHeading": "プロジェクト",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "復号できなかったセット: {count}。ここでは非表示で、変更されていません。"
     },
     "toasts": {
       "copiedDotEnv": ".env をクリップボードにコピーしました",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "値を表示",
+      "hideValues": "値を隠す",
+      "discardTitle": "変更を破棄しますか？",
+      "discardDescription": "この環境セットには未保存の変更があります。保存せずに閉じますか？",
+      "discardConfirm": "破棄",
+      "keepEditing": "編集を続ける",
+      "keyMissing": "キーを入力するか、値を消去してください",
+      "keyInvalid": "英字・数字・_ . - を使い、数字で始めないでください",
+      "keyDuplicate": "このキーは上で既に使われています",
+      "toastFixRows": "保存する前に、強調表示された変数を修正してください",
+      "removeRow": "変数を削除",
+      "removeTag": "タグ {tag} を削除"
     }
   },
   "EmailValidator": {

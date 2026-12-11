@@ -1189,7 +1189,7 @@
       "loading": "Laster settene dine…",
       "emptyTitle": "Ingen miljøsett ennå",
       "emptyHint": "Opprett et sett for hvert prosjekt og miljø (f.eks. produksjons-API-nøkler). Alt krypteres i nettleseren før opplasting.",
-      "searchPlaceholder": "Søk prosjekt, miljø, tagger, notater…",
+      "searchPlaceholder": "Søk i prosjekter, variabelnavn, tagger, notater...",
       "tagFilterPlaceholder": "Filtrer på tagg",
       "allProjects": "Alle prosjekter",
       "projectsHeading": "Prosjekter",
@@ -1213,7 +1213,8 @@
         "updatedDesc": "Newest first",
         "updatedAsc": "Oldest first",
         "nameAsc": "Name A→Z"
-      }
+      },
+      "unreadable": "Sett som ikke kunne dekrypteres: {count}. De er skjult her og ikke rørt."
     },
     "toasts": {
       "copiedDotEnv": ".env kopiert til utklippstavle",
@@ -1260,8 +1261,18 @@
       "toastPasteAutoMerged": "{count, plural, one {Merged # variable from paste} other {Merged # variables from paste}}",
       "toastPasteCommentedOnly": "Only commented-out variables found — add them with the button below if you need them.",
       "toastCommentedAdded": "{count, plural, one {Added # commented variable} other {Added # commented variables}}",
-      "showValues": "Show values",
-      "hideValues": "Hide values"
+      "showValues": "Vis verdier",
+      "hideValues": "Skjul verdier",
+      "discardTitle": "Forkaste endringer?",
+      "discardDescription": "Dette miljøsettet har ulagrede endringer. Lukke uten å lagre?",
+      "discardConfirm": "Forkast",
+      "keepEditing": "Fortsett redigering",
+      "keyMissing": "Legg til en nøkkel, eller tøm verdien",
+      "keyInvalid": "Bruk bokstaver, sifre, _ . eller -, og ikke start med et siffer",
+      "keyDuplicate": "Denne nøkkelen er allerede brukt ovenfor",
+      "toastFixRows": "Rett de markerte variablene før du lagrer",
+      "removeRow": "Fjern variabel",
+      "removeTag": "Fjern tagg {tag}"
     }
   },
   "EmailValidator": {
