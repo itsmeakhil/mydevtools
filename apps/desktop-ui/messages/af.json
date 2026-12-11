@@ -2253,6 +2253,7 @@
       "scriptErrors": "Skripfoute",
       "assertions": "Bewerings",
       "console": "Konsole",
+      "retry": "Probeer weer",
       "failure": {
         "noResponse": "Geen antwoord",
         "failedAfter": "Misluk na {ms} ms",

@@ -2253,6 +2253,7 @@
       "scriptErrors": "스크립트 오류",
       "assertions": "어설션",
       "console": "콘솔",
+      "retry": "다시 시도",
       "failure": {
         "noResponse": "응답 없음",
         "failedAfter": "{ms} ms 후 실패",

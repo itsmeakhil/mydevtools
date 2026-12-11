@@ -2253,6 +2253,7 @@
       "scriptErrors": "脚本错误",
       "assertions": "断言",
       "console": "控制台",
+      "retry": "重试",
       "failure": {
         "noResponse": "无响应",
         "failedAfter": "{ms} 毫秒后失败",

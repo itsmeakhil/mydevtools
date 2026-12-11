@@ -2253,6 +2253,7 @@
       "scriptErrors": "Σφάλματα σεναρίου",
       "assertions": "Ισχυρισμοί",
       "console": "Κονσόλα",
+      "retry": "Επανάληψη",
       "failure": {
         "noResponse": "Καμία απόκριση",
         "failedAfter": "Απέτυχε μετά από {ms} ms",

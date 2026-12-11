@@ -2253,6 +2253,7 @@
       "scriptErrors": "Skriptfel",
       "assertions": "Påståenden",
       "console": "Konsol",
+      "retry": "Försök igen",
       "failure": {
         "noResponse": "Inget svar",
         "failedAfter": "Misslyckades efter {ms} ms",

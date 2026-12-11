@@ -2253,6 +2253,7 @@
       "scriptErrors": "Lỗi script",
       "assertions": "Khẳng định",
       "console": "Bảng điều khiển",
+      "retry": "Thử lại",
       "failure": {
         "noResponse": "Không có phản hồi",
         "failedAfter": "Thất bại sau {ms} ms",

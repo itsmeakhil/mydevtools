@@ -2253,6 +2253,7 @@
       "scriptErrors": "Ralat skrip",
       "assertions": "Penegasan",
       "console": "Konsol",
+      "retry": "Cuba lagi",
       "failure": {
         "noResponse": "Tiada respons",
         "failedAfter": "Gagal selepas {ms} ms",

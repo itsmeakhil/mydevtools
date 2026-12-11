@@ -68,6 +68,12 @@ export async function sendProxyRequest(input: unknown, signal?: AbortSignal): Pr
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),
   });
+  // Outside the Tauri window there is no proxy (Vite answers 404 with an empty
+  // body), so res.json() would fail with "Unexpected end of JSON input".
+  if (!res.ok) {
+    const msg = `${NOT_IN_DESKTOP} (/api/proxy → ${res.status})`;
+    return { status: 0, statusText: "", headers: {}, body: msg, time: 0, size: 0, error: msg };
+  }
   return res.json();
 }
 

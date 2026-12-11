@@ -7,6 +7,7 @@ import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/componen
 import { RequestPanel } from "./request-panel"
 import { RequestTabs } from "./request-tabs"
 import { ResponsePanel } from "./response-panel"
+import { composeUrl, mergeParams, splitUrl } from "@/lib/api-client/url-params"
 import { TabBar } from "./tab-bar"
 import { ImportCurlDialog, type ImportCurlTarget } from "./import-curl-dialog"
 import { SaveExampleDialog } from "./save-example-dialog"
@@ -375,10 +376,19 @@ function ApiClientInner() {
         updateActiveTab({ method })
     }, [updateActiveTab])
 
-    const handleUrlChange = React.useCallback((url: string) => {
-        // Drafts are named after their URL; a tab linked to a saved request keeps its name.
-        updateActiveTab((tab) => tab.source ? { url } : { url, name: url || API_CLIENT_DEFAULT_TAB_NAME })
-    }, [updateActiveTab])
+    // What the user last typed per tab, so a trailing "?" or "x=" survives the
+    // split/compose round trip while they type (see shownUrl below).
+    const [typedUrls, setTypedUrls] = React.useState<Record<string, string>>({})
+    const handleUrlChange = React.useCallback((typed: string) => {
+        // The URL's query is the Params table: typing it there fills the table.
+        const { base, pairs } = splitUrl(typed)
+        setTypedUrls((prev) => ({ ...prev, [activeTabId]: typed }))
+        updateActiveTab((tab) => {
+            const next = { url: base, params: mergeParams(tab.params, pairs) }
+            // Drafts are named after their URL; a tab linked to a saved request keeps its name.
+            return tab.source ? next : { ...next, name: typed || API_CLIENT_DEFAULT_TAB_NAME }
+        })
+    }, [updateActiveTab, activeTabId])
 
     const handleImportCurl = (curl: string, target: ImportCurlTarget = "new-tab") => {
         try {
@@ -1415,12 +1425,23 @@ function ApiClientInner() {
 
     // Desktop request column — reused whether it sits full-width (no response yet)
     // or inside the resizable split (once a response exists / is loading).
-    const desktopRequestContent = (
-        <div className="p-4 flex flex-col gap-4 flex-1 min-h-0">
+    const composedUrl = composeUrl(activeTab.url, activeTab.params)
+    const typedUrl = typedUrls[activeTab.id]
+    // Keep the typed text while it still means the same request; after a
+    // Params-table edit (or any other change) show the composed URL instead.
+    const shownUrl = typedUrl !== undefined && (() => {
+        const { base, pairs } = splitUrl(typedUrl)
+        return composeUrl(base, mergeParams(activeTab.params, pairs, () => "")) === composedUrl
+    })() ? typedUrl : composedUrl
+
+    // Desktop: the URL bar spans the full width above the request/response
+    // split, so a response never squeezes the most important input.
+    const desktopRequestBar = (
+        <div className="shrink-0 px-4 pt-4">
             <RequestPanel
                 method={activeTab.method}
                 setMethod={handleMethodChange}
-                url={activeTab.url}
+                url={shownUrl}
                 setUrl={handleUrlChange}
                 onSend={handleSend}
                 onCancel={handleCancel}
@@ -1432,6 +1453,10 @@ function ApiClientInner() {
                 tabId={activeTab.id}
                 variables={editorVariables}
             />
+        </div>
+    )
+    const desktopRequestContent = (
+        <div className="p-4 flex flex-col gap-4 flex-1 min-h-0">
             <div className="flex-1 min-h-0">
                 <RequestTabs
                     params={activeTab.params}
@@ -1759,7 +1784,7 @@ function ApiClientInner() {
                                         <RequestPanel
                                             method={activeTab.method}
                                             setMethod={handleMethodChange}
-                                            url={activeTab.url}
+                                            url={shownUrl}
                                             setUrl={handleUrlChange}
                                             onSend={handleSend}
                                             onCancel={handleCancel}
@@ -1811,7 +1836,7 @@ function ApiClientInner() {
                                     onScroll={(e) => { scrollMemory.current.response = (e.target as HTMLDivElement).scrollTop }}
                                 >
                                     <div className="p-4">
-                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
+                                        <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} onRetry={handleSend} />
                                     </div>
                                 </div>
                             </>
@@ -1819,7 +1844,9 @@ function ApiClientInner() {
                             /* Desktop: the request panel is always mounted in the same group; the
                                response panel joins the split once a response exists / is loading.
                                Swapping the whole layout on Send remounted every Monaco editor. */
-                            <ResizablePanelGroup direction="horizontal" className="h-full w-full">
+                            <div className="flex h-full w-full flex-col">
+                            {desktopRequestBar}
+                            <ResizablePanelGroup direction="horizontal" className="min-h-0 w-full flex-1">
                                 <ResizablePanel id="request" order={1} defaultSize={50} minSize={30} className="flex flex-col h-full">
                                     {desktopRequestContent}
                                 </ResizablePanel>
@@ -1828,12 +1855,13 @@ function ApiClientInner() {
                                         <ResizableHandle className="hover:bg-primary/40 transition-colors" />
                                         <ResizablePanel id="response" order={2} defaultSize={50} minSize={30} className="flex flex-col h-full">
                                             <div className="p-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
-                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
+                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} onRetry={handleSend} />
                                             </div>
                                         </ResizablePanel>
                                     </>
                                 )}
                             </ResizablePanelGroup>
+                            </div>
                         )}
                     </div>
                 </Card>

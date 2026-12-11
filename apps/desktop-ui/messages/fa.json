@@ -2253,6 +2253,7 @@
       "scriptErrors": "خطاهای اسکریپت",
       "assertions": "ادعاها",
       "console": "کنسول",
+      "retry": "تلاش دوباره",
       "failure": {
         "noResponse": "پاسخی دریافت نشد",
         "failedAfter": "پس از {ms} میلی‌ثانیه ناموفق بود",

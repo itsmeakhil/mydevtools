@@ -2253,6 +2253,7 @@
       "scriptErrors": "Kesalahan skrip",
       "assertions": "Asersi",
       "console": "Konsol",
+      "retry": "Coba lagi",
       "failure": {
         "noResponse": "Tidak ada respons",
         "failedAfter": "Gagal setelah {ms} ms",

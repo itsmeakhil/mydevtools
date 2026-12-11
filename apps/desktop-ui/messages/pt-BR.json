@@ -2253,6 +2253,7 @@
       "scriptErrors": "Erros de script",
       "assertions": "Asserções",
       "console": "Console",
+      "retry": "Tentar novamente",
       "failure": {
         "noResponse": "Sem resposta",
         "failedAfter": "Falhou após {ms} ms",

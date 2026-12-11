@@ -2253,6 +2253,7 @@
       "scriptErrors": "أخطاء السكربت",
       "assertions": "التأكيدات",
       "console": "وحدة التحكم",
+      "retry": "إعادة المحاولة",
       "failure": {
         "noResponse": "لا توجد استجابة",
         "failedAfter": "فشل بعد {ms} مللي ثانية",

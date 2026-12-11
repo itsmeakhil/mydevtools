@@ -2253,6 +2253,7 @@
       "scriptErrors": "Chyby skriptu",
       "assertions": "Aserce",
       "console": "Konzole",
+      "retry": "Zkusit znovu",
       "failure": {
         "noResponse": "Žádná odpověď",
         "failedAfter": "Selhalo po {ms} ms",

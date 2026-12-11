@@ -12,6 +12,7 @@ import {
     HardDrive,
     Network,
     Repeat,
+    RotateCw,
     ShieldAlert,
     Unplug,
     WifiOff,
@@ -39,7 +40,12 @@ const KIND_ICON: Record<RequestFailureKind, LucideIcon> = {
  * Shown in place of the response tabs when the request got no HTTP response:
  * what went wrong in words, the engine's own message, and how long it took.
  */
-export function RequestFailureView({ failure }: { failure: RequestFailure }) {
+export function RequestFailureView({ failure, onRetry, retrying = false }: {
+    failure: RequestFailure
+    /** Re-sends the request; the button is hidden when absent. */
+    onRetry?: () => void
+    retrying?: boolean
+}) {
     const t = useTranslations("ApiClient.responsePanel.failure")
     const tApi = useTranslations("ApiClient")
     const { copyToClipboard } = useCopyToClipboard()
@@ -89,6 +95,12 @@ export function RequestFailureView({ failure }: { failure: RequestFailure }) {
                         {failure.message}
                     </pre>
                 </div>
+                {onRetry && (
+                    <Button variant="outline" size="sm" onClick={onRetry} disabled={retrying}>
+                        <RotateCw className="h-4 w-4" aria-hidden />
+                        {tApi("responsePanel.retry")}
+                    </Button>
+                )}
             </div>
         </div>
     )

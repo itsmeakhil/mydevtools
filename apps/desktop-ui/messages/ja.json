@@ -2253,6 +2253,7 @@
       "scriptErrors": "スクリプトエラー",
       "assertions": "アサーション",
       "console": "コンソール",
+      "retry": "再試行",
       "failure": {
         "noResponse": "応答なし",
         "failedAfter": "{ms} ms 後に失敗",

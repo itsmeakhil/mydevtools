@@ -2253,6 +2253,7 @@
       "scriptErrors": "Errors de l'script",
       "assertions": "Asseveracions",
       "console": "Consola",
+      "retry": "Torna-ho a provar",
       "failure": {
         "noResponse": "Sense resposta",
         "failedAfter": "Ha fallat després de {ms} ms",

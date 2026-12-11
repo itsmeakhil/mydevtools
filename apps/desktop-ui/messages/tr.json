@@ -2253,6 +2253,7 @@
       "scriptErrors": "Betik hataları",
       "assertions": "Doğrulamalar",
       "console": "Konsol",
+      "retry": "Tekrar dene",
       "failure": {
         "noResponse": "Yanıt yok",
         "failedAfter": "{ms} ms sonra başarısız oldu",

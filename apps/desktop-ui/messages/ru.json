@@ -2253,6 +2253,7 @@
       "scriptErrors": "Ошибки скрипта",
       "assertions": "Проверки",
       "console": "Консоль",
+      "retry": "Повторить",
       "failure": {
         "noResponse": "Нет ответа",
         "failedAfter": "Ошибка через {ms} мс",
