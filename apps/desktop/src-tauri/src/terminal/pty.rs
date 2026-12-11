@@ -608,6 +608,7 @@ impl TerminalState {
         }
         let (argv, env) = match self.launch.get() {
             Some(l) => {
+                l.refresh_configs();
                 // A project with no tool group enabled gets no MCP config, so its agents
                 // start no server at all.
                 let tools = req

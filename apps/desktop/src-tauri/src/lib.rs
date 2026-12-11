@@ -219,18 +219,21 @@ pub fn run() {
             // `launch` stays unset and panes get a plain `$SHELL -l`.
             match app.path().resource_dir().map(|d| d.join("resources")) {
                 Ok(res_dir) if terminal::env::resources_ok(&res_dir) => {
+                    use terminal::env::{config_path, DEV_BUILD};
+                    // Always this running app's own bundled helper (a dev build writes
+                    // separate `-dev` files), rewritten whenever the path differs.
                     let hook_bin = res_dir.join("terminal/bin/mdt-hook");
                     // A missing settings file only makes the claude shim pass through.
                     let settings = terminal::env::write_claude_settings(&dir, &hook_bin)
                         .unwrap_or_else(|e| {
                             eprintln!("terminal: claude hooks settings not written: {e}");
-                            dir.join("terminal/claude-hooks.json")
+                            config_path(&dir, "claude-hooks", DEV_BUILD)
                         });
                     let mcp_bin = res_dir.join("terminal/bin/mdt-mcp");
                     // Unwritten only makes the claude shim skip --mcp-config.
                     let mcp_config = terminal::env::write_mcp_config(&dir, &mcp_bin).unwrap_or_else(|e| {
                         eprintln!("terminal: mcp config not written: {e}");
-                        dir.join("terminal/mcp.json")
+                        config_path(&dir, "mcp", DEV_BUILD)
                     });
                     let _ = term.launch.set(terminal::env::Launch { res_dir, socket, ctl_socket, settings, mcp_config });
                 }
