@@ -254,7 +254,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
             clearError("description");
           }}
           placeholder={t("descriptionPlaceholder")}
-          className={cn("min-h-[100px]", errors.description && "border-destructive focus-visible:ring-destructive/30")}
+          className={cn("min-h-[160px]", errors.description && "border-destructive focus-visible:ring-destructive/30")}
           aria-invalid={!!errors.description}
           aria-describedby={errors.description ? "task-description-error" : undefined}
         />
@@ -359,7 +359,8 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         </div>
       </div>
 
-      {/* Project Selection */}
+      {/* Project and Time Estimate Row */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="space-y-2">
         <Label>{t("projectLabel")}</Label>
         <Select
@@ -408,6 +409,7 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
         {errors.timeEstimate && (
           <p id="time-estimate-error" className="text-xs text-destructive">{errors.timeEstimate}</p>
         )}
+      </div>
       </div>
 
       {/* Tags */}
@@ -555,15 +557,17 @@ export default function TaskEditDialog({ task, open, onOpenChange, onSave, mode 
   if (!isMobile) {
     return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
+        {/* A work surface, not an alert: wide, panel radius, header and
+            actions fixed while only the fields scroll. */}
+        <DialogContent className="flex h-[min(88vh,56rem)] w-[calc(100%-4rem)] max-w-5xl flex-col gap-0 overflow-hidden rounded-lg p-0 sm:rounded-lg">
+          <DialogHeader className="border-b border-border px-6 pb-4 pt-6">
             <DialogTitle>{titleText}</DialogTitle>
             <DialogDescription>
               {descriptionText}
             </DialogDescription>
           </DialogHeader>
-          {FormContent}
-          <DialogFooter>
+          <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{FormContent}</div>
+          <DialogFooter className="border-t border-border px-6 py-3">
             <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isSaving}>
               {t("cancel")}
             </Button>

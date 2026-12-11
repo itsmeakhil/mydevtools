@@ -638,7 +638,7 @@ export const TaskContainer = () => {
                   <LayoutGrid className="h-3.5 w-3.5" />
                 </ToggleGroupItem>
               </ToggleGroup>
-              <Button size="sm" onClick={() => (view === "list" ? setQuickCreate(true) : openAddTask())} className="h-9 gap-2 px-3">
+              <Button size="sm" onClick={() => openAddTask()} className="h-9 gap-2 px-3">
                 <Plus className="h-3.5 w-3.5" />
                 <span className="text-xs font-medium">{tDrawer("addTaskSrOnly")}</span>
               </Button>
