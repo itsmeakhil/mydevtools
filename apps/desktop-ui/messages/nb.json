@@ -753,11 +753,7 @@
       "inParent": "i {parentTitle}",
       "untitled": "Uten tittel",
       "addSubPage": "Legg til underside",
-      "delete": "Slett",
-      "deleteConfirmTitle": "Slette notat?",
-      "deleteConfirmDescription": "Er du sikker på at du vil slette «{title}»? Denne handlingen kan ikke angres.",
       "cancel": "Avbryt",
-      "confirmDelete": "Slett",
       "noteOptionsAria": "Notatalternativer",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Utvid",
@@ -778,7 +774,13 @@
       "newNote": "Nytt notat",
       "importMd": "Importer Markdown",
       "importTooLarge": "{name} er større enn 5 MB",
-      "deleteSubpages": "Undersider som også slettes: {count}"
+      "trash": "Papirkurv",
+      "trashConfirmTitle": "Flytte til papirkurven?",
+      "trashConfirmDescription": "«{title}» flyttes til papirkurven. Du kan gjenopprette den derfra.",
+      "subpagesToTrash": "Undersider som følger med: {count}",
+      "moveToTrash": "Flytt til papirkurven",
+      "movedToTrash": "Flyttet til papirkurven",
+      "undo": "Angre"
     },
     "editor": {
       "emptyState": "Velg et notat eller opprett et nytt for å komme i gang.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Velg en mal",
       "noSuchNote": "Ingen notater med tittelen «{title}»",
       "placeholder": "Skriv noe, trykk / for kommandoer, ⌘-klikk på [[Tittel]] for å åpne et notat",
-      "notSaved": "Ikke lagret. Klikk Lagre for å prøve igjen"
+      "notSaved": "Ikke lagret. Klikk Lagre for å prøve igjen",
+      "templateApplied": "Mal brukt",
+      "undo": "Angre"
     },
     "context": {
       "defaultTitle": "Uten tittel",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Søk etter mål…",
       "root": "Øverste nivå",
       "noMatches": "Ingen treff"
+    },
+    "trash": {
+      "title": "Papirkurv",
+      "description": "Slettede notater blir liggende her til du sletter dem permanent.",
+      "empty": "Papirkurven er tom",
+      "deletedOn": "Slettet {date}",
+      "subPages": "Undersider: {count}",
+      "restore": "Gjenopprett",
+      "deleteForever": "Slett permanent",
+      "confirmDeleteForever": "Slett permanent",
+      "emptyTrash": "Tøm papirkurven",
+      "confirmEmpty": "Ja, tøm papirkurven",
+      "loadFailed": "Kunne ikke laste papirkurven"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Start fra bunnen"
+      },
+      "meeting": {
+        "label": "Møtenotater",
+        "description": "Deltakere, agenda, oppgaver"
+      },
+      "daily": {
+        "label": "Dagbok",
+        "description": "Mål, notater, refleksjon"
+      },
+      "bug": {
+        "label": "Feilrapport",
+        "description": "Sammendrag, trinn, forventet og faktisk"
+      },
+      "headings": {
+        "attendees": "Deltakere",
+        "agenda": "Agenda",
+        "notes": "Notater",
+        "actionItems": "Oppgaver",
+        "goals": "Dagens mål",
+        "reflection": "Refleksjon",
+        "summary": "Sammendrag",
+        "steps": "Trinn for å gjenskape",
+        "expected": "Forventet oppførsel",
+        "actual": "Faktisk oppførsel",
+        "fix": "Løsning / notater"
+      }
     }
   },
   "PasswordManager": {

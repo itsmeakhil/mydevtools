@@ -753,11 +753,7 @@
       "inParent": "en {parentTitle}",
       "untitled": "Sin título",
       "addSubPage": "Agregar subpágina",
-      "delete": "Eliminar",
-      "deleteConfirmTitle": "¿Eliminar nota?",
-      "deleteConfirmDescription": "¿Seguro que quieres eliminar \"{title}\"? Esta acción no se puede deshacer.",
       "cancel": "Cancelar",
-      "confirmDelete": "Eliminar",
       "noteOptionsAria": "Opciones de la nota",
       "hideSidebarAria": "Ocultar barra lateral",
       "expand": "Expandir",
@@ -778,7 +774,13 @@
       "newNote": "Nueva nota",
       "importMd": "Importar Markdown",
       "importTooLarge": "{name} supera los 5 MB",
-      "deleteSubpages": "Subpáginas que también se eliminarán: {count}"
+      "trash": "Papelera",
+      "trashConfirmTitle": "¿Mover a la papelera?",
+      "trashConfirmDescription": "\"{title}\" irá a la papelera. Puedes restaurarla desde allí.",
+      "subpagesToTrash": "Subpáginas que van con ella: {count}",
+      "moveToTrash": "Mover a la papelera",
+      "movedToTrash": "Movida a la papelera",
+      "undo": "Deshacer"
     },
     "editor": {
       "emptyState": "Selecciona una nota o crea una nueva para comenzar.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Elegir una plantilla",
       "noSuchNote": "No hay ninguna nota titulada “{title}”",
       "placeholder": "Escribe algo, pulsa / para comandos, ⌘-clic en [[Título]] para abrir una nota",
-      "notSaved": "No guardado. Pulsa Guardar para reintentar"
+      "notSaved": "No guardado. Pulsa Guardar para reintentar",
+      "templateApplied": "Plantilla aplicada",
+      "undo": "Deshacer"
     },
     "context": {
       "defaultTitle": "Sin título",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Buscar destino…",
       "root": "Nivel superior",
       "noMatches": "Sin resultados"
+    },
+    "trash": {
+      "title": "Papelera",
+      "description": "Las notas eliminadas se quedan aquí hasta que las elimines definitivamente.",
+      "empty": "La papelera está vacía",
+      "deletedOn": "Eliminada el {date}",
+      "subPages": "Subpáginas: {count}",
+      "restore": "Restaurar",
+      "deleteForever": "Eliminar definitivamente",
+      "confirmDeleteForever": "Eliminar definitivamente",
+      "emptyTrash": "Vaciar papelera",
+      "confirmEmpty": "Sí, vaciar papelera",
+      "loadFailed": "No se pudo cargar la papelera"
+    },
+    "templates": {
+      "blank": {
+        "label": "En blanco",
+        "description": "Empieza desde cero"
+      },
+      "meeting": {
+        "label": "Notas de reunión",
+        "description": "Asistentes, orden del día, tareas"
+      },
+      "daily": {
+        "label": "Diario",
+        "description": "Objetivos, notas, reflexión"
+      },
+      "bug": {
+        "label": "Informe de error",
+        "description": "Resumen, pasos, esperado y real"
+      },
+      "headings": {
+        "attendees": "Asistentes",
+        "agenda": "Orden del día",
+        "notes": "Notas",
+        "actionItems": "Tareas",
+        "goals": "Objetivos de hoy",
+        "reflection": "Reflexión",
+        "summary": "Resumen",
+        "steps": "Pasos para reproducirlo",
+        "expected": "Comportamiento esperado",
+        "actual": "Comportamiento real",
+        "fix": "Solución / notas"
+      }
     }
   },
   "PasswordManager": {

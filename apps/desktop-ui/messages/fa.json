@@ -753,11 +753,7 @@
       "inParent": "در {parentTitle}",
       "untitled": "بدون عنوان",
       "addSubPage": "افزودن صفحه فرعی",
-      "delete": "حذف کنید",
-      "deleteConfirmTitle": "یادداشت حذف شود؟",
-      "deleteConfirmDescription": "آیا مطمئنید که می خواهید \"{title}\" را حذف کنید؟ این عمل قابل لغو نیست.",
       "cancel": "لغو کنید",
-      "confirmDelete": "حذف کنید",
       "noteOptionsAria": "گزینه های یادداشت",
       "hideSidebarAria": "پنهان کردن نوار کناری",
       "expand": "گستردن",
@@ -778,7 +774,13 @@
       "newNote": "یادداشت جدید",
       "importMd": "درون‌ریزی Markdown",
       "importTooLarge": "{name} بزرگ‌تر از ۵ مگابایت است",
-      "deleteSubpages": "زیرصفحه‌هایی که حذف می‌شوند: {count}"
+      "trash": "سطل زباله",
+      "trashConfirmTitle": "به سطل زباله منتقل شود؟",
+      "trashConfirmDescription": "«{title}» به سطل زباله می‌رود. می‌توانید از آنجا بازیابی‌اش کنید.",
+      "subpagesToTrash": "زیرصفحه‌هایی که همراهش می‌روند: {count}",
+      "moveToTrash": "انتقال به سطل زباله",
+      "movedToTrash": "به سطل زباله منتقل شد",
+      "undo": "برگرداندن"
     },
     "editor": {
       "emptyState": "برای شروع یادداشتی را انتخاب کنید یا یادداشت جدیدی ایجاد کنید.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "انتخاب قالب",
       "noSuchNote": "یادداشتی با عنوان «{title}» نیست",
       "placeholder": "چیزی بنویسید، برای دستورها / بزنید، با ⌘ و کلیک روی [[عنوان]] یادداشت را باز کنید",
-      "notSaved": "ذخیره نشد. برای تلاش دوباره روی ذخیره بزنید"
+      "notSaved": "ذخیره نشد. برای تلاش دوباره روی ذخیره بزنید",
+      "templateApplied": "الگو اعمال شد",
+      "undo": "برگرداندن"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "جستجوی مقصد…",
       "root": "سطح بالا",
       "noMatches": "نتیجه‌ای نیست"
+    },
+    "trash": {
+      "title": "سطل زباله",
+      "description": "یادداشت‌های حذف‌شده تا زمانی که برای همیشه حذفشان کنید اینجا می‌مانند.",
+      "empty": "سطل زباله خالی است",
+      "deletedOn": "حذف‌شده در {date}",
+      "subPages": "زیرصفحه‌ها: {count}",
+      "restore": "بازیابی",
+      "deleteForever": "حذف برای همیشه",
+      "confirmDeleteForever": "حذف برای همیشه",
+      "emptyTrash": "خالی کردن سطل زباله",
+      "confirmEmpty": "بله، خالی شود",
+      "loadFailed": "بارگیری سطل زباله ممکن نشد"
+    },
+    "templates": {
+      "blank": {
+        "label": "خالی",
+        "description": "از صفر شروع کنید"
+      },
+      "meeting": {
+        "label": "یادداشت جلسه",
+        "description": "حاضران، دستور جلسه، اقدام‌ها"
+      },
+      "daily": {
+        "label": "روزنوشت",
+        "description": "اهداف، یادداشت‌ها، تأمل"
+      },
+      "bug": {
+        "label": "گزارش خطا",
+        "description": "خلاصه، مراحل، انتظار و واقعیت"
+      },
+      "headings": {
+        "attendees": "حاضران",
+        "agenda": "دستور جلسه",
+        "notes": "یادداشت‌ها",
+        "actionItems": "اقدام‌ها",
+        "goals": "اهداف امروز",
+        "reflection": "تأمل",
+        "summary": "خلاصه",
+        "steps": "مراحل بازتولید",
+        "expected": "رفتار مورد انتظار",
+        "actual": "رفتار واقعی",
+        "fix": "رفع / یادداشت‌ها"
+      }
     }
   },
   "PasswordManager": {

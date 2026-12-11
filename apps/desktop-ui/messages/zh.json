@@ -753,11 +753,7 @@
       "inParent": "位于 {parentTitle}",
       "untitled": "无标题",
       "addSubPage": "添加子页面",
-      "delete": "删除",
-      "deleteConfirmTitle": "删除笔记？",
-      "deleteConfirmDescription": "确定要删除「{title}」吗？此操作无法撤销。",
       "cancel": "取消",
-      "confirmDelete": "删除",
       "noteOptionsAria": "笔记选项",
       "hideSidebarAria": "隐藏侧边栏",
       "expand": "展开",
@@ -778,7 +774,13 @@
       "newNote": "新建笔记",
       "importMd": "导入 Markdown",
       "importTooLarge": "{name} 超过 5 MB",
-      "deleteSubpages": "将一并删除的子页面：{count}"
+      "trash": "回收站",
+      "trashConfirmTitle": "移到回收站？",
+      "trashConfirmDescription": "“{title}”将移到回收站，你可以从那里恢复。",
+      "subpagesToTrash": "一起移动的子页面：{count}",
+      "moveToTrash": "移到回收站",
+      "movedToTrash": "已移到回收站",
+      "undo": "撤销"
     },
     "editor": {
       "emptyState": "选择一篇笔记或新建一篇以开始。",
@@ -806,7 +808,9 @@
       "chooseTemplate": "选择模板",
       "noSuchNote": "没有标题为“{title}”的笔记",
       "placeholder": "写点什么，按 / 打开命令，⌘ 点击 [[标题]] 打开笔记",
-      "notSaved": "未保存。点击“保存”重试"
+      "notSaved": "未保存。点击“保存”重试",
+      "templateApplied": "已应用模板",
+      "undo": "撤销"
     },
     "context": {
       "defaultTitle": "无标题",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "搜索目标位置…",
       "root": "顶层",
       "noMatches": "无匹配项"
+    },
+    "trash": {
+      "title": "回收站",
+      "description": "已删除的笔记会保留在这里，直到你永久删除。",
+      "empty": "回收站为空",
+      "deletedOn": "删除于 {date}",
+      "subPages": "子页面：{count}",
+      "restore": "恢复",
+      "deleteForever": "永久删除",
+      "confirmDeleteForever": "永久删除",
+      "emptyTrash": "清空回收站",
+      "confirmEmpty": "是，清空回收站",
+      "loadFailed": "无法加载回收站"
+    },
+    "templates": {
+      "blank": {
+        "label": "空白",
+        "description": "从零开始"
+      },
+      "meeting": {
+        "label": "会议记录",
+        "description": "参会者、议程、行动项"
+      },
+      "daily": {
+        "label": "日记",
+        "description": "目标、笔记、反思"
+      },
+      "bug": {
+        "label": "缺陷报告",
+        "description": "摘要、步骤、预期与实际"
+      },
+      "headings": {
+        "attendees": "参会者",
+        "agenda": "议程",
+        "notes": "笔记",
+        "actionItems": "行动项",
+        "goals": "今日目标",
+        "reflection": "反思",
+        "summary": "摘要",
+        "steps": "复现步骤",
+        "expected": "预期行为",
+        "actual": "实际行为",
+        "fix": "修复 / 笔记"
+      }
     }
   },
   "PasswordManager": {

@@ -753,11 +753,7 @@
       "inParent": "в {parentTitle}",
       "untitled": "Без названия",
       "addSubPage": "Добавить подстраницу",
-      "delete": "Удалить",
-      "deleteConfirmTitle": "Удалить заметку?",
-      "deleteConfirmDescription": "Вы уверены, что хотите удалить «{title}»? Это действие нельзя отменить.",
       "cancel": "Отмена",
-      "confirmDelete": "Удалить",
       "noteOptionsAria": "Параметры заметки",
       "hideSidebarAria": "Скрыть боковую панель",
       "expand": "Развернуть",
@@ -778,7 +774,13 @@
       "newNote": "Новая заметка",
       "importMd": "Импорт Markdown",
       "importTooLarge": "{name} больше 5 МБ",
-      "deleteSubpages": "Подстраницы, которые тоже будут удалены: {count}"
+      "trash": "Корзина",
+      "trashConfirmTitle": "Переместить в корзину?",
+      "trashConfirmDescription": "«{title}» попадёт в корзину. Оттуда её можно восстановить.",
+      "subpagesToTrash": "Подстраницы, которые уйдут вместе с ней: {count}",
+      "moveToTrash": "В корзину",
+      "movedToTrash": "Перемещено в корзину",
+      "undo": "Отменить"
     },
     "editor": {
       "emptyState": "Выберите заметку или создайте новую, чтобы начать.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Выберите шаблон",
       "noSuchNote": "Нет заметки с названием «{title}»",
       "placeholder": "Напишите что-нибудь, / — команды, ⌘-клик по [[Название]] открывает заметку",
-      "notSaved": "Не сохранено. Нажмите «Сохранить», чтобы повторить"
+      "notSaved": "Не сохранено. Нажмите «Сохранить», чтобы повторить",
+      "templateApplied": "Шаблон применён",
+      "undo": "Отменить"
     },
     "context": {
       "defaultTitle": "Без названия",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Поиск назначения…",
       "root": "Верхний уровень",
       "noMatches": "Нет совпадений"
+    },
+    "trash": {
+      "title": "Корзина",
+      "description": "Удалённые заметки хранятся здесь, пока вы не удалите их навсегда.",
+      "empty": "Корзина пуста",
+      "deletedOn": "Удалено {date}",
+      "subPages": "Подстраницы: {count}",
+      "restore": "Восстановить",
+      "deleteForever": "Удалить навсегда",
+      "confirmDeleteForever": "Удалить навсегда",
+      "emptyTrash": "Очистить корзину",
+      "confirmEmpty": "Да, очистить корзину",
+      "loadFailed": "Не удалось загрузить корзину"
+    },
+    "templates": {
+      "blank": {
+        "label": "Пустая",
+        "description": "Начать с нуля"
+      },
+      "meeting": {
+        "label": "Протокол встречи",
+        "description": "Участники, повестка, задачи"
+      },
+      "daily": {
+        "label": "Дневник",
+        "description": "Цели, заметки, итоги дня"
+      },
+      "bug": {
+        "label": "Отчёт об ошибке",
+        "description": "Описание, шаги, ожидаемое и фактическое"
+      },
+      "headings": {
+        "attendees": "Участники",
+        "agenda": "Повестка",
+        "notes": "Заметки",
+        "actionItems": "Задачи",
+        "goals": "Цели на сегодня",
+        "reflection": "Итоги дня",
+        "summary": "Описание",
+        "steps": "Шаги воспроизведения",
+        "expected": "Ожидаемое поведение",
+        "actual": "Фактическое поведение",
+        "fix": "Исправление / заметки"
+      }
     }
   },
   "PasswordManager": {

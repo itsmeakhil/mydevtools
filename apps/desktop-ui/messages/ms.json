@@ -753,11 +753,7 @@
       "inParent": "dalam {parentTitle}",
       "untitled": "Tanpa Tajuk",
       "addSubPage": "Tambah sub-halaman",
-      "delete": "Padam",
-      "deleteConfirmTitle": "Padam nota?",
-      "deleteConfirmDescription": "Adakah anda pasti mahu memadam \"{title}\"? Tindakan ini tidak boleh dibuat asal.",
       "cancel": "Batal",
-      "confirmDelete": "Padam",
       "noteOptionsAria": "Pilihan nota",
       "hideSidebarAria": "Sembunyikan bar sisi",
       "expand": "Kembangkan",
@@ -778,7 +774,13 @@
       "newNote": "Nota baharu",
       "importMd": "Import Markdown",
       "importTooLarge": "{name} lebih besar daripada 5 MB",
-      "deleteSubpages": "Subhalaman yang turut dipadamkan: {count}"
+      "trash": "Tong sampah",
+      "trashConfirmTitle": "Alih ke Tong sampah?",
+      "trashConfirmDescription": "\"{title}\" dialih ke Tong sampah. Anda boleh memulihkannya dari situ.",
+      "subpagesToTrash": "Subhalaman yang turut dialih: {count}",
+      "moveToTrash": "Alih ke Tong sampah",
+      "movedToTrash": "Dialih ke Tong sampah",
+      "undo": "Buat asal"
     },
     "editor": {
       "emptyState": "Pilih nota atau cipta yang baharu untuk bermula.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Pilih templat",
       "noSuchNote": "Tiada nota bertajuk “{title}”",
       "placeholder": "Tulis sesuatu, tekan / untuk arahan, ⌘-klik [[Tajuk]] untuk membuka nota",
-      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi"
+      "notSaved": "Tidak disimpan. Klik Simpan untuk cuba lagi",
+      "templateApplied": "Templat digunakan",
+      "undo": "Buat asal"
     },
     "context": {
       "defaultTitle": "Tanpa Tajuk",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Cari destinasi…",
       "root": "Peringkat teratas",
       "noMatches": "Tiada padanan"
+    },
+    "trash": {
+      "title": "Tong sampah",
+      "description": "Nota yang dipadam kekal di sini sehingga anda memadamnya secara kekal.",
+      "empty": "Tong sampah kosong",
+      "deletedOn": "Dipadam {date}",
+      "subPages": "Subhalaman: {count}",
+      "restore": "Pulihkan",
+      "deleteForever": "Padam secara kekal",
+      "confirmDeleteForever": "Padam secara kekal",
+      "emptyTrash": "Kosongkan Tong sampah",
+      "confirmEmpty": "Ya, kosongkan",
+      "loadFailed": "Tidak dapat memuatkan Tong sampah"
+    },
+    "templates": {
+      "blank": {
+        "label": "Kosong",
+        "description": "Mula dari awal"
+      },
+      "meeting": {
+        "label": "Nota mesyuarat",
+        "description": "Kehadiran, agenda, tindakan"
+      },
+      "daily": {
+        "label": "Jurnal harian",
+        "description": "Matlamat, nota, renungan"
+      },
+      "bug": {
+        "label": "Laporan pepijat",
+        "description": "Ringkasan, langkah, dijangka dan sebenar"
+      },
+      "headings": {
+        "attendees": "Kehadiran",
+        "agenda": "Agenda",
+        "notes": "Nota",
+        "actionItems": "Tindakan",
+        "goals": "Matlamat hari ini",
+        "reflection": "Renungan",
+        "summary": "Ringkasan",
+        "steps": "Langkah untuk menghasilkan semula",
+        "expected": "Tingkah laku dijangka",
+        "actual": "Tingkah laku sebenar",
+        "fix": "Pembetulan / nota"
+      }
     }
   },
   "PasswordManager": {

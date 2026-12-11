@@ -753,11 +753,7 @@
       "inParent": "trong {parentTitle}",
       "untitled": "Không tiêu đề",
       "addSubPage": "Thêm trang con",
-      "delete": "Xóa",
-      "deleteConfirmTitle": "Xóa ghi chú?",
-      "deleteConfirmDescription": "Bạn có chắc muốn xóa \"{title}\"? Hành động này không thể hoàn tác.",
       "cancel": "Hủy",
-      "confirmDelete": "Xóa",
       "noteOptionsAria": "Tùy chọn ghi chú",
       "hideSidebarAria": "Ẩn thanh bên",
       "expand": "Mở rộng",
@@ -778,7 +774,13 @@
       "newNote": "Ghi chú mới",
       "importMd": "Nhập Markdown",
       "importTooLarge": "{name} lớn hơn 5 MB",
-      "deleteSubpages": "Trang con cũng sẽ bị xóa: {count}"
+      "trash": "Thùng rác",
+      "trashConfirmTitle": "Chuyển vào thùng rác?",
+      "trashConfirmDescription": "\"{title}\" sẽ vào thùng rác. Bạn có thể khôi phục từ đó.",
+      "subpagesToTrash": "Trang con đi cùng: {count}",
+      "moveToTrash": "Chuyển vào thùng rác",
+      "movedToTrash": "Đã chuyển vào thùng rác",
+      "undo": "Hoàn tác"
     },
     "editor": {
       "emptyState": "Chọn ghi chú hoặc tạo mới để bắt đầu.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Chọn mẫu",
       "noSuchNote": "Không có ghi chú tên “{title}”",
       "placeholder": "Viết gì đó, nhấn / để xem lệnh, ⌘-nhấp [[Tiêu đề]] để mở ghi chú",
-      "notSaved": "Chưa lưu. Nhấn Lưu để thử lại"
+      "notSaved": "Chưa lưu. Nhấn Lưu để thử lại",
+      "templateApplied": "Đã áp dụng mẫu",
+      "undo": "Hoàn tác"
     },
     "context": {
       "defaultTitle": "Không tiêu đề",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Tìm nơi đến…",
       "root": "Cấp cao nhất",
       "noMatches": "Không có kết quả"
+    },
+    "trash": {
+      "title": "Thùng rác",
+      "description": "Ghi chú đã xóa nằm ở đây cho đến khi bạn xóa vĩnh viễn.",
+      "empty": "Thùng rác trống",
+      "deletedOn": "Đã xóa {date}",
+      "subPages": "Trang con: {count}",
+      "restore": "Khôi phục",
+      "deleteForever": "Xóa vĩnh viễn",
+      "confirmDeleteForever": "Xóa vĩnh viễn",
+      "emptyTrash": "Dọn sạch thùng rác",
+      "confirmEmpty": "Có, dọn sạch",
+      "loadFailed": "Không thể tải thùng rác"
+    },
+    "templates": {
+      "blank": {
+        "label": "Trống",
+        "description": "Bắt đầu từ đầu"
+      },
+      "meeting": {
+        "label": "Biên bản họp",
+        "description": "Người tham dự, chương trình, việc cần làm"
+      },
+      "daily": {
+        "label": "Nhật ký",
+        "description": "Mục tiêu, ghi chú, suy ngẫm"
+      },
+      "bug": {
+        "label": "Báo cáo lỗi",
+        "description": "Tóm tắt, các bước, kỳ vọng và thực tế"
+      },
+      "headings": {
+        "attendees": "Người tham dự",
+        "agenda": "Chương trình",
+        "notes": "Ghi chú",
+        "actionItems": "Việc cần làm",
+        "goals": "Mục tiêu hôm nay",
+        "reflection": "Suy ngẫm",
+        "summary": "Tóm tắt",
+        "steps": "Các bước tái hiện",
+        "expected": "Hành vi mong đợi",
+        "actual": "Hành vi thực tế",
+        "fix": "Cách sửa / ghi chú"
+      }
     }
   },
   "PasswordManager": {

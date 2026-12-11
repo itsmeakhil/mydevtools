@@ -753,11 +753,7 @@
       "inParent": "tra {parentTitle}",
       "untitled": "Senza titolo",
       "addSubPage": "Aggiungi sottopagina",
-      "delete": "Eliminare",
-      "deleteConfirmTitle": "Eliminare la nota?",
-      "deleteConfirmDescription": "Sei sicuro di voler eliminare \"{title}\"? Questa azione non può essere annullata.",
       "cancel": "Cancellare",
-      "confirmDelete": "Eliminare",
       "noteOptionsAria": "Opzioni della nota",
       "hideSidebarAria": "Nascondi barra laterale",
       "expand": "Espandi",
@@ -778,7 +774,13 @@
       "newNote": "Nuova nota",
       "importMd": "Importa Markdown",
       "importTooLarge": "{name} supera i 5 MB",
-      "deleteSubpages": "Sottopagine che verranno eliminate: {count}"
+      "trash": "Cestino",
+      "trashConfirmTitle": "Spostare nel cestino?",
+      "trashConfirmDescription": "\"{title}\" va nel cestino. Puoi ripristinarla da lì.",
+      "subpagesToTrash": "Sottopagine che la seguono: {count}",
+      "moveToTrash": "Sposta nel cestino",
+      "movedToTrash": "Spostata nel cestino",
+      "undo": "Annulla"
     },
     "editor": {
       "emptyState": "Seleziona una nota o creane una nuova per iniziare.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Scegli un modello",
       "noSuchNote": "Nessuna nota intitolata “{title}”",
       "placeholder": "Scrivi qualcosa, premi / per i comandi, ⌘-clic su [[Titolo]] per aprire una nota",
-      "notSaved": "Non salvato. Fai clic su Salva per riprovare"
+      "notSaved": "Non salvato. Fai clic su Salva per riprovare",
+      "templateApplied": "Modello applicato",
+      "undo": "Annulla"
     },
     "context": {
       "defaultTitle": "Senza titolo",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Cerca destinazione…",
       "root": "Livello principale",
       "noMatches": "Nessun risultato"
+    },
+    "trash": {
+      "title": "Cestino",
+      "description": "Le note eliminate restano qui finché non le elimini definitivamente.",
+      "empty": "Il cestino è vuoto",
+      "deletedOn": "Eliminata il {date}",
+      "subPages": "Sottopagine: {count}",
+      "restore": "Ripristina",
+      "deleteForever": "Elimina definitivamente",
+      "confirmDeleteForever": "Elimina definitivamente",
+      "emptyTrash": "Svuota cestino",
+      "confirmEmpty": "Sì, svuota il cestino",
+      "loadFailed": "Impossibile caricare il cestino"
+    },
+    "templates": {
+      "blank": {
+        "label": "Vuoto",
+        "description": "Parti da zero"
+      },
+      "meeting": {
+        "label": "Note di riunione",
+        "description": "Partecipanti, ordine del giorno, azioni"
+      },
+      "daily": {
+        "label": "Diario",
+        "description": "Obiettivi, note, riflessione"
+      },
+      "bug": {
+        "label": "Segnalazione bug",
+        "description": "Riepilogo, passaggi, atteso e reale"
+      },
+      "headings": {
+        "attendees": "Partecipanti",
+        "agenda": "Ordine del giorno",
+        "notes": "Note",
+        "actionItems": "Azioni",
+        "goals": "Obiettivi di oggi",
+        "reflection": "Riflessione",
+        "summary": "Riepilogo",
+        "steps": "Passaggi per riprodurre",
+        "expected": "Comportamento atteso",
+        "actual": "Comportamento reale",
+        "fix": "Correzione / note"
+      }
     }
   },
   "PasswordManager": {

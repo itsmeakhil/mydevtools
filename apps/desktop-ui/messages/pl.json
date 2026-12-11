@@ -753,11 +753,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Untitled",
       "addSubPage": "Add sub-page",
-      "delete": "Delete",
-      "deleteConfirmTitle": "Delete note?",
-      "deleteConfirmDescription": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
       "cancel": "Cancel",
-      "confirmDelete": "Delete",
       "noteOptionsAria": "Note options",
       "hideSidebarAria": "Ukryj pasek boczny",
       "expand": "Rozwiń",
@@ -778,7 +774,13 @@
       "newNote": "Nowa notatka",
       "importMd": "Importuj Markdown",
       "importTooLarge": "{name} jest większy niż 5 MB",
-      "deleteSubpages": "Podstrony, które też zostaną usunięte: {count}"
+      "trash": "Kosz",
+      "trashConfirmTitle": "Przenieść do kosza?",
+      "trashConfirmDescription": "„{title}” trafi do kosza. Możesz ją stamtąd przywrócić.",
+      "subpagesToTrash": "Podstrony, które zostaną przeniesione: {count}",
+      "moveToTrash": "Przenieś do kosza",
+      "movedToTrash": "Przeniesiono do kosza",
+      "undo": "Cofnij"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Wybierz szablon",
       "noSuchNote": "Brak notatki o tytule „{title}”",
       "placeholder": "Napisz coś, naciśnij / po polecenia, ⌘-kliknij [[Tytuł]], aby otworzyć notatkę",
-      "notSaved": "Nie zapisano. Kliknij Zapisz, aby spróbować ponownie"
+      "notSaved": "Nie zapisano. Kliknij Zapisz, aby spróbować ponownie",
+      "templateApplied": "Zastosowano szablon",
+      "undo": "Cofnij"
     },
     "context": {
       "defaultTitle": "Untitled",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Szukaj miejsca docelowego…",
       "root": "Najwyższy poziom",
       "noMatches": "Brak wyników"
+    },
+    "trash": {
+      "title": "Kosz",
+      "description": "Usunięte notatki zostają tutaj, dopóki nie usuniesz ich na stałe.",
+      "empty": "Kosz jest pusty",
+      "deletedOn": "Usunięto {date}",
+      "subPages": "Podstrony: {count}",
+      "restore": "Przywróć",
+      "deleteForever": "Usuń na stałe",
+      "confirmDeleteForever": "Usuń na stałe",
+      "emptyTrash": "Opróżnij kosz",
+      "confirmEmpty": "Tak, opróżnij kosz",
+      "loadFailed": "Nie udało się wczytać kosza"
+    },
+    "templates": {
+      "blank": {
+        "label": "Pusta",
+        "description": "Zacznij od zera"
+      },
+      "meeting": {
+        "label": "Notatki ze spotkania",
+        "description": "Uczestnicy, agenda, zadania"
+      },
+      "daily": {
+        "label": "Dziennik",
+        "description": "Cele, notatki, refleksja"
+      },
+      "bug": {
+        "label": "Zgłoszenie błędu",
+        "description": "Podsumowanie, kroki, oczekiwane i rzeczywiste"
+      },
+      "headings": {
+        "attendees": "Uczestnicy",
+        "agenda": "Agenda",
+        "notes": "Notatki",
+        "actionItems": "Zadania",
+        "goals": "Cele na dziś",
+        "reflection": "Refleksja",
+        "summary": "Podsumowanie",
+        "steps": "Kroki do odtworzenia",
+        "expected": "Oczekiwane zachowanie",
+        "actual": "Rzeczywiste zachowanie",
+        "fix": "Poprawka / notatki"
+      }
     }
   },
   "PasswordManager": {

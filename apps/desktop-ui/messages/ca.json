@@ -753,11 +753,7 @@
       "inParent": "a {parentTitle}",
       "untitled": "Sense títol",
       "addSubPage": "Afegeix subpàgina",
-      "delete": "Elimina",
-      "deleteConfirmTitle": "Vols eliminar la nota?",
-      "deleteConfirmDescription": "Segur que vols eliminar «{title}»? Aquesta acció no es pot desfer.",
       "cancel": "Cancel·la",
-      "confirmDelete": "Elimina",
       "noteOptionsAria": "Opcions de la nota",
       "hideSidebarAria": "Amaga la barra lateral",
       "expand": "Desplega",
@@ -778,7 +774,13 @@
       "newNote": "Nota nova",
       "importMd": "Importa Markdown",
       "importTooLarge": "{name} supera els 5 MB",
-      "deleteSubpages": "Subpàgines que també se suprimiran: {count}"
+      "trash": "Paperera",
+      "trashConfirmTitle": "Moure a la paperera?",
+      "trashConfirmDescription": "\"{title}\" va a la paperera. La pots restaurar des d'allà.",
+      "subpagesToTrash": "Subpàgines que hi van: {count}",
+      "moveToTrash": "Mou a la paperera",
+      "movedToTrash": "Mogut a la paperera",
+      "undo": "Desfés"
     },
     "editor": {
       "emptyState": "Selecciona una nota o crea'n una de nova per començar.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Tria una plantilla",
       "noSuchNote": "No hi ha cap nota titulada “{title}”",
       "placeholder": "Escriu alguna cosa, prem / per a ordres, ⌘-clic a [[Títol]] per obrir una nota",
-      "notSaved": "No s'ha desat. Fes clic a Desa per tornar-ho a provar"
+      "notSaved": "No s'ha desat. Fes clic a Desa per tornar-ho a provar",
+      "templateApplied": "Plantilla aplicada",
+      "undo": "Desfés"
     },
     "context": {
       "defaultTitle": "Sense títol",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Cerca la destinació…",
       "root": "Nivell superior",
       "noMatches": "Sense resultats"
+    },
+    "trash": {
+      "title": "Paperera",
+      "description": "Les notes suprimides es queden aquí fins que les suprimeixis definitivament.",
+      "empty": "La paperera és buida",
+      "deletedOn": "Suprimida el {date}",
+      "subPages": "Subpàgines: {count}",
+      "restore": "Restaura",
+      "deleteForever": "Suprimeix definitivament",
+      "confirmDeleteForever": "Suprimeix definitivament",
+      "emptyTrash": "Buida la paperera",
+      "confirmEmpty": "Sí, buida la paperera",
+      "loadFailed": "No s'ha pogut carregar la paperera"
+    },
+    "templates": {
+      "blank": {
+        "label": "En blanc",
+        "description": "Comença de zero"
+      },
+      "meeting": {
+        "label": "Notes de reunió",
+        "description": "Assistents, ordre del dia, accions"
+      },
+      "daily": {
+        "label": "Diari",
+        "description": "Objectius, notes, reflexió"
+      },
+      "bug": {
+        "label": "Informe d'error",
+        "description": "Resum, passos, esperat i real"
+      },
+      "headings": {
+        "attendees": "Assistents",
+        "agenda": "Ordre del dia",
+        "notes": "Notes",
+        "actionItems": "Accions",
+        "goals": "Objectius d'avui",
+        "reflection": "Reflexió",
+        "summary": "Resum",
+        "steps": "Passos per reproduir-ho",
+        "expected": "Comportament esperat",
+        "actual": "Comportament real",
+        "fix": "Solució / notes"
+      }
     }
   },
   "PasswordManager": {

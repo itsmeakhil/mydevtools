@@ -753,11 +753,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Sonder titel",
       "addSubPage": "Voeg subbladsy by",
-      "delete": "Vee uit",
-      "deleteConfirmTitle": "Vee nota uit?",
-      "deleteConfirmDescription": "Is jy seker jy wil \"{title}\" uitvee? Hierdie aksie kan nie ongedaan gemaak word nie.",
       "cancel": "Kanselleer",
-      "confirmDelete": "Vee uit",
       "noteOptionsAria": "Nota-opsies",
       "hideSidebarAria": "Versteek sypaneel",
       "expand": "Vou oop",
@@ -778,7 +774,13 @@
       "newNote": "Nuwe nota",
       "importMd": "Voer Markdown in",
       "importTooLarge": "{name} is groter as 5 MB",
-      "deleteSubpages": "Subbladsye wat ook uitgevee sal word: {count}"
+      "trash": "Asblik",
+      "trashConfirmTitle": "Skuif na asblik?",
+      "trashConfirmDescription": "\"{title}\" gaan na die asblik. Jy kan dit daarvandaan herstel.",
+      "subpagesToTrash": "Subbladsye wat saamgaan: {count}",
+      "moveToTrash": "Skuif na asblik",
+      "movedToTrash": "Na asblik geskuif",
+      "undo": "Ontdoen"
     },
     "editor": {
       "emptyState": "Kies 'n nota of skep 'n nuwe een om te begin.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Kies 'n sjabloon",
       "noSuchNote": "Geen nota getiteld “{title}” nie",
       "placeholder": "Skryf iets, druk / vir opdragte, ⌘-klik [[Titel]] om 'n nota oop te maak",
-      "notSaved": "Nie gestoor nie. Klik Stoor om weer te probeer"
+      "notSaved": "Nie gestoor nie. Klik Stoor om weer te probeer",
+      "templateApplied": "Sjabloon toegepas",
+      "undo": "Ontdoen"
     },
     "context": {
       "defaultTitle": "Sonder titel",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Soek bestemming…",
       "root": "Boonste vlak",
       "noMatches": "Geen resultate"
+    },
+    "trash": {
+      "title": "Asblik",
+      "description": "Geskrapte notas bly hier totdat jy hulle permanent skrap.",
+      "empty": "Asblik is leeg",
+      "deletedOn": "Geskrap {date}",
+      "subPages": "Subbladsye: {count}",
+      "restore": "Herstel",
+      "deleteForever": "Skrap permanent",
+      "confirmDeleteForever": "Skrap permanent",
+      "emptyTrash": "Maak asblik leeg",
+      "confirmEmpty": "Ja, maak asblik leeg",
+      "loadFailed": "Kon nie die asblik laai nie"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leeg",
+        "description": "Begin van voor af"
+      },
+      "meeting": {
+        "label": "Vergadernotas",
+        "description": "Deelnemers, agenda, aksiepunte"
+      },
+      "daily": {
+        "label": "Daaglikse joernaal",
+        "description": "Doelwitte, notas, nadenke"
+      },
+      "bug": {
+        "label": "Foutverslag",
+        "description": "Opsomming, stappe, verwag en werklik"
+      },
+      "headings": {
+        "attendees": "Deelnemers",
+        "agenda": "Agenda",
+        "notes": "Notas",
+        "actionItems": "Aksiepunte",
+        "goals": "Vandag se doelwitte",
+        "reflection": "Nadenke",
+        "summary": "Opsomming",
+        "steps": "Stappe om te herhaal",
+        "expected": "Verwagte gedrag",
+        "actual": "Werklike gedrag",
+        "fix": "Oplossing / notas"
+      }
     }
   },
   "PasswordManager": {

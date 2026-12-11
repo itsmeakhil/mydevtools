@@ -753,11 +753,7 @@
       "inParent": "di {parentTitle}",
       "untitled": "Tanpa judul",
       "addSubPage": "Tambahkan sub - halaman",
-      "delete": "Hapus ",
-      "deleteConfirmTitle": "Hapus catatan",
-      "deleteConfirmDescription": "Anda yakin ingin menghapus \"{title}\"? Tindakan ini tidak dapat dibatalkan.",
       "cancel": "Batalkan",
-      "confirmDelete": "Hapus ",
       "noteOptionsAria": "Opsi catatan",
       "hideSidebarAria": "Sembunyikan bilah samping",
       "expand": "Bentangkan",
@@ -778,7 +774,13 @@
       "newNote": "Catatan baru",
       "importMd": "Impor Markdown",
       "importTooLarge": "{name} lebih besar dari 5 MB",
-      "deleteSubpages": "Subhalaman yang juga akan dihapus: {count}"
+      "trash": "Sampah",
+      "trashConfirmTitle": "Pindahkan ke Sampah?",
+      "trashConfirmDescription": "\"{title}\" dipindahkan ke Sampah. Anda dapat memulihkannya dari sana.",
+      "subpagesToTrash": "Subhalaman yang ikut: {count}",
+      "moveToTrash": "Pindahkan ke Sampah",
+      "movedToTrash": "Dipindahkan ke Sampah",
+      "undo": "Urungkan"
     },
     "editor": {
       "emptyState": "Pilih catatan atau buat catatan baru untuk memulai.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Pilih templat",
       "noSuchNote": "Tidak ada catatan berjudul “{title}”",
       "placeholder": "Tulis sesuatu, tekan / untuk perintah, ⌘-klik [[Judul]] untuk membuka catatan",
-      "notSaved": "Belum tersimpan. Klik Simpan untuk mencoba lagi"
+      "notSaved": "Belum tersimpan. Klik Simpan untuk mencoba lagi",
+      "templateApplied": "Templat diterapkan",
+      "undo": "Urungkan"
     },
     "context": {
       "defaultTitle": "Tanpa judul",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Cari tujuan…",
       "root": "Tingkat teratas",
       "noMatches": "Tidak ada hasil"
+    },
+    "trash": {
+      "title": "Sampah",
+      "description": "Catatan yang dihapus tetap di sini sampai Anda menghapusnya permanen.",
+      "empty": "Sampah kosong",
+      "deletedOn": "Dihapus {date}",
+      "subPages": "Subhalaman: {count}",
+      "restore": "Pulihkan",
+      "deleteForever": "Hapus permanen",
+      "confirmDeleteForever": "Hapus permanen",
+      "emptyTrash": "Kosongkan Sampah",
+      "confirmEmpty": "Ya, kosongkan Sampah",
+      "loadFailed": "Gagal memuat Sampah"
+    },
+    "templates": {
+      "blank": {
+        "label": "Kosong",
+        "description": "Mulai dari awal"
+      },
+      "meeting": {
+        "label": "Catatan rapat",
+        "description": "Peserta, agenda, tindak lanjut"
+      },
+      "daily": {
+        "label": "Jurnal harian",
+        "description": "Tujuan, catatan, refleksi"
+      },
+      "bug": {
+        "label": "Laporan bug",
+        "description": "Ringkasan, langkah, harapan dan kenyataan"
+      },
+      "headings": {
+        "attendees": "Peserta",
+        "agenda": "Agenda",
+        "notes": "Catatan",
+        "actionItems": "Tindak lanjut",
+        "goals": "Tujuan hari ini",
+        "reflection": "Refleksi",
+        "summary": "Ringkasan",
+        "steps": "Langkah reproduksi",
+        "expected": "Perilaku yang diharapkan",
+        "actual": "Perilaku sebenarnya",
+        "fix": "Perbaikan / catatan"
+      }
     }
   },
   "PasswordManager": {

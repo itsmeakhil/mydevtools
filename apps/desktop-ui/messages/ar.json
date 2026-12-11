@@ -753,11 +753,7 @@
       "inParent": "في {parentTitle}",
       "untitled": "بدون عنوان",
       "addSubPage": "إضافة صفحة فرعية",
-      "delete": "حذف",
-      "deleteConfirmTitle": "حذف الملاحظة؟",
-      "deleteConfirmDescription": "هل تريد حذف \"{title}\"؟ لا يمكن التراجع عن هذا الإجراء.",
       "cancel": "إلغاء",
-      "confirmDelete": "حذف",
       "noteOptionsAria": "خيارات الملاحظة",
       "hideSidebarAria": "إخفاء الشريط الجانبي",
       "expand": "توسيع",
@@ -778,7 +774,13 @@
       "newNote": "ملاحظة جديدة",
       "importMd": "استيراد Markdown",
       "importTooLarge": "{name} أكبر من 5 ميغابايت",
-      "deleteSubpages": "الصفحات الفرعية التي ستُحذف أيضًا: {count}"
+      "trash": "سلة المهملات",
+      "trashConfirmTitle": "نقل إلى سلة المهملات؟",
+      "trashConfirmDescription": "ستنتقل \"{title}\" إلى سلة المهملات. يمكنك استعادتها من هناك.",
+      "subpagesToTrash": "الصفحات الفرعية التي ستنتقل معها: {count}",
+      "moveToTrash": "نقل إلى سلة المهملات",
+      "movedToTrash": "نُقلت إلى سلة المهملات",
+      "undo": "تراجع"
     },
     "editor": {
       "emptyState": "اختر ملاحظة أو أنشئ ملاحظة جديدة للبدء.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "اختر قالبًا",
       "noSuchNote": "لا توجد ملاحظة بعنوان «{title}»",
       "placeholder": "اكتب شيئًا، اضغط / للأوامر، ⌘ مع النقر على [[العنوان]] لفتح ملاحظة",
-      "notSaved": "لم يتم الحفظ. انقر على حفظ لإعادة المحاولة"
+      "notSaved": "لم يتم الحفظ. انقر على حفظ لإعادة المحاولة",
+      "templateApplied": "طُبّق القالب",
+      "undo": "تراجع"
     },
     "context": {
       "defaultTitle": "بدون عنوان",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "ابحث عن الوجهة…",
       "root": "المستوى الأعلى",
       "noMatches": "لا توجد نتائج"
+    },
+    "trash": {
+      "title": "سلة المهملات",
+      "description": "تبقى الملاحظات المحذوفة هنا حتى تحذفها نهائيًا.",
+      "empty": "سلة المهملات فارغة",
+      "deletedOn": "حُذفت {date}",
+      "subPages": "الصفحات الفرعية: {count}",
+      "restore": "استعادة",
+      "deleteForever": "حذف نهائي",
+      "confirmDeleteForever": "حذف نهائي",
+      "emptyTrash": "إفراغ سلة المهملات",
+      "confirmEmpty": "نعم، أفرغ سلة المهملات",
+      "loadFailed": "تعذّر تحميل سلة المهملات"
+    },
+    "templates": {
+      "blank": {
+        "label": "فارغ",
+        "description": "ابدأ من الصفر"
+      },
+      "meeting": {
+        "label": "ملاحظات اجتماع",
+        "description": "الحضور، جدول الأعمال، المهام"
+      },
+      "daily": {
+        "label": "يوميات",
+        "description": "الأهداف، الملاحظات، التأمل"
+      },
+      "bug": {
+        "label": "تقرير خطأ",
+        "description": "الملخص، الخطوات، المتوقع والفعلي"
+      },
+      "headings": {
+        "attendees": "الحضور",
+        "agenda": "جدول الأعمال",
+        "notes": "ملاحظات",
+        "actionItems": "المهام",
+        "goals": "أهداف اليوم",
+        "reflection": "تأمل",
+        "summary": "الملخص",
+        "steps": "خطوات إعادة الإنتاج",
+        "expected": "السلوك المتوقع",
+        "actual": "السلوك الفعلي",
+        "fix": "الإصلاح / ملاحظات"
+      }
     }
   },
   "PasswordManager": {

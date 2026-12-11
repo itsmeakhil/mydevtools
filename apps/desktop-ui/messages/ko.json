@@ -753,11 +753,7 @@
       "inParent": "{parentTitle} 안에",
       "untitled": "제목 없음",
       "addSubPage": "하위 페이지 추가",
-      "delete": "삭제",
-      "deleteConfirmTitle": "메모를 삭제하시겠습니까?",
-      "deleteConfirmDescription": "\"{title}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
       "cancel": "취소",
-      "confirmDelete": "삭제",
       "noteOptionsAria": "메모 옵션",
       "hideSidebarAria": "사이드바 숨기기",
       "expand": "펼치기",
@@ -778,7 +774,13 @@
       "newNote": "새 노트",
       "importMd": "Markdown 가져오기",
       "importTooLarge": "{name}이(가) 5MB를 초과합니다",
-      "deleteSubpages": "함께 삭제되는 하위 페이지: {count}"
+      "trash": "휴지통",
+      "trashConfirmTitle": "휴지통으로 이동할까요?",
+      "trashConfirmDescription": "\"{title}\"이(가) 휴지통으로 이동합니다. 휴지통에서 복원할 수 있습니다.",
+      "subpagesToTrash": "함께 이동하는 하위 페이지: {count}",
+      "moveToTrash": "휴지통으로 이동",
+      "movedToTrash": "휴지통으로 이동됨",
+      "undo": "실행 취소"
     },
     "editor": {
       "emptyState": "메모를 선택하거나 새로 만들어 시작하세요.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "템플릿 선택",
       "noSuchNote": "“{title}” 제목의 노트가 없습니다",
       "placeholder": "내용을 입력하세요. / 로 명령, [[제목]]을 ⌘-클릭하면 노트가 열립니다",
-      "notSaved": "저장되지 않았습니다. 저장을 눌러 다시 시도하세요"
+      "notSaved": "저장되지 않았습니다. 저장을 눌러 다시 시도하세요",
+      "templateApplied": "템플릿 적용됨",
+      "undo": "실행 취소"
     },
     "context": {
       "defaultTitle": "제목 없음",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "대상 검색…",
       "root": "최상위",
       "noMatches": "결과 없음"
+    },
+    "trash": {
+      "title": "휴지통",
+      "description": "삭제한 노트는 영구 삭제할 때까지 여기에 남아 있습니다.",
+      "empty": "휴지통이 비어 있습니다",
+      "deletedOn": "{date}에 삭제됨",
+      "subPages": "하위 페이지: {count}",
+      "restore": "복원",
+      "deleteForever": "영구 삭제",
+      "confirmDeleteForever": "영구 삭제",
+      "emptyTrash": "휴지통 비우기",
+      "confirmEmpty": "예, 휴지통 비우기",
+      "loadFailed": "휴지통을 불러오지 못했습니다"
+    },
+    "templates": {
+      "blank": {
+        "label": "빈 페이지",
+        "description": "처음부터 시작"
+      },
+      "meeting": {
+        "label": "회의록",
+        "description": "참석자, 안건, 할 일"
+      },
+      "daily": {
+        "label": "일기",
+        "description": "목표, 메모, 회고"
+      },
+      "bug": {
+        "label": "버그 보고",
+        "description": "요약, 단계, 예상 및 실제"
+      },
+      "headings": {
+        "attendees": "참석자",
+        "agenda": "안건",
+        "notes": "메모",
+        "actionItems": "할 일",
+        "goals": "오늘의 목표",
+        "reflection": "회고",
+        "summary": "요약",
+        "steps": "재현 단계",
+        "expected": "예상 동작",
+        "actual": "실제 동작",
+        "fix": "수정 / 메모"
+      }
     }
   },
   "PasswordManager": {

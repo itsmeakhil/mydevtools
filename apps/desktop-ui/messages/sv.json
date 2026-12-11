@@ -753,11 +753,7 @@
       "inParent": "i {parentTitle}",
       "untitled": "Namnlös",
       "addSubPage": "Lägg till undersida",
-      "delete": "Ta bort",
-      "deleteConfirmTitle": "Ta bort anteckning?",
-      "deleteConfirmDescription": "Är du säker på att du vill ta bort \"{title}\"? Denna åtgärd kan inte ångras.",
       "cancel": "Avbryt",
-      "confirmDelete": "Ta bort",
       "noteOptionsAria": "Anteckningsalternativ",
       "hideSidebarAria": "Dölj sidopanel",
       "expand": "Expandera",
@@ -778,7 +774,13 @@
       "newNote": "Ny anteckning",
       "importMd": "Importera Markdown",
       "importTooLarge": "{name} är större än 5 MB",
-      "deleteSubpages": "Undersidor som också tas bort: {count}"
+      "trash": "Papperskorg",
+      "trashConfirmTitle": "Flytta till papperskorgen?",
+      "trashConfirmDescription": "”{title}” flyttas till papperskorgen. Du kan återställa den därifrån.",
+      "subpagesToTrash": "Undersidor som följer med: {count}",
+      "moveToTrash": "Flytta till papperskorgen",
+      "movedToTrash": "Flyttad till papperskorgen",
+      "undo": "Ångra"
     },
     "editor": {
       "emptyState": "Välj en anteckning eller skapa en ny för att komma igång.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Välj en mall",
       "noSuchNote": "Ingen anteckning med titeln ”{title}”",
       "placeholder": "Skriv något, tryck / för kommandon, ⌘-klicka på [[Titel]] för att öppna en anteckning",
-      "notSaved": "Inte sparat. Klicka på Spara för att försöka igen"
+      "notSaved": "Inte sparat. Klicka på Spara för att försöka igen",
+      "templateApplied": "Mall tillämpad",
+      "undo": "Ångra"
     },
     "context": {
       "defaultTitle": "Namnlös",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Sök mål…",
       "root": "Översta nivån",
       "noMatches": "Inga träffar"
+    },
+    "trash": {
+      "title": "Papperskorg",
+      "description": "Raderade anteckningar ligger kvar här tills du raderar dem permanent.",
+      "empty": "Papperskorgen är tom",
+      "deletedOn": "Raderad {date}",
+      "subPages": "Undersidor: {count}",
+      "restore": "Återställ",
+      "deleteForever": "Radera permanent",
+      "confirmDeleteForever": "Radera permanent",
+      "emptyTrash": "Töm papperskorgen",
+      "confirmEmpty": "Ja, töm papperskorgen",
+      "loadFailed": "Det gick inte att läsa in papperskorgen"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Börja från noll"
+      },
+      "meeting": {
+        "label": "Mötesanteckningar",
+        "description": "Deltagare, agenda, åtgärder"
+      },
+      "daily": {
+        "label": "Dagbok",
+        "description": "Mål, anteckningar, reflektion"
+      },
+      "bug": {
+        "label": "Felrapport",
+        "description": "Sammanfattning, steg, förväntat och faktiskt"
+      },
+      "headings": {
+        "attendees": "Deltagare",
+        "agenda": "Agenda",
+        "notes": "Anteckningar",
+        "actionItems": "Åtgärder",
+        "goals": "Dagens mål",
+        "reflection": "Reflektion",
+        "summary": "Sammanfattning",
+        "steps": "Steg för att återskapa",
+        "expected": "Förväntat beteende",
+        "actual": "Faktiskt beteende",
+        "fix": "Lösning / anteckningar"
+      }
     }
   },
   "PasswordManager": {

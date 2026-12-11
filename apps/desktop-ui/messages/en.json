@@ -758,11 +758,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Untitled",
       "addSubPage": "Add sub-page",
-      "delete": "Delete",
-      "deleteConfirmTitle": "Delete note?",
-      "deleteConfirmDescription": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
       "cancel": "Cancel",
-      "confirmDelete": "Delete",
       "noteOptionsAria": "Note options",
       "hideSidebarAria": "Hide sidebar",
       "expand": "Expand",
@@ -783,7 +779,13 @@
       "newNote": "New note",
       "importMd": "Import Markdown",
       "importTooLarge": "{name} is larger than 5 MB",
-      "deleteSubpages": "Sub-pages that will also be deleted: {count}"
+      "trash": "Trash",
+      "trashConfirmTitle": "Move to Trash?",
+      "trashConfirmDescription": "\"{title}\" goes to the Trash. You can restore it from there.",
+      "subpagesToTrash": "Sub-pages that go with it: {count}",
+      "moveToTrash": "Move to Trash",
+      "movedToTrash": "Moved to Trash",
+      "undo": "Undo"
     },
     "editor": {
       "emptyState": "Select a note or create a new one to get started.",
@@ -811,7 +813,9 @@
       "chooseTemplate": "Choose a template",
       "noSuchNote": "No note titled “{title}”",
       "placeholder": "Write something, press / for commands, ⌘-click [[Title]] to open a note",
-      "notSaved": "Not saved. Click Save to retry"
+      "notSaved": "Not saved. Click Save to retry",
+      "templateApplied": "Template applied",
+      "undo": "Undo"
     },
     "context": {
       "defaultTitle": "Untitled",
@@ -823,6 +827,50 @@
       "searchPlaceholder": "Search destination…",
       "root": "Top level",
       "noMatches": "No matches"
+    },
+    "trash": {
+      "title": "Trash",
+      "description": "Deleted notes stay here until you delete them for good.",
+      "empty": "Trash is empty",
+      "deletedOn": "Deleted {date}",
+      "subPages": "Sub-pages: {count}",
+      "restore": "Restore",
+      "deleteForever": "Delete forever",
+      "confirmDeleteForever": "Delete forever",
+      "emptyTrash": "Empty Trash",
+      "confirmEmpty": "Yes, empty Trash",
+      "loadFailed": "Could not load the Trash"
+    },
+    "templates": {
+      "blank": {
+        "label": "Blank",
+        "description": "Start from scratch"
+      },
+      "meeting": {
+        "label": "Meeting notes",
+        "description": "Attendees, agenda, action items"
+      },
+      "daily": {
+        "label": "Daily journal",
+        "description": "Goals, notes, reflection"
+      },
+      "bug": {
+        "label": "Bug report",
+        "description": "Summary, steps, expected and actual"
+      },
+      "headings": {
+        "attendees": "Attendees",
+        "agenda": "Agenda",
+        "notes": "Notes",
+        "actionItems": "Action items",
+        "goals": "Today's goals",
+        "reflection": "Reflection",
+        "summary": "Summary",
+        "steps": "Steps to reproduce",
+        "expected": "Expected behaviour",
+        "actual": "Actual behaviour",
+        "fix": "Fix / notes"
+      }
     }
   },
   "PasswordManager": {

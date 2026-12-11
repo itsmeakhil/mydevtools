@@ -753,11 +753,7 @@
       "inParent": "у {parentTitle}",
       "untitled": "Без назви",
       "addSubPage": "Додати підсторінку",
-      "delete": "Видалити",
-      "deleteConfirmTitle": "Видалити нотатку?",
-      "deleteConfirmDescription": "Ви впевнені, що хочете видалити \"{title}\"? Цю дію не можна скасувати.",
       "cancel": "Скасувати",
-      "confirmDelete": "Видалити",
       "noteOptionsAria": "Опції нотатки",
       "hideSidebarAria": "Приховати бічну панель",
       "expand": "Розгорнути",
@@ -778,7 +774,13 @@
       "newNote": "Нова нотатка",
       "importMd": "Імпорт Markdown",
       "importTooLarge": "{name} більше за 5 МБ",
-      "deleteSubpages": "Підсторінки, які також буде видалено: {count}"
+      "trash": "Кошик",
+      "trashConfirmTitle": "Перемістити в кошик?",
+      "trashConfirmDescription": "«{title}» потрапить у кошик. Звідти її можна відновити.",
+      "subpagesToTrash": "Підсторінки, які підуть разом: {count}",
+      "moveToTrash": "У кошик",
+      "movedToTrash": "Переміщено в кошик",
+      "undo": "Скасувати"
     },
     "editor": {
       "emptyState": "Оберіть нотатку або створіть нову, щоб почати.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Виберіть шаблон",
       "noSuchNote": "Немає нотатки з назвою «{title}»",
       "placeholder": "Напишіть щось, / — команди, ⌘-клік по [[Назва]] відкриває нотатку",
-      "notSaved": "Не збережено. Натисніть «Зберегти», щоб повторити"
+      "notSaved": "Не збережено. Натисніть «Зберегти», щоб повторити",
+      "templateApplied": "Шаблон застосовано",
+      "undo": "Скасувати"
     },
     "context": {
       "defaultTitle": "Без назви",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Пошук призначення…",
       "root": "Верхній рівень",
       "noMatches": "Немає збігів"
+    },
+    "trash": {
+      "title": "Кошик",
+      "description": "Видалені нотатки зберігаються тут, доки ви не видалите їх назавжди.",
+      "empty": "Кошик порожній",
+      "deletedOn": "Видалено {date}",
+      "subPages": "Підсторінки: {count}",
+      "restore": "Відновити",
+      "deleteForever": "Видалити назавжди",
+      "confirmDeleteForever": "Видалити назавжди",
+      "emptyTrash": "Очистити кошик",
+      "confirmEmpty": "Так, очистити кошик",
+      "loadFailed": "Не вдалося завантажити кошик"
+    },
+    "templates": {
+      "blank": {
+        "label": "Порожня",
+        "description": "Почати з нуля"
+      },
+      "meeting": {
+        "label": "Протокол зустрічі",
+        "description": "Учасники, порядок денний, завдання"
+      },
+      "daily": {
+        "label": "Щоденник",
+        "description": "Цілі, нотатки, підсумки дня"
+      },
+      "bug": {
+        "label": "Звіт про помилку",
+        "description": "Опис, кроки, очікуване й фактичне"
+      },
+      "headings": {
+        "attendees": "Учасники",
+        "agenda": "Порядок денний",
+        "notes": "Нотатки",
+        "actionItems": "Завдання",
+        "goals": "Цілі на сьогодні",
+        "reflection": "Підсумки дня",
+        "summary": "Опис",
+        "steps": "Кроки відтворення",
+        "expected": "Очікувана поведінка",
+        "actual": "Фактична поведінка",
+        "fix": "Виправлення / нотатки"
+      }
     }
   },
   "PasswordManager": {

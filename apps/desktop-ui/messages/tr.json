@@ -753,11 +753,7 @@
       "inParent": "{parentTitle} içinde",
       "untitled": "Başlıksız",
       "addSubPage": "Alt sayfa ekle",
-      "delete": "Sil",
-      "deleteConfirmTitle": "Not silinsin mi?",
-      "deleteConfirmDescription": "\"{title}\" notunu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
       "cancel": "İptal",
-      "confirmDelete": "Sil",
       "noteOptionsAria": "Not seçenekleri",
       "hideSidebarAria": "Kenar çubuğunu gizle",
       "expand": "Genişlet",
@@ -778,7 +774,13 @@
       "newNote": "Yeni not",
       "importMd": "Markdown içe aktar",
       "importTooLarge": "{name} 5 MB'tan büyük",
-      "deleteSubpages": "Birlikte silinecek alt sayfalar: {count}"
+      "trash": "Çöp kutusu",
+      "trashConfirmTitle": "Çöp kutusuna taşınsın mı?",
+      "trashConfirmDescription": "\"{title}\" çöp kutusuna gider. Oradan geri yükleyebilirsiniz.",
+      "subpagesToTrash": "Onunla giden alt sayfalar: {count}",
+      "moveToTrash": "Çöp kutusuna taşı",
+      "movedToTrash": "Çöp kutusuna taşındı",
+      "undo": "Geri al"
     },
     "editor": {
       "emptyState": "Başlamak için bir not seçin veya yeni bir not oluşturun.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Şablon seçin",
       "noSuchNote": "“{title}” başlıklı not yok",
       "placeholder": "Bir şeyler yazın, komutlar için / tuşuna basın, notu açmak için [[Başlık]] üzerine ⌘-tıklayın",
-      "notSaved": "Kaydedilmedi. Yeniden denemek için Kaydet'e tıklayın"
+      "notSaved": "Kaydedilmedi. Yeniden denemek için Kaydet'e tıklayın",
+      "templateApplied": "Şablon uygulandı",
+      "undo": "Geri al"
     },
     "context": {
       "defaultTitle": "Başlıksız",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Hedef ara…",
       "root": "En üst düzey",
       "noMatches": "Eşleşme yok"
+    },
+    "trash": {
+      "title": "Çöp kutusu",
+      "description": "Silinen notlar, kalıcı olarak silene kadar burada kalır.",
+      "empty": "Çöp kutusu boş",
+      "deletedOn": "Silindi: {date}",
+      "subPages": "Alt sayfalar: {count}",
+      "restore": "Geri yükle",
+      "deleteForever": "Kalıcı olarak sil",
+      "confirmDeleteForever": "Kalıcı olarak sil",
+      "emptyTrash": "Çöp kutusunu boşalt",
+      "confirmEmpty": "Evet, boşalt",
+      "loadFailed": "Çöp kutusu yüklenemedi"
+    },
+    "templates": {
+      "blank": {
+        "label": "Boş",
+        "description": "Sıfırdan başla"
+      },
+      "meeting": {
+        "label": "Toplantı notları",
+        "description": "Katılımcılar, gündem, aksiyonlar"
+      },
+      "daily": {
+        "label": "Günlük",
+        "description": "Hedefler, notlar, değerlendirme"
+      },
+      "bug": {
+        "label": "Hata raporu",
+        "description": "Özet, adımlar, beklenen ve gerçekleşen"
+      },
+      "headings": {
+        "attendees": "Katılımcılar",
+        "agenda": "Gündem",
+        "notes": "Notlar",
+        "actionItems": "Aksiyonlar",
+        "goals": "Bugünün hedefleri",
+        "reflection": "Değerlendirme",
+        "summary": "Özet",
+        "steps": "Yeniden oluşturma adımları",
+        "expected": "Beklenen davranış",
+        "actual": "Gerçekleşen davranış",
+        "fix": "Çözüm / notlar"
+      }
     }
   },
   "PasswordManager": {

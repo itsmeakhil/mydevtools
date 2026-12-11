@@ -753,11 +753,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Naamloos",
       "addSubPage": "Subpagina toevoegen",
-      "delete": "Verwijderen",
-      "deleteConfirmTitle": "Notitie verwijderen?",
-      "deleteConfirmDescription": "Weet je zeker dat je \"{title}\" wilt verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "cancel": "Annuleren",
-      "confirmDelete": "Verwijderen",
       "noteOptionsAria": "Notitieopties",
       "hideSidebarAria": "Zijbalk verbergen",
       "expand": "Uitvouwen",
@@ -778,7 +774,13 @@
       "newNote": "Nieuwe notitie",
       "importMd": "Markdown importeren",
       "importTooLarge": "{name} is groter dan 5 MB",
-      "deleteSubpages": "Subpagina's die ook worden verwijderd: {count}"
+      "trash": "Prullenbak",
+      "trashConfirmTitle": "Naar de prullenbak verplaatsen?",
+      "trashConfirmDescription": "\"{title}\" gaat naar de prullenbak. Je kunt hem daar herstellen.",
+      "subpagesToTrash": "Subpagina's die meegaan: {count}",
+      "moveToTrash": "Naar prullenbak",
+      "movedToTrash": "Naar de prullenbak verplaatst",
+      "undo": "Ongedaan maken"
     },
     "editor": {
       "emptyState": "Selecteer een notitie of maak een nieuwe aan om te beginnen.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Kies een sjabloon",
       "noSuchNote": "Geen notitie met de titel “{title}”",
       "placeholder": "Schrijf iets, druk op / voor opdrachten, ⌘-klik op [[Titel]] om een notitie te openen",
-      "notSaved": "Niet opgeslagen. Klik op Opslaan om het opnieuw te proberen"
+      "notSaved": "Niet opgeslagen. Klik op Opslaan om het opnieuw te proberen",
+      "templateApplied": "Sjabloon toegepast",
+      "undo": "Ongedaan maken"
     },
     "context": {
       "defaultTitle": "Naamloos",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Bestemming zoeken…",
       "root": "Hoogste niveau",
       "noMatches": "Geen resultaten"
+    },
+    "trash": {
+      "title": "Prullenbak",
+      "description": "Verwijderde notities blijven hier tot je ze definitief verwijdert.",
+      "empty": "De prullenbak is leeg",
+      "deletedOn": "Verwijderd op {date}",
+      "subPages": "Subpagina's: {count}",
+      "restore": "Herstellen",
+      "deleteForever": "Definitief verwijderen",
+      "confirmDeleteForever": "Definitief verwijderen",
+      "emptyTrash": "Prullenbak legen",
+      "confirmEmpty": "Ja, prullenbak legen",
+      "loadFailed": "Kan de prullenbak niet laden"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leeg",
+        "description": "Begin bij nul"
+      },
+      "meeting": {
+        "label": "Vergadernotities",
+        "description": "Deelnemers, agenda, actiepunten"
+      },
+      "daily": {
+        "label": "Dagboek",
+        "description": "Doelen, notities, reflectie"
+      },
+      "bug": {
+        "label": "Bugrapport",
+        "description": "Samenvatting, stappen, verwacht en werkelijk"
+      },
+      "headings": {
+        "attendees": "Deelnemers",
+        "agenda": "Agenda",
+        "notes": "Notities",
+        "actionItems": "Actiepunten",
+        "goals": "Doelen voor vandaag",
+        "reflection": "Reflectie",
+        "summary": "Samenvatting",
+        "steps": "Stappen om te reproduceren",
+        "expected": "Verwacht gedrag",
+        "actual": "Werkelijk gedrag",
+        "fix": "Oplossing / notities"
+      }
     }
   },
   "PasswordManager": {

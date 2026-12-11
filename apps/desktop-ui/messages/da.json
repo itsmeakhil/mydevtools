@@ -753,11 +753,7 @@
       "inParent": "i {parentTitle}",
       "untitled": "Uden titel",
       "addSubPage": "Tilføj underside",
-      "delete": "Slet",
-      "deleteConfirmTitle": "Slet note?",
-      "deleteConfirmDescription": "Er du sikker på, at du vil slette \"{title}\"? Denne handling kan ikke fortrydes.",
       "cancel": "Ophæve",
-      "confirmDelete": "Slet",
       "noteOptionsAria": "Bemærk muligheder",
       "hideSidebarAria": "Skjul sidepanel",
       "expand": "Udvid",
@@ -778,7 +774,13 @@
       "newNote": "Ny note",
       "importMd": "Importér Markdown",
       "importTooLarge": "{name} er større end 5 MB",
-      "deleteSubpages": "Undersider, der også slettes: {count}"
+      "trash": "Papirkurv",
+      "trashConfirmTitle": "Flyt til papirkurven?",
+      "trashConfirmDescription": "\"{title}\" flyttes til papirkurven. Du kan gendanne den derfra.",
+      "subpagesToTrash": "Undersider der følger med: {count}",
+      "moveToTrash": "Flyt til papirkurven",
+      "movedToTrash": "Flyttet til papirkurven",
+      "undo": "Fortryd"
     },
     "editor": {
       "emptyState": "Vælg en note, eller opret en ny for at komme i gang.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Vælg en skabelon",
       "noSuchNote": "Ingen note med titlen “{title}”",
       "placeholder": "Skriv noget, tryk / for kommandoer, ⌘-klik på [[Titel]] for at åbne en note",
-      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen"
+      "notSaved": "Ikke gemt. Klik på Gem for at prøve igen",
+      "templateApplied": "Skabelon anvendt",
+      "undo": "Fortryd"
     },
     "context": {
       "defaultTitle": "Uden titel",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Søg efter destination…",
       "root": "Øverste niveau",
       "noMatches": "Ingen resultater"
+    },
+    "trash": {
+      "title": "Papirkurv",
+      "description": "Slettede noter bliver her, til du sletter dem permanent.",
+      "empty": "Papirkurven er tom",
+      "deletedOn": "Slettet {date}",
+      "subPages": "Undersider: {count}",
+      "restore": "Gendan",
+      "deleteForever": "Slet permanent",
+      "confirmDeleteForever": "Slet permanent",
+      "emptyTrash": "Tøm papirkurven",
+      "confirmEmpty": "Ja, tøm papirkurven",
+      "loadFailed": "Papirkurven kunne ikke indlæses"
+    },
+    "templates": {
+      "blank": {
+        "label": "Tom",
+        "description": "Start fra bunden"
+      },
+      "meeting": {
+        "label": "Mødenoter",
+        "description": "Deltagere, dagsorden, opgaver"
+      },
+      "daily": {
+        "label": "Dagbog",
+        "description": "Mål, noter, refleksion"
+      },
+      "bug": {
+        "label": "Fejlrapport",
+        "description": "Resumé, trin, forventet og faktisk"
+      },
+      "headings": {
+        "attendees": "Deltagere",
+        "agenda": "Dagsorden",
+        "notes": "Noter",
+        "actionItems": "Opgaver",
+        "goals": "Dagens mål",
+        "reflection": "Refleksion",
+        "summary": "Resumé",
+        "steps": "Trin til genskabelse",
+        "expected": "Forventet adfærd",
+        "actual": "Faktisk adfærd",
+        "fix": "Rettelse / noter"
+      }
     }
   },
   "PasswordManager": {

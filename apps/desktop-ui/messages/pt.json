@@ -753,11 +753,7 @@
       "inParent": "em {parentTitle}",
       "untitled": "Sem Título",
       "addSubPage": "Adicionar subpágina",
-      "delete": "Eliminar",
-      "deleteConfirmTitle": "Eliminar nota?",
-      "deleteConfirmDescription": "Tens a certeza de que queres eliminar \"{title}\"? Esta ação não pode ser anulada.",
       "cancel": "Cancelar",
-      "confirmDelete": "Eliminar",
       "noteOptionsAria": "Opções da nota",
       "hideSidebarAria": "Ocultar barra lateral",
       "expand": "Expandir",
@@ -778,7 +774,13 @@
       "newNote": "Nova nota",
       "importMd": "Importar Markdown",
       "importTooLarge": "{name} tem mais de 5 MB",
-      "deleteSubpages": "Subpáginas que também serão eliminadas: {count}"
+      "trash": "Lixo",
+      "trashConfirmTitle": "Mover para o lixo?",
+      "trashConfirmDescription": "\"{title}\" vai para o lixo. Pode restaurá-la a partir daí.",
+      "subpagesToTrash": "Subpáginas que vão junto: {count}",
+      "moveToTrash": "Mover para o lixo",
+      "movedToTrash": "Movida para o lixo",
+      "undo": "Anular"
     },
     "editor": {
       "emptyState": "Seleciona uma nota ou cria uma nova para começar.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Escolher um modelo",
       "noSuchNote": "Nenhuma nota com o título “{title}”",
       "placeholder": "Escreva algo, prima / para comandos, ⌘-clique em [[Título]] para abrir uma nota",
-      "notSaved": "Não guardado. Clique em Guardar para tentar de novo"
+      "notSaved": "Não guardado. Clique em Guardar para tentar de novo",
+      "templateApplied": "Modelo aplicado",
+      "undo": "Anular"
     },
     "context": {
       "defaultTitle": "Sem Título",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Procurar destino…",
       "root": "Nível superior",
       "noMatches": "Sem resultados"
+    },
+    "trash": {
+      "title": "Lixo",
+      "description": "As notas eliminadas ficam aqui até as eliminar definitivamente.",
+      "empty": "O lixo está vazio",
+      "deletedOn": "Eliminada a {date}",
+      "subPages": "Subpáginas: {count}",
+      "restore": "Restaurar",
+      "deleteForever": "Eliminar definitivamente",
+      "confirmDeleteForever": "Eliminar definitivamente",
+      "emptyTrash": "Esvaziar lixo",
+      "confirmEmpty": "Sim, esvaziar o lixo",
+      "loadFailed": "Não foi possível carregar o lixo"
+    },
+    "templates": {
+      "blank": {
+        "label": "Em branco",
+        "description": "Começar do zero"
+      },
+      "meeting": {
+        "label": "Notas de reunião",
+        "description": "Participantes, agenda, ações"
+      },
+      "daily": {
+        "label": "Diário",
+        "description": "Objetivos, notas, reflexão"
+      },
+      "bug": {
+        "label": "Relatório de erro",
+        "description": "Resumo, passos, esperado e real"
+      },
+      "headings": {
+        "attendees": "Participantes",
+        "agenda": "Agenda",
+        "notes": "Notas",
+        "actionItems": "Ações",
+        "goals": "Objetivos de hoje",
+        "reflection": "Reflexão",
+        "summary": "Resumo",
+        "steps": "Passos para reproduzir",
+        "expected": "Comportamento esperado",
+        "actual": "Comportamento real",
+        "fix": "Correção / notas"
+      }
     }
   },
   "PasswordManager": {

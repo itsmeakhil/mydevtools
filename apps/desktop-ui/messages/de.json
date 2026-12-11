@@ -753,11 +753,7 @@
       "inParent": "in {parentTitle}",
       "untitled": "Ohne Titel",
       "addSubPage": "Unterseite hinzufügen",
-      "delete": "Löschen",
-      "deleteConfirmTitle": "Notiz löschen?",
-      "deleteConfirmDescription": "„{title}“ wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
       "cancel": "Abbrechen",
-      "confirmDelete": "Löschen",
       "noteOptionsAria": "Notizoptionen",
       "hideSidebarAria": "Seitenleiste ausblenden",
       "expand": "Ausklappen",
@@ -778,7 +774,13 @@
       "newNote": "Neue Notiz",
       "importMd": "Markdown importieren",
       "importTooLarge": "{name} ist größer als 5 MB",
-      "deleteSubpages": "Unterseiten, die ebenfalls gelöscht werden: {count}"
+      "trash": "Papierkorb",
+      "trashConfirmTitle": "In den Papierkorb verschieben?",
+      "trashConfirmDescription": "„{title}“ kommt in den Papierkorb. Von dort kannst du sie wiederherstellen.",
+      "subpagesToTrash": "Unterseiten, die mitgehen: {count}",
+      "moveToTrash": "In den Papierkorb",
+      "movedToTrash": "In den Papierkorb verschoben",
+      "undo": "Rückgängig"
     },
     "editor": {
       "emptyState": "Wählen Sie eine Notiz oder legen Sie eine neue an.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Vorlage wählen",
       "noSuchNote": "Keine Notiz mit dem Titel „{title}“",
       "placeholder": "Schreib etwas, / für Befehle, ⌘-Klick auf [[Titel]] öffnet eine Notiz",
-      "notSaved": "Nicht gespeichert. Zum Wiederholen auf Speichern klicken"
+      "notSaved": "Nicht gespeichert. Zum Wiederholen auf Speichern klicken",
+      "templateApplied": "Vorlage angewendet",
+      "undo": "Rückgängig"
     },
     "context": {
       "defaultTitle": "Ohne Titel",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Ziel suchen…",
       "root": "Oberste Ebene",
       "noMatches": "Keine Treffer"
+    },
+    "trash": {
+      "title": "Papierkorb",
+      "description": "Gelöschte Notizen bleiben hier, bis du sie endgültig löschst.",
+      "empty": "Der Papierkorb ist leer",
+      "deletedOn": "Gelöscht am {date}",
+      "subPages": "Unterseiten: {count}",
+      "restore": "Wiederherstellen",
+      "deleteForever": "Endgültig löschen",
+      "confirmDeleteForever": "Endgültig löschen",
+      "emptyTrash": "Papierkorb leeren",
+      "confirmEmpty": "Ja, Papierkorb leeren",
+      "loadFailed": "Papierkorb konnte nicht geladen werden"
+    },
+    "templates": {
+      "blank": {
+        "label": "Leer",
+        "description": "Ganz von vorn"
+      },
+      "meeting": {
+        "label": "Besprechungsnotizen",
+        "description": "Teilnehmer, Agenda, Aufgaben"
+      },
+      "daily": {
+        "label": "Tagebuch",
+        "description": "Ziele, Notizen, Rückblick"
+      },
+      "bug": {
+        "label": "Fehlerbericht",
+        "description": "Zusammenfassung, Schritte, erwartet und tatsächlich"
+      },
+      "headings": {
+        "attendees": "Teilnehmer",
+        "agenda": "Agenda",
+        "notes": "Notizen",
+        "actionItems": "Aufgaben",
+        "goals": "Ziele für heute",
+        "reflection": "Rückblick",
+        "summary": "Zusammenfassung",
+        "steps": "Schritte zum Nachstellen",
+        "expected": "Erwartetes Verhalten",
+        "actual": "Tatsächliches Verhalten",
+        "fix": "Lösung / Notizen"
+      }
     }
   },
   "PasswordManager": {

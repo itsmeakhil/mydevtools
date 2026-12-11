@@ -753,11 +753,7 @@
       "inParent": "{parentTitle}内",
       "untitled": "無題",
       "addSubPage": "サブページを追加",
-      "delete": "削除",
-      "deleteConfirmTitle": "ノートを削除しますか？",
-      "deleteConfirmDescription": "「{title}」を削除してもよろしいですか？この操作は取り消せません。",
       "cancel": "キャンセル",
-      "confirmDelete": "削除",
       "noteOptionsAria": "ノートオプション",
       "hideSidebarAria": "サイドバーを非表示",
       "expand": "展開",
@@ -778,7 +774,13 @@
       "newNote": "新規ノート",
       "importMd": "Markdown を読み込む",
       "importTooLarge": "{name} は 5 MB を超えています",
-      "deleteSubpages": "一緒に削除されるサブページ: {count}"
+      "trash": "ゴミ箱",
+      "trashConfirmTitle": "ゴミ箱に移動しますか？",
+      "trashConfirmDescription": "「{title}」はゴミ箱に移動します。そこから復元できます。",
+      "subpagesToTrash": "一緒に移動するサブページ：{count}",
+      "moveToTrash": "ゴミ箱に移動",
+      "movedToTrash": "ゴミ箱に移動しました",
+      "undo": "元に戻す"
     },
     "editor": {
       "emptyState": "ノートを選択するか、新しいノートを作成してください。",
@@ -806,7 +808,9 @@
       "chooseTemplate": "テンプレートを選択",
       "noSuchNote": "「{title}」というノートはありません",
       "placeholder": "入力してください。/ でコマンド、[[タイトル]] を ⌘ クリックでノートを開く",
-      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください"
+      "notSaved": "保存できませんでした。「保存」をクリックして再試行してください",
+      "templateApplied": "テンプレートを適用しました",
+      "undo": "元に戻す"
     },
     "context": {
       "defaultTitle": "無題",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "移動先を検索…",
       "root": "最上位",
       "noMatches": "一致なし"
+    },
+    "trash": {
+      "title": "ゴミ箱",
+      "description": "削除したノートは完全に削除するまでここに残ります。",
+      "empty": "ゴミ箱は空です",
+      "deletedOn": "{date} に削除",
+      "subPages": "サブページ：{count}",
+      "restore": "復元",
+      "deleteForever": "完全に削除",
+      "confirmDeleteForever": "完全に削除",
+      "emptyTrash": "ゴミ箱を空にする",
+      "confirmEmpty": "はい、空にします",
+      "loadFailed": "ゴミ箱を読み込めませんでした"
+    },
+    "templates": {
+      "blank": {
+        "label": "空白",
+        "description": "ゼロから始める"
+      },
+      "meeting": {
+        "label": "議事録",
+        "description": "出席者、議題、アクション"
+      },
+      "daily": {
+        "label": "日誌",
+        "description": "目標、メモ、振り返り"
+      },
+      "bug": {
+        "label": "バグ報告",
+        "description": "概要、手順、期待値と実際"
+      },
+      "headings": {
+        "attendees": "出席者",
+        "agenda": "議題",
+        "notes": "メモ",
+        "actionItems": "アクション",
+        "goals": "今日の目標",
+        "reflection": "振り返り",
+        "summary": "概要",
+        "steps": "再現手順",
+        "expected": "期待される動作",
+        "actual": "実際の動作",
+        "fix": "修正 / メモ"
+      }
     }
   },
   "PasswordManager": {

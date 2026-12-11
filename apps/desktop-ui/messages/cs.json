@@ -753,11 +753,7 @@
       "inParent": "v {parentTitle}",
       "untitled": "Bez názvu",
       "addSubPage": "Přidat podstránku",
-      "delete": "Smazat",
-      "deleteConfirmTitle": "Smazat poznámku?",
-      "deleteConfirmDescription": "Opravdu chcete smazat „{title}“? Tuto akci nelze vrátit.",
       "cancel": "Zrušit",
-      "confirmDelete": "Smazat",
       "noteOptionsAria": "Možnosti poznámky",
       "hideSidebarAria": "Skrýt boční panel",
       "expand": "Rozbalit",
@@ -778,7 +774,13 @@
       "newNote": "Nová poznámka",
       "importMd": "Importovat Markdown",
       "importTooLarge": "{name} je větší než 5 MB",
-      "deleteSubpages": "Podstránky, které budou také smazány: {count}"
+      "trash": "Koš",
+      "trashConfirmTitle": "Přesunout do koše?",
+      "trashConfirmDescription": "„{title}“ se přesune do koše. Odtud ji můžete obnovit.",
+      "subpagesToTrash": "Podstránky, které se přesunou s ní: {count}",
+      "moveToTrash": "Přesunout do koše",
+      "movedToTrash": "Přesunuto do koše",
+      "undo": "Zpět"
     },
     "editor": {
       "emptyState": "Vyberte poznámku nebo vytvořte novou.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Vyberte šablonu",
       "noSuchNote": "Žádná poznámka s názvem „{title}“",
       "placeholder": "Něco napište, / otevře příkazy, ⌘-klik na [[Název]] otevře poznámku",
-      "notSaved": "Neuloženo. Kliknutím na Uložit to zkuste znovu"
+      "notSaved": "Neuloženo. Kliknutím na Uložit to zkuste znovu",
+      "templateApplied": "Šablona použita",
+      "undo": "Zpět"
     },
     "context": {
       "defaultTitle": "Bez názvu",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Hledat cíl…",
       "root": "Nejvyšší úroveň",
       "noMatches": "Žádné výsledky"
+    },
+    "trash": {
+      "title": "Koš",
+      "description": "Smazané poznámky zůstávají zde, dokud je nesmažete natrvalo.",
+      "empty": "Koš je prázdný",
+      "deletedOn": "Smazáno {date}",
+      "subPages": "Podstránky: {count}",
+      "restore": "Obnovit",
+      "deleteForever": "Smazat natrvalo",
+      "confirmDeleteForever": "Smazat natrvalo",
+      "emptyTrash": "Vysypat koš",
+      "confirmEmpty": "Ano, vysypat koš",
+      "loadFailed": "Koš nelze načíst"
+    },
+    "templates": {
+      "blank": {
+        "label": "Prázdná",
+        "description": "Začít od nuly"
+      },
+      "meeting": {
+        "label": "Zápis z porady",
+        "description": "Účastníci, program, úkoly"
+      },
+      "daily": {
+        "label": "Deník",
+        "description": "Cíle, poznámky, reflexe"
+      },
+      "bug": {
+        "label": "Hlášení chyby",
+        "description": "Shrnutí, kroky, očekávané a skutečné"
+      },
+      "headings": {
+        "attendees": "Účastníci",
+        "agenda": "Program",
+        "notes": "Poznámky",
+        "actionItems": "Úkoly",
+        "goals": "Dnešní cíle",
+        "reflection": "Reflexe",
+        "summary": "Shrnutí",
+        "steps": "Kroky k reprodukci",
+        "expected": "Očekávané chování",
+        "actual": "Skutečné chování",
+        "fix": "Oprava / poznámky"
+      }
     }
   },
   "PasswordManager": {

@@ -753,11 +753,7 @@
       "inParent": "em {parentTitle}",
       "untitled": "Sem Título",
       "addSubPage": "Adicionar subpágina",
-      "delete": "Excluir",
-      "deleteConfirmTitle": "Excluir nota?",
-      "deleteConfirmDescription": "Tem certeza de que deseja excluir \"{title}\"? Esta ação não pode ser desfeita.",
       "cancel": "Cancelar",
-      "confirmDelete": "Excluir",
       "noteOptionsAria": "Opções da nota",
       "hideSidebarAria": "Ocultar barra lateral",
       "expand": "Expandir",
@@ -778,7 +774,13 @@
       "newNote": "Nova nota",
       "importMd": "Importar Markdown",
       "importTooLarge": "{name} é maior que 5 MB",
-      "deleteSubpages": "Subpáginas que também serão excluídas: {count}"
+      "trash": "Lixeira",
+      "trashConfirmTitle": "Mover para a lixeira?",
+      "trashConfirmDescription": "\"{title}\" vai para a lixeira. Você pode restaurá-la de lá.",
+      "subpagesToTrash": "Subpáginas que vão junto: {count}",
+      "moveToTrash": "Mover para a lixeira",
+      "movedToTrash": "Movida para a lixeira",
+      "undo": "Desfazer"
     },
     "editor": {
       "emptyState": "Selecione uma nota ou crie uma nova para começar.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Escolha um modelo",
       "noSuchNote": "Nenhuma nota com o título “{title}”",
       "placeholder": "Escreva algo, pressione / para comandos, ⌘-clique em [[Título]] para abrir uma nota",
-      "notSaved": "Não salvo. Clique em Salvar para tentar de novo"
+      "notSaved": "Não salvo. Clique em Salvar para tentar de novo",
+      "templateApplied": "Modelo aplicado",
+      "undo": "Desfazer"
     },
     "context": {
       "defaultTitle": "Sem Título",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Buscar destino…",
       "root": "Nível superior",
       "noMatches": "Nenhum resultado"
+    },
+    "trash": {
+      "title": "Lixeira",
+      "description": "Notas excluídas ficam aqui até você excluí-las definitivamente.",
+      "empty": "A lixeira está vazia",
+      "deletedOn": "Excluída em {date}",
+      "subPages": "Subpáginas: {count}",
+      "restore": "Restaurar",
+      "deleteForever": "Excluir definitivamente",
+      "confirmDeleteForever": "Excluir definitivamente",
+      "emptyTrash": "Esvaziar lixeira",
+      "confirmEmpty": "Sim, esvaziar lixeira",
+      "loadFailed": "Não foi possível carregar a lixeira"
+    },
+    "templates": {
+      "blank": {
+        "label": "Em branco",
+        "description": "Comece do zero"
+      },
+      "meeting": {
+        "label": "Notas de reunião",
+        "description": "Participantes, pauta, ações"
+      },
+      "daily": {
+        "label": "Diário",
+        "description": "Metas, notas, reflexão"
+      },
+      "bug": {
+        "label": "Relatório de bug",
+        "description": "Resumo, passos, esperado e real"
+      },
+      "headings": {
+        "attendees": "Participantes",
+        "agenda": "Pauta",
+        "notes": "Notas",
+        "actionItems": "Ações",
+        "goals": "Metas de hoje",
+        "reflection": "Reflexão",
+        "summary": "Resumo",
+        "steps": "Passos para reproduzir",
+        "expected": "Comportamento esperado",
+        "actual": "Comportamento real",
+        "fix": "Correção / notas"
+      }
     }
   },
   "PasswordManager": {

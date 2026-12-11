@@ -753,11 +753,7 @@
       "inParent": "dans {parentTitle}",
       "untitled": "Sans titre",
       "addSubPage": "Ajouter une sous-page",
-      "delete": "Supprimer",
-      "deleteConfirmTitle": "Supprimer la note ?",
-      "deleteConfirmDescription": "Supprimer « {title} » ? Cette action est irréversible.",
       "cancel": "Annuler",
-      "confirmDelete": "Supprimer",
       "noteOptionsAria": "Options de la note",
       "hideSidebarAria": "Masquer la barre latérale",
       "expand": "Développer",
@@ -778,7 +774,13 @@
       "newNote": "Nouvelle note",
       "importMd": "Importer du Markdown",
       "importTooLarge": "{name} dépasse 5 Mo",
-      "deleteSubpages": "Sous-pages également supprimées : {count}"
+      "trash": "Corbeille",
+      "trashConfirmTitle": "Mettre à la corbeille ?",
+      "trashConfirmDescription": "« {title} » va à la corbeille. Vous pourrez la restaurer depuis celle-ci.",
+      "subpagesToTrash": "Sous-pages qui suivent : {count}",
+      "moveToTrash": "Mettre à la corbeille",
+      "movedToTrash": "Mise à la corbeille",
+      "undo": "Annuler"
     },
     "editor": {
       "emptyState": "Sélectionnez une note ou créez-en une pour commencer.",
@@ -806,7 +808,9 @@
       "chooseTemplate": "Choisir un modèle",
       "noSuchNote": "Aucune note intitulée « {title} »",
       "placeholder": "Écrivez, tapez / pour les commandes, ⌘-clic sur [[Titre]] pour ouvrir une note",
-      "notSaved": "Non enregistré. Cliquez sur Enregistrer pour réessayer"
+      "notSaved": "Non enregistré. Cliquez sur Enregistrer pour réessayer",
+      "templateApplied": "Modèle appliqué",
+      "undo": "Annuler"
     },
     "context": {
       "defaultTitle": "Sans titre",
@@ -818,6 +822,50 @@
       "searchPlaceholder": "Rechercher une destination…",
       "root": "Niveau supérieur",
       "noMatches": "Aucun résultat"
+    },
+    "trash": {
+      "title": "Corbeille",
+      "description": "Les notes supprimées restent ici jusqu'à ce que vous les supprimiez définitivement.",
+      "empty": "La corbeille est vide",
+      "deletedOn": "Supprimée le {date}",
+      "subPages": "Sous-pages : {count}",
+      "restore": "Restaurer",
+      "deleteForever": "Supprimer définitivement",
+      "confirmDeleteForever": "Supprimer définitivement",
+      "emptyTrash": "Vider la corbeille",
+      "confirmEmpty": "Oui, vider la corbeille",
+      "loadFailed": "Impossible de charger la corbeille"
+    },
+    "templates": {
+      "blank": {
+        "label": "Vide",
+        "description": "Partir de zéro"
+      },
+      "meeting": {
+        "label": "Compte rendu de réunion",
+        "description": "Participants, ordre du jour, actions"
+      },
+      "daily": {
+        "label": "Journal",
+        "description": "Objectifs, notes, bilan"
+      },
+      "bug": {
+        "label": "Rapport de bug",
+        "description": "Résumé, étapes, attendu et constaté"
+      },
+      "headings": {
+        "attendees": "Participants",
+        "agenda": "Ordre du jour",
+        "notes": "Notes",
+        "actionItems": "Actions",
+        "goals": "Objectifs du jour",
+        "reflection": "Bilan",
+        "summary": "Résumé",
+        "steps": "Étapes pour reproduire",
+        "expected": "Comportement attendu",
+        "actual": "Comportement constaté",
+        "fix": "Correctif / notes"
+      }
     }
   },
   "PasswordManager": {
