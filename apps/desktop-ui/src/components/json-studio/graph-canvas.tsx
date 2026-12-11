@@ -17,6 +17,7 @@ import {
   type JsonGraph,
   type LaidOutNode,
 } from '@/lib/json-visualizer'
+import { flushSync } from 'react-dom'
 import { downloadFile } from '@/lib/desktop/save-file'
 
 const TYPE_COLORS: Record<string, string> = {
@@ -28,9 +29,11 @@ const TYPE_COLORS: Record<string, string> = {
 
 const HIT_COLOR = '#f59e0b'
 
+/** Graphs with more laid-out nodes than this only draw the ones in view. */
+const CULL_ABOVE = 300
 const MIN_ZOOM = 0.05
 const MAX_ZOOM = 4
-const EXPORT_PADDING = 24
+export const EXPORT_PADDING = 24
 
 interface Transform {
   x: number
@@ -51,12 +54,14 @@ interface GraphCanvasProps {
   onToggleCollapse: (id: string) => void
   selectedId: string | null
   onSelect: (id: string | null) => void
+  /** A node was right-clicked. */
+  onNodeMenu: (id: string) => void
   searchHits: ReadonlySet<string>
   activeHitId: string | null
 }
 
 export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function GraphCanvas(
-  { graph, collapsedIds, onToggleCollapse, selectedId, onSelect, searchHits, activeHitId },
+  { graph, collapsedIds, onToggleCollapse, selectedId, onSelect, onNodeMenu, searchHits, activeHitId },
   ref,
 ) {
   const svgRef = useRef<SVGSVGElement>(null)
@@ -121,7 +126,10 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
     const content = contentRef.current
     const l = layoutRef.current
     if (!svg || !content) return
+    // Off-screen nodes are not in the DOM; draw them all for the picture.
+    flushSync(() => setDrawAll(true))
     const serialized = serializeGraphSvg(svg, content, l)
+    setDrawAll(false)
     if (format === 'svg') {
       downloadFile(new Blob([serialized], { type: 'image/svg+xml' }), `${filename}.svg`)
       return
@@ -198,6 +206,31 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
     if (wasClick && e.target === svgRef.current) onSelect(null)
   }
 
+  // Large graphs only draw what the viewport shows, plus a margin so panning does not pop.
+  const [drawAll, setDrawAll] = useState(false)
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null)
+  useEffect(() => {
+    const svg = svgRef.current
+    if (!svg) return
+    const observer = new ResizeObserver(([entry]) =>
+      setSize({ width: entry.contentRect.width, height: entry.contentRect.height }),
+    )
+    observer.observe(svg)
+    return () => observer.disconnect()
+  }, [])
+  const visible = useMemo(() => {
+    if (drawAll || !size || layout.nodes.length <= CULL_ABOVE) return null
+    const margin = 300
+    const left = (-transform.x - margin) / transform.k
+    const top = (-transform.y - margin) / transform.k
+    const right = (size.width - transform.x + margin) / transform.k
+    const bottom = (size.height - transform.y + margin) / transform.k
+    return (x1: number, y1: number, x2: number, y2: number) =>
+      Math.max(x1, x2) >= left && Math.min(x1, x2) <= right && Math.max(y1, y2) >= top && Math.min(y1, y2) <= bottom
+  }, [drawAll, size, layout, transform])
+  const edges = visible ? layout.edges.filter((e) => visible(e.x1, e.y1, e.x2, e.y2)) : layout.edges
+  const nodes = visible ? layout.nodes.filter((n) => visible(n.x, n.y, n.x + n.width, n.y + n.height)) : layout.nodes
+
   return (
     <svg
       ref={svgRef}
@@ -205,12 +238,14 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
       style={{ cursor: panState.current ? 'grabbing' : 'grab' }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
+      // Capture phase: nodes stop the bubbling event, which used to leave the pointer
+      // marked as down so the graph kept panning under a hovering mouse.
+      onPointerUpCapture={onPointerUp}
+      onPointerCancelCapture={onPointerUp}
       role="img"
     >
       <g ref={contentRef} transform={`translate(${transform.x},${transform.y}) scale(${transform.k})`}>
-        {layout.edges.map((e) => {
+        {edges.map((e) => {
           const mx = (e.x1 + e.x2) / 2
           return (
             <path
@@ -222,7 +257,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
             />
           )
         })}
-        {layout.nodes.map((laid) => (
+        {nodes.map((laid) => (
           <GraphNodeView
             key={laid.node.id}
             laid={laid}
@@ -231,6 +266,7 @@ export const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(funct
             isHit={searchHits.has(laid.node.id)}
             isActiveHit={laid.node.id === activeHitId}
             onSelect={onSelect}
+            onMenu={onNodeMenu}
             onToggleCollapse={onToggleCollapse}
           />
         ))}
@@ -246,6 +282,7 @@ const GraphNodeView = React.memo(function GraphNodeView({
   isHit,
   isActiveHit,
   onSelect,
+  onMenu,
   onToggleCollapse,
 }: {
   laid: LaidOutNode
@@ -254,6 +291,7 @@ const GraphNodeView = React.memo(function GraphNodeView({
   isHit: boolean
   isActiveHit: boolean
   onSelect: (id: string) => void
+  onMenu: (id: string) => void
   onToggleCollapse: (id: string) => void
 }) {
   const s = NODE_STYLE
@@ -276,6 +314,7 @@ const GraphNodeView = React.memo(function GraphNodeView({
         e.stopPropagation()
         onSelect(node.id)
       }}
+      onContextMenu={() => onMenu(node.id)}
       onDoubleClick={(e) => {
         e.stopPropagation()
         if (node.childIds.length > 0) onToggleCollapse(node.id)
@@ -384,7 +423,11 @@ function truncate(text: string, maxChars: number): string {
  * Clones the graph <g>, inlines computed colors (resolving CSS variables so
  * the file stands alone), and wraps it in a standalone <svg> document.
  */
-function serializeGraphSvg(svg: SVGSVGElement, content: SVGGElement, layout: GraphLayout): string {
+export function serializeGraphSvg(
+  svg: SVGSVGElement,
+  content: SVGGElement,
+  layout: Pick<GraphLayout, 'width' | 'height'>,
+): string {
   const clone = content.cloneNode(true) as SVGGElement
   clone.removeAttribute('transform')
 
@@ -430,7 +473,7 @@ function backgroundOf(el: Element): string {
   return '#ffffff'
 }
 
-function svgToPngBlob(serialized: string, width: number, height: number): Promise<Blob | null> {
+export function svgToPngBlob(serialized: string, width: number, height: number): Promise<Blob | null> {
   return new Promise((resolve) => {
     const url = URL.createObjectURL(new Blob([serialized], { type: 'image/svg+xml' }))
     const img = new Image()

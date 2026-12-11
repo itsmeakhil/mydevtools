@@ -54,7 +54,8 @@ const appDetails: Record<
   },
   '/app/json-formatter': {
     howItWorks: [
-      'Paste or write JSON, then format, minify, validate, and switch between text and tree views.',
+      'JSON Studio: paste, type, or open JSON, then format, minify, repair, and validate it.',
+      'View the same document as a tree, graph, table, or chart; query, convert, compare, or check it against a JSON Schema.',
       'Processing runs locally; nothing is sent to the server for formatting.',
     ],
   },

@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading: 'How to format JSON offline in MyDevTools',
-        body: `The quickest path is to paste your JSON into the JSON Formatter in MyDevTools. It parses and indents your JSON with 2-space indentation, highlights syntax errors with line numbers, and lets you copy the formatted result with one click. It runs locally on your machine — no API call, no data upload, and it works offline.\n\nUseful scenarios: formatting API responses during debugging, cleaning up configuration files before committing, comparing two JSON payloads in a diff tool, and quickly checking whether a response is valid JSON before parsing it in code.`,
+        body: `The quickest path is to paste your JSON into JSON Studio in MyDevTools. It parses and indents your JSON with 2-space indentation, highlights syntax errors with line numbers, and lets you copy the formatted result with one click. It runs locally on your machine — no API call, no data upload, and it works offline.\n\nUseful scenarios: formatting API responses during debugging, cleaning up configuration files before committing, comparing two JSON payloads in a diff tool, and quickly checking whether a response is valid JSON before parsing it in code.`,
       },
       {
         heading: 'Minifying JSON',

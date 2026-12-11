@@ -11,7 +11,6 @@ import {
   FileCode2,
   FileCode,
   HardDrive,
-  Waypoints,
   SquareTerminal,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -31,13 +30,12 @@ export const routeConfig: Record<string, RouteConfig> = {
   '/app/secure-files': { title: 'Files', icon: FolderLock, namespace: 'SecureFiles' },
   '/app/environment-manager': { title: 'Environment Manager', icon: FileCode2, namespace: 'EnvironmentManager' },
   '/app/api-keys': { title: 'API Keys', icon: Key },
-  '/app/json-formatter': { title: 'JSON Formatter', icon: Braces, namespace: 'JsonFormatter' },
+  '/app/json-studio': { title: 'JSON Studio', icon: Braces, namespace: 'JsonStudio' },
   '/app/api-client': { title: 'API Client', icon: Globe },
   '/app/data-explorer': { title: 'Data Explorer', icon: Database },
   '/app/email-validator': { title: 'Email Validator', icon: Globe },
   '/app/snippet-manager': { title: 'Code Snippets', icon: FileCode, namespace: 'SnippetManager' },
   '/app/s3-drive': { title: 'S3 Drive', icon: HardDrive },
-  '/app/json-visualizer': { title: 'JSON Visualizer', icon: Waypoints, namespace: 'JsonVisualizer' },
 }
 
 export const TAB_ENABLED_PREFIX = '/app/'

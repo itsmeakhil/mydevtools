@@ -16,10 +16,10 @@ export const ApiClientLazy = dynamic(
   { ssr: false, loading: toolLoading }
 )
 
-export const JsonFormatterLayoutLazy = dynamic(
+export const JsonStudioLayoutLazy = dynamic(
   () =>
-    import('@/components/json-formatter/json-formatter-layout').then(
-      m => m.JsonFormatterLayout
+    import('@/components/json-studio/json-studio-layout').then(
+      m => m.JsonStudioLayout
     ),
   { ssr: false, loading: toolLoading }
 )

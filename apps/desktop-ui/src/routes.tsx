@@ -2,6 +2,7 @@ import { Navigate, Outlet, type RouteObject } from "react-router";
 
 import { dynamic } from "@/lib/lazy";
 import { routeConfig } from "@/lib/route-config";
+import { RENAMED_TOOL_PATHS } from "@/lib/renamed-tool-paths";
 import { ClientShell } from "@/components/client-shell";
 import { RouteError } from "@/components/route-error";
 import { DocumentTitle } from "@/components/document-title";
@@ -40,8 +41,7 @@ const TOOL_SLUGS = [
   "data-explorer",
   "email-validator",
   "environment-manager",
-  "json-formatter",
-  "json-visualizer",
+  "json-studio",
   "password-manager",
   "s3-drive",
   "secure-files",
@@ -55,14 +55,15 @@ const toolPages: Record<string, () => Promise<{ default: React.ComponentType }>>
   "data-explorer": () => import("@/app/app/data-explorer/page"),
   "email-validator": () => import("@/app/app/email-validator/page"),
   "environment-manager": () => import("@/app/app/environment-manager/page"),
-  "json-formatter": () => import("@/app/app/json-formatter/page"),
-  "json-visualizer": () => import("@/app/app/json-visualizer/page"),
+  "json-studio": () => import("@/app/app/json-studio/page"),
   "password-manager": () => import("@/app/app/password-manager/page"),
   "s3-drive": () => import("@/app/app/s3-drive/page"),
   "secure-files": () => import("@/app/app/secure-files/page"),
   "snippet-manager": () => import("@/app/app/snippet-manager/page"),
   workspaces: () => import("@/app/app/workspaces/page"),
 };
+
+const RENAMED_SLUGS = Object.keys(RENAMED_TOOL_PATHS).map((p) => p.slice("/app/".length));
 
 /** Window title for a path, from route-config; falls back to the app name. */
 function titleFor(path: string): string {
@@ -151,6 +152,13 @@ export const routes: RouteObject[] = [
           // here, since src/app/app/ had a layout and no page.
           { index: true, element: <NotFoundPage /> },
           ...TOOL_SLUGS.map(toolRoute),
+          // Old paths of renamed tools still need to match, so the shell mounts
+          // and its TabSyncer can send them on (see renamedToolUrl).
+          ...RENAMED_SLUGS.map((slug) => ({
+            path: slug,
+            element: null,
+            handle: { title: titleFor(RENAMED_TOOL_PATHS[`/app/${slug}`]) },
+          })),
           {
             path: "notes",
             element: (
@@ -186,6 +194,7 @@ export const ROUTE_PATHS: string[] = [
   "/settings",
   "/settings/workspaces",
   ...TOOL_SLUGS.map((s) => `/app/${s}`),
+  ...RENAMED_SLUGS.map((s) => `/app/${s}`),
   "/app/notes",
   "/app/to-do",
   "/*",

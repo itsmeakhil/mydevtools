@@ -118,7 +118,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
       enabledTools: [],
       toolFavorites: [],
       pinnedToolsByWorkspace: {
-        w1: ["/app/json-formatter", "/app/notes"],
+        w1: ["/app/json-studio", "/app/notes"],
         w2: ["/app/passwords"],
       },
       toolStats: {},
@@ -126,7 +126,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
       updatedAt: 0,
     })
 
-    expect(result["w1"]).toEqual(["/app/json-formatter", "/app/notes"])
+    expect(result["w1"]).toEqual(["/app/json-studio", "/app/notes"])
     expect(result["w2"]).toEqual(["/app/passwords"])
   })
 
@@ -160,14 +160,14 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
       accentColor: "blue",
       locale: "en",
       enabledTools: [],
-      toolFavorites: ["/app/json-formatter", "/app/notes"],
+      toolFavorites: ["/app/json-studio", "/app/notes"],
       pinnedToolsByWorkspace: undefined,
       toolStats: {},
       createdAt: 0,
       updatedAt: 0,
     })
 
-    expect(result["w-personal"]).toEqual(["/app/json-formatter", "/app/notes"])
+    expect(result["w-personal"]).toEqual(["/app/json-studio", "/app/notes"])
   })
 
   it("read: falls back to toolFavorites into active workspace when keyed map is empty", async () => {
@@ -209,7 +209,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
       theme: "system",
       accentColor: "blue",
       locale: "en",
-      enabledTools: ["/app/json-formatter", "/app/notes", "/app/regex-tester"],
+      enabledTools: ["/app/json-studio", "/app/notes", "/app/regex-tester"],
       toolFavorites: [],
       pinnedToolsByWorkspace: {},
       toolStats: {},
@@ -218,7 +218,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
     })
 
     expect(result["w1"]).toEqual([
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/notes",
       "/app/regex-tester",
     ])
@@ -229,7 +229,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
       theme: "system",
       accentColor: "blue",
       locale: "en",
-      enabledTools: ["/app/json-formatter", "/app/notes"],
+      enabledTools: ["/app/json-studio", "/app/notes"],
       toolFavorites: [],
       pinnedToolsByWorkspace: { w1: ["/app/notes", "/app/regex-tester"] },
       toolStats: {},
@@ -241,7 +241,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
     expect(result["w1"]).toEqual([
       "/app/notes",
       "/app/regex-tester",
-      "/app/json-formatter",
+      "/app/json-studio",
     ])
   })
 
@@ -260,7 +260,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
         toolFavorites: [],
         pinnedToolsByWorkspace: {
           "w-personal": ["/app/notes"],
-          "w-old": ["/app/json-formatter", "/app/regex-tester"],
+          "w-old": ["/app/json-studio", "/app/regex-tester"],
         },
         toolStats: {},
         createdAt: 0,
@@ -271,7 +271,7 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
 
     expect(result["w-personal"]).toEqual([
       "/app/notes",
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/regex-tester",
     ])
     expect(result["w-old"]).toBeUndefined()
@@ -347,20 +347,20 @@ describe("pinned-tools-preferences-sync — store contracts", () => {
 
   it("setPinnedTools normalizes tool paths", () => {
     usePinnedToolsStore.getState().setPinnedTools("w1", [
-      "json-formatter",       // no leading /app/
+      "json-studio",       // no leading /app/
       "/app/notes/",          // trailing slash
     ])
     expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toEqual([
-      "/app/json-formatter",
+      "/app/json-studio",
       "/app/notes",
     ])
   })
 
   it("togglePin correctly adds and removes under a workspace key", () => {
-    usePinnedToolsStore.getState().togglePin("w1", "/app/json-formatter")
-    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toContain("/app/json-formatter")
+    usePinnedToolsStore.getState().togglePin("w1", "/app/json-studio")
+    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).toContain("/app/json-studio")
 
-    usePinnedToolsStore.getState().togglePin("w1", "/app/json-formatter")
-    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).not.toContain("/app/json-formatter")
+    usePinnedToolsStore.getState().togglePin("w1", "/app/json-studio")
+    expect(usePinnedToolsStore.getState().pinnedByWorkspace["w1"]).not.toContain("/app/json-studio")
   })
 })

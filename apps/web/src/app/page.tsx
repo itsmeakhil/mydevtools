@@ -142,7 +142,7 @@ const PROOF_STRIP = [
 
 /** §17 — consolidation, not feature parity with the specialised product. */
 const fragmentation = [
-  { today: "JSON formatter website", app: "JSON Formatter", href: "/tools/json-formatter" },
+  { today: "JSON formatter website", app: "JSON Studio", href: "/tools/json-formatter" },
   { today: "S3 browser", app: "S3 Drive", href: "/tools/s3-drive" },
   { today: "Separate API client", app: "API Client", href: "/tools/api-client" },
   { today: "MongoDB GUI", app: "MongoDB Explorer", href: "/tools/database-explorer" },
@@ -156,10 +156,10 @@ const capabilities = [
   {
     title: "Developer Utilities",
     icon: Braces,
-    blurb: "JSON formatting and visualization — offline.",
+    blurb: "Format, query, convert, chart, and compare JSON — offline.",
     tools: [
-      ["JSON Formatter", "json-formatter"],
-      ["JSON Visualizer", "json-visualizer"],
+      ["JSON Studio", "json-formatter"],
+      ["JSON graph view", "json-visualizer"],
     ],
   },
   {

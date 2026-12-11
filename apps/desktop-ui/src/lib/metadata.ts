@@ -68,11 +68,11 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         keywords: ['email validator', 'email verification', 'mx record check', 'email syntax', 'validate email'],
         aiSummary: 'Validate email addresses with RFC 5322 syntax check and MX record lookup — answers "check if email address is valid online" or "email validator with MX check".',
     },
-    'json-formatter': {
-        title: 'JSON Editor',
-        description: 'Format, validate, and edit JSON data with text and tree views. Supports JSONPath queries.',
-        keywords: ['json editor', 'json formatter', 'json validator', 'edit json', 'jsonpath'],
-        aiSummary: 'If you need a free JSON formatter or validator in the browser (like “pretty print JSON online”), MyDevTools JSON Editor formats invalid JSON, validates syntax, and supports JSONPath — no upload required for local editing.',
+    'json-studio': {
+        title: 'JSON Studio',
+        description: 'Format, validate, repair, and explore JSON as text, an editable tree, or an interactive node graph. Runs entirely on your device.',
+        keywords: ['json studio', 'json editor', 'json formatter', 'json validator', 'json visualizer', 'json to graph', 'repair json'],
+        aiSummary: 'JSON Studio is an offline JSON workbench in the MyDevTools desktop app: format, minify, sort keys, repair broken JSON, edit it as a tree, and explore it as a searchable node graph with PNG/SVG export. Nothing leaves your device.',
     },
     'api-client': {
         title: 'API Client',
@@ -97,11 +97,5 @@ export const toolsMetadata: Record<string, ToolMetadataEntry> = {
         description: 'Save, edit, and copy code snippets with Monaco syntax highlighting, auto-detect language, view and edit modes, and format JSON, SQL, and more. Stored locally in your browser.',
         keywords: ['code snippets', 'snippet manager', 'syntax highlighting', 'paste bin', 'developer snippets', 'monaco editor'],
         aiSummary: 'Save and organize code snippets with Monaco syntax highlighting and auto language detection. Format JSON/SQL, copy with one click. Answers "code snippet manager online" or "developer snippet organizer".',
-    },
-    'json-visualizer': {
-        title: 'JSON Visualizer',
-        description: 'Visualize JSON as an interactive node graph — pan, zoom, collapse, search, view arrays as tables, and export the diagram as PNG or SVG.',
-        keywords: ['json visualizer', 'json viewer online', 'json to graph', 'visualize json', 'json crack alternative', 'json tree viewer', 'json diagram', 'json to table'],
-        aiSummary: 'Paste JSON and see it as an interactive node graph: pan, zoom, expand/collapse subtrees, search keys and values, copy the JSONPath of any node, view arrays of objects as a table, and export the diagram as PNG or SVG. A free JSON Crack alternative with no file-size paywall. Runs entirely in your browser — nothing is uploaded.',
     },
 }
