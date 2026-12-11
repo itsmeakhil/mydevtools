@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-posta Doğrulayıcı",
-      "description": "E-posta adreslerini söz dizimi, alan adı ve teslim edilebilirlik açısından doğrulayın."
+      "description": "Bir e-posta adresinin biçimini ve alan adının posta alıp alamayacağını kontrol edin."
     },
     "tabs": {
       "single": "Tekli Doğrulama",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Tekli E-posta Doğrulama",
-      "cardDescription": "Teslim edilebilirliğini ve itibarını kontrol etmek için bir e-posta adresi girin.",
       "placeholder": "E-posta adresi girin...",
       "clearAria": "E-postayı temizle",
       "validate": "Doğrula",
       "validating": "Doğrulanıyor...",
-      "formatError": "Lütfen geçerli bir e-posta adresi girin"
+      "intro": "Biçimi ve alan adının posta sunucularını kontrol eder. Posta sunucusuyla iletişime geçmez, bu yüzden belirli bir posta kutusunun var olduğunu doğrulayamaz."
     },
     "toasts": {
       "errorTitle": "Hata",
-      "enterEmail": "Lütfen bir e-posta adresi girin",
-      "invalidFormatTitle": "Geçersiz E-posta Formatı",
-      "invalidFormatDescription": "Lütfen geçerli bir e-posta adresi girin",
-      "validateFailedDescription": "E-posta doğrulanırken bir hata oluştu",
       "noEmailsTitle": "E-posta Bulunamadı",
-      "noEmailsDescription": "Lütfen Excel dosyanızda bir 'email' sütunu olduğundan emin olun.",
-      "fileTooLargeTitle": "Dosya Çok Büyük",
-      "fileTooLargeDescription": "{total} e-posta bulundu. Yalnızca ilk 4000 tanesi doğrulanacaktır.",
+      "noEmailsDescription": "E-posta adresi bulunamadı.",
       "successTitle": "Başarılı",
       "successValidated": "{count} e-posta başarıyla doğrulandı.",
       "batchFailedTitle": "Toplu Doğrulama Başarısız",
       "batchFailedDescription": "Toplu doğrulama işlenirken bir hata oluştu.",
-      "noExportTitle": "Dışa Aktarılacak Veri Yok",
-      "noExportValidOnly": "Dışa aktarılacak geçerli e-posta bulunamadı.",
       "noExportAll": "Dışa aktarılacak sonuç yok.",
       "exportSuccessTitle": "Dışa Aktarma Başarılı",
       "exportSuccessExcelAll": "{count} e-posta Excel'e aktarıldı.",
-      "exportSuccessExcelValid": "{count} geçerli e-posta Excel'e aktarıldı.",
       "exportSuccessCsvAll": "{count} e-posta CSV'ye aktarıldı.",
-      "exportSuccessCsvValid": "{count} geçerli e-posta CSV'ye aktarıldı."
-    },
-    "disposableAlert": {
-      "title": "Tek Kullanımlık E-posta Tespit Edildi",
-      "description": "Bu e-posta adresi tek kullanımlık bir e-posta sağlayıcısına aittir. Geçici veya güvensiz olabilir."
+      "cancelled": "İptal edildi. Kontrol edilen adresler: {count}",
+      "copied": "Kopyalanan adresler: {count}"
     },
     "score": {
       "reliabilityTitle": "Güvenilirlik Puanı",
       "scoreLabel": "Puan"
-    },
-    "details": {
-      "sectionTitle": "Doğrulama Detayları"
     },
     "validation": {
       "syntaxLabel": "Söz Dizimi Geçerli",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "E-posta adresindeki alan adının gerçekten var olduğunu doğrular",
       "mxLabel": "MX Kayıtları Bulundu",
       "mxTooltip": "Alan adının e-posta almak için yapılandırılmış posta değişim (MX) kayıtlarının olup olmadığını kontrol eder",
-      "mailboxLabel": "Posta Kutusu Mevcut",
-      "mailboxTooltip": "Belirli posta kutusunun/hesabın posta sunucusunda var olduğunu doğrular",
       "disposableLabel": "Tek Kullanımlık E-posta",
       "disposableTooltip": "Bu e-postanın geçici/tek kullanımlık bir e-posta hizmetine ait olup olmadığını gösterir (riskli olabilir)",
       "roleBasedLabel": "Rol Tabanlı E-posta",
-      "roleBasedTooltip": "Bunun kişisel bir adres yerine rol tabanlı bir e-posta olup olmadığını belirler (örn. destek@, bilgi@)"
+      "roleBasedTooltip": "Bunun kişisel bir adres yerine rol tabanlı bir e-posta olup olmadığını belirler (örn. destek@, bilgi@)",
+      "notChecked": "Kontrol edilmedi",
+      "freeProviderLabel": "Ücretsiz E-posta Sağlayıcısı",
+      "freeProviderTooltip": "Adresin bir şirket alan adı yerine Gmail veya Outlook gibi ücretsiz bir bireysel hizmette olup olmadığını gösterir"
     },
     "copy": {
       "emailCopied": "E-posta kopyalandı!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Dosyanızı buraya bırakın",
       "dragHere": "Dosyanızı sürükleyip bırakın",
-      "uploadHint": "4000'e kadar e-postayı doğrulamak için 'email' sütunu içeren bir .xlsx, .xls veya .csv dosyası yükleyin.",
-      "filePrefix": "Dosya:",
+      "uploadHint": ".xlsx, .xls, .csv veya .txt dosyası yükleyin. Adresler herhangi bir sütunda bulunur. En fazla {max} adres kontrol edilir.",
       "selectFile": "Dosya Seç",
-      "downloadTemplate": "Şablonu İndir"
+      "cancel": "İptal",
+      "pasteLabel": "Veya adresleri yapıştırın",
+      "pastePlaceholder": "Satır başına bir adres veya adres içeren herhangi bir metin",
+      "validateCount": "Doğrula ({count})"
     },
     "bulkLoading": {
       "title": "E-postalar Doğrulanıyor...",
-      "batchProgress": "{total} partiden {current}. parti işleniyor..."
+      "progress": "{total} adresten {done} tanesi kontrol edildi"
     },
     "stats": {
-      "totalProcessed": "Toplam İşlenen",
-      "valid": "Geçerli",
-      "risky": "Riskli",
-      "invalid": "Geçersiz"
+      "totalProcessed": "Toplam İşlenen"
     },
     "results": {
-      "detailedTitle": "Detaylı Sonuçlar",
       "searchPlaceholder": "E-posta ara...",
       "newVerification": "Yeni Doğrulama",
-      "exportAll": "Tümünü Dışa Aktar",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Geçerli Olanları Dışa Aktar ({count})"
+      "duplicates": "Kaldırılan yinelenenler: {count}",
+      "truncated": "{total} adresten yalnızca ilk {max} tanesi kontrol edildi.",
+      "retryFailed": "Kontrol edilmeyenleri yeniden dene ({count})",
+      "copyEmails": "Adresleri kopyala",
+      "export": "Dışa aktar"
     },
     "showingResults": "{total} sonuçtan {shown} tanesi gösteriliyor",
     "table": {
       "email": "E-posta",
       "status": "Durum",
       "score": "Puan",
-      "checks": "Kontroller"
-    },
-    "noSearchResults": "\"{query}\" ile eşleşen sonuç bulunamadı",
-    "checksTooltip": {
-      "syntax": "Söz Dizimi",
-      "domain": "Alan Adı",
-      "mx": "MX",
-      "mailbox": "Posta Kutusu"
+      "reason": "Neden",
+      "provider": "Posta sağlayıcısı"
     },
     "exportColumns": {
       "email": "E-posta",
@@ -1383,19 +1363,50 @@
       "syntax": "Söz Dizimi",
       "domain": "Alan Adı",
       "mx": "MX",
-      "mailbox": "Posta Kutusu",
       "disposable": "Tek Kullanımlık",
       "roleBased": "Rol Tabanlı",
-      "valid": "Geçerli",
-      "invalid": "Geçersiz",
       "yes": "Evet",
-      "no": "Hayır"
+      "no": "Hayır",
+      "reason": "Neden",
+      "freeProvider": "Ücretsiz sağlayıcı",
+      "provider": "Posta sağlayıcısı",
+      "suggestion": "Öneri"
     },
     "sheets": {
-      "validEmails": "Geçerli E-postalar",
-      "results": "Sonuçlar",
-      "template": "Şablon"
-    }
+      "results": "Sonuçlar"
+    },
+    "status": {
+      "VALID": "Geçerli",
+      "RISKY": "Riskli",
+      "INVALID": "Geçersiz",
+      "UNKNOWN": "Kontrol edilmedi"
+    },
+    "reason": {
+      "ok": "Biçim doğru ve alan adı posta kabul ediyor.",
+      "syntax": "Adres doğru yazılmamış.",
+      "noDomain": "Alan adı mevcut değil.",
+      "noMail": "Alan adı posta kabul etmediğini belirtiyor.",
+      "implicitMx": "Alan adı mevcut ancak posta sunucusu listelemiyor. Posta yine de web adresine teslim edilebilir.",
+      "disposable": "Tek kullanımlık bir e-posta hizmetinden geçici adres.",
+      "roleBased": "Teslim edilebilir, ancak bir kişiye değil, ortak bir rol adresine ait.",
+      "lookupFailed": "Alan adı sorgulanamadı. İnternet bağlantınızı kontrol edip tekrar deneyin."
+    },
+    "syntax": {
+      "missingAt": "Adreste @ işareti yok.",
+      "emptyLocal": "@ işaretinden önce hiçbir şey yok.",
+      "emptyDomain": "@ işaretinden sonra hiçbir şey yok.",
+      "tooLong": "Adres 254 karakterden uzun.",
+      "localTooLong": "@ öncesindeki kısım 64 karakterden uzun.",
+      "localChars": "@ öncesindeki kısımda boşluk veya izin verilmeyen bir karakter var.",
+      "localDots": "@ öncesindeki kısım nokta ile başlayamaz veya bitemez, art arda iki nokta içeremez.",
+      "domainTooLong": "Alan adı 253 karakterden uzun.",
+      "domainLabel": "Alan adında boş bir bölüm veya izin verilmeyen bir karakter var.",
+      "noTld": "Alan adının .com gibi bir uzantısı olmalı."
+    },
+    "suggestion": "{email} mı demek istediniz?",
+    "retry": "Tekrar dene",
+    "mailServers": "Posta sunucuları",
+    "noResults": "Eşleşen adres yok."
   },
   "NoSqlExplorer": {
     "page": {

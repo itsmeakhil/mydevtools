@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Pengesah E-mel",
-      "description": "Sahkan dan pengesahan alamat e-mel untuk sintaks, domain, dan kebolehhantaran."
+      "description": "Semak format alamat e-mel dan sama ada domainnya boleh menerima mel."
     },
     "tabs": {
       "single": "Pengesahan Tunggal",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Pengesahan E-mel Tunggal",
-      "cardDescription": "Masukkan alamat e-mel untuk menyemak kebolehhantaran dan reputasinya.",
       "placeholder": "Masukkan alamat e-mel...",
       "clearAria": "Kosongkan e-mel",
       "validate": "Sahkan",
       "validating": "Mengesahkan...",
-      "formatError": "Sila masukkan alamat e-mel yang sah"
+      "intro": "Menyemak format dan pelayan mel domain. Ia tidak menghubungi pelayan mel, jadi tidak dapat mengesahkan bahawa sesebuah peti mel wujud."
     },
     "toasts": {
       "errorTitle": "Ralat",
-      "enterEmail": "Sila masukkan alamat e-mel",
-      "invalidFormatTitle": "Format E-mel Tidak Sah",
-      "invalidFormatDescription": "Sila masukkan alamat e-mel yang sah",
-      "validateFailedDescription": "Ralat berlaku semasa mengesahkan e-mel",
       "noEmailsTitle": "Tiada E-mel Dijumpai",
-      "noEmailsDescription": "Sila pastikan Excel anda mempunyai lajur 'email'.",
-      "fileTooLargeTitle": "Fail Terlalu Besar",
-      "fileTooLargeDescription": "Dijumpai {total} e-mel. Hanya 4000 pertama yang akan disahkan.",
+      "noEmailsDescription": "Tiada alamat e-mel ditemui.",
       "successTitle": "Berjaya",
       "successValidated": "Berjaya mengesahkan {count} e-mel.",
       "batchFailedTitle": "Pengesahan Pukal Gagal",
       "batchFailedDescription": "Ralat berlaku semasa memproses pengesahan pukal.",
-      "noExportTitle": "Tiada Data untuk Dieksport",
-      "noExportValidOnly": "Tiada e-mel sah dijumpai untuk dieksport.",
       "noExportAll": "Tiada keputusan untuk dieksport.",
       "exportSuccessTitle": "Eksport Berjaya",
       "exportSuccessExcelAll": "Dieksport {count} e-mel ke Excel.",
-      "exportSuccessExcelValid": "Dieksport {count} e-mel sah ke Excel.",
       "exportSuccessCsvAll": "Dieksport {count} e-mel ke CSV.",
-      "exportSuccessCsvValid": "Dieksport {count} e-mel sah ke CSV."
-    },
-    "disposableAlert": {
-      "title": "E-mel Pakai Buang Dikesan",
-      "description": "Alamat e-mel ini kepunyaan pembekal e-mel pakai buang. Ia mungkin sementara atau tidak selamat."
+      "cancelled": "Dibatalkan. Alamat disemak: {count}",
+      "copied": "Alamat disalin: {count}"
     },
     "score": {
       "reliabilityTitle": "Skor Kebolehpercayaan",
       "scoreLabel": "Skor"
-    },
-    "details": {
-      "sectionTitle": "Butiran Pengesahan"
     },
     "validation": {
       "syntaxLabel": "Sintaks Sah",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Mengesahkan bahawa nama domain dalam alamat e-mel benar-benar wujud",
       "mxLabel": "Rekod MX Dijumpai",
       "mxTooltip": "Menyemak sama ada domain mempunyai rekod pertukaran mel (MX) yang dikonfigurasi untuk menerima e-mel",
-      "mailboxLabel": "Peti Mel Wujud",
-      "mailboxTooltip": "Mengesahkan bahawa peti mel/akaun tertentu wujud pada pelayan mel",
       "disposableLabel": "E-mel Pakai Buang",
       "disposableTooltip": "Menunjukkan sama ada e-mel ini kepunyaan perkhidmatan e-mel sementara/pakai buang (mungkin berisiko)",
       "roleBasedLabel": "E-mel Berasaskan Peranan",
-      "roleBasedTooltip": "Mengenal pasti sama ada ini adalah e-mel berasaskan peranan (cth., sokongan@, info@) dan bukan alamat peribadi"
+      "roleBasedTooltip": "Mengenal pasti sama ada ini adalah e-mel berasaskan peranan (cth., sokongan@, info@) dan bukan alamat peribadi",
+      "notChecked": "Belum disemak",
+      "freeProviderLabel": "Penyedia E-mel Percuma",
+      "freeProviderTooltip": "Menunjukkan sama ada alamat berada pada perkhidmatan pengguna percuma seperti Gmail atau Outlook dan bukan domain syarikat"
     },
     "copy": {
       "emailCopied": "E-mel disalin!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Lepaskan fail anda di sini",
       "dragHere": "Seret dan lepaskan fail anda di sini",
-      "uploadHint": "Muat naik fail .xlsx, .xls, atau .csv yang mengandungi lajur 'email' untuk mengesahkan sehingga 4000 e-mel.",
-      "filePrefix": "Fail:",
+      "uploadHint": "Muat naik fail .xlsx, .xls, .csv atau .txt. Alamat dicari dalam mana-mana lajur. Sehingga {max} disemak.",
       "selectFile": "Pilih Fail",
-      "downloadTemplate": "Muat Turun Templat"
+      "cancel": "Batal",
+      "pasteLabel": "Atau tampal alamat",
+      "pastePlaceholder": "Satu alamat setiap baris, atau mana-mana teks yang mengandungi alamat",
+      "validateCount": "Sahkan ({count})"
     },
     "bulkLoading": {
       "title": "Mengesahkan E-mel...",
-      "batchProgress": "Memproses kumpulan {current} daripada {total}..."
+      "progress": "{done} daripada {total} disemak"
     },
     "stats": {
-      "totalProcessed": "Jumlah Diproses",
-      "valid": "Sah",
-      "risky": "Berisiko",
-      "invalid": "Tidak Sah"
+      "totalProcessed": "Jumlah Diproses"
     },
     "results": {
-      "detailedTitle": "Keputusan Terperinci",
       "searchPlaceholder": "Cari e-mel...",
       "newVerification": "Pengesahan Baharu",
-      "exportAll": "Eksport Semua",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksport Sah ({count})"
+      "duplicates": "Pendua dialih keluar: {count}",
+      "truncated": "Hanya {max} pertama daripada {total} alamat disemak.",
+      "retryFailed": "Cuba semula yang belum disemak ({count})",
+      "copyEmails": "Salin alamat",
+      "export": "Eksport"
     },
     "showingResults": "Menunjukkan {shown} daripada {total} keputusan",
     "table": {
       "email": "E-mel",
       "status": "Status",
       "score": "Skor",
-      "checks": "Semakan"
-    },
-    "noSearchResults": "Tiada keputusan dijumpai sepadan dengan \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Sintaks",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Peti Mel"
+      "reason": "Sebab",
+      "provider": "Penyedia mel"
     },
     "exportColumns": {
       "email": "E-mel",
@@ -1383,19 +1363,50 @@
       "syntax": "Sintaks",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Peti Mel",
       "disposable": "Pakai Buang",
       "roleBased": "Berasaskan Peranan",
-      "valid": "Sah",
-      "invalid": "Tidak Sah",
       "yes": "Ya",
-      "no": "Tidak"
+      "no": "Tidak",
+      "reason": "Sebab",
+      "freeProvider": "Penyedia percuma",
+      "provider": "Penyedia mel",
+      "suggestion": "Cadangan"
     },
     "sheets": {
-      "validEmails": "E-mel Sah",
-      "results": "Keputusan",
-      "template": "Templat"
-    }
+      "results": "Keputusan"
+    },
+    "status": {
+      "VALID": "Sah",
+      "RISKY": "Berisiko",
+      "INVALID": "Tidak sah",
+      "UNKNOWN": "Belum disemak"
+    },
+    "reason": {
+      "ok": "Formatnya betul dan domain menerima mel.",
+      "syntax": "Alamat tidak ditulis dengan betul.",
+      "noDomain": "Domain tidak wujud.",
+      "noMail": "Domain menyatakan ia tidak menerima mel.",
+      "implicitMx": "Domain wujud tetapi tiada pelayan mel disenaraikan. Mel mungkin masih dihantar ke alamat webnya.",
+      "disposable": "Alamat sementara daripada perkhidmatan e-mel pakai buang.",
+      "roleBased": "Boleh dihantar, tetapi ia alamat peranan yang dikongsi, bukan individu.",
+      "lookupFailed": "Domain tidak dapat dicari. Semak sambungan internet anda dan cuba lagi."
+    },
+    "syntax": {
+      "missingAt": "Alamat tiada tanda @.",
+      "emptyLocal": "Tiada apa-apa sebelum tanda @.",
+      "emptyDomain": "Tiada apa-apa selepas tanda @.",
+      "tooLong": "Alamat melebihi 254 aksara.",
+      "localTooLong": "Bahagian sebelum @ melebihi 64 aksara.",
+      "localChars": "Bahagian sebelum @ mengandungi ruang atau aksara yang tidak dibenarkan.",
+      "localDots": "Bahagian sebelum @ tidak boleh bermula atau berakhir dengan titik, atau mempunyai dua titik berturut-turut.",
+      "domainTooLong": "Domain melebihi 253 aksara.",
+      "domainLabel": "Domain mempunyai bahagian kosong atau aksara yang tidak dibenarkan.",
+      "noTld": "Domain memerlukan hujung seperti .com."
+    },
+    "suggestion": "Adakah maksud anda {email}?",
+    "retry": "Cuba lagi",
+    "mailServers": "Pelayan mel",
+    "noResults": "Tiada alamat yang sepadan."
   },
   "NoSqlExplorer": {
     "page": {

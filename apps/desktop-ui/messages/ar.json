@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "التحقق من البريد",
-      "description": "تحقق من عناوين البريد: الصيغة، النطاق، وإمكانية التسليم."
+      "description": "تحقق من تنسيق عنوان البريد الإلكتروني ومن قدرة نطاقه على استقبال البريد."
     },
     "tabs": {
       "single": "تحقق فردي",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "تحقق من بريد واحد",
-      "cardDescription": "أدخل عنوان بريد للتحقق من إمكانية التسليم والسمعة.",
       "placeholder": "أدخل عنوان البريد...",
       "clearAria": "مسح البريد",
       "validate": "تحقق",
       "validating": "جاري التحقق...",
-      "formatError": "يرجى إدخال بريد إلكتروني صالح"
+      "intro": "يتحقق من التنسيق ومن خوادم البريد الخاصة بالنطاق. لا يتصل بخادم البريد، لذا لا يمكنه تأكيد وجود صندوق بريد معين."
     },
     "toasts": {
       "errorTitle": "خطأ",
-      "enterEmail": "يرجى إدخال بريد إلكتروني",
-      "invalidFormatTitle": "صيغة بريد غير صالحة",
-      "invalidFormatDescription": "يرجى إدخال بريد إلكتروني صالح",
-      "validateFailedDescription": "حدث خطأ أثناء التحقق من البريد",
       "noEmailsTitle": "لم يُعثر على رسائل",
-      "noEmailsDescription": "تأكد أن Excel يحتوي عموداً باسم 'email'.",
-      "fileTooLargeTitle": "الملف كبير جداً",
-      "fileTooLargeDescription": "وُجد {total} بريد. سيُتحقق من أول 4000 فقط.",
+      "noEmailsDescription": "لم يتم العثور على أي عناوين بريد إلكتروني.",
       "successTitle": "نجاح",
       "successValidated": "تم التحقق من {count} بريد بنجاح.",
       "batchFailedTitle": "فشل التحقق الجماعي",
       "batchFailedDescription": "حدث خطأ أثناء معالجة التحقق الجماعي.",
-      "noExportTitle": "لا بيانات للتصدير",
-      "noExportValidOnly": "لا توجد عناوين صالحة للتصدير.",
       "noExportAll": "لا نتائج للتصدير.",
       "exportSuccessTitle": "تم التصدير بنجاح",
       "exportSuccessExcelAll": "تم تصدير {count} بريد إلى Excel.",
-      "exportSuccessExcelValid": "تم تصدير {count} بريد صالح إلى Excel.",
       "exportSuccessCsvAll": "تم تصدير {count} بريد إلى CSV.",
-      "exportSuccessCsvValid": "تم تصدير {count} بريد صالح إلى CSV."
-    },
-    "disposableAlert": {
-      "title": "بريد مؤقت مكتشف",
-      "description": "هذا العنوان من مزود بريد مؤقت. قد يكون مؤقتاً أو غير آمِن."
+      "cancelled": "تم الإلغاء. العناوين التي تم التحقق منها: {count}",
+      "copied": "العناوين المنسوخة: {count}"
     },
     "score": {
       "reliabilityTitle": "درجة الموثوقية",
       "scoreLabel": "الدرجة"
-    },
-    "details": {
-      "sectionTitle": "تفاصيل التحقق"
     },
     "validation": {
       "syntaxLabel": "الصيغة صالحة",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "يتحقق من وجود اسم النطاق في البريد",
       "mxLabel": "سجلات MX موجودة",
       "mxTooltip": "يتحقق من تكوين سجلات تبادل البريد لاستقبال الرسائل",
-      "mailboxLabel": "صندوق البريد موجود",
-      "mailboxTooltip": "يتحقق من وجود صندوق البريد على الخادم",
       "disposableLabel": "بريد مؤقت",
       "disposableTooltip": "يُظهر إن كان البريد من خدمة مؤقتة (قد يكون خطيراً)",
       "roleBasedLabel": "بريد وظيفي",
-      "roleBasedTooltip": "يحدد إن كان البريد وظيفياً (مثل support@) وليس شخصياً"
+      "roleBasedTooltip": "يحدد إن كان البريد وظيفياً (مثل support@) وليس شخصياً",
+      "notChecked": "لم يتم التحقق",
+      "freeProviderLabel": "مزوّد بريد مجاني",
+      "freeProviderTooltip": "يوضح ما إذا كان العنوان على خدمة مجانية للمستهلكين مثل Gmail أو Outlook بدلًا من نطاق شركة"
     },
     "copy": {
       "emailCopied": "تم نسخ البريد!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "أسقط الملف هنا",
       "dragHere": "اسحب وأفلت الملف هنا",
-      "uploadHint": "ارفع ملف .xlsx أو .xls أو .csv يحتوي عمود 'email' للتحقق حتى 4000 بريد.",
-      "filePrefix": "الملف:",
+      "uploadHint": "ارفع ملف .xlsx أو .xls أو .csv أو .txt. يتم العثور على العناوين في أي عمود. يتم التحقق من ما يصل إلى {max}.",
       "selectFile": "اختر ملفاً",
-      "downloadTemplate": "تنزيل القالب"
+      "cancel": "إلغاء",
+      "pasteLabel": "أو الصق العناوين",
+      "pastePlaceholder": "عنوان واحد في كل سطر، أو أي نص يحتوي على عناوين",
+      "validateCount": "تحقق ({count})"
     },
     "bulkLoading": {
       "title": "جاري التحقق من البريد...",
-      "batchProgress": "معالجة الدفعة {current} من {total}..."
+      "progress": "تم التحقق من {done} من {total}"
     },
     "stats": {
-      "totalProcessed": "إجمالي المعالج",
-      "valid": "صالح",
-      "risky": "محفوف بالمخاطر",
-      "invalid": "غير صالح"
+      "totalProcessed": "إجمالي المعالج"
     },
     "results": {
-      "detailedTitle": "نتائج مفصلة",
       "searchPlaceholder": "ابحث في البريد...",
       "newVerification": "تحقق جديد",
-      "exportAll": "تصدير الكل",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "تصدير الصالح ({count})"
+      "duplicates": "التكرارات المحذوفة: {count}",
+      "truncated": "تم التحقق من أول {max} فقط من أصل {total} عنوان.",
+      "retryFailed": "إعادة محاولة غير المتحقق منها ({count})",
+      "copyEmails": "نسخ العناوين",
+      "export": "تصدير"
     },
     "showingResults": "عرض {shown} من {total} نتيجة",
     "table": {
       "email": "البريد",
       "status": "الحالة",
       "score": "الدرجة",
-      "checks": "الفحوصات"
-    },
-    "noSearchResults": "لا نتائج تطابق \"{query}\"",
-    "checksTooltip": {
-      "syntax": "الصيغة",
-      "domain": "النطاق",
-      "mx": "MX",
-      "mailbox": "صندوق البريد"
+      "reason": "السبب",
+      "provider": "مزوّد البريد"
     },
     "exportColumns": {
       "email": "البريد",
@@ -1383,19 +1363,50 @@
       "syntax": "الصيغة",
       "domain": "النطاق",
       "mx": "MX",
-      "mailbox": "صندوق البريد",
       "disposable": "مؤقت",
       "roleBased": "وظيفي",
-      "valid": "صالح",
-      "invalid": "غير صالح",
       "yes": "نعم",
-      "no": "لا"
+      "no": "لا",
+      "reason": "السبب",
+      "freeProvider": "مزوّد مجاني",
+      "provider": "مزوّد البريد",
+      "suggestion": "اقتراح"
     },
     "sheets": {
-      "validEmails": "بريد صالح",
-      "results": "النتائج",
-      "template": "القالب"
-    }
+      "results": "النتائج"
+    },
+    "status": {
+      "VALID": "صالح",
+      "RISKY": "محفوف بالمخاطر",
+      "INVALID": "غير صالح",
+      "UNKNOWN": "لم يتم التحقق"
+    },
+    "reason": {
+      "ok": "التنسيق صحيح والنطاق يقبل البريد.",
+      "syntax": "العنوان غير مكتوب بشكل صحيح.",
+      "noDomain": "النطاق غير موجود.",
+      "noMail": "النطاق يفيد بأنه لا يقبل البريد.",
+      "implicitMx": "النطاق موجود لكنه لا يدرج أي خوادم بريد. قد يظل البريد يُسلَّم إلى عنوان الويب الخاص به.",
+      "disposable": "عنوان مؤقت من خدمة بريد إلكتروني للاستخدام لمرة واحدة.",
+      "roleBased": "قابل للتسليم، لكنه عنوان وظيفي مشترك وليس لشخص.",
+      "lookupFailed": "تعذر البحث عن النطاق. تحقق من اتصالك بالإنترنت وحاول مرة أخرى."
+    },
+    "syntax": {
+      "missingAt": "العنوان لا يحتوي على علامة @.",
+      "emptyLocal": "لا يوجد شيء قبل علامة @.",
+      "emptyDomain": "لا يوجد شيء بعد علامة @.",
+      "tooLong": "العنوان أطول من 254 حرفًا.",
+      "localTooLong": "الجزء الذي يسبق @ أطول من 64 حرفًا.",
+      "localChars": "الجزء الذي يسبق @ يحتوي على مسافة أو حرف غير مسموح به.",
+      "localDots": "لا يمكن أن يبدأ الجزء الذي يسبق @ بنقطة أو ينتهي بها، ولا أن يحتوي على نقطتين متتاليتين.",
+      "domainTooLong": "النطاق أطول من 253 حرفًا.",
+      "domainLabel": "النطاق يحتوي على جزء فارغ أو حرف غير مسموح به.",
+      "noTld": "يحتاج النطاق إلى لاحقة مثل .com."
+    },
+    "suggestion": "هل تقصد {email}؟",
+    "retry": "حاول مرة أخرى",
+    "mailServers": "خوادم البريد",
+    "noResults": "لا توجد عناوين مطابقة."
   },
   "NoSqlExplorer": {
     "page": {

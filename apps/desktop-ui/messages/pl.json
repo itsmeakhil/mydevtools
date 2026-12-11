@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Email Validator",
-      "description": "Verify and validate email addresses for syntax, domain, and deliverability."
+      "description": "Sprawdź format adresu e-mail i to, czy domena może odbierać pocztę."
     },
     "tabs": {
       "single": "Single Verification",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Single Email Verification",
-      "cardDescription": "Enter an email address to check its deliverability and reputation.",
       "placeholder": "Enter email address...",
       "clearAria": "Clear email",
       "validate": "Validate",
       "validating": "Validating...",
-      "formatError": "Please enter a valid email address"
+      "intro": "Sprawdza format oraz serwery pocztowe domeny. Nie łączy się z serwerem pocztowym, więc nie potwierdzi, że dana skrzynka istnieje."
     },
     "toasts": {
       "errorTitle": "Error",
-      "enterEmail": "Please enter an email address",
-      "invalidFormatTitle": "Invalid Email Format",
-      "invalidFormatDescription": "Please enter a valid email address",
-      "validateFailedDescription": "An error occurred while validating the email",
       "noEmailsTitle": "No Emails Found",
-      "noEmailsDescription": "Please ensure your Excel has an 'email' column.",
-      "fileTooLargeTitle": "File Too Large",
-      "fileTooLargeDescription": "Found {total} emails. Only the first 4000 will be validated.",
+      "noEmailsDescription": "Nie znaleziono adresów e-mail.",
       "successTitle": "Success",
       "successValidated": "Validated {count} emails successfully.",
       "batchFailedTitle": "Batch Validation Failed",
       "batchFailedDescription": "An error occurred while processing bulk validation.",
-      "noExportTitle": "No Data to Export",
-      "noExportValidOnly": "No valid emails found to export.",
       "noExportAll": "No results to export.",
       "exportSuccessTitle": "Export Successful",
       "exportSuccessExcelAll": "Exported {count} emails to Excel.",
-      "exportSuccessExcelValid": "Exported {count} valid emails to Excel.",
       "exportSuccessCsvAll": "Exported {count} emails to CSV.",
-      "exportSuccessCsvValid": "Exported {count} valid emails to CSV."
-    },
-    "disposableAlert": {
-      "title": "Disposable Email Detected",
-      "description": "This email address belongs to a disposable email provider. It may be temporary or unsafe."
+      "cancelled": "Anulowano. Sprawdzone adresy: {count}",
+      "copied": "Skopiowane adresy: {count}"
     },
     "score": {
       "reliabilityTitle": "Reliability Score",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Validation Details"
     },
     "validation": {
       "syntaxLabel": "Syntax Valid",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifies that the domain name in the email address actually exists",
       "mxLabel": "MX Records Found",
       "mxTooltip": "Checks if the domain has mail exchange (MX) records configured to receive emails",
-      "mailboxLabel": "Mailbox Exists",
-      "mailboxTooltip": "Verifies that the specific mailbox/account exists on the mail server",
       "disposableLabel": "Disposable Email",
       "disposableTooltip": "Indicates if this email belongs to a temporary/disposable email service (may be risky)",
       "roleBasedLabel": "Role Based Email",
-      "roleBasedTooltip": "Identifies if this is a role-based email (e.g., support@, info@) rather than a personal address"
+      "roleBasedTooltip": "Identifies if this is a role-based email (e.g., support@, info@) rather than a personal address",
+      "notChecked": "Nie sprawdzono",
+      "freeProviderLabel": "Darmowy dostawca poczty",
+      "freeProviderTooltip": "Pokazuje, czy adres należy do darmowej usługi, np. Gmail lub Outlook, a nie do domeny firmowej"
     },
     "copy": {
       "emailCopied": "Email copied!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Drop your file here",
       "dragHere": "Drag and drop your file here",
-      "uploadHint": "Upload a .xlsx, .xls, or .csv file containing an 'email' column to validate up to 4000 emails.",
-      "filePrefix": "File:",
+      "uploadHint": "Prześlij plik .xlsx, .xls, .csv lub .txt. Adresy są wyszukiwane w każdej kolumnie. Sprawdzane jest maks. {max}.",
       "selectFile": "Select File",
-      "downloadTemplate": "Download Template"
+      "cancel": "Anuluj",
+      "pasteLabel": "Lub wklej adresy",
+      "pastePlaceholder": "Jeden adres w wierszu lub dowolny tekst zawierający adresy",
+      "validateCount": "Sprawdź ({count})"
     },
     "bulkLoading": {
       "title": "Validating Emails...",
-      "batchProgress": "Processing batch {current} of {total}..."
+      "progress": "Sprawdzono {done} z {total}"
     },
     "stats": {
-      "totalProcessed": "Total Processed",
-      "valid": "Valid",
-      "risky": "Risky",
-      "invalid": "Invalid"
+      "totalProcessed": "Total Processed"
     },
     "results": {
-      "detailedTitle": "Detailed Results",
       "searchPlaceholder": "Search emails...",
       "newVerification": "New Verification",
-      "exportAll": "Export All",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Export Valid ({count})"
+      "duplicates": "Usunięte duplikaty: {count}",
+      "truncated": "Sprawdzono tylko pierwsze {max} z {total} adresów.",
+      "retryFailed": "Ponów niesprawdzone ({count})",
+      "copyEmails": "Kopiuj adresy",
+      "export": "Eksportuj"
     },
     "showingResults": "Showing {shown} of {total} results",
     "table": {
       "email": "Email",
       "status": "Status",
       "score": "Score",
-      "checks": "Checks"
-    },
-    "noSearchResults": "No results found matching \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Mailbox"
+      "reason": "Powód",
+      "provider": "Dostawca poczty"
     },
     "exportColumns": {
       "email": "Email",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntax",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Mailbox",
       "disposable": "Disposable",
       "roleBased": "RoleBased",
-      "valid": "Valid",
-      "invalid": "Invalid",
       "yes": "Yes",
-      "no": "No"
+      "no": "No",
+      "reason": "Powód",
+      "freeProvider": "Darmowy dostawca",
+      "provider": "Dostawca poczty",
+      "suggestion": "Sugestia"
     },
     "sheets": {
-      "validEmails": "Valid Emails",
-      "results": "Results",
-      "template": "Template"
-    }
+      "results": "Results"
+    },
+    "status": {
+      "VALID": "Poprawny",
+      "RISKY": "Ryzykowny",
+      "INVALID": "Niepoprawny",
+      "UNKNOWN": "Nie sprawdzono"
+    },
+    "reason": {
+      "ok": "Format jest prawidłowy, a domena przyjmuje pocztę.",
+      "syntax": "Adres jest niepoprawnie zapisany.",
+      "noDomain": "Domena nie istnieje.",
+      "noMail": "Domena informuje, że nie przyjmuje poczty.",
+      "implicitMx": "Domena istnieje, ale nie ma serwerów pocztowych. Poczta może nadal trafić na jej adres WWW.",
+      "disposable": "Tymczasowy adres z usługi jednorazowej poczty e-mail.",
+      "roleBased": "Można dostarczyć, ale to wspólny adres funkcyjny, a nie osoby.",
+      "lookupFailed": "Nie udało się sprawdzić domeny. Sprawdź połączenie z internetem i spróbuj ponownie."
+    },
+    "syntax": {
+      "missingAt": "W adresie brakuje znaku @.",
+      "emptyLocal": "Przed znakiem @ nic nie ma.",
+      "emptyDomain": "Po znaku @ nic nie ma.",
+      "tooLong": "Adres jest dłuższy niż 254 znaki.",
+      "localTooLong": "Część przed @ jest dłuższa niż 64 znaki.",
+      "localChars": "Część przed @ zawiera spację lub niedozwolony znak.",
+      "localDots": "Część przed @ nie może zaczynać się ani kończyć kropką ani zawierać dwóch kropek z rzędu.",
+      "domainTooLong": "Domena jest dłuższa niż 253 znaki.",
+      "domainLabel": "Domena ma pustą część lub niedozwolony znak.",
+      "noTld": "Domena wymaga końcówki, np. .com."
+    },
+    "suggestion": "Czy chodziło o {email}?",
+    "retry": "Spróbuj ponownie",
+    "mailServers": "Serwery pocztowe",
+    "noResults": "Brak pasujących adresów."
   },
   "NoSqlExplorer": {
     "page": {

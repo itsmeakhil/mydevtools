@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validator Email",
-      "description": "Verifikasi dan validasi alamat email untuk sintaks, domain, dan kemampuan pengiriman."
+      "description": "Periksa format alamat email dan apakah domainnya dapat menerima email."
     },
     "tabs": {
       "single": "Verifikasi Tunggal",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Verifikasi Email Tunggal",
-      "cardDescription": "Masukkan alamat email untuk memeriksa kemampuan pengiriman dan reputasinya.",
       "placeholder": "Masukkan alamat Email",
       "clearAria": "Hapus email",
       "validate": "Validasi",
       "validating": "Validating",
-      "formatError": "Isi alamat email yang valid"
+      "intro": "Memeriksa format dan server email domain. Tidak menghubungi server email, sehingga tidak dapat memastikan bahwa suatu kotak surat tertentu ada."
     },
     "toasts": {
       "errorTitle": "ERROR",
-      "enterEmail": "Silakan masukkan alamat email",
-      "invalidFormatTitle": "Format email tidak benar",
-      "invalidFormatDescription": "Isi alamat email yang valid",
-      "validateFailedDescription": "Terjadi kesalahan saat memvalidasi email",
       "noEmailsTitle": "Tidak Ditemukan Email",
-      "noEmailsDescription": "Pastikan Excel Anda memiliki kolom 'email '.",
-      "fileTooLargeTitle": "Berkas terlalu besar",
-      "fileTooLargeDescription": "Ditemukan {total} email. Hanya 4000 pertama yang akan divalidasi.",
+      "noEmailsDescription": "Tidak ada alamat email yang ditemukan.",
       "successTitle": "Berhasil",
       "successValidated": "{count} email berhasil divalidasi.",
       "batchFailedTitle": "Validasi Batch Gagal",
       "batchFailedDescription": "Terjadi kesalahan saat memproses validasi massal.",
-      "noExportTitle": "Tidak Ada Data untuk Diekspor",
-      "noExportValidOnly": "Tidak ditemukan email yang valid untuk diekspor.",
       "noExportAll": "Tidak ada hasil untuk diekspor.",
       "exportSuccessTitle": "Ekspor Berhasil",
       "exportSuccessExcelAll": "Mengekspor {count} email ke Excel.",
-      "exportSuccessExcelValid": "Mengekspor {count} email valid ke Excel.",
       "exportSuccessCsvAll": "Mengekspor {count} email ke CSV.",
-      "exportSuccessCsvValid": "Mengekspor {count} email valid ke CSV."
-    },
-    "disposableAlert": {
-      "title": "Email Sekali Pakai Terdeteksi",
-      "description": "Alamat email ini milik penyedia email sekali pakai. Mungkin bersifat sementara atau tidak aman."
+      "cancelled": "Dibatalkan. Alamat yang diperiksa: {count}",
+      "copied": "Alamat disalin: {count}"
     },
     "score": {
       "reliabilityTitle": "Skor Reliabilitas",
       "scoreLabel": "Skor"
-    },
-    "details": {
-      "sectionTitle": "Detail Validasi"
     },
     "validation": {
       "syntaxLabel": "Sintaksis Valid",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Memverifikasi bahwa nama domain di alamat email benar - benar ada",
       "mxLabel": "MX Records Ditemukan",
       "mxTooltip": "Memeriksa apakah domain memiliki catatan pertukaran surat (MX) yang dikonfigurasi untuk menerima email",
-      "mailboxLabel": "Kotak Surat Ada",
-      "mailboxTooltip": "Memverifikasi bahwa kotak surat/akun tertentu ada di server email",
       "disposableLabel": "Email Sekali Pakai",
       "disposableTooltip": "Menunjukkan apakah email ini milik layanan email sementara/sekali pakai (mungkin berisiko)",
       "roleBasedLabel": "Email Berbasis Peran",
-      "roleBasedTooltip": "Mengidentifikasi apakah ini adalah email berbasis peran (misalnya, dukungan@, info@) daripada alamat pribadi"
+      "roleBasedTooltip": "Mengidentifikasi apakah ini adalah email berbasis peran (misalnya, dukungan@, info@) daripada alamat pribadi",
+      "notChecked": "Belum diperiksa",
+      "freeProviderLabel": "Penyedia email gratis",
+      "freeProviderTooltip": "Menunjukkan apakah alamat berada di layanan konsumen gratis seperti Gmail atau Outlook, bukan domain perusahaan"
     },
     "copy": {
       "emailCopied": "Email disalin!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Drop File Foto Anda disini",
       "dragHere": "Tarik dan lepas file Anda di sini",
-      "uploadHint": "Unggah file .xlsx, .xls, atau .csv yang berisi kolom 'email' untuk memvalidasi hingga 4000 email.",
-      "filePrefix": "Berkas:",
+      "uploadHint": "Unggah file .xlsx, .xls, .csv, atau .txt. Alamat ditemukan di kolom mana pun. Hingga {max} diperiksa.",
       "selectFile": "Pilih FIle",
-      "downloadTemplate": "Unduh Template"
+      "cancel": "Batal",
+      "pasteLabel": "Atau tempel alamat",
+      "pastePlaceholder": "Satu alamat per baris, atau teks apa pun yang berisi alamat",
+      "validateCount": "Validasi ({count})"
     },
     "bulkLoading": {
       "title": "Memvalidasi Email...",
-      "batchProgress": "Memproses batch {current} dari {total}..."
+      "progress": "{done} dari {total} diperiksa"
     },
     "stats": {
-      "totalProcessed": "Total Diproses",
-      "valid": "Berlaku",
-      "risky": "Risky ",
-      "invalid": "Tidak valid"
+      "totalProcessed": "Total Diproses"
     },
     "results": {
-      "detailedTitle": "Hasil Terperinci",
       "searchPlaceholder": "Cari email...",
       "newVerification": "Verifikasi Baru",
-      "exportAll": "Ekspor Semua",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Ekspor valid ({count})"
+      "duplicates": "Duplikat dihapus: {count}",
+      "truncated": "Hanya {max} pertama dari {total} alamat yang diperiksa.",
+      "retryFailed": "Coba lagi yang belum diperiksa ({count})",
+      "copyEmails": "Salin alamat",
+      "export": "Ekspor"
     },
     "showingResults": "Menampilkan {shown} dari {total} hasil",
     "table": {
       "email": "Email",
       "status": "Status",
       "score": "Skor",
-      "checks": "Pengecekan"
-    },
-    "noSearchResults": "Tidak ada hasil yang cocok dengan \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Kotak-surat"
+      "reason": "Alasan",
+      "provider": "Penyedia email"
     },
     "exportColumns": {
       "email": "Email",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntax",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Kotak-surat",
       "disposable": "Sekali pakai",
       "roleBased": "Berbasis Peran",
-      "valid": "Berlaku",
-      "invalid": "Tidak valid",
       "yes": "Ya",
-      "no": "No"
+      "no": "No",
+      "reason": "Alasan",
+      "freeProvider": "Penyedia gratis",
+      "provider": "Penyedia email",
+      "suggestion": "Saran"
     },
     "sheets": {
-      "validEmails": "Email yang Valid",
-      "results": "Hasil",
-      "template": "Templat"
-    }
+      "results": "Hasil"
+    },
+    "status": {
+      "VALID": "Valid",
+      "RISKY": "Berisiko",
+      "INVALID": "Tidak valid",
+      "UNKNOWN": "Belum diperiksa"
+    },
+    "reason": {
+      "ok": "Formatnya benar dan domain menerima email.",
+      "syntax": "Alamat tidak ditulis dengan benar.",
+      "noDomain": "Domain tidak ada.",
+      "noMail": "Domain menyatakan tidak menerima email.",
+      "implicitMx": "Domain ada tetapi tidak mencantumkan server email. Email mungkin tetap terkirim ke alamat webnya.",
+      "disposable": "Alamat sementara dari layanan email sekali pakai.",
+      "roleBased": "Dapat dikirimi, tetapi ini alamat peran bersama, bukan perorangan.",
+      "lookupFailed": "Domain tidak dapat dicari. Periksa koneksi internet Anda dan coba lagi."
+    },
+    "syntax": {
+      "missingAt": "Alamat tidak memiliki tanda @.",
+      "emptyLocal": "Tidak ada apa pun sebelum tanda @.",
+      "emptyDomain": "Tidak ada apa pun setelah tanda @.",
+      "tooLong": "Alamat lebih panjang dari 254 karakter.",
+      "localTooLong": "Bagian sebelum @ lebih panjang dari 64 karakter.",
+      "localChars": "Bagian sebelum @ memiliki spasi atau karakter yang tidak diizinkan.",
+      "localDots": "Bagian sebelum @ tidak boleh diawali atau diakhiri titik, atau memiliki dua titik berturut-turut.",
+      "domainTooLong": "Domain lebih panjang dari 253 karakter.",
+      "domainLabel": "Domain memiliki bagian kosong atau karakter yang tidak diizinkan.",
+      "noTld": "Domain memerlukan akhiran seperti .com."
+    },
+    "suggestion": "Maksud Anda {email}?",
+    "retry": "Coba lagi",
+    "mailServers": "Server email",
+    "noResults": "Tidak ada alamat yang cocok."
   },
   "NoSqlExplorer": {
     "page": {

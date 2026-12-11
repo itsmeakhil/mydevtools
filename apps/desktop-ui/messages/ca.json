@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validador de correu",
-      "description": "Verifica i valida adreces de correu per sintaxi, domini i lliurabilitat."
+      "description": "Comprova el format d'una adreça de correu electrònic i si el seu domini pot rebre correu."
     },
     "tabs": {
       "single": "Verificació individual",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Verificació d'un sol correu",
-      "cardDescription": "Introdueix una adreça per comprovar la lliurabilitat i la reputació.",
       "placeholder": "Introdueix l'adreça de correu...",
       "clearAria": "Neteja el correu",
       "validate": "Valida",
       "validating": "S'està validant...",
-      "formatError": "Introdueix una adreça de correu vàlida"
+      "intro": "Comprova el format i els servidors de correu del domini. No es posa en contacte amb el servidor de correu, per la qual cosa no pot confirmar que existeixi una bústia concreta."
     },
     "toasts": {
       "errorTitle": "Error",
-      "enterEmail": "Introdueix una adreça de correu",
-      "invalidFormatTitle": "Format de correu no vàlid",
-      "invalidFormatDescription": "Introdueix una adreça de correu vàlida",
-      "validateFailedDescription": "S'ha produït un error en validar el correu",
       "noEmailsTitle": "No s'han trobat correus",
-      "noEmailsDescription": "Assegura't que l'Excel tingui una columna «email».",
-      "fileTooLargeTitle": "Fitxer massa gran",
-      "fileTooLargeDescription": "S'han trobat {total} correus. Només es validaran els primers 4000.",
+      "noEmailsDescription": "No s'ha trobat cap adreça de correu.",
       "successTitle": "Correcte",
       "successValidated": "S'han validat {count} correus correctament.",
       "batchFailedTitle": "Validació massiva fallida",
       "batchFailedDescription": "S'ha produït un error en processar la validació massiva.",
-      "noExportTitle": "No hi ha dades per exportar",
-      "noExportValidOnly": "No s'han trobat correus vàlids per exportar.",
       "noExportAll": "No hi ha resultats per exportar.",
       "exportSuccessTitle": "Exportació correcta",
       "exportSuccessExcelAll": "S'han exportat {count} correus a Excel.",
-      "exportSuccessExcelValid": "S'han exportat {count} correus vàlids a Excel.",
       "exportSuccessCsvAll": "S'han exportat {count} correus a CSV.",
-      "exportSuccessCsvValid": "S'han exportat {count} correus vàlids a CSV."
-    },
-    "disposableAlert": {
-      "title": "Correu temporal detectat",
-      "description": "Aquesta adreça pertany a un proveïdor de correu d'un sol ús. Pot ser temporal o poc fiable."
+      "cancelled": "Cancel·lat. Adreces comprovades: {count}",
+      "copied": "Adreces copiades: {count}"
     },
     "score": {
       "reliabilityTitle": "Puntuació de fiabilitat",
       "scoreLabel": "Puntuació"
-    },
-    "details": {
-      "sectionTitle": "Detalls de la validació"
     },
     "validation": {
       "syntaxLabel": "Sintaxi vàlida",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifica que el domini de l'adreça existeix realment",
       "mxLabel": "Registres MX trobats",
       "mxTooltip": "Comprova si el domini té registres d'intercanvi de correu (MX) per rebre correus",
-      "mailboxLabel": "La bústia existeix",
-      "mailboxTooltip": "Verifica que la bústia o compte existeix al servidor de correu",
       "disposableLabel": "Correu d'un sol ús",
       "disposableTooltip": "Indica si el correu pertany a un servei temporal o d'un sol ús (pot ser arriscat)",
       "roleBasedLabel": "Correu de rol",
-      "roleBasedTooltip": "Identifica si és un correu de rol (p. ex. suport@, info@) en lloc d'un compte personal"
+      "roleBasedTooltip": "Identifica si és un correu de rol (p. ex. suport@, info@) en lloc d'un compte personal",
+      "notChecked": "No comprovada",
+      "freeProviderLabel": "Proveïdor de correu gratuït",
+      "freeProviderTooltip": "Mostra si l'adreça és d'un servei gratuït per a consumidors com Gmail o Outlook en lloc d'un domini d'empresa"
     },
     "copy": {
       "emailCopied": "Correu copiat!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Deixa anar el fitxer aquí",
       "dragHere": "Arrossega i deixa anar el fitxer aquí",
-      "uploadHint": "Puja un fitxer .xlsx, .xls o .csv amb una columna «email» per validar fins a 4000 correus.",
-      "filePrefix": "Fitxer:",
+      "uploadHint": "Puja un fitxer .xlsx, .xls, .csv o .txt. Les adreces es troben en qualsevol columna. Es comproven fins a {max}.",
       "selectFile": "Selecciona fitxer",
-      "downloadTemplate": "Baixa la plantilla"
+      "cancel": "Cancel·la",
+      "pasteLabel": "O enganxa adreces",
+      "pastePlaceholder": "Una adreça per línia, o qualsevol text que contingui adreces",
+      "validateCount": "Valida ({count})"
     },
     "bulkLoading": {
       "title": "S'estan validant els correus...",
-      "batchProgress": "Processant el lot {current} de {total}..."
+      "progress": "{done} de {total} comprovades"
     },
     "stats": {
-      "totalProcessed": "Total processats",
-      "valid": "Vàlids",
-      "risky": "Arriscats",
-      "invalid": "No vàlids"
+      "totalProcessed": "Total processats"
     },
     "results": {
-      "detailedTitle": "Resultats detallats",
       "searchPlaceholder": "Cerca correus...",
       "newVerification": "Nova verificació",
-      "exportAll": "Exporta-ho tot",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exporta vàlids ({count})"
+      "duplicates": "Duplicats eliminats: {count}",
+      "truncated": "Només s'han comprovat les primeres {max} de {total} adreces.",
+      "retryFailed": "Reintenta les no comprovades ({count})",
+      "copyEmails": "Copia les adreces",
+      "export": "Exporta"
     },
     "showingResults": "Es mostren {shown} de {total} resultats",
     "table": {
       "email": "Correu",
       "status": "Estat",
       "score": "Puntuació",
-      "checks": "Comprovacions"
-    },
-    "noSearchResults": "No hi ha resultats que coincideixin amb «{query}»",
-    "checksTooltip": {
-      "syntax": "Sintaxi",
-      "domain": "Domini",
-      "mx": "MX",
-      "mailbox": "Bústia"
+      "reason": "Motiu",
+      "provider": "Proveïdor de correu"
     },
     "exportColumns": {
       "email": "Correu",
@@ -1383,19 +1363,50 @@
       "syntax": "Sintaxi",
       "domain": "Domini",
       "mx": "MX",
-      "mailbox": "Bústia",
       "disposable": "D'un sol ús",
       "roleBased": "Rol",
-      "valid": "Vàlid",
-      "invalid": "No vàlid",
       "yes": "Sí",
-      "no": "No"
+      "no": "No",
+      "reason": "Motiu",
+      "freeProvider": "Proveïdor gratuït",
+      "provider": "Proveïdor de correu",
+      "suggestion": "Suggeriment"
     },
     "sheets": {
-      "validEmails": "Correus vàlids",
-      "results": "Resultats",
-      "template": "Plantilla"
-    }
+      "results": "Resultats"
+    },
+    "status": {
+      "VALID": "Vàlida",
+      "RISKY": "Arriscada",
+      "INVALID": "No vàlida",
+      "UNKNOWN": "No comprovada"
+    },
+    "reason": {
+      "ok": "El format és correcte i el domini accepta correu.",
+      "syntax": "L'adreça no està escrita correctament.",
+      "noDomain": "El domini no existeix.",
+      "noMail": "El domini indica que no accepta correu.",
+      "implicitMx": "El domini existeix però no llista cap servidor de correu. Pot ser que el correu s'entregui igualment a la seva adreça web.",
+      "disposable": "Adreça temporal d'un servei de correu d'un sol ús.",
+      "roleBased": "Es pot lliurar, però és una adreça de rol compartida, no d'una persona.",
+      "lookupFailed": "No s'ha pogut consultar el domini. Comprova la connexió a internet i torna-ho a provar."
+    },
+    "syntax": {
+      "missingAt": "L'adreça no té cap signe @.",
+      "emptyLocal": "No hi ha res abans del signe @.",
+      "emptyDomain": "No hi ha res després del signe @.",
+      "tooLong": "L'adreça té més de 254 caràcters.",
+      "localTooLong": "La part abans de la @ té més de 64 caràcters.",
+      "localChars": "La part abans de la @ té un espai o un caràcter no permès.",
+      "localDots": "La part abans de la @ no pot començar ni acabar amb un punt, ni tenir dos punts seguits.",
+      "domainTooLong": "El domini té més de 253 caràcters.",
+      "domainLabel": "El domini té una part buida o un caràcter no permès.",
+      "noTld": "El domini necessita una terminació com ara .com."
+    },
+    "suggestion": "Volies dir {email}?",
+    "retry": "Torna-ho a provar",
+    "mailServers": "Servidors de correu",
+    "noResults": "Cap adreça coincideix."
   },
   "NoSqlExplorer": {
     "page": {

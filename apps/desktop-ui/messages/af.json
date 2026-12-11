@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-posvalidasie",
-      "description": "Verifieer en valideer e-posadresse vir sintaksis, domein en aflewerbaarheid."
+      "description": "Kontroleer die formaat van 'n e-posadres en of sy domein pos kan ontvang."
     },
     "tabs": {
       "single": "Enkel verifikasie",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Enkel e-posverifikasie",
-      "cardDescription": "Voer 'n e-posadres in om aflewerbaarheid en reputasie te kontroleer.",
       "placeholder": "Voer e-posadres in...",
       "clearAria": "Maak e-pos skoon",
       "validate": "Valideer",
       "validating": "Besig om te valideer...",
-      "formatError": "Voer asseblief 'n geldige e-posadres in"
+      "intro": "Kontroleer die formaat en die domein se posbedieners. Dit kontak nie die posbediener nie, so dit kan nie bevestig dat 'n spesifieke posbus bestaan nie."
     },
     "toasts": {
       "errorTitle": "Fout",
-      "enterEmail": "Voer asseblief 'n e-posadres in",
-      "invalidFormatTitle": "Ongeldige e-posformaat",
-      "invalidFormatDescription": "Voer asseblief 'n geldige e-posadres in",
-      "validateFailedDescription": "'n Fout het voorgekom tydens validasie van die e-pos",
       "noEmailsTitle": "Geen e-posse gevind nie",
-      "noEmailsDescription": "Maak seker jou Excel het 'n 'email'-kolom.",
-      "fileTooLargeTitle": "Lêer te groot",
-      "fileTooLargeDescription": "{total} e-posse gevind. Slegs die eerste 4000 sal gevalideer word.",
+      "noEmailsDescription": "Geen e-posadresse is gevind nie.",
       "successTitle": "Sukses",
       "successValidated": "{count} e-posse suksesvol gevalideer.",
       "batchFailedTitle": "Grootmaatvalidasie het misluk",
       "batchFailedDescription": "'n Fout het voorgekom tydens grootmaatvalidasie.",
-      "noExportTitle": "Geen data om uit te voer nie",
-      "noExportValidOnly": "Geen geldige e-posse om uit te voer nie.",
       "noExportAll": "Geen resultate om uit te voer nie.",
       "exportSuccessTitle": "Uitvoer suksesvol",
       "exportSuccessExcelAll": "{count} e-posse na Excel uitgevoer.",
-      "exportSuccessExcelValid": "{count} geldige e-posse na Excel uitgevoer.",
       "exportSuccessCsvAll": "{count} e-posse na CSV uitgevoer.",
-      "exportSuccessCsvValid": "{count} geldige e-posse na CSV uitgevoer."
-    },
-    "disposableAlert": {
-      "title": "Wegwerp-e-pos bespeur",
-      "description": "Hierdie e-posadres behoort aan 'n wegwerp-e-posverskaffer. Dit kan tydelik of onveilig wees."
+      "cancelled": "Gekanselleer. Adresse nagegaan: {count}",
+      "copied": "Adresse gekopieer: {count}"
     },
     "score": {
       "reliabilityTitle": "Betroubaarheidtelling",
       "scoreLabel": "Telling"
-    },
-    "details": {
-      "sectionTitle": "Valideringsbesonderhede"
     },
     "validation": {
       "syntaxLabel": "Sintaksis geldig",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifieer dat die domeinnaam in die e-posadres werklik bestaan",
       "mxLabel": "MX-rekords gevind",
       "mxTooltip": "Kontroleer of die domein posuitruil (MX)-rekords het om e-pos te ontvang",
-      "mailboxLabel": "Posbus bestaan",
-      "mailboxTooltip": "Verifieer dat die spesifieke posbus/rekening op die posbediener bestaan",
       "disposableLabel": "Wegwerp-e-pos",
       "disposableTooltip": "Dui aan of hierdie e-pos by 'n tydelike/wegwerpdienste behoort (kan riskant wees)",
       "roleBasedLabel": "Rolgebaseerde e-pos",
-      "roleBasedTooltip": "Identifiseer of dit 'n rolgebaseerde e-pos is (bv. support@, info@) eerder as 'n persoonlike adres"
+      "roleBasedTooltip": "Identifiseer of dit 'n rolgebaseerde e-pos is (bv. support@, info@) eerder as 'n persoonlike adres",
+      "notChecked": "Nie nagegaan nie",
+      "freeProviderLabel": "Gratis e-posverskaffer",
+      "freeProviderTooltip": "Wys of die adres by 'n gratis verbruikersdiens soos Gmail of Outlook is eerder as by 'n maatskappydomein"
     },
     "copy": {
       "emailCopied": "E-pos gekopieer!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Los jou lêer hier",
       "dragHere": "Sleep jou lêer hierheen",
-      "uploadHint": "Laai 'n .xlsx-, .xls- of .csv-lêer met 'n 'email'-kolom op om tot 4000 e-posse te valideer.",
-      "filePrefix": "Lêer:",
+      "uploadHint": "Laai 'n .xlsx-, .xls-, .csv- of .txt-lêer op. Adresse word in enige kolom gevind. Tot {max} word nagegaan.",
       "selectFile": "Kies lêer",
-      "downloadTemplate": "Laai sjabloon af"
+      "cancel": "Kanselleer",
+      "pasteLabel": "Of plak adresse",
+      "pastePlaceholder": "Een adres per reël, of enige teks wat adresse bevat",
+      "validateCount": "Valideer ({count})"
     },
     "bulkLoading": {
       "title": "Besig om e-posse te valideer...",
-      "batchProgress": "Verwerk bondel {current} van {total}..."
+      "progress": "{done} van {total} nagegaan"
     },
     "stats": {
-      "totalProcessed": "Totaal verwerk",
-      "valid": "Geldig",
-      "risky": "Riskant",
-      "invalid": "Ongeldig"
+      "totalProcessed": "Totaal verwerk"
     },
     "results": {
-      "detailedTitle": "Gedetailleerde resultate",
       "searchPlaceholder": "Soek e-posse...",
       "newVerification": "Nuwe verifikasie",
-      "exportAll": "Voer alles uit",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Voer geldiges uit ({count})"
+      "duplicates": "Duplikate verwyder: {count}",
+      "truncated": "Slegs die eerste {max} van {total} adresse is nagegaan.",
+      "retryFailed": "Probeer nie-nagegaan weer ({count})",
+      "copyEmails": "Kopieer adresse",
+      "export": "Voer uit"
     },
     "showingResults": "Wys {shown} van {total} resultate",
     "table": {
       "email": "E-pos",
       "status": "Status",
       "score": "Telling",
-      "checks": "Kontroles"
-    },
-    "noSearchResults": "Geen resultate gevind wat by \"{query}\" pas nie",
-    "checksTooltip": {
-      "syntax": "Sintaksis",
-      "domain": "Domein",
-      "mx": "MX",
-      "mailbox": "Posbus"
+      "reason": "Rede",
+      "provider": "Posverskaffer"
     },
     "exportColumns": {
       "email": "E-pos",
@@ -1383,19 +1363,50 @@
       "syntax": "Sintaksis",
       "domain": "Domein",
       "mx": "MX",
-      "mailbox": "Posbus",
       "disposable": "Wegwerp",
       "roleBased": "Rolgebaseer",
-      "valid": "Geldig",
-      "invalid": "Ongeldig",
       "yes": "Ja",
-      "no": "Nee"
+      "no": "Nee",
+      "reason": "Rede",
+      "freeProvider": "Gratis verskaffer",
+      "provider": "Posverskaffer",
+      "suggestion": "Voorstel"
     },
     "sheets": {
-      "validEmails": "Geldige e-posse",
-      "results": "Resultate",
-      "template": "Sjabloon"
-    }
+      "results": "Resultate"
+    },
+    "status": {
+      "VALID": "Geldig",
+      "RISKY": "Riskant",
+      "INVALID": "Ongeldig",
+      "UNKNOWN": "Nie nagegaan nie"
+    },
+    "reason": {
+      "ok": "Die formaat is korrek en die domein aanvaar pos.",
+      "syntax": "Die adres is nie korrek geskryf nie.",
+      "noDomain": "Die domein bestaan nie.",
+      "noMail": "Die domein sê dit aanvaar nie pos nie.",
+      "implicitMx": "Die domein bestaan, maar lys geen posbedieners nie. Pos kan steeds na sy webadres afgelewer word.",
+      "disposable": "Tydelike adres van 'n weggooi-e-posdiens.",
+      "roleBased": "Afleverbaar, maar dit is 'n gedeelde rol-adres, nie 'n persoon nie.",
+      "lookupFailed": "Die domein kon nie opgesoek word nie. Kontroleer jou internetverbinding en probeer weer."
+    },
+    "syntax": {
+      "missingAt": "Die adres het nie 'n @-teken nie.",
+      "emptyLocal": "Niks kom voor die @-teken nie.",
+      "emptyDomain": "Niks kom na die @-teken nie.",
+      "tooLong": "Die adres is langer as 254 karakters.",
+      "localTooLong": "Die deel voor die @ is langer as 64 karakters.",
+      "localChars": "Die deel voor die @ bevat 'n spasie of 'n karakter wat nie toegelaat word nie.",
+      "localDots": "Die deel voor die @ mag nie met 'n punt begin of eindig nie, of twee punte agtermekaar hê nie.",
+      "domainTooLong": "Die domein is langer as 253 karakters.",
+      "domainLabel": "Die domein het 'n leë deel of 'n karakter wat nie toegelaat word nie.",
+      "noTld": "Die domein benodig 'n uitgang soos .com."
+    },
+    "suggestion": "Bedoel jy {email}?",
+    "retry": "Probeer weer",
+    "mailServers": "Posbedieners",
+    "noResults": "Geen adresse stem ooreen nie."
   },
   "NoSqlExplorer": {
     "page": {

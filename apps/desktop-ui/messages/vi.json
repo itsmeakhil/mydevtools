@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Xác thực Email",
-      "description": "Xác minh và kiểm tra địa chỉ email về cú pháp, tên miền và khả năng gửi."
+      "description": "Kiểm tra định dạng địa chỉ email và xem tên miền có nhận được thư hay không."
     },
     "tabs": {
       "single": "Xác minh đơn lẻ",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Xác minh Email đơn lẻ",
-      "cardDescription": "Nhập địa chỉ email để kiểm tra khả năng gửi và uy tín.",
       "placeholder": "Nhập địa chỉ email...",
       "clearAria": "Xóa email",
       "validate": "Xác thực",
       "validating": "Đang xác thực...",
-      "formatError": "Vui lòng nhập địa chỉ email hợp lệ"
+      "intro": "Kiểm tra định dạng và máy chủ thư của tên miền. Công cụ không liên hệ với máy chủ thư nên không thể xác nhận một hộp thư cụ thể có tồn tại."
     },
     "toasts": {
       "errorTitle": "Lỗi",
-      "enterEmail": "Vui lòng nhập địa chỉ email",
-      "invalidFormatTitle": "Định dạng email không hợp lệ",
-      "invalidFormatDescription": "Vui lòng nhập địa chỉ email hợp lệ",
-      "validateFailedDescription": "Đã xảy ra lỗi khi xác thực email",
       "noEmailsTitle": "Không tìm thấy email",
-      "noEmailsDescription": "Vui lòng đảm bảo tệp Excel có cột 'email'.",
-      "fileTooLargeTitle": "Tệp quá lớn",
-      "fileTooLargeDescription": "Tìm thấy {total} email. Chỉ 4000 email đầu tiên sẽ được xác thực.",
+      "noEmailsDescription": "Không tìm thấy địa chỉ email nào.",
       "successTitle": "Thành công",
       "successValidated": "Đã xác thực {count} email thành công.",
       "batchFailedTitle": "Xác thực hàng loạt thất bại",
       "batchFailedDescription": "Đã xảy ra lỗi khi xử lý xác thực hàng loạt.",
-      "noExportTitle": "Không có dữ liệu để xuất",
-      "noExportValidOnly": "Không tìm thấy email hợp lệ để xuất.",
       "noExportAll": "Không có kết quả để xuất.",
       "exportSuccessTitle": "Xuất thành công",
       "exportSuccessExcelAll": "Đã xuất {count} email sang Excel.",
-      "exportSuccessExcelValid": "Đã xuất {count} email hợp lệ sang Excel.",
       "exportSuccessCsvAll": "Đã xuất {count} email sang CSV.",
-      "exportSuccessCsvValid": "Đã xuất {count} email hợp lệ sang CSV."
-    },
-    "disposableAlert": {
-      "title": "Phát hiện email dùng một lần",
-      "description": "Địa chỉ email này thuộc nhà cung cấp email dùng một lần. Có thể là tạm thời hoặc không an toàn."
+      "cancelled": "Đã hủy. Số địa chỉ đã kiểm tra: {count}",
+      "copied": "Đã sao chép địa chỉ: {count}"
     },
     "score": {
       "reliabilityTitle": "Điểm tin cậy",
       "scoreLabel": "Điểm"
-    },
-    "details": {
-      "sectionTitle": "Chi tiết xác thực"
     },
     "validation": {
       "syntaxLabel": "Cú pháp hợp lệ",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Xác minh rằng tên miền trong địa chỉ email thực sự tồn tại",
       "mxLabel": "Tìm thấy bản ghi MX",
       "mxTooltip": "Kiểm tra xem tên miền có bản ghi trao đổi thư (MX) được cấu hình để nhận email không",
-      "mailboxLabel": "Hộp thư tồn tại",
-      "mailboxTooltip": "Xác minh rằng hộp thư/tài khoản cụ thể tồn tại trên máy chủ thư",
       "disposableLabel": "Email dùng một lần",
       "disposableTooltip": "Cho biết email này có thuộc dịch vụ email tạm thời/dùng một lần không (có thể rủi ro)",
       "roleBasedLabel": "Email theo vai trò",
-      "roleBasedTooltip": "Xác định đây có phải email theo vai trò (vd: support@, info@) thay vì địa chỉ cá nhân"
+      "roleBasedTooltip": "Xác định đây có phải email theo vai trò (vd: support@, info@) thay vì địa chỉ cá nhân",
+      "notChecked": "Chưa kiểm tra",
+      "freeProviderLabel": "Nhà cung cấp email miễn phí",
+      "freeProviderTooltip": "Cho biết địa chỉ thuộc dịch vụ miễn phí cho người dùng như Gmail hoặc Outlook thay vì tên miền công ty"
     },
     "copy": {
       "emailCopied": "Đã sao chép email!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Thả tệp vào đây",
       "dragHere": "Kéo và thả tệp vào đây",
-      "uploadHint": "Tải lên tệp .xlsx, .xls hoặc .csv chứa cột 'email' để xác thực tối đa 4000 email.",
-      "filePrefix": "Tệp:",
+      "uploadHint": "Tải lên tệp .xlsx, .xls, .csv hoặc .txt. Địa chỉ được tìm trong mọi cột. Kiểm tra tối đa {max}.",
       "selectFile": "Chọn tệp",
-      "downloadTemplate": "Tải mẫu"
+      "cancel": "Hủy",
+      "pasteLabel": "Hoặc dán địa chỉ",
+      "pastePlaceholder": "Mỗi dòng một địa chỉ, hoặc bất kỳ văn bản nào chứa địa chỉ",
+      "validateCount": "Xác thực ({count})"
     },
     "bulkLoading": {
       "title": "Đang xác thực email...",
-      "batchProgress": "Đang xử lý lô {current} / {total}..."
+      "progress": "Đã kiểm tra {done}/{total}"
     },
     "stats": {
-      "totalProcessed": "Tổng đã xử lý",
-      "valid": "Hợp lệ",
-      "risky": "Rủi ro",
-      "invalid": "Không hợp lệ"
+      "totalProcessed": "Tổng đã xử lý"
     },
     "results": {
-      "detailedTitle": "Kết quả chi tiết",
       "searchPlaceholder": "Tìm kiếm email...",
       "newVerification": "Xác minh mới",
-      "exportAll": "Xuất tất cả",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Xuất hợp lệ ({count})"
+      "duplicates": "Đã xóa trùng lặp: {count}",
+      "truncated": "Chỉ {max} địa chỉ đầu tiên trong {total} được kiểm tra.",
+      "retryFailed": "Thử lại mục chưa kiểm tra ({count})",
+      "copyEmails": "Sao chép địa chỉ",
+      "export": "Xuất"
     },
     "showingResults": "Hiển thị {shown} / {total} kết quả",
     "table": {
       "email": "Email",
       "status": "Trạng thái",
       "score": "Điểm",
-      "checks": "Kiểm tra"
-    },
-    "noSearchResults": "Không tìm thấy kết quả phù hợp \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Cú pháp",
-      "domain": "Tên miền",
-      "mx": "MX",
-      "mailbox": "Hộp thư"
+      "reason": "Lý do",
+      "provider": "Nhà cung cấp thư"
     },
     "exportColumns": {
       "email": "Email",
@@ -1383,19 +1363,50 @@
       "syntax": "Cú pháp",
       "domain": "Tên miền",
       "mx": "MX",
-      "mailbox": "Hộp thư",
       "disposable": "Dùng một lần",
       "roleBased": "Theo vai trò",
-      "valid": "Hợp lệ",
-      "invalid": "Không hợp lệ",
       "yes": "Có",
-      "no": "Không"
+      "no": "Không",
+      "reason": "Lý do",
+      "freeProvider": "Nhà cung cấp miễn phí",
+      "provider": "Nhà cung cấp thư",
+      "suggestion": "Gợi ý"
     },
     "sheets": {
-      "validEmails": "Email hợp lệ",
-      "results": "Kết quả",
-      "template": "Mẫu"
-    }
+      "results": "Kết quả"
+    },
+    "status": {
+      "VALID": "Hợp lệ",
+      "RISKY": "Rủi ro",
+      "INVALID": "Không hợp lệ",
+      "UNKNOWN": "Chưa kiểm tra"
+    },
+    "reason": {
+      "ok": "Định dạng đúng và tên miền nhận thư.",
+      "syntax": "Địa chỉ viết không đúng.",
+      "noDomain": "Tên miền không tồn tại.",
+      "noMail": "Tên miền cho biết không nhận thư.",
+      "implicitMx": "Tên miền tồn tại nhưng không có máy chủ thư. Thư vẫn có thể được gửi đến địa chỉ web của nó.",
+      "disposable": "Địa chỉ tạm thời từ dịch vụ email dùng một lần.",
+      "roleBased": "Có thể gửi được, nhưng đây là địa chỉ vai trò dùng chung, không phải của một người.",
+      "lookupFailed": "Không thể tra cứu tên miền. Hãy kiểm tra kết nối internet và thử lại."
+    },
+    "syntax": {
+      "missingAt": "Địa chỉ không có dấu @.",
+      "emptyLocal": "Không có gì phía trước dấu @.",
+      "emptyDomain": "Không có gì phía sau dấu @.",
+      "tooLong": "Địa chỉ dài hơn 254 ký tự.",
+      "localTooLong": "Phần trước @ dài hơn 64 ký tự.",
+      "localChars": "Phần trước @ có khoảng trắng hoặc ký tự không được phép.",
+      "localDots": "Phần trước @ không được bắt đầu hoặc kết thúc bằng dấu chấm, hoặc có hai dấu chấm liên tiếp.",
+      "domainTooLong": "Tên miền dài hơn 253 ký tự.",
+      "domainLabel": "Tên miền có phần trống hoặc ký tự không được phép.",
+      "noTld": "Tên miền cần phần đuôi như .com."
+    },
+    "suggestion": "Ý bạn là {email}?",
+    "retry": "Thử lại",
+    "mailServers": "Máy chủ thư",
+    "noResults": "Không có địa chỉ nào khớp."
   },
   "NoSqlExplorer": {
     "page": {

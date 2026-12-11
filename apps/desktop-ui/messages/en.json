@@ -1273,7 +1273,7 @@
   "EmailValidator": {
     "header": {
       "title": "Email Validator",
-      "description": "Verify and validate email addresses for syntax, domain, and deliverability."
+      "description": "Check an email address's format and whether its domain can receive mail."
     },
     "tabs": {
       "single": "Single Verification",
@@ -1281,46 +1281,30 @@
     },
     "single": {
       "cardTitle": "Single Email Verification",
-      "cardDescription": "Enter an email address to check its deliverability and reputation.",
       "placeholder": "Enter email address...",
       "clearAria": "Clear email",
       "validate": "Validate",
       "validating": "Validating...",
-      "formatError": "Please enter a valid email address"
+      "intro": "Checks the format and the domain's mail servers. It does not contact the mail server, so it cannot confirm that one mailbox exists."
     },
     "toasts": {
       "errorTitle": "Error",
-      "enterEmail": "Please enter an email address",
-      "invalidFormatTitle": "Invalid Email Format",
-      "invalidFormatDescription": "Please enter a valid email address",
-      "validateFailedDescription": "An error occurred while validating the email",
       "noEmailsTitle": "No Emails Found",
-      "noEmailsDescription": "Please ensure your Excel has an 'email' column.",
-      "fileTooLargeTitle": "File Too Large",
-      "fileTooLargeDescription": "Found {total} emails. Only the first 4000 will be validated.",
+      "noEmailsDescription": "No email addresses were found.",
       "successTitle": "Success",
       "successValidated": "Validated {count} emails successfully.",
       "batchFailedTitle": "Batch Validation Failed",
       "batchFailedDescription": "An error occurred while processing bulk validation.",
-      "noExportTitle": "No Data to Export",
-      "noExportValidOnly": "No valid emails found to export.",
       "noExportAll": "No results to export.",
       "exportSuccessTitle": "Export Successful",
       "exportSuccessExcelAll": "Exported {count} emails to Excel.",
-      "exportSuccessExcelValid": "Exported {count} valid emails to Excel.",
       "exportSuccessCsvAll": "Exported {count} emails to CSV.",
-      "exportSuccessCsvValid": "Exported {count} valid emails to CSV."
-    },
-    "disposableAlert": {
-      "title": "Disposable Email Detected",
-      "description": "This email address belongs to a disposable email provider. It may be temporary or unsafe."
+      "cancelled": "Cancelled. Addresses checked: {count}",
+      "copied": "Addresses copied: {count}"
     },
     "score": {
       "reliabilityTitle": "Reliability Score",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Validation Details"
     },
     "validation": {
       "syntaxLabel": "Syntax Valid",
@@ -1329,12 +1313,13 @@
       "domainTooltip": "Verifies that the domain name in the email address actually exists",
       "mxLabel": "MX Records Found",
       "mxTooltip": "Checks if the domain has mail exchange (MX) records configured to receive emails",
-      "mailboxLabel": "Mailbox Exists",
-      "mailboxTooltip": "Verifies that the specific mailbox/account exists on the mail server",
       "disposableLabel": "Disposable Email",
       "disposableTooltip": "Indicates if this email belongs to a temporary/disposable email service (may be risky)",
       "roleBasedLabel": "Role Based Email",
-      "roleBasedTooltip": "Identifies if this is a role-based email (e.g., support@, info@) rather than a personal address"
+      "roleBasedTooltip": "Identifies if this is a role-based email (e.g., support@, info@) rather than a personal address",
+      "notChecked": "Not checked",
+      "freeProviderLabel": "Free Email Provider",
+      "freeProviderTooltip": "Shows if the address is on a free consumer service such as Gmail or Outlook rather than a company domain"
     },
     "copy": {
       "emailCopied": "Email copied!",
@@ -1343,43 +1328,38 @@
     "bulk": {
       "dropHere": "Drop your file here",
       "dragHere": "Drag and drop your file here",
-      "uploadHint": "Upload a .xlsx, .xls, or .csv file containing an 'email' column to validate up to 4000 emails.",
-      "filePrefix": "File:",
+      "uploadHint": "Upload a .xlsx, .xls, .csv or .txt file. Addresses are found in any column. Up to {max} are checked.",
       "selectFile": "Select File",
-      "downloadTemplate": "Download Template"
+      "cancel": "Cancel",
+      "pasteLabel": "Or paste addresses",
+      "pastePlaceholder": "One address per line, or any text that contains addresses",
+      "validateCount": "Validate ({count})"
     },
     "bulkLoading": {
       "title": "Validating Emails...",
-      "batchProgress": "Processing batch {current} of {total}..."
+      "progress": "{done} of {total} checked"
     },
     "stats": {
-      "totalProcessed": "Total Processed",
-      "valid": "Valid",
-      "risky": "Risky",
-      "invalid": "Invalid"
+      "totalProcessed": "Total Processed"
     },
     "results": {
-      "detailedTitle": "Detailed Results",
       "searchPlaceholder": "Search emails...",
       "newVerification": "New Verification",
-      "exportAll": "Export All",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Export Valid ({count})"
+      "duplicates": "Duplicates removed: {count}",
+      "truncated": "Only the first {max} of {total} addresses were checked.",
+      "retryFailed": "Retry not checked ({count})",
+      "copyEmails": "Copy addresses",
+      "export": "Export"
     },
     "showingResults": "Showing {shown} of {total} results",
     "table": {
       "email": "Email",
       "status": "Status",
       "score": "Score",
-      "checks": "Checks"
-    },
-    "noSearchResults": "No results found matching \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domain",
-      "mx": "MX",
-      "mailbox": "Mailbox"
+      "reason": "Reason",
+      "provider": "Mail provider"
     },
     "exportColumns": {
       "email": "Email",
@@ -1388,19 +1368,50 @@
       "syntax": "Syntax",
       "domain": "Domain",
       "mx": "MX",
-      "mailbox": "Mailbox",
       "disposable": "Disposable",
       "roleBased": "RoleBased",
-      "valid": "Valid",
-      "invalid": "Invalid",
       "yes": "Yes",
-      "no": "No"
+      "no": "No",
+      "reason": "Reason",
+      "freeProvider": "Free provider",
+      "provider": "Mail provider",
+      "suggestion": "Suggestion"
     },
     "sheets": {
-      "validEmails": "Valid Emails",
-      "results": "Results",
-      "template": "Template"
-    }
+      "results": "Results"
+    },
+    "status": {
+      "VALID": "Valid",
+      "RISKY": "Risky",
+      "INVALID": "Invalid",
+      "UNKNOWN": "Not checked"
+    },
+    "reason": {
+      "ok": "The format is correct and the domain accepts mail.",
+      "syntax": "The address is not written correctly.",
+      "noDomain": "The domain does not exist.",
+      "noMail": "The domain says it does not accept mail.",
+      "implicitMx": "The domain exists but lists no mail servers. Mail may still be delivered to its web address.",
+      "disposable": "Temporary address from a disposable email service.",
+      "roleBased": "Deliverable, but it is a shared role address, not a person.",
+      "lookupFailed": "The domain could not be looked up. Check your internet connection and try again."
+    },
+    "syntax": {
+      "missingAt": "The address has no @ sign.",
+      "emptyLocal": "Nothing comes before the @ sign.",
+      "emptyDomain": "Nothing comes after the @ sign.",
+      "tooLong": "The address is longer than 254 characters.",
+      "localTooLong": "The part before the @ is longer than 64 characters.",
+      "localChars": "The part before the @ has a space or a character that is not allowed.",
+      "localDots": "The part before the @ cannot start or end with a dot, or have two dots in a row.",
+      "domainTooLong": "The domain is longer than 253 characters.",
+      "domainLabel": "The domain has an empty part or a character that is not allowed.",
+      "noTld": "The domain needs an ending such as .com."
+    },
+    "suggestion": "Did you mean {email}?",
+    "retry": "Try again",
+    "mailServers": "Mail servers",
+    "noResults": "No addresses match."
   },
   "NoSqlExplorer": {
     "page": {

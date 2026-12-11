@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validateur d’e-mail",
-      "description": "Vérifiez la syntaxe, le domaine et la délivrabilité des adresses e-mail."
+      "description": "Vérifiez le format d'une adresse e-mail et si son domaine peut recevoir des e-mails."
     },
     "tabs": {
       "single": "Vérification unitaire",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Vérification d’une adresse",
-      "cardDescription": "Saisissez une adresse pour vérifier délivrabilité et réputation.",
       "placeholder": "Adresse e-mail…",
       "clearAria": "Effacer",
       "validate": "Valider",
       "validating": "Validation…",
-      "formatError": "Adresse e-mail invalide"
+      "intro": "Vérifie le format et les serveurs de messagerie du domaine. Ne contacte pas le serveur de messagerie, donc ne peut pas confirmer qu'une boîte précise existe."
     },
     "toasts": {
       "errorTitle": "Erreur",
-      "enterEmail": "Saisissez une adresse e-mail",
-      "invalidFormatTitle": "Format invalide",
-      "invalidFormatDescription": "Saisissez une adresse e-mail valide",
-      "validateFailedDescription": "Erreur lors de la validation",
       "noEmailsTitle": "Aucun e-mail",
-      "noEmailsDescription": "Votre fichier Excel doit contenir une colonne « email ».",
-      "fileTooLargeTitle": "Fichier trop volumineux",
-      "fileTooLargeDescription": "{total} adresses trouvées. Seules les 4000 premières seront validées.",
+      "noEmailsDescription": "Aucune adresse e-mail trouvée.",
       "successTitle": "Succès",
       "successValidated": "{count} adresses validées.",
       "batchFailedTitle": "Échec du lot",
       "batchFailedDescription": "Erreur lors de la validation groupée.",
-      "noExportTitle": "Rien à exporter",
-      "noExportValidOnly": "Aucune adresse valide à exporter.",
       "noExportAll": "Aucun résultat à exporter.",
       "exportSuccessTitle": "Export réussi",
       "exportSuccessExcelAll": "{count} adresses exportées vers Excel.",
-      "exportSuccessExcelValid": "{count} adresses valides exportées vers Excel.",
       "exportSuccessCsvAll": "{count} adresses exportées vers CSV.",
-      "exportSuccessCsvValid": "{count} adresses valides exportées vers CSV."
-    },
-    "disposableAlert": {
-      "title": "E-mail jetable détecté",
-      "description": "Cette adresse provient d’un fournisseur jetable. Elle peut être temporaire ou risquée."
+      "cancelled": "Annulé. Adresses vérifiées : {count}",
+      "copied": "Adresses copiées : {count}"
     },
     "score": {
       "reliabilityTitle": "Score de fiabilité",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Détails de validation"
     },
     "validation": {
       "syntaxLabel": "Syntaxe valide",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Vérifie que le domaine existe",
       "mxLabel": "Enregistrements MX",
       "mxTooltip": "Vérifie la présence d’enregistrements MX pour recevoir les e-mails",
-      "mailboxLabel": "Boîte existante",
-      "mailboxTooltip": "Vérifie que la boîte existe sur le serveur",
       "disposableLabel": "E-mail jetable",
       "disposableTooltip": "Indique un service d’e-mail temporaire (risqué)",
       "roleBasedLabel": "E-mail de rôle",
-      "roleBasedTooltip": "Identifie une adresse générique (support@, info@) plutôt qu’une adresse personnelle"
+      "roleBasedTooltip": "Identifie une adresse générique (support@, info@) plutôt qu’une adresse personnelle",
+      "notChecked": "Non vérifiée",
+      "freeProviderLabel": "Fournisseur d'e-mail gratuit",
+      "freeProviderTooltip": "Indique si l'adresse appartient à un service grand public gratuit comme Gmail ou Outlook plutôt qu'à un domaine d'entreprise"
     },
     "copy": {
       "emailCopied": "E-mail copié !",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Déposez votre fichier ici",
       "dragHere": "Glissez-déposez votre fichier ici",
-      "uploadHint": "Fichier .xlsx, .xls ou .csv avec une colonne « email », jusqu’à 4000 adresses.",
-      "filePrefix": "Fichier :",
+      "uploadHint": "Importez un fichier .xlsx, .xls, .csv ou .txt. Les adresses sont trouvées dans n'importe quelle colonne. Jusqu'à {max} sont vérifiées.",
       "selectFile": "Choisir un fichier",
-      "downloadTemplate": "Télécharger le modèle"
+      "cancel": "Annuler",
+      "pasteLabel": "Ou collez des adresses",
+      "pastePlaceholder": "Une adresse par ligne, ou tout texte contenant des adresses",
+      "validateCount": "Valider ({count})"
     },
     "bulkLoading": {
       "title": "Validation des e-mails…",
-      "batchProgress": "Lot {current} sur {total}…"
+      "progress": "{done} sur {total} vérifiées"
     },
     "stats": {
-      "totalProcessed": "Total traité",
-      "valid": "Valides",
-      "risky": "À risque",
-      "invalid": "Invalides"
+      "totalProcessed": "Total traité"
     },
     "results": {
-      "detailedTitle": "Résultats détaillés",
       "searchPlaceholder": "Rechercher…",
       "newVerification": "Nouvelle vérification",
-      "exportAll": "Tout exporter",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exporter les valides ({count})"
+      "duplicates": "Doublons supprimés : {count}",
+      "truncated": "Seules les {max} premières adresses sur {total} ont été vérifiées.",
+      "retryFailed": "Réessayer les non vérifiées ({count})",
+      "copyEmails": "Copier les adresses",
+      "export": "Exporter"
     },
     "showingResults": "{shown} résultat(s) sur {total}",
     "table": {
       "email": "E-mail",
       "status": "Statut",
       "score": "Score",
-      "checks": "Vérifications"
-    },
-    "noSearchResults": "Aucun résultat pour « {query} »",
-    "checksTooltip": {
-      "syntax": "Syntaxe",
-      "domain": "Domaine",
-      "mx": "MX",
-      "mailbox": "Boîte"
+      "reason": "Motif",
+      "provider": "Fournisseur de messagerie"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntaxe",
       "domain": "Domaine",
       "mx": "MX",
-      "mailbox": "Boîte",
       "disposable": "Jetable",
       "roleBased": "Rôle",
-      "valid": "Valide",
-      "invalid": "Invalide",
       "yes": "Oui",
-      "no": "Non"
+      "no": "Non",
+      "reason": "Motif",
+      "freeProvider": "Fournisseur gratuit",
+      "provider": "Fournisseur de messagerie",
+      "suggestion": "Suggestion"
     },
     "sheets": {
-      "validEmails": "E-mails valides",
-      "results": "Résultats",
-      "template": "Modèle"
-    }
+      "results": "Résultats"
+    },
+    "status": {
+      "VALID": "Valide",
+      "RISKY": "À risque",
+      "INVALID": "Invalide",
+      "UNKNOWN": "Non vérifiée"
+    },
+    "reason": {
+      "ok": "Le format est correct et le domaine accepte les e-mails.",
+      "syntax": "L'adresse n'est pas écrite correctement.",
+      "noDomain": "Le domaine n'existe pas.",
+      "noMail": "Le domaine indique qu'il n'accepte pas les e-mails.",
+      "implicitMx": "Le domaine existe mais n'indique aucun serveur de messagerie. Les e-mails peuvent tout de même être livrés à son adresse web.",
+      "disposable": "Adresse temporaire d'un service d'e-mail jetable.",
+      "roleBased": "Livrable, mais c'est une adresse de rôle partagée, pas celle d'une personne.",
+      "lookupFailed": "Impossible de rechercher le domaine. Vérifiez votre connexion internet et réessayez."
+    },
+    "syntax": {
+      "missingAt": "L'adresse ne contient pas de signe @.",
+      "emptyLocal": "Rien ne précède le signe @.",
+      "emptyDomain": "Rien ne suit le signe @.",
+      "tooLong": "L'adresse dépasse 254 caractères.",
+      "localTooLong": "La partie avant le @ dépasse 64 caractères.",
+      "localChars": "La partie avant le @ contient une espace ou un caractère non autorisé.",
+      "localDots": "La partie avant le @ ne peut pas commencer ou finir par un point, ni contenir deux points consécutifs.",
+      "domainTooLong": "Le domaine dépasse 253 caractères.",
+      "domainLabel": "Le domaine contient une partie vide ou un caractère non autorisé.",
+      "noTld": "Le domaine doit avoir une extension comme .com."
+    },
+    "suggestion": "Vouliez-vous dire {email} ?",
+    "retry": "Réessayer",
+    "mailServers": "Serveurs de messagerie",
+    "noResults": "Aucune adresse ne correspond."
   },
   "NoSqlExplorer": {
     "page": {

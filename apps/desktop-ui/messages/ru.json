@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Валидатор email",
-      "description": "Проверяйте и валидируйте адреса электронной почты по синтаксису, домену и доставляемости."
+      "description": "Проверьте формат адреса электронной почты и может ли домен принимать почту."
     },
     "tabs": {
       "single": "Одиночная проверка",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Проверка одного email",
-      "cardDescription": "Введите адрес электронной почты для проверки доставляемости и репутации.",
       "placeholder": "Введите адрес электронной почты...",
       "clearAria": "Очистить email",
       "validate": "Проверить",
       "validating": "Проверка...",
-      "formatError": "Пожалуйста, введите корректный адрес электронной почты"
+      "intro": "Проверяет формат и почтовые серверы домена. Не обращается к почтовому серверу, поэтому не может подтвердить, что конкретный ящик существует."
     },
     "toasts": {
       "errorTitle": "Ошибка",
-      "enterEmail": "Пожалуйста, введите адрес электронной почты",
-      "invalidFormatTitle": "Неверный формат email",
-      "invalidFormatDescription": "Пожалуйста, введите корректный адрес электронной почты",
-      "validateFailedDescription": "Произошла ошибка при проверке электронной почты",
       "noEmailsTitle": "Email не найдены",
-      "noEmailsDescription": "Убедитесь, что в вашем Excel есть столбец «email».",
-      "fileTooLargeTitle": "Файл слишком большой",
-      "fileTooLargeDescription": "Найдено {total} email. Будут проверены только первые 4000.",
+      "noEmailsDescription": "Адреса электронной почты не найдены.",
       "successTitle": "Успех",
       "successValidated": "Успешно проверено {count} email.",
       "batchFailedTitle": "Массовая проверка не удалась",
       "batchFailedDescription": "Произошла ошибка при массовой проверке.",
-      "noExportTitle": "Нет данных для экспорта",
-      "noExportValidOnly": "Не найдено действительных email для экспорта.",
       "noExportAll": "Нет результатов для экспорта.",
       "exportSuccessTitle": "Экспорт выполнен",
       "exportSuccessExcelAll": "Экспортировано {count} email в Excel.",
-      "exportSuccessExcelValid": "Экспортировано {count} действительных email в Excel.",
       "exportSuccessCsvAll": "Экспортировано {count} email в CSV.",
-      "exportSuccessCsvValid": "Экспортировано {count} действительных email в CSV."
-    },
-    "disposableAlert": {
-      "title": "Обнаружен одноразовый email",
-      "description": "Этот адрес электронной почты принадлежит одноразовому сервису. Он может быть временным или ненадёжным."
+      "cancelled": "Отменено. Проверено адресов: {count}",
+      "copied": "Скопировано адресов: {count}"
     },
     "score": {
       "reliabilityTitle": "Оценка надёжности",
       "scoreLabel": "Оценка"
-    },
-    "details": {
-      "sectionTitle": "Детали проверки"
     },
     "validation": {
       "syntaxLabel": "Синтаксис корректен",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Проверяет, что доменное имя в адресе электронной почты действительно существует",
       "mxLabel": "MX-записи найдены",
       "mxTooltip": "Проверяет, настроены ли MX-записи домена для приёма электронной почты",
-      "mailboxLabel": "Почтовый ящик существует",
-      "mailboxTooltip": "Проверяет, что конкретный почтовый ящик/учётная запись существует на почтовом сервере",
       "disposableLabel": "Одноразовый email",
       "disposableTooltip": "Указывает, принадлежит ли email одноразовому сервису (может быть рискованным)",
       "roleBasedLabel": "Ролевой email",
-      "roleBasedTooltip": "Определяет, является ли email ролевым (напр. support@, info@), а не персональным"
+      "roleBasedTooltip": "Определяет, является ли email ролевым (напр. support@, info@), а не персональным",
+      "notChecked": "Не проверено",
+      "freeProviderLabel": "Бесплатный почтовый сервис",
+      "freeProviderTooltip": "Показывает, относится ли адрес к бесплатному потребительскому сервису, например Gmail или Outlook, а не к корпоративному домену"
     },
     "copy": {
       "emailCopied": "Email скопирован!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Перетащите файл сюда",
       "dragHere": "Перетащите файл сюда",
-      "uploadHint": "Загрузите файл .xlsx, .xls или .csv со столбцом «email» для проверки до 4000 адресов.",
-      "filePrefix": "Файл:",
+      "uploadHint": "Загрузите файл .xlsx, .xls, .csv или .txt. Адреса ищутся в любом столбце. Проверяется до {max}.",
       "selectFile": "Выбрать файл",
-      "downloadTemplate": "Скачать шаблон"
+      "cancel": "Отмена",
+      "pasteLabel": "Или вставьте адреса",
+      "pastePlaceholder": "Один адрес на строку или любой текст с адресами",
+      "validateCount": "Проверить ({count})"
     },
     "bulkLoading": {
       "title": "Проверка email...",
-      "batchProgress": "Обработка пакета {current} из {total}..."
+      "progress": "Проверено {done} из {total}"
     },
     "stats": {
-      "totalProcessed": "Всего обработано",
-      "valid": "Действительные",
-      "risky": "Рискованные",
-      "invalid": "Недействительные"
+      "totalProcessed": "Всего обработано"
     },
     "results": {
-      "detailedTitle": "Подробные результаты",
       "searchPlaceholder": "Поиск email...",
       "newVerification": "Новая проверка",
-      "exportAll": "Экспортировать всё",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Экспортировать действительные ({count})"
+      "duplicates": "Удалено дубликатов: {count}",
+      "truncated": "Проверены только первые {max} из {total} адресов.",
+      "retryFailed": "Повторить непроверенные ({count})",
+      "copyEmails": "Копировать адреса",
+      "export": "Экспорт"
     },
     "showingResults": "Показано {shown} из {total} результатов",
     "table": {
       "email": "Email",
       "status": "Статус",
       "score": "Оценка",
-      "checks": "Проверки"
-    },
-    "noSearchResults": "Результаты по запросу «{query}» не найдены",
-    "checksTooltip": {
-      "syntax": "Синтаксис",
-      "domain": "Домен",
-      "mx": "MX",
-      "mailbox": "Почтовый ящик"
+      "reason": "Причина",
+      "provider": "Почтовый сервис"
     },
     "exportColumns": {
       "email": "Email",
@@ -1383,19 +1363,50 @@
       "syntax": "Синтаксис",
       "domain": "Домен",
       "mx": "MX",
-      "mailbox": "Почтовый ящик",
       "disposable": "Одноразовый",
       "roleBased": "Ролевой",
-      "valid": "Действительный",
-      "invalid": "Недействительный",
       "yes": "Да",
-      "no": "Нет"
+      "no": "Нет",
+      "reason": "Причина",
+      "freeProvider": "Бесплатный сервис",
+      "provider": "Почтовый сервис",
+      "suggestion": "Подсказка"
     },
     "sheets": {
-      "validEmails": "Действительные email",
-      "results": "Результаты",
-      "template": "Шаблон"
-    }
+      "results": "Результаты"
+    },
+    "status": {
+      "VALID": "Действителен",
+      "RISKY": "Рискованный",
+      "INVALID": "Недействителен",
+      "UNKNOWN": "Не проверено"
+    },
+    "reason": {
+      "ok": "Формат верный, домен принимает почту.",
+      "syntax": "Адрес написан неправильно.",
+      "noDomain": "Домен не существует.",
+      "noMail": "Домен сообщает, что не принимает почту.",
+      "implicitMx": "Домен существует, но почтовые серверы не указаны. Почта всё равно может доставляться на его веб-адрес.",
+      "disposable": "Временный адрес одноразового почтового сервиса.",
+      "roleBased": "Доставка возможна, но это общий служебный адрес, а не личный.",
+      "lookupFailed": "Не удалось найти домен. Проверьте подключение к интернету и повторите попытку."
+    },
+    "syntax": {
+      "missingAt": "В адресе нет знака @.",
+      "emptyLocal": "Перед знаком @ ничего нет.",
+      "emptyDomain": "После знака @ ничего нет.",
+      "tooLong": "Адрес длиннее 254 символов.",
+      "localTooLong": "Часть перед @ длиннее 64 символов.",
+      "localChars": "В части перед @ есть пробел или недопустимый символ.",
+      "localDots": "Часть перед @ не может начинаться или заканчиваться точкой и содержать две точки подряд.",
+      "domainTooLong": "Домен длиннее 253 символов.",
+      "domainLabel": "В домене есть пустая часть или недопустимый символ.",
+      "noTld": "Домену нужно окончание, например .com."
+    },
+    "suggestion": "Вы имели в виду {email}?",
+    "retry": "Повторить",
+    "mailServers": "Почтовые серверы",
+    "noResults": "Подходящих адресов нет."
   },
   "NoSqlExplorer": {
     "page": {

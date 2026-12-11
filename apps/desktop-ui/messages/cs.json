@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Validátor e-mailů",
-      "description": "Ověřte e-mailové adresy: syntaxe, doména a doručitelnost."
+      "description": "Zkontrolujte formát e-mailové adresy a zda její doména může přijímat poštu."
     },
     "tabs": {
       "single": "Jednotlivě",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Ověření jednoho e-mailu",
-      "cardDescription": "Zadejte adresu pro kontrolu doručitelnosti a reputace.",
       "placeholder": "Zadejte e-mailovou adresu...",
       "clearAria": "Vymazat e-mail",
       "validate": "Ověřit",
       "validating": "Ověřování...",
-      "formatError": "Zadejte platnou e-mailovou adresu"
+      "intro": "Kontroluje formát a poštovní servery domény. S poštovním serverem nekomunikuje, takže nemůže potvrdit existenci konkrétní schránky."
     },
     "toasts": {
       "errorTitle": "Chyba",
-      "enterEmail": "Zadejte e-mailovou adresu",
-      "invalidFormatTitle": "Neplatný formát e-mailu",
-      "invalidFormatDescription": "Zadejte platnou e-mailovou adresu",
-      "validateFailedDescription": "Při ověřování došlo k chybě",
       "noEmailsTitle": "Žádné e-maily",
-      "noEmailsDescription": "Ujistěte se, že Excel obsahuje sloupec „email“.",
-      "fileTooLargeTitle": "Soubor je příliš velký",
-      "fileTooLargeDescription": "Nalezeno {total} e-mailů. Ověří se pouze prvních 4000.",
+      "noEmailsDescription": "Nebyly nalezeny žádné e-mailové adresy.",
       "successTitle": "Úspěch",
       "successValidated": "Úspěšně ověřeno {count} e-mailů.",
       "batchFailedTitle": "Hromadné ověření selhalo",
       "batchFailedDescription": "Při hromadném ověřování došlo k chybě.",
-      "noExportTitle": "Nic k exportu",
-      "noExportValidOnly": "Žádné platné e-maily k exportu.",
       "noExportAll": "Žádné výsledky k exportu.",
       "exportSuccessTitle": "Export dokončen",
       "exportSuccessExcelAll": "Exportováno {count} e-mailů do Excel.",
-      "exportSuccessExcelValid": "Exportováno {count} platných e-mailů do Excel.",
       "exportSuccessCsvAll": "Exportováno {count} e-mailů do CSV.",
-      "exportSuccessCsvValid": "Exportováno {count} platných e-mailů do CSV."
-    },
-    "disposableAlert": {
-      "title": "Jednorázový e-mail",
-      "description": "Tato adresa patří poskytovateli jednorázových e-mailů. Může být dočasná nebo riziková."
+      "cancelled": "Zrušeno. Zkontrolované adresy: {count}",
+      "copied": "Zkopírované adresy: {count}"
     },
     "score": {
       "reliabilityTitle": "Skóre spolehlivosti",
       "scoreLabel": "Skóre"
-    },
-    "details": {
-      "sectionTitle": "Podrobnosti ověření"
     },
     "validation": {
       "syntaxLabel": "Platná syntaxe",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Ověření, že doména v adrese skutečně existuje",
       "mxLabel": "Nalezeny MX záznamy",
       "mxTooltip": "Kontrola, zda má doména nakonfigurované MX záznamy pro příjem pošty",
-      "mailboxLabel": "Schránka existuje",
-      "mailboxTooltip": "Ověření existence konkrétní schránky na mailovém serveru",
       "disposableLabel": "Jednorázový e-mail",
       "disposableTooltip": "Zda jde o dočasnou/jednorázovou službu (může být rizikové)",
       "roleBasedLabel": "Roleová adresa",
-      "roleBasedTooltip": "Zda jde o sdílenou roli (např. podpora@, info@) místo osobní adresy"
+      "roleBasedTooltip": "Zda jde o sdílenou roli (např. podpora@, info@) místo osobní adresy",
+      "notChecked": "Nezkontrolováno",
+      "freeProviderLabel": "Bezplatný poskytovatel e-mailu",
+      "freeProviderTooltip": "Ukazuje, zda je adresa u bezplatné spotřebitelské služby, jako je Gmail nebo Outlook, a ne ve firemní doméně"
     },
     "copy": {
       "emailCopied": "E-mail zkopírován!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Přetáhněte soubor sem",
       "dragHere": "Přetáhněte soubor sem",
-      "uploadHint": "Nahrajte soubor .xlsx, .xls nebo .csv se sloupcem „email“ pro ověření až 4000 adres.",
-      "filePrefix": "Soubor:",
+      "uploadHint": "Nahrajte soubor .xlsx, .xls, .csv nebo .txt. Adresy se najdou v libovolném sloupci. Zkontroluje se nejvýše {max}.",
       "selectFile": "Vybrat soubor",
-      "downloadTemplate": "Stáhnout šablonu"
+      "cancel": "Zrušit",
+      "pasteLabel": "Nebo vložte adresy",
+      "pastePlaceholder": "Jedna adresa na řádek nebo libovolný text obsahující adresy",
+      "validateCount": "Ověřit ({count})"
     },
     "bulkLoading": {
       "title": "Ověřování e-mailů...",
-      "batchProgress": "Zpracovává se dávka {current} z {total}..."
+      "progress": "Zkontrolováno {done} z {total}"
     },
     "stats": {
-      "totalProcessed": "Celkem zpracováno",
-      "valid": "Platné",
-      "risky": "Rizikové",
-      "invalid": "Neplatné"
+      "totalProcessed": "Celkem zpracováno"
     },
     "results": {
-      "detailedTitle": "Podrobné výsledky",
       "searchPlaceholder": "Hledat e-maily...",
       "newVerification": "Nové ověření",
-      "exportAll": "Exportovat vše",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exportovat platné ({count})"
+      "duplicates": "Odstraněné duplicity: {count}",
+      "truncated": "Zkontrolováno pouze prvních {max} z {total} adres.",
+      "retryFailed": "Zkusit znovu nezkontrolované ({count})",
+      "copyEmails": "Kopírovat adresy",
+      "export": "Exportovat"
     },
     "showingResults": "Zobrazeno {shown} z {total} výsledků",
     "table": {
       "email": "E-mail",
       "status": "Stav",
       "score": "Skóre",
-      "checks": "Kontroly"
-    },
-    "noSearchResults": "Žádné výsledky pro „{query}“",
-    "checksTooltip": {
-      "syntax": "Syntaxe",
-      "domain": "Doména",
-      "mx": "MX",
-      "mailbox": "Schránka"
+      "reason": "Důvod",
+      "provider": "Poskytovatel pošty"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntaxe",
       "domain": "Doména",
       "mx": "MX",
-      "mailbox": "Schránka",
       "disposable": "Jednorázový",
       "roleBased": "Roleová",
-      "valid": "Platný",
-      "invalid": "Neplatný",
       "yes": "Ano",
-      "no": "Ne"
+      "no": "Ne",
+      "reason": "Důvod",
+      "freeProvider": "Bezplatný poskytovatel",
+      "provider": "Poskytovatel pošty",
+      "suggestion": "Návrh"
     },
     "sheets": {
-      "validEmails": "Platné e-maily",
-      "results": "Výsledky",
-      "template": "Šablona"
-    }
+      "results": "Výsledky"
+    },
+    "status": {
+      "VALID": "Platná",
+      "RISKY": "Riziková",
+      "INVALID": "Neplatná",
+      "UNKNOWN": "Nezkontrolováno"
+    },
+    "reason": {
+      "ok": "Formát je správný a doména přijímá poštu.",
+      "syntax": "Adresa není napsána správně.",
+      "noDomain": "Doména neexistuje.",
+      "noMail": "Doména uvádí, že nepřijímá poštu.",
+      "implicitMx": "Doména existuje, ale neuvádí žádné poštovní servery. Pošta může být stále doručena na její webovou adresu.",
+      "disposable": "Dočasná adresa z jednorázové e-mailové služby.",
+      "roleBased": "Doručitelná, ale jde o sdílenou funkční adresu, ne o osobu.",
+      "lookupFailed": "Doménu se nepodařilo vyhledat. Zkontrolujte připojení k internetu a zkuste to znovu."
+    },
+    "syntax": {
+      "missingAt": "Adresa neobsahuje znak @.",
+      "emptyLocal": "Před znakem @ nic není.",
+      "emptyDomain": "Za znakem @ nic není.",
+      "tooLong": "Adresa je delší než 254 znaků.",
+      "localTooLong": "Část před @ je delší než 64 znaků.",
+      "localChars": "Část před @ obsahuje mezeru nebo nepovolený znak.",
+      "localDots": "Část před @ nesmí začínat ani končit tečkou ani obsahovat dvě tečky za sebou.",
+      "domainTooLong": "Doména je delší než 253 znaků.",
+      "domainLabel": "Doména obsahuje prázdnou část nebo nepovolený znak.",
+      "noTld": "Doména potřebuje koncovku, například .com."
+    },
+    "suggestion": "Mysleli jste {email}?",
+    "retry": "Zkusit znovu",
+    "mailServers": "Poštovní servery",
+    "noResults": "Žádné adresy neodpovídají."
   },
   "NoSqlExplorer": {
     "page": {

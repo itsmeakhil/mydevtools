@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-postvalidering",
-      "description": "Verifiser og valider e-postadresser for syntaks, domene og leverbarhet."
+      "description": "Sjekk formatet på en e-postadresse og om domenet kan motta e-post."
     },
     "tabs": {
       "single": "Enkeltverifisering",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Enkelt e-postverifisering",
-      "cardDescription": "Skriv inn en e-postadresse for å sjekke leverbarhet og omdømme.",
       "placeholder": "Skriv inn e-postadresse...",
       "clearAria": "Tøm e-post",
       "validate": "Valider",
       "validating": "Validerer...",
-      "formatError": "Vennligst skriv inn en gyldig e-postadresse"
+      "intro": "Sjekker formatet og domenets e-postservere. Den kontakter ikke e-postserveren, så den kan ikke bekrefte at en bestemt postboks finnes."
     },
     "toasts": {
       "errorTitle": "Feil",
-      "enterEmail": "Vennligst skriv inn en e-postadresse",
-      "invalidFormatTitle": "Ugyldig e-postformat",
-      "invalidFormatDescription": "Vennligst skriv inn en gyldig e-postadresse",
-      "validateFailedDescription": "Det oppstod en feil under validering av e-posten",
       "noEmailsTitle": "Ingen e-poster funnet",
-      "noEmailsDescription": "Kontroller at Excel-filen har en «email»-kolonne.",
-      "fileTooLargeTitle": "Filen er for stor",
-      "fileTooLargeDescription": "Fant {total} e-poster. Bare de første 4000 blir validert.",
+      "noEmailsDescription": "Fant ingen e-postadresser.",
       "successTitle": "Suksess",
       "successValidated": "Validerte {count} e-poster.",
       "batchFailedTitle": "Massevalidering mislyktes",
       "batchFailedDescription": "Det oppstod en feil under behandling av massevalidering.",
-      "noExportTitle": "Ingen data å eksportere",
-      "noExportValidOnly": "Ingen gyldige e-poster funnet å eksportere.",
       "noExportAll": "Ingen resultater å eksportere.",
       "exportSuccessTitle": "Eksport vellykket",
       "exportSuccessExcelAll": "Eksporterte {count} e-poster til Excel.",
-      "exportSuccessExcelValid": "Eksporterte {count} gyldige e-poster til Excel.",
       "exportSuccessCsvAll": "Eksporterte {count} e-poster til CSV.",
-      "exportSuccessCsvValid": "Eksporterte {count} gyldige e-poster til CSV."
-    },
-    "disposableAlert": {
-      "title": "Engangse-post oppdaget",
-      "description": "Denne e-postadressen tilhører en engangs-e-postleverandør. Den kan være midlertidig eller usikker."
+      "cancelled": "Avbrutt. Adresser sjekket: {count}",
+      "copied": "Adresser kopiert: {count}"
     },
     "score": {
       "reliabilityTitle": "Pålitelighetspoeng",
       "scoreLabel": "Poeng"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntaks gyldig",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifiserer at domenenavnet i e-postadressen faktisk eksisterer",
       "mxLabel": "MX-poster funnet",
       "mxTooltip": "Sjekker om domenet har MX-poster (mail exchange) konfigurert for å motta e-post",
-      "mailboxLabel": "Postboks eksisterer",
-      "mailboxTooltip": "Verifiserer at den spesifikke postboksen/kontoen eksisterer på e-postserveren",
       "disposableLabel": "Engangse-post",
       "disposableTooltip": "Indikerer om denne e-posten tilhører en midlertidig/engangs-e-posttjeneste (kan være risikabelt)",
       "roleBasedLabel": "Rollebasert e-post",
-      "roleBasedTooltip": "Identifiserer om dette er en rollebasert e-post (f.eks. support@, info@) i stedet for en personlig adresse"
+      "roleBasedTooltip": "Identifiserer om dette er en rollebasert e-post (f.eks. support@, info@) i stedet for en personlig adresse",
+      "notChecked": "Ikke sjekket",
+      "freeProviderLabel": "Gratis e-posttjeneste",
+      "freeProviderTooltip": "Viser om adressen tilhører en gratis forbrukertjeneste som Gmail eller Outlook i stedet for et firmadomene"
     },
     "copy": {
       "emailCopied": "E-post kopiert!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Slipp filen din her",
       "dragHere": "Dra og slipp filen din her",
-      "uploadHint": "Last opp en .xlsx-, .xls- eller .csv-fil med en «email»-kolonne for å validere opptil 4000 e-poster.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Last opp en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser finnes i alle kolonner. Opptil {max} sjekkes.",
       "selectFile": "Velg fil",
-      "downloadTemplate": "Last ned mal"
+      "cancel": "Avbryt",
+      "pasteLabel": "Eller lim inn adresser",
+      "pastePlaceholder": "Én adresse per linje, eller tekst som inneholder adresser",
+      "validateCount": "Valider ({count})"
     },
     "bulkLoading": {
       "title": "Validerer e-poster...",
-      "batchProgress": "Behandler parti {current} av {total}..."
+      "progress": "{done} av {total} sjekket"
     },
     "stats": {
-      "totalProcessed": "Totalt behandlet",
-      "valid": "Gyldig",
-      "risky": "Risikabelt",
-      "invalid": "Ugyldig"
+      "totalProcessed": "Totalt behandlet"
     },
     "results": {
-      "detailedTitle": "Detaljerte resultater",
       "searchPlaceholder": "Søk i e-poster...",
       "newVerification": "Ny verifisering",
-      "exportAll": "Eksporter alle",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksporter gyldige ({count})"
+      "duplicates": "Duplikater fjernet: {count}",
+      "truncated": "Bare de første {max} av {total} adresser ble sjekket.",
+      "retryFailed": "Prøv ikke-sjekkede på nytt ({count})",
+      "copyEmails": "Kopier adresser",
+      "export": "Eksporter"
     },
     "showingResults": "Viser {shown} av {total} resultater",
     "table": {
       "email": "E-post",
       "status": "Status",
       "score": "Poeng",
-      "checks": "Sjekker"
-    },
-    "noSearchResults": "Ingen resultater funnet som matcher «{query}»",
-    "checksTooltip": {
-      "syntax": "Syntaks",
-      "domain": "Domene",
-      "mx": "MX",
-      "mailbox": "Postboks"
+      "reason": "Årsak",
+      "provider": "E-postleverandør"
     },
     "exportColumns": {
       "email": "E-post",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntaks",
       "domain": "Domene",
       "mx": "MX",
-      "mailbox": "Postboks",
       "disposable": "Engangse-post",
       "roleBased": "Rollebasert",
-      "valid": "Gyldig",
-      "invalid": "Ugyldig",
       "yes": "Ja",
-      "no": "Nei"
+      "no": "Nei",
+      "reason": "Årsak",
+      "freeProvider": "Gratis leverandør",
+      "provider": "E-postleverandør",
+      "suggestion": "Forslag"
     },
     "sheets": {
-      "validEmails": "Gyldige e-poster",
-      "results": "Resultater",
-      "template": "Mal"
-    }
+      "results": "Resultater"
+    },
+    "status": {
+      "VALID": "Gyldig",
+      "RISKY": "Risikabel",
+      "INVALID": "Ugyldig",
+      "UNKNOWN": "Ikke sjekket"
+    },
+    "reason": {
+      "ok": "Formatet er riktig, og domenet tar imot e-post.",
+      "syntax": "Adressen er ikke skrevet riktig.",
+      "noDomain": "Domenet finnes ikke.",
+      "noMail": "Domenet sier at det ikke tar imot e-post.",
+      "implicitMx": "Domenet finnes, men har ingen e-postservere. E-post kan likevel bli levert til nettadressen.",
+      "disposable": "Midlertidig adresse fra en engangs-e-posttjeneste.",
+      "roleBased": "Kan leveres, men er en delt rolleadresse, ikke en person.",
+      "lookupFailed": "Domenet kunne ikke slås opp. Sjekk internettforbindelsen og prøv igjen."
+    },
+    "syntax": {
+      "missingAt": "Adressen mangler @-tegn.",
+      "emptyLocal": "Det står ingenting foran @-tegnet.",
+      "emptyDomain": "Det står ingenting etter @-tegnet.",
+      "tooLong": "Adressen er lengre enn 254 tegn.",
+      "localTooLong": "Delen foran @ er lengre enn 64 tegn.",
+      "localChars": "Delen foran @ har et mellomrom eller et tegn som ikke er tillatt.",
+      "localDots": "Delen foran @ kan ikke starte eller slutte med punktum, eller ha to punktum på rad.",
+      "domainTooLong": "Domenet er lengre enn 253 tegn.",
+      "domainLabel": "Domenet har en tom del eller et tegn som ikke er tillatt.",
+      "noTld": "Domenet må ha en endelse som .com."
+    },
+    "suggestion": "Mente du {email}?",
+    "retry": "Prøv igjen",
+    "mailServers": "E-postservere",
+    "noResults": "Ingen adresser samsvarer."
   },
   "NoSqlExplorer": {
     "page": {

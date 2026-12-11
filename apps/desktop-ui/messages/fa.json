@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "اعتبار سنجی ایمیل",
-      "description": "آدرس‌های ایمیل را برای نحو، دامنه و قابلیت تحویل تأیید و تأیید کنید."
+      "description": "قالب یک نشانی ایمیل و اینکه دامنه آن می‌تواند ایمیل دریافت کند را بررسی کنید."
     },
     "tabs": {
       "single": "تایید تک",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "تایید تک ایمیل",
-      "cardDescription": "یک آدرس ایمیل برای بررسی قابلیت تحویل و شهرت آن وارد کنید.",
       "placeholder": "آدرس ایمیل را وارد کنید...",
       "clearAria": "ایمیل را پاک کنید",
       "validate": "اعتبار سنجی",
       "validating": "در حال اعتبارسنجی...",
-      "formatError": "لطفا یک آدرس ایمیل معتبر وارد کنید"
+      "intro": "قالب و سرورهای ایمیل دامنه را بررسی می‌کند. با سرور ایمیل تماس نمی‌گیرد، پس نمی‌تواند وجود یک صندوق ایمیل مشخص را تأیید کند."
     },
     "toasts": {
       "errorTitle": "خطا",
-      "enterEmail": "لطفا یک آدرس ایمیل وارد کنید",
-      "invalidFormatTitle": "قالب ایمیل نامعتبر است",
-      "invalidFormatDescription": "لطفا یک آدرس ایمیل معتبر وارد کنید",
-      "validateFailedDescription": "هنگام تأیید اعتبار ایمیل خطایی رخ داد",
       "noEmailsTitle": "هیچ ایمیلی یافت نشد",
-      "noEmailsDescription": "لطفاً مطمئن شوید که اکسل شما دارای ستون \"ایمیل\" است.",
-      "fileTooLargeTitle": "فایل خیلی بزرگ است",
-      "fileTooLargeDescription": "{total} ایمیل پیدا شد. فقط 4000 مورد اول تایید خواهند شد.",
+      "noEmailsDescription": "هیچ نشانی ایمیلی پیدا نشد.",
       "successTitle": "موفقیت",
       "successValidated": "{count} ایمیل با موفقیت تایید شد.",
       "batchFailedTitle": "اعتبار سنجی دسته ای ناموفق بود",
       "batchFailedDescription": "هنگام پردازش اعتبارسنجی انبوه خطایی روی داد.",
-      "noExportTitle": "داده ای برای صادرات وجود ندارد",
-      "noExportValidOnly": "هیچ ایمیل معتبری برای صادرات یافت نشد.",
       "noExportAll": "هیچ نتیجه ای برای صادرات وجود ندارد.",
       "exportSuccessTitle": "صادرات با موفقیت انجام شد",
       "exportSuccessExcelAll": "{count} ایمیل به اکسل صادر شد.",
-      "exportSuccessExcelValid": "{count} ایمیل معتبر به اکسل صادر شد.",
       "exportSuccessCsvAll": "{count} ایمیل به CSV صادر شد.",
-      "exportSuccessCsvValid": "{count} ایمیل معتبر به CSV صادر شد."
-    },
-    "disposableAlert": {
-      "title": "ایمیل یکبار مصرف شناسایی شد",
-      "description": "این آدرس ایمیل متعلق به یک ارائه دهنده ایمیل یکبار مصرف است. ممکن است موقت یا ناامن باشد."
+      "cancelled": "لغو شد. نشانی‌های بررسی‌شده: {count}",
+      "copied": "نشانی‌های کپی‌شده: {count}"
     },
     "score": {
       "reliabilityTitle": "امتیاز قابلیت اطمینان",
       "scoreLabel": "امتیاز"
-    },
-    "details": {
-      "sectionTitle": "جزئیات اعتبار سنجی"
     },
     "validation": {
       "syntaxLabel": "نحو معتبر",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "تأیید می کند که نام دامنه در آدرس ایمیل واقعاً وجود دارد",
       "mxLabel": "رکوردهای MX پیدا شد",
       "mxTooltip": "بررسی می‌کند که آیا دامنه رکوردهای تبادل ایمیل (MX) برای دریافت ایمیل‌ها پیکربندی شده است یا خیر",
-      "mailboxLabel": "صندوق پستی موجود است",
-      "mailboxTooltip": "بررسی می کند که صندوق پستی/حساب خاص در سرور ایمیل وجود دارد",
       "disposableLabel": "ایمیل یکبار مصرف",
       "disposableTooltip": "نشان می دهد که آیا این ایمیل متعلق به یک سرویس ایمیل موقت/یکبار مصرف است (ممکن است خطرناک باشد)",
       "roleBasedLabel": "ایمیل مبتنی بر نقش",
-      "roleBasedTooltip": "تشخیص می دهد که آیا این ایمیل مبتنی بر نقش است (به عنوان مثال، support@، info@) به جای یک آدرس شخصی"
+      "roleBasedTooltip": "تشخیص می دهد که آیا این ایمیل مبتنی بر نقش است (به عنوان مثال، support@، info@) به جای یک آدرس شخصی",
+      "notChecked": "بررسی نشده",
+      "freeProviderLabel": "ارائه‌دهنده ایمیل رایگان",
+      "freeProviderTooltip": "نشان می‌دهد نشانی در یک سرویس رایگان عمومی مانند Gmail یا Outlook است، نه در دامنه شرکتی"
     },
     "copy": {
       "emailCopied": "ایمیل کپی شد!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "فایل خود را اینجا رها کنید",
       "dragHere": "فایل خود را در اینجا بکشید و رها کنید",
-      "uploadHint": "برای تأیید اعتبار حداکثر 4000 ایمیل، یک فایل xlsx.، .xls.، یا .csv. حاوی یک ستون «ایمیل» آپلود کنید.",
-      "filePrefix": "فایل:",
+      "uploadHint": "یک فایل .xlsx، .xls، .csv یا .txt بارگذاری کنید. نشانی‌ها در هر ستونی پیدا می‌شوند. حداکثر {max} نشانی بررسی می‌شود.",
       "selectFile": "فایل را انتخاب کنید",
-      "downloadTemplate": "دانلود قالب"
+      "cancel": "انصراف",
+      "pasteLabel": "یا نشانی‌ها را جای‌گذاری کنید",
+      "pastePlaceholder": "هر نشانی در یک خط، یا هر متنی که شامل نشانی باشد",
+      "validateCount": "اعتبارسنجی ({count})"
     },
     "bulkLoading": {
       "title": "در حال تایید ایمیل ها...",
-      "batchProgress": "در حال پردازش دسته {current} از {total}..."
+      "progress": "{done} از {total} بررسی شد"
     },
     "stats": {
-      "totalProcessed": "کل پردازش شده",
-      "valid": "معتبر است",
-      "risky": "مخاطره آمیز",
-      "invalid": "نامعتبر است"
+      "totalProcessed": "کل پردازش شده"
     },
     "results": {
-      "detailedTitle": "نتایج تفصیلی",
       "searchPlaceholder": "جستجو در ایمیل ها...",
       "newVerification": "تأیید جدید",
-      "exportAll": "صادرات همه",
       "exportExcel": "Excel (xlsx.)",
       "exportCsv": "CSV (csv.)",
-      "exportValid": "صادر کردن معتبر ({count})"
+      "duplicates": "موارد تکراری حذف‌شده: {count}",
+      "truncated": "فقط {max} نشانی اول از {total} نشانی بررسی شد.",
+      "retryFailed": "تلاش دوباره برای بررسی‌نشده‌ها ({count})",
+      "copyEmails": "کپی نشانی‌ها",
+      "export": "خروجی گرفتن"
     },
     "showingResults": "نمایش {shown} از {total} نتایج",
     "table": {
       "email": "ایمیل",
       "status": "وضعیت",
       "score": "امتیاز",
-      "checks": "چک ها"
-    },
-    "noSearchResults": "هیچ نتیجه ای مطابق با \"{query}\" یافت نشد",
-    "checksTooltip": {
-      "syntax": "نحو",
-      "domain": "دامنه",
-      "mx": "MX",
-      "mailbox": "صندوق پستی"
+      "reason": "دلیل",
+      "provider": "ارائه‌دهنده ایمیل"
     },
     "exportColumns": {
       "email": "ایمیل",
@@ -1383,19 +1363,50 @@
       "syntax": "نحو",
       "domain": "دامنه",
       "mx": "MX",
-      "mailbox": "صندوق پستی",
       "disposable": "یکبار مصرف",
       "roleBased": "مبتنی بر نقش",
-      "valid": "معتبر است",
-      "invalid": "نامعتبر است",
       "yes": "بله",
-      "no": "خیر"
+      "no": "خیر",
+      "reason": "دلیل",
+      "freeProvider": "ارائه‌دهنده رایگان",
+      "provider": "ارائه‌دهنده ایمیل",
+      "suggestion": "پیشنهاد"
     },
     "sheets": {
-      "validEmails": "ایمیل های معتبر",
-      "results": "نتایج",
-      "template": "الگو"
-    }
+      "results": "نتایج"
+    },
+    "status": {
+      "VALID": "معتبر",
+      "RISKY": "پرخطر",
+      "INVALID": "نامعتبر",
+      "UNKNOWN": "بررسی نشده"
+    },
+    "reason": {
+      "ok": "قالب درست است و دامنه ایمیل را می‌پذیرد.",
+      "syntax": "نشانی درست نوشته نشده است.",
+      "noDomain": "دامنه وجود ندارد.",
+      "noMail": "دامنه اعلام می‌کند که ایمیل نمی‌پذیرد.",
+      "implicitMx": "دامنه وجود دارد اما سرور ایمیلی ندارد. ممکن است ایمیل همچنان به نشانی وب آن تحویل داده شود.",
+      "disposable": "نشانی موقت از یک سرویس ایمیل یک‌بارمصرف.",
+      "roleBased": "قابل تحویل است، اما نشانی مشترک یک نقش است، نه یک شخص.",
+      "lookupFailed": "جست‌وجوی دامنه ممکن نشد. اتصال اینترنت خود را بررسی کنید و دوباره تلاش کنید."
+    },
+    "syntax": {
+      "missingAt": "نشانی علامت @ ندارد.",
+      "emptyLocal": "پیش از علامت @ چیزی نیست.",
+      "emptyDomain": "پس از علامت @ چیزی نیست.",
+      "tooLong": "نشانی بیش از ۲۵۴ نویسه است.",
+      "localTooLong": "بخش پیش از @ بیش از ۶۴ نویسه است.",
+      "localChars": "بخش پیش از @ فاصله یا نویسه غیرمجاز دارد.",
+      "localDots": "بخش پیش از @ نمی‌تواند با نقطه شروع یا تمام شود و نمی‌تواند دو نقطه پشت‌سرهم داشته باشد.",
+      "domainTooLong": "دامنه بیش از ۲۵۳ نویسه است.",
+      "domainLabel": "دامنه بخش خالی یا نویسه غیرمجاز دارد.",
+      "noTld": "دامنه به پسوندی مانند .com نیاز دارد."
+    },
+    "suggestion": "منظورتان {email} بود؟",
+    "retry": "تلاش دوباره",
+    "mailServers": "سرورهای ایمیل",
+    "noResults": "هیچ نشانی‌ای مطابقت ندارد."
   },
   "NoSqlExplorer": {
     "page": {

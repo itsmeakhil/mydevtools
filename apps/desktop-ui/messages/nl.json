@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-mailvalidator",
-      "description": "Verifieer en valideer e-mailadressen op syntaxis, domein en bezorgbaarheid."
+      "description": "Controleer het formaat van een e-mailadres en of het domein e-mail kan ontvangen."
     },
     "tabs": {
       "single": "Enkele verificatie",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Enkele e-mailverificatie",
-      "cardDescription": "Voer een e-mailadres in om de bezorgbaarheid en reputatie te controleren.",
       "placeholder": "Voer e-mailadres in...",
       "clearAria": "E-mail wissen",
       "validate": "Valideren",
       "validating": "Valideren...",
-      "formatError": "Voer een geldig e-mailadres in"
+      "intro": "Controleert het formaat en de mailservers van het domein. Er wordt geen contact gemaakt met de mailserver, dus het kan niet bevestigen dat een specifieke mailbox bestaat."
     },
     "toasts": {
       "errorTitle": "Fout",
-      "enterEmail": "Voer een e-mailadres in",
-      "invalidFormatTitle": "Ongeldig e-mailformaat",
-      "invalidFormatDescription": "Voer een geldig e-mailadres in",
-      "validateFailedDescription": "Er is een fout opgetreden bij het valideren van het e-mailadres",
       "noEmailsTitle": "Geen e-mailadressen gevonden",
-      "noEmailsDescription": "Zorg ervoor dat je Excel een 'email'-kolom heeft.",
-      "fileTooLargeTitle": "Bestand te groot",
-      "fileTooLargeDescription": "{total} e-mailadressen gevonden. Alleen de eerste 4000 worden gevalideerd.",
+      "noEmailsDescription": "Er zijn geen e-mailadressen gevonden.",
       "successTitle": "Succes",
       "successValidated": "{count} e-mailadressen succesvol gevalideerd.",
       "batchFailedTitle": "Batchvalidatie mislukt",
       "batchFailedDescription": "Er is een fout opgetreden bij het verwerken van de bulkvalidatie.",
-      "noExportTitle": "Geen gegevens om te exporteren",
-      "noExportValidOnly": "Geen geldige e-mailadressen gevonden om te exporteren.",
       "noExportAll": "Geen resultaten om te exporteren.",
       "exportSuccessTitle": "Export geslaagd",
       "exportSuccessExcelAll": "{count} e-mailadressen geëxporteerd naar Excel.",
-      "exportSuccessExcelValid": "{count} geldige e-mailadressen geëxporteerd naar Excel.",
       "exportSuccessCsvAll": "{count} e-mailadressen geëxporteerd naar CSV.",
-      "exportSuccessCsvValid": "{count} geldige e-mailadressen geëxporteerd naar CSV."
-    },
-    "disposableAlert": {
-      "title": "Wegwerp-e-mail gedetecteerd",
-      "description": "Dit e-mailadres behoort tot een wegwerp-e-mailprovider. Het kan tijdelijk of onveilig zijn."
+      "cancelled": "Geannuleerd. Gecontroleerde adressen: {count}",
+      "copied": "Adressen gekopieerd: {count}"
     },
     "score": {
       "reliabilityTitle": "Betrouwbaarheidsscore",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Validatiedetails"
     },
     "validation": {
       "syntaxLabel": "Syntaxis geldig",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifieert dat de domeinnaam in het e-mailadres daadwerkelijk bestaat",
       "mxLabel": "MX-records gevonden",
       "mxTooltip": "Controleert of het domein mail exchange (MX) records heeft geconfigureerd om e-mails te ontvangen",
-      "mailboxLabel": "Mailbox bestaat",
-      "mailboxTooltip": "Verifieert dat de specifieke mailbox/account bestaat op de mailserver",
       "disposableLabel": "Wegwerp-e-mail",
       "disposableTooltip": "Geeft aan of dit e-mailadres behoort tot een tijdelijke/wegwerp e-mailservice (kan riskant zijn)",
       "roleBasedLabel": "Rolgebaseerd e-mailadres",
-      "roleBasedTooltip": "Identificeert of dit een rolgebaseerd e-mailadres is (bijv. support@, info@) in plaats van een persoonlijk adres"
+      "roleBasedTooltip": "Identificeert of dit een rolgebaseerd e-mailadres is (bijv. support@, info@) in plaats van een persoonlijk adres",
+      "notChecked": "Niet gecontroleerd",
+      "freeProviderLabel": "Gratis e-mailprovider",
+      "freeProviderTooltip": "Toont of het adres bij een gratis consumentendienst zoals Gmail of Outlook hoort in plaats van bij een bedrijfsdomein"
     },
     "copy": {
       "emailCopied": "E-mailadres gekopieerd!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Sleep je bestand hierheen",
       "dragHere": "Sleep je bestand hierheen",
-      "uploadHint": "Upload een .xlsx-, .xls- of .csv-bestand met een 'email'-kolom om tot 4000 e-mailadressen te valideren.",
-      "filePrefix": "Bestand:",
+      "uploadHint": "Upload een .xlsx-, .xls-, .csv- of .txt-bestand. Adressen worden in elke kolom gevonden. Maximaal {max} worden gecontroleerd.",
       "selectFile": "Bestand selecteren",
-      "downloadTemplate": "Sjabloon downloaden"
+      "cancel": "Annuleren",
+      "pasteLabel": "Of plak adressen",
+      "pastePlaceholder": "Één adres per regel, of tekst die adressen bevat",
+      "validateCount": "Valideren ({count})"
     },
     "bulkLoading": {
       "title": "E-mailadressen valideren...",
-      "batchProgress": "Batch {current} van {total} verwerken..."
+      "progress": "{done} van {total} gecontroleerd"
     },
     "stats": {
-      "totalProcessed": "Totaal verwerkt",
-      "valid": "Geldig",
-      "risky": "Riskant",
-      "invalid": "Ongeldig"
+      "totalProcessed": "Totaal verwerkt"
     },
     "results": {
-      "detailedTitle": "Gedetailleerde resultaten",
       "searchPlaceholder": "E-mailadressen zoeken...",
       "newVerification": "Nieuwe verificatie",
-      "exportAll": "Alles exporteren",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Geldige exporteren ({count})"
+      "duplicates": "Duplicaten verwijderd: {count}",
+      "truncated": "Alleen de eerste {max} van {total} adressen zijn gecontroleerd.",
+      "retryFailed": "Niet-gecontroleerde opnieuw proberen ({count})",
+      "copyEmails": "Adressen kopiëren",
+      "export": "Exporteren"
     },
     "showingResults": "{shown} van {total} resultaten weergegeven",
     "table": {
       "email": "E-mail",
       "status": "Status",
       "score": "Score",
-      "checks": "Controles"
-    },
-    "noSearchResults": "Geen resultaten gevonden voor \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntaxis",
-      "domain": "Domein",
-      "mx": "MX",
-      "mailbox": "Mailbox"
+      "reason": "Reden",
+      "provider": "Mailprovider"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntaxis",
       "domain": "Domein",
       "mx": "MX",
-      "mailbox": "Mailbox",
       "disposable": "Wegwerp",
       "roleBased": "Rolgebaseerd",
-      "valid": "Geldig",
-      "invalid": "Ongeldig",
       "yes": "Ja",
-      "no": "Nee"
+      "no": "Nee",
+      "reason": "Reden",
+      "freeProvider": "Gratis provider",
+      "provider": "Mailprovider",
+      "suggestion": "Suggestie"
     },
     "sheets": {
-      "validEmails": "Geldige e-mails",
-      "results": "Resultaten",
-      "template": "Sjabloon"
-    }
+      "results": "Resultaten"
+    },
+    "status": {
+      "VALID": "Geldig",
+      "RISKY": "Riskant",
+      "INVALID": "Ongeldig",
+      "UNKNOWN": "Niet gecontroleerd"
+    },
+    "reason": {
+      "ok": "Het formaat is correct en het domein accepteert e-mail.",
+      "syntax": "Het adres is niet correct geschreven.",
+      "noDomain": "Het domein bestaat niet.",
+      "noMail": "Het domein geeft aan dat het geen e-mail accepteert.",
+      "implicitMx": "Het domein bestaat, maar heeft geen mailservers. E-mail kan nog steeds naar het webadres worden bezorgd.",
+      "disposable": "Tijdelijk adres van een wegwerp-e-mailservice.",
+      "roleBased": "Bezorgbaar, maar het is een gedeeld functieadres, geen persoon.",
+      "lookupFailed": "Het domein kon niet worden opgezocht. Controleer je internetverbinding en probeer het opnieuw."
+    },
+    "syntax": {
+      "missingAt": "Het adres bevat geen @-teken.",
+      "emptyLocal": "Er staat niets voor het @-teken.",
+      "emptyDomain": "Er staat niets na het @-teken.",
+      "tooLong": "Het adres is langer dan 254 tekens.",
+      "localTooLong": "Het deel voor de @ is langer dan 64 tekens.",
+      "localChars": "Het deel voor de @ bevat een spatie of een niet-toegestaan teken.",
+      "localDots": "Het deel voor de @ mag niet beginnen of eindigen met een punt of twee punten achter elkaar bevatten.",
+      "domainTooLong": "Het domein is langer dan 253 tekens.",
+      "domainLabel": "Het domein heeft een leeg deel of een niet-toegestaan teken.",
+      "noTld": "Het domein heeft een extensie nodig zoals .com."
+    },
+    "suggestion": "Bedoelde je {email}?",
+    "retry": "Opnieuw proberen",
+    "mailServers": "Mailservers",
+    "noResults": "Geen adressen gevonden."
   },
   "NoSqlExplorer": {
     "page": {

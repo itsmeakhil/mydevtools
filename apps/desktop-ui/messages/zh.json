@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "邮箱验证",
-      "description": "校验邮箱地址的语法、域名与可投递性。"
+      "description": "检查电子邮件地址的格式，以及其域名是否能接收邮件。"
     },
     "tabs": {
       "single": "单个验证",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "单个邮箱验证",
-      "cardDescription": "输入邮箱地址以检查可投递性与信誉。",
       "placeholder": "输入邮箱地址…",
       "clearAria": "清除邮箱",
       "validate": "验证",
       "validating": "验证中…",
-      "formatError": "请输入有效的邮箱地址"
+      "intro": "检查格式和域名的邮件服务器。它不会连接邮件服务器，因此无法确认某个邮箱是否真实存在。"
     },
     "toasts": {
       "errorTitle": "错误",
-      "enterEmail": "请输入邮箱地址",
-      "invalidFormatTitle": "邮箱格式无效",
-      "invalidFormatDescription": "请输入有效的邮箱地址",
-      "validateFailedDescription": "验证邮箱时发生错误",
       "noEmailsTitle": "未找到邮箱",
-      "noEmailsDescription": "请确保 Excel 中包含「email」列。",
-      "fileTooLargeTitle": "文件过大",
-      "fileTooLargeDescription": "共发现 {total} 个邮箱，仅验证前 4000 个。",
+      "noEmailsDescription": "未找到电子邮件地址。",
       "successTitle": "成功",
       "successValidated": "已成功验证 {count} 个邮箱。",
       "batchFailedTitle": "批量验证失败",
       "batchFailedDescription": "处理批量验证时发生错误。",
-      "noExportTitle": "无可导出数据",
-      "noExportValidOnly": "没有可导出的有效邮箱。",
       "noExportAll": "没有可导出的结果。",
       "exportSuccessTitle": "导出成功",
       "exportSuccessExcelAll": "已将 {count} 个邮箱导出到 Excel。",
-      "exportSuccessExcelValid": "已将 {count} 个有效邮箱导出到 Excel。",
       "exportSuccessCsvAll": "已将 {count} 个邮箱导出到 CSV。",
-      "exportSuccessCsvValid": "已将 {count} 个有效邮箱导出到 CSV。"
-    },
-    "disposableAlert": {
-      "title": "检测到临时邮箱",
-      "description": "该地址属于临时邮箱服务，可能不稳定或不安全。"
+      "cancelled": "已取消。已检查地址：{count}",
+      "copied": "已复制地址：{count}"
     },
     "score": {
       "reliabilityTitle": "可靠性评分",
       "scoreLabel": "分数"
-    },
-    "details": {
-      "sectionTitle": "验证详情"
     },
     "validation": {
       "syntaxLabel": "语法有效",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "验证邮箱中的域名是否真实存在",
       "mxLabel": "已找到 MX 记录",
       "mxTooltip": "检查域名是否配置了用于接收邮件的 MX 记录",
-      "mailboxLabel": "邮箱存在",
-      "mailboxTooltip": "验证该邮箱账户在邮件服务器上是否存在",
       "disposableLabel": "临时邮箱",
       "disposableTooltip": "标识是否属于临时/一次性邮箱服务（可能有风险）",
       "roleBasedLabel": "角色邮箱",
-      "roleBasedTooltip": "标识是否为角色类邮箱（如 support@、info@）而非个人地址"
+      "roleBasedTooltip": "标识是否为角色类邮箱（如 support@、info@）而非个人地址",
+      "notChecked": "未检查",
+      "freeProviderLabel": "免费邮箱服务商",
+      "freeProviderTooltip": "显示该地址是否属于 Gmail 或 Outlook 等免费个人服务，而不是公司域名"
     },
     "copy": {
       "emailCopied": "邮箱已复制！",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "将文件拖放到此处",
       "dragHere": "将文件拖放到此处",
-      "uploadHint": "上传包含「email」列的 .xlsx、.xls 或 .csv 文件，最多验证 4000 个邮箱。",
-      "filePrefix": "文件：",
+      "uploadHint": "上传 .xlsx、.xls、.csv 或 .txt 文件。将在任意列中查找地址。最多检查 {max} 个。",
       "selectFile": "选择文件",
-      "downloadTemplate": "下载模板"
+      "cancel": "取消",
+      "pasteLabel": "或粘贴地址",
+      "pastePlaceholder": "每行一个地址，或任何包含地址的文本",
+      "validateCount": "验证（{count}）"
     },
     "bulkLoading": {
       "title": "正在验证邮箱…",
-      "batchProgress": "正在处理第 {current} / {total} 批…"
+      "progress": "已检查 {done}/{total}"
     },
     "stats": {
-      "totalProcessed": "已处理总计",
-      "valid": "有效",
-      "risky": "有风险",
-      "invalid": "无效"
+      "totalProcessed": "已处理总计"
     },
     "results": {
-      "detailedTitle": "详细结果",
       "searchPlaceholder": "搜索邮箱…",
       "newVerification": "新的验证",
-      "exportAll": "全部导出",
       "exportExcel": "Excel（.xlsx）",
       "exportCsv": "CSV（.csv）",
-      "exportValid": "导出有效（{count}）"
+      "duplicates": "已删除重复项：{count}",
+      "truncated": "{total} 个地址中仅检查了前 {max} 个。",
+      "retryFailed": "重试未检查项（{count}）",
+      "copyEmails": "复制地址",
+      "export": "导出"
     },
     "showingResults": "显示 {shown} / {total} 条结果",
     "table": {
       "email": "邮箱",
       "status": "状态",
       "score": "分数",
-      "checks": "检查项"
-    },
-    "noSearchResults": "未找到匹配「{query}」的结果",
-    "checksTooltip": {
-      "syntax": "语法",
-      "domain": "域名",
-      "mx": "MX",
-      "mailbox": "邮箱"
+      "reason": "原因",
+      "provider": "邮件服务商"
     },
     "exportColumns": {
       "email": "邮箱",
@@ -1383,19 +1363,50 @@
       "syntax": "语法",
       "domain": "域名",
       "mx": "MX",
-      "mailbox": "邮箱",
       "disposable": "临时邮箱",
       "roleBased": "角色邮箱",
-      "valid": "有效",
-      "invalid": "无效",
       "yes": "是",
-      "no": "否"
+      "no": "否",
+      "reason": "原因",
+      "freeProvider": "免费服务商",
+      "provider": "邮件服务商",
+      "suggestion": "建议"
     },
     "sheets": {
-      "validEmails": "有效邮箱",
-      "results": "结果",
-      "template": "模板"
-    }
+      "results": "结果"
+    },
+    "status": {
+      "VALID": "有效",
+      "RISKY": "有风险",
+      "INVALID": "无效",
+      "UNKNOWN": "未检查"
+    },
+    "reason": {
+      "ok": "格式正确，域名可接收邮件。",
+      "syntax": "地址写法不正确。",
+      "noDomain": "域名不存在。",
+      "noMail": "该域名表示不接收邮件。",
+      "implicitMx": "域名存在，但未列出邮件服务器。邮件仍可能投递到其网站地址。",
+      "disposable": "来自一次性邮箱服务的临时地址。",
+      "roleBased": "可以投递，但这是共用的角色地址，不是个人邮箱。",
+      "lookupFailed": "无法查询该域名。请检查网络连接后重试。"
+    },
+    "syntax": {
+      "missingAt": "地址中没有 @ 符号。",
+      "emptyLocal": "@ 符号前面没有内容。",
+      "emptyDomain": "@ 符号后面没有内容。",
+      "tooLong": "地址超过 254 个字符。",
+      "localTooLong": "@ 前面的部分超过 64 个字符。",
+      "localChars": "@ 前面的部分包含空格或不允许的字符。",
+      "localDots": "@ 前面的部分不能以点开头或结尾，也不能连续出现两个点。",
+      "domainTooLong": "域名超过 253 个字符。",
+      "domainLabel": "域名包含空的部分或不允许的字符。",
+      "noTld": "域名需要后缀，例如 .com。"
+    },
+    "suggestion": "您是想输入 {email} 吗？",
+    "retry": "重试",
+    "mailServers": "邮件服务器",
+    "noResults": "没有匹配的地址。"
   },
   "NoSqlExplorer": {
     "page": {

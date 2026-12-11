@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "Перевірка email",
-      "description": "Перевіряйте та валідуйте email-адреси на синтаксис, домен та доставляність."
+      "description": "Перевірте формат адреси електронної пошти та чи може домен приймати пошту."
     },
     "tabs": {
       "single": "Одинична перевірка",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Одинична перевірка email",
-      "cardDescription": "Введіть email-адресу для перевірки доставляності та репутації.",
       "placeholder": "Введіть email-адресу...",
       "clearAria": "Очистити email",
       "validate": "Перевірити",
       "validating": "Перевірка...",
-      "formatError": "Введіть дійсну email-адресу"
+      "intro": "Перевіряє формат і поштові сервери домену. Не звертається до поштового сервера, тому не може підтвердити, що конкретна скринька існує."
     },
     "toasts": {
       "errorTitle": "Помилка",
-      "enterEmail": "Введіть email-адресу",
-      "invalidFormatTitle": "Невірний формат email",
-      "invalidFormatDescription": "Введіть дійсну email-адресу",
-      "validateFailedDescription": "Виникла помилка під час перевірки email",
       "noEmailsTitle": "Emails не знайдено",
-      "noEmailsDescription": "Переконайтеся, що у вашому Excel є стовпець 'email'.",
-      "fileTooLargeTitle": "Файл занадто великий",
-      "fileTooLargeDescription": "Знайдено {total} emails. Тільки перші 4000 будуть перевірені.",
+      "noEmailsDescription": "Адрес електронної пошти не знайдено.",
       "successTitle": "Успішно",
       "successValidated": "Перевірено {count} emails успішно.",
       "batchFailedTitle": "Масова перевірка не вдалася",
       "batchFailedDescription": "Виникла помилка під час масової перевірки.",
-      "noExportTitle": "Немає даних для експорту",
-      "noExportValidOnly": "Не знайдено дійсних emails для експорту.",
       "noExportAll": "Немає результатів для експорту.",
       "exportSuccessTitle": "Експорт успішний",
       "exportSuccessExcelAll": "Експортовано {count} emails у Excel.",
-      "exportSuccessExcelValid": "Експортовано {count} дійсних emails у Excel.",
       "exportSuccessCsvAll": "Експортовано {count} emails у CSV.",
-      "exportSuccessCsvValid": "Експортовано {count} дійсних emails у CSV."
-    },
-    "disposableAlert": {
-      "title": "Виявлено одноразовий email",
-      "description": "Ця email-адреса належить до одноразового email-провайдера. Вона може бути тимчасовою або небезпечною."
+      "cancelled": "Скасовано. Перевірено адрес: {count}",
+      "copied": "Скопійовано адрес: {count}"
     },
     "score": {
       "reliabilityTitle": "Оцінка надійності",
       "scoreLabel": "Оцінка"
-    },
-    "details": {
-      "sectionTitle": "Деталі перевірки"
     },
     "validation": {
       "syntaxLabel": "Синтаксис дійсний",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Перевіряє, чи існує доменне імʼя в email-адресі",
       "mxLabel": "MX-записи знайдено",
       "mxTooltip": "Перевіряє, чи домен має налаштовані MX-записи для прийому електронної пошти",
-      "mailboxLabel": "Поштова скринька існує",
-      "mailboxTooltip": "Перевіряє, чи існує конкретна поштова скринька/обліковий запис на поштовому сервері",
       "disposableLabel": "Одноразовий email",
       "disposableTooltip": "Вказує, чи email належить до тимчасового/одноразового email-сервісу (може бути ризикованим)",
       "roleBasedLabel": "Рольовий email",
-      "roleBasedTooltip": "Визначає, чи це рольова email-адреса (напр. support@, info@), а не особиста"
+      "roleBasedTooltip": "Визначає, чи це рольова email-адреса (напр. support@, info@), а не особиста",
+      "notChecked": "Не перевірено",
+      "freeProviderLabel": "Безкоштовний поштовий сервіс",
+      "freeProviderTooltip": "Показує, чи належить адреса безкоштовному споживчому сервісу, як-от Gmail або Outlook, а не корпоративному домену"
     },
     "copy": {
       "emailCopied": "Email скопійовано!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Перетягніть файл сюди",
       "dragHere": "Перетягніть файл сюди",
-      "uploadHint": "Завантажте файл .xlsx, .xls або .csv зі стовпцем 'email' для перевірки до 4000 адрес.",
-      "filePrefix": "Файл:",
+      "uploadHint": "Завантажте файл .xlsx, .xls, .csv або .txt. Адреси шукаються в будь-якому стовпці. Перевіряється до {max}.",
       "selectFile": "Обрати файл",
-      "downloadTemplate": "Завантажити шаблон"
+      "cancel": "Скасувати",
+      "pasteLabel": "Або вставте адреси",
+      "pastePlaceholder": "Одна адреса на рядок або будь-який текст з адресами",
+      "validateCount": "Перевірити ({count})"
     },
     "bulkLoading": {
       "title": "Перевірка emails...",
-      "batchProgress": "Обробка пакету {current} з {total}..."
+      "progress": "Перевірено {done} із {total}"
     },
     "stats": {
-      "totalProcessed": "Всього оброблено",
-      "valid": "Дійсні",
-      "risky": "Ризикові",
-      "invalid": "Недійсні"
+      "totalProcessed": "Всього оброблено"
     },
     "results": {
-      "detailedTitle": "Детальні результати",
       "searchPlaceholder": "Пошук emails...",
       "newVerification": "Нова перевірка",
-      "exportAll": "Експортувати все",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Експортувати дійсні ({count})"
+      "duplicates": "Видалено дублікатів: {count}",
+      "truncated": "Перевірено лише перші {max} із {total} адрес.",
+      "retryFailed": "Повторити неперевірені ({count})",
+      "copyEmails": "Копіювати адреси",
+      "export": "Експорт"
     },
     "showingResults": "Показано {shown} з {total} результатів",
     "table": {
       "email": "Email",
       "status": "Статус",
       "score": "Оцінка",
-      "checks": "Перевірки"
-    },
-    "noSearchResults": "Не знайдено результатів за запитом \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Синтаксис",
-      "domain": "Домен",
-      "mx": "MX",
-      "mailbox": "Поштова скринька"
+      "reason": "Причина",
+      "provider": "Поштовий сервіс"
     },
     "exportColumns": {
       "email": "Email",
@@ -1383,19 +1363,50 @@
       "syntax": "Синтаксис",
       "domain": "Домен",
       "mx": "MX",
-      "mailbox": "Поштова скринька",
       "disposable": "Одноразовий",
       "roleBased": "Рольовий",
-      "valid": "Дійсний",
-      "invalid": "Недійсний",
       "yes": "Так",
-      "no": "Ні"
+      "no": "Ні",
+      "reason": "Причина",
+      "freeProvider": "Безкоштовний сервіс",
+      "provider": "Поштовий сервіс",
+      "suggestion": "Підказка"
     },
     "sheets": {
-      "validEmails": "Дійсні emails",
-      "results": "Результати",
-      "template": "Шаблон"
-    }
+      "results": "Результати"
+    },
+    "status": {
+      "VALID": "Дійсна",
+      "RISKY": "Ризикована",
+      "INVALID": "Недійсна",
+      "UNKNOWN": "Не перевірено"
+    },
+    "reason": {
+      "ok": "Формат правильний, домен приймає пошту.",
+      "syntax": "Адресу написано неправильно.",
+      "noDomain": "Домену не існує.",
+      "noMail": "Домен повідомляє, що не приймає пошту.",
+      "implicitMx": "Домен існує, але поштові сервери не вказано. Пошта все одно може доставлятися на його веб-адресу.",
+      "disposable": "Тимчасова адреса одноразового поштового сервісу.",
+      "roleBased": "Доставка можлива, але це спільна службова адреса, а не особиста.",
+      "lookupFailed": "Не вдалося знайти домен. Перевірте підключення до інтернету та спробуйте ще раз."
+    },
+    "syntax": {
+      "missingAt": "В адресі немає знака @.",
+      "emptyLocal": "Перед знаком @ нічого немає.",
+      "emptyDomain": "Після знака @ нічого немає.",
+      "tooLong": "Адреса довша за 254 символи.",
+      "localTooLong": "Частина перед @ довша за 64 символи.",
+      "localChars": "У частині перед @ є пробіл або недопустимий символ.",
+      "localDots": "Частина перед @ не може починатися чи закінчуватися крапкою та містити дві крапки поспіль.",
+      "domainTooLong": "Домен довший за 253 символи.",
+      "domainLabel": "У домені є порожня частина або недопустимий символ.",
+      "noTld": "Домену потрібне закінчення, наприклад .com."
+    },
+    "suggestion": "Ви мали на увазі {email}?",
+    "retry": "Повторити",
+    "mailServers": "Поштові сервери",
+    "noResults": "Відповідних адрес немає."
   },
   "NoSqlExplorer": {
     "page": {

@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "이메일 검증기",
-      "description": "이메일 주소의 구문, 도메인 및 전달 가능 여부를 검증하세요."
+      "description": "이메일 주소의 형식과 도메인이 메일을 받을 수 있는지 확인합니다."
     },
     "tabs": {
       "single": "단일 검증",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "단일 이메일 검증",
-      "cardDescription": "이메일 주소를 입력하여 전달 가능 여부와 평판을 확인하세요.",
       "placeholder": "이메일 주소 입력...",
       "clearAria": "이메일 지우기",
       "validate": "검증",
       "validating": "검증 중...",
-      "formatError": "유효한 이메일 주소를 입력해 주세요"
+      "intro": "형식과 도메인의 메일 서버를 확인합니다. 메일 서버에 연결하지 않으므로 개별 사서함이 존재하는지는 확인할 수 없습니다."
     },
     "toasts": {
       "errorTitle": "오류",
-      "enterEmail": "이메일 주소를 입력해 주세요",
-      "invalidFormatTitle": "잘못된 이메일 형식",
-      "invalidFormatDescription": "유효한 이메일 주소를 입력해 주세요",
-      "validateFailedDescription": "이메일 검증 중 오류가 발생했습니다",
       "noEmailsTitle": "이메일을 찾을 수 없습니다",
-      "noEmailsDescription": "Excel에 'email' 열이 있는지 확인해 주세요.",
-      "fileTooLargeTitle": "파일이 너무 큽니다",
-      "fileTooLargeDescription": "{total}개의 이메일이 발견되었습니다. 처음 4000개만 검증됩니다.",
+      "noEmailsDescription": "이메일 주소를 찾지 못했습니다.",
       "successTitle": "성공",
       "successValidated": "{count}개의 이메일을 검증했습니다.",
       "batchFailedTitle": "대량 검증 실패",
       "batchFailedDescription": "대량 검증 처리 중 오류가 발생했습니다.",
-      "noExportTitle": "내보낼 데이터가 없습니다",
-      "noExportValidOnly": "내보낼 유효한 이메일이 없습니다.",
       "noExportAll": "내보낼 결과가 없습니다.",
       "exportSuccessTitle": "내보내기 성공",
       "exportSuccessExcelAll": "{count}개의 이메일을 Excel로 내보냈습니다.",
-      "exportSuccessExcelValid": "{count}개의 유효한 이메일을 Excel로 내보냈습니다.",
       "exportSuccessCsvAll": "{count}개의 이메일을 CSV로 내보냈습니다.",
-      "exportSuccessCsvValid": "{count}개의 유효한 이메일을 CSV로 내보냈습니다."
-    },
-    "disposableAlert": {
-      "title": "일회용 이메일 감지됨",
-      "description": "이 이메일 주소는 일회용 이메일 제공업체에 속합니다. 임시이거나 안전하지 않을 수 있습니다."
+      "cancelled": "취소됨. 확인한 주소: {count}",
+      "copied": "주소 복사됨: {count}"
     },
     "score": {
       "reliabilityTitle": "신뢰도 점수",
       "scoreLabel": "점수"
-    },
-    "details": {
-      "sectionTitle": "검증 세부 사항"
     },
     "validation": {
       "syntaxLabel": "구문 유효",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "이메일 주소의 도메인 이름이 실제로 존재하는지 확인합니다",
       "mxLabel": "MX 레코드 존재",
       "mxTooltip": "도메인에 이메일을 수신하도록 구성된 메일 교환(MX) 레코드가 있는지 확인합니다",
-      "mailboxLabel": "메일함 존재",
-      "mailboxTooltip": "메일 서버에 특정 메일함/계정이 존재하는지 확인합니다",
       "disposableLabel": "일회용 이메일",
       "disposableTooltip": "이 이메일이 임시/일회용 이메일 서비스에 속하는지 나타냅니다 (위험할 수 있음)",
       "roleBasedLabel": "역할 기반 이메일",
-      "roleBasedTooltip": "이것이 개인 주소가 아닌 역할 기반 이메일(예: support@, info@)인지 식별합니다"
+      "roleBasedTooltip": "이것이 개인 주소가 아닌 역할 기반 이메일(예: support@, info@)인지 식별합니다",
+      "notChecked": "확인 안 됨",
+      "freeProviderLabel": "무료 이메일 제공업체",
+      "freeProviderTooltip": "회사 도메인이 아니라 Gmail이나 Outlook 같은 무료 일반 서비스의 주소인지 표시합니다"
     },
     "copy": {
       "emailCopied": "이메일이 복사되었습니다!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "여기에 파일을 드롭하세요",
       "dragHere": "파일을 여기에 드래그 앤 드롭하세요",
-      "uploadHint": "최대 4000개의 이메일을 검증하려면 'email' 열이 포함된 .xlsx, .xls 또는 .csv 파일을 업로드하세요.",
-      "filePrefix": "파일:",
+      "uploadHint": ".xlsx, .xls, .csv 또는 .txt 파일을 업로드하세요. 주소는 모든 열에서 찾습니다. 최대 {max}개까지 확인합니다.",
       "selectFile": "파일 선택",
-      "downloadTemplate": "템플릿 다운로드"
+      "cancel": "취소",
+      "pasteLabel": "또는 주소 붙여넣기",
+      "pastePlaceholder": "한 줄에 주소 하나, 또는 주소가 포함된 아무 텍스트",
+      "validateCount": "검증 ({count})"
     },
     "bulkLoading": {
       "title": "이메일 검증 중...",
-      "batchProgress": "배치 {current}/{total} 처리 중..."
+      "progress": "{total}개 중 {done}개 확인됨"
     },
     "stats": {
-      "totalProcessed": "총 처리",
-      "valid": "유효",
-      "risky": "위험",
-      "invalid": "무효"
+      "totalProcessed": "총 처리"
     },
     "results": {
-      "detailedTitle": "상세 결과",
       "searchPlaceholder": "이메일 검색...",
       "newVerification": "새 검증",
-      "exportAll": "전체 내보내기",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "유효한 항목 내보내기 ({count})"
+      "duplicates": "중복 제거됨: {count}",
+      "truncated": "{total}개 중 처음 {max}개 주소만 확인했습니다.",
+      "retryFailed": "확인 안 된 항목 재시도 ({count})",
+      "copyEmails": "주소 복사",
+      "export": "내보내기"
     },
     "showingResults": "{total}개 중 {shown}개 표시",
     "table": {
       "email": "이메일",
       "status": "상태",
       "score": "점수",
-      "checks": "검사"
-    },
-    "noSearchResults": "\"{query}\"와(과) 일치하는 결과가 없습니다",
-    "checksTooltip": {
-      "syntax": "구문",
-      "domain": "도메인",
-      "mx": "MX",
-      "mailbox": "메일함"
+      "reason": "사유",
+      "provider": "메일 제공업체"
     },
     "exportColumns": {
       "email": "이메일",
@@ -1383,19 +1363,50 @@
       "syntax": "구문",
       "domain": "도메인",
       "mx": "MX",
-      "mailbox": "메일함",
       "disposable": "일회용",
       "roleBased": "역할 기반",
-      "valid": "유효",
-      "invalid": "무효",
       "yes": "예",
-      "no": "아니오"
+      "no": "아니오",
+      "reason": "사유",
+      "freeProvider": "무료 제공업체",
+      "provider": "메일 제공업체",
+      "suggestion": "제안"
     },
     "sheets": {
-      "validEmails": "유효한 이메일",
-      "results": "결과",
-      "template": "템플릿"
-    }
+      "results": "결과"
+    },
+    "status": {
+      "VALID": "유효",
+      "RISKY": "위험",
+      "INVALID": "유효하지 않음",
+      "UNKNOWN": "확인 안 됨"
+    },
+    "reason": {
+      "ok": "형식이 올바르고 도메인이 메일을 받습니다.",
+      "syntax": "주소가 올바르게 작성되지 않았습니다.",
+      "noDomain": "도메인이 존재하지 않습니다.",
+      "noMail": "도메인이 메일을 받지 않는다고 표시되어 있습니다.",
+      "implicitMx": "도메인은 존재하지만 메일 서버가 등록되어 있지 않습니다. 웹 주소로 메일이 전달될 수도 있습니다.",
+      "disposable": "일회용 이메일 서비스의 임시 주소입니다.",
+      "roleBased": "전달은 가능하지만 개인이 아닌 공용 역할 주소입니다.",
+      "lookupFailed": "도메인을 조회할 수 없습니다. 인터넷 연결을 확인하고 다시 시도하세요."
+    },
+    "syntax": {
+      "missingAt": "주소에 @ 기호가 없습니다.",
+      "emptyLocal": "@ 앞에 아무것도 없습니다.",
+      "emptyDomain": "@ 뒤에 아무것도 없습니다.",
+      "tooLong": "주소가 254자를 초과합니다.",
+      "localTooLong": "@ 앞부분이 64자를 초과합니다.",
+      "localChars": "@ 앞부분에 공백 또는 허용되지 않는 문자가 있습니다.",
+      "localDots": "@ 앞부분은 마침표로 시작하거나 끝날 수 없고 마침표를 연속으로 쓸 수 없습니다.",
+      "domainTooLong": "도메인이 253자를 초과합니다.",
+      "domainLabel": "도메인에 빈 부분 또는 허용되지 않는 문자가 있습니다.",
+      "noTld": "도메인에 .com 같은 끝부분이 필요합니다."
+    },
+    "suggestion": "{email}을(를) 말씀하신 건가요?",
+    "retry": "다시 시도",
+    "mailServers": "메일 서버",
+    "noResults": "일치하는 주소가 없습니다."
   },
   "NoSqlExplorer": {
     "page": {

@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-postvalidering",
-      "description": "Verifiera och validera e-postadresser för syntax, domän och leveransbarhet."
+      "description": "Kontrollera formatet på en e-postadress och om domänen kan ta emot e-post."
     },
     "tabs": {
       "single": "Enskild verifiering",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Enskild e-postverifiering",
-      "cardDescription": "Ange en e-postadress för att kontrollera leveransbarhet och rykte.",
       "placeholder": "Ange e-postadress...",
       "clearAria": "Rensa e-post",
       "validate": "Validera",
       "validating": "Validerar...",
-      "formatError": "Ange en giltig e-postadress"
+      "intro": "Kontrollerar formatet och domänens e-postservrar. Den kontaktar inte e-postservern, så den kan inte bekräfta att en viss brevlåda finns."
     },
     "toasts": {
       "errorTitle": "Fel",
-      "enterEmail": "Ange en e-postadress",
-      "invalidFormatTitle": "Ogiltigt e-postformat",
-      "invalidFormatDescription": "Ange en giltig e-postadress",
-      "validateFailedDescription": "Ett fel uppstod vid validering av e-postadressen",
       "noEmailsTitle": "Inga e-postadresser hittades",
-      "noEmailsDescription": "Kontrollera att din Excel-fil har en 'email'-kolumn.",
-      "fileTooLargeTitle": "Filen är för stor",
-      "fileTooLargeDescription": "Hittade {total} e-postadresser. Bara de första 4000 kommer att valideras.",
+      "noEmailsDescription": "Inga e-postadresser hittades.",
       "successTitle": "Lyckades",
       "successValidated": "Validerade {count} e-postadresser.",
       "batchFailedTitle": "Massvalidering misslyckades",
       "batchFailedDescription": "Ett fel uppstod vid bearbetning av massvalidering.",
-      "noExportTitle": "Ingen data att exportera",
-      "noExportValidOnly": "Inga giltiga e-postadresser hittades att exportera.",
       "noExportAll": "Inga resultat att exportera.",
       "exportSuccessTitle": "Export lyckades",
       "exportSuccessExcelAll": "Exporterade {count} e-postadresser till Excel.",
-      "exportSuccessExcelValid": "Exporterade {count} giltiga e-postadresser till Excel.",
       "exportSuccessCsvAll": "Exporterade {count} e-postadresser till CSV.",
-      "exportSuccessCsvValid": "Exporterade {count} giltiga e-postadresser till CSV."
-    },
-    "disposableAlert": {
-      "title": "Engångs-e-post upptäckt",
-      "description": "Denna e-postadress tillhör en engångs-e-postleverantör. Den kan vara tillfällig eller osäker."
+      "cancelled": "Avbrutet. Kontrollerade adresser: {count}",
+      "copied": "Kopierade adresser: {count}"
     },
     "score": {
       "reliabilityTitle": "Tillförlitlighetspoäng",
       "scoreLabel": "Poäng"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntax giltig",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Verifierar att domännamnet i e-postadressen faktiskt finns",
       "mxLabel": "MX-poster hittade",
       "mxTooltip": "Kontrollerar om domänen har MX-poster (mail exchange) konfigurerade för att ta emot e-post",
-      "mailboxLabel": "Brevlåda finns",
-      "mailboxTooltip": "Verifierar att den specifika brevlådan/kontot finns på e-postservern",
       "disposableLabel": "Engångs-e-post",
       "disposableTooltip": "Indikerar om denna e-post tillhör en tillfällig/engångs-e-posttjänst (kan vara riskabel)",
       "roleBasedLabel": "Rollbaserad e-post",
-      "roleBasedTooltip": "Identifierar om detta är en rollbaserad e-post (t.ex. support@, info@) snarare än en personlig adress"
+      "roleBasedTooltip": "Identifierar om detta är en rollbaserad e-post (t.ex. support@, info@) snarare än en personlig adress",
+      "notChecked": "Inte kontrollerad",
+      "freeProviderLabel": "Gratis e-postleverantör",
+      "freeProviderTooltip": "Visar om adressen tillhör en gratis konsumenttjänst som Gmail eller Outlook i stället för en företagsdomän"
     },
     "copy": {
       "emailCopied": "E-post kopierad!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Släpp din fil här",
       "dragHere": "Dra och släpp din fil här",
-      "uploadHint": "Ladda upp en .xlsx-, .xls- eller .csv-fil med en 'email'-kolumn för att validera upp till 4000 e-postadresser.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Ladda upp en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser hittas i alla kolumner. Upp till {max} kontrolleras.",
       "selectFile": "Välj fil",
-      "downloadTemplate": "Ladda ner mall"
+      "cancel": "Avbryt",
+      "pasteLabel": "Eller klistra in adresser",
+      "pastePlaceholder": "En adress per rad, eller valfri text som innehåller adresser",
+      "validateCount": "Validera ({count})"
     },
     "bulkLoading": {
       "title": "Validerar e-postadresser...",
-      "batchProgress": "Bearbetar batch {current} av {total}..."
+      "progress": "{done} av {total} kontrollerade"
     },
     "stats": {
-      "totalProcessed": "Totalt bearbetade",
-      "valid": "Giltiga",
-      "risky": "Riskfyllda",
-      "invalid": "Ogiltiga"
+      "totalProcessed": "Totalt bearbetade"
     },
     "results": {
-      "detailedTitle": "Detaljerade resultat",
       "searchPlaceholder": "Sök e-postadresser...",
       "newVerification": "Ny verifiering",
-      "exportAll": "Exportera alla",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Exportera giltiga ({count})"
+      "duplicates": "Dubbletter borttagna: {count}",
+      "truncated": "Endast de första {max} av {total} adresser kontrollerades.",
+      "retryFailed": "Försök igen med ej kontrollerade ({count})",
+      "copyEmails": "Kopiera adresser",
+      "export": "Exportera"
     },
     "showingResults": "Visar {shown} av {total} resultat",
     "table": {
       "email": "E-post",
       "status": "Status",
       "score": "Poäng",
-      "checks": "Kontroller"
-    },
-    "noSearchResults": "Inga resultat hittades som matchar \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntax",
-      "domain": "Domän",
-      "mx": "MX",
-      "mailbox": "Brevlåda"
+      "reason": "Orsak",
+      "provider": "E-postleverantör"
     },
     "exportColumns": {
       "email": "E-post",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntax",
       "domain": "Domän",
       "mx": "MX",
-      "mailbox": "Brevlåda",
       "disposable": "Engångs",
       "roleBased": "Rollbaserad",
-      "valid": "Giltig",
-      "invalid": "Ogiltig",
       "yes": "Ja",
-      "no": "Nej"
+      "no": "Nej",
+      "reason": "Orsak",
+      "freeProvider": "Gratis leverantör",
+      "provider": "E-postleverantör",
+      "suggestion": "Förslag"
     },
     "sheets": {
-      "validEmails": "Giltiga e-postadresser",
-      "results": "Resultat",
-      "template": "Mall"
-    }
+      "results": "Resultat"
+    },
+    "status": {
+      "VALID": "Giltig",
+      "RISKY": "Riskabel",
+      "INVALID": "Ogiltig",
+      "UNKNOWN": "Inte kontrollerad"
+    },
+    "reason": {
+      "ok": "Formatet är korrekt och domänen tar emot e-post.",
+      "syntax": "Adressen är inte rätt skriven.",
+      "noDomain": "Domänen finns inte.",
+      "noMail": "Domänen uppger att den inte tar emot e-post.",
+      "implicitMx": "Domänen finns men har inga e-postservrar. E-post kan ändå levereras till dess webbadress.",
+      "disposable": "Tillfällig adress från en engångstjänst för e-post.",
+      "roleBased": "Går att leverera till, men är en delad rolladress, inte en person.",
+      "lookupFailed": "Domänen kunde inte slås upp. Kontrollera din internetanslutning och försök igen."
+    },
+    "syntax": {
+      "missingAt": "Adressen saknar @-tecken.",
+      "emptyLocal": "Det står inget före @-tecknet.",
+      "emptyDomain": "Det står inget efter @-tecknet.",
+      "tooLong": "Adressen är längre än 254 tecken.",
+      "localTooLong": "Delen före @ är längre än 64 tecken.",
+      "localChars": "Delen före @ har ett mellanslag eller ett tecken som inte är tillåtet.",
+      "localDots": "Delen före @ får inte börja eller sluta med punkt, eller ha två punkter i rad.",
+      "domainTooLong": "Domänen är längre än 253 tecken.",
+      "domainLabel": "Domänen har en tom del eller ett tecken som inte är tillåtet.",
+      "noTld": "Domänen behöver en ändelse som .com."
+    },
+    "suggestion": "Menade du {email}?",
+    "retry": "Försök igen",
+    "mailServers": "E-postservrar",
+    "noResults": "Inga adresser matchar."
   },
   "NoSqlExplorer": {
     "page": {

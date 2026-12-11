@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "E-mail validator",
-      "description": "Bekræft og valider e-mailadresser for syntaks, domæne og leveringsevne."
+      "description": "Kontrollér formatet på en e-mailadresse, og om dens domæne kan modtage post."
     },
     "tabs": {
       "single": "Enkelt verifikation",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "Enkel e-mailbekræftelse",
-      "cardDescription": "Indtast en e-mailadresse for at kontrollere dens leveringsdygtighed og omdømme.",
       "placeholder": "Indtast e-mailadresse...",
       "clearAria": "Ryd e-mail",
       "validate": "Valider",
       "validating": "Validerer...",
-      "formatError": "Indtast venligst en gyldig e-mailadresse"
+      "intro": "Kontrollerer formatet og domænets mailservere. Den kontakter ikke mailserveren, så den kan ikke bekræfte, at en bestemt postkasse findes."
     },
     "toasts": {
       "errorTitle": "Fejl",
-      "enterEmail": "Indtast venligst en e-mailadresse",
-      "invalidFormatTitle": "Ugyldigt e-mail-format",
-      "invalidFormatDescription": "Indtast venligst en gyldig e-mailadresse",
-      "validateFailedDescription": "Der opstod en fejl under validering af e-mailen",
       "noEmailsTitle": "Ingen e-mails fundet",
-      "noEmailsDescription": "Sørg for, at din Excel har en 'e-mail'-kolonne.",
-      "fileTooLargeTitle": "Filen er for stor",
-      "fileTooLargeDescription": "Fandt {total} e-mails. Kun de første 4000 vil blive valideret.",
+      "noEmailsDescription": "Der blev ikke fundet nogen e-mailadresser.",
       "successTitle": "Succes",
       "successValidated": "Valideret {count} e-mails med succes.",
       "batchFailedTitle": "Batchvalidering mislykkedes",
       "batchFailedDescription": "Der opstod en fejl under behandling af massevalidering.",
-      "noExportTitle": "Ingen data at eksportere",
-      "noExportValidOnly": "Der blev ikke fundet nogen gyldige e-mails til eksport.",
       "noExportAll": "Ingen resultater at eksportere.",
       "exportSuccessTitle": "Eksporten lykkedes",
       "exportSuccessExcelAll": "Eksporterede {count} e-mails til Excel.",
-      "exportSuccessExcelValid": "Eksporterede {count} gyldige e-mails til Excel.",
       "exportSuccessCsvAll": "Eksporterede {count} e-mails til CSV.",
-      "exportSuccessCsvValid": "Eksporterede {count} gyldige e-mails til CSV."
-    },
-    "disposableAlert": {
-      "title": "Engangs-e-mail fundet",
-      "description": "Denne e-mail-adresse tilhører en engangs-e-mail-udbyder. Det kan være midlertidigt eller usikkert."
+      "cancelled": "Annulleret. Kontrollerede adresser: {count}",
+      "copied": "Kopierede adresser: {count}"
     },
     "score": {
       "reliabilityTitle": "Pålidelighedsscore",
       "scoreLabel": "Score"
-    },
-    "details": {
-      "sectionTitle": "Valideringsdetaljer"
     },
     "validation": {
       "syntaxLabel": "Syntaks gyldig",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "Bekræfter, at domænenavnet i e-mailadressen faktisk eksisterer",
       "mxLabel": "MX-poster fundet",
       "mxTooltip": "Kontrollerer, om domænet har MX-poster (mail exchange) konfigureret til at modtage e-mails",
-      "mailboxLabel": "Postkasse findes",
-      "mailboxTooltip": "Bekræfter, at den specifikke postkasse/konto findes på mailserveren",
       "disposableLabel": "Engangs-e-mail",
       "disposableTooltip": "Angiver, om denne e-mail tilhører en midlertidig/engangs-e-mail-tjeneste (kan være risikabelt)",
       "roleBasedLabel": "Rollebaseret e-mail",
-      "roleBasedTooltip": "Identificerer, om dette er en rollebaseret e-mail (f.eks. support@, info@) i stedet for en personlig adresse"
+      "roleBasedTooltip": "Identificerer, om dette er en rollebaseret e-mail (f.eks. support@, info@) i stedet for en personlig adresse",
+      "notChecked": "Ikke kontrolleret",
+      "freeProviderLabel": "Gratis e-mailudbyder",
+      "freeProviderTooltip": "Viser, om adressen er hos en gratis forbrugertjeneste som Gmail eller Outlook frem for et firmadomæne"
     },
     "copy": {
       "emailCopied": "E-mail kopieret!",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "Slip din fil her",
       "dragHere": "Træk og slip din fil her",
-      "uploadHint": "Upload en .xlsx-, .xls- eller .csv-fil, der indeholder en \"e-mail\"-kolonne for at validere op til 4000 e-mails.",
-      "filePrefix": "Fil:",
+      "uploadHint": "Upload en .xlsx-, .xls-, .csv- eller .txt-fil. Adresser findes i enhver kolonne. Op til {max} kontrolleres.",
       "selectFile": "Vælg Fil",
-      "downloadTemplate": "Download skabelon"
+      "cancel": "Annuller",
+      "pasteLabel": "Eller indsæt adresser",
+      "pastePlaceholder": "Én adresse pr. linje, eller en vilkårlig tekst, der indeholder adresser",
+      "validateCount": "Validér ({count})"
     },
     "bulkLoading": {
       "title": "Validerer e-mails...",
-      "batchProgress": "Behandler batch {current} af {total}..."
+      "progress": "{done} af {total} kontrolleret"
     },
     "stats": {
-      "totalProcessed": "Samlet behandlet",
-      "valid": "Gyldig",
-      "risky": "Risikabel",
-      "invalid": "Ugyldig"
+      "totalProcessed": "Samlet behandlet"
     },
     "results": {
-      "detailedTitle": "Detaljerede resultater",
       "searchPlaceholder": "Søg i e-mails...",
       "newVerification": "Ny bekræftelse",
-      "exportAll": "Eksporter alle",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "Eksport gyldig ({count})"
+      "duplicates": "Fjernede dubletter: {count}",
+      "truncated": "Kun de første {max} af {total} adresser blev kontrolleret.",
+      "retryFailed": "Prøv ikke-kontrollerede igen ({count})",
+      "copyEmails": "Kopiér adresser",
+      "export": "Eksportér"
     },
     "showingResults": "Viser {shown} af {total} resultater",
     "table": {
       "email": "E-mail",
       "status": "Status",
       "score": "Score",
-      "checks": "Checks"
-    },
-    "noSearchResults": "Ingen resultater fundet matchende \"{query}\"",
-    "checksTooltip": {
-      "syntax": "Syntaks",
-      "domain": "Domæne",
-      "mx": "MX",
-      "mailbox": "Postkasse"
+      "reason": "Årsag",
+      "provider": "Mailudbyder"
     },
     "exportColumns": {
       "email": "E-mail",
@@ -1383,19 +1363,50 @@
       "syntax": "Syntaks",
       "domain": "Domæne",
       "mx": "MX",
-      "mailbox": "Postkasse",
       "disposable": "Engangs",
       "roleBased": "Rollebaseret",
-      "valid": "Gyldig",
-      "invalid": "Ugyldig",
       "yes": "Ja",
-      "no": "Ingen"
+      "no": "Ingen",
+      "reason": "Årsag",
+      "freeProvider": "Gratis udbyder",
+      "provider": "Mailudbyder",
+      "suggestion": "Forslag"
     },
     "sheets": {
-      "validEmails": "Gyldige e-mails",
-      "results": "Resultater",
-      "template": "Skabelon"
-    }
+      "results": "Resultater"
+    },
+    "status": {
+      "VALID": "Gyldig",
+      "RISKY": "Risikabel",
+      "INVALID": "Ugyldig",
+      "UNKNOWN": "Ikke kontrolleret"
+    },
+    "reason": {
+      "ok": "Formatet er korrekt, og domænet accepterer post.",
+      "syntax": "Adressen er ikke skrevet korrekt.",
+      "noDomain": "Domænet findes ikke.",
+      "noMail": "Domænet oplyser, at det ikke accepterer post.",
+      "implicitMx": "Domænet findes, men angiver ingen mailservere. Post kan stadig blive leveret til dets webadresse.",
+      "disposable": "Midlertidig adresse fra en engangs-e-mailtjeneste.",
+      "roleBased": "Kan leveres, men det er en delt rolleadresse og ikke en person.",
+      "lookupFailed": "Domænet kunne ikke slås op. Tjek din internetforbindelse, og prøv igen."
+    },
+    "syntax": {
+      "missingAt": "Adressen har intet @-tegn.",
+      "emptyLocal": "Der står intet før @-tegnet.",
+      "emptyDomain": "Der står intet efter @-tegnet.",
+      "tooLong": "Adressen er længere end 254 tegn.",
+      "localTooLong": "Delen før @ er længere end 64 tegn.",
+      "localChars": "Delen før @ indeholder et mellemrum eller et tegn, der ikke er tilladt.",
+      "localDots": "Delen før @ må ikke starte eller slutte med et punktum eller have to punktummer i træk.",
+      "domainTooLong": "Domænet er længere end 253 tegn.",
+      "domainLabel": "Domænet har en tom del eller et tegn, der ikke er tilladt.",
+      "noTld": "Domænet skal have en endelse som .com."
+    },
+    "suggestion": "Mente du {email}?",
+    "retry": "Prøv igen",
+    "mailServers": "Mailservere",
+    "noResults": "Ingen adresser matcher."
   },
   "NoSqlExplorer": {
     "page": {

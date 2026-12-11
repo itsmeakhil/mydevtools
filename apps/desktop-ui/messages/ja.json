@@ -1268,7 +1268,7 @@
   "EmailValidator": {
     "header": {
       "title": "メールバリデーター",
-      "description": "メールアドレスの構文、ドメイン、配信可能性を検証・確認します。"
+      "description": "メールアドレスの形式と、そのドメインがメールを受信できるかを確認します。"
     },
     "tabs": {
       "single": "単一検証",
@@ -1276,46 +1276,30 @@
     },
     "single": {
       "cardTitle": "単一メール検証",
-      "cardDescription": "メールアドレスを入力して配信可能性と評判を確認します。",
       "placeholder": "メールアドレスを入力...",
       "clearAria": "メールをクリア",
       "validate": "検証",
       "validating": "検証中...",
-      "formatError": "有効なメールアドレスを入力してください"
+      "intro": "形式とドメインのメールサーバーを確認します。メールサーバーには接続しないため、特定のメールボックスが存在するかは確認できません。"
     },
     "toasts": {
       "errorTitle": "エラー",
-      "enterEmail": "メールアドレスを入力してください",
-      "invalidFormatTitle": "無効なメール形式",
-      "invalidFormatDescription": "有効なメールアドレスを入力してください",
-      "validateFailedDescription": "メールの検証中にエラーが発生しました",
       "noEmailsTitle": "メールが見つかりません",
-      "noEmailsDescription": "Excelに「email」列があることを確認してください。",
-      "fileTooLargeTitle": "ファイルが大きすぎます",
-      "fileTooLargeDescription": "{total}件のメールが見つかりました。最初の4000件のみ検証されます。",
+      "noEmailsDescription": "メールアドレスが見つかりませんでした。",
       "successTitle": "成功",
       "successValidated": "{count}件のメールを正常に検証しました。",
       "batchFailedTitle": "一括検証に失敗しました",
       "batchFailedDescription": "一括検証の処理中にエラーが発生しました。",
-      "noExportTitle": "エクスポートするデータがありません",
-      "noExportValidOnly": "有効なメールが見つかりませんでした。",
       "noExportAll": "エクスポートする結果がありません。",
       "exportSuccessTitle": "エクスポート成功",
       "exportSuccessExcelAll": "{count}件のメールをExcelにエクスポートしました。",
-      "exportSuccessExcelValid": "{count}件の有効なメールをExcelにエクスポートしました。",
       "exportSuccessCsvAll": "{count}件のメールをCSVにエクスポートしました。",
-      "exportSuccessCsvValid": "{count}件の有効なメールをCSVにエクスポートしました。"
-    },
-    "disposableAlert": {
-      "title": "使い捨てメール検出",
-      "description": "このメールアドレスは使い捨てメールプロバイダーに属しています。一時的または安全でない可能性があります。"
+      "cancelled": "キャンセルしました。確認したアドレス：{count}",
+      "copied": "コピーしたアドレス：{count}"
     },
     "score": {
       "reliabilityTitle": "信頼性スコア",
       "scoreLabel": "スコア"
-    },
-    "details": {
-      "sectionTitle": "検証の詳細"
     },
     "validation": {
       "syntaxLabel": "構文が有効",
@@ -1324,12 +1308,13 @@
       "domainTooltip": "メールアドレスのドメイン名が実際に存在するか確認します",
       "mxLabel": "MXレコードあり",
       "mxTooltip": "ドメインにメール受信用のMXレコードが設定されているか確認します",
-      "mailboxLabel": "メールボックスが存在",
-      "mailboxTooltip": "メールサーバー上に特定のメールボックス/アカウントが存在するか確認します",
       "disposableLabel": "使い捨てメール",
       "disposableTooltip": "このメールが一時的/使い捨てメールサービスに属しているかを示します（リスクがある場合があります）",
       "roleBasedLabel": "ロールベースメール",
-      "roleBasedTooltip": "個人アドレスではなく、ロールベースのメール（例：support@、info@）かどうかを識別します"
+      "roleBasedTooltip": "個人アドレスではなく、ロールベースのメール（例：support@、info@）かどうかを識別します",
+      "notChecked": "未確認",
+      "freeProviderLabel": "無料メールプロバイダー",
+      "freeProviderTooltip": "会社のドメインではなく、GmailやOutlookのような無料の一般向けサービスのアドレスかどうかを示します"
     },
     "copy": {
       "emailCopied": "メールをコピーしました！",
@@ -1338,43 +1323,38 @@
     "bulk": {
       "dropHere": "ファイルをここにドロップ",
       "dragHere": "ファイルをここにドラッグ＆ドロップ",
-      "uploadHint": "「email」列を含む.xlsx、.xls、または.csvファイルをアップロードして、最大4000件のメールを検証します。",
-      "filePrefix": "ファイル：",
+      "uploadHint": ".xlsx、.xls、.csv、.txtファイルをアップロードしてください。アドレスはどの列からでも検出されます。最大{max}件まで確認します。",
       "selectFile": "ファイルを選択",
-      "downloadTemplate": "テンプレートをダウンロード"
+      "cancel": "キャンセル",
+      "pasteLabel": "またはアドレスを貼り付け",
+      "pastePlaceholder": "1行に1アドレス、またはアドレスを含む任意のテキスト",
+      "validateCount": "検証 ({count})"
     },
     "bulkLoading": {
       "title": "メールを検証中...",
-      "batchProgress": "バッチ{current}/{total}を処理中..."
+      "progress": "{total}件中{done}件を確認済み"
     },
     "stats": {
-      "totalProcessed": "処理済み合計",
-      "valid": "有効",
-      "risky": "リスクあり",
-      "invalid": "無効"
+      "totalProcessed": "処理済み合計"
     },
     "results": {
-      "detailedTitle": "詳細結果",
       "searchPlaceholder": "メールを検索...",
       "newVerification": "新しい検証",
-      "exportAll": "すべてエクスポート",
       "exportExcel": "Excel (.xlsx)",
       "exportCsv": "CSV (.csv)",
-      "exportValid": "有効なメールをエクスポート（{count}件）"
+      "duplicates": "削除した重複：{count}",
+      "truncated": "{total}件中、最初の{max}件のみ確認しました。",
+      "retryFailed": "未確認を再試行 ({count})",
+      "copyEmails": "アドレスをコピー",
+      "export": "エクスポート"
     },
     "showingResults": "{total}件中{shown}件を表示",
     "table": {
       "email": "メール",
       "status": "ステータス",
       "score": "スコア",
-      "checks": "チェック"
-    },
-    "noSearchResults": "「{query}」に一致する結果が見つかりません",
-    "checksTooltip": {
-      "syntax": "構文",
-      "domain": "ドメイン",
-      "mx": "MX",
-      "mailbox": "メールボックス"
+      "reason": "理由",
+      "provider": "メールプロバイダー"
     },
     "exportColumns": {
       "email": "メール",
@@ -1383,19 +1363,50 @@
       "syntax": "構文",
       "domain": "ドメイン",
       "mx": "MX",
-      "mailbox": "メールボックス",
       "disposable": "使い捨て",
       "roleBased": "ロールベース",
-      "valid": "有効",
-      "invalid": "無効",
       "yes": "はい",
-      "no": "いいえ"
+      "no": "いいえ",
+      "reason": "理由",
+      "freeProvider": "無料プロバイダー",
+      "provider": "メールプロバイダー",
+      "suggestion": "候補"
     },
     "sheets": {
-      "validEmails": "有効なメール",
-      "results": "結果",
-      "template": "テンプレート"
-    }
+      "results": "結果"
+    },
+    "status": {
+      "VALID": "有効",
+      "RISKY": "リスクあり",
+      "INVALID": "無効",
+      "UNKNOWN": "未確認"
+    },
+    "reason": {
+      "ok": "形式は正しく、ドメインはメールを受け付けます。",
+      "syntax": "アドレスが正しく書かれていません。",
+      "noDomain": "ドメインが存在しません。",
+      "noMail": "ドメインはメールを受け付けないと示しています。",
+      "implicitMx": "ドメインは存在しますが、メールサーバーが登録されていません。ウェブアドレスにメールが届く場合もあります。",
+      "disposable": "使い捨てメールサービスの一時的なアドレスです。",
+      "roleBased": "配信可能ですが、個人ではなく共有の役割アドレスです。",
+      "lookupFailed": "ドメインを検索できませんでした。インターネット接続を確認して、もう一度お試しください。"
+    },
+    "syntax": {
+      "missingAt": "アドレスに@がありません。",
+      "emptyLocal": "@の前に何もありません。",
+      "emptyDomain": "@の後に何もありません。",
+      "tooLong": "アドレスが254文字を超えています。",
+      "localTooLong": "@の前の部分が64文字を超えています。",
+      "localChars": "@の前の部分に、スペースまたは使用できない文字があります。",
+      "localDots": "@の前の部分は、ドットで始めたり終えたりすることも、ドットを2つ続けることもできません。",
+      "domainTooLong": "ドメインが253文字を超えています。",
+      "domainLabel": "ドメインに空の部分または使用できない文字があります。",
+      "noTld": "ドメインには.comのような末尾が必要です。"
+    },
+    "suggestion": "{email} ではありませんか？",
+    "retry": "再試行",
+    "mailServers": "メールサーバー",
+    "noResults": "一致するアドレスはありません。"
   },
   "NoSqlExplorer": {
     "page": {
