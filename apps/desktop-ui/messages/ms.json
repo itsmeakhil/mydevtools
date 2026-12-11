@@ -2198,7 +2198,14 @@
       "queryParams": "Parameter pertanyaan",
       "noAuthHint": "Permintaan ini tidak menggunakan pengesahan.",
       "settings": "Tetapan",
-      "invalidJson": "JSON tidak sah"
+      "invalidJson": "JSON tidak sah",
+      "preRequest": "Pra-permintaan",
+      "tests": "Ujian",
+      "examples": "Contoh",
+      "comments": "Komen",
+      "moreTabs": "Lagi tab permintaan",
+      "loadExample": "Muat",
+      "deleteExample": "Padam contoh"
     },
     "requestSettings": {
       "timeout": "Had masa (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Tiada respons diterima."
           }
         }
-      }
+      },
+      "emptyShortcut": "Tekan {keys} untuk menghantar"
     },
     "tabBar": {
       "addTabAria": "Tab baharu",
@@ -2312,7 +2320,8 @@
       "newRest": "Permintaan REST baharu",
       "newWebSocket": "WebSocket baharu",
       "newGrpc": "gRPC-Web baharu",
-      "duplicateTab": "Gandakan tab"
+      "duplicateTab": "Gandakan tab",
+      "closeTab": "Tutup tab"
     },
     "collectionsSidebar": {
       "title": "Sumber API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Nilai",
       "placeholderKey": "Kunci",
       "placeholderValue": "Nilai",
-      "addItem": "Tambah item"
+      "addItem": "Tambah item",
+      "deleteRow": "Padam baris"
     },
     "importCurl": {
       "trigger": "Import cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Import"
     },
     "palette": {
       "switchEnvironment": "Tukar persekitaran: {name}"

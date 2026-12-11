@@ -2198,7 +2198,14 @@
       "queryParams": "Navraagparameters",
       "noAuthHint": "Hierdie versoek gebruik geen magtiging nie.",
       "settings": "Instellings",
-      "invalidJson": "Ongeldige JSON"
+      "invalidJson": "Ongeldige JSON",
+      "preRequest": "Voor-versoek",
+      "tests": "Toetse",
+      "examples": "Voorbeelde",
+      "comments": "Opmerkings",
+      "moreTabs": "Meer versoekoortjies",
+      "loadExample": "Laai",
+      "deleteExample": "Vee voorbeeld uit"
     },
     "requestSettings": {
       "timeout": "Uittel (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Geen antwoord is ontvang nie."
           }
         }
-      }
+      },
+      "emptyShortcut": "Druk {keys} om te stuur"
     },
     "tabBar": {
       "addTabAria": "Nuwe oortjie",
@@ -2312,7 +2320,8 @@
       "newRest": "Nuwe REST-versoek",
       "newWebSocket": "Nuwe WebSocket",
       "newGrpc": "Nuwe gRPC-Web",
-      "duplicateTab": "Dupliseer oortjie"
+      "duplicateTab": "Dupliseer oortjie",
+      "closeTab": "Sluit oortjie"
     },
     "collectionsSidebar": {
       "title": "API-hulpbronne",
@@ -2386,7 +2395,8 @@
       "columnValue": "Waarde",
       "placeholderKey": "Sleutel",
       "placeholderValue": "Waarde",
-      "addItem": "Voeg item by"
+      "addItem": "Voeg item by",
+      "deleteRow": "Vee ry uit"
     },
     "importCurl": {
       "trigger": "Voer cURL in",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Invoer"
     },
     "palette": {
       "switchEnvironment": "Wissel omgewing: {name}"

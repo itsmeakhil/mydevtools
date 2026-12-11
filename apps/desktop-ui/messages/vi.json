@@ -2198,7 +2198,14 @@
       "queryParams": "Tham số truy vấn",
       "noAuthHint": "Yêu cầu này không sử dụng xác thực.",
       "settings": "Cài đặt",
-      "invalidJson": "JSON không hợp lệ"
+      "invalidJson": "JSON không hợp lệ",
+      "preRequest": "Trước yêu cầu",
+      "tests": "Kiểm thử",
+      "examples": "Ví dụ",
+      "comments": "Bình luận",
+      "moreTabs": "Thêm tab yêu cầu",
+      "loadExample": "Tải",
+      "deleteExample": "Xóa ví dụ"
     },
     "requestSettings": {
       "timeout": "Thời gian chờ (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Không nhận được phản hồi nào."
           }
         }
-      }
+      },
+      "emptyShortcut": "Nhấn {keys} để gửi"
     },
     "tabBar": {
       "addTabAria": "Tab mới",
@@ -2312,7 +2320,8 @@
       "newRest": "Yêu cầu REST mới",
       "newWebSocket": "WebSocket mới",
       "newGrpc": "gRPC-Web mới",
-      "duplicateTab": "Nhân bản tab"
+      "duplicateTab": "Nhân bản tab",
+      "closeTab": "Đóng tab"
     },
     "collectionsSidebar": {
       "title": "Tài nguyên API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Giá trị",
       "placeholderKey": "Khóa",
       "placeholderValue": "Giá trị",
-      "addItem": "Thêm mục"
+      "addItem": "Thêm mục",
+      "deleteRow": "Xóa hàng"
     },
     "importCurl": {
       "trigger": "Nhập cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Nhập"
     },
     "palette": {
       "switchEnvironment": "Chuyển môi trường: {name}"

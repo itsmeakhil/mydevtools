@@ -2198,7 +2198,14 @@
       "queryParams": "Параметри запиту",
       "noAuthHint": "Цей запит не використовує автентифікацію.",
       "settings": "Налаштування",
-      "invalidJson": "Неправильний JSON"
+      "invalidJson": "Неправильний JSON",
+      "preRequest": "Перед запитом",
+      "tests": "Тести",
+      "examples": "Приклади",
+      "comments": "Коментарі",
+      "moreTabs": "Інші вкладки запиту",
+      "loadExample": "Завантажити",
+      "deleteExample": "Видалити приклад"
     },
     "requestSettings": {
       "timeout": "Тайм-аут (мс)",
@@ -2304,7 +2311,8 @@
             "hint": "Відповідь не отримано."
           }
         }
-      }
+      },
+      "emptyShortcut": "Натисніть {keys}, щоб надіслати"
     },
     "tabBar": {
       "addTabAria": "Нова вкладка",
@@ -2312,7 +2320,8 @@
       "newRest": "Новий REST-запит",
       "newWebSocket": "Новий WebSocket",
       "newGrpc": "Новий gRPC-Web",
-      "duplicateTab": "Дублювати вкладку"
+      "duplicateTab": "Дублювати вкладку",
+      "closeTab": "Закрити вкладку"
     },
     "collectionsSidebar": {
       "title": "API ресурси",
@@ -2386,7 +2395,8 @@
       "columnValue": "Значення",
       "placeholderKey": "Ключ",
       "placeholderValue": "Значення",
-      "addItem": "Додати елемент"
+      "addItem": "Додати елемент",
+      "deleteRow": "Видалити рядок"
     },
     "importCurl": {
       "trigger": "Імпорт cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Імпорт"
     },
     "palette": {
       "switchEnvironment": "Змінити середовище: {name}"

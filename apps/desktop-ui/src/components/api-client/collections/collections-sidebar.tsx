@@ -1,5 +1,6 @@
 "use client"
 
+import { getMethodColor } from "@/lib/api-client/http-method"
 import * as React from "react"
 import { activateProps } from "@/lib/a11y"
 import { Button } from "@/components/ui/button"
@@ -290,12 +291,7 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
                         <span
                             className={cn(
                                 "text-[10px] font-semibold shrink-0 w-[42px]",
-                                item.method === "GET" && "text-sky-500",
-                                item.method === "POST" && "text-emerald-500",
-                                item.method === "PUT" && "text-amber-500",
-                                item.method === "DELETE" && "text-rose-500",
-                                item.method === "PATCH" && "text-yellow-600",
-                                (!["GET", "POST", "PUT", "DELETE", "PATCH"].includes(item.method)) && "text-muted-foreground"
+                                getMethodColor(item.method),
                             )}
                         >
                             {item.method}

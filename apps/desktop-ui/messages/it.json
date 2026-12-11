@@ -2198,7 +2198,14 @@
       "queryParams": "Parametri query",
       "noAuthHint": "Questa richiesta non utilizza l'autenticazione.",
       "settings": "Impostazioni",
-      "invalidJson": "JSON non valido"
+      "invalidJson": "JSON non valido",
+      "preRequest": "Pre-richiesta",
+      "tests": "Test",
+      "examples": "Esempi",
+      "comments": "Commenti",
+      "moreTabs": "Altre schede della richiesta",
+      "loadExample": "Carica",
+      "deleteExample": "Elimina esempio"
     },
     "requestSettings": {
       "timeout": "Timeout (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Non è stata ricevuta alcuna risposta."
           }
         }
-      }
+      },
+      "emptyShortcut": "Premi {keys} per inviare"
     },
     "tabBar": {
       "addTabAria": "Nuova scheda",
@@ -2312,7 +2320,8 @@
       "newRest": "Nuova richiesta REST",
       "newWebSocket": "Nuovo WebSocket",
       "newGrpc": "Nuovo gRPC-Web",
-      "duplicateTab": "Duplica scheda"
+      "duplicateTab": "Duplica scheda",
+      "closeTab": "Chiudi scheda"
     },
     "collectionsSidebar": {
       "title": "Risorse API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Valore",
       "placeholderKey": "Chiave",
       "placeholderValue": "Valore",
-      "addItem": "Aggiungi elemento"
+      "addItem": "Aggiungi elemento",
+      "deleteRow": "Elimina riga"
     },
     "importCurl": {
       "trigger": "Importa arricciatura",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importa"
     },
     "palette": {
       "switchEnvironment": "Cambia ambiente: {name}"

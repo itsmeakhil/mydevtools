@@ -4,6 +4,7 @@ import { apiFetch, sendProxyRequest } from "@/lib/desktop/api-fetch";
 import * as React from "react"
 import { Card } from "@/components/ui/card"
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable"
+import { useDefaultLayout } from "react-resizable-panels"
 import { RequestPanel } from "./request-panel"
 import { RequestTabs } from "./request-tabs"
 import { ResponsePanel } from "./response-panel"
@@ -48,7 +49,7 @@ import { toast } from "sonner"
 import { useIsMobile } from "@/components/hooks/use-mobile"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { FolderOpen, MoreVertical, MoreHorizontal, Cookie, Download, Activity, Keyboard, Send, Save, Plus, Plug, Boxes, X, Copy, ArrowRight, ArrowLeft, Link2, Terminal, SquareTerminal, Layers, Network, Puzzle } from "lucide-react"
+import { FolderOpen, MoreVertical, MoreHorizontal, Cookie, Download, Activity, Keyboard, Send, Save, Plus, Plug, Boxes, X, Copy, ArrowRight, ArrowLeft, Link2, Terminal, SquareTerminal, Layers, Network, Puzzle, Import, ChevronDown } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu"
 import { IconCode, IconSettings } from "@tabler/icons-react"
 import { ensureHttpScheme } from "@/lib/url-normalize"
@@ -58,6 +59,7 @@ import { applyHeaderAuth, applyPayloadAuth } from "@/lib/api-client/apply-auth"
 import { introspectionBody } from "@/lib/graphql-introspect"
 import { cookieHeaderForUrl, storeCookiesFromResponse } from "@/lib/cookie-jar"
 import { evaluateAssertions } from "@/lib/api-client/assertions"
+import { composeUrlWithParams, splitUrlQuery, tabNameFromUrl } from "@/lib/api-client/url-query"
 import { collectionNet } from "@/lib/api-client/network-settings"
 import { streamSse, wantsEventStream, type StreamEvent } from "@/lib/api-client/sse"
 import { isSubscriptionOperation, toWebSocketUrl } from "@/lib/api-client/graphql-operation"
@@ -102,6 +104,9 @@ const MetricsDialog = dynamic(() => import("./metrics-dialog").then(m => ({ defa
  * Tag history entries with the HTTP method when falling back to URL, so the list
  * can distinguish `GET /users` from `POST /users` at a glance.
  */
+/** Storage key for the remembered request/response split. */
+const API_CLIENT_SPLIT_ID = "api-client-split"
+
 function historyName(tabName: string, method: string, url: string): string {
     if (tabName && tabName !== API_CLIENT_DEFAULT_TAB_NAME) return tabName
     return url ? `${method} ${url}` : method
@@ -375,10 +380,25 @@ function ApiClientInner() {
         updateActiveTab({ method })
     }, [updateActiveTab])
 
-    const handleUrlChange = React.useCallback((url: string) => {
-        // Drafts are named after their URL; a tab linked to a saved request keeps its name.
-        updateActiveTab((tab) => tab.source ? { url } : { url, name: url || API_CLIENT_DEFAULT_TAB_NAME })
+    const handleUrlChange = React.useCallback((typed: string) => {
+        // The URL bar shows the query; the tab stores it as params (see url-query.ts).
+        // Drafts are named after their URL path; a tab linked to a saved request keeps its name.
+        updateActiveTab((tab) => {
+            const { url, params } = splitUrlQuery(typed, tab.params)
+            const patch: Partial<ApiRequestState> = params === tab.params ? { url } : { url, params }
+            return tab.source ? patch : { ...patch, name: tabNameFromUrl(url) || API_CLIENT_DEFAULT_TAB_NAME }
+        })
     }, [updateActiveTab])
+    const splitLayout = useDefaultLayout({
+        id: API_CLIENT_SPLIT_ID,
+        panelIds: ["request", "response"],
+        onlySaveAfterUserInteractions: true,
+    })
+    const openImportCurl = React.useCallback(() => setImportCurlOpen(true), [])
+    const displayUrl = React.useMemo(
+        () => composeUrlWithParams(activeTab.url, activeTab.params),
+        [activeTab.url, activeTab.params],
+    )
 
     const handleImportCurl = (curl: string, target: ImportCurlTarget = "new-tab") => {
         try {
@@ -389,14 +409,14 @@ function ApiClientInner() {
                 updateActiveTab({
                     ...parsed,
                     url: resolvedUrl || "",
-                    name: resolvedUrl || activeTab.name,
+                    name: tabNameFromUrl(resolvedUrl ?? "") || activeTab.name,
                 })
             } else {
                 const newTab: ApiRequestState = {
                     ...createNewTab(),
                     ...parsed,
                     url: resolvedUrl || "",
-                    name: resolvedUrl || API_CLIENT_IMPORTED_TAB_NAME,
+                    name: tabNameFromUrl(resolvedUrl ?? "") || API_CLIENT_IMPORTED_TAB_NAME,
                     id: crypto.randomUUID(),
                 }
                 appendTab(newTab)
@@ -1320,7 +1340,7 @@ function ApiClientInner() {
             updateActiveTab({
                 ...parsed,
                 url: resolvedUrl || parsed.url,
-                name: resolvedUrl || parsed.url,
+                name: tabNameFromUrl(resolvedUrl || parsed.url) || API_CLIENT_DEFAULT_TAB_NAME,
             })
             toast.success(t("toasts.curlPasted"))
         } catch (error) {
@@ -1413,14 +1433,14 @@ function ApiClientInner() {
     }, [t, tNav, tNet, tPlugins, isMac, runShortcut, addTab, duplicateTab, environments, setActiveEnvId, handleRunInTerminal])
     usePaletteActions("api-client", paletteGroup)
 
-    // Desktop request column — reused whether it sits full-width (no response yet)
-    // or inside the resizable split (once a response exists / is loading).
-    const desktopRequestContent = (
-        <div className="p-4 flex flex-col gap-4 flex-1 min-h-0">
+    // Desktop URL bar: its own full-width row above the request/response split,
+    // so a narrow request pane never squeezes the URL down to "https://jsonp…".
+    const desktopUrlBar = (
+        <div className="px-4 pt-4 shrink-0">
             <RequestPanel
                 method={activeTab.method}
                 setMethod={handleMethodChange}
-                url={activeTab.url}
+                url={displayUrl}
                 setUrl={handleUrlChange}
                 onSend={handleSend}
                 onCancel={handleCancel}
@@ -1432,6 +1452,11 @@ function ApiClientInner() {
                 tabId={activeTab.id}
                 variables={editorVariables}
             />
+        </div>
+    )
+    // Desktop request column (the request editor tabs): the left side of the split.
+    const desktopRequestContent = (
+        <div className="p-4 flex flex-col gap-4 flex-1 min-h-0">
             <div className="flex-1 min-h-0">
                 <RequestTabs
                     params={activeTab.params}
@@ -1574,6 +1599,7 @@ function ApiClientInner() {
                                     size="icon"
                                     className="h-8 w-8"
                                     title={t("environmentManager.manageDialogTitle")}
+                                    aria-label={t("environmentManager.manageDialogTitle")}
                                     onClick={() => setEnvMgrOpen(true)}
                                 >
                                     <IconSettings className="h-4 w-4" />
@@ -1584,6 +1610,7 @@ function ApiClientInner() {
                                     size="icon"
                                     className="h-8 w-8"
                                     title={t("codeGenerator.triggerTitle")}
+                                    aria-label={t("codeGenerator.triggerTitle")}
                                     onClick={() => setCodeGenOpen(true)}
                                 >
                                     <IconCode className="h-4 w-4" />
@@ -1598,16 +1625,28 @@ function ApiClientInner() {
                                     onOpenChange={setSaveOpen}
                                     showTrigger
                                 />
-                                <ImportCurlDialog onImport={handleImportCurl} open={importCurlOpen} onOpenChange={setImportCurlOpen} showTrigger />
-                                <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="h-8 w-8"
-                                    title={t("toolbar.importCollection")}
-                                    onClick={() => setImportOpen(true)}
-                                >
-                                    <Download className="h-4 w-4" />
-                                </Button>
+                                {/* One Import menu: cURL and collection files (Postman / HAR)
+                                    used to be a button and an unlabelled download icon. */}
+                                <ImportCurlDialog onImport={handleImportCurl} open={importCurlOpen} onOpenChange={setImportCurlOpen} />
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="outline" size="sm" className="gap-2">
+                                            <Import className="h-4 w-4" />
+                                            {t("toolbar.import")}
+                                            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem onSelect={() => setImportCurlOpen(true)}>
+                                            <Terminal className="h-4 w-4 mr-2" />
+                                            {t("toolbar.importCurl")}
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => setImportOpen(true)}>
+                                            <Download className="h-4 w-4 mr-2" />
+                                            {t("toolbar.importCollection")}
+                                        </DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <Button variant="ghost" size="icon" className="h-8 w-8" title={t("toolbar.moreActions")} aria-label={t("toolbar.moreActions")}>
@@ -1759,7 +1798,7 @@ function ApiClientInner() {
                                         <RequestPanel
                                             method={activeTab.method}
                                             setMethod={handleMethodChange}
-                                            url={activeTab.url}
+                                            url={displayUrl}
                                             setUrl={handleUrlChange}
                                             onSend={handleSend}
                                             onCancel={handleCancel}
@@ -1816,24 +1855,30 @@ function ApiClientInner() {
                                 </div>
                             </>
                         ) : (
-                            /* Desktop: the request panel is always mounted in the same group; the
-                               response panel joins the split once a response exists / is loading.
-                               Swapping the whole layout on Send remounted every Monaco editor. */
-                            <ResizablePanelGroup direction="horizontal" className="h-full w-full">
-                                <ResizablePanel id="request" order={1} defaultSize={50} minSize={30} className="flex flex-col h-full">
-                                    {desktopRequestContent}
-                                </ResizablePanel>
-                                {(activeTab.response || activeTab.isLoading) && (
-                                    <>
-                                        <ResizableHandle className="hover:bg-primary/40 transition-colors" />
-                                        <ResizablePanel id="response" order={2} defaultSize={50} minSize={30} className="flex flex-col h-full">
-                                            <div className="p-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
-                                                <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} />
-                                            </div>
-                                        </ResizablePanel>
-                                    </>
-                                )}
-                            </ResizablePanelGroup>
+                            /* Desktop: URL bar on its own row, then the request/response split.
+                               Both panels are always mounted, so Send never reflows the screen
+                               (and never remounts the Monaco editors); before the first send the
+                               response side shows its empty state. The split is remembered. */
+                            <div className="flex h-full flex-col min-h-0">
+                                {desktopUrlBar}
+                                <ResizablePanelGroup
+                                    direction="horizontal"
+                                    className="flex-1 min-h-0 w-full"
+                                    id={API_CLIENT_SPLIT_ID}
+                                    defaultLayout={splitLayout.defaultLayout}
+                                    onLayoutChanged={splitLayout.onLayoutChanged}
+                                >
+                                    <ResizablePanel id="request" order={1} defaultSize={50} minSize={30} className="flex flex-col h-full">
+                                        {desktopRequestContent}
+                                    </ResizablePanel>
+                                    <ResizableHandle className="hover:bg-primary/40 transition-colors" />
+                                    <ResizablePanel id="response" order={2} defaultSize={50} minSize={25} className="flex flex-col h-full">
+                                        <div className="p-4 flex-1 overflow-y-auto min-h-0 custom-scrollbar">
+                                            <ResponsePanel response={activeTab.response} isLoading={activeTab.isLoading} scriptResults={activeTab.scriptResults} onSaveExample={activeTab.response ? openSaveExample : undefined} onAskAgent={activeTab.response ? askAgentAboutResponse : undefined} onImportCurl={openImportCurl} />
+                                        </div>
+                                    </ResizablePanel>
+                                </ResizablePanelGroup>
+                            </div>
                         )}
                     </div>
                 </Card>

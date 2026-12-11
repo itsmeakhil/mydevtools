@@ -2203,7 +2203,14 @@
       "queryParams": "Query params",
       "noAuthHint": "This request does not use authentication.",
       "settings": "Settings",
-      "invalidJson": "Invalid JSON"
+      "invalidJson": "Invalid JSON",
+      "preRequest": "Pre-request",
+      "tests": "Tests",
+      "examples": "Examples",
+      "comments": "Comments",
+      "moreTabs": "More request tabs",
+      "loadExample": "Load",
+      "deleteExample": "Delete example"
     },
     "requestSettings": {
       "timeout": "Timeout (ms)",
@@ -2309,7 +2316,8 @@
             "hint": "No response was received."
           }
         }
-      }
+      },
+      "emptyShortcut": "Press {keys} to send"
     },
     "tabBar": {
       "addTabAria": "New tab",
@@ -2317,7 +2325,8 @@
       "newRest": "New REST request",
       "newWebSocket": "New WebSocket",
       "newGrpc": "New gRPC-Web",
-      "duplicateTab": "Duplicate tab"
+      "duplicateTab": "Duplicate tab",
+      "closeTab": "Close tab"
     },
     "collectionsSidebar": {
       "title": "API resources",
@@ -2391,7 +2400,8 @@
       "columnValue": "Value",
       "placeholderKey": "Key",
       "placeholderValue": "Value",
-      "addItem": "Add item"
+      "addItem": "Add item",
+      "deleteRow": "Delete row"
     },
     "importCurl": {
       "trigger": "Import cURL",
@@ -2441,7 +2451,8 @@
       "metrics": "Metrics",
       "recorder": "Capture & replay",
       "shortcuts": "Keyboard shortcuts",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Import"
     },
     "palette": {
       "switchEnvironment": "Switch environment: {name}"

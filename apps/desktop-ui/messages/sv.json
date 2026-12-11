@@ -2198,7 +2198,14 @@
       "queryParams": "Frågeparametrar",
       "noAuthHint": "Denna förfrågan använder inte autentisering.",
       "settings": "Inställningar",
-      "invalidJson": "Ogiltig JSON"
+      "invalidJson": "Ogiltig JSON",
+      "preRequest": "Före förfrågan",
+      "tests": "Tester",
+      "examples": "Exempel",
+      "comments": "Kommentarer",
+      "moreTabs": "Fler förfrågningsflikar",
+      "loadExample": "Läs in",
+      "deleteExample": "Ta bort exempel"
     },
     "requestSettings": {
       "timeout": "Tidsgräns (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Inget svar togs emot."
           }
         }
-      }
+      },
+      "emptyShortcut": "Tryck {keys} för att skicka"
     },
     "tabBar": {
       "addTabAria": "Ny flik",
@@ -2312,7 +2320,8 @@
       "newRest": "Ny REST-begäran",
       "newWebSocket": "Ny WebSocket",
       "newGrpc": "Ny gRPC-Web",
-      "duplicateTab": "Duplicera flik"
+      "duplicateTab": "Duplicera flik",
+      "closeTab": "Stäng flik"
     },
     "collectionsSidebar": {
       "title": "API-resurser",
@@ -2386,7 +2395,8 @@
       "columnValue": "Värde",
       "placeholderKey": "Nyckel",
       "placeholderValue": "Värde",
-      "addItem": "Lägg till objekt"
+      "addItem": "Lägg till objekt",
+      "deleteRow": "Ta bort rad"
     },
     "importCurl": {
       "trigger": "Importera cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importera"
     },
     "palette": {
       "switchEnvironment": "Byt miljö: {name}"

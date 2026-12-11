@@ -20,7 +20,7 @@ function tryParseJson(text: string | undefined): unknown {
 import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { CheckCircle2, AlertCircle, Copy, Download, Search, Info, Clock, Database, Cookie, Bookmark, ListFilter, Sparkles } from "lucide-react"
+import { CheckCircle2, AlertCircle, Copy, Download, Search, Info, Clock, Database, Cookie, Bookmark, ListFilter, Sparkles, Terminal } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { useDebouncedValue } from "@/lib/use-debounced-value"
 import { queryJsonPath } from "@/lib/api-client/jsonpath"
@@ -34,6 +34,7 @@ import { isNdjsonContentType } from "@/lib/api-client/ndjson"
 import { StreamEventsView, NdjsonView } from "./response-streams"
 import { RequestFailureView } from "./request-failure-view"
 import { requestFailure } from "@/lib/api-client/request-failure"
+import { isMacPlatform, shortcutHint } from "@/lib/api-client/shortcuts"
 
 const MAX_INLINE_BYTES = 2 * 1024 * 1024 // 2MB
 
@@ -130,9 +131,11 @@ interface ResponsePanelProps {
     onSaveExample?: () => void
     /** When set, the toolbar offers handing this response to an agent. */
     onAskAgent?: () => void
+    /** When set, the empty state offers importing a cURL command. */
+    onImportCurl?: () => void
 }
 
-function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, onAskAgent }: ResponsePanelProps) {
+function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, onAskAgent, onImportCurl }: ResponsePanelProps) {
     const t = useTranslations("ApiClient.responsePanel")
     const tTimeline = useTranslations("ApiClient.timeline")
     const tApi = useTranslations("ApiClient")
@@ -176,6 +179,7 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, 
     const handleEditorMount = React.useCallback((ed: editor.IStandaloneCodeEditor) => {
         bodyEditorRef.current = ed
     }, [])
+    const isMac = React.useMemo(() => isMacPlatform(), [])
 
     if (isLoading && !response) {
         return <ResponsePanelSkeleton />
@@ -187,7 +191,16 @@ function ResponsePanelImpl({ response, isLoading, scriptResults, onSaveExample, 
                 <div className="space-y-1">
                     <p className="text-sm font-medium text-foreground">{t("emptyTitle")}</p>
                     <p className="text-[13px] max-w-[240px]">{t("emptyHint")}</p>
+                    <p className="text-[12px]">
+                        {t("emptyShortcut", { keys: shortcutHint("sendRequest", isMac) })}
+                    </p>
                 </div>
+                {onImportCurl && (
+                    <Button variant="outline" size="sm" className="gap-2" onClick={onImportCurl}>
+                        <Terminal className="h-4 w-4" />
+                        {tApi("toolbar.importCurl")}
+                    </Button>
+                )}
             </div>
         )
     }

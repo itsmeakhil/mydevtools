@@ -2198,7 +2198,14 @@
       "queryParams": "クエリパラメータ",
       "noAuthHint": "このリクエストは認証を使用しません。",
       "settings": "設定",
-      "invalidJson": "無効な JSON"
+      "invalidJson": "無効な JSON",
+      "preRequest": "リクエスト前",
+      "tests": "テスト",
+      "examples": "例",
+      "comments": "コメント",
+      "moreTabs": "その他のリクエストタブ",
+      "loadExample": "読み込む",
+      "deleteExample": "例を削除"
     },
     "requestSettings": {
       "timeout": "タイムアウト (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "応答を受信できませんでした。"
           }
         }
-      }
+      },
+      "emptyShortcut": "{keys} で送信"
     },
     "tabBar": {
       "addTabAria": "新しいタブ",
@@ -2312,7 +2320,8 @@
       "newRest": "新しい REST リクエスト",
       "newWebSocket": "新しい WebSocket",
       "newGrpc": "新しい gRPC-Web",
-      "duplicateTab": "タブを複製"
+      "duplicateTab": "タブを複製",
+      "closeTab": "タブを閉じる"
     },
     "collectionsSidebar": {
       "title": "APIリソース",
@@ -2386,7 +2395,8 @@
       "columnValue": "値",
       "placeholderKey": "キー",
       "placeholderValue": "値",
-      "addItem": "項目を追加"
+      "addItem": "項目を追加",
+      "deleteRow": "行を削除"
     },
     "importCurl": {
       "trigger": "cURLをインポート",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "インポート"
     },
     "palette": {
       "switchEnvironment": "環境を切り替え: {name}"

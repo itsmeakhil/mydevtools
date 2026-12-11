@@ -2198,7 +2198,14 @@
       "queryParams": "Forespørgselsparametre",
       "noAuthHint": "Denne anmodning bruger ikke godkendelse.",
       "settings": "Indstillinger",
-      "invalidJson": "Ugyldig JSON"
+      "invalidJson": "Ugyldig JSON",
+      "preRequest": "Før anmodning",
+      "tests": "Tests",
+      "examples": "Eksempler",
+      "comments": "Kommentarer",
+      "moreTabs": "Flere anmodningsfaner",
+      "loadExample": "Indlæs",
+      "deleteExample": "Slet eksempel"
     },
     "requestSettings": {
       "timeout": "Timeout (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Der blev ikke modtaget noget svar."
           }
         }
-      }
+      },
+      "emptyShortcut": "Tryk {keys} for at sende"
     },
     "tabBar": {
       "addTabAria": "Ny fane",
@@ -2312,7 +2320,8 @@
       "newRest": "Ny REST-anmodning",
       "newWebSocket": "Ny WebSocket",
       "newGrpc": "Ny gRPC-Web",
-      "duplicateTab": "Dupliker fane"
+      "duplicateTab": "Dupliker fane",
+      "closeTab": "Luk fane"
     },
     "collectionsSidebar": {
       "title": "API-ressourcer",
@@ -2386,7 +2395,8 @@
       "columnValue": "Værdi",
       "placeholderKey": "Nøgle",
       "placeholderValue": "Værdi",
-      "addItem": "Tilføj element"
+      "addItem": "Tilføj element",
+      "deleteRow": "Slet række"
     },
     "importCurl": {
       "trigger": "Importer cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importér"
     },
     "palette": {
       "switchEnvironment": "Skift miljø: {name}"

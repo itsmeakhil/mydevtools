@@ -2198,7 +2198,14 @@
       "queryParams": "معاملات الاستعلام",
       "noAuthHint": "هذا الطلب لا يستخدم مصادقة.",
       "settings": "الإعدادات",
-      "invalidJson": "JSON غير صالح"
+      "invalidJson": "JSON غير صالح",
+      "preRequest": "ما قبل الطلب",
+      "tests": "الاختبارات",
+      "examples": "الأمثلة",
+      "comments": "التعليقات",
+      "moreTabs": "المزيد من علامات تبويب الطلب",
+      "loadExample": "تحميل",
+      "deleteExample": "حذف المثال"
     },
     "requestSettings": {
       "timeout": "المهلة (مللي ثانية)",
@@ -2304,7 +2311,8 @@
             "hint": "لم تُستلم أي استجابة."
           }
         }
-      }
+      },
+      "emptyShortcut": "اضغط {keys} للإرسال"
     },
     "tabBar": {
       "addTabAria": "تبويب جديد",
@@ -2312,7 +2320,8 @@
       "newRest": "طلب REST جديد",
       "newWebSocket": "WebSocket جديد",
       "newGrpc": "gRPC-Web جديد",
-      "duplicateTab": "تكرار علامة التبويب"
+      "duplicateTab": "تكرار علامة التبويب",
+      "closeTab": "إغلاق علامة التبويب"
     },
     "collectionsSidebar": {
       "title": "موارد API",
@@ -2386,7 +2395,8 @@
       "columnValue": "قيمة",
       "placeholderKey": "مفتاح",
       "placeholderValue": "قيمة",
-      "addItem": "إضافة عنصر"
+      "addItem": "إضافة عنصر",
+      "deleteRow": "حذف الصف"
     },
     "importCurl": {
       "trigger": "استيراد cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "استيراد"
     },
     "palette": {
       "switchEnvironment": "تبديل البيئة: {name}"

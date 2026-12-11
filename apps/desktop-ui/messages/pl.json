@@ -2198,7 +2198,14 @@
       "queryParams": "Query params",
       "noAuthHint": "This request does not use authentication.",
       "settings": "Ustawienia",
-      "invalidJson": "Nieprawidłowy JSON"
+      "invalidJson": "Nieprawidłowy JSON",
+      "preRequest": "Przed żądaniem",
+      "tests": "Testy",
+      "examples": "Przykłady",
+      "comments": "Komentarze",
+      "moreTabs": "Więcej kart żądania",
+      "loadExample": "Wczytaj",
+      "deleteExample": "Usuń przykład"
     },
     "requestSettings": {
       "timeout": "Limit czasu (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Nie otrzymano odpowiedzi."
           }
         }
-      }
+      },
+      "emptyShortcut": "Naciśnij {keys}, aby wysłać"
     },
     "tabBar": {
       "addTabAria": "New tab",
@@ -2312,7 +2320,8 @@
       "newRest": "Nowe żądanie REST",
       "newWebSocket": "Nowy WebSocket",
       "newGrpc": "Nowy gRPC-Web",
-      "duplicateTab": "Duplikuj kartę"
+      "duplicateTab": "Duplikuj kartę",
+      "closeTab": "Zamknij kartę"
     },
     "collectionsSidebar": {
       "title": "API resources",
@@ -2386,7 +2395,8 @@
       "columnValue": "Value",
       "placeholderKey": "Key",
       "placeholderValue": "Value",
-      "addItem": "Add item"
+      "addItem": "Add item",
+      "deleteRow": "Usuń wiersz"
     },
     "importCurl": {
       "trigger": "Import cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importuj"
     },
     "palette": {
       "switchEnvironment": "Przełącz środowisko: {name}"

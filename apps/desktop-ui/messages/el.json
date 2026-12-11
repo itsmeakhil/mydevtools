@@ -2198,7 +2198,14 @@
       "queryParams": "Παράμετροι ερωτήματος",
       "noAuthHint": "Αυτό το αίτημα δεν χρησιμοποιεί έλεγχο ταυτότητας.",
       "settings": "Ρυθμίσεις",
-      "invalidJson": "Μη έγκυρο JSON"
+      "invalidJson": "Μη έγκυρο JSON",
+      "preRequest": "Πριν το αίτημα",
+      "tests": "Δοκιμές",
+      "examples": "Παραδείγματα",
+      "comments": "Σχόλια",
+      "moreTabs": "Περισσότερες καρτέλες αιτήματος",
+      "loadExample": "Φόρτωση",
+      "deleteExample": "Διαγραφή παραδείγματος"
     },
     "requestSettings": {
       "timeout": "Χρονικό όριο (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Δεν ελήφθη απόκριση."
           }
         }
-      }
+      },
+      "emptyShortcut": "Πατήστε {keys} για αποστολή"
     },
     "tabBar": {
       "addTabAria": "Νέα καρτέλα",
@@ -2312,7 +2320,8 @@
       "newRest": "Νέο αίτημα REST",
       "newWebSocket": "Νέο WebSocket",
       "newGrpc": "Νέο gRPC-Web",
-      "duplicateTab": "Αντιγραφή καρτέλας"
+      "duplicateTab": "Αντιγραφή καρτέλας",
+      "closeTab": "Κλείσιμο καρτέλας"
     },
     "collectionsSidebar": {
       "title": "Πόροι API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Αξία",
       "placeholderKey": "Κλειδί",
       "placeholderValue": "Αξία",
-      "addItem": "Προσθήκη στοιχείου"
+      "addItem": "Προσθήκη στοιχείου",
+      "deleteRow": "Διαγραφή γραμμής"
     },
     "importCurl": {
       "trigger": "Εισαγωγή cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Εισαγωγή"
     },
     "palette": {
       "switchEnvironment": "Αλλαγή περιβάλλοντος: {name}"

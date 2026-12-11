@@ -34,7 +34,8 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Plus, Trash2 } from "lucide-react"
+import { MoreHorizontal, Plus, Trash2 } from "lucide-react"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import {
     Select,
     SelectContent,
@@ -140,6 +141,7 @@ function RequestTabsImpl({
     const assertionCount = countAssertions(assertions)
     const t = useTranslations("ApiClient.requestTabs")
     const tBody = useTranslations("ApiClient.requestBody")
+    const tKv = useTranslations("ApiClient.keyValueEditor")
     const activeParamsCount = params.filter(p => p.active && (p.key || p.value)).length
     const activeHeadersCount = headers.filter(h => h.active && (h.key || h.value)).length
     const jsonValidation = useJsonBodyValidation(body)
@@ -230,8 +232,36 @@ function RequestTabsImpl({
         updateBody({ binaryFile: { fileName: file.name, fileType: file.type || "application/octet-stream", fileContentBase64: base64 } })
     }
 
+    const [selectedTab, setActiveTab] = React.useState("params")
+    const countBadge = (n: number) => (
+        <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-medium tabular-nums bg-primary/[0.12] text-primary">{n}</span>
+    )
+    const dot = <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+    const overflowTabs: { value: string; label: string; hasContent: boolean; indicator: React.ReactNode }[] = []
+    if (settings && setSettings) {
+        const custom = hasCustomSettings(settings)
+        overflowTabs.push({ value: "settings", label: t("settings"), hasContent: custom, indicator: custom ? dot : null })
+    }
+    if (setDescription) {
+        const has = Boolean(description?.trim())
+        overflowTabs.push({ value: "docs", label: tDocs("tab"), hasContent: has, indicator: has ? dot : null })
+    }
+    if (examples && examples.length > 0) {
+        overflowTabs.push({ value: "examples", label: t("examples"), hasContent: true, indicator: countBadge(examples.length) })
+    }
+    if (setComments) {
+        const n = comments?.length ?? 0
+        overflowTabs.push({ value: "comments", label: t("comments"), hasContent: n > 0, indicator: n > 0 ? countBadge(n) : null })
+    }
+    // The open tab can vanish (e.g. the last example deleted, or a tab switch
+    // to a request without examples): show Params instead.
+    const tabIsAvailable = selectedTab === "params" || selectedTab === "headers" || selectedTab === "body" ||
+        selectedTab === "auth" || selectedTab === "pre-request" || selectedTab === "tests" ||
+        (selectedTab === "assertions" && Boolean(setAssertions)) || overflowTabs.some((o) => o.value === selectedTab)
+    const activeTab = tabIsAvailable ? selectedTab : "params"
+
     return (
-        <Tabs defaultValue="params" className="w-full h-full flex flex-col min-h-0">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full h-full flex flex-col min-h-0">
             <TabsList className="self-start max-w-full justify-start overflow-x-auto no-scrollbar shrink-0 [&>*]:shrink-0">
                 <TabsTrigger value="params" className="flex items-center gap-1.5">
                     {t("params")}
@@ -267,11 +297,11 @@ function RequestTabsImpl({
                     )}
                 </TabsTrigger>
                 <TabsTrigger value="pre-request" className="flex items-center gap-1.5">
-                    Pre-request
+                    {t("preRequest")}
                     {preRequestScript.trim() && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
                 </TabsTrigger>
                 <TabsTrigger value="tests" className="flex items-center gap-1.5">
-                    Tests
+                    {t("tests")}
                     {testScript.trim() && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
                 </TabsTrigger>
                 {setAssertions && (
@@ -284,31 +314,38 @@ function RequestTabsImpl({
                         )}
                     </TabsTrigger>
                 )}
-                {settings && setSettings && (
-                    <TabsTrigger value="settings" className="flex items-center gap-1.5">
-                        {t("settings")}
-                        {hasCustomSettings(settings) && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
+                {/* Settings, Docs, Examples and Comments sit behind "More" so the row
+                    fits a narrow request pane. The open one shows as a tab of its own. */}
+                {overflowTabs.filter((o) => o.value === activeTab).map((o) => (
+                    <TabsTrigger key={o.value} value={o.value} className="flex items-center gap-1.5">
+                        {o.label}
+                        {o.indicator}
                     </TabsTrigger>
-                )}
-                {setDescription && (
-                    <TabsTrigger value="docs" className="flex items-center gap-1.5">
-                        {tDocs("tab")}
-                        {description?.trim() && <div className="h-1.5 w-1.5 rounded-full bg-primary" />}
-                    </TabsTrigger>
-                )}
-                {examples && examples.length > 0 && (
-                    <TabsTrigger value="examples" className="flex items-center gap-1.5">
-                        Examples
-                        <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-medium tabular-nums bg-primary/[0.12] text-primary">{examples.length}</span>
-                    </TabsTrigger>
-                )}
-                {setComments && (
-                    <TabsTrigger value="comments" className="flex items-center gap-1.5">
-                        Comments
-                        {comments && comments.length > 0 && (
-                            <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-medium tabular-nums bg-primary/[0.12] text-primary">{comments.length}</span>
-                        )}
-                    </TabsTrigger>
+                ))}
+                {overflowTabs.length > 0 && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <button
+                                type="button"
+                                className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm font-medium text-muted-foreground hover:text-foreground"
+                                aria-label={t("moreTabs")}
+                                title={t("moreTabs")}
+                            >
+                                <MoreHorizontal className="h-4 w-4" />
+                                {overflowTabs.some((o) => o.value !== activeTab && o.hasContent) && (
+                                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
+                                )}
+                            </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start">
+                            {overflowTabs.map((o) => (
+                                <DropdownMenuItem key={o.value} onSelect={() => setActiveTab(o.value)} className="gap-2">
+                                    <span className="flex-1">{o.label}</span>
+                                    {o.indicator}
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 )}
             </TabsList>
             <div className="mt-3 rounded-xl border border-border bg-card p-4 flex-1 min-h-0 overflow-hidden">
@@ -460,6 +497,8 @@ function RequestTabsImpl({
                                             size="icon"
                                             onClick={() => deleteFormDataItem(item.id)}
                                             className="text-muted-foreground hover:text-destructive"
+                                            aria-label={tKv("deleteRow")}
+                                            title={tKv("deleteRow")}
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
@@ -507,6 +546,8 @@ function RequestTabsImpl({
                                             size="icon"
                                             onClick={() => deleteUrlEncodedItem(item.id)}
                                             className="text-muted-foreground hover:text-destructive"
+                                            aria-label={tKv("deleteRow")}
+                                            title={tKv("deleteRow")}
                                         >
                                             <Trash2 className="h-4 w-4" />
                                         </Button>
@@ -609,11 +650,11 @@ function RequestTabsImpl({
                                     <div className="ml-auto flex gap-1">
                                         {onLoadExample && (
                                             <Button size="sm" variant="ghost" onClick={() => onLoadExample(ex)}>
-                                                Load
+                                                {t("loadExample")}
                                             </Button>
                                         )}
                                         {onDeleteExample && (
-                                            <Button size="sm" variant="ghost" onClick={() => onDeleteExample(ex.id)}>
+                                            <Button size="sm" variant="ghost" onClick={() => onDeleteExample(ex.id)} aria-label={t("deleteExample")} title={t("deleteExample")}>
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </Button>
                                         )}

@@ -2198,7 +2198,14 @@
       "queryParams": "查询参数",
       "noAuthHint": "此请求未使用认证。",
       "settings": "设置",
-      "invalidJson": "无效的 JSON"
+      "invalidJson": "无效的 JSON",
+      "preRequest": "请求前",
+      "tests": "测试",
+      "examples": "示例",
+      "comments": "评论",
+      "moreTabs": "更多请求标签页",
+      "loadExample": "加载",
+      "deleteExample": "删除示例"
     },
     "requestSettings": {
       "timeout": "超时 (毫秒)",
@@ -2304,7 +2311,8 @@
             "hint": "未收到任何响应。"
           }
         }
-      }
+      },
+      "emptyShortcut": "按 {keys} 发送"
     },
     "tabBar": {
       "addTabAria": "新标签",
@@ -2312,7 +2320,8 @@
       "newRest": "新建 REST 请求",
       "newWebSocket": "新建 WebSocket",
       "newGrpc": "新建 gRPC-Web",
-      "duplicateTab": "复制标签页"
+      "duplicateTab": "复制标签页",
+      "closeTab": "关闭标签页"
     },
     "collectionsSidebar": {
       "title": "API 资源",
@@ -2386,7 +2395,8 @@
       "columnValue": "值",
       "placeholderKey": "键",
       "placeholderValue": "值",
-      "addItem": "添加项"
+      "addItem": "添加项",
+      "deleteRow": "删除行"
     },
     "importCurl": {
       "trigger": "导入 cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "导入"
     },
     "palette": {
       "switchEnvironment": "切换环境：{name}"

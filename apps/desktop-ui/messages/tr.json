@@ -2198,7 +2198,14 @@
       "queryParams": "Sorgu parametreleri",
       "noAuthHint": "Bu istek kimlik doğrulama kullanmıyor.",
       "settings": "Ayarlar",
-      "invalidJson": "Geçersiz JSON"
+      "invalidJson": "Geçersiz JSON",
+      "preRequest": "İstek öncesi",
+      "tests": "Testler",
+      "examples": "Örnekler",
+      "comments": "Yorumlar",
+      "moreTabs": "Diğer istek sekmeleri",
+      "loadExample": "Yükle",
+      "deleteExample": "Örneği sil"
     },
     "requestSettings": {
       "timeout": "Zaman aşımı (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Hiç yanıt alınmadı."
           }
         }
-      }
+      },
+      "emptyShortcut": "Göndermek için {keys} tuşuna basın"
     },
     "tabBar": {
       "addTabAria": "Yeni sekme",
@@ -2312,7 +2320,8 @@
       "newRest": "Yeni REST isteği",
       "newWebSocket": "Yeni WebSocket",
       "newGrpc": "Yeni gRPC-Web",
-      "duplicateTab": "Sekmeyi çoğalt"
+      "duplicateTab": "Sekmeyi çoğalt",
+      "closeTab": "Sekmeyi kapat"
     },
     "collectionsSidebar": {
       "title": "API kaynakları",
@@ -2386,7 +2395,8 @@
       "columnValue": "Değer",
       "placeholderKey": "Anahtar",
       "placeholderValue": "Değer",
-      "addItem": "Öğe ekle"
+      "addItem": "Öğe ekle",
+      "deleteRow": "Satırı sil"
     },
     "importCurl": {
       "trigger": "cURL İçe Aktar",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "İçe aktar"
     },
     "palette": {
       "switchEnvironment": "Ortamı değiştir: {name}"

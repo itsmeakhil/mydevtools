@@ -2198,7 +2198,14 @@
       "queryParams": "Параметры запроса",
       "noAuthHint": "Этот запрос не использует авторизацию.",
       "settings": "Настройки",
-      "invalidJson": "Неверный JSON"
+      "invalidJson": "Неверный JSON",
+      "preRequest": "Перед запросом",
+      "tests": "Тесты",
+      "examples": "Примеры",
+      "comments": "Комментарии",
+      "moreTabs": "Другие вкладки запроса",
+      "loadExample": "Загрузить",
+      "deleteExample": "Удалить пример"
     },
     "requestSettings": {
       "timeout": "Тайм-аут (мс)",
@@ -2304,7 +2311,8 @@
             "hint": "Ответ не получен."
           }
         }
-      }
+      },
+      "emptyShortcut": "Нажмите {keys}, чтобы отправить"
     },
     "tabBar": {
       "addTabAria": "Новая вкладка",
@@ -2312,7 +2320,8 @@
       "newRest": "Новый REST-запрос",
       "newWebSocket": "Новый WebSocket",
       "newGrpc": "Новый gRPC-Web",
-      "duplicateTab": "Дублировать вкладку"
+      "duplicateTab": "Дублировать вкладку",
+      "closeTab": "Закрыть вкладку"
     },
     "collectionsSidebar": {
       "title": "API-ресурсы",
@@ -2386,7 +2395,8 @@
       "columnValue": "Значение",
       "placeholderKey": "Ключ",
       "placeholderValue": "Значение",
-      "addItem": "Добавить элемент"
+      "addItem": "Добавить элемент",
+      "deleteRow": "Удалить строку"
     },
     "importCurl": {
       "trigger": "Импорт cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Импорт"
     },
     "palette": {
       "switchEnvironment": "Сменить окружение: {name}"

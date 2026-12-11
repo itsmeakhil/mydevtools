@@ -2198,7 +2198,14 @@
       "queryParams": "Paramètres de requête",
       "noAuthHint": "Cette requête n’utilise pas d’authentification.",
       "settings": "Paramètres",
-      "invalidJson": "JSON invalide"
+      "invalidJson": "JSON invalide",
+      "preRequest": "Pré-requête",
+      "tests": "Tests",
+      "examples": "Exemples",
+      "comments": "Commentaires",
+      "moreTabs": "Autres onglets de la requête",
+      "loadExample": "Charger",
+      "deleteExample": "Supprimer l'exemple"
     },
     "requestSettings": {
       "timeout": "Délai d'expiration (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Aucune réponse n'a été reçue."
           }
         }
-      }
+      },
+      "emptyShortcut": "Appuyez sur {keys} pour envoyer"
     },
     "tabBar": {
       "addTabAria": "Nouvel onglet",
@@ -2312,7 +2320,8 @@
       "newRest": "Nouvelle requête REST",
       "newWebSocket": "Nouveau WebSocket",
       "newGrpc": "Nouveau gRPC-Web",
-      "duplicateTab": "Dupliquer l'onglet"
+      "duplicateTab": "Dupliquer l'onglet",
+      "closeTab": "Fermer l'onglet"
     },
     "collectionsSidebar": {
       "title": "Ressources API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Valeur",
       "placeholderKey": "Clé",
       "placeholderValue": "Valeur",
-      "addItem": "Ajouter"
+      "addItem": "Ajouter",
+      "deleteRow": "Supprimer la ligne"
     },
     "importCurl": {
       "trigger": "Importer cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importer"
     },
     "palette": {
       "switchEnvironment": "Changer d'environnement : {name}"

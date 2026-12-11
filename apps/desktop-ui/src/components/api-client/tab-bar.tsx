@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ApiRequestState } from "./types"
 import { getApiClientRequestDisplayName } from "./display-name"
+import { getMethodColor } from "@/lib/api-client/http-method"
 import { isTabDirty } from "@/lib/api-client/saved-request"
 import { isMacPlatform, shortcutHint } from "@/lib/api-client/shortcuts"
 import { useTranslations } from "use-intl"
@@ -29,17 +30,6 @@ interface TabBarProps {
     onTabRename?: (id: string, name: string) => void
     onTabReorder?: (fromId: string, toId: string) => void
     onTabDuplicate?: (id: string) => void
-}
-
-const getMethodColor = (method: string) => {
-    switch (method) {
-        case "GET": return "text-sky-500"
-        case "POST": return "text-emerald-500"
-        case "PUT": return "text-amber-500"
-        case "DELETE": return "text-rose-500"
-        case "PATCH": return "text-yellow-500"
-        default: return "text-muted-foreground"
-    }
 }
 
 /** True when two tab lists render the same chips (the only tab state the bar shows). */
@@ -243,13 +233,14 @@ function TabBarImpl({
                                     e.stopPropagation()
                                     onTabClose(tab.id)
                                 }}
+                                aria-label={isTabDirty(tab) ? `${tTab("closeTab")} (${tTab("unsavedChanges")})` : tTab("closeTab")}
+                                title={tTab("closeTab")}
                             >
                                 {isTabDirty(tab) ? (
                                     <>
                                         {/* Unsaved: a dot holds the close slot; the X returns on hover. */}
                                         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary group-hover:hidden" />
                                         <X className="h-2.5 w-2.5 hidden group-hover:block" />
-                                        <span className="sr-only">{tTab("unsavedChanges")}</span>
                                     </>
                                 ) : (
                                     <X className="h-2.5 w-2.5" />

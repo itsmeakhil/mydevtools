@@ -2198,7 +2198,14 @@
       "queryParams": "쿼리 매개변수",
       "noAuthHint": "이 요청은 인증을 사용하지 않습니다.",
       "settings": "설정",
-      "invalidJson": "잘못된 JSON"
+      "invalidJson": "잘못된 JSON",
+      "preRequest": "요청 전",
+      "tests": "테스트",
+      "examples": "예시",
+      "comments": "댓글",
+      "moreTabs": "요청 탭 더 보기",
+      "loadExample": "불러오기",
+      "deleteExample": "예시 삭제"
     },
     "requestSettings": {
       "timeout": "시간 제한 (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "응답을 받지 못했습니다."
           }
         }
-      }
+      },
+      "emptyShortcut": "{keys}를 눌러 보내기"
     },
     "tabBar": {
       "addTabAria": "새 탭",
@@ -2312,7 +2320,8 @@
       "newRest": "새 REST 요청",
       "newWebSocket": "새 WebSocket",
       "newGrpc": "새 gRPC-Web",
-      "duplicateTab": "탭 복제"
+      "duplicateTab": "탭 복제",
+      "closeTab": "탭 닫기"
     },
     "collectionsSidebar": {
       "title": "API 리소스",
@@ -2386,7 +2395,8 @@
       "columnValue": "값",
       "placeholderKey": "키",
       "placeholderValue": "값",
-      "addItem": "항목 추가"
+      "addItem": "항목 추가",
+      "deleteRow": "행 삭제"
     },
     "importCurl": {
       "trigger": "cURL 가져오기",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "가져오기"
     },
     "palette": {
       "switchEnvironment": "환경 전환: {name}"

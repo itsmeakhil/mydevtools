@@ -13,7 +13,8 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { RequestMethod } from "./types"
-import { STANDARD_METHODS, normalizeMethod } from "@/lib/api-client/http-method"
+import { STANDARD_METHODS, getMethodColor, normalizeMethod } from "@/lib/api-client/http-method"
+import { sameComposedUrl } from "@/lib/api-client/url-query"
 import { cn } from "@/lib/utils"
 import { useTranslations } from "use-intl"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -56,17 +57,6 @@ interface RequestPanelProps {
 const METHODS: readonly string[] = STANDARD_METHODS
 /** Select value for the "Custom…" entry — not a valid HTTP token, so it can't collide. */
 const CUSTOM_METHOD = "(custom)"
-
-const getMethodColor = (method: string) => {
-    switch (method) {
-        case "GET": return "text-sky-500"
-        case "POST": return "text-emerald-500"
-        case "PUT": return "text-amber-500"
-        case "DELETE": return "text-rose-500"
-        case "PATCH": return "text-yellow-500"
-        default: return "text-muted-foreground"
-    }
-}
 
 function RequestPanelImpl({
     method,
@@ -120,7 +110,11 @@ function RequestPanelImpl({
     const lastPushedRef = React.useRef(url)
     // Reset on external url changes only (not our own writes).
     React.useEffect(() => {
-        if (url !== lastPushedRef.current) {
+        // The parent stores the query as params and shows it re-built, so "?a="
+        // comes back as "?a": compare meaning, not text, or a pause mid-typing
+        // would rewrite the field under the cursor.
+        if (!sameComposedUrl(url, lastPushedRef.current)) {
+            lastPushedRef.current = url
             setLocalUrl(url)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps

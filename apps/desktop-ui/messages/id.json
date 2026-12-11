@@ -2198,7 +2198,14 @@
       "queryParams": "Parameter kueri",
       "noAuthHint": "Permintaan ini tidak menggunakan autentikasi.",
       "settings": "Pengaturan",
-      "invalidJson": "JSON tidak valid"
+      "invalidJson": "JSON tidak valid",
+      "preRequest": "Pra-permintaan",
+      "tests": "Pengujian",
+      "examples": "Contoh",
+      "comments": "Komentar",
+      "moreTabs": "Tab permintaan lainnya",
+      "loadExample": "Muat",
+      "deleteExample": "Hapus contoh"
     },
     "requestSettings": {
       "timeout": "Batas waktu (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Tidak ada respons yang diterima."
           }
         }
-      }
+      },
+      "emptyShortcut": "Tekan {keys} untuk mengirim"
     },
     "tabBar": {
       "addTabAria": "New tab",
@@ -2312,7 +2320,8 @@
       "newRest": "Permintaan REST baru",
       "newWebSocket": "WebSocket baru",
       "newGrpc": "gRPC-Web baru",
-      "duplicateTab": "Duplikat tab"
+      "duplicateTab": "Duplikat tab",
+      "closeTab": "Tutup tab"
     },
     "collectionsSidebar": {
       "title": "API resources",
@@ -2386,7 +2395,8 @@
       "columnValue": "Value",
       "placeholderKey": "Key",
       "placeholderValue": "Value",
-      "addItem": "Add item"
+      "addItem": "Add item",
+      "deleteRow": "Hapus baris"
     },
     "importCurl": {
       "trigger": "Import cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Impor"
     },
     "palette": {
       "switchEnvironment": "Ganti lingkungan: {name}"

@@ -2198,7 +2198,14 @@
       "queryParams": "Spørringsparametere",
       "noAuthHint": "Denne forespørselen bruker ikke autentisering.",
       "settings": "Innstillinger",
-      "invalidJson": "Ugyldig JSON"
+      "invalidJson": "Ugyldig JSON",
+      "preRequest": "Før forespørsel",
+      "tests": "Tester",
+      "examples": "Eksempler",
+      "comments": "Kommentarer",
+      "moreTabs": "Flere forespørselsfaner",
+      "loadExample": "Last inn",
+      "deleteExample": "Slett eksempel"
     },
     "requestSettings": {
       "timeout": "Tidsavbrudd (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Ingen respons ble mottatt."
           }
         }
-      }
+      },
+      "emptyShortcut": "Trykk {keys} for å sende"
     },
     "tabBar": {
       "addTabAria": "Ny fane",
@@ -2312,7 +2320,8 @@
       "newRest": "Ny REST-forespørsel",
       "newWebSocket": "Ny WebSocket",
       "newGrpc": "Ny gRPC-Web",
-      "duplicateTab": "Dupliser fane"
+      "duplicateTab": "Dupliser fane",
+      "closeTab": "Lukk fane"
     },
     "collectionsSidebar": {
       "title": "API-ressurser",
@@ -2386,7 +2395,8 @@
       "columnValue": "Verdi",
       "placeholderKey": "Nøkkel",
       "placeholderValue": "Verdi",
-      "addItem": "Legg til element"
+      "addItem": "Legg til element",
+      "deleteRow": "Slett rad"
     },
     "importCurl": {
       "trigger": "Importer cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importer"
     },
     "palette": {
       "switchEnvironment": "Bytt miljø: {name}"

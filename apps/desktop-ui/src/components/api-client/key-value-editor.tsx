@@ -76,6 +76,8 @@ export function KeyValueEditor({ items, onChange }: KeyValueEditorProps) {
                         size="icon"
                         onClick={() => deleteItem(item.id)}
                         className="size-8 text-muted-foreground hover:text-destructive"
+                        aria-label={t("deleteRow")}
+                        title={t("deleteRow")}
                     >
                         <Trash2 className="h-4 w-4" />
                     </Button>

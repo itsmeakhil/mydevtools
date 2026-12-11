@@ -2198,7 +2198,14 @@
       "queryParams": "Dotazové parametry",
       "noAuthHint": "Tento požadavek nepoužívá autentizaci.",
       "settings": "Nastavení",
-      "invalidJson": "Neplatný JSON"
+      "invalidJson": "Neplatný JSON",
+      "preRequest": "Před požadavkem",
+      "tests": "Testy",
+      "examples": "Příklady",
+      "comments": "Komentáře",
+      "moreTabs": "Další karty požadavku",
+      "loadExample": "Načíst",
+      "deleteExample": "Smazat příklad"
     },
     "requestSettings": {
       "timeout": "Časový limit (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "Nebyla přijata žádná odpověď."
           }
         }
-      }
+      },
+      "emptyShortcut": "Stiskněte {keys} pro odeslání"
     },
     "tabBar": {
       "addTabAria": "Nová karta",
@@ -2312,7 +2320,8 @@
       "newRest": "Nový požadavek REST",
       "newWebSocket": "Nový WebSocket",
       "newGrpc": "Nový gRPC-Web",
-      "duplicateTab": "Duplikovat kartu"
+      "duplicateTab": "Duplikovat kartu",
+      "closeTab": "Zavřít kartu"
     },
     "collectionsSidebar": {
       "title": "API zdroje",
@@ -2386,7 +2395,8 @@
       "columnValue": "Hodnota",
       "placeholderKey": "Klíč",
       "placeholderValue": "Hodnota",
-      "addItem": "Přidat položku"
+      "addItem": "Přidat položku",
+      "deleteRow": "Smazat řádek"
     },
     "importCurl": {
       "trigger": "Importovat cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importovat"
     },
     "palette": {
       "switchEnvironment": "Přepnout prostředí: {name}"

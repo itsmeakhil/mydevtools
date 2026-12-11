@@ -2198,7 +2198,14 @@
       "queryParams": "Paràmetres de consulta",
       "noAuthHint": "Aquesta petició no usa autenticació.",
       "settings": "Configuració",
-      "invalidJson": "JSON no vàlid"
+      "invalidJson": "JSON no vàlid",
+      "preRequest": "Prèvia a la petició",
+      "tests": "Proves",
+      "examples": "Exemples",
+      "comments": "Comentaris",
+      "moreTabs": "Més pestanyes de la petició",
+      "loadExample": "Carrega",
+      "deleteExample": "Suprimeix l'exemple"
     },
     "requestSettings": {
       "timeout": "Temps d'espera (ms)",
@@ -2304,7 +2311,8 @@
             "hint": "No s'ha rebut cap resposta."
           }
         }
-      }
+      },
+      "emptyShortcut": "Prem {keys} per enviar"
     },
     "tabBar": {
       "addTabAria": "Pestanya nova",
@@ -2312,7 +2320,8 @@
       "newRest": "Nova sol·licitud REST",
       "newWebSocket": "Nou WebSocket",
       "newGrpc": "Nou gRPC-Web",
-      "duplicateTab": "Duplica la pestanya"
+      "duplicateTab": "Duplica la pestanya",
+      "closeTab": "Tanca la pestanya"
     },
     "collectionsSidebar": {
       "title": "Recursos API",
@@ -2386,7 +2395,8 @@
       "columnValue": "Valor",
       "placeholderKey": "Clau",
       "placeholderValue": "Valor",
-      "addItem": "Afegeix element"
+      "addItem": "Afegeix element",
+      "deleteRow": "Suprimeix la fila"
     },
     "importCurl": {
       "trigger": "Importa cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "Importa"
     },
     "palette": {
       "switchEnvironment": "Canvia d'entorn: {name}"

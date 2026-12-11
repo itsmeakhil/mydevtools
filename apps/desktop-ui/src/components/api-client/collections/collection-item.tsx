@@ -1,5 +1,6 @@
 "use client"
 
+import { getMethodColor } from "@/lib/api-client/http-method"
 import * as React from "react"
 import { activateProps } from "@/lib/a11y"
 import { ChevronRight, ChevronDown, Folder, MoreHorizontal, Trash2, FolderPlus, Pencil, Copy, FolderInput } from "lucide-react"
@@ -177,12 +178,7 @@ function CollectionItemImpl({
                     <div className="flex items-center gap-2 flex-1 min-w-0">
                         <span className={cn(
                             "text-[10px] font-semibold shrink-0 w-[42px] tabular-nums",
-                            (item as CollectionRequest).method === "GET" && "text-sky-500",
-                            (item as CollectionRequest).method === "POST" && "text-emerald-500",
-                            (item as CollectionRequest).method === "PUT" && "text-amber-500",
-                            (item as CollectionRequest).method === "DELETE" && "text-rose-500",
-                            (item as CollectionRequest).method === "PATCH" && "text-yellow-600",
-                            (!["GET", "POST", "PUT", "DELETE", "PATCH"].includes((item as CollectionRequest).method)) && "text-muted-foreground"
+                            getMethodColor((item as CollectionRequest).method),
                         )}>
                             {(item as CollectionRequest).method}
                         </span>

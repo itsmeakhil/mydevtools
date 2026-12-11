@@ -2198,7 +2198,14 @@
       "queryParams": "پارامترهای پرس و جو",
       "noAuthHint": "این درخواست از احراز هویت استفاده نمی کند.",
       "settings": "تنظیمات",
-      "invalidJson": "JSON نامعتبر"
+      "invalidJson": "JSON نامعتبر",
+      "preRequest": "پیش از درخواست",
+      "tests": "آزمون‌ها",
+      "examples": "نمونه‌ها",
+      "comments": "نظرها",
+      "moreTabs": "زبانه‌های بیشتر درخواست",
+      "loadExample": "بارگذاری",
+      "deleteExample": "حذف نمونه"
     },
     "requestSettings": {
       "timeout": "مهلت (میلی‌ثانیه)",
@@ -2304,7 +2311,8 @@
             "hint": "هیچ پاسخی دریافت نشد."
           }
         }
-      }
+      },
+      "emptyShortcut": "برای ارسال {keys} را بزنید"
     },
     "tabBar": {
       "addTabAria": "برگه جدید",
@@ -2312,7 +2320,8 @@
       "newRest": "درخواست REST جدید",
       "newWebSocket": "WebSocket جدید",
       "newGrpc": "gRPC-Web جدید",
-      "duplicateTab": "تکثیر زبانه"
+      "duplicateTab": "تکثیر زبانه",
+      "closeTab": "بستن زبانه"
     },
     "collectionsSidebar": {
       "title": "منابع API",
@@ -2386,7 +2395,8 @@
       "columnValue": "ارزش",
       "placeholderKey": "کلید",
       "placeholderValue": "ارزش",
-      "addItem": "مورد را اضافه کنید"
+      "addItem": "مورد را اضافه کنید",
+      "deleteRow": "حذف ردیف"
     },
     "importCurl": {
       "trigger": "وارد کردن cURL",
@@ -2436,7 +2446,8 @@
       "plugins": "Plugins",
       "metrics": "Metrics",
       "recorder": "Capture & replay",
-      "extensionImported": "Imported {method} {url} from extension"
+      "extensionImported": "Imported {method} {url} from extension",
+      "import": "وارد کردن"
     },
     "palette": {
       "switchEnvironment": "تغییر محیط: {name}"
