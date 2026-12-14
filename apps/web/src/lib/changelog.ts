@@ -26,6 +26,23 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.7',
+    date: '2026-12-14',
+    title: 'A faster, keyboard-first Workspaces',
+    summary:
+      'Agents start in one keystroke, commands always land in a shell, and the sidebar stops re-rendering and re-polling the whole project tree. Password Manager gets its grid view back.',
+    changes: [
+      { type: 'added', text: 'Workspaces: agents lead the "+" menu, ⌘⇧T opens a tab on the last-used agent, and Changes gains Stage all / Unstage all.' },
+      { type: 'added', text: 'Workspaces: the @-mention list and search results work from the keyboard.' },
+      { type: 'added', text: 'Password Manager: the grid view is back on desktop, beside the list and its detail panel.' },
+      { type: 'improved', text: 'Workspaces reads git in tiers — the open project every 5 seconds, the rest every 30, and any folder the moment a pane in it stops running.' },
+      { type: 'improved', text: 'A pane change re-renders only what it touches, and the prompt box loads files, requests and schemas on the first @ rather than on open.' },
+      { type: 'improved', text: 'Labels in the collapsed sidebar rail appear at once instead of after about a second.' },
+      { type: 'fixed', text: 'A prompt meant for an agent is never run as a shell command, and the Git menu and branch switch type into a shell pane.' },
+      { type: 'fixed', text: '⌘K opens the command palette from a terminal, unsent drafts survive, and a second queued prompt is appended instead of replacing the first.' },
+    ],
+  },
+  {
     version: '0.2.6',
     date: '2026-12-11',
     title: 'JSON Studio, keyboard-first Tasks and a rebuilt Password Manager',
