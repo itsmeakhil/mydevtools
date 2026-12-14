@@ -478,6 +478,8 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
         // Launched from the new-tab menu: type its command (the shell takes it as typeahead).
         const run = disposed ? undefined : useTerminalStore.getState().takeRunOnStart(id)
         if (run) await terminalWrite(id, encodeInput(`${run}\r`))
+        const typed = disposed ? undefined : useTerminalStore.getState().takeTypeOnStart(id)
+        if (typed) await terminalWrite(id, encodeInput(typed))
       } catch (e) {
         if (!disposed) toast.error(errMsg(e))
       }
@@ -785,7 +787,9 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
           )
         })()}
         {resume && !exited && (
-          <div className="absolute inset-x-2 bottom-2 z-10 flex items-center gap-2 rounded-md border border-border bg-popover px-2.5 py-1.5 text-[12px] text-muted-foreground">
+          // In the flow, under the terminal: the host shrinks and re-fits, so the banner sits
+          // below the prompt instead of over it (as an overlay it covered the rows being typed in).
+          <div className="mb-2 mr-2 mt-1 flex shrink-0 items-center gap-2 rounded-md border border-border bg-popover px-2.5 py-1.5 text-[12px] text-muted-foreground">
             <span className="min-w-0 flex-1 truncate" title={resume.cmd}>
               {t("resumeTitle", { agent: agentName(resume.agent) })}
             </span>
@@ -935,10 +939,11 @@ function TerminalPaneImpl({ id, cwd, projectName, projectId, label, status, focu
             {t("find")}<ContextMenuShortcut>⌘F</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => onShortcut.current("clear")}>
-            {t("clear")}<ContextMenuShortcut>⌘K</ContextMenuShortcut>
+            {t("clear")}<ContextMenuShortcut>⌘⇧K</ContextMenuShortcut>
           </ContextMenuItem>
           <ContextMenuItem onSelect={() => setRenaming(label)}>{t("renameTerminal")}</ContextMenuItem>
-          <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>
+          {/* Agents only: in a shell the prompt would run as a command. */}
+          {agent && <ContextMenuItem onSelect={() => setBeating(true)}>{t("repeatPrompt")}</ContextMenuItem>}
           <ContextMenuSeparator />
           <ContextMenuCheckboxItem checked={optionAsMeta} onCheckedChange={(on) => store().setOptionAsMeta(on === true)}>
             {t("optionAsMeta")}

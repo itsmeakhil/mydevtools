@@ -29,6 +29,16 @@ import { TaskDialog } from "./task-dialog"
 import { useFileRunGuard } from "./use-file-run-guard"
 
 const S = () => useTerminalStore.getState()
+
+/** A new tab running `agent`, remembered as the last agent for New task and ⌘⇧T. */
+export function startAgent(projectId: string, agent: { cmd: string; id: string }) {
+  S().setPrefs({ lastAgent: agent.cmd })
+  S().newTab(projectId, agentName(agent.id), { run: agent.cmd })
+}
+
+/** The agent ⌘⇧T starts: the last one started when it is still installed, else the first. */
+export const preferredAgent = <A extends { cmd: string }>(agents: A[], last: string): A | undefined =>
+  agents.find((a) => a.cmd === last) ?? agents[0]
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e))
 type T = ReturnType<typeof useTranslations<"Workspaces">>
 
@@ -91,7 +101,6 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
   // Anything out of the repo file waits on trust for that file's exact text.
   const { guarded, dialog: trustDialog } = useFileRunGuard(project)
   const agents = useInstalledAgents()
-  const runAgent = (name: string, command: string) => S().newTab(project.id, name, { run: command })
   const runCommand = (name: string, command: string) => guarded(() => S().newTab(project.id, name, { run: command }))
   const runWorkspace = (ws: Workspace) => guarded(() => void openWorkspace(project, ws, key, t), needsTrust(ws))
   const activeTab = project.tabs.find((x) => x.id === project.activeTabId)
@@ -113,6 +122,19 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
             <DropdownMenuShortcut>⌘T</DropdownMenuShortcut>
           </DropdownMenuItem>
           <DropdownMenuSeparator />
+          <DropdownMenuLabel>{t("agents")}</DropdownMenuLabel>
+          {agents.map(({ cmd, id }) => (
+            <DropdownMenuItem key={cmd} onSelect={() => startAgent(project.id, { cmd, id })}>
+              {agentName(id)}
+              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{cmd}</span>
+            </DropdownMenuItem>
+          ))}
+          {agents.length === 0 && (
+            <DropdownMenuItem disabled className="text-muted-foreground">
+              {t("noAgentCli")}
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuSeparator />
           {isRepo && (
             <>
               <DropdownMenuItem onSelect={() => setWorktree(true)}>
@@ -130,19 +152,6 @@ export function LaunchMenu({ project, isRepo }: { project: TerminalProject; isRe
             <IconLock className="h-4 w-4" aria-hidden />
             {t("newSecretsTab")}
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuLabel>{t("agents")}</DropdownMenuLabel>
-          {agents.map(({ cmd, id }) => (
-            <DropdownMenuItem key={cmd} onSelect={() => runAgent(agentName(id), cmd)}>
-              {agentName(id)}
-              <span className="ml-auto font-mono text-[11px] text-muted-foreground">{cmd}</span>
-            </DropdownMenuItem>
-          ))}
-          {agents.length === 0 && (
-            <DropdownMenuItem disabled className="text-muted-foreground">
-              {t("noAgentCli")}
-            </DropdownMenuItem>
-          )}
           <DropdownMenuSeparator />
           <DropdownMenuLabel>
             {t("projectCommands")}

@@ -41,16 +41,19 @@ type Tables = { connection: string; name: string }[]
 
 /**
  * The `@` picker. Files are completed one folder at a time (there is no index of every
- * path in a checkout), and the other three kinds are loaded once per opening and
- * filtered here.
+ * path in a checkout), and the other three kinds are loaded once per opening, on the
+ * first `@` typed, and filtered here. Not on open: reading every allowed database's
+ * schema opens connections, which a prompt with no `@` never needed.
  *
  * Tables are offered only for the connections this project already lets its agents
  * read: mentioning a table the agent cannot query would promise something the gate
  * then refuses.
  */
 export function useMentionSuggestions({
-  query, projectId, projectPath, paneId, connections,
+  active, query, projectId, projectPath, paneId, connections,
 }: {
+  /** An `@` is being typed; nothing loads until the first one. */
+  active: boolean
   query: string
   projectId: string
   projectPath: string
@@ -63,10 +66,14 @@ export function useMentionSuggestions({
   const [tables, setTables] = React.useState<Tables>([])
 
   const { dir: wantDir, prefix } = pathParts(query)
+  // Latches on: once the list has been wanted, it stays loaded for this opening.
+  // (State adjusted during render — React's documented alternative to a sync effect.)
+  const [wanted, setWanted] = React.useState(false)
+  if (active && !wanted) setWanted(true)
 
   // One listing per folder the user walks into.
   React.useEffect(() => {
-    if (!projectPath) return
+    if (!wanted || !projectPath) return
     let live = true
     terminalListDir(`${projectPath}/${wantDir}`.replace(/\/+$/, "")).then(
       (entries) => live && setDir({ path: wantDir, entries }),
@@ -75,9 +82,10 @@ export function useMentionSuggestions({
     return () => {
       live = false
     }
-  }, [projectPath, wantDir])
+  }, [wanted, projectPath, wantDir])
 
   React.useEffect(() => {
+    if (!wanted) return
     let live = true
     apiRequest<Collection[]>("GET", "/api/v1/api-client/collections").then(
       (cols) =>
@@ -94,11 +102,11 @@ export function useMentionSuggestions({
     return () => {
       live = false
     }
-  }, [])
+  }, [wanted])
 
   const connKey = connections.join(",")
   React.useEffect(() => {
-    if (!connKey) return
+    if (!wanted || !connKey) return
     let live = true
     Promise.all(
       connKey.split(",").map(async (id) => {
@@ -116,7 +124,7 @@ export function useMentionSuggestions({
     return () => {
       live = false
     }
-  }, [projectId, connKey])
+  }, [wanted, projectId, connKey])
 
   return React.useMemo(() => {
     const out: Suggestion[] = []
@@ -177,20 +185,38 @@ export function useMentionSuggestions({
   }, [paneId, query, prefix, dir, reqs, tables, projectId, connections, t])
 }
 
-/** The rows themselves: a plain list under the textarea, not a floating menu. */
-export function MentionList({ items, onPick }: { items: Suggestion[]; onPick: (s: Suggestion) => void }) {
+/**
+ * The rows themselves: a plain list under the textarea, not a floating menu. Focus stays
+ * in the textarea; ↑/↓ move `active` there and it points at a row by id
+ * (aria-activedescendant), the combobox pattern.
+ */
+export function MentionList({ items, onPick, active, idPrefix }: {
+  items: Suggestion[]
+  onPick: (s: Suggestion) => void
+  active: number
+  idPrefix: string
+}) {
   const t = useTranslations("Workspaces")
+  const list = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    list.current?.querySelector(`#${CSS.escape(`${idPrefix}-${active}`)}`)?.scrollIntoView({ block: "nearest" })
+  }, [active, idPrefix])
   if (items.length === 0) return <p className="text-[12px] text-muted-foreground">{t("mentionNone")}</p>
   return (
-    <div className="max-h-48 overflow-y-auto rounded-lg border border-border">
+    <div ref={list} id={`${idPrefix}-list`} role="listbox" aria-label={t("mentionHint")} className="max-h-48 overflow-y-auto rounded-lg border border-border">
       {items.map((s, i) => (
         <button
           key={s.key}
+          id={`${idPrefix}-${i}`}
           type="button"
+          role="option"
+          aria-selected={i === active}
+          tabIndex={-1}
           onClick={() => onPick(s)}
           className={cn(
             "flex w-full items-center gap-2 px-2 py-1.5 text-left text-[12px] transition-colors hover:bg-foreground/[0.05]",
             i > 0 && "border-t border-border",
+            i === active && "bg-foreground/[0.06]",
           )}
         >
           <s.icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />

@@ -18,7 +18,7 @@ import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 import { tabLeafIds } from "@/lib/terminal/layout"
 import { allDirPaths, buildChangesTree, statusKind, statusLetter, type TreeNode } from "@/lib/terminal/changes-tree"
 import { ago, singleFlight } from "@/lib/terminal/util"
-import { typeInPane } from "@/lib/terminal/pane-input"
+import { typeInShell } from "@/lib/terminal/shell-pane"
 import { askAboutDiff } from "@/lib/terminal/ask-agent"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { openExternal } from "@/lib/desktop/external-links"
@@ -189,10 +189,15 @@ function useNow(active: boolean) {
   return now
 }
 
-/** Changes + commits of a project's repo; polled while the panel is on screen. */
-function useGit(path: string, visible: boolean) {
+/**
+ * Changes + commits of a project's repo; polled while the panel is on screen. The change
+ * list always (its count labels the Changes tab); log and branches only with `detail`,
+ * while the Changes or Commits tab is the one showing.
+ */
+function useGit(path: string, visible: boolean, detail: boolean) {
   const [changes, setChanges] = React.useState<GitChanges | null>(null)
-  const [commits, setCommits] = React.useState<GitCommit[]>([])
+  // null until the first read: "no commits" is an answer, not a loading state.
+  const [commits, setCommits] = React.useState<GitCommit[] | null>(null)
   const [branches, setBranches] = React.useState<string[]>([])
   const [branch, setBranch] = React.useState<string | null>(null)
   const [error, setError] = React.useState<string | null>(null)
@@ -204,8 +209,8 @@ function useGit(path: string, visible: boolean) {
     () =>
       Promise.all([
         run("changes", () => terminalGitChanges(path)),
-        run("commits", () => terminalGitCommits(path, COMMIT_COUNT)),
-        run("branches", () => terminalGitBranches(path)),
+        detail ? run("commits", () => terminalGitCommits(path, COMMIT_COUNT)) : undefined,
+        detail ? run("branches", () => terminalGitBranches(path)) : undefined,
       ]).then(
         ([c, log, br]) => {
           // `undefined` = that read's previous call is still in flight; keep what we have.
@@ -223,7 +228,7 @@ function useGit(path: string, visible: boolean) {
           setChanges(null)
         },
       ),
-    [path, run],
+    [path, run, detail],
   )
 
   React.useEffect(() => {
@@ -325,7 +330,7 @@ function PrPanel({ pr }: { pr: PullRequest }) {
   )
 }
 
-export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
+export function ChangesPanel({ project, visible, pr, activeFile, onChanges, onClose }: {
   project: TerminalProject
   /** False while the tool is in the background: stops the poll. */
   visible: boolean
@@ -333,6 +338,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   pr: PullRequest | null
   /** Absolute path of the open file tab, so the Files tree can follow it. */
   activeFile?: string
+  /** Each read of the folder's changes, and null once the panel stops reading, so the sidebar can skip its own. */
+  onChanges?: (path: string, changes: GitChanges | null) => void
   onClose: () => void
 }) {
   const t = useTranslations("Workspaces")
@@ -346,7 +353,16 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   // Folders start open — a changed-file list the user has to unfold is a list
   // they can't read — so only the ones they collapsed are tracked.
   const [collapsed, setCollapsed] = React.useState<Set<string>>(new Set())
-  const { changes, commits, branch, branches, error, refresh } = useGit(project.path, visible)
+  const { changes, commits, branch, branches, error, refresh } = useGit(
+    project.path,
+    visible,
+    tab === "changes" || tab === "commits",
+  )
+  React.useEffect(() => {
+    if (!changes || !onChanges) return
+    onChanges(project.path, changes)
+    return () => onChanges(project.path, null)
+  }, [changes, onChanges, project.path])
   // Only the button spins: a background poll that flickered the icon every five
   // seconds would read as something going wrong.
   const [spinning, setSpinning] = React.useState(false)
@@ -388,6 +404,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
     [project.path, confirm, t, refresh],
   )
 
+  // One git call for a whole section: twenty files an agent touched should not take twenty clicks.
+  const actAll = async (files: GitFile[], kind: "stage" | "unstage") => {
+    try {
+      const paths = files.map((f) => f.path)
+      await (kind === "stage" ? terminalGitStage(project.path, paths) : terminalGitUnstage(project.path, paths))
+      await refresh()
+    } catch (e) {
+      toast.error(errMsg(e))
+    }
+  }
+
   const toggle = React.useCallback((path: string) => {
     setCollapsed((c) => {
       const next = new Set(c)
@@ -399,11 +426,14 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
   // Opening a file goes through a pane, which is what resolves and launches the
   // editor; with no pane in the project the rows are plain text.
-  const paneId = React.useMemo(() => {
+  const leaves = React.useMemo(() => {
     const open = project.tabs.find((x) => x.id === project.activeTabId) ?? project.tabs[0]
-    const ids = open ? tabLeafIds(open) : []
-    return focusedId && ids.includes(focusedId) ? focusedId : ids[0] ?? null
-  }, [project, focusedId])
+    return open ? tabLeafIds(open) : []
+  }, [project])
+  const paneId = focusedId && leaves.includes(focusedId) ? focusedId : leaves[0] ?? null
+  // Checkpoints belong to agent panes, so Undo looks past a focused shell split.
+  const agents = useTerminalStore((s) => s.agents)
+  const agentPane = paneId && agents[paneId] ? paneId : leaves.find((id) => agents[id]) ?? paneId
 
   // A plain click opens the file in a tab; ⌘ (or ⌥) sends it to the external editor,
   // which needs a pane — that is the command that owns the system opener.
@@ -427,17 +457,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   // worktree every five seconds for a button nobody pressed.
   const [undoing, setUndoing] = React.useState(false)
   const undoTurn = React.useCallback(async () => {
-    if (!paneId) return
+    if (!agentPane) return
     setUndoing(true)
     try {
-      const [last] = await terminalCheckpoints(project.path, paneId)
+      const [last] = await terminalCheckpoints(project.path, agentPane)
       if (!last) {
         // No undo for two very different reasons; saying which is the difference
         // between "nothing happened yet" and "this folder never gets one".
-        toast.error((await terminalCheckpointTooBig(paneId).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
+        toast.error((await terminalCheckpointTooBig(agentPane).catch(() => false)) ? t("checkpointTooBig") : t("noCheckpoint"))
         return
       }
-      const p = await terminalCheckpointPreview(project.path, paneId, last.name)
+      const p = await terminalCheckpointPreview(project.path, agentPane, last.name)
       const ok = await confirm({
         title: t("undoTurn"),
         description: t("undoTurnBody", { changed: p.changed.length, deleted: p.deleted.length }),
@@ -446,19 +476,17 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
         destructive: true,
       })
       if (!ok) return
-      await terminalCheckpointRestore(project.path, paneId, last.name)
+      await terminalCheckpointRestore(project.path, agentPane, last.name)
       await refresh()
     } catch (e) {
       toast.error(errMsg(e))
     } finally {
       setUndoing(false)
     }
-  }, [paneId, project.path, confirm, t, refresh])
+  }, [agentPane, project.path, confirm, t, refresh])
 
-  /** Types `git switch <branch>` into the focused pane, without running it. */
-  const typeSwitch = (branch: string) => {
-    if (paneId) void typeInPane(paneId, `git switch ${branch}`)
-  }
+  /** Types `git switch <branch>` into a shell pane (never an agent's prompt), without running it. */
+  const typeSwitch = (branch: string) => typeInShell(leaves, `git switch ${branch}`)
 
   const count = changes?.files.length ?? 0
 
@@ -520,7 +548,7 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
             variant="ghost"
             size="icon"
             className="h-7 w-7"
-            disabled={!paneId || undoing}
+            disabled={!agentPane || undoing}
             onClick={() => void undoTurn()}
             aria-label={t("undoTurn")}
             title={t("undoTurn")}
@@ -556,7 +584,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
 
 
       {error ? (
-        <p className="p-4 text-[13px] text-muted-foreground">{t("notARepo")}</p>
+        // Only git's own "not a git repository" means that; a lock file or a timeout says what it is.
+        <p className="p-4 text-[13px] text-muted-foreground">{/not a git repository/i.test(error) ? t("notARepo") : error}</p>
       ) : tab === "changes" ? (
         <>
           <div className="flex h-7 shrink-0 items-center gap-2 border-b border-border px-2.5 text-[12px] text-muted-foreground">
@@ -566,7 +595,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
             </span>
           </div>
           <div role="tree" aria-label={t("changesTab")} className="min-h-0 flex-1 overflow-y-auto p-1">
-            {count === 0 ? (
+            {changes === null ? (
+              <p className="p-3 text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+            ) : count === 0 ? (
               <p className="p-3 text-[13px] text-muted-foreground">{t("noChanges")}</p>
             ) : (
               <>
@@ -575,9 +606,18 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
                   { key: "unstaged", nodes: unstagedTree, files: unstaged },
                 ].map(({ key, nodes, files }) => files.length > 0 && (
                   <React.Fragment key={key}>
-                    <p className="px-2 pb-0.5 pt-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
-                      {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
-                    </p>
+                    <div className="flex items-center gap-2 px-2 pb-0.5 pt-1.5">
+                      <p className="min-w-0 flex-1 truncate text-[11px] font-medium text-muted-foreground">
+                        {t(key === "staged" ? "stagedSection" : "unstagedSection", { count: files.length })}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void actAll(files, key === "staged" ? "unstage" : "stage")}
+                        className="shrink-0 rounded px-1 text-[11px] text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+                      >
+                        {t(key === "staged" ? "unstageAll" : "stageAll")}
+                      </button>
+                    </div>
                     <Tree nodes={nodes} depth={0} collapsed={collapsed} onToggle={toggle} onOpen={openFile} onAct={act} />
                   </React.Fragment>
                 ))}
@@ -591,7 +631,9 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
         </>
       ) : (
         <ul className="min-h-0 flex-1 overflow-y-auto p-1">
-          {commits.length === 0 ? (
+          {commits === null ? (
+            <p className="p-3 text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+          ) : commits.length === 0 ? (
             <p className="p-3 text-[13px] text-muted-foreground">{t("noCommits")}</p>
           ) : (
             commits.map((c) => (

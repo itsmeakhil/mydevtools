@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useShallow } from "zustand/react/shallow"
 import { useTranslations } from "use-intl"
 import { toast } from "sonner"
 import {
@@ -24,7 +25,7 @@ import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, projectView, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
-import { tabLeafIds } from "@/lib/terminal/layout"
+import { paneFolder, tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, pinnedFirst, tabStatus } from "@/lib/terminal/status"
 import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
 import { ChecksMenu } from "./checks-menu"
@@ -34,7 +35,7 @@ import {
   tildify,
   type Editor, type PaneRect,
 } from "@/lib/terminal/util"
-import { typeInPane } from "@/lib/terminal/pane-input"
+import { typeInShell } from "@/lib/terminal/shell-pane"
 import { startPromptQueue } from "@/lib/terminal/prompt-queue"
 import { openPromptBox } from "@/lib/terminal/prompt-open"
 import { onOpenTaskSheet } from "@/lib/terminal/task-open"
@@ -43,13 +44,13 @@ import { useCipherKey } from "@/lib/use-cipher-key"
 import {
   onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
   terminalWorktreeRemove, terminalWorktreeTeardown,
-  type PullRequest, type Worktree,
+  type GitChanges, type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
 import { agentName } from "@/lib/terminal/agents"
 import { useInstalledAgents } from "./use-installed-agents"
-import { LaunchMenu, openWorkspace } from "./launch-menu"
+import { LaunchMenu, openWorkspace, preferredAgent, startAgent } from "./launch-menu"
 import { TaskDialog } from "./task-dialog"
 import { TerminalSettings } from "./terminal-settings"
 import { ShortcutsDialog } from "./shortcuts-dialog"
@@ -66,6 +67,8 @@ const TOOL_PATH = "/app/workspaces"
 const showTab = (projectId: string, tab: TerminalTab) =>
   tab.file ? S().selectTab(projectId, tab.id) : S().focusTerminal(tabLeafIds(tab)[0])
 const GIT_POLL_MS = 5000
+/** Folders outside the open project are read every 6th tick (30 s). */
+const GIT_SLOW_EVERY = 6
 /** Two tasks touching one file is slow news; 30 s is soon enough to hear it. */
 const CONFLICT_POLL_MS = 30_000
 /** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
@@ -128,8 +131,14 @@ const sameGit = (a: GitInfo | undefined, b: GitInfo) =>
 
 /**
  * Branch and change counts per folder, keyed by path: a project's checkout and
- * each worktree task's own. On show/focus and every 5 s while visible.
+ * each worktree task's own. Every folder on show/focus; then the open project's
+ * every 5 s and the rest every 30 s, plus a folder at once when a pane in it
+ * stops running (an agent turn or a command just ended: the likely moment its
+ * files changed). The folder the Changes panel shows is left to the panel, which
+ * reads the same status every 5 s anyway and hands its counts over (`report`).
  *
+ * Each read is several git processes (status, two numstats, untracked counts),
+ * so polling every folder of every project at 5 s grew with the sidebar.
  * A worktree task has its own branch and its own diff, so one poll per project
  * could only ever show the project folder's. `singleFlight` per path is the
  * backpressure: while a folder's read is slow, its next ticks are skipped
@@ -139,23 +148,47 @@ function useGitInfo(visible: boolean) {
   const [git, setGit] = React.useState<Record<string, GitInfo>>({})
   const run = React.useMemo(() => singleFlight<string>(), [])
   const pathsKey = useTerminalStore((s) => gitPaths(s.projects).join("\n"))
+  const covered = React.useRef<string | null>(null)
+  const report = React.useCallback((path: string, c: GitChanges | null) => {
+    covered.current = c ? path : null
+    if (!c) return
+    setGit((g) => {
+      const info = { branch: g[path]?.branch ?? null, changed: c.files.length + c.truncated, added: c.added, deleted: c.deleted }
+      return sameGit(g[path], info) ? g : { ...g, [path]: info }
+    })
+  }, [])
   React.useEffect(() => {
     if (!visible) return
+    const read = (path: string) =>
+      run(path, () => terminalGitInfo(path, true))
+        .then((info) => {
+          if (!info) return // previous call for this folder still in flight
+          setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
+        })
+        .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
+    let n = 0
     const tick = () => {
-      for (const path of gitPaths(S().projects)) {
-        run(path, () => terminalGitInfo(path, true))
-          .then((info) => {
-            if (!info) return // previous call for this folder still in flight
-            setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
-          })
-          .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
-      }
+      const st = S()
+      const open = st.projects.filter((p) => p.id === st.activeProjectId)
+      if (n++ % GIT_SLOW_EVERY === 0) gitPaths(st.projects).forEach(read)
+      else gitPaths(open).filter((path) => path !== covered.current).forEach(read)
     }
     tick()
     const h = setInterval(tick, GIT_POLL_MS)
-    return () => clearInterval(h)
+    const off = useTerminalStore.subscribe((s, prev) => {
+      if (s.runningSince === prev.runningSince) return
+      for (const id of Object.keys(prev.runningSince)) {
+        if (id in s.runningSince) continue
+        const path = paneFolder(s.projects, id)
+        if (path) void read(path)
+      }
+    })
+    return () => {
+      clearInterval(h)
+      off()
+    }
   }, [visible, pathsKey, run])
-  return git
+  return { git, report }
 }
 
 /**
@@ -238,9 +271,10 @@ const MERGE_METHODS = [["merge", "mergeCommit"], ["squash", "squashMerge"], ["re
  * each item types its command into the pane, so a merge or a push is still the user's keystroke.
  * PR items need `gh`; plain git ones do not, so the menu stays even without it.
  */
-function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
+function GitMenu({ gh, leaves, worktree, pinned, onPin, onArchive }: {
   gh: { available: boolean; pr: PullRequest | null } | null
-  paneId: string | undefined
+  /** The active tab's panes; commands go to a shell among them, never an agent's prompt. */
+  leaves: string[]
   /** The active tab is a worktree task, so it can be archived (closed, checkout offered up). */
   worktree: boolean
   /** Task tabs only: whether this one is pinned, and the toggle. */
@@ -249,10 +283,10 @@ function GitMenu({ gh, paneId, worktree, pinned, onPin, onArchive }: {
   onArchive: () => void
 }) {
   const t = useTranslations("Workspaces")
-  if (!paneId) return null
+  if (!leaves.length) return null
   const pr = gh?.pr ?? null
   const open = pr?.state === "OPEN"
-  const type = (command: string) => void typeInPane(paneId, command)
+  const type = (command: string) => typeInShell(leaves, command)
   const primary = open
     ? { label: `${t("mergePr")} (${t("mergeCommit")})`, Icon: IconGitMerge, run: () => type("gh pr merge --merge") }
     : gh?.available
@@ -489,7 +523,11 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
 }) {
   const t = useTranslations("Workspaces")
   const changesOpen = useTerminalStore((s) => s.prefs.changesPanel)
-  const statuses = useTerminalStore((s) => s.statuses)
+  // Each tab's rolled-up status, compared tab by tab: a pane changing state re-renders
+  // the bar only when its tab's dot changes.
+  const rolls = useTerminalStore(
+    useShallow((s) => Object.fromEntries(project.tabs.map((tab) => [tab.id, tabStatus(tab, s.statuses)]))),
+  )
   const dirtyFiles = useTerminalStore((s) => s.dirtyFiles)
   const [editing, setEditing] = React.useState<string | null>(null)
   const [draft, setDraft] = React.useState("")
@@ -538,7 +576,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           <OpenInButton folder={tabFolder} paneId={anyPane} />
           <GitMenu
             gh={gh}
-            paneId={anyPane}
+            leaves={activeTab ? tabLeafIds(activeTab) : []}
             worktree={!!activeTab?.worktree}
             pinned={activeTab?.task?.pinned === true}
             onPin={activeTab?.task ? (on) => S().setTaskPinned(project.id, activeTab.id, on) : undefined}
@@ -569,7 +607,7 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
           {shownTabs.map((tab, i) => {
             const active = tab.id === project.activeTabId
             // Blocked outranks finished when a tab has both; running needs no chip here.
-            const roll = tabStatus(tab, statuses)
+            const roll = rolls[tab.id]
             const attention = roll === "waiting" || roll === "done" ? roll : null
             return (
               <div
@@ -682,9 +720,11 @@ function TabBar({ project, isRepo, gh, onWorktreeClosed }: {
 const shortcutsBlocked = (el: HTMLElement | null) =>
   isForeignEditable(el) || !!document.querySelector('[role="dialog"], [role="alertdialog"]')
 
-function Empty({ message, action, onAction, secondary, icon: Icon }: {
+function Empty({ message, action, onAction, secondary, extra, icon: Icon }: {
   message: string; action: string; onAction: () => void; icon: React.ElementType
   secondary?: { label: string; icon: React.ElementType; onClick: () => void }
+  /** More choices after the buttons, e.g. the full "+" menu. */
+  extra?: React.ReactNode
 }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center">
@@ -698,6 +738,7 @@ function Empty({ message, action, onAction, secondary, icon: Icon }: {
             {secondary.label}
           </Button>
         )}
+        {extra}
       </div>
     </div>
   )
@@ -707,14 +748,19 @@ export function TerminalLayout() {
   const t = useTranslations("Workspaces")
   const { confirm, dialog } = useConfirm()
   const projects = useTerminalStore((s) => s.projects)
-  const statuses = useTerminalStore((s) => s.statuses)
   const focusedId = useTerminalStore((s) => s.focusedTerminalId)
+  const loaded = useTerminalStore((s) => s.loaded)
+  const loadError = useTerminalStore((s) => s.loadError)
   const activeProjectId = useTerminalStore((s) => s.activeProjectId)
   const toolActive = useTabStore((s) => s.activeTabPath === TOOL_PATH)
   const agents = useInstalledAgents()
+  // Read by the ⌘⇧T handler, which is bound once per tool visit rather than per probe answer.
+  const agentsRef = React.useRef(agents)
+  React.useEffect(() => {
+    agentsRef.current = agents
+  }, [agents])
   const windowFocused = useWindowFocused()
   const home = useHomeDir()
-  const cwds = useTerminalStore((s) => s.cwds)
   const changesPref = useTerminalStore((s) => s.prefs.changesPanel)
   const isMobile = useIsMobile()
   // The panel is a third column: on a phone there is no room for one, and the
@@ -731,7 +777,7 @@ export function TerminalLayout() {
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
   const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
-  const git = useGitInfo(toolActive && windowFocused)
+  const { git, report: reportChanges } = useGitInfo(toolActive && windowFocused)
   const conflicts = useConflicts(toolActive && windowFocused)
   // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
   const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
@@ -760,7 +806,9 @@ export function TerminalLayout() {
   // Tell Rust which pane the user is looking at (suppresses its notification and clears waiting).
   // Re-sent when that pane turns waiting, because the user is already looking at it.
   const viewing = toolActive && windowFocused && focusedId && activeLeaves.includes(focusedId) ? focusedId : null
-  const viewingWaiting = viewing ? needsAttention(statuses[viewing]) : false
+  // Narrow selectors: the layout re-renders when this one pane's state flips, not on
+  // every status change or `cd` in any pane.
+  const viewingWaiting = useTerminalStore((s) => (viewing ? needsAttention(s.statuses[viewing]) : false))
   React.useEffect(() => {
     terminalSetViewing(viewing).catch(() => {}) // best effort: only affects notifications
   }, [viewing, viewingWaiting])
@@ -824,11 +872,12 @@ export function TerminalLayout() {
       const st = S()
       const p = st.projects.find((x) => x.id === st.activeProjectId) ?? st.projects[0]
       const focused = st.focusedTerminalId
-      const tabIdx = p ? p.tabs.findIndex((x) => x.id === p.activeTabId) : -1
       if (typeof action === "object") {
         if ("tab" in action) {
-          const i = p ? tabIndexFor(action.tab, p.tabs.length) : null
-          if (p && i !== null) showTab(p.id, p.tabs[i])
+          // Pinned tasks lead on screen, so ⌘1 is the first tab the user sees.
+          const shown = p ? pinnedFirst(p.tabs) : []
+          const i = p ? tabIndexFor(action.tab, shown.length) : null
+          if (p && i !== null) showTab(p.id, shown[i])
         } else if (focused) {
           const ids = visibleLeaves()
           const id = ids.includes(focused) ? neighborPane(paneRects(ids), focused, action.focus) : null
@@ -865,8 +914,10 @@ export function TerminalLayout() {
         case "nextTab":
         case "prevTab": {
           if (!p || p.tabs.length < 2) return
-          const n = p.tabs.length
-          const next = p.tabs[(tabIdx + (action === "nextTab" ? 1 : n - 1) + n) % n]
+          const shown = pinnedFirst(p.tabs)
+          const n = shown.length
+          const at = shown.findIndex((x) => x.id === p.activeTabId)
+          const next = shown[(at + (action === "nextTab" ? 1 : n - 1) + n) % n]
           showTab(p.id, next)
           break
         }
@@ -874,6 +925,11 @@ export function TerminalLayout() {
           const id = nextWaiting(needsYou(st.projects, st.statuses).map((i) => i.terminalId), focused)
           if (!id) return
           st.focusTerminal(id)
+          break
+        }
+        case "agentTab": {
+          const agent = preferredAgent(agentsRef.current, st.prefs.lastAgent)
+          if (p && agent) startAgent(p.id, agent)
           break
         }
       }
@@ -932,7 +988,7 @@ export function TerminalLayout() {
           : []),
         ...agents.map(({ cmd, id }) => ({
           id: `terminal-start-${cmd}`, title: t("startAgent", { agent: agentName(id) }), Icon: IconTerminal2,
-          run: withProject((p) => S().newTab(p.id, agentName(id), { run: cmd })),
+          run: withProject((p) => startAgent(p.id, { cmd, id })),
         })),
         { id: "terminal-split-right", title: t("splitRight"), hint: "⌘D", Icon: IconLayoutColumns,
           run: () => { const f = visibleFocus(); if (f) S().split(f, "row") } },
@@ -1013,8 +1069,11 @@ export function TerminalLayout() {
     },
     [confirm, t, view, guarded],
   )
+  const lastAgent = useTerminalStore((s) => s.prefs.lastAgent)
+  const emptyAgent = preferredAgent(agents, lastAgent)
   // Status bar follows the focused pane's directory (OSC 7); the project folder until the shell reports one.
-  const shownPath = (focusedId && activeLeaves.includes(focusedId) && cwds[focusedId]) || project?.path || ""
+  const focusedCwd = useTerminalStore((s) => (focusedId ? s.cwds[focusedId] : undefined))
+  const shownPath = (focusedId && activeLeaves.includes(focusedId) && focusedCwd) || project?.path || ""
 
   return (
     <CloseGuardContext.Provider value={guardClose}>
@@ -1037,7 +1096,12 @@ export function TerminalLayout() {
       }
     >
       <div className="flex h-full min-h-0 min-w-0 flex-col">
-        {!project ? (
+        {!project && loadError ? (
+          // Nothing is saved until a load succeeds, so a project added now would not stick.
+          <Empty icon={IconTerminal2} message={`${t("loadFailed")} ${loadError}`} action={t("retry")} onAction={() => void S().load()} />
+        ) : !project && !loaded ? (
+          <p className="flex flex-1 items-center justify-center text-[13px] text-muted-foreground">{t("fileLoading")}</p>
+        ) : !project ? (
           <Empty icon={IconTerminal2} message={t("noProjects")} action={t("addProject")} onAction={addProject} secondary={openHome} />
         ) : (
           <>
@@ -1053,6 +1117,14 @@ export function TerminalLayout() {
                     message={t("noTabs")}
                     action={t("newTab")}
                     onAction={() => S().newTab(project.id, t("untitledTab", { n: nextTabNumber(project) }))}
+                    // The tab bar (and its "+" menu) is hidden with no tabs, so its choices live here:
+                    // the agent most likely wanted, then everything else.
+                    secondary={emptyAgent ? {
+                      label: t("startAgent", { agent: agentName(emptyAgent.id) }),
+                      icon: IconTerminal2,
+                      onClick: () => startAgent(project.id, emptyAgent),
+                    } : undefined}
+                    extra={<LaunchMenu project={project} isRepo={!!info?.branch} />}
                   />
                 </div>
               )}
@@ -1093,6 +1165,7 @@ export function TerminalLayout() {
                     visible={toolActive && windowFocused}
                     pr={gh?.pr ?? null}
                     activeFile={activeTab?.file}
+                    onChanges={reportChanges}
                     onClose={() => S().setPrefs({ changesPanel: false })}
                   />
                 </ResizablePanel>

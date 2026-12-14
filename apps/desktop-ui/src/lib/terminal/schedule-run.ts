@@ -64,6 +64,8 @@ async function open(s: Schedule, key: CryptoKey | null, say: Say): Promise<void>
 function beat(s: Schedule): void {
   if (!s.pane || !s.prompt) return
   if (!livePanes(S().projects).has(s.pane)) return S().removeSchedule(s.id)
+  // The agent quit and left a shell: typing the prompt there would run it as a command.
+  if (!S().agents[s.pane]) return
   if (!sendable(S().statuses[s.pane])) return
   // Logged as a run only once the pane took it; a refused write says so instead.
   submitToPane(s.pane, s.prompt).then(

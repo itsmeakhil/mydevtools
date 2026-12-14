@@ -2,6 +2,33 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.7] — 2026-12-14
+
+Workspaces is the focus: agents start in one keystroke, commands always land in a shell, and the sidebar stops re-rendering and re-polling the whole tree. Password Manager gets its grid view back.
+
+### Added
+
+- **Workspaces**: agents lead the "+" menu, ⌘⇧T opens a tab on the last-used agent, and a project with no tabs offers "Start \<agent\>".
+- **Workspaces**: Stage all / Unstage all on each Changes section header.
+- **Workspaces**: the @-mention list and search results work from the keyboard (↑/↓, Enter/Tab), and search says "Searching…" while it runs.
+- **Password Manager**: the grid view is back on desktop, next to the sort control. The choice is remembered; the list with its detail panel stays the default.
+
+### Fixed
+
+- **Workspaces**: a prompt meant for an agent is never run as a shell command — repeating a prompt only targets agent panes, and a pane whose agent quit is skipped.
+- **Workspaces**: the Git menu and branch switch type into a shell pane, splitting one off when every pane is an agent.
+- **Workspaces**: ⌘K opens the command palette from a terminal (Clear moves to ⌘⇧K); ⌘1–9 and ⌘⇧[ ] follow the on-screen tab order.
+- **Workspaces**: unsent prompt and New task drafts survive, a second queued prompt is appended instead of replacing the first, and "Changed on disk" offers Overwrite.
+- **Workspaces**: projects that fail to load show a Try again panel instead of an empty sidebar.
+- **Sidebar**: labels in the collapsed rail appear at once instead of after about a second.
+- The resume banner sits under the terminal instead of covering the prompt.
+
+### Performance
+
+- **Workspaces**: git reads are tiered — the open project's folders every 5 s, the rest every 30 s, and any folder the moment a pane in it stops running. The Changes panel hands its counts to the sidebar instead of both reading the same folder.
+- **Workspaces**: a pane change re-renders only what it touches; project rows, split panes and the tab bar read their own state, and the prompt box loads files, requests and schemas on the first `@` rather than on open.
+- **Sidebar**: rows take stable callbacks, so memoized rows really skip.
+
 ## [0.2.6] — 2026-12-11
 
 JSON Studio replaces the JSON Formatter and JSON Visualizer; Tasks and Password Manager now work from the keyboard, with a list and a detail panel; Notes gains a Trash. The API client says why a request failed, and Environment Manager and API Keys no longer lose or quietly change what you typed.

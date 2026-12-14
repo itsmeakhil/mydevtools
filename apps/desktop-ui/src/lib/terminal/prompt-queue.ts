@@ -13,7 +13,7 @@ import { submitToPane } from "./pane-input"
 import type { TermStatus } from "./status"
 import { useTerminalStore, type TerminalProject } from "@/store/terminal-store"
 
-/** Pane id → the text waiting for it. One prompt per pane: a second replaces the first. */
+/** Pane id → the text waiting for it. One message per pane: a second prompt is appended to it. */
 export type PromptQueue = Record<string, string>
 
 /** A pane takes a prompt when it is between turns: idle (no status at all) or done. */
@@ -59,9 +59,13 @@ export function onQueueChange(f: () => void): () => void {
 
 export const queuedFor = (paneId: string): string | undefined => queue[paneId]
 
-/** Holds `text` for `paneId`, replacing anything already waiting for it. */
+/**
+ * Holds `text` for `paneId`. A prompt already waiting keeps its place and this one follows
+ * it in the same message, so queueing twice never drops what was queued first.
+ */
 export function queuePrompt(paneId: string, text: string) {
-  queue = { ...queue, [paneId]: text }
+  const before = queue[paneId]
+  queue = { ...queue, [paneId]: before ? `${before}\n\n${text}` : text }
   announce()
   // The pane may already be between turns (it finished while the box was open).
   flush()

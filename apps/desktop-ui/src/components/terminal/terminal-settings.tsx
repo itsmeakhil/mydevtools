@@ -100,9 +100,14 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
   const project = useTerminalStore((s) => s.projects.find((p) => p.id === s.activeProjectId) ?? s.projects[0])
   const st = useTerminalStore.getState
   const num = (n: number) => new Intl.NumberFormat(locale).format(n)
-  // Font name commits on blur/Enter so every keystroke doesn't re-render all panes.
+  // Font name commits on blur/Enter so every keystroke doesn't re-render all panes, and on
+  // close: Esc or ✕ unmounts the field without a blur, which used to drop the typed name.
   const [font, setFont] = React.useState(prefs.fontFamily)
-  const commitFont = () => st().setPrefs({ fontFamily: font })
+  const commitFont = () => font !== st().prefs.fontFamily && st().setPrefs({ fontFamily: font })
+  const setOpen = (o: boolean) => {
+    if (!o) commitFont()
+    onOpenChange(o)
+  }
   const { confirm, dialog: confirmDialog } = useConfirm()
 
   // Writing into someone's repo, so the exact paths are on screen before anything is written.
@@ -124,7 +129,7 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("settings")}</DialogTitle>
@@ -245,10 +250,12 @@ export function TerminalSettings({ open, onOpenChange }: { open: boolean; onOpen
               size="sm"
               className="justify-self-start"
               onClick={() =>
-                terminalMcpConfig().then(
-                  (json) => navigator.clipboard.writeText(json).then(() => toast.success(t("copiedMcpConfig"))),
-                  (e) => toast.error(e instanceof Error ? e.message : String(e)),
-                )
+                terminalMcpConfig()
+                  .then((json) => navigator.clipboard.writeText(json))
+                  .then(
+                    () => toast.success(t("copiedMcpConfig")),
+                    (e) => toast.error(e instanceof Error ? e.message : String(e)),
+                  )
               }
             >
               {t("copyMcpConfig")}

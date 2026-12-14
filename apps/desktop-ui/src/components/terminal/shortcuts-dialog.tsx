@@ -8,6 +8,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
   const t = useTranslations("Workspaces")
   const rows: [string, string][] = [
     ["⌘T", t("newTab")],
+    ["⌘⇧T", t("newAgentTab")],
     ["⌘D", t("splitRight")],
     ["⌘⇧D", t("splitDown")],
     ["⌘W", t("closePane")],
@@ -19,7 +20,7 @@ export function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenC
     ["⌘⇧G", t("changesPanel")],
     ["⌘⇧P", t("promptTitle")],
     ["⌘F", t("find")],
-    ["⌘K", t("clear")],
+    ["⌘⇧K", t("clear")],
     ["⌘↑  ⌘↓", t("scPromptJump")],
     ["⌘⇧↑  ⌘⇧↓", t("scFailedJump")],
     ["⌘⇧C", t("copyLastOutput")],

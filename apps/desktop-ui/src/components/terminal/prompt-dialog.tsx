@@ -24,7 +24,7 @@ import { terminalLabel } from "./terminal-sidebar"
  * and a prompt sent to a shell is a command nobody reviewed.
  */
 export function PromptDialog({
-  open, onOpenChange, paneId, initialText,
+  open, onOpenChange, paneId, initialText, onDraftChange,
 }: {
   open: boolean
   onOpenChange: (o: boolean) => void
@@ -32,6 +32,8 @@ export function PromptDialog({
   paneId?: string
   /** Text to start from, when a tool built a question for the user to check and send. */
   initialText?: string
+  /** Every edit of the text, and "" once it is sent, so a closed box can reopen with the draft. */
+  onDraftChange?: (text: string) => void
 }) {
   const t = useTranslations("Workspaces")
   const projects = useTerminalStore((s) => s.projects)
@@ -63,7 +65,11 @@ export function PromptDialog({
   // What the user picked, if anything; the target itself is derived, so a pane that
   // closes while the box is open falls back rather than leaving a dead selection.
   const [picked, setPicked] = React.useState("")
-  const [text, setText] = React.useState(initialText ?? "")
+  const [text, setTextState] = React.useState(initialText ?? "")
+  const setText = (v: string) => {
+    setTextState(v)
+    onDraftChange?.(v)
+  }
   // Re-render when the queue changes, so "waiting" turns back into "send" once it goes out.
   const [, bump] = React.useReducer((n: number) => n + 1, 0)
   React.useEffect(() => onQueueChange(bump), [])
@@ -87,6 +93,7 @@ export function PromptDialog({
   const box = React.useRef<HTMLTextAreaElement>(null)
   const mention = activeMention(text, caret)
   const suggestions = useMentionSuggestions({
+    active: mention !== null,
     query: mention?.query ?? "",
     projectId: chosen?.projectId ?? "",
     projectPath: chosen?.path ?? "",
@@ -106,6 +113,13 @@ export function PromptDialog({
   }
 
   const track = (e: React.SyntheticEvent<HTMLTextAreaElement>) => setCaret(e.currentTarget.selectionStart ?? 0)
+
+  // The highlighted suggestion; back to the first whenever the query changes.
+  const listId = React.useId()
+  const [sel, setSel] = React.useState({ q: "", i: 0 })
+  const q = mention?.query ?? ""
+  const activeIndex = sel.q === q ? Math.min(sel.i, Math.max(0, suggestions.length - 1)) : 0
+  const listOpen = !!mention && suggestions.length > 0
 
   const send = async () => {
     if (!chosen || !text.trim()) return
@@ -160,6 +174,10 @@ export function PromptDialog({
               onSelect={track}
               onClick={track}
               aria-label={t("promptTitle")}
+              role="combobox"
+              aria-expanded={listOpen}
+              aria-controls={listOpen ? `${listId}-list` : undefined}
+              aria-activedescendant={listOpen ? `${listId}-${activeIndex}` : undefined}
               placeholder={t("promptPlaceholder")}
               rows={6}
               onKeyDown={(e) => {
@@ -168,16 +186,21 @@ export function PromptDialog({
                   void send()
                   return
                 }
-                // Tab takes the first match, the way a shell completes a path.
-                if (e.key === "Tab" && mention && suggestions.length > 0) {
+                if (!listOpen) return
+                // ↑/↓ walk the list; Enter or Tab (the way a shell completes a path) takes the highlighted row.
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                   e.preventDefault()
-                  void pick(suggestions[0])
+                  const n = suggestions.length
+                  setSel({ q, i: (activeIndex + (e.key === "ArrowDown" ? 1 : n - 1)) % n })
+                } else if ((e.key === "Enter" && !e.shiftKey) || e.key === "Tab") {
+                  e.preventDefault()
+                  void pick(suggestions[activeIndex])
                 }
               }}
               className="text-[13px]"
             />
             {mention ? (
-              <MentionList items={suggestions} onPick={(s) => void pick(s)} />
+              <MentionList items={suggestions} onPick={(s) => void pick(s)} active={activeIndex} idPrefix={listId} />
             ) : (
               <p className="text-[12px] text-muted-foreground">{t("mentionHint")}</p>
             )}
