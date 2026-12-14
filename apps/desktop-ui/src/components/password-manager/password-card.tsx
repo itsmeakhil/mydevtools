@@ -27,6 +27,8 @@ interface PasswordCardProps {
     onCopy: (text: string, type?: "Password" | "Username" | "TOTP") => void
     onDelete: (id: string) => void
     onEdit: (entry: PasswordEntry) => void
+    /** Desktop grid: marks the entry the keyboard shortcuts act on. */
+    selected?: boolean
 }
 
 export function PasswordCard({
@@ -36,7 +38,8 @@ export function PasswordCard({
     onToggleVisibility,
     onCopy,
     onDelete,
-    onEdit
+    onEdit,
+    selected = false,
 }: PasswordCardProps) {
     const t = useTranslations("PasswordManager.card")
     const tList = useTranslations("PasswordManager.list")
@@ -60,8 +63,14 @@ export function PasswordCard({
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className="h-full"
+            data-entry-id={entry.id}
         >
-            <Card className="group h-full flex flex-col rounded-xl border-border bg-card shadow-elev-1 overflow-hidden relative">
+            <Card
+                className={cn(
+                    "group h-full flex flex-col rounded-xl border-border bg-card shadow-elev-1 overflow-hidden relative",
+                    selected && "ring-2 ring-primary/60"
+                )}
+            >
                 <CardHeader className="p-4 pb-3 relative space-y-3">
                     <div className="flex justify-between items-start">
                         <div className="flex items-center gap-3 overflow-hidden">

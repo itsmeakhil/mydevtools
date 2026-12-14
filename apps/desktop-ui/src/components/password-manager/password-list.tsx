@@ -48,6 +48,7 @@ type QuickFilter = "all" | "favorites" | "weak" | "reused" | "old" | "no-url" | 
 
 const TOOL_PATH = "/app/password-manager"
 const SORT_KEY = "password-manager-sort"
+const VIEW_KEY = "password-manager-view"
 
 const overlayOpen = () =>
     !!document.querySelector('[role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]:not([data-vault-list])')
@@ -84,7 +85,15 @@ export function PasswordList() {
         window.localStorage.setItem(SORT_KEY, v)
     }
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid") // mobile only
-    const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set()) // mobile only
+    const [desktopView, setDesktopViewState] = useState<"grid" | "list">(() => {
+        const saved = typeof window !== "undefined" ? window.localStorage.getItem(VIEW_KEY) : null
+        return saved === "grid" ? "grid" : "list"
+    })
+    const setDesktopView = (v: "grid" | "list") => {
+        setDesktopViewState(v)
+        window.localStorage.setItem(VIEW_KEY, v)
+    }
+    const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set())
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [editingId, setEditingId] = useState<string | null>(null)
     const [addOpen, setAddOpen] = useState(false)
@@ -92,7 +101,7 @@ export function PasswordList() {
     const [breachDialogOpen, setBreachDialogOpen] = useState(false)
     const [shortcutsOpen, setShortcutsOpen] = useState(false)
     const [pendingDelete, setPendingDelete] = useState<PasswordEntry | null>(null)
-    const [mobileEditing, setMobileEditing] = useState<PasswordEntry | null>(null)
+    const [cardEditing, setCardEditing] = useState<PasswordEntry | null>(null)
 
     // ----- Derived: one strength score per entry, computed once per change -----
     const scores = useMemo(() => {
@@ -246,10 +255,10 @@ export function PasswordList() {
     }
 
     // ----- Keyboard (desktop list) -----
-    const keys = useRef({ filtered, current, editing, searchTerm, isMobile, toolActive })
+    const keys = useRef({ filtered, current, editing, searchTerm, isMobile, toolActive, desktopView })
     const acts = useRef({ copy, copyTotp, openSite, lock, select, toggleFavorite: actions.toggleFavorite })
     useLayoutEffect(() => {
-        keys.current = { filtered, current, editing, searchTerm, isMobile, toolActive }
+        keys.current = { filtered, current, editing, searchTerm, isMobile, toolActive, desktopView }
         acts.current = { copy, copyTotp, openSite, lock, select, toggleFavorite: actions.toggleFavorite }
     })
 
@@ -321,7 +330,8 @@ export function PasswordList() {
                 case "enter":
                     if (!cur) return
                     handled()
-                    return setEditingId(cur.id)
+                    // No detail panel in grid view — edit opens the dialog instead.
+                    return k.desktopView === "grid" ? setCardEditing(cur) : setEditingId(cur.id)
                 case "f":
                     if (!cur) return
                     handled()
@@ -438,8 +448,8 @@ export function PasswordList() {
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-            {mobileEditing && (
-                <EditPasswordDialog entry={mobileEditing} open onOpenChange={(open) => !open && setMobileEditing(null)} />
+            {cardEditing && (
+                <EditPasswordDialog entry={cardEditing} open onOpenChange={(open) => !open && setCardEditing(null)} />
             )}
         </>
     )
@@ -494,6 +504,30 @@ export function PasswordList() {
                 <SelectItem value="strength">{t("sortStrength")}</SelectItem>
             </SelectContent>
         </Select>
+    )
+
+    const viewToggle = (value: "grid" | "list", onChange: (v: "grid" | "list") => void, compact = false) => (
+        <div className="flex items-center gap-0.5 rounded-lg p-0.5 bg-foreground/[0.05]">
+            {(["grid", "list"] as const).map((mode) => (
+                <Button
+                    key={mode}
+                    variant="ghost"
+                    size="icon"
+                    className={cn(
+                        "rounded-md",
+                        compact ? "h-7 w-7" : "h-8 w-8",
+                        value === mode ? "bg-card text-foreground shadow-elev-1 hover:bg-card" : "text-muted-foreground hover:text-foreground"
+                    )}
+                    onClick={() => onChange(mode)}
+                    aria-label={mode === "grid" ? t("gridViewAria") : t("listViewAria")}
+                    aria-pressed={value === mode}
+                >
+                    {mode === "grid"
+                        ? <LayoutGrid className={compact ? "h-3.5 w-3.5" : "h-4.5 w-4.5"} />
+                        : <List className={compact ? "h-3.5 w-3.5" : "h-4.5 w-4.5"} />}
+                </Button>
+            ))}
+        </div>
     )
 
     const breachBadge = breached.size > 0 && (
@@ -552,23 +586,7 @@ export function PasswordList() {
                                     </Button>
                                 )}
                             </div>
-                            <div className="flex items-center gap-0.5 rounded-lg p-0.5 bg-foreground/[0.05]">
-                                {(["grid", "list"] as const).map((mode) => (
-                                    <Button
-                                        key={mode}
-                                        variant="ghost"
-                                        size="icon"
-                                        className={cn(
-                                            "h-8 w-8 rounded-md",
-                                            viewMode === mode ? "bg-card text-foreground shadow-elev-1 hover:bg-card" : "text-muted-foreground hover:text-foreground"
-                                        )}
-                                        onClick={() => setViewMode(mode)}
-                                        aria-label={mode === "grid" ? t("gridViewAria") : t("listViewAria")}
-                                    >
-                                        {mode === "grid" ? <LayoutGrid className="h-4.5 w-4.5" /> : <List className="h-4.5 w-4.5" />}
-                                    </Button>
-                                ))}
-                            </div>
+                            {viewToggle(viewMode, setViewMode)}
                             <DropdownMenu>
                                 <DropdownMenuTrigger asChild>
                                     <Button variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground/80" aria-label={t("more")}>
@@ -643,6 +661,7 @@ export function PasswordList() {
                             )}
                         </div>
                         {sortSelect}
+                        {viewToggle(desktopView, setDesktopView, true)}
                         <Button
                             variant="ghost"
                             size="sm"
@@ -711,7 +730,7 @@ export function PasswordList() {
                                             onToggleVisibility={toggleVisibility}
                                             onCopy={copy}
                                             onDelete={(id) => setPendingDelete(passwords.find((p) => p.id === id) ?? null)}
-                                            onEdit={setMobileEditing}
+                                            onEdit={setCardEditing}
                                         />
                                     ))}
                                     {/* sentinel — callback ref re-attaches when view mode changes */}
@@ -725,7 +744,7 @@ export function PasswordList() {
                                             entry={entry}
                                             onCopy={(text) => copy(text)}
                                             onDelete={(id) => setPendingDelete(passwords.find((p) => p.id === id) ?? null)}
-                                            onEdit={setMobileEditing}
+                                            onEdit={setCardEditing}
                                             onToggleVisibility={toggleVisibility}
                                             isVisible={visiblePasswords.has(entry.id)}
                                         />
@@ -738,6 +757,29 @@ export function PasswordList() {
                                     <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                                 </div>
                             )}
+                        </div>
+                    )
+                ) : desktopView === "grid" ? (
+                    filtered.length === 0 ? (
+                        <p className="py-12 px-4 text-center text-sm text-muted-foreground">{t("noResults", { query: searchTerm })}</p>
+                    ) : (
+                        /* ponytail: renders every card; fine to a few thousand entries, virtualise past that. */
+                        <div className="flex-1 min-h-0 overflow-y-auto pb-4">
+                            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                                {filtered.map((entry) => (
+                                    <PasswordCard
+                                        key={entry.id}
+                                        entry={entry}
+                                        selected={entry.id === current?.id}
+                                        isVisible={visiblePasswords.has(entry.id)}
+                                        isReused={reused.has(entry.id)}
+                                        onToggleVisibility={toggleVisibility}
+                                        onCopy={copy}
+                                        onDelete={(id) => setPendingDelete(passwords.find((p) => p.id === id) ?? null)}
+                                        onEdit={setCardEditing}
+                                    />
+                                ))}
+                            </div>
                         </div>
                     )
                 ) : (
