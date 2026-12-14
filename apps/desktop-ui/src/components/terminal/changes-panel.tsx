@@ -330,7 +330,7 @@ function PrPanel({ pr }: { pr: PullRequest }) {
   )
 }
 
-export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
+export function ChangesPanel({ project, visible, pr, activeFile, onChanges, onClose }: {
   project: TerminalProject
   /** False while the tool is in the background: stops the poll. */
   visible: boolean
@@ -338,6 +338,8 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
   pr: PullRequest | null
   /** Absolute path of the open file tab, so the Files tree can follow it. */
   activeFile?: string
+  /** Each read of the folder's changes, and null once the panel stops reading, so the sidebar can skip its own. */
+  onChanges?: (path: string, changes: GitChanges | null) => void
   onClose: () => void
 }) {
   const t = useTranslations("Workspaces")
@@ -356,6 +358,11 @@ export function ChangesPanel({ project, visible, pr, activeFile, onClose }: {
     visible,
     tab === "changes" || tab === "commits",
   )
+  React.useEffect(() => {
+    if (!changes || !onChanges) return
+    onChanges(project.path, changes)
+    return () => onChanges(project.path, null)
+  }, [changes, onChanges, project.path])
   // Only the button spins: a background poll that flickered the icon every five
   // seconds would read as something going wrong.
   const [spinning, setSpinning] = React.useState(false)

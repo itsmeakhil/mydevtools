@@ -25,7 +25,7 @@ import { useAppIcons } from "@/hooks/use-app-icon"
 import { useConfirm } from "@/components/confirm-dialog"
 import { useTabStore } from "@/store/tab-store"
 import { nextTabNumber, projectView, useTerminalStore, withHelpers, type TerminalProject, type TerminalTab } from "@/store/terminal-store"
-import { tabLeafIds } from "@/lib/terminal/layout"
+import { paneFolder, tabLeafIds } from "@/lib/terminal/layout"
 import { needsAttention, needsYou, pinnedFirst, tabStatus } from "@/lib/terminal/status"
 import { conflictGroups, overlaps, type Overlap } from "@/lib/terminal/conflicts"
 import { ChecksMenu } from "./checks-menu"
@@ -44,7 +44,7 @@ import { useCipherKey } from "@/lib/use-cipher-key"
 import {
   onClosePane, terminalGhPr, terminalGitInfo, terminalGitTouched, terminalOpenPath, terminalSetViewing,
   terminalWorktreeRemove, terminalWorktreeTeardown,
-  type PullRequest, type Worktree,
+  type GitChanges, type PullRequest, type Worktree,
 } from "@/lib/desktop/terminal-bridge"
 import { cn } from "@/lib/utils"
 import { usePaletteActions, type PaletteActionGroup } from "@/lib/palette-actions"
@@ -67,6 +67,8 @@ const TOOL_PATH = "/app/workspaces"
 const showTab = (projectId: string, tab: TerminalTab) =>
   tab.file ? S().selectTab(projectId, tab.id) : S().focusTerminal(tabLeafIds(tab)[0])
 const GIT_POLL_MS = 5000
+/** Folders outside the open project are read every 6th tick (30 s). */
+const GIT_SLOW_EVERY = 6
 /** Two tasks touching one file is slow news; 30 s is soon enough to hear it. */
 const CONFLICT_POLL_MS = 30_000
 /** `gh pr view` hits the network, and a PR's state rarely changes within a minute. */
@@ -129,8 +131,14 @@ const sameGit = (a: GitInfo | undefined, b: GitInfo) =>
 
 /**
  * Branch and change counts per folder, keyed by path: a project's checkout and
- * each worktree task's own. On show/focus and every 5 s while visible.
+ * each worktree task's own. Every folder on show/focus; then the open project's
+ * every 5 s and the rest every 30 s, plus a folder at once when a pane in it
+ * stops running (an agent turn or a command just ended: the likely moment its
+ * files changed). The folder the Changes panel shows is left to the panel, which
+ * reads the same status every 5 s anyway and hands its counts over (`report`).
  *
+ * Each read is several git processes (status, two numstats, untracked counts),
+ * so polling every folder of every project at 5 s grew with the sidebar.
  * A worktree task has its own branch and its own diff, so one poll per project
  * could only ever show the project folder's. `singleFlight` per path is the
  * backpressure: while a folder's read is slow, its next ticks are skipped
@@ -140,23 +148,47 @@ function useGitInfo(visible: boolean) {
   const [git, setGit] = React.useState<Record<string, GitInfo>>({})
   const run = React.useMemo(() => singleFlight<string>(), [])
   const pathsKey = useTerminalStore((s) => gitPaths(s.projects).join("\n"))
+  const covered = React.useRef<string | null>(null)
+  const report = React.useCallback((path: string, c: GitChanges | null) => {
+    covered.current = c ? path : null
+    if (!c) return
+    setGit((g) => {
+      const info = { branch: g[path]?.branch ?? null, changed: c.files.length + c.truncated, added: c.added, deleted: c.deleted }
+      return sameGit(g[path], info) ? g : { ...g, [path]: info }
+    })
+  }, [])
   React.useEffect(() => {
     if (!visible) return
+    const read = (path: string) =>
+      run(path, () => terminalGitInfo(path, true))
+        .then((info) => {
+          if (!info) return // previous call for this folder still in flight
+          setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
+        })
+        .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
+    let n = 0
     const tick = () => {
-      for (const path of gitPaths(S().projects)) {
-        run(path, () => terminalGitInfo(path, true))
-          .then((info) => {
-            if (!info) return // previous call for this folder still in flight
-            setGit((g) => (sameGit(g[path], info) ? g : { ...g, [path]: info }))
-          })
-          .catch(() => {}) // Rust returns empty info on failure; an IPC error just skips this tick
-      }
+      const st = S()
+      const open = st.projects.filter((p) => p.id === st.activeProjectId)
+      if (n++ % GIT_SLOW_EVERY === 0) gitPaths(st.projects).forEach(read)
+      else gitPaths(open).filter((path) => path !== covered.current).forEach(read)
     }
     tick()
     const h = setInterval(tick, GIT_POLL_MS)
-    return () => clearInterval(h)
+    const off = useTerminalStore.subscribe((s, prev) => {
+      if (s.runningSince === prev.runningSince) return
+      for (const id of Object.keys(prev.runningSince)) {
+        if (id in s.runningSince) continue
+        const path = paneFolder(s.projects, id)
+        if (path) void read(path)
+      }
+    })
+    return () => {
+      clearInterval(h)
+      off()
+    }
   }, [visible, pathsKey, run])
-  return git
+  return { git, report }
 }
 
 /**
@@ -745,7 +777,7 @@ export function TerminalLayout() {
   const project = projects.find((p) => p.id === activeProjectId) ?? projects[0]
   const activeTab = project?.tabs.find((tab) => tab.id === project.activeTabId) ?? null
   const activeLeaves = React.useMemo(() => (activeTab ? tabLeafIds(activeTab) : []), [activeTab])
-  const git = useGitInfo(toolActive && windowFocused)
+  const { git, report: reportChanges } = useGitInfo(toolActive && windowFocused)
   const conflicts = useConflicts(toolActive && windowFocused)
   // A worktree task's PR is its own, so the poll follows the tab's folder, not the project's.
   const gh = usePr(activeTab?.worktree?.path ?? project?.path ?? "", toolActive && windowFocused)
@@ -1133,6 +1165,7 @@ export function TerminalLayout() {
                     visible={toolActive && windowFocused}
                     pr={gh?.pr ?? null}
                     activeFile={activeTab?.file}
+                    onChanges={reportChanges}
                     onClose={() => S().setPrefs({ changesPanel: false })}
                   />
                 </ResizablePanel>

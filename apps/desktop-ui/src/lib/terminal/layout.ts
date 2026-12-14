@@ -42,6 +42,15 @@ export function removeLeaf(root: SplitNode, id: string): SplitNode | null {
  */
 export const tabLeafIds = (tab: { layout: SplitNode; file?: string }): string[] => (tab.file ? [] : leafIds(tab.layout))
 
+/** The folder a pane works in: its tab's worktree, else its project's checkout; null for a closed pane. */
+export const paneFolder = (
+  projects: readonly { path: string; tabs: readonly { layout: SplitNode; file?: string; worktree?: { path: string } | null }[] }[],
+  id: string,
+): string | null => {
+  for (const p of projects) for (const t of p.tabs) if (tabLeafIds(t).includes(id)) return t.worktree?.path ?? p.path
+  return null
+}
+
 /**
  * A tab's panes in sidebar order: each pane followed by the helper panes it started.
  * `children` is the whole store map, so a helper is placed under its own agent and

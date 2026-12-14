@@ -1,4 +1,4 @@
-import { leaf, splitAt, removeLeaf, leafIds, setSizes, cloneLayout, tabPanes, LAYOUT_PRESETS, type SplitNode } from "../terminal/layout"
+import { leaf, splitAt, removeLeaf, leafIds, setSizes, cloneLayout, tabPanes, paneFolder, LAYOUT_PRESETS, type SplitNode } from "../terminal/layout"
 
 describe("terminal layout", () => {
   it("splits a leaf into a 50/50 split", () => {
@@ -70,5 +70,14 @@ describe("terminal layout", () => {
     it("reports no panes for a file tab", () => {
       expect(tabPanes({ layout: leaf("a"), file: "/x/y.ts" }, {})).toEqual([])
     })
+  })
+  it("finds the folder a pane works in", () => {
+    const projects = [
+      { path: "/repo", tabs: [{ layout: leaf("a") }, { layout: leaf("b"), worktree: { path: "/wt/b" } }, { layout: leaf("f"), file: "/repo/x.ts" }] },
+    ]
+    expect(paneFolder(projects, "a")).toBe("/repo")
+    expect(paneFolder(projects, "b")).toBe("/wt/b")
+    expect(paneFolder(projects, "f")).toBeNull()
+    expect(paneFolder(projects, "gone")).toBeNull()
   })
 })
