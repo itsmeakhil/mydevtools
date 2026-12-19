@@ -38,6 +38,10 @@ updates:
       # eslint 10 support. Verified 2026-08-31.
       - dependency-name: eslint
         update-types: ["version-update:semver-major"]
+      # monaco-editor is pinned on purpose: bundling must not silently change
+      # the editor version users run. apps/desktop-ui/src/__tests__/webview-csp.test.ts
+      # asserts the exact pin, so any bump fails CI. Bump it by hand with the test.
+      - dependency-name: monaco-editor
 
   - package-ecosystem: cargo
     directory: /apps/desktop/src-tauri
