@@ -54,7 +54,7 @@ export default function DownloadPage() {
 
           {/* Linux — same release, same version. Separate block rather than a
               detected-platform swap so both are always one click away. */}
-          <div className="mt-12 mx-auto max-w-xl">
+          <div id="linux" className="mt-12 mx-auto max-w-xl scroll-mt-24">
             <div className="mdt-surface rounded-xl p-6">
               <h2 className="text-sm font-semibold">On Linux?</h2>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -68,6 +68,26 @@ export default function DownloadPage() {
               <div className="mt-5 flex flex-col items-center">
                 <DownloadLinuxButton size="default" />
               </div>
+            </div>
+          </div>
+
+          {/* Windows — no published build; say so rather than dead-end. */}
+          <div id="windows" className="mt-6 mx-auto max-w-xl scroll-mt-24">
+            <div className="mdt-surface rounded-xl p-6">
+              <h2 className="text-sm font-semibold">On Windows?</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                There is no Windows build yet. The app can be built from source on
+                Windows, but that build is untested and unsupported — see the{" "}
+                <a
+                  className="underline underline-offset-2"
+                  href="https://github.com/itsmeakhil/mydevtools/blob/main/ROADMAP.md"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  roadmap
+                </a>
+                .
+              </p>
             </div>
           </div>
 

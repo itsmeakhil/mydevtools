@@ -114,6 +114,13 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
         <SiteWideJsonLd />
+        {/* Skip the CRT boot loader (components/mdt-boot.tsx) before first
+            paint once it has played this session. Key must match BOOT_PLAYED_KEY. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{sessionStorage.getItem("mdt:boot-played")&&document.documentElement.setAttribute("data-boot-played","")}catch(e){}`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning className="min-h-screen bg-background font-sans antialiased">
         {gaId && (

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -53,7 +53,9 @@ import { MdtDashboard } from "@/components/mdt-dashboard";
 
 const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 const fadeUp = {
-  hidden: { opacity: 0, y: 32, filter: "blur(6px)" },
+  // Instant: "hidden" is only entered after hydration, for content still below
+  // the fold (see Section), so nobody sees it disappear.
+  hidden: { opacity: 0, y: 32, filter: "blur(6px)", transition: { duration: 0 } },
   visible: {
     opacity: 1,
     y: 0,
@@ -69,6 +71,12 @@ const stagger = {
 
 // ─── Animated section wrapper (triggers on scroll) ─────────────────────────────
 
+// The scroll reveal is progressive enhancement. Server HTML (and the hydration
+// pass) renders every section in its final, visible state — initial={false},
+// like the hero — so the page reads fine without JS. Once hydrated, sections
+// still entirely below the fold are "armed": hidden instantly, then revealed
+// when scrolled into view. With prefers-reduced-motion they are never armed,
+// so nothing translates or blurs.
 function Section({
   children,
   className = "",
@@ -76,14 +84,23 @@ function Section({
   children: React.ReactNode;
   className?: string;
 }) {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const reduceMotion = useReducedMotion();
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!reduceMotion && el && el.getBoundingClientRect().top > window.innerHeight) {
+      setArmed(true);
+    }
+  }, [reduceMotion]);
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
+      initial={false}
+      animate={armed && !inView ? "hidden" : "visible"}
       variants={stagger}
       className={className}
     >
@@ -303,11 +320,22 @@ const nativePoints = [
 
 const faqItems = homepageFaqItems;
 
-// Empty subscriber — modKey is read once after hydration; we don't react to platform changes.
+// Visitor's desktop OS, read once after hydration (empty subscriber — we don't
+// react to platform changes). The server snapshot is "unknown", so SSR and
+// no-JS visitors get the /download page link, never a raw .dmg.
+type Platform = "mac" | "linux" | "windows" | "unknown";
 const subscribeNoop = () => () => {};
-const getModKeyClient = () =>
-  /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "⌘" : "Ctrl";
-const getModKeyServer = () => "⌘";
+const getPlatformClient = (): Platform => {
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
+  const ua = `${nav.userAgentData?.platform ?? ""} ${nav.userAgent}`;
+  if (/Android|iPhone|iPad|iPod/i.test(ua)) return "unknown";
+  // iPadOS reports a Mac user agent; touch support gives it away.
+  if (/Mac/i.test(ua)) return nav.maxTouchPoints > 1 ? "unknown" : "mac";
+  if (/Win/i.test(ua)) return "windows";
+  if (/Linux|X11|CrOS/i.test(ua)) return "linux";
+  return "unknown";
+};
+const getPlatformServer = (): Platform => "unknown";
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
 
@@ -315,22 +343,11 @@ export default function Page() {
   const reduceMotion = useReducedMotion();
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
 
-  const modKey = useSyncExternalStore(
+  const platform = useSyncExternalStore(
     subscribeNoop,
-    getModKeyClient,
-    getModKeyServer
+    getPlatformClient,
+    getPlatformServer
   );
-
-  const openCommandPalette = () => {
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "k",
-        metaKey: true,
-        ctrlKey: true,
-        bubbles: true,
-      })
-    );
-  };
 
   return (
     <div className="dark mdt-deck flex flex-col min-h-screen bg-background text-foreground font-sans">
@@ -431,16 +448,27 @@ export default function Page() {
               className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1"
             >
               <Magnetic strength={0.4} className="w-full sm:w-auto">
-                <a
-                  href={DMG_URL}
-                  download
-                  title="macOS 12+ · Universal (Apple Silicon & Intel)"
-                  className="mdt-btn-grad inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full text-sm font-semibold w-full sm:w-auto"
-                >
-                  <AppleGlyph className="h-4 w-4" />
-                  Download Free
-                  <DownloadIcon className="h-4 w-4 opacity-80" />
-                </a>
+                {platform === "mac" ? (
+                  <a
+                    href={DMG_URL}
+                    download
+                    title="macOS 12+ · Universal (Apple Silicon & Intel)"
+                    className="mdt-btn-grad inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full text-sm font-semibold w-full sm:w-auto"
+                  >
+                    <AppleGlyph className="h-4 w-4" />
+                    Download for macOS
+                    <DownloadIcon className="h-4 w-4 opacity-80" />
+                  </a>
+                ) : (
+                  <Link
+                    href={platform === "linux" ? "/download#linux" : "/download"}
+                    className="mdt-btn-grad inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full text-sm font-semibold w-full sm:w-auto"
+                  >
+                    <DownloadIcon className="h-4 w-4 opacity-80" aria-hidden />
+                    {platform === "linux" ? "Download for Linux" : "View all downloads"}
+                    <ArrowRight className="h-4 w-4 opacity-80" aria-hidden />
+                  </Link>
+                )}
               </Magnetic>
               <a
                 href={SOURCE_URL}
@@ -467,8 +495,8 @@ export default function Page() {
               className="text-sm text-muted-foreground"
             >
               <span className="text-foreground/90">Free. Open source. No account required.</span>
-              <span className="mx-2 text-muted-foreground/60">·</span>
-              <span className="mdt-mono text-xs">macOS 12+ · Apple Silicon &amp; Intel</span>
+              <span aria-hidden className="mx-2 text-muted-foreground/60">·</span>
+              <span className="mdt-mono text-xs">macOS 12+ · Linux (.deb, AppImage)</span>
             </motion.p>
 
             {/* Product visual */}
@@ -521,21 +549,21 @@ export default function Page() {
 
             <motion.div variants={fadeUp} className="mx-auto max-w-3xl">
               <div className="overflow-hidden rounded-2xl glass-overlay">
-                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border/40 px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                <div className="grid grid-cols-1 gap-1 border-b border-border/40 px-5 py-3 text-[11px] font-mono uppercase tracking-wider text-muted-foreground sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
                   <span>Today — 10+ tabs / apps</span>
-                  <span aria-hidden className="w-4" />
+                  <span aria-hidden className="hidden w-4 sm:block" />
                   <span className="text-foreground">With MyDevTools</span>
                 </div>
                 <ul className="divide-y divide-border/30">
                   {fragmentation.map((row) => (
                     <li
                       key={row.href}
-                      className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-3 text-sm"
+                      className="grid grid-cols-1 gap-1 px-5 py-3 text-sm sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3"
                     >
                       <span className="text-muted-foreground line-through decoration-muted-foreground/40">
                         {row.today}
                       </span>
-                      <ArrowRight aria-hidden className="h-4 w-4 text-indigo-400" />
+                      <ArrowRight aria-hidden className="h-4 w-4 rotate-90 text-indigo-400 sm:rotate-0" />
                       <Link
                         href={row.href}
                         className="group inline-flex items-center gap-1.5 font-medium text-foreground/90 hover:text-foreground"
@@ -665,19 +693,13 @@ export default function Page() {
                 Browse all tools
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
-              <button
-                type="button"
-                onClick={openCommandPalette}
-                aria-label="Open command palette to search tools"
-                className="inline-flex h-11 cursor-pointer items-center gap-3 rounded-full glass-overlay px-5 text-sm text-muted-foreground transition-all duration-200 hover:text-foreground active:scale-[0.98]"
+              <Link
+                href="/tools"
+                className="inline-flex h-11 items-center gap-3 rounded-full glass-overlay px-5 text-sm text-muted-foreground transition-all duration-200 hover:text-foreground active:scale-[0.98]"
               >
-                <Search className="h-4 w-4" />
+                <Search className="h-4 w-4" aria-hidden />
                 <span>Search tools…</span>
-                <kbd className="ml-1 inline-flex items-center gap-0.5 rounded border border-border/60 bg-muted/60 px-1.5 py-0.5 font-mono text-[11px] text-foreground/80">
-                  <span>{modKey}</span>
-                  <span>K</span>
-                </kbd>
-              </button>
+              </Link>
             </motion.div>
           </Section>
         </div>
@@ -971,7 +993,7 @@ export default function Page() {
                       <step.icon className="h-8 w-8 text-foreground" aria-hidden />
                     </div>
                   </div>
-                  <span className="mb-2 font-mono text-xs font-bold tracking-widest text-muted-foreground/60">
+                  <span className="mb-2 font-mono text-xs font-bold tracking-widest text-muted-foreground">
                     STEP {step.step}
                   </span>
                   <h3 className="mb-2 text-lg font-semibold">{step.title}</h3>
@@ -1009,7 +1031,7 @@ export default function Page() {
                         <span className="pr-4 text-base font-medium">{item.q}</span>
                         <motion.div
                           animate={{ rotate: openFaqIdx === i ? 180 : 0 }}
-                          transition={{ duration: 0.25 }}
+                          transition={{ duration: reduceMotion ? 0 : 0.25 }}
                           className="shrink-0 text-muted-foreground"
                         >
                           <ChevronDown className="h-4 w-4" />
