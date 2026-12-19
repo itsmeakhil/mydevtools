@@ -145,7 +145,7 @@ export const comparisonPages: ComparisonPage[] = [
         bullets: [
           'You need shared cloud workspaces, comments and role-based collaboration.',
           'You run collections from CI with a command-line runner, or rely on monitors and hosted documentation.',
-          'You need API governance features, or Windows and Linux builds — MyDevTools ships macOS builds today.',
+          'You need API governance features, or a Windows build — MyDevTools ships macOS and Linux builds only, with no Windows build for now.',
         ],
       },
       {
@@ -200,7 +200,7 @@ export const comparisonPages: ComparisonPage[] = [
         bullets: [
           'Your team collaborates in shared cloud workspaces with comments and roles.',
           'You run collections in CI with a command-line runner, or need monitors and hosted documentation.',
-          'You need API governance features, or Windows and Linux builds — MyDevTools ships macOS builds today.',
+          'You need API governance features, or a Windows build — MyDevTools ships macOS and Linux builds only, with no Windows build for now.',
         ],
       },
       {
@@ -417,7 +417,7 @@ export const comparisonPages: ComparisonPage[] = [
         bullets: [
           'Your team shares collections through Kong cloud sync or Git sync.',
           'You run collections in CI with the Insomnia CLI, or depend on its plugin ecosystem.',
-          'You need Windows or Linux builds — MyDevTools ships macOS builds today.',
+          'You need a Windows build — MyDevTools ships macOS and Linux builds only, with no Windows build for now.',
         ],
       },
       {
@@ -472,7 +472,7 @@ export const comparisonPages: ComparisonPage[] = [
         bullets: [
           'You want collections as plain-text files reviewed in pull requests, with the native Git commit and push UI on the paid tiers.',
           'You run collections in CI with the bru CLI, Docker image or GitHub Action.',
-          'You need Windows or Linux builds — MyDevTools ships macOS builds today.',
+          'You need a Windows build — MyDevTools ships macOS and Linux builds only, with no Windows build for now.',
         ],
       },
       {
@@ -527,7 +527,7 @@ export const comparisonPages: ComparisonPage[] = [
         bullets: [
           'You need collections as plain-text files reviewed in Git today.',
           'You run collections in CI with the bru CLI, Docker image or GitHub Action.',
-          'You need Windows or Linux builds — MyDevTools ships macOS builds today.',
+          'You need a Windows build — MyDevTools ships macOS and Linux builds only, with no Windows build for now.',
         ],
       },
       {

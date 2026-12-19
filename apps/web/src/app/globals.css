@@ -740,8 +740,8 @@ body {
   /* Glass morphism effect */
   .glass-card {
     background: hsl(var(--card) / 0.6);
-    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border: 1px solid hsl(var(--border) / 0.5);
   }
 
@@ -902,15 +902,15 @@ body {
   /* Overlay cards — landing page cards, feature cards */
   .glass-overlay {
     background: hsl(var(--card) / 0.65);
-    backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border: 1px solid hsl(var(--border) / 0.5);
   }
 
   .dark .glass-overlay {
     background: linear-gradient(180deg, rgba(122, 107, 245, 0.05), transparent 42%), var(--mdt-surface);
-    backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
     border: 1px solid var(--mdt-border);
     border-radius: 18px;
     box-shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -919,8 +919,8 @@ body {
   /* Modals, command palette, dropdowns */
   .glass-modal {
     background: hsl(var(--popover) / 0.92);
-    backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
     border: 1px solid hsl(var(--border) / 0.4);
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
   }
@@ -934,8 +934,8 @@ body {
   /* Core workspace — NO glass, solid crisp background */
   .surface-workspace {
     background: hsl(var(--background));
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .dark .surface-workspace {
@@ -945,8 +945,8 @@ body {
   /* Floating sidebar glass — dark mode only */
   .dark [data-variant="floating"] [data-sidebar="sidebar"] {
     background: hsl(var(--sidebar-background) / 0.82);
-    backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
@@ -1349,8 +1349,8 @@ body {
     top: 0;
     z-index: 30;
     background: hsl(var(--background) / 0.85);
-    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid hsl(var(--border) / 0.5);
   }
 
@@ -1581,7 +1581,9 @@ body {
   --mdt-cyan: #8a95f7;
   --mdt-green: #3fd79a;
   --mdt-amber: #f2a93b;
-  --mdt-grad: linear-gradient(100deg, #4f56e6 0%, #6d7cf5 52%, #8a95f7 100%);
+  /* start stop lifted from #4f56e6 (3.6:1) so the dark .mdt-btn-grad text clears
+     WCAG AA 4.5:1 along the whole gradient (#6872f3 is 4.9:1 against #0a0b12) */
+  --mdt-grad: linear-gradient(100deg, #6872f3 0%, #6d7cf5 52%, #8a95f7 100%);
   --mdt-grad-soft: linear-gradient(100deg, rgba(79,86,230,.16), rgba(109,124,245,.16) 52%, rgba(138,149,247,.16));
 }
 

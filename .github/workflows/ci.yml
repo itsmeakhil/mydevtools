@@ -1,7 +1,8 @@
 name: CI
 
 # Typecheck + unit tests. apps/desktop-ui is a Vite + React SPA and apps/web is
-# the Next.js marketing site; neither build runs here, only tsc and jest.
+# the Next.js marketing site; the typecheck job runs only tsc and jest (the
+# contrast job below builds apps/web to audit the landing page).
 # Lint is deliberately not here yet: the tree has a large pre-existing eslint
 # backlog; it joins CI once that is cleared so the badge means something.
 
@@ -77,3 +78,39 @@ jobs:
       - name: Tests (CLI)
         working-directory: packages/cli
         run: node --import ./register.mjs --test "test/*.test.ts"
+
+  # WCAG AA text contrast on the landing page (axe-core color-contrast rule:
+  # 4.5:1, or 3:1 for text >= 24px / >= 18.66px bold). Needs a real build.
+  contrast:
+    name: landing page contrast
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --filter "@mydevtools/web..."
+
+      - name: Install Chromium
+        run: pnpm --filter @mydevtools/web exec playwright install --with-deps chromium
+
+      - name: Build web
+        run: pnpm --filter @mydevtools/web build
+
+      - name: Check contrast
+        working-directory: apps/web
+        run: |
+          ./node_modules/.bin/next start -p 3000 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3000/ && break; sleep 1; done
+          BASE_URL=http://localhost:3000 pnpm run check:contrast
