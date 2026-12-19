@@ -885,13 +885,17 @@ body {
   /* Navigation chrome — header, top bars */
   .glass-nav {
     background: hsl(var(--background) / 0.85);
-    backdrop-filter: blur(20px);
+    /* prefixed first: the CSS minifier keeps only the last of the pair, and
+       Chrome ignores the -webkit- one, so the header got no blur there */
     -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
     border-bottom: 1px solid hsl(var(--border) / 0.5);
   }
 
   .dark .glass-nav {
-    background: hsl(var(--background) / 0.72);
+    /* near-opaque: at 0.72 text scrolling underneath stayed legible through the
+       header. Only applied once scrolled — the header is transparent at the top. */
+    background: hsl(var(--background) / 0.94);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   }
 
@@ -1571,7 +1575,7 @@ body {
   --mdt-border: #2a2e3d;
   --mdt-text: #f4f5fa;
   --mdt-muted: #9aa0b4;
-  --mdt-faint: #5b6076;
+  --mdt-faint: #8b93a3; /* ≥5:1 on every deck surface — small text needs 4.5:1 (WCAG AA) */
   --mdt-indigo: #5b63f0;
   --mdt-violet: #6d7cf5;
   --mdt-cyan: #8a95f7;
@@ -1843,7 +1847,13 @@ html { overflow-x: hidden; }
 
 /* ─── CRT BOOT LOADER (monitor illustration) ──────────────────────────────── */
 .crt-boot { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(120% 120% at 50% 28%, #0c0e16 0%, #050608 58%, #030305 100%); }
+  background: radial-gradient(120% 120% at 50% 28%, #0c0e16 0%, #050608 58%, #030305 100%);
+  /* fail-safe: fades out on its own if JS never runs (the component normally
+     leaves at ~1s via .crt-boot--out, which replaces this animation) */
+  animation: crt-failsafe 600ms ease 3s forwards; }
+@keyframes crt-failsafe { to { opacity: 0; visibility: hidden; } }
+/* already played this session — set by the inline script in app/layout.tsx */
+html[data-boot-played] .crt-boot { display: none; }
 .crt-boot--out { animation: crt-out 600ms cubic-bezier(.19,1,.22,1) forwards; }
 @keyframes crt-out { to { opacity: 0; transform: scale(1.06); filter: blur(8px); visibility: hidden; } }
 

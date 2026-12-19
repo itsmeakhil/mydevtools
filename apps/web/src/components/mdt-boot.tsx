@@ -4,31 +4,31 @@ import { useEffect, useState } from "react";
 
 /**
  * CRT-monitor boot loader. A drawn retro monitor with a boot/loader log typing
- * inside the screen, capped at ~3.5s, then dissolves. Plays once per hard load
- * (refresh) — a module flag skips it on SPA navigation. SSR-rendered so it
- * covers first paint with no flash. Honors prefers-reduced-motion.
+ * inside the screen for ~1s, then dissolves. Click, Escape or scroll dismisses
+ * it at once. Plays once per browser session: a sessionStorage flag (read by an
+ * inline script in app/layout.tsx before first paint, so keep the key in sync)
+ * skips it on reloads and new tabs, and a module flag skips it on SPA
+ * navigation. SSR-rendered so it covers first paint with no flash; a CSS
+ * fail-safe fades it out on its own if JS never runs. Honors
+ * prefers-reduced-motion.
  */
+const BOOT_PLAYED_KEY = "mdt:boot-played";
 let played = false;
 
 const CODE: { t: string; accent?: boolean }[] = [
   { t: "$ mydevtools boot --env=production", accent: true },
   { t: "" },
   { t: "[boot ] reading config ............ ok" },
-  { t: "[init ] next 16 · react 19 ........ ready" },
-  { t: "[net  ] api.mydevtools.tech ....... 200" },
   { t: "[db   ] sql · mongo · redis ....... online" },
-  { t: "[tools] registered 80 utilities ... ok" },
   { t: "[vault] aes-256 zero-knowledge .... sealed" },
-  { t: "[gpu  ] compiling aurora shaders .. ok" },
-  { t: "[cache] prefetch routes ........... warm" },
   { t: "[ok   ] all systems nominal" },
   { t: "" },
   { t: "> launching workspace", accent: true },
 ];
 const TOTAL = CODE.reduce((n, l) => n + l.t.length, 0);
-const TYPE_MS = 3000; // typing spans ~3s
+const TYPE_MS = 800; // typing spans ~0.8s
 const STEP = 2;
-const VISIBLE_MS = 3400; // time on screen before the fade begins (+~0.6s fade)
+const VISIBLE_MS = 1000; // time on screen before the fade begins (+~0.6s fade)
 
 export function MdtBoot() {
   const prefersReduced =
@@ -40,37 +40,59 @@ export function MdtBoot() {
   const [hidden, setHidden] = useState(played);
 
   useEffect(() => {
-    // Already finished a full play (SPA navigation) → skip entirely.
+    // Already played this session (reload / new tab) or this page load (SPA
+    // navigation) → skip entirely.
     // NOTE: `played` is set on COMPLETION, not on mount, so React StrictMode's
     // dev double-mount can't hide the loader early.
-    if (played) {
+    let seen = played;
+    try {
+      seen ||= sessionStorage.getItem(BOOT_PLAYED_KEY) !== null;
+    } catch {
+      // storage blocked — play once per load, as before
+    }
+    if (seen) {
+      played = true;
       setHidden(true);
       return;
     }
 
+    // Any click, Escape or scroll attempt dismisses it immediately.
+    const DISMISS = ["pointerdown", "wheel", "touchmove", "scroll"] as const;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") leave();
+    };
+    const off = () => {
+      DISMISS.forEach((t) => window.removeEventListener(t, leave));
+      window.removeEventListener("keydown", onKey);
+    };
+    function leave() {
+      off();
+      played = true;
+      try {
+        sessionStorage.setItem(BOOT_PLAYED_KEY, "1");
+      } catch {}
+      setLeaving(true);
+    }
+    DISMISS.forEach((t) => window.addEventListener(t, leave, { passive: true }));
+    window.addEventListener("keydown", onKey);
+
+    let id: ReturnType<typeof setInterval> | undefined;
     if (prefersReduced) {
       setChars(TOTAL);
-      const t = setTimeout(() => {
-        played = true;
-        setLeaving(true);
-      }, 1800);
-      return () => clearTimeout(t);
+    } else {
+      let c = 0;
+      const tick = Math.max(8, Math.round(TYPE_MS / (TOTAL / STEP)));
+      id = setInterval(() => {
+        c += STEP;
+        setChars(c);
+        if (c >= TOTAL) clearInterval(id);
+      }, tick);
     }
-
-    let c = 0;
-    const tick = Math.max(8, Math.round(TYPE_MS / (TOTAL / STEP)));
-    const id = setInterval(() => {
-      c += STEP;
-      setChars(c);
-      if (c >= TOTAL) clearInterval(id);
-    }, tick);
-    const leave = setTimeout(() => {
-      played = true;
-      setLeaving(true);
-    }, VISIBLE_MS);
+    const timer = setTimeout(leave, VISIBLE_MS);
     return () => {
       clearInterval(id);
-      clearTimeout(leave);
+      clearTimeout(timer);
+      off();
     };
   }, [prefersReduced]);
 

@@ -15,7 +15,7 @@ const C = {
   borderStrong: "rgba(255,255,255,0.13)",
   ink: "#e9ebf1",
   muted: "#9aa1af",
-  faint: "#6b7280",
+  faint: "var(--mdt-faint)", // was gray-500, 3.2–3.9:1 on these surfaces
   indigo: "#6d7cf5",
   green: "#34d399",
   cyan: "#38bdf8",
@@ -52,8 +52,10 @@ export function MdtDashboard() {
     return () => clearInterval(id);
   }, []);
 
+  // aria-hidden: an illustration of the app with made-up rows, not content.
   return (
     <div
+      aria-hidden
       className="select-none overflow-hidden rounded-2xl shadow-2xl shadow-black/40"
       style={{ background: C.panel, border: `1px solid ${C.border}` }}
     >
@@ -197,7 +199,7 @@ export function MdtDashboard() {
             <span>
               <span
                 className="rounded px-1.5 py-0.5 text-[10px]"
-                style={{ color: PLAN[r[2]], border: `1px solid ${PLAN[r[2]]}33` }}
+                style={{ color: PLAN[r[2]], border: `1px solid color-mix(in srgb, ${PLAN[r[2]]} 20%, transparent)` }}
               >
                 {r[2]}
               </span>
