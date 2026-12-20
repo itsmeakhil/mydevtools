@@ -52,15 +52,6 @@ export const ToolCard = React.memo(function ToolCard({
   const displayTitle = toolKey
     ? tTools(`${toolKey}.title` as Parameters<typeof tTools>[0])
     : item.title
-  const displayDescription = toolKey
-    ? (() => {
-        try {
-          return tTools(`${toolKey}.description` as Parameters<typeof tTools>[0])
-        } catch {
-          return item.description
-        }
-      })()
-    : item.description
 
   const pinned = item.url ? isPinned(item.url.toString()) : false
 
@@ -96,11 +87,6 @@ export const ToolCard = React.memo(function ToolCard({
                   <Badge className="shrink-0 px-1.5 py-0 text-[10px]">{item.badge}</Badge>
                 )}
               </div>
-              {displayDescription && (
-                <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
-                  {displayDescription}
-                </p>
-              )}
               {timestamp && (
                 <p className="mt-0.5 text-[11px] text-muted-foreground/70 tabular-nums">
                   {formatRelativeTime(timestamp)}
