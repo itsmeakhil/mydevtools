@@ -35,7 +35,7 @@ export default function DownloadPage() {
 
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pt-32 pb-24 text-center">
           <p className="mdt-kicker">Desktop app · macOS &amp; Linux</p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight">
@@ -107,11 +107,13 @@ export default function DownloadPage() {
               . After downloading, confirm the file is intact:
             </p>
             <pre className="mt-3 overflow-x-auto rounded-lg bg-black/40 p-3 text-xs text-muted-foreground">
-              <code>shasum -a 256 ~/Downloads/MyDevTools_*_universal.dmg</code>
+              <code>
+                {"# macOS\nshasum -a 256 ~/Downloads/MyDevTools*.dmg\n\n# Linux (for the AppImage, use MyDevTools-*.AppImage)\nsha256sum ~/Downloads/MyDevTools-*.deb"}
+              </code>
             </pre>
             <p className="mt-3 text-xs text-muted-foreground">
-              The app is signed with an Apple Developer ID and notarized by Apple, so it
-              opens with a normal double-click — no security warnings.
+              The macOS app is signed with an Apple Developer ID and notarized by Apple, so
+              it opens with a normal double-click — no security warnings.
             </p>
           </div>
         </section>

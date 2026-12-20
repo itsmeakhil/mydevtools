@@ -38,7 +38,7 @@ export default function LinuxBuildsPage() {
 
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="mx-auto max-w-3xl px-6 pt-32 pb-24 text-center">
           <p className="mdt-kicker">Desktop app · Linux</p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight">

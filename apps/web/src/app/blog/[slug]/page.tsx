@@ -61,7 +61,7 @@ export default async function BlogPostPage({
 
   const relatedTool = post.toolSlug ? toolsMetadata[post.toolSlug] : null
   const toolUrl = post.toolSlug ? `/tools/${post.toolSlug}` : null
-  const appUrl = post.toolSlug ? '/login' : null
+  const appUrl = post.toolSlug ? '/download' : null
   const relatedPosts = blogPosts
     .filter((candidate) => candidate.slug !== post.slug)
     .map((candidate) => {
@@ -148,7 +148,7 @@ export default async function BlogPostPage({
       <JsonLd data={jsonLd} />
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <article>
           {/* Hero */}
           <section className="relative overflow-hidden py-16 md:py-24">

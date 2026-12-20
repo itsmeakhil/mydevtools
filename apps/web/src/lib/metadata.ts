@@ -110,11 +110,13 @@ function toolMetaDescription(tool: ToolMetadataEntry): string {
     return (primary.slice(0, max - suffix.length - 1).trimEnd() + '…' + suffix).slice(0, max)
 }
 
+const ACRONYMS: Record<string, string> = { api: 'API', sql: 'SQL', json: 'JSON', s3: 'S3', mongodb: 'MongoDB' }
+
 export function toolSeoTitle(tool: ToolMetadataEntry): string {
     const primaryKeyword = tool.keywords.find((keyword) => /formatter|decoder|tester|generator|validator|converter|client|parser/i.test(keyword)) ?? tool.title
     const label = primaryKeyword
         .split(/\s+/)
-        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .map((part) => ACRONYMS[part.toLowerCase()] ?? part.charAt(0).toUpperCase() + part.slice(1))
         .join(' ')
     return `Free ${label} — MyDevTools`
 }

@@ -369,6 +369,7 @@ export default function Page() {
       <MdtBoot />
       <Header />
 
+      <main id="main">
       {/* ── Hero ────────────────────────────────────────────────────────────── */}
       <section className="relative py-24 sm:py-32 md:py-40 overflow-hidden">
         {/* Ambient orbs + living aurora */}
@@ -1115,6 +1116,7 @@ export default function Page() {
           </Section>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

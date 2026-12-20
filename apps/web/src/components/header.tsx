@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
 import { SOURCE_URL } from "./footer";
 import { motion, AnimatePresence } from "framer-motion";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
 
 // Mobile menu animation variants
@@ -143,6 +144,8 @@ export function Header() {
           : "border-b border-transparent bg-transparent"
       )}
     >
+      {/* Mobile menu is a Radix dialog: Escape, focus trap/restore and scroll lock. */}
+      <DialogPrimitive.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
@@ -213,12 +216,11 @@ export function Header() {
             </Button>
 
             {/* Mobile Menu Toggle */}
+            <DialogPrimitive.Trigger asChild>
             <Button
               variant="ghost"
               size="icon"
               className="md:hidden h-11 w-11"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-expanded={isMenuOpen}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             >
               <AnimatePresence mode="wait">
@@ -245,6 +247,7 @@ export function Header() {
                 )}
               </AnimatePresence>
             </Button>
+            </DialogPrimitive.Trigger>
           </div>
         </div>
       </div>
@@ -254,16 +257,18 @@ export function Header() {
         {isMenuOpen && (
           <>
             {/* Backdrop */}
+            <DialogPrimitive.Overlay asChild forceMount>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="fixed inset-0 top-16 bg-background/80 backdrop-blur-sm md:hidden z-40"
-              onClick={() => setIsMenuOpen(false)}
             />
+            </DialogPrimitive.Overlay>
 
             {/* Menu Content */}
+            <DialogPrimitive.Content asChild forceMount aria-describedby={undefined}>
             <motion.div
               variants={menuVariants}
               initial="closed"
@@ -271,6 +276,7 @@ export function Header() {
               exit="closed"
               className="md:hidden overflow-hidden relative z-50"
             >
+              <DialogPrimitive.Title className="sr-only">Menu</DialogPrimitive.Title>
               <nav className="bg-background/95 backdrop-blur-xl border-t border-border/40 dark:border-white/5">
                 <div className="px-4 py-4 space-y-1">
                   {mobileNavLinks.map((link, index) => {
@@ -314,9 +320,11 @@ export function Header() {
                 </div>
               </nav>
             </motion.div>
+            </DialogPrimitive.Content>
           </>
         )}
       </AnimatePresence>
+      </DialogPrimitive.Root>
     </header>
   );
 }

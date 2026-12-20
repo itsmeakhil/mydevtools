@@ -12,7 +12,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mydevtools.tech'
 const ogImage = `${baseUrl}/api/og?title=${encodeURIComponent('All-in-One Developer Tools')}&description=${encodeURIComponent('API client, database clients, encrypted vault and core dev tools in one desktop app. Offline and local-first.')}`
 
 export const metadata: Metadata = {
-  title: 'All-in-One Developer Tools | MyDevTools',
+  title: { absolute: 'All-in-One Developer Tools | MyDevTools' },
   description:
     'Every tool in the MyDevTools desktop app: API client, SQL/MongoDB/Redis clients, S3 drive, password vault, JSON formatter, environment manager, notes, and more. Offline and local-first.',
   alternates: { canonical: `${baseUrl}/tools` },
@@ -52,7 +52,7 @@ export default function ToolsIndexPage() {
       <MdtBoot />
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* ── Hero ── */}
         <section className="relative py-20 md:py-28 overflow-hidden">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

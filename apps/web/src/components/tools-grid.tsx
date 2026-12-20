@@ -84,7 +84,8 @@ export function ToolsGrid() {
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={`Search ${allTools.length}+ tools…`}
+          placeholder={`Search ${allTools.length} tools…`}
+          aria-label="Search tools"
           className="w-full h-11 pl-10 pr-10 rounded-full border border-border/60 bg-muted/40 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-colors"
         />
         {searchQuery && (
@@ -98,6 +99,10 @@ export function ToolsGrid() {
           </button>
         )}
       </div>
+
+      <p role="status" className="sr-only">
+        {visibleTools.length === 1 ? "1 tool" : `${visibleTools.length} tools`}
+      </p>
 
       {/* Category filter pills */}
       <div className="flex flex-wrap justify-center gap-2 mb-8 md:mb-10">

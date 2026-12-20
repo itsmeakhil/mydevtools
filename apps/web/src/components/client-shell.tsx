@@ -1,6 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import { MotionConfig } from "framer-motion"
 import { Suspense, type ReactNode } from "react"
 import { AppUpdateNotifier } from "@/components/app-update-notifier"
 
@@ -29,7 +30,8 @@ export function ClientShell({ children }: Props) {
   return (
     <>
       <AppUpdateNotifier />
-      {children}
+      {/* Honour prefers-reduced-motion for every framer-motion animation on the site. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
       <Suspense fallback={null}>
         <ClientAnalytics />
       </Suspense>

@@ -30,7 +30,7 @@ export async function generateMetadata({
   const tool = toolsMetadata[slug]
   if (!tool) return { title: 'Tool Not Found' }
 
-  const title = `${toolSeoTitle(tool)} — ${tool.title} | MyDevTools`
+  const title = toolSeoTitle(tool)
   const description = tool.aiSummary ?? tool.description
   const url = `${baseUrl}/tools/${slug}`
   const ogImage = `${baseUrl}/api/og?title=${encodeURIComponent(tool.title)}&description=${encodeURIComponent(tool.description)}`
@@ -65,8 +65,8 @@ export default async function ToolLandingPage({
   const tool = toolsMetadata[slug]
   if (!tool) notFound()
 
-  // App is desktop-only now — CTAs route to /login (browser activation), not a web /app route.
-  const appUrl = '/login'
+  // App is desktop-only — CTAs route to the download page.
+  const appUrl = '/download'
   const category = toolCategoryMap[slug] ?? 'Developer Tools'
   const related = getRelatedTools(slug, 8)
   const comparisons = getComparisonPagesForTool(slug)
@@ -81,7 +81,7 @@ export default async function ToolLandingPage({
 
       <Header />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* ── Hero ── */}
         <section className="relative py-20 md:py-32 overflow-hidden">
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

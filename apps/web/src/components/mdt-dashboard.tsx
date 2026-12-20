@@ -32,7 +32,7 @@ const ROWS: [string, string, string, string][] = [
 ];
 
 const PLAN: Record<string, string> = {
-  pro: C.indigo,
+  pro: "#8a95f7", // lighter than C.indigo: 4.3:1 on the highlighted row failed AA
   team: C.cyan,
   free: C.faint,
 };
