@@ -159,6 +159,12 @@
         "fail": "Gagal",
         "presets": "Preset",
         "eyedropper": "Ambil warna dari layar"
+      },
+      "glassMaterial": "Material Kaca",
+      "glass": {
+        "auto": "Otomatis",
+        "on": "Aktif",
+        "off": "Nonaktif"
       }
     },
     "security": {

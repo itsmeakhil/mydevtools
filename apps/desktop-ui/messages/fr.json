@@ -159,6 +159,12 @@
         "fail": "Échec",
         "presets": "Préréglages",
         "eyedropper": "Choisir une couleur à l'écran"
+      },
+      "glassMaterial": "Matériau vitreux",
+      "glass": {
+        "auto": "Auto",
+        "on": "Activé",
+        "off": "Désactivé"
       }
     },
     "security": {

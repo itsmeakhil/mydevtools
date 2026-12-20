@@ -159,6 +159,12 @@
         "fail": "Ikke bestått",
         "presets": "Forhåndsvalg",
         "eyedropper": "Velg en farge fra skjermen"
+      },
+      "glassMaterial": "Glass-materiale",
+      "glass": {
+        "auto": "Auto",
+        "on": "På",
+        "off": "Av"
       }
     },
     "security": {

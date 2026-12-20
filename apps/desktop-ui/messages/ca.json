@@ -159,6 +159,12 @@
         "fail": "Suspès",
         "presets": "Predefinits",
         "eyedropper": "Tria un color de la pantalla"
+      },
+      "glassMaterial": "Material de vidre",
+      "glass": {
+        "auto": "Auto",
+        "on": "Activat",
+        "off": "Desactivat"
       }
     },
     "security": {

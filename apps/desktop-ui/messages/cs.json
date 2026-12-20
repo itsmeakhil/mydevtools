@@ -159,6 +159,12 @@
         "fail": "Nevyhovuje",
         "presets": "Předvolby",
         "eyedropper": "Vybrat barvu z obrazovky"
+      },
+      "glassMaterial": "Skleněný materiál",
+      "glass": {
+        "auto": "Auto",
+        "on": "Zapnuto",
+        "off": "Vypnuto"
       }
     },
     "security": {

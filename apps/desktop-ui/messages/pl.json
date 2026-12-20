@@ -159,6 +159,12 @@
         "fail": "Niezaliczone",
         "presets": "Ustawienia wstępne",
         "eyedropper": "Wybierz kolor z ekranu"
+      },
+      "glassMaterial": "Materiał szklany",
+      "glass": {
+        "auto": "Auto",
+        "on": "Włączone",
+        "off": "Wyłączone"
       }
     },
     "security": {

@@ -159,6 +159,12 @@
         "fail": "실패",
         "presets": "프리셋",
         "eyedropper": "화면에서 색상 선택"
+      },
+      "glassMaterial": "유리 재질",
+      "glass": {
+        "auto": "자동",
+        "on": "켜기",
+        "off": "끄기"
       }
     },
     "security": {

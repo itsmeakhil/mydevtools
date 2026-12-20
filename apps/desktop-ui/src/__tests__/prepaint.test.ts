@@ -52,6 +52,16 @@ function run(opts: { store?: Store; prefersDark?: boolean; tauriMac?: boolean } 
     setAttribute: (k: string, v: string) => {
       attrs[k] = v;
     },
+    dataset: new Proxy({}, {
+      set(target: Record<string, string>, key: string, value: string) {
+        attrs[`data-${key}`] = value;
+        return true;
+      },
+      deleteProperty(target: Record<string, string>, key: string) {
+        delete attrs[`data-${key}`];
+        return true;
+      },
+    }),
     get lang() {
       return attrs.lang;
     },
@@ -157,6 +167,26 @@ describe("accent and desktop flags (pre-existing behaviour)", () => {
 
   it("honours the reduce-transparency preference", () => {
     expect(run({ store: { "app-reduce-transparency": "1" } }).attrs["data-reduce-transparency"]).toBe("");
+  });
+
+  it("sets data-glass attribute when glass preference is 'on'", () => {
+    expect(run({ store: { "app-glass": "on" } }).attrs["data-glass"]).toBe("on");
+  });
+
+  it("sets data-glass attribute when glass preference is 'off'", () => {
+    expect(run({ store: { "app-glass": "off" } }).attrs["data-glass"]).toBe("off");
+  });
+
+  it("omits data-glass attribute when glass preference is 'auto' (default)", () => {
+    expect(run({ store: { "app-glass": "auto" } }).attrs["data-glass"]).toBeUndefined();
+  });
+
+  it("omits data-glass attribute when glass preference is not stored", () => {
+    expect(run().attrs["data-glass"]).toBeUndefined();
+  });
+
+  it("ignores an invalid glass preference value", () => {
+    expect(run({ store: { "app-glass": "invalid" } }).attrs["data-glass"]).toBeUndefined();
   });
 
   it("survives corrupt stored JSON without throwing", () => {

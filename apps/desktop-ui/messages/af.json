@@ -159,6 +159,12 @@
         "fail": "Druip",
         "presets": "Voorinstellings",
         "eyedropper": "Kies 'n kleur van die skerm"
+      },
+      "glassMaterial": "Glasprent",
+      "glass": {
+        "auto": "Outomaties",
+        "on": "Aan",
+        "off": "Af"
       }
     },
     "security": {

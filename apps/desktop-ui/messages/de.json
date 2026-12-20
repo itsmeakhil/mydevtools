@@ -159,6 +159,12 @@
         "fail": "Nicht bestanden",
         "presets": "Vorlagen",
         "eyedropper": "Farbe vom Bildschirm aufnehmen"
+      },
+      "glassMaterial": "Glasmaterial",
+      "glass": {
+        "auto": "Auto",
+        "on": "An",
+        "off": "Aus"
       }
     },
     "security": {
