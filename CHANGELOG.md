@@ -18,6 +18,7 @@ Triage board returns for workspaces; website accessibility, performance and plat
 
 ### Changed
 
+- **Dashboard**: tool card descriptions removed for cleaner, more compact layout across all sections.
 - Dependencies: 20 minor/patch updates; monaco-editor excluded from Dependabot to prevent unnecessary updates.
 
 
