@@ -21,7 +21,7 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource/courier-prime": "^5.3.1",
-    "@hookform/resolvers": "^6.0.2",
+    "@hookform/resolvers": "^7.0.22",
     "@milkdown/crepe": "7.25.0",
     "@milkdown/kit": "7.25.0",
     "@monaco-editor/react": "^4.7.0",
