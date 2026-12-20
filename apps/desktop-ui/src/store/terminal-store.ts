@@ -159,6 +159,9 @@ interface TerminalState extends TerminalPersisted {
   dirtyFiles: Record<string, boolean>
   /** Who last reported each pane's status (shown as a tooltip); not persisted. */
   sources: Record<string, StatusSource>
+  /** Triage board shown instead of the panes (⌘B); session-only. */
+  boardOpen: boolean
+  toggleBoard: () => void
   /** When each running pane started running (ms); not persisted. */
   runningSince: Record<string, number>
   /** Coding agent running in the foreground of a pane (manifest id); not persisted. */
@@ -540,7 +543,7 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
   }
 
   return {
-    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, checks: {}, checksRunning: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, typeOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
+    projects: [], activeProjectId: null, statuses: {}, dirtyFiles: {}, attention: {}, agents: {}, runningSince: {}, sources: {}, boardOpen: false, projectFiles: {}, trusted: {}, titles: {}, prompts: {}, tools: {}, prs: {}, checks: {}, checksRunning: {}, fontSize: FONT_SIZE.default, cwdFrom: {}, children: {}, runOnStart: {}, typeOnStart: {}, envOnStart: {}, maskOnStart: {}, masked: {},
     optionAsMeta: false, prefs: DEFAULT_PREFS, cwds: {}, ports: {}, zoomedId: null, closed: [],
     focusedTerminalId: null, dirty: false, loaded: false, loadError: null,
 
@@ -639,6 +642,8 @@ export const useTerminalStore = create<TerminalState>((set, get) => {
       set((s) => ({ typeOnStart: { ...s.typeOnStart, [id]: command } }))
       get().split(nextTo, "row", id)
     },
+
+    toggleBoard: () => set((s) => ({ boardOpen: !s.boardOpen })),
 
     takeEnvOnStart: (terminalId) => {
       const env = get().envOnStart[terminalId]
