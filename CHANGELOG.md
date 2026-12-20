@@ -2,6 +2,27 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.8] — 2026-12-20
+
+Triage board returns for workspaces; website accessibility, performance and platform-aware download; glass surfaces now blur in all browsers.
+
+### Added
+
+- **Workspaces**: triage board (⌘B) brings back the terminal agent cockpit. Shows every pane as a card in four columns: **Waiting on you → Ready for review → Working → Idle**. Cards display agent, project/pane name, status, branch, age, blocked reason, and last 6 terminal lines (blocked/done only). Quick reply types into the pane. Navigate with **j/k**, focus pane with **↵**, reply with **r**, mark seen with **e**. Strings restored in all 27 locales.
+
+### Fixed
+
+- **Website**: glass blur now works in all browsers. `-webkit-backdrop-filter` is declared first so both it and the unprefixed form survive minification.
+- **Website**: 15 accessibility, platform, and usability issues in one branch: dead CTAs removed, platform consistency ("Windows builds coming soon"), title SEO with acronym map (API/SQL/JSON/S3/MongoDB), skip link added, mobile menu (Radix Dialog with focus trap and Escape close), aria-labels on search, reduced-motion support, search result aria-status announcement.
+- **Website**: landing page performance and accessibility: CRT boot shortened to 1s (sessionStorage prevents replay), platform-aware hero CTA (macOS → .dmg, Windows/mobile → /download, Linux → /download#linux), header blur fixed, color contrast raised from 3.6:1 to 4.9:1 on gradient CTA and 5.7:1 on badge, invisible-without-JS fixed, reduced-motion no-scroll-reveal, mobile comparison table responsive.
+
+### Changed
+
+- Dependencies: 20 minor/patch updates; monaco-editor excluded from Dependabot to prevent unnecessary updates.
+
+
+All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
 ## [0.2.7] — 2026-12-14
 
 Workspaces is the focus: agents start in one keystroke, commands always land in a shell, and the sidebar stops re-rendering and re-polling the whole tree. Password Manager gets its grid view back.
