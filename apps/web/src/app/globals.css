@@ -740,7 +740,6 @@ body {
   /* Glass morphism effect */
   .glass-card {
     background: hsl(var(--card) / 0.6);
-    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border: 1px solid hsl(var(--border) / 0.5);
   }
@@ -885,9 +884,8 @@ body {
   /* Navigation chrome — header, top bars */
   .glass-nav {
     background: hsl(var(--background) / 0.85);
-    /* prefixed first: the CSS minifier keeps only the last of the pair, and
-       Chrome ignores the -webkit- one, so the header got no blur there */
-    -webkit-backdrop-filter: blur(20px);
+    /* unprefixed only: the build adds -webkit- from browserslist. A hand-written
+       pair gets collapsed by the minifier to whichever comes last. */
     backdrop-filter: blur(20px);
     border-bottom: 1px solid hsl(var(--border) / 0.5);
   }
@@ -902,14 +900,14 @@ body {
   /* Overlay cards — landing page cards, feature cards */
   .glass-overlay {
     background: hsl(var(--card) / 0.65);
-    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border: 1px solid hsl(var(--border) / 0.5);
   }
 
   .dark .glass-overlay {
-    background: linear-gradient(180deg, rgba(122, 107, 245, 0.05), transparent 42%), var(--mdt-surface);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(180deg, rgba(122, 107, 245, 0.05), transparent 42%), rgb(20 22 31 / 0.72);
+    /* --mdt-surface with alpha: an opaque base paints over the blur. Content
+       cards translucent, header chrome (.glass-nav, 0.94) near-opaque. */
     backdrop-filter: blur(16px);
     border: 1px solid var(--mdt-border);
     border-radius: 18px;
@@ -919,7 +917,6 @@ body {
   /* Modals, command palette, dropdowns */
   .glass-modal {
     background: hsl(var(--popover) / 0.92);
-    -webkit-backdrop-filter: blur(24px);
     backdrop-filter: blur(24px);
     border: 1px solid hsl(var(--border) / 0.4);
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.12);
@@ -934,7 +931,6 @@ body {
   /* Core workspace — NO glass, solid crisp background */
   .surface-workspace {
     background: hsl(var(--background));
-    -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 
@@ -945,7 +941,6 @@ body {
   /* Floating sidebar glass — dark mode only */
   .dark [data-variant="floating"] [data-sidebar="sidebar"] {
     background: hsl(var(--sidebar-background) / 0.82);
-    -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     border-color: rgba(255, 255, 255, 0.06);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -1349,7 +1344,6 @@ body {
     top: 0;
     z-index: 30;
     background: hsl(var(--background) / 0.85);
-    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid hsl(var(--border) / 0.5);
   }
