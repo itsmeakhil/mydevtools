@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter, usePathname } from "@/lib/nav"
 import { useTranslations } from 'use-intl'
-import { X } from 'lucide-react'
+import { Grid2x2Plus, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   Tooltip,
@@ -11,26 +11,26 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { SidebarToggle } from '@/components/shell/app-sidebar'
 import { useTabStore } from '@/store/tab-store'
 import { getRouteConfig } from '@/lib/route-config'
 import { getSidebarToolMeta } from '@/components/sidebar/app-sidebar.helpers'
 import { getToolMessageKey } from '@/lib/tool-i18n'
 
 /**
- * Toolbar tab strip — one chip per open tool (opened tools dock here; ⌥1–9
- * jumps, ⌥W closes, drag to reorder). Navigation lives in the sidebar.
+ * Toolbar tab strip — one glass capsule holding the sidebar toggle, one chip
+ * per open tool (opened tools dock here; ⌥1–9 jumps, ⌥W closes, drag to
+ * reorder) and the ⌘K open-tool button. Navigation lives in the sidebar.
  */
 
-/** Icon-only entry (Dashboard, ⌘K) with a hover tooltip. */
-export function NavIcon({
+/** Icon-only control inside the capsule (⌘K), with a hover tooltip. */
+function CapsuleIcon({
   label,
   icon: Icon,
-  active,
   onClick,
 }: {
   label: string
   icon: React.ElementType
-  active?: boolean
   onClick: () => void
 }) {
   return (
@@ -40,11 +40,7 @@ export function NavIcon({
           type="button"
           onClick={onClick}
           aria-label={label}
-          aria-current={active ? 'page' : undefined}
-          className={cn(
-            'liquid flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[color,transform] duration-150 active:scale-95',
-            active ? 'text-primary' : 'text-foreground/70 hover:text-foreground',
-          )}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-foreground/[0.07] hover:text-foreground"
         >
           <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} aria-hidden />
         </button>
@@ -54,6 +50,11 @@ export function NavIcon({
       </TooltipContent>
     </Tooltip>
   )
+}
+
+/** Hairline between the capsule's sections. */
+function CapsuleDivider() {
+  return <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border/70" />
 }
 
 export function TopNavStrip() {
@@ -148,8 +149,11 @@ export function TopNavStrip() {
 
   return (
     <TooltipProvider delayDuration={300}>
-      {tabs.length === 0 ? null : (
       <nav aria-label="Tools" className="liquid flex h-10 min-w-0 items-center rounded-full px-1">
+        {/* Collapse lives in the capsule, so the header is one object and the
+            control sits in the same spot expanded or collapsed. */}
+        <SidebarToggle />
+        {tabs.length > 0 ? <CapsuleDivider /> : null}
         {/* overflow-hidden wrapper physically clips the horizontal scrollbar
             (which the scroll child pushes below its own box via pb+/-mb). */}
         <div className="relative flex min-w-0 items-center overflow-hidden">
@@ -286,8 +290,13 @@ export function TopNavStrip() {
           </div>
         </div>
 
+        {tabs.length > 0 ? <CapsuleDivider /> : null}
+        <CapsuleIcon
+          label={`${tShell('openTool')} (⌘K)`}
+          icon={Grid2x2Plus}
+          onClick={() => document.dispatchEvent(new CustomEvent('open-command-palette'))}
+        />
       </nav>
-      )}
     </TooltipProvider>
   )
 }
