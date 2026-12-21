@@ -164,6 +164,11 @@
         "auto": "Auto",
         "on": "Activé",
         "off": "Désactivé"
+      },
+      "themePreset": "Préréglage de Thème",
+      "preset": {
+        "default": "Par défaut",
+        "monochrome": "Monochrome"
       }
     },
     "security": {

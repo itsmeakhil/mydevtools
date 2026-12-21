@@ -164,6 +164,11 @@
         "auto": "Auto",
         "on": "Hidup",
         "off": "Mati"
+      },
+      "themePreset": "Tetapan Tema",
+      "preset": {
+        "default": "Lalai",
+        "monochrome": "Monokrom"
       }
     },
     "security": {

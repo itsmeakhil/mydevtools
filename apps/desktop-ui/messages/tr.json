@@ -164,6 +164,11 @@
         "auto": "Otomatik",
         "on": "Açık",
         "off": "Kapalı"
+      },
+      "themePreset": "Tema Seçimi",
+      "preset": {
+        "default": "Varsayılan",
+        "monochrome": "Monokrom"
       }
     },
     "security": {

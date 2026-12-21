@@ -164,6 +164,11 @@
         "auto": "自動",
         "on": "オン",
         "off": "オフ"
+      },
+      "themePreset": "テーマプリセット",
+      "preset": {
+        "default": "デフォルト",
+        "monochrome": "モノクロ"
       }
     },
     "security": {

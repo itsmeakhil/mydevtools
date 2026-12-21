@@ -17,6 +17,7 @@ import { useSetLocale } from '@/i18n/i18n-provider'
 import { LOCALES, resolveLocale } from '@/i18n/locales'
 import { useColorTheme } from '@/hooks/use-color-theme'
 import { useGlassPreference } from '@/hooks/use-glass-preference'
+import { useThemePreset } from '@/hooks/use-theme-preset'
 import { ACCENT_PRESETS, accentHex, isCustomAccent } from '@/lib/accent-color'
 import { ProfileCard } from '@/components/settings/profile-card'
 import { AccentColorPicker } from '@/components/settings/accent-color-picker'
@@ -46,6 +47,7 @@ export default function SettingsPage() {
   // A client-only SPA: local settings can be read on the first render.
   const [reduceTransparency, setReduceTransparencyState] = useState(getReduceTransparency)
   const { preference: glassPreference, setPreference: setGlassPreference } = useGlassPreference()
+  const { preset, setPreset } = useThemePreset()
   const router = useRouter()
   // `/settings?tab=security` opens that tab, so other screens can link straight to it.
   const tabParam = useSearchParams().get('tab')
@@ -138,6 +140,22 @@ export default function SettingsPage() {
                 </ToggleGroupItem>
                 <ToggleGroupItem value="off" className={THEME_ITEM} aria-label={t('appearance.glass.off')} title={t('appearance.glass.off')}>
                   {t('appearance.glass.off')}
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </SettingsRow>
+
+            <SettingsRow label={<Label>{t('appearance.themePreset')}</Label>}>
+              <ToggleGroup
+                type="single"
+                value={preset}
+                onValueChange={(value) => value && setPreset(value as 'default' | 'monochrome')}
+                className="justify-start gap-0 rounded-[10px] bg-foreground/[0.06] p-[3px]"
+              >
+                <ToggleGroupItem value="default" className={THEME_ITEM} aria-label={t('appearance.preset.default')} title={t('appearance.preset.default')}>
+                  {t('appearance.preset.default')}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="monochrome" className={THEME_ITEM} aria-label={t('appearance.preset.monochrome')} title={t('appearance.preset.monochrome')}>
+                  {t('appearance.preset.monochrome')}
                 </ToggleGroupItem>
               </ToggleGroup>
             </SettingsRow>

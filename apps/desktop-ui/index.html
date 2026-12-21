@@ -32,7 +32,8 @@
       d.lang=l==='zh'?'zh-Hans':l;d.dir=(l==='ar'||l==='fa')?'rtl':'ltr';
       if('__TAURI_INTERNALS__' in window&&/Mac/.test(navigator.userAgent))d.setAttribute('data-vibrancy','');
       if(s.getItem('app-reduce-transparency')==='1')d.setAttribute('data-reduce-transparency','');
-      var g=s.getItem('app-glass');if(g==='on'||g==='off')d.dataset.glass=g}catch(e){}
+      var g=s.getItem('app-glass');if(g==='on'||g==='off')d.dataset.glass=g;
+      var p=s.getItem('app-theme-preset');if(p==='monochrome'||p==='default')d.dataset.themePreset=p;else d.dataset.themePreset='default'}catch(e){}
     </script>
   </head>
   <body class="min-h-screen bg-background font-sans text-foreground antialiased">

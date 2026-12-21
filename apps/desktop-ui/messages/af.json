@@ -164,6 +164,11 @@
         "auto": "Outomaties",
         "on": "Aan",
         "off": "Af"
+      },
+      "themePreset": "Tema Keuse",
+      "preset": {
+        "default": "Verstek",
+        "monochrome": "Monokleur"
       }
     },
     "security": {

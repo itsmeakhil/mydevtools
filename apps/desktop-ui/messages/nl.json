@@ -164,6 +164,11 @@
         "auto": "Automatisch",
         "on": "Aan",
         "off": "Uit"
+      },
+      "themePreset": "Themakeuze",
+      "preset": {
+        "default": "Standaard",
+        "monochrome": "Monochroom"
       }
     },
     "security": {

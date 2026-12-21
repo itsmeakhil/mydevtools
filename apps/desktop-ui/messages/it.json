@@ -164,6 +164,11 @@
         "auto": "Auto",
         "on": "Attivo",
         "off": "Disattivo"
+      },
+      "themePreset": "Preset Tema",
+      "preset": {
+        "default": "Predefinito",
+        "monochrome": "Monocromatico"
       }
     },
     "security": {

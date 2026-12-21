@@ -164,6 +164,11 @@
         "auto": "自动",
         "on": "启用",
         "off": "禁用"
+      },
+      "themePreset": "主题预设",
+      "preset": {
+        "default": "默认",
+        "monochrome": "单色"
       }
     },
     "security": {

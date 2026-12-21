@@ -164,6 +164,11 @@
         "auto": "Auto",
         "on": "Til",
         "off": "Fra"
+      },
+      "themePreset": "Temavælg",
+      "preset": {
+        "default": "Standard",
+        "monochrome": "Monokrom"
       }
     },
     "security": {

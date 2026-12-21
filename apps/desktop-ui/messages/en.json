@@ -169,6 +169,11 @@
         "fail": "Fail",
         "presets": "Presets",
         "eyedropper": "Pick a color from the screen"
+      },
+      "themePreset": "Theme Preset",
+      "preset": {
+        "default": "Default",
+        "monochrome": "Monochrome"
       }
     },
     "security": {

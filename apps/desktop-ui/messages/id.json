@@ -164,6 +164,11 @@
         "auto": "Otomatis",
         "on": "Aktif",
         "off": "Nonaktif"
+      },
+      "themePreset": "Preset Tema",
+      "preset": {
+        "default": "Default",
+        "monochrome": "Monokhrom"
       }
     },
     "security": {

@@ -164,6 +164,11 @@
         "auto": "Auto",
         "on": "Włączone",
         "off": "Wyłączone"
+      },
+      "themePreset": "Wybór Motywu",
+      "preset": {
+        "default": "Domyślny",
+        "monochrome": "Monochromatyczny"
       }
     },
     "security": {

@@ -160,6 +160,104 @@
     --shadow-4: 0 28px 72px -12px rgba(0, 0, 0, 0.7);
   }
 
+  /* Near-monochrome theme preset — accent confined to focus rings + links only */
+  :root[data-theme-preset="monochrome"] {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 3.9%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --muted-faint: 0 0% 64%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 3.9%;
+    --border: 0 0% 90%;
+    --input: 0 0% 86%;
+
+    --primary-hover: var(--primary-400, var(--primary));
+    --primary-active: var(--primary-300, var(--primary));
+    --primary-subtle: var(--primary-50, var(--primary));
+    --primary-border: var(--primary-200, var(--primary));
+
+    --chart-1: 0 0% 20%;
+    --chart-2: 0 0% 35%;
+    --chart-3: 0 0% 50%;
+    --chart-4: 0 0% 65%;
+    --chart-5: 0 0% 80%;
+
+    --surface-2: 0 0% 99%;
+    --surface-3: 0 0% 96%;
+    --segment-active: 0 0% 100%;
+
+    --sidebar-background: 0 0% 97%;
+    --sidebar-foreground: 0 0% 25%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 3.9%;
+    --sidebar-border: 0 0% 90%;
+
+    --glass-tint: 0 0% 100%;
+    --glass-subtle: hsl(var(--glass-tint) / 0.72);
+    --glass-standard: hsl(var(--glass-tint) / 0.62);
+    --glass-prominent: hsl(var(--glass-tint) / 0.55);
+    --glass-overlay: hsl(var(--glass-tint) / 0.72);
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-outline: rgba(15, 20, 40, 0.10);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  :root[data-theme-preset="monochrome"].dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7.8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 10.6%;
+    --popover-foreground: 0 0% 98%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 63%;
+    --muted-faint: 0 0% 45%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 0 0% 98%;
+    --border: 0 0% 14%;
+    --input: 0 0% 18%;
+
+    --primary-hover: var(--primary-400, var(--primary));
+    --primary-active: var(--primary-300, var(--primary));
+    --primary-subtle: var(--primary-950, var(--primary));
+    --primary-border: var(--primary-800, var(--primary));
+
+    --chart-1: 0 0% 80%;
+    --chart-2: 0 0% 65%;
+    --chart-3: 0 0% 50%;
+    --chart-4: 0 0% 35%;
+    --chart-5: 0 0% 20%;
+
+    --surface-1: 0 0% 7.8%;
+    --surface-2: 0 0% 6%;
+    --surface-3: 0 0% 10.6%;
+    --segment-active: 0 0% 19%;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 70%;
+    --sidebar-accent: 0 0% 13%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 0 0% 11%;
+
+    --glass-tint: 0 0% 10.6%;
+    --glass-subtle: hsl(var(--glass-tint) / 0.74);
+    --glass-standard: hsl(var(--glass-tint) / 0.64);
+    --glass-prominent: hsl(var(--glass-tint) / 0.56);
+    --glass-overlay: hsl(var(--glass-tint) / 0.74);
+    --glass-border: rgba(255, 255, 255, 0.10);
+    --glass-outline: rgba(0, 0, 0, 0.45);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
   /* Native macOS window vibrancy (tauri.macos.conf.json `windowEffects`):
      the window itself is transparent, so only chrome (sidebar) lets the
      desktop show through; content surfaces stay solid for readability. */
