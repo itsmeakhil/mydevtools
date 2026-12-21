@@ -26,6 +26,21 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.8',
+    date: '2026-12-20',
+    title: 'The triage board returns',
+    summary:
+      'Every agent pane on one board, sorted by who needs you. The site gets a round of accessibility, performance and platform fixes, and glass surfaces blur everywhere.',
+    changes: [
+      { type: 'added', text: 'Workspaces: the triage board (⌘B) shows every pane as a card across four columns — Waiting on you, Ready for review, Working, Idle — with agent, branch, age, blocked reason and the last terminal lines.' },
+      { type: 'added', text: 'Triage board quick reply types straight into a pane: j/k to move, ↵ to focus, r to reply, e to mark seen.' },
+      { type: 'improved', text: 'Dashboard tool cards drop their descriptions for a tighter, faster-to-scan grid.' },
+      { type: 'fixed', text: 'Glass surfaces blur in every browser again, and dark cards keep their alpha.' },
+      { type: 'fixed', text: 'Fifteen accessibility and usability fixes across the site: a skip link, a mobile menu that traps focus and closes on Escape, labelled search, and reduced-motion support.' },
+      { type: 'fixed', text: 'The landing page loads faster and reads clearer — a one-second intro that plays once, a download button that matches your platform, and contrast raised to 4.9:1.' },
+    ],
+  },
+  {
     version: '0.2.7',
     date: '2026-12-14',
     title: 'A faster, keyboard-first Workspaces',
