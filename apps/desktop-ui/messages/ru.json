@@ -165,6 +165,11 @@
         "auto": "Авто",
         "on": "Вкл",
         "off": "Выкл"
+      },
+      "themePreset": "Выбор Темы",
+      "preset": {
+        "default": "По умолчанию",
+        "monochrome": "Монохром"
       }
     },
     "security": {
