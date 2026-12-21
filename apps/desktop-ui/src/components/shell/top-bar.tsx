@@ -6,11 +6,11 @@ import { useNativeWindowTheme, useSidebarState } from '@/components/shell/use-ma
 import { cn } from '@/lib/utils'
 
 /**
- * Window toolbar above the content pane: one Liquid Glass capsule holding the
- * sidebar toggle, the open-tool tabs and the ⌘K open-tool button, floating over
- * the backdrop. The bar itself is a Tauri drag region; the capsule leads with
- * the sidebar toggle, so it sits in the same place expanded or collapsed (the
- * traffic lights stay in the sidebar).
+ * Window header, spanning the whole window above the sidebar and the content
+ * pane: one Liquid Glass capsule holding the brand, the sidebar toggle, the
+ * open-tool tabs and the ⌘K open-tool button. The bar is a Tauri drag region;
+ * on macOS the native traffic lights (close/minimise/zoom) land on the capsule
+ * itself, which reserves their width — see TopNavStrip.
  */
 export function TopBar() {
   const toggle = useSidebarState((s) => s.toggle)
@@ -34,9 +34,7 @@ export function TopBar() {
   return (
     <header
       data-tauri-drag-region
-      className={cn(
-        'chrome relative z-30 flex h-10 w-full shrink-0 items-center gap-2 px-2 md:mb-3 md:px-0',
-      )}
+      className={cn('chrome relative z-30 flex h-10 w-full shrink-0 items-center gap-2 px-2 md:px-0')}
     >
       <TopNavStrip />
       <div data-tauri-drag-region className="h-full min-w-6 flex-1" />

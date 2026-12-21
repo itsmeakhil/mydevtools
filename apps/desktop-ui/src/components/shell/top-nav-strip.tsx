@@ -12,15 +12,17 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { SidebarToggle } from '@/components/shell/app-sidebar'
+import { useMacChrome } from '@/components/shell/use-mac-chrome'
 import { useTabStore } from '@/store/tab-store'
 import { getRouteConfig } from '@/lib/route-config'
 import { getSidebarToolMeta } from '@/components/sidebar/app-sidebar.helpers'
 import { getToolMessageKey } from '@/lib/tool-i18n'
 
 /**
- * Toolbar tab strip — one glass capsule holding the sidebar toggle, one chip
- * per open tool (opened tools dock here; ⌥1–9 jumps, ⌥W closes, drag to
- * reorder) and the ⌘K open-tool button. Navigation lives in the sidebar.
+ * Toolbar tab strip — one glass capsule holding the wordmark, the sidebar
+ * toggle, one chip per open tool (opened tools dock here; ⌥1–9 jumps, ⌥W
+ * closes, drag to reorder) and the ⌘K open-tool button. Navigation lives in
+ * the sidebar.
  */
 
 /** Icon-only control inside the capsule (⌘K), with a hover tooltip. */
@@ -52,6 +54,9 @@ function CapsuleIcon({
   )
 }
 
+/** The shell's window padding (`md:p-3`), already left of the capsule. */
+const WINDOW_PADDING = 12
+
 /** Hairline between the capsule's sections. */
 function CapsuleDivider() {
   return <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-border/70" />
@@ -63,6 +68,7 @@ export function TopNavStrip() {
   const tNav = useTranslations('Navigation')
   const tShell = useTranslations('Shell')
   const { tabs, closeTab, moveTab } = useTabStore()
+  const { trafficLightInset } = useMacChrome()
 
   // Drag-to-reorder (native HTML5 DnD, same as the API-client tab bar).
   const [draggedPath, setDraggedPath] = useState<string | null>(null)
@@ -149,7 +155,41 @@ export function TopNavStrip() {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <nav aria-label="Tools" className="liquid flex h-10 min-w-0 items-center rounded-full px-1">
+      <nav
+        aria-label="Tools"
+        // Dragging the window by the capsule's own background (the lights'
+        // reserved strip included); its buttons keep their own clicks.
+        data-tauri-drag-region
+        className="liquid flex h-10 min-w-0 items-center rounded-full px-1"
+        // macOS traffic lights (close/minimise/zoom) are drawn by the system at
+        // the window's top-left — which is this capsule. Reserve their width so
+        // they sit *on* the glass instead of over the brand. The window's own
+        // 12px padding already covers part of the inset.
+        style={trafficLightInset ? { paddingLeft: trafficLightInset - WINDOW_PADDING } : undefined}
+      >
+        {/* Brand → dashboard. It leads the header rather than the sidebar, so it
+            stays put when the sidebar collapses to a rail. */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={() => router.push('/dashboard')}
+              aria-label={tShell('goToDashboard')}
+              className="flex h-8 shrink-0 items-center rounded-full px-2.5 transition-colors duration-150 hover:bg-foreground/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            >
+              <span
+                className="truncate text-[14px] font-bold leading-none tracking-wide"
+                style={{ fontFamily: 'var(--font-courier-prime), ui-monospace, monospace' }}
+              >
+                mydevtools
+              </span>
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={8}>
+            {tShell('goToDashboard')}
+          </TooltipContent>
+        </Tooltip>
+        <CapsuleDivider />
         {/* Collapse lives in the capsule, so the header is one object and the
             control sits in the same spot expanded or collapsed. */}
         <SidebarToggle />
