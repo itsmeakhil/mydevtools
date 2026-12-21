@@ -19,7 +19,7 @@ interface DashboardToolGridProps {
   toolCardProps: Omit<ToolCardProps, 'item' | 'id' | 'index'>
 }
 
-/** Every tool, grouped as in the sidebar. */
+/** Every tool, grouped as in the sidebar — the browse-all catalog. */
 export function DashboardToolGrid({ filteredGroups, toolCardProps }: DashboardToolGridProps) {
   const t = useTranslations('Dashboard')
 
@@ -46,6 +46,7 @@ export function DashboardToolGrid({ filteredGroups, toolCardProps }: DashboardTo
                       item={item}
                       id={item.originalId}
                       index={itemIndex}
+                      showDescription
                                 {...toolCardProps}
                     />
                   </motion.div>
@@ -63,6 +64,7 @@ export function DashboardToolGrid({ filteredGroups, toolCardProps }: DashboardTo
                         item={{ ...subItem, icon: subItem.icon ?? item.icon }}
                         id={createItemId(group.originalGroupIndex, itemIndex, subIndex)}
                         index={subIndex}
+                        showDescription
                                     {...toolCardProps}
                       />
                     </motion.div>

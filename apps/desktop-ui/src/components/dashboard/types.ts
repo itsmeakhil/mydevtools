@@ -38,6 +38,8 @@ export interface ToolCardProps {
   togglePin: (url: string) => void
   timestamp?: number
   accent?: { bg: string; text: string }
+  /** Browse-all shows what each tool does; the compact rows on home don't. */
+  showDescription?: boolean
 }
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
