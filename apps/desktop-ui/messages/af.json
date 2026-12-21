@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Kodesnippette",
     "secureFiles": "Lêers",
     "workspaces": "Werkruimtes"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formateer, herstel en verken JSON as teks, boom of grafiek."
-      },
-      "snippetManager": {
-        "title": "Kodesnippette",
-        "description": "Bewaar snippette met sintaks-beklemtoning, outomatiese taalopsporing en formatering."
       },
       "secureFiles": {
         "title": "Lêers",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "API-hulpbronne",
       "newCollection": "Nuwe versameling",
-      "openFolderCollection": "Maak vouer oop as versameling",
       "folderCollection": "Vouerversameling",
       "tabCollections": "Versamelings",
       "tabHistory": "Geskiedenis",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” is op skyf verander. Jou ongestoorde wysigings bly — stoor oorskryf die lêer.",
-      "linked": "“{name}” in plek oopgemaak — wysigings word in sy Bruno-lêers gestoor.",
       "readOnlyOpenCollection": "OpenCollection-vouers (YAML) maak vir eers net-lees oop. Om te wysig, gebruik Invoer → Voer Bruno-vouer as kopie in.",
       "notBruno": "Daardie vouer is nie ’n Bruno-versameling nie (geen bruno.json of opencollection.yml nie).",
       "importBrunoCopy": "Voer Bruno-vouer as kopie in…",
@@ -3099,10 +3092,7 @@
       "created": "Versameling geskep",
       "createFailed": "Kon nie versameling skep nie",
       "foldersRemoved": "Gidsversamelings van lys verwyder (lêers behou)",
-      "partialDelete": "{done} van {total} versamelings geskrap. Misluk: {names}",
-      "alreadyOpen": "Hierdie gidsversameling is reeds oop",
-      "opened": "Gidsversameling “{name}” oopgemaak",
-      "openFailed": "Kon nie gids as versameling oopmaak nie: {message}"
+      "partialDelete": "{done} van {total} versamelings geskrap. Misluk: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Kon nie omgewings laai nie",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Woordomloop",
     "readOnly": "Leesalleen"
-  },
-  "SnippetManager": {
-    "title": "Snippet-bestuurder",
-    "subtitle": "Stoor, soek en formateer kodesnippets — sinkronisering opsioneel",
-    "snippets": "Snippette",
-    "newSnippet": "Nuwe snippet",
-    "newSnippetTitle": "Nuwe snippet",
-    "defaultSnippetTitle": "Welkom",
-    "defaultSnippetCode": "// Welkom by kodesnippette\n// Probeer bekyk vs wysig, kopieer, formateer en outo-taal\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Soek snippette…",
-    "searchAria": "Soek snippette",
-    "emptySearch": "Geen snippette pas by jou soektog nie.",
-    "snippetTitle": "Titel",
-    "snippetTitlePlaceholder": "Snippett-naam",
-    "language": "Taal",
-    "detectedHint": "Beklemtoning as {lang}",
-    "badgeAuto": "Outo · {lang}",
-    "modeView": "Bekyk",
-    "modeEdit": "Wysig",
-    "copy": "Kopieer",
-    "copied": "Gekopieer",
-    "format": "Formateer",
-    "cancel": "Kanselleer",
-    "deleteTitle": "Snippett uitvee?",
-    "deleteDescription": "“{title}” sal uit hierdie blaaier verwyder word.",
-    "deleteConfirm": "Vee uit",
-    "editorAria": "Snippett-kode-redigeerder",
-    "editorLoading": "Laai redigeerder…",
-    "toastCopied": "Gekopieer na knipbord",
-    "toastCopyFailed": "Kon nie kopieer nie",
-    "toastNothingToCopy": "Niks om te kopieer nie",
-    "toastFormatted": "Geformatteer",
-    "toastFormatFailed": "Kon nie formateer nie",
-    "toastFormatJsonInvalid": "Ongeldige JSON — herstel eers sintaksis",
-    "toastFormatUnsupported": "Geen formateerder vir hierdie taal nie — probeer JSON of SQL of wysig-modus",
-    "toastDeleted": "Snippett uitgevee",
-    "toastLoadFailed": "Kon nie snippette van die bediener laai nie.",
-    "toastSyncFailed": "Kon nie met die bediener sinkroniseer nie.",
-    "languages": {
-      "auto": "Outomatiese opsporing",
-      "plaintext": "Gewone teks",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

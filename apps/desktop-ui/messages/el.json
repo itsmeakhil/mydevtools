@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Αποσπάσματα κώδικα",
     "secureFiles": "Αρχεία",
     "workspaces": "Χώροι εργασίας"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Μορφοποιήστε, επιδιορθώστε και εξερευνήστε JSON ως κείμενο, δέντρο ή γράφημα."
-      },
-      "snippetManager": {
-        "title": "Αποσπάσματα κώδικα",
-        "description": "Αποθηκεύστε αποσπάσματα με τονισμό σύνταξης, αυτόματη ανίχνευση γλώσσας και μορφοποίηση."
       },
       "secureFiles": {
         "title": "Αρχεία",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Πόροι API",
       "newCollection": "Νέα συλλογή",
-      "openFolderCollection": "Άνοιγμα φακέλου ως συλλογή",
       "folderCollection": "Συλλογή φακέλου",
       "tabCollections": "Συλλογές",
       "tabHistory": "Ιστορία",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "Το “{name}” άλλαξε στον δίσκο. Οι μη αποθηκευμένες αλλαγές σας διατηρούνται — η αποθήκευση θα αντικαταστήσει το αρχείο.",
-      "linked": "Το “{name}” άνοιξε επί τόπου — οι αλλαγές αποθηκεύονται στα αρχεία Bruno του.",
       "readOnlyOpenCollection": "Οι φάκελοι OpenCollection (YAML) ανοίγουν προς το παρόν μόνο για ανάγνωση. Για επεξεργασία: Εισαγωγή → Εισαγωγή φακέλου Bruno ως αντίγραφο.",
       "notBruno": "Αυτός ο φάκελος δεν είναι συλλογή Bruno (δεν υπάρχει bruno.json ή opencollection.yml).",
       "importBrunoCopy": "Εισαγωγή φακέλου Bruno ως αντίγραφο…",
@@ -3099,10 +3092,7 @@
       "created": "Η συλλογή δημιουργήθηκε",
       "createFailed": "Αποτυχία δημιουργίας συλλογής",
       "foldersRemoved": "Οι συλλογές φακέλων αφαιρέθηκαν από τη λίστα (τα αρχεία διατηρήθηκαν)",
-      "partialDelete": "Διαγράφηκαν {done} από {total} συλλογές. Απέτυχαν: {names}",
-      "alreadyOpen": "Αυτή η συλλογή φακέλου είναι ήδη ανοιχτή",
-      "opened": "Άνοιξε η συλλογή φακέλου «{name}»",
-      "openFailed": "Δεν ήταν δυνατό το άνοιγμα του φακέλου ως συλλογή: {message}"
+      "partialDelete": "Διαγράφηκαν {done} από {total} συλλογές. Απέτυχαν: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Αποτυχία φόρτωσης περιβαλλόντων",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Αναδίπλωση γραμμών",
     "readOnly": "Μόνο ανάγνωση"
-  },
-  "SnippetManager": {
-    "title": "Διαχειριστής Snippet",
-    "subtitle": "Αποθήκευση, αναζήτηση και μορφοποίηση snippets — προαιρετικός συγχρονισμός",
-    "snippets": "Αποσπάσματα",
-    "newSnippet": "Νέο απόσπασμα",
-    "newSnippetTitle": "Νέο απόσπασμα",
-    "defaultSnippetTitle": "Καλώς ήρθατε",
-    "defaultSnippetCode": "// Καλώς ήρθατε στα αποσπάσματα κώδικα\n// Δοκιμάστε προβολή vs επεξεργασία, αντιγραφή, μορφοποίηση και αυτόματη γλώσσα\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Αναζήτηση αποσπασμάτων…",
-    "searchAria": "Αναζήτηση αποσπασμάτων",
-    "emptySearch": "Κανένα απόσπασμα δεν ταιριάζει στην αναζήτηση.",
-    "snippetTitle": "Τίτλος",
-    "snippetTitlePlaceholder": "Όνομα αποσπάσματος",
-    "language": "Γλώσσα",
-    "detectedHint": "Τονισμός ως {lang}",
-    "badgeAuto": "Αυτόματο · {lang}",
-    "modeView": "Προβολή",
-    "modeEdit": "Επεξεργασία",
-    "copy": "Αντιγραφή",
-    "copied": "Αντιγράφηκε",
-    "format": "Μορφοποίηση",
-    "cancel": "Άκυρο",
-    "deleteTitle": "Διαγραφή αποσπάσματος;",
-    "deleteDescription": "Το «{title}» θα αφαιρεθεί από αυτόν τον browser.",
-    "deleteConfirm": "Διαγραφή",
-    "editorAria": "Επεξεργαστής κώδικα αποσπάσματος",
-    "editorLoading": "Φόρτωση επεξεργαστή…",
-    "toastCopied": "Αντιγράφηκε στο πρόχειρο",
-    "toastCopyFailed": "Αδυναμία αντιγραφής",
-    "toastNothingToCopy": "Τίποτα για αντιγραφή",
-    "toastFormatted": "Μορφοποιήθηκε",
-    "toastFormatFailed": "Αδυναμία μορφοποίησης",
-    "toastFormatJsonInvalid": "Μη έγκυρο JSON — διορθώστε πρώτα τη σύνταξη",
-    "toastFormatUnsupported": "Δεν υπάρχει μορφοποιητής για αυτή τη γλώσσα — δοκιμάστε JSON ή SQL ή λειτουργία επεξεργασίας",
-    "toastDeleted": "Το απόσπασμα διαγράφηκε",
-    "toastLoadFailed": "Δεν ήταν δυνατή η φόρτωση αποσπασμάτων από τον διακομιστή.",
-    "toastSyncFailed": "Δεν ήταν δυνατός ο συγχρονισμός με τον διακομιστή.",
-    "languages": {
-      "auto": "Αυτόματη ανίχνευση",
-      "plaintext": "Απλό κείμενο",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

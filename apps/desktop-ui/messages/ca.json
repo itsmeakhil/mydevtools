@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Fragments de codi",
     "secureFiles": "Fitxers",
     "workspaces": "Espais de treball"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formata, repara i explora JSON com a text, arbre o graf."
-      },
-      "snippetManager": {
-        "title": "Fragments de codi",
-        "description": "Desa fragments amb ressaltat de sintaxi, detecció automàtica d’idioma i format."
       },
       "secureFiles": {
         "title": "Fitxers",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Recursos API",
       "newCollection": "Col·lecció nova",
-      "openFolderCollection": "Obre una carpeta com a col·lecció",
       "folderCollection": "Col·lecció de carpeta",
       "tabCollections": "Col·leccions",
       "tabHistory": "Historial",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” ha canviat al disc. Es conserven les teves edicions sense desar; en desar se sobreescriurà el fitxer.",
-      "linked": "S’ha obert “{name}” al seu lloc: les edicions es desen als seus fitxers de Bruno.",
       "readOnlyOpenCollection": "Les carpetes OpenCollection (YAML) s’obren només de lectura de moment. Per editar, fes servir Importa → Importa la carpeta de Bruno com a còpia.",
       "notBruno": "Aquesta carpeta no és una col·lecció de Bruno (no hi ha bruno.json ni opencollection.yml).",
       "importBrunoCopy": "Importa la carpeta de Bruno com a còpia…",
@@ -3099,10 +3092,7 @@
       "created": "S'ha creat la col·lecció",
       "createFailed": "No s'ha pogut crear la col·lecció",
       "foldersRemoved": "S'han tret les col·leccions de carpeta de la llista (els fitxers es conserven)",
-      "partialDelete": "S'han suprimit {done} de {total} col·leccions. Han fallat: {names}",
-      "alreadyOpen": "Aquesta col·lecció de carpeta ja està oberta",
-      "opened": "S'ha obert la col·lecció de carpeta “{name}”",
-      "openFailed": "No s'ha pogut obrir la carpeta com a col·lecció: {message}"
+      "partialDelete": "S'han suprimit {done} de {total} col·leccions. Han fallat: {names}"
     },
     "environmentToasts": {
       "loadFailed": "No s'han pogut carregar els entorns",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Ajusta les línies",
     "readOnly": "Només lectura"
-  },
-  "SnippetManager": {
-    "title": "Gestor de snippets",
-    "subtitle": "Desa, cerca i formata snippets — sincronització opcional",
-    "snippets": "Fragments",
-    "newSnippet": "Fragment nou",
-    "newSnippetTitle": "Fragment nou",
-    "defaultSnippetTitle": "Benvingut",
-    "defaultSnippetCode": "// Benvingut als fragments de codi\n// Prova veure vs editar, copia, formata i idioma automàtic\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Cerca fragments…",
-    "searchAria": "Cerca fragments",
-    "emptySearch": "Cap fragment no coincideix amb la cerca.",
-    "snippetTitle": "Títol",
-    "snippetTitlePlaceholder": "Nom del fragment",
-    "language": "Llenguatge",
-    "detectedHint": "Ressaltat com a {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Veure",
-    "modeEdit": "Editar",
-    "copy": "Copiar",
-    "copied": "Copiat",
-    "format": "Formatejar",
-    "cancel": "Cancel·la",
-    "deleteTitle": "Eliminar el fragment?",
-    "deleteDescription": "«{title}» se suprimirà d'aquest navegador.",
-    "deleteConfirm": "Eliminar",
-    "editorAria": "Editor de codi del fragment",
-    "editorLoading": "Carregant l'editor…",
-    "toastCopied": "Copiat al porta-retalls",
-    "toastCopyFailed": "No s'ha pogut copiar",
-    "toastNothingToCopy": "Res a copiar",
-    "toastFormatted": "Formatejat",
-    "toastFormatFailed": "No s'ha pogut formatejar",
-    "toastFormatJsonInvalid": "JSON no vàlid — corregeix la sintaxi primer",
-    "toastFormatUnsupported": "Sense formatador per a aquest llenguatge — prova JSON o SQL o mode edició",
-    "toastDeleted": "Fragment eliminat",
-    "toastLoadFailed": "No s'han pogut carregar els fragments des del servidor.",
-    "toastSyncFailed": "No s'ha pogut sincronitzar amb el servidor.",
-    "languages": {
-      "auto": "Detecció automàtica",
-      "plaintext": "Text sense format",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

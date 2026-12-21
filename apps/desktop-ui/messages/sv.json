@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Kodutdrag",
     "secureFiles": "Filer",
     "workspaces": "Arbetsytor"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formatera, reparera och utforska JSON som text, träd eller graf."
-      },
-      "snippetManager": {
-        "title": "Kodutdrag",
-        "description": "Spara utdrag med syntaxmarkering, automatisk språkupptäckt och formatering."
       },
       "secureFiles": {
         "title": "Filer",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "API-resurser",
       "newCollection": "Ny samling",
-      "openFolderCollection": "Öppna mapp som samling",
       "folderCollection": "Mappsamling",
       "tabCollections": "Samlingar",
       "tabHistory": "Historik",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” har ändrats på disken. Dina osparade ändringar behålls — att spara skriver över filen.",
-      "linked": "Öppnade “{name}” på plats — ändringar sparas i dess Bruno-filer.",
       "readOnlyOpenCollection": "OpenCollection-mappar (YAML) öppnas skrivskyddade tills vidare. För att redigera: Importera → Importera Bruno-mapp som kopia.",
       "notBruno": "Den mappen är ingen Bruno-samling (ingen bruno.json eller opencollection.yml).",
       "importBrunoCopy": "Importera Bruno-mapp som kopia…",
@@ -3099,10 +3092,7 @@
       "created": "Samling skapad",
       "createFailed": "Kunde inte skapa samling",
       "foldersRemoved": "Mappsamlingarna togs bort från listan (filerna finns kvar)",
-      "partialDelete": "Tog bort {done} av {total} samlingar. Misslyckades: {names}",
-      "alreadyOpen": "Den här mappsamlingen är redan öppen",
-      "opened": "Öppnade mappsamlingen ”{name}”",
-      "openFailed": "Kunde inte öppna mappen som samling: {message}"
+      "partialDelete": "Tog bort {done} av {total} samlingar. Misslyckades: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Kunde inte läsa in miljöer",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Radbrytning",
     "readOnly": "Skrivskyddad"
-  },
-  "SnippetManager": {
-    "title": "Snippethanterare",
-    "subtitle": "Spara, sök och formatera kodsnuttar — synk valfritt",
-    "snippets": "Utdrag",
-    "newSnippet": "Nytt utdrag",
-    "newSnippetTitle": "Nytt utdrag",
-    "defaultSnippetTitle": "Välkommen",
-    "defaultSnippetCode": "// Välkommen till kodutdrag\n// Prova visning vs redigera, kopiera, formatera och automatiskt språk\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Sök utdrag…",
-    "searchAria": "Sök utdrag",
-    "emptySearch": "Inga utdrag matchar sökningen.",
-    "snippetTitle": "Titel",
-    "snippetTitlePlaceholder": "Utdragsnamn",
-    "language": "Språk",
-    "detectedHint": "Syntaxmarkering som {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Visa",
-    "modeEdit": "Redigera",
-    "copy": "Kopiera",
-    "copied": "Kopierat",
-    "format": "Formatera",
-    "cancel": "Avbryt",
-    "deleteTitle": "Ta bort utdrag?",
-    "deleteDescription": "”{title}” tas bort från den här webbläsaren.",
-    "deleteConfirm": "Ta bort",
-    "editorAria": "Kodredigerare för utdrag",
-    "editorLoading": "Laddar redigerare…",
-    "toastCopied": "Kopierat till urklipp",
-    "toastCopyFailed": "Kunde inte kopiera",
-    "toastNothingToCopy": "Inget att kopiera",
-    "toastFormatted": "Formaterat",
-    "toastFormatFailed": "Kunde inte formatera",
-    "toastFormatJsonInvalid": "Ogiltig JSON — åtgärda syntaxen först",
-    "toastFormatUnsupported": "Ingen formaterare för detta språk — prova JSON eller SQL eller redigeringsläge",
-    "toastDeleted": "Utdrag borttaget",
-    "toastLoadFailed": "Kunde inte läsa in utdrag från servern.",
-    "toastSyncFailed": "Kunde inte synkronisera med servern.",
-    "languages": {
-      "auto": "Automatisk avkänning",
-      "plaintext": "Oformaterad text",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

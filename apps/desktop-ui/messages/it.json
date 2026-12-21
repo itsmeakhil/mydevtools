@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Snippet di codice",
     "secureFiles": "File",
     "workspaces": "Aree di lavoro"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formatta, ripara ed esplora JSON come testo, albero o grafo."
-      },
-      "snippetManager": {
-        "title": "Snippet di codice",
-        "description": "Salva snippet con evidenziazione sintattica, rilevamento automatico della lingua e formattazione."
       },
       "secureFiles": {
         "title": "File",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Risorse API",
       "newCollection": "Nuova collezione",
-      "openFolderCollection": "Apri cartella come raccolta",
       "folderCollection": "Raccolta da cartella",
       "tabCollections": "Collezioni",
       "tabHistory": "Storia",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” è cambiato sul disco. Le modifiche non salvate restano; salvando sovrascriverai il file.",
-      "linked": "“{name}” aperto sul posto: le modifiche vengono salvate nei suoi file Bruno.",
       "readOnlyOpenCollection": "Le cartelle OpenCollection (YAML) per ora si aprono in sola lettura. Per modificare: Importa → Importa cartella Bruno come copia.",
       "notBruno": "Quella cartella non è una raccolta Bruno (manca bruno.json o opencollection.yml).",
       "importBrunoCopy": "Importa cartella Bruno come copia…",
@@ -3099,10 +3092,7 @@
       "created": "Raccolta creata",
       "createFailed": "Impossibile creare la raccolta",
       "foldersRemoved": "Raccolte di cartelle rimosse dall'elenco (file conservati)",
-      "partialDelete": "Eliminate {done} raccolte su {total}. Non riuscite: {names}",
-      "alreadyOpen": "Questa raccolta di cartella è già aperta",
-      "opened": "Raccolta di cartella “{name}” aperta",
-      "openFailed": "Impossibile aprire la cartella come raccolta: {message}"
+      "partialDelete": "Eliminate {done} raccolte su {total}. Non riuscite: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Impossibile caricare gli ambienti",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "A capo automatico",
     "readOnly": "Sola lettura"
-  },
-  "SnippetManager": {
-    "title": "Gestore di snippet",
-    "subtitle": "Salva, cerca e formatta snippet — sincronizzazione opzionale",
-    "snippets": "Snippet",
-    "newSnippet": "Nuovo snippet",
-    "newSnippetTitle": "Nuovo snippet",
-    "defaultSnippetTitle": "Benvenuto",
-    "defaultSnippetCode": "// Benvenuto negli snippet di codice\n// Prova Visualizza vs Modifica, Copia, Formatta e lingua automatica\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Cerca snippet…",
-    "searchAria": "Cerca snippet",
-    "emptySearch": "Nessuno snippet corrisponde alla ricerca.",
-    "snippetTitle": "Titolo",
-    "snippetTitlePlaceholder": "Nome snippet",
-    "language": "Linguaggio",
-    "detectedHint": "Evidenziazione come {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Visualizza",
-    "modeEdit": "Modifica",
-    "copy": "Copia",
-    "copied": "Copiato",
-    "format": "Formatta",
-    "cancel": "Annulla",
-    "deleteTitle": "Eliminare lo snippet?",
-    "deleteDescription": "«{title}» verrà rimosso da questo browser.",
-    "deleteConfirm": "Elimina",
-    "editorAria": "Editor codice snippet",
-    "editorLoading": "Caricamento editor…",
-    "toastCopied": "Copiato negli appunti",
-    "toastCopyFailed": "Impossibile copiare",
-    "toastNothingToCopy": "Niente da copiare",
-    "toastFormatted": "Formattato",
-    "toastFormatFailed": "Impossibile formattare",
-    "toastFormatJsonInvalid": "JSON non valido — correggi prima la sintassi",
-    "toastFormatUnsupported": "Nessun formattatore per questo linguaggio — prova JSON o SQL o la modalità modifica",
-    "toastDeleted": "Snippet eliminato",
-    "toastLoadFailed": "Impossibile caricare gli snippet dal server.",
-    "toastSyncFailed": "Impossibile sincronizzare con il server.",
-    "languages": {
-      "auto": "Rilevamento automatico",
-      "plaintext": "Testo normale",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

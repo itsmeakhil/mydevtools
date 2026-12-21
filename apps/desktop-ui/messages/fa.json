@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "قطعه‌کدها",
     "secureFiles": "پرونده‌ها",
     "workspaces": "فضاهای کاری"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "JSON را قالب‌بندی و تعمیر کنید و به‌صورت متن، درخت یا گراف ببینید."
-      },
-      "snippetManager": {
-        "title": "قطعه‌کدها",
-        "description": "قطعه‌کدها را با برجسته‌سازی نحو، تشخیص خودکار زبان و قالب‌بندی ذخیره کنید."
       },
       "secureFiles": {
         "title": "پرونده‌ها",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "منابع API",
       "newCollection": "مجموعه جدید",
-      "openFolderCollection": "باز کردن پوشه به عنوان مجموعه",
       "folderCollection": "مجموعه پوشه‌ای",
       "tabCollections": "مجموعه ها",
       "tabHistory": "تاریخچه",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "«{name}» روی دیسک تغییر کرد. ویرایش‌های ذخیره‌نشدهٔ شما حفظ می‌شوند — ذخیره کردن فایل را بازنویسی می‌کند.",
-      "linked": "«{name}» در محل خودش باز شد — ویرایش‌ها در فایل‌های Bruno آن ذخیره می‌شوند.",
       "readOnlyOpenCollection": "پوشه‌های OpenCollection ‏(YAML) فعلاً فقط‌خواندنی باز می‌شوند. برای ویرایش: درون‌ریزی ← درون‌ریزی پوشهٔ Bruno به‌صورت رونوشت.",
       "notBruno": "این پوشه مجموعهٔ Bruno نیست (bruno.json یا opencollection.yml ندارد).",
       "importBrunoCopy": "درون‌ریزی پوشهٔ Bruno به‌صورت رونوشت…",
@@ -3099,10 +3092,7 @@
       "created": "مجموعه ایجاد شد",
       "createFailed": "ایجاد مجموعه ناموفق بود",
       "foldersRemoved": "مجموعه‌های پوشه از فهرست حذف شدند (فایل‌ها حفظ شدند)",
-      "partialDelete": "{done} از {total} مجموعه حذف شد. ناموفق: {names}",
-      "alreadyOpen": "این مجموعهٔ پوشه از قبل باز است",
-      "opened": "مجموعهٔ پوشهٔ «{name}» باز شد",
-      "openFailed": "باز کردن پوشه به‌عنوان مجموعه ممکن نشد: {message}"
+      "partialDelete": "{done} از {total} مجموعه حذف شد. ناموفق: {names}"
     },
     "environmentToasts": {
       "loadFailed": "بارگذاری محیط‌ها ناموفق بود",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "شکستن خطوط",
     "readOnly": "فقط خواندنی"
-  },
-  "SnippetManager": {
-    "title": "مدیر قطعه‌کد",
-    "subtitle": "ذخیره، جستجو و قالب‌بندی قطعه‌کدها — همگام‌سازی اختیاری",
-    "snippets": "قطعه‌کدها",
-    "newSnippet": "قطعه‌کد جدید",
-    "newSnippetTitle": "قطعه‌کد جدید",
-    "defaultSnippetTitle": "خوش آمدید",
-    "defaultSnippetCode": "// به قطعه‌کدها خوش آمدید\n// حالت مشاهده در برابر ویرایش، رونوشت، قالب‌بندی و زبان خودکار را امتحان کنید\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "جستجوی قطعه‌کدها…",
-    "searchAria": "جستجوی قطعه‌کدها",
-    "emptySearch": "هیچ قطعه‌ای با جستجو هم‌خوان نیست.",
-    "snippetTitle": "عنوان",
-    "snippetTitlePlaceholder": "نام قطعه",
-    "language": "زبان",
-    "detectedHint": "برجسته‌سازی به‌صورت {lang}",
-    "badgeAuto": "خودکار · {lang}",
-    "modeView": "مشاهده",
-    "modeEdit": "ویرایش",
-    "copy": "رونوشت",
-    "copied": "رونوشت شد",
-    "format": "قالب‌بندی",
-    "cancel": "لغو",
-    "deleteTitle": "قطعه‌کد حذف شود؟",
-    "deleteDescription": "«{title}» از این مرورگر حذف می‌شود.",
-    "deleteConfirm": "حذف",
-    "editorAria": "ویرایشگر کد قطعه",
-    "editorLoading": "در حال بارگذاری ویرایشگر…",
-    "toastCopied": "در بریده‌دان رونوشت شد",
-    "toastCopyFailed": "رونوشت ممکن نشد",
-    "toastNothingToCopy": "چیزی برای رونوشت نیست",
-    "toastFormatted": "قالب‌بندی شد",
-    "toastFormatFailed": "قالب‌بندی ممکن نشد",
-    "toastFormatJsonInvalid": "JSON نامعتبر — نخست نحو را درست کنید",
-    "toastFormatUnsupported": "قالب‌بند برای این زبان نیست — JSON یا SQL یا حالت ویرایش را امتحان کنید",
-    "toastDeleted": "قطعه حذف شد",
-    "toastLoadFailed": "بارگیری قطعه‌کدها از سرور انجام نشد.",
-    "toastSyncFailed": "همگام‌سازی با سرور انجام نشد.",
-    "languages": {
-      "auto": "تشخیص خودکار",
-      "plaintext": "متن ساده",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

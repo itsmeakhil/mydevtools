@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Cuplikan kode",
     "secureFiles": "Berkas",
     "workspaces": "Ruang kerja"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Format, perbaiki, dan jelajahi JSON sebagai teks, pohon, atau graf."
-      },
-      "snippetManager": {
-        "title": "Cuplikan kode",
-        "description": "Simpan cuplikan dengan penyorotan sintaks, deteksi bahasa otomatis, dan pemformatan."
       },
       "secureFiles": {
         "title": "Berkas",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "API resources",
       "newCollection": "New collection",
-      "openFolderCollection": "Buka folder sebagai koleksi",
       "folderCollection": "Koleksi folder",
       "tabCollections": "Collections",
       "tabHistory": "History",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” berubah di disk. Perubahan yang belum disimpan tetap ada — menyimpan akan menimpa file.",
-      "linked": "“{name}” dibuka di tempatnya — perubahan disimpan ke file Bruno-nya.",
       "readOnlyOpenCollection": "Folder OpenCollection (YAML) untuk sementara dibuka hanya-baca. Untuk mengedit, gunakan Impor → Impor folder Bruno sebagai salinan.",
       "notBruno": "Folder itu bukan koleksi Bruno (tidak ada bruno.json atau opencollection.yml).",
       "importBrunoCopy": "Impor folder Bruno sebagai salinan…",
@@ -3099,10 +3092,7 @@
       "created": "Koleksi dibuat",
       "createFailed": "Gagal membuat koleksi",
       "foldersRemoved": "Koleksi folder dihapus dari daftar (file tetap ada)",
-      "partialDelete": "{done} dari {total} koleksi dihapus. Gagal: {names}",
-      "alreadyOpen": "Koleksi folder ini sudah terbuka",
-      "opened": "Koleksi folder “{name}” dibuka",
-      "openFailed": "Tidak dapat membuka folder sebagai koleksi: {message}"
+      "partialDelete": "{done} dari {total} koleksi dihapus. Gagal: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Gagal memuat lingkungan",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Bungkus kata",
     "readOnly": "Hanya baca"
-  },
-  "SnippetManager": {
-    "title": "Pengelola Snippet",
-    "subtitle": "Simpan, cari, dan format snippet kode — sinkronisasi opsional",
-    "snippets": "Cuplikan",
-    "newSnippet": "Cuplikan baru",
-    "newSnippetTitle": "Cuplikan baru",
-    "defaultSnippetTitle": "Selamat datang",
-    "defaultSnippetCode": "// Selamat datang di cuplikan kode\n// Coba lihat vs sunting, salin, format, dan bahasa otomatis\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Cari cuplikan…",
-    "searchAria": "Cari cuplikan",
-    "emptySearch": "Tidak ada cuplikan yang cocok.",
-    "snippetTitle": "Judul",
-    "snippetTitlePlaceholder": "Nama cuplikan",
-    "language": "Bahasa",
-    "detectedHint": "Sorotan sebagai {lang}",
-    "badgeAuto": "Otomatis · {lang}",
-    "modeView": "Lihat",
-    "modeEdit": "Sunting",
-    "copy": "Salin",
-    "copied": "Disalin",
-    "format": "Format",
-    "cancel": "Batal",
-    "deleteTitle": "Hapus cuplikan?",
-    "deleteDescription": "“{title}” akan dihapus dari browser ini.",
-    "deleteConfirm": "Hapus",
-    "editorAria": "Editor kode cuplikan",
-    "editorLoading": "Memuat editor…",
-    "toastCopied": "Disalin ke papan klip",
-    "toastCopyFailed": "Tidak dapat menyalin",
-    "toastNothingToCopy": "Tidak ada yang disalin",
-    "toastFormatted": "Sudah diformat",
-    "toastFormatFailed": "Tidak dapat memformat",
-    "toastFormatJsonInvalid": "JSON tidak valid — perbaiki sintaks dulu",
-    "toastFormatUnsupported": "Tidak ada pemformat untuk bahasa ini — coba JSON atau SQL atau mode sunting",
-    "toastDeleted": "Cuplikan dihapus",
-    "toastLoadFailed": "Tidak dapat memuat cuplikan dari server.",
-    "toastSyncFailed": "Tidak dapat menyinkronkan dengan server.",
-    "languages": {
-      "auto": "Deteksi otomatis",
-      "plaintext": "Teks biasa",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

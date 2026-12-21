@@ -125,39 +125,41 @@ function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div
       data-tauri-drag-region
-      className="relative isolate flex h-screen w-full overflow-hidden md:gap-3 md:p-3"
+      className="relative isolate flex h-screen w-full flex-col overflow-hidden md:gap-3 md:p-3"
     >
       <div className="app-backdrop" aria-hidden />
       <TabSyncer />
       <ToolUsageTracker />
       <TerminalAttention />
-      <AppSidebar />
-      {/* Content column — toolbar capsules float over the backdrop; the tool
-          lives in a frosted content pane. */}
-      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-        <TopBar />
-        <main className="content-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 md:rounded-[20px] md:pb-0">
-          <div className="z-20 shrink-0">
-            {!inTabMode && <NavBar />}
-            <MobileDesktopHint />
-          </div>
-
-          {inTabMode ? (
-            <TabContent key={activeWorkspaceId ?? 'none'} />
-          ) : (
-            <div
-              key={activeWorkspaceId ?? 'none'}
-              className="z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
-            >
-              <div ref={scrollerRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
-                {children}
-              </div>
+      {/* Header spans the window: brand, sidebar toggle, open-tool tabs, ⌘K. */}
+      <TopBar />
+      <div className="flex min-h-0 min-w-0 flex-1 md:gap-3">
+        <AppSidebar />
+        {/* Content column — the tool lives in a frosted content pane. */}
+        <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          <main className="content-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pb-16 md:rounded-[20px] md:pb-0">
+            <div className="z-20 shrink-0">
+              {!inTabMode && <NavBar />}
+              <MobileDesktopHint />
             </div>
-          )}
 
-          <MobileNav />
-        </main>
-        <StatusBar />
+            {inTabMode ? (
+              <TabContent key={activeWorkspaceId ?? 'none'} />
+            ) : (
+              <div
+                key={activeWorkspaceId ?? 'none'}
+                className="z-10 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden"
+              >
+                <div ref={scrollerRef} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
+                  {children}
+                </div>
+              </div>
+            )}
+
+            <MobileNav />
+          </main>
+          <StatusBar />
+        </div>
       </div>
       {/* Command palette is mounted once globally in ClientShell (root layout) —
           a second mount here caused stacked overlays needing two clicks to dismiss. */}

@@ -29,9 +29,8 @@ type CollectionsActions = {
     patchFolder: (folderId: string, patch: Partial<import("../types").CollectionFolder>) => Promise<void>
     deleteMultipleCollections: (ids: string[]) => Promise<void>
     importCollection: (incoming: Collection) => Promise<Collection | null>
-    /** Desktop only: open (or initialize) a folder of YAML files as a git-friendly collection, or
-     *  live-link a Bruno folder (`"copy"`: import the Bruno folder as a regular collection instead). */
-    openFolderCollection: (mode?: "link" | "copy") => Promise<Collection | null>
+    /** Desktop only: pick a Bruno folder and import it as a regular collection. */
+    pickAndImportBrunoFolder: () => Promise<Collection | null>
     duplicateItem: (itemId: string, name: string, failMsg: string) => Promise<boolean>
     duplicateCollection: (collectionId: string, name: string) => Promise<Collection | null>
     moveItem: (itemId: string, to: Location, failMsg: string) => Promise<boolean>
@@ -64,7 +63,7 @@ export function CollectionsProvider({ children }: { children: React.ReactNode })
         updateRequest,
         deleteMultipleCollections,
         importCollection,
-        openFolderCollection,
+        pickAndImportBrunoFolder,
         duplicateItem,
         duplicateCollection,
         moveItem,
@@ -75,8 +74,8 @@ export function CollectionsProvider({ children }: { children: React.ReactNode })
 
     // A Bruno folder brings its environments along; they live in the sibling
     // environments context, so they are created here rather than in the hook.
-    const openFolderCollectionWithEnvs = async (mode?: "link" | "copy"): Promise<Collection | null> => {
-        const opened = await openFolderCollection(mode)
+    const importBrunoFolderWithEnvs = async (): Promise<Collection | null> => {
+        const opened = await pickAndImportBrunoFolder()
         if (!opened) return null
         try {
             for (const env of opened.environments) {
@@ -113,7 +112,7 @@ export function CollectionsProvider({ children }: { children: React.ReactNode })
             updateRequest,
             deleteMultipleCollections,
             importCollection,
-            openFolderCollection: openFolderCollectionWithEnvs,
+            pickAndImportBrunoFolder: importBrunoFolderWithEnvs,
             duplicateItem,
             duplicateCollection,
             moveItem,
@@ -121,7 +120,7 @@ export function CollectionsProvider({ children }: { children: React.ReactNode })
             setCollectionWorkspace,
         }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [addFolder, deleteItem, saveRequest, toggleFolder, createCollection, renameCollection, patchCollection, renameFolder, patchFolder, updateRequest, deleteMultipleCollections, importCollection, openFolderCollection, duplicateItem, duplicateCollection, moveItem, replaceItems, setCollectionWorkspace, addEnvironment, updateEnvironment]
+        [addFolder, deleteItem, saveRequest, toggleFolder, createCollection, renameCollection, patchCollection, renameFolder, patchFolder, updateRequest, deleteMultipleCollections, importCollection, pickAndImportBrunoFolder, duplicateItem, duplicateCollection, moveItem, replaceItems, setCollectionWorkspace, addEnvironment, updateEnvironment]
     )
 
     return (

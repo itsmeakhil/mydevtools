@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Codefragmenten",
     "secureFiles": "Bestanden",
     "workspaces": "Werkruimten"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formatteer, repareer en verken JSON als tekst, boom of graaf."
-      },
-      "snippetManager": {
-        "title": "Codefragmenten",
-        "description": "Bewaar fragmenten met syntaxisaccentuering, automatische taaldetectie en opmaak."
       },
       "secureFiles": {
         "title": "Bestanden",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "API-bronnen",
       "newCollection": "Nieuwe collectie",
-      "openFolderCollection": "Map openen als collectie",
       "folderCollection": "Mapcollectie",
       "tabCollections": "Collecties",
       "tabHistory": "Geschiedenis",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” is op schijf gewijzigd. Je niet-opgeslagen wijzigingen blijven behouden — opslaan overschrijft het bestand.",
-      "linked": "“{name}” ter plekke geopend — wijzigingen worden in de Bruno-bestanden opgeslagen.",
       "readOnlyOpenCollection": "OpenCollection-mappen (YAML) worden voorlopig alleen-lezen geopend. Om te bewerken: Importeren → Bruno-map als kopie importeren.",
       "notBruno": "Die map is geen Bruno-collectie (geen bruno.json of opencollection.yml).",
       "importBrunoCopy": "Bruno-map als kopie importeren…",
@@ -3099,10 +3092,7 @@
       "created": "Collectie aangemaakt",
       "createFailed": "Collectie kon niet worden aangemaakt",
       "foldersRemoved": "Mapcollecties uit de lijst verwijderd (bestanden behouden)",
-      "partialDelete": "{done} van {total} collecties verwijderd. Mislukt: {names}",
-      "alreadyOpen": "Deze mapcollectie is al geopend",
-      "opened": "Mapcollectie “{name}” geopend",
-      "openFailed": "Map kon niet als collectie worden geopend: {message}"
+      "partialDelete": "{done} van {total} collecties verwijderd. Mislukt: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Omgevingen konden niet worden geladen",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Regelafbreking",
     "readOnly": "Alleen-lezen"
-  },
-  "SnippetManager": {
-    "title": "Snippetbeheer",
-    "subtitle": "Bewaar, doorzoek en formatteer codesnippets — sync optioneel",
-    "snippets": "Fragmenten",
-    "newSnippet": "Nieuw fragment",
-    "newSnippetTitle": "Nieuw fragment",
-    "defaultSnippetTitle": "Welkom",
-    "defaultSnippetCode": "// Welkom bij codefragmenten\n// Probeer bekijken vs bewerken, kopiëren, formatteren en automatische taal\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Fragmenten zoeken…",
-    "searchAria": "Fragmenten zoeken",
-    "emptySearch": "Geen fragmenten komen overeen met je zoekopdracht.",
-    "snippetTitle": "Titel",
-    "snippetTitlePlaceholder": "Fragmentnaam",
-    "language": "Taal",
-    "detectedHint": "Markering als {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Bekijken",
-    "modeEdit": "Bewerken",
-    "copy": "Kopiëren",
-    "copied": "Gekopieerd",
-    "format": "Formatteren",
-    "cancel": "Annuleren",
-    "deleteTitle": "Fragment verwijderen?",
-    "deleteDescription": "‘{title}’ wordt uit deze browser verwijderd.",
-    "deleteConfirm": "Verwijderen",
-    "editorAria": "Fragmentcode-editor",
-    "editorLoading": "Editor laden…",
-    "toastCopied": "Gekopieerd naar klembord",
-    "toastCopyFailed": "Kopiëren mislukt",
-    "toastNothingToCopy": "Niets om te kopiëren",
-    "toastFormatted": "Geformatteerd",
-    "toastFormatFailed": "Formatteren mislukt",
-    "toastFormatJsonInvalid": "Ongeldige JSON — los eerst de syntaxis op",
-    "toastFormatUnsupported": "Geen formatter voor deze taal — probeer JSON of SQL, of bewerkingsmodus",
-    "toastDeleted": "Fragment verwijderd",
-    "toastLoadFailed": "Snippets konden niet van de server worden geladen.",
-    "toastSyncFailed": "Synchroniseren met de server is mislukt.",
-    "languages": {
-      "auto": "Automatisch detecteren",
-      "plaintext": "Platte tekst",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

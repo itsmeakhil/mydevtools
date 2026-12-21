@@ -19,7 +19,6 @@ import {
   IconStarFilled,
 } from '@tabler/icons-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Logo } from '@/components/logo'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,7 +38,7 @@ import { buildCategoryGroups, buildPinnedNavItems } from '@/components/sidebar/a
 import type { NavLink } from '@/components/sidebar/types'
 import { getToolMessageKey } from '@/lib/tool-i18n'
 import { cn } from '@/lib/utils'
-import { useMacChrome, useSidebarState } from './use-mac-chrome'
+import { useSidebarState } from './use-mac-chrome'
 
 const CATEGORIES = buildCategoryGroups()
 
@@ -292,7 +291,6 @@ export function AppSidebar() {
   const router = useRouter()
   const pathname = usePathname()
   const collapsed = useSidebarState((s) => s.collapsed)
-  const { trafficLightInset } = useMacChrome()
   const tSide = useTranslations('ToolSidebar')
   const tTerm = useTranslations('Workspaces')
   // Select only the number so status churn re-renders the sidebar just when the count changes.
@@ -353,41 +351,9 @@ export function AppSidebar() {
       )}
     >
       <div className="flex min-h-0 w-full flex-1 flex-col">
-        {/* Traffic-light row (macOS Overlay title bar) — drag region. Elsewhere
-            (fullscreen, Linux/Windows, browser) just top padding. */}
-        {trafficLightInset ? (
-          <div data-tauri-drag-region className="h-10 shrink-0" />
-        ) : (
-          <div data-tauri-drag-region className="h-3 shrink-0" />
-        )}
-
-        {/* Brand → dashboard. Mark sits on the same column as the row icons;
-            the rail shows the mark alone, centred. */}
-        <div className={cn('px-3 pb-3', rail && 'flex justify-center')}>
-          <RailTip label="MyDevTools">
-          <button
-            type="button"
-            onClick={() => go('/dashboard')}
-            aria-label={t('goToDashboard')}
-            className={cn(
-              'flex items-center rounded-xl transition-colors duration-150 hover:bg-foreground/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
-              rail ? 'h-10 w-10 justify-center' : 'h-10 w-full gap-2.5 px-2',
-            )}
-          >
-            <Logo size={rail ? 24 : 22} showText={false} className="shrink-0" />
-            {rail ? null : (
-              <span
-                className="truncate text-[15px] font-bold leading-none tracking-wide"
-                style={{ fontFamily: 'var(--font-courier-prime), ui-monospace, monospace' }}
-              >
-                mydevtools<span className="text-primary">.tech</span>
-              </span>
-            )}
-          </button>
-          </RailTip>
-        </div>
-
-        <div className="px-3 pb-1">
+        {/* Brand and the macOS traffic-light row live in the header now, which
+            spans the whole window above this column. */}
+        <div className="px-3 pb-1 pt-3">
           <RailTip label={`${t('searchTools')} (⌘K)`}>
           <button
             type="button"

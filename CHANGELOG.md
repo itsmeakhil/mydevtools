@@ -2,6 +2,23 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+The window gets one header across its full width, and the app sheds a tool and a half.
+
+### Added
+
+- **Dashboard**: "Browse all tools" shows each tool's description again. The compact cards on the home screen stay as they are.
+
+### Changed
+
+- **Shell**: the header now spans the whole window, above the sidebar and the content pane, as a single glass capsule holding the wordmark, the sidebar toggle, the open-tool tabs and the ⌘K button. The brand and the macOS traffic lights move out of the sidebar into it — the traffic lights sit on the capsule itself, so the sidebar opens straight into its search row.
+
+### Removed
+
+- **Code Snippets** is gone: page, components, store, registries and translations in all 27 locales. Snippets already saved are left untouched in the local database, and existing audit history still reads.
+- **API Client**: "Open folder as collection" is gone — both the toolbar button and the empty-state one. Folders opened earlier keep loading, watching for changes on disk and saving back; what is gone is the way to add a new one. Import → "Import Bruno folder as a copy" is unchanged.
+
 ## [0.2.8] — 2026-12-20
 
 Triage board returns for workspaces; website accessibility, performance and platform-aware download; glass surfaces now blur in all browsers.

@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Trechos de código",
     "secureFiles": "Arquivos",
     "workspaces": "Espaços de trabalho"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Formate, repare e explore JSON como texto, árvore ou grafo."
-      },
-      "snippetManager": {
-        "title": "Trechos de código",
-        "description": "Salve trechos com realce de sintaxe, detecção automática de linguagem e formatação."
       },
       "secureFiles": {
         "title": "Arquivos",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Recursos API",
       "newCollection": "Nova coleção",
-      "openFolderCollection": "Abrir pasta como coleção",
       "folderCollection": "Coleção de pasta",
       "tabCollections": "Coleções",
       "tabHistory": "Histórico",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” mudou no disco. Suas edições não salvas foram mantidas — salvar vai sobrescrever o arquivo.",
-      "linked": "“{name}” aberto no lugar — as edições são salvas nos arquivos do Bruno.",
       "readOnlyOpenCollection": "Pastas OpenCollection (YAML) abrem somente leitura por enquanto. Para editar, use Importar → Importar pasta do Bruno como cópia.",
       "notBruno": "Essa pasta não é uma coleção do Bruno (sem bruno.json ou opencollection.yml).",
       "importBrunoCopy": "Importar pasta do Bruno como cópia…",
@@ -3099,10 +3092,7 @@
       "created": "Coleção criada",
       "createFailed": "Falha ao criar a coleção",
       "foldersRemoved": "Coleções de pasta removidas da lista (arquivos mantidos)",
-      "partialDelete": "{done} de {total} coleções excluídas. Falharam: {names}",
-      "alreadyOpen": "Esta coleção de pasta já está aberta",
-      "opened": "Coleção de pasta “{name}” aberta",
-      "openFailed": "Não foi possível abrir a pasta como coleção: {message}"
+      "partialDelete": "{done} de {total} coleções excluídas. Falharam: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Falha ao carregar os ambientes",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Quebra de linha",
     "readOnly": "Somente leitura"
-  },
-  "SnippetManager": {
-    "title": "Gerenciador de snippets",
-    "subtitle": "Salve, pesquise e formate snippets — sincronização opcional",
-    "snippets": "Trechos",
-    "newSnippet": "Novo trecho",
-    "newSnippetTitle": "Novo trecho",
-    "defaultSnippetTitle": "Bem-vindo",
-    "defaultSnippetCode": "// Bem-vindo aos trechos de código\n// Experimente Ver vs Editar, Copiar, Formatar e idioma automático\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Buscar trechos…",
-    "searchAria": "Buscar trechos",
-    "emptySearch": "Nenhum trecho corresponde à busca.",
-    "snippetTitle": "Título",
-    "snippetTitlePlaceholder": "Nome do trecho",
-    "language": "Linguagem",
-    "detectedHint": "Realce como {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Ver",
-    "modeEdit": "Editar",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "format": "Formatar",
-    "cancel": "Cancelar",
-    "deleteTitle": "Excluir trecho?",
-    "deleteDescription": "“{title}” será removido deste navegador.",
-    "deleteConfirm": "Excluir",
-    "editorAria": "Editor de código do trecho",
-    "editorLoading": "Carregando editor…",
-    "toastCopied": "Copiado para a área de transferência",
-    "toastCopyFailed": "Não foi possível copiar",
-    "toastNothingToCopy": "Nada para copiar",
-    "toastFormatted": "Formatado",
-    "toastFormatFailed": "Não foi possível formatar",
-    "toastFormatJsonInvalid": "JSON inválido — corrija a sintaxe primeiro",
-    "toastFormatUnsupported": "Sem formatador para esta linguagem — tente JSON ou SQL, ou modo de edição",
-    "toastDeleted": "Trecho excluído",
-    "toastLoadFailed": "Não foi possível carregar os trechos do servidor.",
-    "toastSyncFailed": "Não foi possível sincronizar com o servidor.",
-    "languages": {
-      "auto": "Detecção automática",
-      "plaintext": "Texto simples",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

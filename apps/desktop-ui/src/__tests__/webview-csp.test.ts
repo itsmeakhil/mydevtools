@@ -64,7 +64,6 @@ test("every Monaco entry point initializes the local loader", () => {
     const entries = [
         "components/lazy/LazyMonaco.tsx",
         "components/ui/code-editor.tsx",
-        "components/snippet-manager/snippet-monaco.tsx",
         "components/terminal/file-tab.tsx",
     ]
     for (const rel of entries) {

@@ -11,7 +11,6 @@
     "apiClient": "API Client",
     "nosqlExplorer": "Database Explorer",
     "dataExplorer": "Data Explorer",
-    "snippetManager": "Code Snippets",
     "secureFiles": "Files",
     "workspaces": "Workspaces"
   },
@@ -418,10 +417,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Format, repair, and explore JSON as text, tree, or graph."
-      },
-      "snippetManager": {
-        "title": "Code Snippets",
-        "description": "Save snippets with syntax highlighting, auto language detection, and formatting."
       },
       "secureFiles": {
         "title": "Files",
@@ -2435,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API resources",
       "newCollection": "New collection",
-      "openFolderCollection": "Open folder as collection",
       "folderCollection": "Folder collection",
       "tabCollections": "Collections",
       "tabHistory": "History",
@@ -2670,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” changed on disk. Your unsaved edits are kept — saving will overwrite the file.",
-      "linked": "Opened “{name}” in place — edits save to its Bruno files.",
       "readOnlyOpenCollection": "OpenCollection (YAML) folders open read-only for now. To edit, use Import → Import Bruno folder as a copy.",
       "notBruno": "That folder isn’t a Bruno collection (no bruno.json or opencollection.yml).",
       "importBrunoCopy": "Import Bruno folder as a copy…",
@@ -3104,10 +3097,7 @@
       "created": "Collection created",
       "createFailed": "Failed to create collection",
       "foldersRemoved": "Folder collections removed from list (files kept)",
-      "partialDelete": "Deleted {done} of {total} collections. Failed: {names}",
-      "alreadyOpen": "This folder collection is already open",
-      "opened": "Opened folder collection “{name}”",
-      "openFailed": "Couldn't open folder as collection: {message}"
+      "partialDelete": "Deleted {done} of {total} collections. Failed: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Failed to load environments",
@@ -3659,68 +3649,6 @@
     "working": "{done} of {total}",
     "cancelled": "Cancelled.",
     "save": "Save"
-  },
-  "SnippetManager": {
-    "title": "Snippet Manager",
-    "subtitle": "Save, search, and format code snippets — sync optional",
-    "snippets": "Snippets",
-    "newSnippet": "New snippet",
-    "newSnippetTitle": "New snippet",
-    "defaultSnippetTitle": "Welcome",
-    "defaultSnippetCode": "// Welcome to Code Snippets\n// Try View vs Edit, Copy, Format, and Auto language.\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Search snippets…",
-    "searchAria": "Search snippets",
-    "emptySearch": "No snippets match your search.",
-    "snippetTitle": "Title",
-    "snippetTitlePlaceholder": "Snippet name",
-    "language": "Language",
-    "detectedHint": "Highlighting as {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "View",
-    "modeEdit": "Edit",
-    "copy": "Copy",
-    "copied": "Copied",
-    "format": "Format",
-    "cancel": "Cancel",
-    "deleteTitle": "Delete snippet?",
-    "deleteDescription": "“{title}” will be removed from this browser.",
-    "deleteConfirm": "Delete",
-    "editorAria": "Snippet code editor",
-    "editorLoading": "Loading editor…",
-    "toastCopied": "Copied to clipboard",
-    "toastCopyFailed": "Could not copy",
-    "toastNothingToCopy": "Nothing to copy",
-    "toastFormatted": "Formatted",
-    "toastFormatFailed": "Could not format",
-    "toastFormatJsonInvalid": "Invalid JSON — fix syntax first",
-    "toastFormatUnsupported": "No formatter for this language — try JSON or SQL, or use Edit mode",
-    "toastDeleted": "Snippet deleted",
-    "toastLoadFailed": "Could not load snippets from the server.",
-    "toastSyncFailed": "Could not sync with the server.",
-    "languages": {
-      "auto": "Auto-detect",
-      "plaintext": "Plain text",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

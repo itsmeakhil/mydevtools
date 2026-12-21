@@ -43,7 +43,7 @@ const FORMAT_LABEL: Record<ImportFormat, string> = {
 }
 
 export function ImportDialog({ open, onOpenChange }: ImportDialogProps) {
-    const { importCollection, openFolderCollection } = useCollectionsActions()
+    const { importCollection, pickAndImportBrunoFolder } = useCollectionsActions()
     const { addEnvironment, updateEnvironment } = useEnvironmentsActions()
     const tf = useTranslations("ApiClient.fileSync")
     const t = useTranslations("ApiClient.importDialog")
@@ -53,11 +53,11 @@ export function ImportDialog({ open, onOpenChange }: ImportDialogProps) {
     const [desktop, setDesktop] = React.useState(false)
     React.useEffect(() => { setDesktop(isDesktop()) }, [])
 
-    /** "Open folder" live-links a Bruno folder; this keeps the old one-time import. */
+    /** One-time import of a Bruno folder — the folder itself is left untouched. */
     const importBrunoCopy = async () => {
         setBusy(true)
         try {
-            if (await openFolderCollection("copy")) onOpenChange(false)
+            if (await pickAndImportBrunoFolder()) onOpenChange(false)
         } finally {
             setBusy(false)
         }

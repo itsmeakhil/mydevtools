@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Petikan kod",
     "secureFiles": "Fail",
     "workspaces": "Ruang kerja"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Format, baiki dan teroka JSON sebagai teks, pepohon atau graf."
-      },
-      "snippetManager": {
-        "title": "Petikan kod",
-        "description": "Simpan petikan dengan sorotan sintaks, pengesanan bahasa automatik dan pemformatan."
       },
       "secureFiles": {
         "title": "Fail",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Sumber API",
       "newCollection": "Koleksi baharu",
-      "openFolderCollection": "Buka folder sebagai koleksi",
       "folderCollection": "Koleksi folder",
       "tabCollections": "Koleksi",
       "tabHistory": "Sejarah",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” berubah pada cakera. Suntingan yang belum disimpan dikekalkan — menyimpan akan menulis ganti fail.",
-      "linked": "“{name}” dibuka di tempatnya — suntingan disimpan ke fail Bruno miliknya.",
       "readOnlyOpenCollection": "Folder OpenCollection (YAML) dibuka baca sahaja buat masa ini. Untuk menyunting, gunakan Import → Import folder Bruno sebagai salinan.",
       "notBruno": "Folder itu bukan koleksi Bruno (tiada bruno.json atau opencollection.yml).",
       "importBrunoCopy": "Import folder Bruno sebagai salinan…",
@@ -3099,10 +3092,7 @@
       "created": "Koleksi dicipta",
       "createFailed": "Gagal mencipta koleksi",
       "foldersRemoved": "Koleksi folder dibuang daripada senarai (fail dikekalkan)",
-      "partialDelete": "{done} daripada {total} koleksi dipadam. Gagal: {names}",
-      "alreadyOpen": "Koleksi folder ini sudah dibuka",
-      "opened": "Koleksi folder “{name}” dibuka",
-      "openFailed": "Tidak dapat membuka folder sebagai koleksi: {message}"
+      "partialDelete": "{done} daripada {total} koleksi dipadam. Gagal: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Gagal memuatkan persekitaran",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Bungkus perkataan",
     "readOnly": "Baca sahaja"
-  },
-  "SnippetManager": {
-    "title": "Pengurus Snippet",
-    "subtitle": "Simpan, cari, dan format snippet kod — penyegerakan pilihan",
-    "snippets": "Petikan",
-    "newSnippet": "Petikan baharu",
-    "newSnippetTitle": "Petikan baharu",
-    "defaultSnippetTitle": "Selamat datang",
-    "defaultSnippetCode": "// Selamat datang ke petikan kod\n// Cuba lihat vs sunting, salin, format dan bahasa automatik\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Cari petikan…",
-    "searchAria": "Cari petikan",
-    "emptySearch": "Tiada petikan sepadan.",
-    "snippetTitle": "Tajuk",
-    "snippetTitlePlaceholder": "Nama petikan",
-    "language": "Bahasa",
-    "detectedHint": "Sorotan sebagai {lang}",
-    "badgeAuto": "Auto · {lang}",
-    "modeView": "Lihat",
-    "modeEdit": "Sunting",
-    "copy": "Salin",
-    "copied": "Disalin",
-    "format": "Format",
-    "cancel": "Batal",
-    "deleteTitle": "Padam petikan?",
-    "deleteDescription": "“{title}” akan dibuang daripada pelayar ini.",
-    "deleteConfirm": "Padam",
-    "editorAria": "Editor kod petikan",
-    "editorLoading": "Memuatkan editor…",
-    "toastCopied": "Disalin ke papan keratan",
-    "toastCopyFailed": "Tidak dapat menyalin",
-    "toastNothingToCopy": "Tiada untuk disalin",
-    "toastFormatted": "Telah diformat",
-    "toastFormatFailed": "Tidak dapat memformat",
-    "toastFormatJsonInvalid": "JSON tidak sah — betulkan sintaks dahulu",
-    "toastFormatUnsupported": "Tiada pemformat untuk bahasa ini — cuba JSON atau SQL atau mod sunting",
-    "toastDeleted": "Petikan dipadam",
-    "toastLoadFailed": "Tidak dapat memuatkan petikan dari pelayan.",
-    "toastSyncFailed": "Tidak dapat menyelaraskan dengan pelayan.",
-    "languages": {
-      "auto": "Auto kesan",
-      "plaintext": "Teks biasa",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

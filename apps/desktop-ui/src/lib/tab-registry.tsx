@@ -35,7 +35,6 @@ const TAB_REGISTRY: Record<string, React.ComponentType> = {
   '/app/api-client': dynamic(() => import('@/app/app/api-client/page'), { ssr: false, loading }),
   '/app/data-explorer': dynamic(() => import('@/app/app/data-explorer/page'), { ssr: false, loading }),
   '/app/email-validator': dynamic(() => import('@/app/app/email-validator/page'), { ssr: false, loading }),
-  '/app/snippet-manager': dynamic(() => import('@/app/app/snippet-manager/page'), { ssr: false, loading }),
   '/app/s3-drive': dynamic(() => import('@/app/app/s3-drive/page'), { ssr: false, loading }),
 }
 

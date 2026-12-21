@@ -2,7 +2,7 @@ import { currentToolPath } from "@/lib/renamed-tool-paths";
 
 /**
  * Canonical `/app/...` paths for pinned tools (sidebar + dashboard).
- * Tool UTM may pass a slug (e.g. `snippet-manager`); sidebar uses `/app/snippet-manager`.
+ * Tool UTM may pass a slug (e.g. `json-studio`); sidebar uses `/app/json-studio`.
  * A pin saved under a tool's old path (locally or in server `toolFavorites`)
  * resolves to the tool's current path rather than being dropped as unknown.
  */

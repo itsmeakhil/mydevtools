@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Фрагменты кода",
     "secureFiles": "Файлы",
     "workspaces": "Рабочие пространства"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Форматируйте, исправляйте и изучайте JSON как текст, дерево или граф."
-      },
-      "snippetManager": {
-        "title": "Фрагменты кода",
-        "description": "Сохраняйте сниппеты с подсветкой синтаксиса, автоопределением языка и форматированием."
       },
       "secureFiles": {
         "title": "Файлы",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "API-ресурсы",
       "newCollection": "Новая коллекция",
-      "openFolderCollection": "Открыть папку как коллекцию",
       "folderCollection": "Коллекция из папки",
       "tabCollections": "Коллекции",
       "tabHistory": "История",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "«{name}» изменён на диске. Несохранённые правки сохранены — при сохранении файл будет перезаписан.",
-      "linked": "«{name}» открыт на месте — правки сохраняются в его файлы Bruno.",
       "readOnlyOpenCollection": "Папки OpenCollection (YAML) пока открываются только для чтения. Чтобы редактировать: Импорт → Импортировать папку Bruno как копию.",
       "notBruno": "Эта папка не коллекция Bruno (нет bruno.json или opencollection.yml).",
       "importBrunoCopy": "Импортировать папку Bruno как копию…",
@@ -3099,10 +3092,7 @@
       "created": "Коллекция создана",
       "createFailed": "Не удалось создать коллекцию",
       "foldersRemoved": "Коллекции из папок убраны из списка (файлы сохранены)",
-      "partialDelete": "Удалено {done} из {total} коллекций. Не удалось: {names}",
-      "alreadyOpen": "Эта коллекция из папки уже открыта",
-      "opened": "Открыта коллекция из папки «{name}»",
-      "openFailed": "Не удалось открыть папку как коллекцию: {message}"
+      "partialDelete": "Удалено {done} из {total} коллекций. Не удалось: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Не удалось загрузить окружения",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Перенос строк",
     "readOnly": "Только чтение"
-  },
-  "SnippetManager": {
-    "title": "Менеджер сниппетов",
-    "subtitle": "Сохраняйте, ищите и форматируйте сниппеты — синхронизация по желанию",
-    "snippets": "Сниппеты",
-    "newSnippet": "Новый сниппет",
-    "newSnippetTitle": "Новый сниппет",
-    "defaultSnippetTitle": "Добро пожаловать",
-    "defaultSnippetCode": "// Добро пожаловать в фрагменты кода\n// Попробуйте просмотр и правку, копирование, форматирование и автоязык\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Поиск сниппетов…",
-    "searchAria": "Поиск сниппетов",
-    "emptySearch": "Нет сниппетов по запросу.",
-    "snippetTitle": "Заголовок",
-    "snippetTitlePlaceholder": "Имя сниппета",
-    "language": "Язык",
-    "detectedHint": "Подсветка: {lang}",
-    "badgeAuto": "Авто · {lang}",
-    "modeView": "Просмотр",
-    "modeEdit": "Правка",
-    "copy": "Копировать",
-    "copied": "Скопировано",
-    "format": "Форматировать",
-    "cancel": "Отмена",
-    "deleteTitle": "Удалить сниппет?",
-    "deleteDescription": "«{title}» будет удалён из этого браузера.",
-    "deleteConfirm": "Удалить",
-    "editorAria": "Редактор кода сниппета",
-    "editorLoading": "Загрузка редактора…",
-    "toastCopied": "Скопировано в буфер",
-    "toastCopyFailed": "Не удалось скопировать",
-    "toastNothingToCopy": "Нечего копировать",
-    "toastFormatted": "Отформатировано",
-    "toastFormatFailed": "Не удалось отформатировать",
-    "toastFormatJsonInvalid": "Неверный JSON — сначала исправьте синтаксис",
-    "toastFormatUnsupported": "Нет форматтера для этого языка — попробуйте JSON или SQL или режим правки",
-    "toastDeleted": "Сниппет удалён",
-    "toastLoadFailed": "Не удалось загрузить сниппеты с сервера.",
-    "toastSyncFailed": "Не удалось синхронизировать с сервером.",
-    "languages": {
-      "auto": "Автоопределение",
-      "plaintext": "Простой текст",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

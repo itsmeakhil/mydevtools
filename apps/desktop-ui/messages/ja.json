@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "コードスニペット",
     "secureFiles": "ファイル",
     "workspaces": "ワークスペース"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "JSON を整形・修復し、テキスト、ツリー、グラフで確認できます。"
-      },
-      "snippetManager": {
-        "title": "コードスニペット",
-        "description": "シンタックスハイライト、自動言語検出、整形でスニペットを保存します。"
       },
       "secureFiles": {
         "title": "ファイル",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "APIリソース",
       "newCollection": "新しいコレクション",
-      "openFolderCollection": "フォルダーをコレクションとして開く",
       "folderCollection": "フォルダーコレクション",
       "tabCollections": "コレクション",
       "tabHistory": "履歴",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "「{name}」がディスク上で変更されました。未保存の編集は保持されます。保存するとファイルが上書きされます。",
-      "linked": "「{name}」をその場で開きました。編集は Bruno ファイルに保存されます。",
       "readOnlyOpenCollection": "OpenCollection（YAML）フォルダーは現在、読み取り専用で開きます。編集するには［インポート］→［Bruno フォルダーをコピーとしてインポート］を使用してください。",
       "notBruno": "そのフォルダーは Bruno コレクションではありません（bruno.json または opencollection.yml がありません）。",
       "importBrunoCopy": "Bruno フォルダーをコピーとしてインポート…",
@@ -3099,10 +3092,7 @@
       "created": "コレクションを作成しました",
       "createFailed": "コレクションを作成できませんでした",
       "foldersRemoved": "フォルダーコレクションを一覧から外しました（ファイルは残ります）",
-      "partialDelete": "{total} 件中 {done} 件のコレクションを削除しました。失敗: {names}",
-      "alreadyOpen": "このフォルダーコレクションは既に開いています",
-      "opened": "フォルダーコレクション「{name}」を開きました",
-      "openFailed": "フォルダーをコレクションとして開けませんでした: {message}"
+      "partialDelete": "{total} 件中 {done} 件のコレクションを削除しました。失敗: {names}"
     },
     "environmentToasts": {
       "loadFailed": "環境を読み込めませんでした",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "折り返し",
     "readOnly": "読み取り専用"
-  },
-  "SnippetManager": {
-    "title": "スニペットマネージャー",
-    "subtitle": "コードスニペットを保存・検索・整形 — 同期は任意",
-    "snippets": "スニペット",
-    "newSnippet": "新しいスニペット",
-    "newSnippetTitle": "新しいスニペット",
-    "defaultSnippetTitle": "ようこそ",
-    "defaultSnippetCode": "// コードスニペットへようこそ\n// 表示と編集、コピー、整形、自動言語をお試しください\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "スニペットを検索…",
-    "searchAria": "スニペットを検索",
-    "emptySearch": "一致するスニペットがありません。",
-    "snippetTitle": "タイトル",
-    "snippetTitlePlaceholder": "スニペット名",
-    "language": "言語",
-    "detectedHint": "ハイライト: {lang}",
-    "badgeAuto": "自動 · {lang}",
-    "modeView": "表示",
-    "modeEdit": "編集",
-    "copy": "コピー",
-    "copied": "コピーしました",
-    "format": "整形",
-    "cancel": "キャンセル",
-    "deleteTitle": "スニペットを削除しますか？",
-    "deleteDescription": "「{title}」はこのブラウザから削除されます。",
-    "deleteConfirm": "削除",
-    "editorAria": "スニペットコードエディター",
-    "editorLoading": "エディターを読み込み中…",
-    "toastCopied": "クリップボードにコピーしました",
-    "toastCopyFailed": "コピーできませんでした",
-    "toastNothingToCopy": "コピーする内容がありません",
-    "toastFormatted": "整形しました",
-    "toastFormatFailed": "整形できませんでした",
-    "toastFormatJsonInvalid": "無効な JSON — 先に構文を修正してください",
-    "toastFormatUnsupported": "この言語用の整形はありません — JSON か SQL、または編集モードをお試しください",
-    "toastDeleted": "スニペットを削除しました",
-    "toastLoadFailed": "サーバーからスニペットを読み込めませんでした。",
-    "toastSyncFailed": "サーバーと同期できませんでした。",
-    "languages": {
-      "auto": "自動検出",
-      "plaintext": "プレーンテキスト",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

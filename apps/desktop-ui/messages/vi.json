@@ -11,7 +11,6 @@
     "dataExplorer": "Data Explorer",
     "toDo": "Tasks",
     "notes": "Notes",
-    "snippetManager": "Đoạn mã",
     "secureFiles": "Tệp",
     "workspaces": "Không gian làm việc"
   },
@@ -346,10 +345,6 @@
       "jsonStudio": {
         "title": "JSON Studio",
         "description": "Định dạng, sửa và khám phá JSON dưới dạng văn bản, cây hoặc đồ thị."
-      },
-      "snippetManager": {
-        "title": "Đoạn mã",
-        "description": "Lưu đoạn mã với tô sáng cú pháp, tự động nhận diện ngôn ngữ và định dạng."
       },
       "secureFiles": {
         "title": "Tệp",
@@ -2430,7 +2425,6 @@
     "collectionsSidebar": {
       "title": "Tài nguyên API",
       "newCollection": "Bộ sưu tập mới",
-      "openFolderCollection": "Mở thư mục dưới dạng bộ sưu tập",
       "folderCollection": "Bộ sưu tập thư mục",
       "tabCollections": "Bộ sưu tập",
       "tabHistory": "Lịch sử",
@@ -2665,7 +2659,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” đã thay đổi trên đĩa. Các chỉnh sửa chưa lưu vẫn được giữ — lưu sẽ ghi đè tệp.",
-      "linked": "Đã mở “{name}” tại chỗ — chỉnh sửa được lưu vào các tệp Bruno của nó.",
       "readOnlyOpenCollection": "Thư mục OpenCollection (YAML) hiện chỉ mở ở chế độ chỉ đọc. Để chỉnh sửa, dùng Nhập → Nhập thư mục Bruno dưới dạng bản sao.",
       "notBruno": "Thư mục đó không phải bộ sưu tập Bruno (không có bruno.json hoặc opencollection.yml).",
       "importBrunoCopy": "Nhập thư mục Bruno dưới dạng bản sao…",
@@ -3099,10 +3092,7 @@
       "created": "Đã tạo bộ sưu tập",
       "createFailed": "Không thể tạo bộ sưu tập",
       "foldersRemoved": "Đã gỡ các bộ sưu tập thư mục khỏi danh sách (giữ lại tệp)",
-      "partialDelete": "Đã xóa {done} trên {total} bộ sưu tập. Thất bại: {names}",
-      "alreadyOpen": "Bộ sưu tập thư mục này đã được mở",
-      "opened": "Đã mở bộ sưu tập thư mục “{name}”",
-      "openFailed": "Không thể mở thư mục làm bộ sưu tập: {message}"
+      "partialDelete": "Đã xóa {done} trên {total} bộ sưu tập. Thất bại: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Không thể tải môi trường",
@@ -3564,68 +3554,6 @@
     },
     "wordWrap": "Ngắt dòng",
     "readOnly": "Chỉ đọc"
-  },
-  "SnippetManager": {
-    "title": "Quản lý Snippet",
-    "subtitle": "Lưu, tìm và định dạng snippet mã — đồng bộ tùy chọn",
-    "snippets": "Đoạn mã",
-    "newSnippet": "Đoạn mới",
-    "newSnippetTitle": "Đoạn mới",
-    "defaultSnippetTitle": "Chào mừng",
-    "defaultSnippetCode": "// Chào mừng đến với đoạn mã\n// Thử xem so với sửa, sao chép, định dạng và ngôn ngữ tự động\nfunction greet(name) {\n  return `Hello, ${name}!`;\n}",
-    "searchPlaceholder": "Tìm đoạn mã…",
-    "searchAria": "Tìm đoạn mã",
-    "emptySearch": "Không có đoạn mã khớp tìm kiếm.",
-    "snippetTitle": "Tiêu đề",
-    "snippetTitlePlaceholder": "Tên đoạn",
-    "language": "Ngôn ngữ",
-    "detectedHint": "Tô sáng dạng {lang}",
-    "badgeAuto": "Tự động · {lang}",
-    "modeView": "Xem",
-    "modeEdit": "Sửa",
-    "copy": "Sao chép",
-    "copied": "Đã sao chép",
-    "format": "Định dạng",
-    "cancel": "Hủy",
-    "deleteTitle": "Xóa đoạn mã?",
-    "deleteDescription": "“{title}” sẽ bị xóa khỏi trình duyệt này.",
-    "deleteConfirm": "Xóa",
-    "editorAria": "Trình sửa mã đoạn",
-    "editorLoading": "Đang tải trình sửa…",
-    "toastCopied": "Đã sao chép vào bảng tạm",
-    "toastCopyFailed": "Không thể sao chép",
-    "toastNothingToCopy": "Không có gì để sao chép",
-    "toastFormatted": "Đã định dạng",
-    "toastFormatFailed": "Không thể định dạng",
-    "toastFormatJsonInvalid": "JSON không hợp lệ — sửa cú pháp trước",
-    "toastFormatUnsupported": "Không có bộ định dạng cho ngôn ngữ này — thử JSON hoặc SQL hoặc chế độ sửa",
-    "toastDeleted": "Đã xóa đoạn mã",
-    "toastLoadFailed": "Không thể tải đoạn mã từ máy chủ.",
-    "toastSyncFailed": "Không thể đồng bộ với máy chủ.",
-    "languages": {
-      "auto": "Tự động nhận diện",
-      "plaintext": "Văn bản thuần",
-      "javascript": "JavaScript",
-      "typescript": "TypeScript",
-      "json": "JSON",
-      "html": "HTML",
-      "css": "CSS",
-      "scss": "SCSS",
-      "less": "Less",
-      "python": "Python",
-      "markdown": "Markdown",
-      "xml": "XML",
-      "yaml": "YAML",
-      "shell": "Shell",
-      "sql": "SQL",
-      "dockerfile": "Dockerfile",
-      "ini": "INI",
-      "csharp": "C#",
-      "java": "Java",
-      "go": "Go",
-      "rust": "Rust",
-      "php": "PHP"
-    }
   },
   "SqlClient": {
     "page": {

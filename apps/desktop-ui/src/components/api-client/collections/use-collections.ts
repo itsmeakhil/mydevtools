@@ -7,7 +7,7 @@ import useAuth from "@/utils/useAuth"
 import { apiFetch } from "@/lib/desktop/api-fetch"
 import { broadcastApiClientUpdate, useApiClientSyncListener } from "@/lib/api-client-sync"
 import { isDesktop } from "@/lib/desktop/is-desktop"
-import { countLiteralAuthSecrets, diffFiles, newManifest, parseCollection, serializeCollection, MANIFEST_FILE } from "@/lib/api-client/file-store"
+import { countLiteralAuthSecrets, diffFiles, parseCollection, serializeCollection, MANIFEST_FILE } from "@/lib/api-client/file-store"
 import { moveCollectionSecretsToVault } from "@/lib/api-client/move-to-vault"
 import { cloneWithNewIds, findItem, insertAt, locate, moveWithin, removeItem, type Location } from "@/lib/api-client/collection-tree"
 import { useCipherKey } from "@/lib/use-cipher-key"
@@ -1007,80 +1007,41 @@ export function useCollections() {
     }
 
     /**
-     * Pick a folder and open it as a file-backed collection. A folder with a
-     * `collection.yaml` is opened as-is; a Bruno collection (`bruno.json` /
-     * `opencollection.yml`) is live-linked — edits write back to its files
-     * (`mode: "copy"` imports it as a regular collection instead, leaving the
-     * folder untouched); any other folder is initialized (name = folder
-     * basename). Desktop only.
+     * Pick a Bruno folder (`bruno.json` / `opencollection.yml`) and import it as
+     * a regular collection, leaving the folder itself untouched. Desktop only.
+     *
+     * Opening a folder as a live, file-backed collection is gone; folders opened
+     * before it was removed still load from the registry and write back.
      */
-    const openFolderCollection = async (mode: "link" | "copy" = "link"): Promise<{ collection: Collection; environments: Environment[] } | null> => {
+    const pickAndImportBrunoFolder = async (): Promise<{ collection: Collection; environments: Environment[] } | null> => {
         if (!isDesktop()) return null
         try {
-            const { pickFolder, readCollectionFiles, writeCollectionFiles, loadCollectionRegistry, saveCollectionRegistry } =
-                await import("@/lib/desktop/collection-files")
+            const { pickFolder, readCollectionFiles } = await import("@/lib/desktop/collection-files")
             const path = await pickFolder()
             if (!path) return null
 
             const files = await readCollectionFiles(path, isCollectionFile)
             const isBruno = !files.some((e) => e.relPath === MANIFEST_FILE) && files.some((e) => BRUNO_MANIFEST.test(e.relPath))
-            if (mode === "copy") {
-                if (!isBruno) {
-                    toast.error(tf("notBruno"))
-                    return null
-                }
-                // Shallowest first: the importer roots at the first manifest it finds,
-                // and the walk can reach a nested bruno.json before the root one.
-                const byDepth = [...files].sort((a, b) => a.relPath.split("/").length - b.relPath.split("/").length)
-                const { collection, environments } = importBrunoFolder(byDepth.map((e) => ({ path: e.relPath, text: e.content })))
-                const created = await importCollection(collection)
-                return created ? { collection: created, environments } : null
+            if (!isBruno) {
+                toast.error(tf("notBruno"))
+                return null
             }
-
-            const registry = await loadCollectionRegistry()
-            if (registry.includes(path)) {
-                toast.info(tc("alreadyOpen"))
-                const open = fileCollections.find((c) => c.source?.path === path)
-                return open ? { collection: open, environments: [] } : null
-            }
-
-            if (isBruno) {
-                const { collection, link, environments } = readBrunoLink(path, files)
-                const col: Collection = { ...collection, source: { kind: "bruno", path, ...link } }
-                await saveCollectionRegistry([...registry, path])
-                setFileCollections((cur) => [...cur.filter((c) => c.id !== col.id), col])
-                if (link.readOnly) toast.info(tf("readOnlyOpenCollection"), { duration: 10000 })
-                else toast.success(tf("linked", { name: col.name }))
-                return { collection: col, environments }
-            }
-
-            let col: Collection
-            const entries = files.filter((e) => e.relPath.endsWith(".yaml"))
-            if (entries.some((e) => e.relPath === MANIFEST_FILE)) {
-                const { collection, warnings } = parseCollection(entries)
-                warnings.forEach((w) => console.warn(`[file-collection] ${path}: ${w}`))
-                col = { ...collection, source: { kind: "file", path } }
-            } else {
-                const name = path.split(/[/\\]/).filter(Boolean).pop() || "Collection"
-                const manifest = newManifest(name)
-                await writeCollectionFiles(path, [{ relPath: MANIFEST_FILE, content: manifest.content }], [])
-                col = { id: manifest.id, name, items: [], source: { kind: "file", path } }
-            }
-
-            await saveCollectionRegistry([...registry, path])
-            setFileCollections((cur) => [...cur.filter((c) => c.id !== col.id), col])
-            toast.success(tc("opened", { name: col.name }))
-            return { collection: col, environments: [] }
+            // Shallowest first: the importer roots at the first manifest it finds,
+            // and the walk can reach a nested bruno.json before the root one.
+            const byDepth = [...files].sort((a, b) => a.relPath.split("/").length - b.relPath.split("/").length)
+            const { collection, environments } = importBrunoFolder(byDepth.map((e) => ({ path: e.relPath, text: e.content })))
+            const created = await importCollection(collection)
+            return created ? { collection: created, environments } : null
         } catch (e) {
-            console.error("Error opening folder collection", e)
-            toast.error(tc("openFailed", { message: e instanceof Error ? e.message : String(e) }))
+            console.error("Error importing Bruno folder", e)
+            toast.error(tc("importFailed"))
             return null
         }
     }
 
     return {
         collections: allCollections,
-        openFolderCollection,
+        pickAndImportBrunoFolder,
         addFolder,
         deleteItem,
         saveRequest,
