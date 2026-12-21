@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API 资源",
       "newCollection": "新建集合",
-      "openFolderCollection": "将文件夹作为集合打开",
       "folderCollection": "文件夹集合",
       "tabCollections": "集合",
       "tabHistory": "历史",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}”已在磁盘上更改。未保存的编辑会保留——保存将覆盖该文件。",
-      "linked": "已就地打开“{name}”——编辑会保存到其 Bruno 文件中。",
       "readOnlyOpenCollection": "OpenCollection（YAML）文件夹目前以只读方式打开。如需编辑，请使用 导入 → 将 Bruno 文件夹导入为副本。",
       "notBruno": "该文件夹不是 Bruno 集合（没有 bruno.json 或 opencollection.yml）。",
       "importBrunoCopy": "将 Bruno 文件夹导入为副本…",
@@ -3099,10 +3097,7 @@
       "created": "集合已创建",
       "createFailed": "创建集合失败",
       "foldersRemoved": "已从列表移除文件夹集合（文件保留）",
-      "partialDelete": "已删除 {total} 个集合中的 {done} 个。失败：{names}",
-      "alreadyOpen": "此文件夹集合已打开",
-      "opened": "已打开文件夹集合“{name}”",
-      "openFailed": "无法将文件夹作为集合打开：{message}"
+      "partialDelete": "已删除 {total} 个集合中的 {done} 个。失败：{names}"
     },
     "environmentToasts": {
       "loadFailed": "加载环境失败",

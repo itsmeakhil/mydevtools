@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API resources",
       "newCollection": "New collection",
-      "openFolderCollection": "Buka folder sebagai koleksi",
       "folderCollection": "Koleksi folder",
       "tabCollections": "Collections",
       "tabHistory": "History",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” berubah di disk. Perubahan yang belum disimpan tetap ada — menyimpan akan menimpa file.",
-      "linked": "“{name}” dibuka di tempatnya — perubahan disimpan ke file Bruno-nya.",
       "readOnlyOpenCollection": "Folder OpenCollection (YAML) untuk sementara dibuka hanya-baca. Untuk mengedit, gunakan Impor → Impor folder Bruno sebagai salinan.",
       "notBruno": "Folder itu bukan koleksi Bruno (tidak ada bruno.json atau opencollection.yml).",
       "importBrunoCopy": "Impor folder Bruno sebagai salinan…",
@@ -3099,10 +3097,7 @@
       "created": "Koleksi dibuat",
       "createFailed": "Gagal membuat koleksi",
       "foldersRemoved": "Koleksi folder dihapus dari daftar (file tetap ada)",
-      "partialDelete": "{done} dari {total} koleksi dihapus. Gagal: {names}",
-      "alreadyOpen": "Koleksi folder ini sudah terbuka",
-      "opened": "Koleksi folder “{name}” dibuka",
-      "openFailed": "Tidak dapat membuka folder sebagai koleksi: {message}"
+      "partialDelete": "{done} dari {total} koleksi dihapus. Gagal: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Gagal memuat lingkungan",

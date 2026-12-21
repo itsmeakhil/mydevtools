@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "موارد API",
       "newCollection": "مجموعة جديدة",
-      "openFolderCollection": "فتح مجلد كمجموعة",
       "folderCollection": "مجموعة مجلد",
       "tabCollections": "المجموعات",
       "tabHistory": "السجل",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "تغيّر “{name}” على القرص. تعديلاتك غير المحفوظة باقية — الحفظ سيستبدل الملف.",
-      "linked": "فُتح “{name}” في مكانه — تُحفظ التعديلات في ملفات Bruno الخاصة به.",
       "readOnlyOpenCollection": "مجلدات OpenCollection ‏(YAML) تُفتح للقراءة فقط حاليًا. للتعديل استخدم استيراد ← استيراد مجلد Bruno كنسخة.",
       "notBruno": "هذا المجلد ليس مجموعة Bruno (لا يوجد bruno.json أو opencollection.yml).",
       "importBrunoCopy": "استيراد مجلد Bruno كنسخة…",
@@ -3099,10 +3097,7 @@
       "created": "تم إنشاء المجموعة",
       "createFailed": "تعذّر إنشاء المجموعة",
       "foldersRemoved": "أُزيلت مجموعات المجلدات من القائمة (بقيت الملفات)",
-      "partialDelete": "حُذفت {done} من {total} مجموعة. فشل: {names}",
-      "alreadyOpen": "مجموعة المجلد هذه مفتوحة بالفعل",
-      "opened": "تم فتح مجموعة المجلد “{name}”",
-      "openFailed": "تعذّر فتح المجلد كمجموعة: {message}"
+      "partialDelete": "حُذفت {done} من {total} مجموعة. فشل: {names}"
     },
     "environmentToasts": {
       "loadFailed": "تعذّر تحميل البيئات",

@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API resources",
       "newCollection": "New collection",
-      "openFolderCollection": "Otwórz folder jako kolekcję",
       "folderCollection": "Kolekcja z folderu",
       "tabCollections": "Collections",
       "tabHistory": "History",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "„{name}” zmienił się na dysku. Niezapisane zmiany zostają — zapisanie nadpisze plik.",
-      "linked": "Otwarto „{name}” w miejscu — zmiany zapisują się w jego plikach Bruno.",
       "readOnlyOpenCollection": "Foldery OpenCollection (YAML) na razie otwierają się tylko do odczytu. Aby edytować: Importuj → Importuj folder Bruno jako kopię.",
       "notBruno": "Ten folder nie jest kolekcją Bruno (brak bruno.json lub opencollection.yml).",
       "importBrunoCopy": "Importuj folder Bruno jako kopię…",
@@ -3099,10 +3097,7 @@
       "created": "Utworzono kolekcję",
       "createFailed": "Nie udało się utworzyć kolekcji",
       "foldersRemoved": "Usunięto kolekcje folderów z listy (pliki zachowane)",
-      "partialDelete": "Usunięto {done} z {total} kolekcji. Niepowodzenie: {names}",
-      "alreadyOpen": "Ta kolekcja folderu jest już otwarta",
-      "opened": "Otwarto kolekcję folderu „{name}”",
-      "openFailed": "Nie udało się otworzyć folderu jako kolekcji: {message}"
+      "partialDelete": "Usunięto {done} z {total} kolekcji. Niepowodzenie: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Nie udało się wczytać środowisk",

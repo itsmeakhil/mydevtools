@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "Tài nguyên API",
       "newCollection": "Bộ sưu tập mới",
-      "openFolderCollection": "Mở thư mục dưới dạng bộ sưu tập",
       "folderCollection": "Bộ sưu tập thư mục",
       "tabCollections": "Bộ sưu tập",
       "tabHistory": "Lịch sử",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” đã thay đổi trên đĩa. Các chỉnh sửa chưa lưu vẫn được giữ — lưu sẽ ghi đè tệp.",
-      "linked": "Đã mở “{name}” tại chỗ — chỉnh sửa được lưu vào các tệp Bruno của nó.",
       "readOnlyOpenCollection": "Thư mục OpenCollection (YAML) hiện chỉ mở ở chế độ chỉ đọc. Để chỉnh sửa, dùng Nhập → Nhập thư mục Bruno dưới dạng bản sao.",
       "notBruno": "Thư mục đó không phải bộ sưu tập Bruno (không có bruno.json hoặc opencollection.yml).",
       "importBrunoCopy": "Nhập thư mục Bruno dưới dạng bản sao…",
@@ -3099,10 +3097,7 @@
       "created": "Đã tạo bộ sưu tập",
       "createFailed": "Không thể tạo bộ sưu tập",
       "foldersRemoved": "Đã gỡ các bộ sưu tập thư mục khỏi danh sách (giữ lại tệp)",
-      "partialDelete": "Đã xóa {done} trên {total} bộ sưu tập. Thất bại: {names}",
-      "alreadyOpen": "Bộ sưu tập thư mục này đã được mở",
-      "opened": "Đã mở bộ sưu tập thư mục “{name}”",
-      "openFailed": "Không thể mở thư mục làm bộ sưu tập: {message}"
+      "partialDelete": "Đã xóa {done} trên {total} bộ sưu tập. Thất bại: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Không thể tải môi trường",

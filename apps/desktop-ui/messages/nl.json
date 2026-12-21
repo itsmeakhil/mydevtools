@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API-bronnen",
       "newCollection": "Nieuwe collectie",
-      "openFolderCollection": "Map openen als collectie",
       "folderCollection": "Mapcollectie",
       "tabCollections": "Collecties",
       "tabHistory": "Geschiedenis",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” is op schijf gewijzigd. Je niet-opgeslagen wijzigingen blijven behouden — opslaan overschrijft het bestand.",
-      "linked": "“{name}” ter plekke geopend — wijzigingen worden in de Bruno-bestanden opgeslagen.",
       "readOnlyOpenCollection": "OpenCollection-mappen (YAML) worden voorlopig alleen-lezen geopend. Om te bewerken: Importeren → Bruno-map als kopie importeren.",
       "notBruno": "Die map is geen Bruno-collectie (geen bruno.json of opencollection.yml).",
       "importBrunoCopy": "Bruno-map als kopie importeren…",
@@ -3099,10 +3097,7 @@
       "created": "Collectie aangemaakt",
       "createFailed": "Collectie kon niet worden aangemaakt",
       "foldersRemoved": "Mapcollecties uit de lijst verwijderd (bestanden behouden)",
-      "partialDelete": "{done} van {total} collecties verwijderd. Mislukt: {names}",
-      "alreadyOpen": "Deze mapcollectie is al geopend",
-      "opened": "Mapcollectie “{name}” geopend",
-      "openFailed": "Map kon niet als collectie worden geopend: {message}"
+      "partialDelete": "{done} van {total} collecties verwijderd. Mislukt: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Omgevingen konden niet worden geladen",

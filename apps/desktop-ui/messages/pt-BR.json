@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "Recursos API",
       "newCollection": "Nova coleção",
-      "openFolderCollection": "Abrir pasta como coleção",
       "folderCollection": "Coleção de pasta",
       "tabCollections": "Coleções",
       "tabHistory": "Histórico",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” mudou no disco. Suas edições não salvas foram mantidas — salvar vai sobrescrever o arquivo.",
-      "linked": "“{name}” aberto no lugar — as edições são salvas nos arquivos do Bruno.",
       "readOnlyOpenCollection": "Pastas OpenCollection (YAML) abrem somente leitura por enquanto. Para editar, use Importar → Importar pasta do Bruno como cópia.",
       "notBruno": "Essa pasta não é uma coleção do Bruno (sem bruno.json ou opencollection.yml).",
       "importBrunoCopy": "Importar pasta do Bruno como cópia…",
@@ -3099,10 +3097,7 @@
       "created": "Coleção criada",
       "createFailed": "Falha ao criar a coleção",
       "foldersRemoved": "Coleções de pasta removidas da lista (arquivos mantidos)",
-      "partialDelete": "{done} de {total} coleções excluídas. Falharam: {names}",
-      "alreadyOpen": "Esta coleção de pasta já está aberta",
-      "opened": "Coleção de pasta “{name}” aberta",
-      "openFailed": "Não foi possível abrir a pasta como coleção: {message}"
+      "partialDelete": "{done} de {total} coleções excluídas. Falharam: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Falha ao carregar os ambientes",

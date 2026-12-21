@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API-ressurser",
       "newCollection": "Ny samling",
-      "openFolderCollection": "Åpne mappe som samling",
       "folderCollection": "Mappesamling",
       "tabCollections": "Samlinger",
       "tabHistory": "Historikk",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” er endret på disken. Ulagrede endringer beholdes — lagring overskriver filen.",
-      "linked": "Åpnet “{name}” på stedet — endringer lagres i Bruno-filene.",
       "readOnlyOpenCollection": "OpenCollection-mapper (YAML) åpnes skrivebeskyttet inntil videre. For å redigere: Importer → Importer Bruno-mappe som kopi.",
       "notBruno": "Den mappen er ikke en Bruno-samling (ingen bruno.json eller opencollection.yml).",
       "importBrunoCopy": "Importer Bruno-mappe som kopi…",
@@ -3099,10 +3097,7 @@
       "created": "Samling opprettet",
       "createFailed": "Kunne ikke opprette samling",
       "foldersRemoved": "Mappesamlinger fjernet fra listen (filene beholdes)",
-      "partialDelete": "Slettet {done} av {total} samlinger. Mislyktes: {names}",
-      "alreadyOpen": "Denne mappesamlingen er allerede åpen",
-      "opened": "Åpnet mappesamlingen «{name}»",
-      "openFailed": "Kunne ikke åpne mappen som samling: {message}"
+      "partialDelete": "Slettet {done} av {total} samlinger. Mislyktes: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Kunne ikke laste miljøer",

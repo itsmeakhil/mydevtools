@@ -2435,7 +2435,6 @@
     "collectionsSidebar": {
       "title": "API resources",
       "newCollection": "New collection",
-      "openFolderCollection": "Open folder as collection",
       "folderCollection": "Folder collection",
       "tabCollections": "Collections",
       "tabHistory": "History",
@@ -2670,7 +2669,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” changed on disk. Your unsaved edits are kept — saving will overwrite the file.",
-      "linked": "Opened “{name}” in place — edits save to its Bruno files.",
       "readOnlyOpenCollection": "OpenCollection (YAML) folders open read-only for now. To edit, use Import → Import Bruno folder as a copy.",
       "notBruno": "That folder isn’t a Bruno collection (no bruno.json or opencollection.yml).",
       "importBrunoCopy": "Import Bruno folder as a copy…",
@@ -3104,10 +3102,7 @@
       "created": "Collection created",
       "createFailed": "Failed to create collection",
       "foldersRemoved": "Folder collections removed from list (files kept)",
-      "partialDelete": "Deleted {done} of {total} collections. Failed: {names}",
-      "alreadyOpen": "This folder collection is already open",
-      "opened": "Opened folder collection “{name}”",
-      "openFailed": "Couldn't open folder as collection: {message}"
+      "partialDelete": "Deleted {done} of {total} collections. Failed: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Failed to load environments",

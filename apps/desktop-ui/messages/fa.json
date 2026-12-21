@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "منابع API",
       "newCollection": "مجموعه جدید",
-      "openFolderCollection": "باز کردن پوشه به عنوان مجموعه",
       "folderCollection": "مجموعه پوشه‌ای",
       "tabCollections": "مجموعه ها",
       "tabHistory": "تاریخچه",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "«{name}» روی دیسک تغییر کرد. ویرایش‌های ذخیره‌نشدهٔ شما حفظ می‌شوند — ذخیره کردن فایل را بازنویسی می‌کند.",
-      "linked": "«{name}» در محل خودش باز شد — ویرایش‌ها در فایل‌های Bruno آن ذخیره می‌شوند.",
       "readOnlyOpenCollection": "پوشه‌های OpenCollection ‏(YAML) فعلاً فقط‌خواندنی باز می‌شوند. برای ویرایش: درون‌ریزی ← درون‌ریزی پوشهٔ Bruno به‌صورت رونوشت.",
       "notBruno": "این پوشه مجموعهٔ Bruno نیست (bruno.json یا opencollection.yml ندارد).",
       "importBrunoCopy": "درون‌ریزی پوشهٔ Bruno به‌صورت رونوشت…",
@@ -3099,10 +3097,7 @@
       "created": "مجموعه ایجاد شد",
       "createFailed": "ایجاد مجموعه ناموفق بود",
       "foldersRemoved": "مجموعه‌های پوشه از فهرست حذف شدند (فایل‌ها حفظ شدند)",
-      "partialDelete": "{done} از {total} مجموعه حذف شد. ناموفق: {names}",
-      "alreadyOpen": "این مجموعهٔ پوشه از قبل باز است",
-      "opened": "مجموعهٔ پوشهٔ «{name}» باز شد",
-      "openFailed": "باز کردن پوشه به‌عنوان مجموعه ممکن نشد: {message}"
+      "partialDelete": "{done} از {total} مجموعه حذف شد. ناموفق: {names}"
     },
     "environmentToasts": {
       "loadFailed": "بارگذاری محیط‌ها ناموفق بود",

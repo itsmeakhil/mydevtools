@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API-hulpbronne",
       "newCollection": "Nuwe versameling",
-      "openFolderCollection": "Maak vouer oop as versameling",
       "folderCollection": "Vouerversameling",
       "tabCollections": "Versamelings",
       "tabHistory": "Geskiedenis",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” is op skyf verander. Jou ongestoorde wysigings bly — stoor oorskryf die lêer.",
-      "linked": "“{name}” in plek oopgemaak — wysigings word in sy Bruno-lêers gestoor.",
       "readOnlyOpenCollection": "OpenCollection-vouers (YAML) maak vir eers net-lees oop. Om te wysig, gebruik Invoer → Voer Bruno-vouer as kopie in.",
       "notBruno": "Daardie vouer is nie ’n Bruno-versameling nie (geen bruno.json of opencollection.yml nie).",
       "importBrunoCopy": "Voer Bruno-vouer as kopie in…",
@@ -3099,10 +3097,7 @@
       "created": "Versameling geskep",
       "createFailed": "Kon nie versameling skep nie",
       "foldersRemoved": "Gidsversamelings van lys verwyder (lêers behou)",
-      "partialDelete": "{done} van {total} versamelings geskrap. Misluk: {names}",
-      "alreadyOpen": "Hierdie gidsversameling is reeds oop",
-      "opened": "Gidsversameling “{name}” oopgemaak",
-      "openFailed": "Kon nie gids as versameling oopmaak nie: {message}"
+      "partialDelete": "{done} van {total} versamelings geskrap. Misluk: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Kon nie omgewings laai nie",

@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API zdroje",
       "newCollection": "Nová kolekce",
-      "openFolderCollection": "Otevřít složku jako kolekci",
       "folderCollection": "Kolekce ze složky",
       "tabCollections": "Kolekce",
       "tabHistory": "Historie",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "Soubor „{name}“ se na disku změnil. Neuložené úpravy zůstávají — uložením soubor přepíšete.",
-      "linked": "„{name}“ otevřeno na místě — úpravy se ukládají do jeho souborů Bruno.",
       "readOnlyOpenCollection": "Složky OpenCollection (YAML) se zatím otevírají jen pro čtení. Pro úpravy použijte Import → Importovat složku Bruno jako kopii.",
       "notBruno": "Tato složka není kolekce Bruno (chybí bruno.json nebo opencollection.yml).",
       "importBrunoCopy": "Importovat složku Bruno jako kopii…",
@@ -3099,10 +3097,7 @@
       "created": "Kolekce vytvořena",
       "createFailed": "Nepodařilo se vytvořit kolekci",
       "foldersRemoved": "Složkové kolekce odebrány ze seznamu (soubory zůstaly)",
-      "partialDelete": "Smazáno {done} z {total} kolekcí. Selhalo: {names}",
-      "alreadyOpen": "Tato složková kolekce je už otevřená",
-      "opened": "Otevřena složková kolekce „{name}“",
-      "openFailed": "Složku se nepodařilo otevřít jako kolekci: {message}"
+      "partialDelete": "Smazáno {done} z {total} kolekcí. Selhalo: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Nepodařilo se načíst prostředí",

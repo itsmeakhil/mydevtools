@@ -87,7 +87,7 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
         [loadRequest, panel],
     )
     const { collections, isLoading } = useCollectionsState()
-    const { addFolder: onAddFolder, deleteItem: onDelete, toggleFolder: onToggle, createCollection: onCreateCollection, renameCollection: onRenameCollection, renameFolder: onRenameFolder, patchFolder, patchCollection, deleteMultipleCollections: onDeleteMultiple, openFolderCollection, duplicateItem, duplicateCollection, setCollectionWorkspace, moveItem } = useCollectionsActions()
+    const { addFolder: onAddFolder, deleteItem: onDelete, toggleFolder: onToggle, createCollection: onCreateCollection, renameCollection: onRenameCollection, renameFolder: onRenameFolder, patchFolder, patchCollection, deleteMultipleCollections: onDeleteMultiple, duplicateItem, duplicateCollection, setCollectionWorkspace, moveItem } = useCollectionsActions()
     const tActions = useTranslations("ApiClient.collectionActions")
 
     // Drag/drop + "Move to…". Collections are read through a ref so these
@@ -361,17 +361,6 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
                 >
                     <FolderPlus className="h-4 w-4" />
                 </Button>
-                {desktop && (
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8"
-                        onClick={() => void openFolderCollection()}
-                        title={t("openFolderCollection")}
-                    >
-                        <FolderGit2 className="h-4 w-4" />
-                    </Button>
-                )}
             </ToolSidebarActions>
 
             <Tabs defaultValue="collections" className="flex-1 flex flex-col h-full min-h-0">
@@ -427,17 +416,9 @@ function CollectionsSidebarImpl({ onLoadRequest: loadRequest }: CollectionsSideb
                                     <p className="text-[13px] text-muted-foreground mt-1 mb-4">
                                         {t("noCollectionsHint")}
                                     </p>
-                                    <div className="flex flex-col gap-2">
-                                        <Button size="sm" onClick={() => setNewCollectionDialogOpen(true)}>
-                                            {t("createCollection")}
-                                        </Button>
-                                        {desktop && (
-                                            <Button size="sm" variant="outline" onClick={() => void openFolderCollection()}>
-                                                <FolderGit2 className="h-3.5 w-3.5 mr-2" />
-                                                {t("openFolderCollection")}
-                                            </Button>
-                                        )}
-                                    </div>
+                                    <Button size="sm" onClick={() => setNewCollectionDialogOpen(true)}>
+                                        {t("createCollection")}
+                                    </Button>
                                 </div>
                             ) : treeQuery && visibleCollections.length === 0 ? (
                                 <div className="text-[13px] text-muted-foreground text-center py-6">

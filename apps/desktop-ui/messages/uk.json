@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API ресурси",
       "newCollection": "Нова колекція",
-      "openFolderCollection": "Відкрити папку як колекцію",
       "folderCollection": "Колекція з папки",
       "tabCollections": "Колекції",
       "tabHistory": "Історія",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "«{name}» змінено на диску. Незбережені правки збережено — збереження перезапише файл.",
-      "linked": "«{name}» відкрито на місці — правки зберігаються в його файли Bruno.",
       "readOnlyOpenCollection": "Папки OpenCollection (YAML) поки відкриваються лише для читання. Щоб редагувати: Імпорт → Імпортувати папку Bruno як копію.",
       "notBruno": "Ця папка не є колекцією Bruno (немає bruno.json або opencollection.yml).",
       "importBrunoCopy": "Імпортувати папку Bruno як копію…",
@@ -3099,10 +3097,7 @@
       "created": "Колекцію створено",
       "createFailed": "Не вдалося створити колекцію",
       "foldersRemoved": "Колекції з тек прибрано зі списку (файли збережено)",
-      "partialDelete": "Видалено {done} з {total} колекцій. Не вдалося: {names}",
-      "alreadyOpen": "Ця колекція з теки вже відкрита",
-      "opened": "Відкрито колекцію з теки «{name}»",
-      "openFailed": "Не вдалося відкрити теку як колекцію: {message}"
+      "partialDelete": "Видалено {done} з {total} колекцій. Не вдалося: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Не вдалося завантажити оточення",

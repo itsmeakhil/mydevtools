@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "Πόροι API",
       "newCollection": "Νέα συλλογή",
-      "openFolderCollection": "Άνοιγμα φακέλου ως συλλογή",
       "folderCollection": "Συλλογή φακέλου",
       "tabCollections": "Συλλογές",
       "tabHistory": "Ιστορία",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "Το “{name}” άλλαξε στον δίσκο. Οι μη αποθηκευμένες αλλαγές σας διατηρούνται — η αποθήκευση θα αντικαταστήσει το αρχείο.",
-      "linked": "Το “{name}” άνοιξε επί τόπου — οι αλλαγές αποθηκεύονται στα αρχεία Bruno του.",
       "readOnlyOpenCollection": "Οι φάκελοι OpenCollection (YAML) ανοίγουν προς το παρόν μόνο για ανάγνωση. Για επεξεργασία: Εισαγωγή → Εισαγωγή φακέλου Bruno ως αντίγραφο.",
       "notBruno": "Αυτός ο φάκελος δεν είναι συλλογή Bruno (δεν υπάρχει bruno.json ή opencollection.yml).",
       "importBrunoCopy": "Εισαγωγή φακέλου Bruno ως αντίγραφο…",
@@ -3099,10 +3097,7 @@
       "created": "Η συλλογή δημιουργήθηκε",
       "createFailed": "Αποτυχία δημιουργίας συλλογής",
       "foldersRemoved": "Οι συλλογές φακέλων αφαιρέθηκαν από τη λίστα (τα αρχεία διατηρήθηκαν)",
-      "partialDelete": "Διαγράφηκαν {done} από {total} συλλογές. Απέτυχαν: {names}",
-      "alreadyOpen": "Αυτή η συλλογή φακέλου είναι ήδη ανοιχτή",
-      "opened": "Άνοιξε η συλλογή φακέλου «{name}»",
-      "openFailed": "Δεν ήταν δυνατό το άνοιγμα του φακέλου ως συλλογή: {message}"
+      "partialDelete": "Διαγράφηκαν {done} από {total} συλλογές. Απέτυχαν: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Αποτυχία φόρτωσης περιβαλλόντων",

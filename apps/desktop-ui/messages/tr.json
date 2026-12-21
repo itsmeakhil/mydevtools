@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API kaynakları",
       "newCollection": "Yeni koleksiyon",
-      "openFolderCollection": "Klasörü koleksiyon olarak aç",
       "folderCollection": "Klasör koleksiyonu",
       "tabCollections": "Koleksiyonlar",
       "tabHistory": "Geçmiş",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” diskte değişti. Kaydedilmemiş düzenlemeleriniz korunuyor — kaydetmek dosyanın üzerine yazar.",
-      "linked": "“{name}” yerinde açıldı — düzenlemeler Bruno dosyalarına kaydedilir.",
       "readOnlyOpenCollection": "OpenCollection (YAML) klasörleri şimdilik salt okunur açılır. Düzenlemek için İçe aktar → Bruno klasörünü kopya olarak içe aktar’ı kullanın.",
       "notBruno": "Bu klasör bir Bruno koleksiyonu değil (bruno.json veya opencollection.yml yok).",
       "importBrunoCopy": "Bruno klasörünü kopya olarak içe aktar…",
@@ -3099,10 +3097,7 @@
       "created": "Koleksiyon oluşturuldu",
       "createFailed": "Koleksiyon oluşturulamadı",
       "foldersRemoved": "Klasör koleksiyonları listeden kaldırıldı (dosyalar korundu)",
-      "partialDelete": "{total} koleksiyondan {done} tanesi silindi. Başarısız: {names}",
-      "alreadyOpen": "Bu klasör koleksiyonu zaten açık",
-      "opened": "“{name}” klasör koleksiyonu açıldı",
-      "openFailed": "Klasör koleksiyon olarak açılamadı: {message}"
+      "partialDelete": "{total} koleksiyondan {done} tanesi silindi. Başarısız: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Ortamlar yüklenemedi",

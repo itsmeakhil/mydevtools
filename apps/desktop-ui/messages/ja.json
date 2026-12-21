@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "APIリソース",
       "newCollection": "新しいコレクション",
-      "openFolderCollection": "フォルダーをコレクションとして開く",
       "folderCollection": "フォルダーコレクション",
       "tabCollections": "コレクション",
       "tabHistory": "履歴",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "「{name}」がディスク上で変更されました。未保存の編集は保持されます。保存するとファイルが上書きされます。",
-      "linked": "「{name}」をその場で開きました。編集は Bruno ファイルに保存されます。",
       "readOnlyOpenCollection": "OpenCollection（YAML）フォルダーは現在、読み取り専用で開きます。編集するには［インポート］→［Bruno フォルダーをコピーとしてインポート］を使用してください。",
       "notBruno": "そのフォルダーは Bruno コレクションではありません（bruno.json または opencollection.yml がありません）。",
       "importBrunoCopy": "Bruno フォルダーをコピーとしてインポート…",
@@ -3099,10 +3097,7 @@
       "created": "コレクションを作成しました",
       "createFailed": "コレクションを作成できませんでした",
       "foldersRemoved": "フォルダーコレクションを一覧から外しました（ファイルは残ります）",
-      "partialDelete": "{total} 件中 {done} 件のコレクションを削除しました。失敗: {names}",
-      "alreadyOpen": "このフォルダーコレクションは既に開いています",
-      "opened": "フォルダーコレクション「{name}」を開きました",
-      "openFailed": "フォルダーをコレクションとして開けませんでした: {message}"
+      "partialDelete": "{total} 件中 {done} 件のコレクションを削除しました。失敗: {names}"
     },
     "environmentToasts": {
       "loadFailed": "環境を読み込めませんでした",

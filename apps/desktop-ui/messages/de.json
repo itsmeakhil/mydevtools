@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "API-Ressourcen",
       "newCollection": "Neue Sammlung",
-      "openFolderCollection": "Ordner als Sammlung öffnen",
       "folderCollection": "Ordner-Sammlung",
       "tabCollections": "Sammlungen",
       "tabHistory": "Verlauf",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "„{name}“ wurde auf der Festplatte geändert. Deine ungespeicherten Änderungen bleiben erhalten — Speichern überschreibt die Datei.",
-      "linked": "„{name}“ direkt geöffnet — Änderungen werden in seinen Bruno-Dateien gespeichert.",
       "readOnlyOpenCollection": "OpenCollection-Ordner (YAML) werden vorerst schreibgeschützt geöffnet. Zum Bearbeiten: Importieren → Bruno-Ordner als Kopie importieren.",
       "notBruno": "Dieser Ordner ist keine Bruno-Sammlung (kein bruno.json oder opencollection.yml).",
       "importBrunoCopy": "Bruno-Ordner als Kopie importieren…",
@@ -3099,10 +3097,7 @@
       "created": "Sammlung erstellt",
       "createFailed": "Sammlung konnte nicht erstellt werden",
       "foldersRemoved": "Ordnersammlungen aus der Liste entfernt (Dateien bleiben erhalten)",
-      "partialDelete": "{done} von {total} Sammlungen gelöscht. Fehlgeschlagen: {names}",
-      "alreadyOpen": "Diese Ordnersammlung ist bereits geöffnet",
-      "opened": "Ordnersammlung „{name}“ geöffnet",
-      "openFailed": "Ordner konnte nicht als Sammlung geöffnet werden: {message}"
+      "partialDelete": "{done} von {total} Sammlungen gelöscht. Fehlgeschlagen: {names}"
     },
     "environmentToasts": {
       "loadFailed": "Umgebungen konnten nicht geladen werden",

@@ -2430,7 +2430,6 @@
     "collectionsSidebar": {
       "title": "Recursos API",
       "newCollection": "Nueva colección",
-      "openFolderCollection": "Abrir carpeta como colección",
       "folderCollection": "Colección de carpeta",
       "tabCollections": "Colecciones",
       "tabHistory": "Historial",
@@ -2665,7 +2664,6 @@
     },
     "fileSync": {
       "changedOnDisk": "“{name}” cambió en el disco. Tus cambios sin guardar se conservan; al guardar se sobrescribirá el archivo.",
-      "linked": "Se abrió “{name}” en su ubicación: los cambios se guardan en sus archivos de Bruno.",
       "readOnlyOpenCollection": "Las carpetas OpenCollection (YAML) se abren solo en lectura por ahora. Para editar, usa Importar → Importar carpeta de Bruno como copia.",
       "notBruno": "Esa carpeta no es una colección de Bruno (no tiene bruno.json ni opencollection.yml).",
       "importBrunoCopy": "Importar carpeta de Bruno como copia…",
@@ -3099,10 +3097,7 @@
       "created": "Colección creada",
       "createFailed": "No se pudo crear la colección",
       "foldersRemoved": "Colecciones de carpeta quitadas de la lista (archivos conservados)",
-      "partialDelete": "Se eliminaron {done} de {total} colecciones. Fallaron: {names}",
-      "alreadyOpen": "Esta colección de carpeta ya está abierta",
-      "opened": "Colección de carpeta “{name}” abierta",
-      "openFailed": "No se pudo abrir la carpeta como colección: {message}"
+      "partialDelete": "Se eliminaron {done} de {total} colecciones. Fallaron: {names}"
     },
     "environmentToasts": {
       "loadFailed": "No se pudieron cargar los entornos",
