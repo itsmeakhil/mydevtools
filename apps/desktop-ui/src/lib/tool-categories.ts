@@ -3,7 +3,6 @@ import { toolsMetadata } from '@/lib/metadata'
 export const toolCategoryMap: Record<string, string> = {
   workspaces: 'Developer',
   notes: 'Productivity',
-  'snippet-manager': 'Productivity',
   'to-do': 'Productivity',
   'api-keys': 'Security',
   'email-validator': 'Security',

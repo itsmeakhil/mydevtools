@@ -45,7 +45,6 @@ const TOOL_SLUGS = [
   "password-manager",
   "s3-drive",
   "secure-files",
-  "snippet-manager",
   "workspaces",
 ] as const;
 
@@ -59,7 +58,6 @@ const toolPages: Record<string, () => Promise<{ default: React.ComponentType }>>
   "password-manager": () => import("@/app/app/password-manager/page"),
   "s3-drive": () => import("@/app/app/s3-drive/page"),
   "secure-files": () => import("@/app/app/secure-files/page"),
-  "snippet-manager": () => import("@/app/app/snippet-manager/page"),
   workspaces: () => import("@/app/app/workspaces/page"),
 };
 

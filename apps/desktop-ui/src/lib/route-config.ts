@@ -9,7 +9,6 @@ import {
   Braces,
   Key,
   FileCode2,
-  FileCode,
   HardDrive,
   SquareTerminal,
 } from 'lucide-react'
@@ -34,7 +33,6 @@ export const routeConfig: Record<string, RouteConfig> = {
   '/app/api-client': { title: 'API Client', icon: Globe },
   '/app/data-explorer': { title: 'Data Explorer', icon: Database },
   '/app/email-validator': { title: 'Email Validator', icon: Globe },
-  '/app/snippet-manager': { title: 'Code Snippets', icon: FileCode, namespace: 'SnippetManager' },
   '/app/s3-drive': { title: 'S3 Drive', icon: HardDrive },
 }
 

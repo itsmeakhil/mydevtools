@@ -12,7 +12,6 @@ export const TOOL_PATH_TO_MESSAGE_KEY: Record<string, string> = {
   '/app/json-studio': 'jsonStudio',
   '/app/api-client': 'apiClient',
   '/app/data-explorer': 'dataExplorer',
-  '/app/snippet-manager': 'snippetManager',
 };
 
 export function getToolMessageKey(pathname: string): string | undefined {

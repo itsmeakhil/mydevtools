@@ -45,7 +45,7 @@ export {
 
 /**
  * The one in-tool left panel. Every app-like tool (notes, bookmarks, api-client,
- * data-explorer, s3-drive, snippet-manager, password-manager, api-keys,
+ * data-explorer, s3-drive, password-manager, api-keys,
  * environment-manager, to-do) renders its list/tree through this so the chrome —
  * width, header, collapse affordance, mobile sheet — is identical everywhere.
  *

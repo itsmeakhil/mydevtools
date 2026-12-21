@@ -12,7 +12,6 @@ import {
   IconKey,
   IconBraces,
   IconVariable,
-  IconBrandVscode,
   IconServer,
   IconBucket,
   IconTerminal2,
@@ -47,12 +46,6 @@ export const sidebarData: SidebarData = {
           url: '/app/notes',
           icon: IconNotes,
           description: 'Capture ideas and organize your thoughts.',
-        },
-        {
-          title: 'Code Snippets',
-          url: '/app/snippet-manager',
-          icon: IconBrandVscode,
-          description: 'Save snippets with syntax highlighting, auto language, view and edit.',
         },
         {
           title: 'Tasks',

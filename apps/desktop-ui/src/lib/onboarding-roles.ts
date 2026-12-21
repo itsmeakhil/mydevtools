@@ -17,7 +17,7 @@ import {
  */
 
 // Everyone gets the productivity basics — they're the platform's sticky core.
-export const BASICS = ["/app/notes", "/app/to-do", "/app/snippet-manager"]
+export const BASICS = ["/app/notes", "/app/to-do"]
 
 export interface OnboardingRole {
   id: string
