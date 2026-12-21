@@ -159,6 +159,12 @@
         "fail": "Niet geslaagd",
         "presets": "Voorinstellingen",
         "eyedropper": "Kies een kleur van het scherm"
+      },
+      "glassMaterial": "Glasmateriaal",
+      "glass": {
+        "auto": "Automatisch",
+        "on": "Aan",
+        "off": "Uit"
       }
     },
     "security": {

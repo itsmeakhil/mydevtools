@@ -159,6 +159,12 @@
         "fail": "Başarısız",
         "presets": "Hazır ayarlar",
         "eyedropper": "Ekrandan renk seç"
+      },
+      "glassMaterial": "Cam Malzeme",
+      "glass": {
+        "auto": "Otomatik",
+        "on": "Açık",
+        "off": "Kapalı"
       }
     },
     "security": {

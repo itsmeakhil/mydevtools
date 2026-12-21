@@ -16,6 +16,7 @@ import { useLocale, useTranslations } from 'use-intl'
 import { useSetLocale } from '@/i18n/i18n-provider'
 import { LOCALES, resolveLocale } from '@/i18n/locales'
 import { useColorTheme } from '@/hooks/use-color-theme'
+import { useGlassPreference } from '@/hooks/use-glass-preference'
 import { ACCENT_PRESETS, accentHex, isCustomAccent } from '@/lib/accent-color'
 import { ProfileCard } from '@/components/settings/profile-card'
 import { AccentColorPicker } from '@/components/settings/accent-color-picker'
@@ -44,6 +45,7 @@ export default function SettingsPage() {
   const tShell = useTranslations('Shell')
   // A client-only SPA: local settings can be read on the first render.
   const [reduceTransparency, setReduceTransparencyState] = useState(getReduceTransparency)
+  const { preference: glassPreference, setPreference: setGlassPreference } = useGlassPreference()
   const router = useRouter()
   // `/settings?tab=security` opens that tab, so other screens can link straight to it.
   const tabParam = useSearchParams().get('tab')
@@ -117,6 +119,25 @@ export default function SettingsPage() {
                 </ToggleGroupItem>
                 <ToggleGroupItem value="system" className={THEME_ITEM} aria-label={t('appearance.themes.system')} title={t('appearance.themes.system')}>
                   <Monitor className="h-4 w-4" />
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </SettingsRow>
+
+            <SettingsRow label={<Label>{t('appearance.glassMaterial')}</Label>}>
+              <ToggleGroup
+                type="single"
+                value={glassPreference}
+                onValueChange={(value) => value && setGlassPreference(value as 'auto' | 'on' | 'off')}
+                className="justify-start gap-0 rounded-[10px] bg-foreground/[0.06] p-[3px]"
+              >
+                <ToggleGroupItem value="auto" className={THEME_ITEM} aria-label={t('appearance.glass.auto')} title={t('appearance.glass.auto')}>
+                  {t('appearance.glass.auto')}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="on" className={THEME_ITEM} aria-label={t('appearance.glass.on')} title={t('appearance.glass.on')}>
+                  {t('appearance.glass.on')}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="off" className={THEME_ITEM} aria-label={t('appearance.glass.off')} title={t('appearance.glass.off')}>
+                  {t('appearance.glass.off')}
                 </ToggleGroupItem>
               </ToggleGroup>
             </SettingsRow>

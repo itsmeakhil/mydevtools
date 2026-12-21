@@ -144,6 +144,12 @@
         "dark": "Dark",
         "system": "System"
       },
+      "glassMaterial": "Glass Material",
+      "glass": {
+        "auto": "Auto",
+        "on": "On",
+        "off": "Off"
+      },
       "picker": {
         "wheel": "Wheel",
         "sliders": "Sliders",

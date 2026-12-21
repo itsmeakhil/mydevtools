@@ -307,12 +307,16 @@
 
 /* Low-power / reduced-transparency: drop blur, keep solid surfaces. */
 @media (prefers-reduced-transparency: reduce) {
-  .glass-subtle, .glass, .glass-prominent, .glass-overlay, .glass-bar {
+  :root:not([data-glass="on"]) .glass-subtle,
+  :root:not([data-glass="on"]) .glass,
+  :root:not([data-glass="on"]) .glass-prominent,
+  :root:not([data-glass="on"]) .glass-overlay,
+  :root:not([data-glass="on"]) .glass-bar {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     background: hsl(var(--popover)) !important;
   }
-  .glass-bar { background: hsl(var(--background)) !important; }
+  :root:not([data-glass="on"]) .glass-bar { background: hsl(var(--background)) !important; }
 }
 
 /* Hidden scrollbar (element still scrolls) — used by the top-nav strip. */
@@ -1527,9 +1531,9 @@ html[data-vibrancy] .app-backdrop {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .liquid { background: hsl(var(--sidebar-background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .glass-card { background: hsl(var(--card)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .content-surface { background: hsl(var(--background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root:not([data-glass="on"]) .liquid { background: hsl(var(--sidebar-background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root:not([data-glass="on"]) .glass-card { background: hsl(var(--card)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  :root:not([data-glass="on"]) .content-surface { background: hsl(var(--background)) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 
 /* Rule: max two stacked glass layers — a third falls back to solid. */
@@ -1597,7 +1601,7 @@ html[data-reduce-transparency] .app-backdrop {
   opacity: 1 !important;
 }
 @media (prefers-reduced-transparency: reduce) {
-  .app-backdrop {
+  :root:not([data-glass="on"]) .app-backdrop {
     background: hsl(var(--muted)) !important;
     opacity: 1 !important;
   }
@@ -1606,6 +1610,35 @@ html[data-reduce-transparency] .app-backdrop {
   .glass-sheen::after {
     display: none;
   }
+}
+
+/* User override for glass material. Auto (no attribute) keeps the
+   prefers-reduced-transparency behaviour above. Setting data-glass="on"
+   forces glass even when OS requests reduced transparency; setting "off"
+   strips all blur. ponytail: duplicating five selectors across three media
+   blocks is cheaper than moving OS-preference logic to JS (flash-of-glass
+   risk + new a11y failure point). Upgrade path: if the toggle becomes a
+   multi-state hierarchy later, refactor then. */
+[data-glass="off"] :is(.glass-subtle, .glass, .glass-prominent, .glass-overlay, .glass-bar, .glass-card, .liquid, .content-surface) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+[data-glass="off"] :is(.glass-subtle, .glass, .glass-prominent, .glass-overlay, .glass-card) {
+  background: hsl(var(--popover)) !important;
+}
+[data-glass="off"] .glass-bar,
+[data-glass="off"] .content-surface {
+  background: hsl(var(--background)) !important;
+}
+[data-glass="off"] .liquid {
+  background: hsl(var(--sidebar-background)) !important;
+}
+[data-glass="off"] .glass-sheen::after {
+  display: none;
+}
+[data-glass="off"] .app-backdrop {
+  background: hsl(var(--muted)) !important;
+  opacity: 1 !important;
 }
 
 /* Increased contrast: stronger edges and muted text on glass. */

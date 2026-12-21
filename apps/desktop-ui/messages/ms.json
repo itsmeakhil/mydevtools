@@ -159,6 +159,12 @@
         "fail": "Gagal",
         "presets": "Pratetap",
         "eyedropper": "Pilih warna dari skrin"
+      },
+      "glassMaterial": "Bahan Kaca",
+      "glass": {
+        "auto": "Auto",
+        "on": "Hidup",
+        "off": "Mati"
       }
     },
     "security": {

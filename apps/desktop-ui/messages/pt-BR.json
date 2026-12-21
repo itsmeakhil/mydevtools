@@ -159,6 +159,12 @@
         "fail": "Reprovado",
         "presets": "Predefinições",
         "eyedropper": "Escolher uma cor da tela"
+      },
+      "glassMaterial": "Material de vidro",
+      "glass": {
+        "auto": "Auto",
+        "on": "Ativado",
+        "off": "Desativado"
       }
     },
     "security": {

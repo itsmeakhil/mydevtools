@@ -159,6 +159,12 @@
         "fail": "未通过",
         "presets": "预设",
         "eyedropper": "从屏幕取色"
+      },
+      "glassMaterial": "玻璃材质",
+      "glass": {
+        "auto": "自动",
+        "on": "启用",
+        "off": "禁用"
       }
     },
     "security": {

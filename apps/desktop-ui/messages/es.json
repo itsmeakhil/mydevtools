@@ -159,6 +159,12 @@
         "fail": "Falla",
         "presets": "Predefinidos",
         "eyedropper": "Elegir un color de la pantalla"
+      },
+      "glassMaterial": "Material de cristal",
+      "glass": {
+        "auto": "Auto",
+        "on": "Activado",
+        "off": "Desactivado"
       }
     },
     "security": {

@@ -159,6 +159,12 @@
         "fail": "不合格",
         "presets": "プリセット",
         "eyedropper": "画面から色を取得"
+      },
+      "glassMaterial": "ガラス素材",
+      "glass": {
+        "auto": "自動",
+        "on": "オン",
+        "off": "オフ"
       }
     },
     "security": {

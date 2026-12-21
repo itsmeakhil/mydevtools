@@ -159,6 +159,12 @@
         "fail": "Non superato",
         "presets": "Predefiniti",
         "eyedropper": "Preleva un colore dallo schermo"
+      },
+      "glassMaterial": "Materiale vetrato",
+      "glass": {
+        "auto": "Auto",
+        "on": "Attivo",
+        "off": "Disattivo"
       }
     },
     "security": {

@@ -159,6 +159,12 @@
         "fail": "Không đạt",
         "presets": "Mẫu có sẵn",
         "eyedropper": "Chọn màu từ màn hình"
+      },
+      "glassMaterial": "Vật liệu kính",
+      "glass": {
+        "auto": "Tự động",
+        "on": "Bật",
+        "off": "Tắt"
       }
     },
     "security": {
