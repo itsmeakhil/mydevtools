@@ -33,8 +33,8 @@ export function needsYou(projects: TerminalProject[], statuses: Record<string, T
 
 /**
  * A project's tabs with the pinned ones first, order otherwise untouched. The
- * sidebar and the tab bar both show this, so a pinned task is in the same place
- * in both and ⌘1…⌘9 still counts what the user sees.
+ * tab bar shows this, so ⌘1…⌘9 counts what the user sees there; the sidebar lists
+ * sessions by status instead.
  */
 export const pinnedFirst = <T extends { task?: { pinned?: boolean } }>(tabs: readonly T[]): T[] =>
   tabs.some((t) => t.task?.pinned)

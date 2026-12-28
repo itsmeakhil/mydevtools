@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Memungkinkan agen di proyek ini menjalankan perintah di panel baru di samping panelnya. Panel pembantu berjalan dengan akses penuh pengguna Anda, di luar sandbox apa pun tempat agen itu sendiri berjalan (seperti sandbox Codex).",
     "helperOf": "Pembantu {parent}",
     "helperTag": "pembantu",
+    "shells": "Shell · {count}",
+    "viaSource": "lewat {source, select, program {hook} screen {layar} other {shell}}",
     "closeWithHelpers": "Menutup agen ini juga menutup panel pembantunya. Lanjutkan?",
     "close": "Tutup",
     "copy": "Salin",

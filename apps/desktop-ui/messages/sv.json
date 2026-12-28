@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Låter en agent i det här projektet köra kommandon i nya paneler bredvid sin egen. Hjälpare körs med din användares fulla behörighet, utanför den sandlåda som agenten själv körs i (till exempel Codex).",
     "helperOf": "Hjälpare till {parent}",
     "helperTag": "hjälpare",
+    "shells": "Skal · {count}",
+    "viaSource": "via {source, select, program {hooks} screen {skärm} other {skal}}",
     "closeWithHelpers": "Om du stänger den här agenten stängs även dess hjälppaneler. Fortsätta?",
     "close": "Stäng",
     "copy": "Kopiera",

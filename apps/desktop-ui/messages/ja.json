@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "このプロジェクトのエージェントが、自分のペインの隣に新しいペインを開いてコマンドを実行できるようになります。ヘルパーはあなたのユーザーの全権限で、エージェント自体が動作するサンドボックス（Codex のものなど）の外で実行されます。",
     "helperOf": "{parent} のヘルパー",
     "helperTag": "ヘルパー",
+    "shells": "シェル · {count}",
+    "viaSource": "{source, select, program {フック} screen {画面} other {シェル}}経由",
     "closeWithHelpers": "このエージェントを閉じると、そのヘルパーペインも閉じられます。続行しますか？",
     "close": "閉じる",
     "copy": "コピー",

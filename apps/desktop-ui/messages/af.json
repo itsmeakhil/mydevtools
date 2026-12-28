@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Dit laat 'n agent in hierdie projek opdragte in nuwe vensters langsy sy eie laat loop. Helpers loop met jou gebruiker se volle toegang, buite enige sandput waarin die agent self loop (soos Codex s'n).",
     "helperOf": "Helper van {parent}",
     "helperTag": "helper",
+    "shells": "Doppe · {count}",
+    "viaSource": "via {source, select, program {hake} screen {skerm} other {dop}}",
     "closeWithHelpers": "Hierdie agent se hulpvensters sal ook toemaak. Gaan voort?",
     "close": "Sluit",
     "copy": "Kopieer",

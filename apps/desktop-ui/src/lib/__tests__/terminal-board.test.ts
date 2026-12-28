@@ -1,4 +1,4 @@
-import { boardColumns } from "@/lib/terminal/board"
+import { boardColumns, sessionGroups } from "@/lib/terminal/board"
 import { leaf, splitAt } from "@/lib/terminal/layout"
 import type { TerminalProject } from "@/store/terminal-store"
 
@@ -47,5 +47,44 @@ describe("boardColumns", () => {
     const cols = boardColumns([project("p", ["a", "h"])], {}, {}, {}, { a: ["h"] })
     expect(cols.idle.find((c) => c.id === "h")?.parentId).toBe("a")
     expect(cols.idle.find((c) => c.id === "a")?.parentId).toBeUndefined()
+  })
+})
+
+describe("sessionGroups", () => {
+  const group = (
+    projects: TerminalProject[],
+    statuses: Parameters<typeof boardColumns>[1],
+    attention: Parameters<typeof boardColumns>[2],
+    agents: Record<string, string>,
+  ) => {
+    const g = sessionGroups(projects, boardColumns(projects, statuses, attention, {}), agents, attention)
+    return Object.fromEntries(Object.entries(g).map(([k, cards]) => [k, cards.map((c) => c.id)]))
+  }
+
+  it("orders by project first, then longest blocked", () => {
+    const projects = [project("p", ["a", "b"]), project("q", ["c", "d"])]
+    const g = group(
+      projects,
+      { a: "waiting", b: "waiting", c: "waiting", d: "waiting" },
+      { a: { since: 40 }, b: { since: 30 }, c: { since: 20 }, d: { since: 10 } },
+      { a: "claude", b: "claude", c: "claude", d: "codex" },
+    )
+    expect(g.blocked).toEqual(["b", "a", "d", "c"])
+  })
+
+  it("files panes without an agent under shells, whatever their status", () => {
+    const g = group(
+      [project("p", ["a", "b", "c", "d"])],
+      { a: "running", b: "running", c: "waiting" },
+      { c: { since: 1, command: { code: 1, ms: 60_000 } } },
+      { a: "claude", d: "codex" },
+    )
+    expect(g).toEqual({ blocked: [], running: ["a"], done: [], idle: ["d"], shells: ["c", "b"] })
+  })
+
+  it("never hides a program that is blocked on you under shells, even with its name unknown", () => {
+    const g = group([project("p", ["a"])], { a: "waiting" }, { a: { since: 1 } }, {})
+    expect(g.blocked).toEqual(["a"])
+    expect(g.shells).toEqual([])
   })
 })

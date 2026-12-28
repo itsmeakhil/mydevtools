@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Bu projedeki bir ajanın kendi bölmesinin yanında yeni bölmelerde komut çalıştırmasına izin verir. Yardımcılar, kullanıcınızın tam erişimiyle ve ajanın kendisinin çalıştığı herhangi bir korumalı alanın (Codex'inki gibi) dışında çalışır.",
     "helperOf": "{parent} yardımcısı",
     "helperTag": "yardımcı",
+    "shells": "Kabuklar · {count}",
+    "viaSource": "kaynak: {source, select, program {hook} screen {ekran} other {kabuk}}",
     "closeWithHelpers": "Bu ajanı kapatmak yardımcı bölmelerini de kapatır. Devam edilsin mi?",
     "close": "Kapat",
     "copy": "Kopyala",

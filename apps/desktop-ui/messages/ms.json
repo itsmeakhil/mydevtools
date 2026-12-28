@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Membolehkan ejen dalam projek ini menjalankan arahan dalam panel baharu di sebelah panelnya. Panel pembantu berjalan dengan akses penuh pengguna anda, di luar mana-mana kotak pasir tempat ejen itu sendiri berjalan (seperti kotak pasir Codex).",
     "helperOf": "Pembantu {parent}",
     "helperTag": "pembantu",
+    "shells": "Shell · {count}",
+    "viaSource": "melalui {source, select, program {hook} screen {skrin} other {shell}}",
     "closeWithHelpers": "Menutup ejen ini turut menutup panel pembantunya. Teruskan?",
     "close": "Tutup",
     "copy": "Salin",
