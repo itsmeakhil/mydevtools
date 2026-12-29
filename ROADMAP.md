@@ -35,33 +35,29 @@ and a feature that cannot be built within them will not be built:
 
 ## Now
 
-Current focus — stability and polish over new surface area.
+Current focus: making the three main tools deeper and safer. The
+[phase plan](docs/roadmap/PLAN.md) has the item-by-item status.
 
-- **Bug fixes and stability** across the shipped tools.
-- **Performance**: faster cold start, snappier large-payload handling in the
-  editors and result grids.
-- **UX consistency**: tool headers, empty states, error messages and loading
-  behaviour that match across all tools.
-- **Documentation**: per-tool docs on the website, an accurate README, and the
-  contributor guide you are reading the sibling of.
-- **Accessibility**: keyboard navigation, focus states, labels and contrast
-  across the app.
-- **Translation quality** across the 27 shipped locales.
+- **Safe connections**: read-only that holds on every database engine, a clear
+  mark for production, and a way to stop a running query.
+- **SQL depth**: indexes and foreign keys in the schema browser, table actions
+  and a query plan viewer.
+- **API client loops**: run a saved request from anywhere, pass a value to the
+  next request without a script, and compare a response with a saved example.
+- **Stability, performance and accessibility** across the shipped tools, and
+  translation quality across the 27 shipped locales.
 
 ## Next
 
 Agreed direction, not yet scheduled.
 
-- **More developer utilities**, driven by what people actually ask for in issues.
-- **API client depth**: smoother collection workflows, better environment and
-  secret handling, richer request/response inspection.
-- **Git-friendly API collections**: collections stored as folders of plain YAML,
-  so they can be committed, diffed and reviewed like the rest of a project.
-- **Database workflow improvements**: better schema browsing, query history and
-  result-grid ergonomics across the SQL, MongoDB and Redis clients.
+- **One workflow for every database**: the same history, saved queries, import
+  and export for SQL, MongoDB, Redis, Elasticsearch and Firestore.
+- **Agent tools for more agents and more engines.** Agents in Workspaces can
+  already read the SQL and MongoDB connections you allow and run saved requests,
+  without seeing a credential.
 - **Keyboard shortcuts**: broader coverage and a discoverable shortcut reference.
-- **Workspace improvements**: switching, per-workspace settings, and keeping
-  large workspaces fast.
+- **More developer utilities**, driven by what people actually ask for in issues.
 
 ## Under consideration
 
@@ -102,7 +98,7 @@ Being clear about these saves everyone time:
 The fastest way to move something up this list:
 
 - **Open an issue** describing the problem, not just the fix you have in mind.
-- **Pick up a [good first issue](https://github.com/itsmeakhil/mydevtools/labels/good%20first%20issue)** — see [`docs/GOOD_FIRST_ISSUES.md`](docs/GOOD_FIRST_ISSUES.md) for scoped starter work.
+- **Pick up a [good first issue](https://github.com/itsmeakhil/mydevtools/labels/good%20first%20issue)**, or an unstarted item in the [phase plan](docs/roadmap/PLAN.md).
 - **Improve a translation** — 27 locales, and native speakers always beat a sync script.
 - **Test on Linux** and report what breaks. The Linux build is new as of 0.1.15
   and has seen far less use than macOS.
