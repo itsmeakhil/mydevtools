@@ -2,7 +2,7 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.9] — 2026-12-21
 
 The window gets one header across its full width, and the app sheds a tool and a half.
 

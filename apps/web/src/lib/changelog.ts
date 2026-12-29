@@ -26,6 +26,20 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.9',
+    date: '2026-12-21',
+    title: 'One header across the window',
+    summary:
+      'The brand, the sidebar toggle, your open tools and ⌘K now share a single bar that spans the window. Browse all tools says what each tool does again, and two features are retired.',
+    changes: [
+      { type: 'improved', text: 'The header runs the full width of the window, above the sidebar and the content pane: wordmark, sidebar toggle, open-tool tabs and ⌘K in one glass capsule, with the macOS window buttons sitting on it.' },
+      { type: 'improved', text: 'The sidebar opens straight into its search row, and keeps its place when the header is collapsed to a rail.' },
+      { type: 'improved', text: 'Browse all tools shows each tool’s description again; the cards on the home screen stay compact.' },
+      { type: 'removed', text: 'Code Snippets is retired. Snippets already saved stay in your local database and nothing is deleted, but the tool is no longer in the app.' },
+      { type: 'removed', text: 'API Client: “Open folder as collection” is gone. Folders opened earlier keep loading and saving back to disk; Import → “Import Bruno folder as a copy” is unchanged.' },
+    ],
+  },
+  {
     version: '0.2.8',
     date: '2026-12-20',
     title: 'The triage board returns',
