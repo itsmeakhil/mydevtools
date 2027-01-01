@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Permite que un agente de este proyecto ejecute comandos en paneles nuevos junto al suyo. Los ayudantes se ejecutan con el acceso completo de tu usuario, fuera de cualquier sandbox en la que se ejecute el propio agente (como la de Codex).",
     "helperOf": "Auxiliar de {parent}",
     "helperTag": "auxiliar",
+    "shells": "Shells · {count}",
+    "viaSource": "vía {source, select, program {hooks} screen {pantalla} other {shell}}",
     "closeWithHelpers": "Al cerrar este agente también se cerrarán sus paneles auxiliares. ¿Continuar?",
     "close": "Cerrar",
     "copy": "Copiar",

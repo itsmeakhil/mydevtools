@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "이 프로젝트의 에이전트가 자신의 창 옆에 새 창을 열어 명령을 실행할 수 있습니다. 도우미 창은 사용자 계정의 전체 권한으로, 에이전트 자체가 실행되는 샌드박스(예: Codex의 샌드박스) 밖에서 실행됩니다.",
     "helperOf": "{parent}의 도우미",
     "helperTag": "도우미",
+    "shells": "셸 · {count}",
+    "viaSource": "{source, select, program {훅} screen {화면} other {셸}} 기준",
     "closeWithHelpers": "이 에이전트를 닫으면 도우미 창도 함께 닫힙니다. 계속할까요?",
     "close": "닫기",
     "copy": "복사",

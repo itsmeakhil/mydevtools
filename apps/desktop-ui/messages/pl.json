@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Pozwala agentowi w tym projekcie uruchamiać polecenia w nowych panelach obok własnego. Panele pomocnicze działają z pełnym dostępem Twojego użytkownika, poza piaskownicą, w której działa sam agent (np. piaskownicą Codexa).",
     "helperOf": "Pomocnik {parent}",
     "helperTag": "pomocnik",
+    "shells": "Powłoki · {count}",
+    "viaSource": "przez {source, select, program {hooki} screen {ekran} other {powłokę}}",
     "closeWithHelpers": "Zamknięcie tego agenta zamknie także jego panele pomocnicze. Kontynuować?",
     "close": "Zamknij",
     "copy": "Kopiuj",

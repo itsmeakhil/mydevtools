@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Ein Agent in diesem Projekt kann Befehle in neuen Panes neben seinem eigenen ausführen. Helfer laufen mit dem vollen Zugriff deines Benutzers, außerhalb jeder Sandbox, in der der Agent selbst läuft (etwa der von Codex).",
     "helperOf": "Helfer von {parent}",
     "helperTag": "Helfer",
+    "shells": "Shells · {count}",
+    "viaSource": "über {source, select, program {Hooks} screen {Bildschirm} other {Shell}}",
     "closeWithHelpers": "Die Hilfs-Panes dieses Agenten werden ebenfalls geschlossen. Fortfahren?",
     "close": "Schließen",
     "copy": "Kopieren",

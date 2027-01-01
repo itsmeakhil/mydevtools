@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "允许此项目中的智能体在自己窗格旁的新窗格中运行命令。辅助窗格以你的用户的完整权限运行，不受智能体自身所在沙盒（例如 Codex 的沙盒）的限制。",
     "helperOf": "{parent} 的辅助窗格",
     "helperTag": "辅助",
+    "shells": "Shell · {count}",
+    "viaSource": "通过{source, select, program {钩子} screen {屏幕} other { shell}}",
     "closeWithHelpers": "关闭此智能体也会关闭它的辅助窗格。要继续吗？",
     "close": "关闭",
     "copy": "复制",

@@ -51,3 +51,32 @@ export function boardColumns(
   cols.running.sort((x, y) => (runningSince[x.id] ?? 0) - (runningSince[y.id] ?? 0))
   return cols
 }
+
+export type SessionGroup = keyof BoardColumns | "shells"
+
+/**
+ * The board's columns for the sidebar: plain shells split off into a group of their own,
+ * and each group ordered by project, keeping the board's order (longest wait first) inside one.
+ *
+ * A pane is a plain shell when no agent runs in it. The exception is one that needs you
+ * without a finished command behind it: some program asked, so it is never filed under shells,
+ * even when we don't know the program's name (an unlisted agent, or just after a reload).
+ */
+export function sessionGroups(
+  projects: TerminalProject[],
+  cols: BoardColumns,
+  agents: Record<string, string>,
+  attention: Record<string, Attention>,
+): Record<SessionGroup, Card[]> {
+  const rank = new Map(projects.map((p, i) => [p.id, i]))
+  const byProject = (cards: Card[]) => cards.sort((x, y) => rank.get(x.projectId)! - rank.get(y.projectId)!) // stable
+  const isShell = (c: Card) => !agents[c.id] && (!attention[c.id] || !!attention[c.id].command)
+  const sessions = (cards: Card[]) => byProject(cards.filter((c) => !isShell(c)))
+  return {
+    blocked: sessions(cols.blocked),
+    running: sessions(cols.running),
+    done: sessions(cols.done),
+    idle: sessions(cols.idle),
+    shells: byProject([...cols.blocked, ...cols.done, ...cols.running, ...cols.idle].filter(isShell)),
+  }
+}

@@ -4024,6 +4024,8 @@
     "agentsCanSpawnHint": "Lader en agent i dette projekt køre kommandoer i nye paneler ved siden af sit eget. Hjælpere kører med din brugers fulde adgang, uden for enhver sandkasse, som agenten selv kører i (f.eks. Codex').",
     "helperOf": "Hjælper til {parent}",
     "helperTag": "hjælper",
+    "shells": "Skaller · {count}",
+    "viaSource": "via {source, select, program {hooks} screen {skærm} other {skal}}",
     "closeWithHelpers": "Agentens hjælpepaneler lukkes også. Vil du fortsætte?",
     "close": "Luk",
     "copy": "Kopiér",
