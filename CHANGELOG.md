@@ -2,6 +2,18 @@
 
 All notable changes to MyDevTools. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.10] — 2027-01-02
+
+A quieter theme to choose, and a Workspaces sidebar that leads with what is waiting on you.
+
+### Added
+
+- **Appearance**: a Monochrome theme preset sits beside the default one. It holds the whole interface at zero saturation apart from the destructive, success and warning colours, and keeps your accent for focus rings and links only. Charts keep their coloured palette so series stay apart. Picking it turns the glass material off, and it covers light and dark mode.
+
+### Changed
+
+- **Workspaces**: the sidebar groups sessions by what they need from you — Needs you, Working, Done, Idle, Shells — and within a group by project, then by longest wait. Each row carries the agent or shell icon, branch, how the status was read ("via hooks", "via screen", "via shell") and how long it has been blocked. Status marks now differ by shape as well as colour, everywhere they appear.
+
 ## [0.2.9] — 2026-12-21
 
 The window gets one header across its full width, and the app sheds a tool and a half.
