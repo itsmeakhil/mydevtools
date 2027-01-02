@@ -61,6 +61,16 @@ APP="$BUNDLE/macos/MyDevTools.app"
 DMG="$BUNDLE/dmg/MyDevTools_${VERSION}_universal.dmg"
 OUT="$BUNDLE/macos"
 
+# Cargo.toml carries its own version. Tauri bundles from tauri.conf.json, so a
+# stale crate version ships a correct app built under the wrong version string —
+# silent for three releases before anyone noticed. Fail instead of drifting.
+CARGO_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' "$ROOT/src-tauri/Cargo.toml" | head -1)"
+[ "$CARGO_VERSION" = "$VERSION" ] || {
+  echo "release-local: version mismatch — tauri.conf.json says $VERSION, src-tauri/Cargo.toml says $CARGO_VERSION." >&2
+  echo "               Set both to the same version, then re-run." >&2
+  exit 1
+}
+
 for f in "$KEYFILE" "$PWFILE"; do
   [ -f "$f" ] || { echo "release-local: missing $f" >&2; exit 1; }
 done
