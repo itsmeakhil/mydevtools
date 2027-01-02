@@ -138,9 +138,12 @@ hand-written config, and every engine that supports read-only can be read.
 |---|---|---|---|---|
 | PERF-01 | Performance baseline | `not_started` | | Measure cold start, a 5,000-row result and a large response before setting any target |
 | QA-02 | Launch smoke test | `not_started` | Unit tests only | Start the app, unlock the vault, send one request |
+| QA-03 | Crash diagnostics | `not_started` | A UI error boundary; Rust failures print and carry on | A panic hook that records where it broke, and a first run after a crash that says so |
 | SH-D4 | Translations | `partial` | 27 locales | Some Data Explorer text is still hardcoded in English |
-| SH-D3 | Design system | `needs_verification` | Lint covers glass materials | Sweep the SQL, Elasticsearch and Firestore panes |
+| SH-D3 | Design system | `needs_verification` | Lint covers glass materials | Sweep the SQL, Elasticsearch and Firestore panes; extend the lint to raw colours and `dark:` pairs, which `DESIGN.md` bans but nothing enforces |
 | SH-D5 | Telemetry | `needs_verification` | Two opt-in events | A test that no query text, path or host can be sent |
+| SH-D6 | Palette ranking | `partial` | ⌘K searches every tool, with recents and categories | Rank matches instead of filtering on substrings, so a short query finds the obvious tool first |
+| DATA-01 | Validate against a schema | `not_started` | JSON Studio writes a schema from your data | Check a document against a schema and point at the path that failed |
 
 ## Later, not committed
 
@@ -150,7 +153,9 @@ Nothing here is scheduled. Each needs a real workflow behind it first.
   Connections and requests already have stable ids and agent calls already have a
   log. Extract a shared layer when a second feature needs it, not before.
 - **Project context** (F1), **cross-tool workflows** (F2), **local observability**
-  (F3), **local intelligence** (F4) and **extension points** (F5).
+  (F3), **local intelligence** (F4) and **extension points** (F5). Neither the
+  collection runner nor the schedules version what they run; if F2 is ever picked
+  up, that is where to start.
 
 Not planned: a daemon or relay, a mobile or web client, a built-in agent browser,
 voice, or calling a model API directly from the app.
