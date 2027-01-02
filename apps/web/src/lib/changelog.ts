@@ -26,6 +26,23 @@ export const changeTypeLabels: Record<ChangeType, string> = {
  */
 export const changelog: ChangelogEntry[] = [
   {
+    version: '0.2.10',
+    date: '2027-01-02',
+    title: 'A quieter theme, and a sidebar that leads with what is waiting',
+    summary:
+      'Pick the Monochrome preset for an interface held at zero saturation, and find Workspaces sessions grouped by what they need from you.',
+    changes: [
+      {
+        type: 'added',
+        text: 'Appearance: a Monochrome theme preset sits beside the default one. The whole interface drops to zero saturation apart from the destructive, success and warning colours, and your accent is kept for focus rings and links only. Charts keep their coloured palette so series stay apart, picking the preset turns the glass material off, and it covers light and dark mode.',
+      },
+      {
+        type: 'improved',
+        text: 'Workspaces: the sidebar groups sessions by what they need from you — Needs you, Working, Done, Idle, Shells — and within a group by project, then by longest wait. Each row carries the agent or shell icon, branch, how the status was read and how long it has been blocked. Status marks now differ by shape as well as colour.',
+      },
+    ],
+  },
+  {
     version: '0.2.9',
     date: '2026-12-21',
     title: 'One header across the window',
